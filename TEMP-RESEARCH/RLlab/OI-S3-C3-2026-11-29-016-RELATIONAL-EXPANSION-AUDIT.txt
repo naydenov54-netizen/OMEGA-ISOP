@@ -1,0 +1,405 @@
+OMEGA-ISOP
+S3-C3 / P2.4.1-P2.4.2
+RELATIONAL EXPANSION AND TRANSITIVE-CLOSURE AUDIT
+ID: OI-S3-C3-2026-11-29-016-RELATIONAL-EXPANSION-AUDIT
+DATE: 2026-11-29
+DESTINATION: TEMP-RESEARCH/RLlab/
+STATUS: PROVED RESULTS UNDER EXPLICIT RESTRICTIONS + COUNTEREXAMPLES
+CANONICAL STATUS: NOT REGISTERED
+FROZEN CORE: UNCHANGED
+
+======================================================================
+0. PURPOSE AND EVIDENCE BOUNDARY
+======================================================================
+
+This record continues the formal relational audit after P2.3.
+
+It distinguishes:
+(A) relations on the raw P2.3 carrier S_P;
+(B) relations that descend to the P2.3 quotient Q;
+(C) free relational expansion;
+(D) transitive closure of a relation union.
+
+These constructions are not interchangeable. In particular, a
+counterexample to raw-carrier positive coupling does not refute the
+quotient-descended construction, because quotient descent imposes an
+additional invariance condition.
+
+No exact canonical S3-C3 relational signature is asserted here.
+The results are conditional on the structures and hypotheses stated
+below. No Class III obstruction is claimed.
+
+======================================================================
+1. BASE SETUP
+======================================================================
+
+Let:
+A <- C -> B
+be a span of injective embeddings, and let S_P be the set pushout
+carrier from P2.3. Identify the component images with A and B, so:
+A INTERSECT B = C.
+
+The P2.3 apartness on S_P is denoted #P, and:
+x ~P y IFF NOT(x#P y).
+
+By P2.3, ~P is an equivalence relation and the canonical component
+maps preserve and reflect apartness.
+
+For any relational symbol R of arity n, an induced embedding means:
+R_A(a_1,...,a_n)
+IFF
+R_P(i_A(a_1),...,i_A(a_n)),
+and similarly for B. The common substructure C is induced when the
+restriction of each component relation to tuples from C is exactly R_C.
+
+======================================================================
+2. FREE RELATIONAL EXPANSION
+======================================================================
+
+For each n-ary relation R, define on S_P:
+R_free =
+i_A^n(R_A) UNION i_B^n(R_B).
+
+A tuple is true exactly when it is the image of a tuple entirely
+contained in one component. No mixed tuple is added.
+
+WELL-DEFINEDNESS:
+If a tuple belongs to both component images, all its coordinates lie
+in A INTERSECT B=C. Since C is induced and the component structures
+agree on C, both definitions give the same truth value.
+
+INDUCED EMBEDDINGS:
+For a tuple entirely in A, membership in R_free is equivalent to
+membership in R_A: any B-side representation would place every
+coordinate in C, where inducedness gives the same relation value.
+The same argument applies to B.
+
+STRONG INTERSECTION:
+The carrier is unchanged from P2.3, so the component images still
+intersect exactly in C.
+
+RESULT:
+Free relational expansion gives a strong relational amalgam for a
+pure relational signature when the common substructure is induced and
+there are no additional constraints that require mixed tuples.
+
+This is the restricted P2.4.1 construction. It does not preserve every
+possible relational axiom.
+
+======================================================================
+3. COUPLING UNDER FREE EXPANSION
+======================================================================
+
+For a binary relation R, consider the two distinct constraints:
+
+C_R:
+R(x,y) -> x~y.
+
+C_R*:
+R(x,y) -> x#y.
+
+If C_R holds in both components, every true R-pair in R_free comes
+from one component. Apartness preservation/reflection gives x~P y.
+Thus C_R holds in the free expansion.
+
+If C_R* holds in both components, every true R-pair in R_free comes
+from one component. Apartness preservation/reflection gives x#P y.
+Thus C_R* holds in the free expansion.
+
+These are separate regimes. Under the Boolean complement convention,
+simultaneous C_R and C_R* on the same relation imply R=EMPTY.
+
+======================================================================
+4. FREE UNION DOES NOT PRESERVE TRANSITIVITY
+======================================================================
+
+Let:
+C={c},
+A={a,c}, R_A={(a,c)},
+B={c,b}, R_B={(c,b)}.
+
+Each component relation is transitive: neither contains a composable
+two-edge path requiring an additional edge.
+
+The free union is:
+R_free={(a,c),(c,b)}.
+
+It does not contain (a,b), so it is not transitive.
+
+Therefore:
+TRANSITIVE(A) AND TRANSITIVE(B)
+DOES NOT IMPLY
+TRANSITIVE(R_free).
+
+This refutes preservation by the free-union construction only. It does
+not refute existence of an alternative transitive amalgam.
+
+======================================================================
+5. QUOTIENT DESCENT CRITERION
+======================================================================
+
+For an n-ary relation R on S, define Q_S=S/~.
+
+R descends to a well-defined relation R_Q on Q_S exactly when it is
+coordinatewise ~-invariant:
+
+(x_1~y_1 AND ... AND x_n~y_n)
+IMPLIES
+(R(x_1,...,x_n) IFF R(y_1,...,y_n)).
+
+NECESSITY:
+If R_Q is well-defined, equivalent representatives of the same
+quotient tuple must have the same truth value.
+
+SUFFICIENCY:
+Define:
+R_Q([x_1],...,[x_n]) IFF R(x_1,...,x_n).
+Coordinatewise invariance makes this independent of representatives.
+
+Thus the criterion is necessary and sufficient for quotient descent.
+It is not by itself a compatibility criterion for arbitrary theories
+of constraints.
+
+======================================================================
+6. TRANSITIVE-CLOSURE AMALGAM ON THE QUOTIENT
+======================================================================
+
+Assume:
+(T1) R is binary and transitive in A and B.
+(T2) R is coordinatewise ~-invariant in each component, so it descends
+     to R_QA and R_QB.
+(T3) The common quotient Q_C embeds into Q_A and Q_B.
+(T4) Q_C is induced for the descended relation in both quotient
+     components.
+(T5) The two descended relations agree on Q_C.
+
+Form the set pushout:
+Q = Q_A COPRODUCT_(Q_C) Q_B.
+
+Let:
+E = R_QA UNION R_QB
+on Q, and define:
+R_QP = TC(E),
+where TC is positive finite-path transitive closure.
+
+Define the relation on the original P2.3 carrier by pullback:
+R_P(x,y) IFF R_QP(pi_P(x),pi_P(y)).
+
+THEOREM 6.1:
+Under T1-T5, R_QP is transitive and its restrictions to Q_A and Q_B
+are exactly R_QA and R_QB. Consequently, the induced maps of the two
+quotient components are embeddings for R_QP. The strong intersection
+remains exactly Q_C.
+
+PROOF:
+Transitivity follows from the definition of positive finite-path
+closure.
+
+It remains to show that TC adds no pair internal to either component.
+
+Take u,v in Q_A and suppose there is a positive finite E-path:
+u=q_0 -> q_1 -> ... -> q_n=v.
+
+If every edge lies in Q_A, transitivity of R_QA gives R_QA(u,v).
+
+Otherwise, decompose the path into maximal consecutive blocks of
+edges lying in Q_B but not in Q_A. Every such block begins and ends
+in Q_A INTERSECT Q_B=Q_C, because a path can change component only
+at a common vertex.
+
+A B-block is a positive finite R_QB-path from c to c' in Q_C.
+Transitivity of R_QB gives R_QB(c,c'). Since Q_C is induced in Q_B,
+R_QC(c,c') holds, and therefore R_QA(c,c') holds.
+
+Replace each B-block by the corresponding existing A-edge. The
+result is a positive finite R_QA-path from u to v. Transitivity of
+R_QA gives R_QA(u,v).
+
+Thus TC adds no new pair inside Q_A. The symmetric argument applies
+to Q_B.
+
+Since R_QP is a transitive closure, it is transitive. Since its
+restrictions to each side are unchanged, both embeddings are induced.
+The set-pushout intersection remains Q_C. QED.
+
+The same proof works when the path has several alternating blocks.
+A block that begins and ends at the same common point would itself,
+by transitivity, produce a loop in that component; the argument does
+not require irreflexivity for Theorem 6.1.
+
+======================================================================
+7. COUPLING PRESERVATION IN THE QUOTIENT-DESCENDED REGIME
+======================================================================
+
+In the quotient, apartness is quotient inequality:
+x#y IFF [x] != [y].
+
+For a binary quotient relation R_Q:
+
+C_R is equivalent to:
+R_Q(u,v) -> u=v.
+That is, every relation edge is a loop.
+
+C_R* is equivalent to:
+R_Q(u,v) -> u!=v.
+That is, the relation is irreflexive.
+
+THEOREM 7.1 — NEGATIVE COUPLING:
+If both component quotient relations satisfy C_R, then every edge
+of E is a loop. Every positive finite path of loop edges is a loop.
+Therefore TC(E) satisfies C_R.
+
+THEOREM 7.2 — POSITIVE COUPLING:
+Assume both component quotient relations satisfy C_R*, in addition
+to T1-T5. Then TC(E) is irreflexive and therefore satisfies C_R*.
+
+PROOF:
+Suppose TC(E) contains a loop q->q. It is represented by a positive
+finite directed E-cycle.
+
+If the entire cycle lies in one component, transitivity of that
+component relation implies a loop in that component, contradicting
+C_R*.
+
+Otherwise, choose one component, say Q_A. Decompose the cycle into
+maximal blocks of edges from Q_B that are not in Q_A. Each such block
+has endpoints in Q_C. By transitivity of R_QB, each block yields a
+direct R_QB-edge between its endpoints. Since Q_C is induced, that
+edge belongs to R_QC and hence to R_QA.
+
+Replace all such blocks by their Q_A edges. This produces a positive
+finite closed directed walk entirely in Q_A. By transitivity of
+R_QA, it yields a loop in Q_A, again contradicting C_R*.
+
+Therefore TC(E) has no loops. QED.
+
+IMPORTANT:
+This proof does not assume that apartness itself is transitive.
+It uses quotient inequality, transitivity of R in each component,
+and inducedness of the common quotient substructure.
+
+C_R and C_R* remain logically incompatible if imposed simultaneously
+on the same relation: the only simultaneous model is R=EMPTY.
+
+======================================================================
+8. RAW-CARRIER TRANSITIVE CLOSURE: A DIFFERENT REGIME
+======================================================================
+
+One may instead define:
+R_raw = TC(i_A(R_A) UNION i_B(R_B))
+directly on S_P, without first descending R to Q.
+
+Under transitivity in the components and inducedness of C for R,
+the same path-block replacement proof shows that TC adds no new
+relation pair internal to A or B. Thus the raw component embeddings
+remain induced and R_raw is transitive.
+
+NEGATIVE COUPLING:
+If every component R-edge has endpoints related by ~P, then every
+finite R-path has endpoints related by ~P because ~P is transitive.
+Thus C_R is preserved.
+
+POSITIVE COUPLING:
+C_R* is not automatically preserved on the raw carrier. The following
+counterexample is valid for this raw-carrier regime.
+
+Let the common structure C have carrier {c,p,q}, with apartness
+given by inequality and:
+R_C={(p,q)}.
+
+Let A have carrier {a,c,p,q}. Its ~_A-equivalence classes are:
+{a,c}, {p}, {q}.
+Apartness is inequality between these classes.
+Let:
+R_A={(a,p),(a,q),(p,q)}.
+
+Let B have carrier {b,c,p,q}. Its ~_B-equivalence classes are:
+{b,c}, {p}, {q}.
+Let:
+R_B={(p,q),(q,b),(p,b)}.
+
+CHECKS:
+1. Both component apartness relations satisfy A1-A3 because they
+   are complements of equivalence relations.
+2. The embeddings of C preserve and reflect apartness.
+3. C is induced for R in A and B.
+4. R_A is transitive: (a,p) and (p,q) force (a,q), already present.
+5. R_B is transitive: (p,q) and (q,b) force (p,b), already present.
+6. Every R_A and R_B edge joins distinct ~-classes, so C_R* holds
+   in both components.
+7. The common relation R_C is transitive and satisfies C_R*.
+
+In the P2.3 amalgam, a~P c and c~P b, hence a~P b.
+But the raw transitive closure contains:
+a -> p -> q -> b,
+so R_raw(a,b) holds.
+C_R* would require a#P b, which is false.
+
+Therefore raw-carrier TC can fail C_R* even though it preserves
+transitivity and the induced component relations.
+
+CRITICAL LIMIT:
+This example is NOT quotient-invariant. For example a~A c but
+R_A(a,p) holds while R_A(c,p) does not. Therefore it is not a
+counterexample to Theorems 6.1 or 7.2, whose quotient-descent
+hypothesis is essential.
+
+======================================================================
+9. COMPARISON OF THE TWO CONSTRUCTIONS
+======================================================================
+
+FREE UNION:
+- Preserves induced component relations.
+- Preserves C_R and C_R* separately.
+- Does not preserve transitivity in general.
+
+RAW-CARRIER TC:
+- Repairs transitivity.
+- Preserves induced component relations under induced C.
+- Preserves C_R.
+- May fail C_R*.
+
+QUOTIENT-DESCENDED TC:
+- Requires coordinatewise ~-invariance.
+- Repairs transitivity on the quotient.
+- Preserves induced component relations under T1-T5.
+- Preserves C_R and C_R* separately.
+- Does not establish compatibility with any additional unspecified
+  S3-C3 constraints.
+
+======================================================================
+10. EVIDENCE CLASSIFICATION AND OPEN ITEMS
+======================================================================
+
+PROVED UNDER EXPLICIT ASSUMPTIONS:
+1. Free relational expansion for pure relational signatures.
+2. Free expansion preserves C_R and C_R* separately.
+3. Free union need not preserve transitivity.
+4. Coordinatewise ~-invariance is necessary and sufficient for
+   quotient descent.
+5. Quotient transitive closure preserves induced component relations
+   under T1-T5.
+6. Quotient transitive closure preserves C_R.
+7. Quotient transitive closure preserves C_R* under T1-T5.
+8. Raw-carrier transitive closure can fail C_R*, by the explicit model
+   in Section 8.
+9. Raw-carrier transitive closure preserves C_R under P2.3.
+
+NOT ESTABLISHED:
+- That the full canonical S3-C3 signature satisfies T1-T5.
+- That the canonical source requires either C_R or C_R*.
+- A universal classification of all admissible amalgams.
+- Class II for a fully specified universal span class.
+- Class III for any fully specified universal span class.
+- Uniqueness of strong amalgams.
+- Canonical transfer from these experimental regimes to S3-C3.
+
+GOVERNANCE:
+FROZEN CORE: UNCHANGED.
+NEW AXIOMS: NONE.
+NEW CANONICAL DEFINITIONS: NONE.
+MASTER VOLUMES: UNCHANGED.
+THEOREM REGISTRY: UNCHANGED.
+RL REGISTRATION: NOT PERFORMED.
+
+END OF AUDIT
