@@ -1,0 +1,318 @@
+OMEGA-ISOP
+S3-C3 / P2.3
+INDEPENDENT MATHEMATICAL AUDIT
+ID: OI-S3-C3-2026-11-29-015-P2.3-INDEPENDENT-AUDIT
+DATE: 2026-11-29
+DESTINATION: TEMP-RESEARCH/RLlab/
+STATUS: INDEPENDENT PROOF VERIFIED UNDER EXPLICIT SOURCE ASSUMPTIONS
+CANONICAL STATUS: NOT REGISTERED
+FROZEN CORE: UNCHANGED
+NEW AXIOMS: NONE
+NEW CANONICAL DEFINITIONS: NONE
+
+======================================================================
+0. AUDIT SCOPE AND SOURCE LIMIT
+======================================================================
+
+This record audits the quotient-based strong apartness amalgam P2.3.
+It reconstructs the proposition from the frozen apartness conventions
+and embedding definition, then independently verifies every construction
+step.
+
+Recovered source assumptions:
+- Volume II v1.4 Governance Addendum, III.2-III.5:
+  Boolean apartness A1-A3, classical complement convention, quotient
+  indistinguishability, and embeddings that preserve AND reflect apartness.
+- Volume V Appendix G, G.2-G.3:
+  the stated P2.3 quotient construction and its declared scope.
+- OI-M3.2-P2.3-INDEPENDENT-REPROOF-2026-11-27:
+  an earlier independent reconstruction, used as a comparison record,
+  not as a substitute for the frozen assumptions.
+
+SOURCE LIMIT:
+The historical standalone derivation manuscript for P2.3 was not
+located in the inspected repository/library materials. Therefore this
+is an independent proof audit of the proposition under the recovered
+source assumptions, not a line-by-line verification of the unavailable
+historical manuscript.
+
+======================================================================
+1. EXACT MATHEMATICAL CLASS
+======================================================================
+
+A Boolean apartness structure is a pair (S,#), where
+# : S x S -> {TRUE,FALSE}
+and, for all x,y,z in S:
+
+A1. NOT(x # x).
+
+A2. x # y IFF y # x.
+
+A3. x # y IMPLIES (x # z OR z # y).
+
+Classical Boolean logic is assumed.
+
+Define:
+x ~ y IFF NOT(x # y).
+
+A morphism f:(S,#S)->(T,#T) is an apartness embedding when:
+1. f is injective;
+2. x #S y IFF f(x) #T f(y).
+
+Both preservation and reflection are required.
+
+Given a span of such embeddings:
+f:C->A,
+g:C->B,
+
+let S_P be the pushout of the underlying sets, with canonical maps:
+i_A:A->S_P,
+i_B:B->S_P.
+
+Claim P2.3:
+There is a Boolean apartness relation #P on S_P such that:
+(i) P satisfies A1-A3;
+(ii) i_A and i_B are apartness embeddings;
+(iii) i_A(A) INTERSECT i_B(B) is exactly the common image of C.
+
+This is strong amalgamation on the specified set-pushout carrier.
+
+======================================================================
+2. LEMMA: ~ IS AN EQUIVALENCE RELATION
+======================================================================
+
+REFLEXIVITY:
+A1 gives NOT(x # x), hence x~x.
+
+SYMMETRY:
+If x~y, then NOT(x#y). By A2, NOT(y#x), hence y~x.
+
+TRANSITIVITY:
+Assume x~y and y~z. Thus NOT(x#y) and NOT(y#z).
+If x#z held, A3 applied with intermediate element y would give:
+x#y OR y#z.
+Both alternatives contradict the assumptions.
+Therefore NOT(x#z), so x~z.
+
+Thus ~ is reflexive, symmetric and transitive.
+
+For the quotient Q_S=S/~:
+[x]=[y] IFF x~y IFF NOT(x#y).
+By classical Boolean complementation:
+x#y IFF [x] != [y].
+
+This is a derived representation, not a new axiom.
+
+======================================================================
+3. LEMMA: EMBEDDINGS INDUCE INJECTIVE QUOTIENT MAPS
+======================================================================
+
+For f:C->A define:
+f_bar:Q_C->Q_A
+f_bar([c])=[f(c)].
+
+WELL-DEFINEDNESS:
+If [c]=[c'], then NOT(c#C c').
+Since f preserves apartness, NOT(f(c)#A f(c')).
+Hence [f(c)]=[f(c')].
+
+INJECTIVITY:
+If f_bar([c])=f_bar([c']), then NOT(f(c)#A f(c')).
+Since f reflects apartness, NOT(c#C c').
+Hence [c]=[c'].
+
+The same proof applies to g_bar.
+
+Therefore both induced quotient maps are well-defined and injective.
+
+======================================================================
+4. TWO SET PUSHOUTS AND THE MAP pi_P
+======================================================================
+
+Form the quotient pushout:
+Q = Q_A COPRODUCT_(Q_C) Q_B
+with canonical maps:
+j_A:Q_A->Q,
+j_B:Q_B->Q.
+
+Because both quotient-span maps are injective, the set-pushout maps
+j_A and j_B are injective and their images intersect exactly in the
+common image of Q_C.
+
+Independently form the carrier pushout:
+S_P = A COPRODUCT_C B
+with maps i_A and i_B.
+
+Because f and g are injective:
+- i_A and i_B are injective;
+- i_A(A) INTERSECT i_B(B) is exactly the common image of C.
+
+Define:
+pi_P:S_P->Q
+by:
+pi_P(i_A(a)) = j_A([a]_A),
+pi_P(i_B(b)) = j_B([b]_B).
+
+WELL-DEFINEDNESS:
+The only carrier identifications are i_A(f(c))=i_B(g(c)).
+For each c:
+j_A([f(c)]_A)
+= j_A(f_bar([c]_C))
+= j_B(g_bar([c]_C))
+= j_B([g(c)]_B).
+Thus pi_P respects every generating identification and is well-defined.
+
+SURJECTIVITY:
+Every element of Q is represented by a quotient class from Q_A or Q_B.
+Every such class has a representative in A or B.
+Therefore pi_P is surjective.
+
+Define:
+x #P y IFF pi_P(x) != pi_P(y).
+
+======================================================================
+5. VERIFICATION OF A1-A3 ON P
+======================================================================
+
+A1:
+pi_P(x)=pi_P(x), so NOT(pi_P(x)!=pi_P(x)).
+Therefore NOT(x#P x).
+
+A2:
+pi_P(x)!=pi_P(y) IFF pi_P(y)!=pi_P(x).
+Therefore x#P y IFF y#P x.
+
+A3:
+Assume x#P y, so pi_P(x)!=pi_P(y).
+Let z be arbitrary.
+If both x#P z and z#P y failed, then:
+pi_P(x)=pi_P(z),
+pi_P(z)=pi_P(y).
+Equality transitivity would imply pi_P(x)=pi_P(y), contradiction.
+Hence x#P z OR z#P y.
+
+Thus P satisfies A1-A3.
+
+======================================================================
+6. VERIFICATION OF THE COMPONENT EMBEDDINGS
+======================================================================
+
+For a,a' in A:
+i_A(a)#P i_A(a')
+IFF pi_P(i_A(a)) != pi_P(i_A(a'))
+IFF j_A([a]_A) != j_A([a']_A)
+IFF [a]_A != [a']_A
+IFF a#A a'.
+
+The third equivalence uses injectivity of j_A; the last uses the
+quotient characterization established in Section 2.
+
+Thus i_A preserves and reflects apartness. It is injective by the
+underlying set-pushout property, hence is an apartness embedding.
+
+The proof for i_B is identical.
+
+======================================================================
+7. STRONG INTERSECTION
+======================================================================
+
+For a set pushout along injective maps:
+i_A(A) INTERSECT i_B(B)
+= i_A(f(C))
+= i_B(g(C)).
+
+No extra carrier identifications occur. Therefore the amalgam is strong.
+
+This proves P2.3 under the exact assumptions in Section 1.
+
+======================================================================
+8. EXTREMAL CHARACTERIZATION ON THE FIXED CARRIER
+======================================================================
+
+Transport the component indistinguishability relations to S_P:
+E_A = {(i_A(a),i_A(a')) : a~A a'},
+E_B = {(i_B(b),i_B(b')) : b~B b'}.
+
+Let E be the smallest equivalence relation on S_P containing E_A and E_B.
+
+The quotient S_P/E has the universal property of the set pushout
+Q_A COPRODUCT_(Q_C) Q_B:
+a map out of S_P is constant on E-classes exactly when its restrictions
+to A and B factor through Q_A and Q_B and agree on Q_C.
+
+Consequently:
+x E y IFF pi_P(x)=pi_P(y).
+
+Now let #D be any other Boolean apartness relation on this same carrier
+S_P for which both canonical component maps remain apartness embeddings.
+Define x E_D y IFF NOT(x#D y).
+
+By A1-A3, E_D is an equivalence relation. Since the component maps are
+apartness embeddings, E_D contains E_A and E_B. By minimality of E:
+E is a subset of E_D.
+
+Taking Boolean complements:
+#D is a subset of #P.
+
+Therefore P2.3 gives the greatest apartness relation, by set inclusion,
+among admissible apartness relations on this fixed set-pushout carrier.
+
+LIMIT:
+This is not uniqueness of every strong amalgam. Other carriers or
+additional cross-identifications can yield other strong amalgams.
+
+======================================================================
+9. CATEGORICAL PUSHOUT IS NOT ESTABLISHED
+======================================================================
+
+Counterexample:
+C is empty.
+A={a} and B={b}, each with its unique singleton apartness structure.
+The P2.3 carrier is {a,b}, with a#P b.
+
+Let D be a singleton {d}. The unique maps A->D and B->D are injective
+apartness embeddings, so they form a cocone over the empty span.
+
+A categorical pushout in the category whose morphisms are injective
+apartness embeddings would require a morphism from P to D. No injective
+map from a two-element set to a singleton exists.
+
+Thus P2.3 is a strong amalgam construction, but is not in general a
+categorical pushout in that category.
+
+======================================================================
+10. AUDIT RESULT AND LIMITATIONS
+======================================================================
+
+PROVED:
+1. ~ is an equivalence relation under A1-A3 and classical Boolean logic.
+2. Apartness embeddings induce well-defined injective quotient maps.
+3. Both set pushouts exist in Set and have the required injectivity
+   and strong-intersection properties.
+4. pi_P is well-defined and surjective.
+5. The induced #P satisfies A1-A3.
+6. Both canonical maps preserve and reflect apartness.
+7. Strong amalgamation holds on the specified carrier.
+8. The fixed-carrier extremal characterization is valid.
+9. Categorical pushout does not follow in general.
+
+NOT PROVED / OUT OF SCOPE:
+- Amalgamation with arbitrary extra relations, operations or constraints.
+- Canonical S3-C3 transfer.
+- Uniqueness of all strong amalgams.
+- Any Class I/II/III classification for a broader relational signature.
+- Any modification or extension of Frozen Core.
+
+EVIDENCE STATUS:
+The independent mathematical proof audit of P2.3 is complete under the
+recovered source assumptions. Historical line-by-line comparison with
+the unavailable standalone derivation remains unavailable.
+
+GOVERNANCE:
+FROZEN CORE: UNCHANGED.
+MASTER VOLUMES: UNCHANGED.
+THEOREM REGISTRY: UNCHANGED.
+RL REGISTRATION: NOT PERFORMED.
+CANONICAL ACCEPTANCE: NOT CLAIMED.
+
+END OF AUDIT
