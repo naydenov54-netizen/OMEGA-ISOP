@@ -1,0 +1,760 @@
+OMEGA-ISOP — TEMPORARY RESEARCH RECORD 072
+DS-6 INDEPENDENT FOUNDATIONAL SPECIFICATION
+DS-6.1 MULTIVALUED EXTENSION
+DS-6.2 COMPOSITIONAL COMPATIBILITY
+SELECTORS, ADMISSIBILITY, AND APARTNESS
+DATE: 2026-11-30
+WORKSTREAM: DS-6 Mathematical Development
+PREDECESSORS: Records 066-071
+EVIDENCE_CLASS: Proposed formal specification; definitions and conditional consequences
+STATUS: TEMPORARY RESEARCH — PROPOSED NEW SPECIFICATION
+CANONICAL_STATUS: NOT PROMOTED
+FROZEN_CORE: UNCHANGED
+MASTER_VOLUMES: UNCHANGED
+THEOREM_REGISTRY: UNCHANGED
+NEW_FOUNDATIONAL_AXIOMS: NONE CLAIMED
+EXTERNAL_INDEPENDENT_AUDIT: NOT PERFORMED
+
+======================================================================
+0. PURPOSE, METHOD, AND CLAIM BOUNDARY
+======================================================================
+
+This record constructs a new, internally explicit DS-6 specification
+from the mathematical requirements already exposed by Records 066-070
+and the realization-dependent boundaries of Frozen Core FC10.2.
+
+This is not recovery of a lost historical source. It is not a claim
+that the definitions below were the former canonical definitions.
+It is a new proposal, independently stated so that it can be checked,
+rejected, amended, or later adopted through the project's governance.
+
+The specification is designed to:
+(1) represent extension as a genuinely multivalued relation;
+(2) define composition without silently replacing relations by
+    functions or inverses;
+(3) define selectors as typed global assignments;
+(4) define admissibility as an explicit conjunction of declared
+    conditions;
+(5) integrate apartness only through a chosen realization;
+(6) define G_DS6 exactly as the set of admissible selectors;
+(7) provide a sound interface to the finite relational/CSP results
+    in Records 066-070 without assuming finiteness or locality.
+
+No physical interpretation is introduced. No claim is made that
+DS-6 derives quantum theory, gravity, or a physical law.
+
+======================================================================
+1. BASIC REALIZATION PACKAGE
+======================================================================
+
+DEFINITION 1.1 — DS-6 REALIZATION PACKAGE
+
+A DS-6 realization package is a tuple:
+
+D = (V, (X_v)_{v in V}, E, s, t, (M_e)_{e in E},
+     P, (Q_p)_{p in P}, A, L)
+
+where:
+
+V is a nonempty set of positions / selector coordinates.
+
+X_v is a nonempty carrier assigned to each v in V. Carriers need
+not be equal. Their elements are typed by their coordinate.
+
+E is a set of directed extension steps.
+
+s:E->V and t:E->V assign source and target positions to each
+extension step.
+
+M_e is a binary relation:
+M_e subseteq X_{s(e)} x X_{t(e)}.
+
+P is a declared collection of composable paths of extension steps.
+
+Q_p, when independently specified for a path p, is a relation
+between the carrier at the start and the carrier at the end of p.
+
+A is a declared collection of admissibility predicates or relations.
+
+L is a declared collection of apartness literals / apartness
+constraints, each with an explicitly typed scope and semantics.
+
+The package may be finite or infinite. Finiteness is not built into
+the definition.
+
+The package is data for a selected mathematical realization. It is
+not asserted to be the unique representation of DS-6 in every
+domain.
+
+======================================================================
+2. DS-6.1 — MULTIVALUED EXTENSION RELATION
+======================================================================
+
+DEFINITION 2.1 — EXTENSION RELATION
+
+For each e in E, the DS-6.1 extension relation is:
+
+M_e subseteq X_{s(e)} x X_{t(e)}.
+
+The notation x M_e y means (x,y) belongs to M_e.
+
+M_e is a relation, not necessarily a function.
+
+DEFINITION 2.2 — EXTENSION FIBER
+
+For x in X_{s(e)}, define the forward extension fiber:
+
+Ext_e(x) = { y in X_{t(e)} : (x,y) in M_e }.
+
+The fiber may be:
+- empty: no admissible extension at this step;
+- a singleton: exactly one extension;
+- have multiple elements: branching / multivalued extension.
+
+No totality, functionality, injectivity, surjectivity, or bijectivity
+is assumed unless separately imposed as a property of a particular
+realization.
+
+DEFINITION 2.3 — REVERSE TRAVERSAL
+
+The reverse relation is the converse:
+
+M_e^op = { (y,x) : (x,y) in M_e }.
+
+Reverse traversal uses M_e^op. It does not use an assumed inverse
+function. If M_e is non-injective or non-surjective, its converse
+remains a relation and may have empty or multiple fibers.
+
+DEFINITION 2.4 — EXTENSION COMPOSITION ALONG A PATH
+
+For a path p=(e_1,...,e_n) with matching endpoints, define:
+
+M_p = M_{e_n} o ... o M_{e_1}
+
+where relational composition is defined by:
+
+S o R = { (x,z) : EXISTS y, (x,y) in R AND (y,z) in S }.
+
+For the empty path at v:
+
+M_id(v) = { (x,x) : x in X_v }.
+
+Relational composition is associative:
+T o (S o R) = (T o S) o R.
+
+This associativity is a property of relational composition, not an
+extra axiom about the carriers.
+
+DEFINITION 2.5 — PATH EXTENSION FIBER
+
+For a path p from u to v and x in X_u:
+
+Ext_p(x) = { y in X_v : (x,y) in M_p }.
+
+This is the set of endpoints reachable by at least one sequence of
+intermediate extensions along p. It does not by itself specify which
+intermediate values occur in a particular global selector.
+
+DEFINITION 2.6 — LOCAL EXTENSION VALIDITY
+
+A typed assignment g satisfies extension step e iff:
+
+(g(s(e)), g(t(e))) in M_e.
+
+It satisfies all declared edge extensions iff:
+
+FOR ALL e in E:
+(g(s(e)), g(t(e))) in M_e.
+
+This is the basic DS-6.1 local constraint.
+
+PROPERTIES THAT MUST NOT BE CONFUSED
+
+M_e is not a function by default.
+M_e^op is not an inverse function by default.
+A nonempty extension fiber does not imply a unique extension.
+A path relation records existential endpoint reachability.
+A global selector records one jointly compatible value at every
+position. These are different mathematical objects.
+
+======================================================================
+3. DS-6.2 — COMPOSITIONAL COMPATIBILITY
+======================================================================
+
+DEFINITION 3.1 — COMPOSABLE EXTENSION STEPS
+
+Two extension steps e and f are composable when:
+
+t(e) = s(f).
+
+Their relational composite is:
+
+M_f o M_e subseteq X_{s(e)} x X_{t(f)}.
+
+DEFINITION 3.2 — COMPOSITIONALLY GENERATED PATH RELATION
+
+For every declared path p=(e_1,...,e_n), the path relation generated
+by its edge relations is:
+
+M_p = M_{e_n} o ... o M_{e_1}.
+
+This is the default derived path relation. It is not an independently
+chosen function.
+
+DEFINITION 3.3 — DIRECT-TO-PATH COHERENCE
+
+If the realization package also supplies an independently specified
+direct relation Q_p for the same endpoints, exact compositional
+compatibility means:
+
+Q_p = M_p.
+
+That is:
+
+Q_p = M_{e_n} o ... o M_{e_1}.
+
+This equality is the strict DS-6.2 coherence convention proposed
+for this specification.
+
+If a particular application only justifies one inclusion, it must
+declare the weaker convention explicitly:
+
+Q_p subseteq M_p
+or
+M_p subseteq Q_p.
+
+Neither inclusion may be silently substituted for equality.
+The selected convention is part of the realization data.
+
+DEFINITION 3.4 — GLOBAL COMPOSITIONAL COMPATIBILITY
+
+The extension family is compositionally compatible when every
+declared direct-to-path comparison satisfies its declared relation
+(equality by default under Definition 3.3), and all path relations
+are formed using associative relational composition.
+
+If no independent Q_p is supplied, M_p is simply derived from the
+edge family. In that case there is no additional direct-to-path
+equality test to perform.
+
+DEFINITION 3.5 — SELECTOR PATH COMPATIBILITY
+
+A typed assignment g is compatible with a path p=(e_1,...,e_n)
+when every step along that same assignment is satisfied:
+
+(g(s(e_i)), g(t(e_i))) in M_{e_i}
+for i=1,...,n.
+
+This is stronger information than merely knowing that the two
+endpoints belong to M_p, because the path relation only asserts the
+existence of some intermediate sequence.
+
+DS-6.2 therefore has two distinct levels:
+(A) compatibility of the extension-relation family under composition;
+(B) compatibility of a particular selector with every required
+    step and every separately declared global constraint.
+
+A proof at level (A) does not automatically prove existence or
+uniqueness of a selector at level (B).
+
+======================================================================
+4. SELECTORS AND THE CANDIDATE SPACE
+======================================================================
+
+DEFINITION 4.1 — TYPED SELECTOR
+
+A selector on D is a function g with domain V such that:
+
+FOR ALL v in V: g(v) belongs to X_v.
+
+The candidate selector space is:
+
+Omega_D = PRODUCT_{v in V} X_v.
+
+Equivalently, Omega_D is the set of all typed assignments
+g:V-> disjoint_union_{v in V} X_v satisfying g(v) in X_v.
+
+The product is a set-theoretic product. If V is infinite, its
+nonemptiness is not asserted without the relevant choice or
+construction assumptions.
+
+DEFINITION 4.2 — SELECTOR IDENTITY
+
+Two selectors g,h in Omega_D are identical iff:
+
+FOR ALL v in V: g(v)=h(v).
+
+Equality is typed coordinatewise. Equality of only a projection,
+only a root value, or only an observational response does not imply
+selector identity.
+
+DEFINITION 4.3 — SELECTOR PROJECTION
+
+For S subseteq V:
+
+pi_S(g) = g restricted to S.
+
+Projection equality on S does not imply equality of full selectors
+unless S=V or an additional injectivity / reconstruction theorem
+has been proved.
+
+======================================================================
+5. ADMISSIBILITY
+======================================================================
+
+DEFINITION 5.1 — ADMISSIBILITY PREDICATE
+
+An admissibility predicate is a declared map:
+
+Adm_i : Omega_D -> {FALSE, TRUE}.
+
+The index i labels a condition in the selected realization.
+No condition is included merely because it appears in an example.
+
+The total admissibility predicate is:
+
+Adm_D(g) = TRUE
+IFF
+Adm_i(g)=TRUE for every i in I_Adm,
+
+where I_Adm is the declared index set of admissibility conditions.
+
+DEFINITION 5.2 — STANDARD DECOMPOSITION OF ADMISSIBILITY
+
+For explicit auditing, the declared conditions may be separated as:
+
+Adm_D(g) =
+Adm_type(g)
+AND Adm_ext(g)
+AND Adm_comp(g)
+AND Adm_ap(g)
+AND Adm_aux(g).
+
+Here:
+
+Adm_type(g): all coordinates are correctly typed.
+For g in Omega_D this is TRUE by construction.
+
+Adm_ext(g): every required DS-6.1 edge relation is satisfied.
+
+Adm_comp(g): every declared DS-6.2 composition condition is
+satisfied, including any independently specified direct-to-path
+comparison.
+
+Adm_ap(g): every declared apartness literal is satisfied under the
+chosen apartness realization.
+
+Adm_aux(g): every other explicitly declared local, boundary,
+anchor, or global constraint is satisfied.
+
+This decomposition is an audit convention. A realization may
+combine or refine these predicates, but it must publish their exact
+semantics.
+
+DEFINITION 5.3 — ADMISSIBLE SELECTOR
+
+A selector g is admissible iff:
+
+g in Omega_D AND Adm_D(g)=TRUE.
+
+DEFINITION 5.4 — GLOBAL DS-6 SELECTOR SET
+
+The proposed exact definition is:
+
+G_DS6(D) = { g in Omega_D : Adm_D(g)=TRUE }.
+
+Thus:
+
+g belongs to G_DS6(D)
+IFF
+g is typed AND every declared admissibility condition holds.
+
+The notation G_DS6 may be used without the argument D only when the
+realization package is fixed and unambiguous.
+
+This definition replaces the earlier shorthand
+G_DS6 = INTERSECTION_u C_u
+with an explicit typed candidate space and an explicit admissibility
+predicate. The intersection form remains available by taking the
+C_u to be the declared predicates Adm_i.
+
+DEFINITION 5.5 — EXISTENCE AND UNIQUENESS
+
+Existence:
+
+G_DS6(D) is nonempty.
+
+Uniqueness:
+
+There exists exactly one g* such that:
+
+G_DS6(D) = {g*}.
+
+Cardinality form:
+
+|G_DS6(D)| = 1.
+
+Nonemptiness and uniqueness are separate claims. An inconsistent
+constraint package has G_DS6(D)=empty. A package with multiple
+admissible selectors is non-unique.
+
+======================================================================
+6. APARTNESS: REALIZATION-DEPENDENT SEMANTICS
+======================================================================
+
+DEFINITION 6.1 — TYPED APARTNESS RELATION
+
+For a declared scope S subseteq V, an apartness realization is a
+relation:
+
+#_S subseteq PRODUCT_{v in S} X_v
+
+or, in the binary case for positions u,v:
+
+#_{uv} subseteq X_u x X_v.
+
+The scope and carrier types are part of the declaration. No
+identification of all carriers with one universal carrier is made.
+
+DEFINITION 6.2 — APARTNESS LITERAL
+
+A positive apartness literal on scope S is satisfied by g iff:
+
+pi_S(g) belongs to #_S.
+
+A negative apartness literal is satisfied only according to its
+explicitly declared semantics. It may use the complement of #_S
+when the selected logic and carrier make that complement intended,
+but this is not assumed automatically.
+
+DEFINITION 6.3 — APARTNESS CONSTRAINT FAMILY
+
+Let L_# be the declared set of positive and negative apartness
+literals. Then:
+
+Adm_ap(g)=TRUE
+
+iff every literal in L_# is satisfied under its own declared
+semantics.
+
+Apartness constraints are constraints on selectors. They are not
+extension functions and do not become transport maps merely by
+appearing in the same model.
+
+DEFINITION 6.4 — OPTIONAL A1-A3 REALIZATION
+
+A selected apartness relation may additionally satisfy:
+
+A1: NOT(x # x).
+A2: x # y IMPLIES y # x.
+A3: x # y IMPLIES (x # z) OR (z # y).
+
+These are optional realization axioms, not universal DS-6 axioms.
+They may be imposed only when the selected carrier and intended
+constructive apartness semantics justify them.
+
+DEFINITION 6.5 — INDISTINGUISHABILITY
+
+Where a selected realization supplies an admissible apartness
+witness semantics, define:
+
+x ~ y
+IFF
+there exists no admissible apartness witness separating x and y.
+
+The exact meaning of "admissible witness" must be specified by the
+realization. No complement identity such as x~y iff NOT(x#y) is
+assumed unless the witness semantics establishes it.
+
+The relation ~ is not automatically transitive. It is an equivalence
+relation only after reflexivity, symmetry, and transitivity have
+been proved under the selected assumptions.
+
+A quotient U/# or U/~ is not introduced unless the required
+equivalence properties and quotient construction are established.
+
+DEFINITION 6.6 — APARTNESS SCOPE DISCIPLINE
+
+Apartness applies only to its declared carrier and scope.
+It must not be inferred from:
+- graph connectedness;
+- existence of an extension path;
+- inequality of coordinate labels;
+- distinct selector names;
+- non-identity of global assignments.
+
+No general uniqueness theorem follows from apartness alone.
+
+======================================================================
+7. COMPLETE DS-6 ADMISSIBILITY SCHEMA
+======================================================================
+
+For a fixed realization package D, publish the complete constraint
+register:
+
+ID | CONDITION | SCOPE | CARRIER TYPES | SEMANTICS | STATUS
+
+Every condition must be classified as one of:
+- required by the selected DS-6 specification;
+- optional realization condition;
+- derived theorem;
+- computational encoding condition;
+- conjecture / open condition.
+
+The complete admissibility predicate is the conjunction of all
+conditions classified as required for that realization.
+
+No condition may be omitted from G_DS6 merely because it is
+computationally inconvenient.
+
+No condition may be added to G_DS6 merely because it makes
+uniqueness easier to prove.
+
+In particular, a root anchor, a singleton fiber, a bounded-treewidth
+assumption, or an A1-A3 apartness axiom is not part of the definition
+unless explicitly declared in the realization package.
+
+======================================================================
+8. CORE CONSEQUENCES
+======================================================================
+
+PROPOSITION 8.1 — EDGE SATISFACTION IMPLIES PATH REACHABILITY
+
+If a selector g satisfies every edge along a path p from u to v,
+then (g(u),g(v)) belongs to M_p.
+
+PROOF.
+The selector values at successive vertices provide witnesses for
+each relational composition step. By the definition of relational
+composition, the endpoint pair belongs to the composite relation.
+QED.
+
+The converse is not generally true for a fixed selector g:
+endpoint membership in M_p may be witnessed by intermediate values
+different from the values assigned by g.
+
+PROPOSITION 8.2 — COMPOSITION ASSOCIATIVITY
+
+For composable relations R,S,T:
+
+T o (S o R) = (T o S) o R.
+
+PROOF.
+Both sides contain exactly the endpoint pairs (x,w) for which
+there exist y,z with (x,y) in R, (y,z) in S, and (z,w) in T.
+QED.
+
+PROPOSITION 8.3 — SELECTOR SET DECOMPOSITION
+
+For any declared admissibility family (Adm_i):
+
+G_DS6(D) = INTERSECTION_{i in I_Adm} {g in Omega_D : Adm_i(g)}.
+
+This is a set identity following from Definition 5.1. It does not
+imply that I_Adm is finite, that any condition is local, or that
+the selector space is finite.
+
+PROPOSITION 8.4 — FINITE CSP INTERFACE
+
+If:
+(1) V is finite;
+(2) every X_v is finite;
+(3) the complete admissibility family has an exact finite
+    relational presentation;
+(4) the coordinate representation is faithful and complete;
+
+then G_DS6(D) is exactly the solution set of that finite CSP.
+
+The exact selector-to-CSP bijection and its proof obligations are
+those of Record 070, E1-E5. The hypotheses must be verified for this
+new specification before Records 066-068 can establish a count.
+
+No finite-CSP conclusion follows merely from the definitions above.
+
+======================================================================
+9. COUNTEREXAMPLES AND FAILURE BOUNDARIES
+======================================================================
+
+CASE 1 — EMPTY EXTENSION FIBER
+
+If Ext_e(x)=empty for a required edge e, no admissible selector can
+assign x at s(e) and satisfy that edge.
+
+CASE 2 — MULTIVALUED EXTENSION
+
+If Ext_e(x) contains two or more values, local extension does not
+select one uniquely. Other constraints may later remove branches,
+but this requires a global proof.
+
+CASE 3 — PATH ENDPOINT FALSE POSITIVE FOR A FIXED SELECTOR
+
+A pair of endpoint values may belong to M_p because some intermediate
+sequence exists, while the intermediate values assigned by a
+particular selector fail one or more edge relations.
+
+CASE 4 — COMPOSITIONAL COHERENCE DOES NOT IMPLY A SOLUTION
+
+The relation family may compose coherently while the full constraint
+system has no global selector.
+
+CASE 5 — CONNECTEDNESS DOES NOT IMPLY UNIQUENESS
+
+A connected extension graph may have zero, one, or many global
+selectors. Records 066-070 provide exact finite criteria under their
+stated hypotheses, not a connectedness-only uniqueness theorem.
+
+CASE 6 — APARTNESS DOES NOT IMPLY TRANSPORT
+
+An apartness relation separates according to its declared semantics.
+It does not define a function, a unique extension, or a global
+selector unless further structure is proved.
+
+CASE 7 — INFINITE DOMAIN
+
+If V, some X_v, or the constraint family is infinite, the finite
+CSP counting and tree-decomposition results cannot be applied
+directly. A separate infinite-model or compactness argument is
+required.
+
+======================================================================
+10. RELATION TO RECORDS 066-071
+======================================================================
+
+Record 066:
+Its finite relational root-fiber uniqueness criterion applies when
+the new D is instantiated with finite variables, finite domains,
+and the complete constraint set. Its abstract counting identity
+does not depend on bijective edge relations.
+
+Record 067:
+Its root anchoring and singleton reached-fiber condition remains
+a sufficient uniqueness certificate for the corresponding finite
+CSP instance, provided every residual constraint is checked.
+
+Record 068:
+Its tree-decomposition dynamic program applies only after a finite
+CSP and a valid tree decomposition with complete constraint scopes
+and unique constraint ownership have been supplied.
+
+Record 069:
+Its selector encoding obligations remain necessary for any
+coordinate/CSP representation.
+
+Record 070:
+Its local extensionality condition and finite-presentation
+obligation remain necessary to prove an exact local finite CSP
+bridge.
+
+Record 071:
+Its source-recovery audit remains historically accurate. This
+Record 072 is a newly proposed specification, not recovered source.
+
+No result in Records 066-070 is retroactively promoted to a theorem
+about the canonical Frozen Core by this proposal.
+
+======================================================================
+11. OPEN MATHEMATICAL QUESTIONS
+======================================================================
+
+OPEN-1:
+Which position set V and carrier family X_v are appropriate for the
+intended DS-6 realization?
+
+OPEN-2:
+Which extension steps E are primitive input data, and which are
+derived from higher-level structure?
+
+OPEN-3:
+For which paths should independent direct relations Q_p exist?
+Should strict equality Q_p=M_p be the default in every application,
+or should a realization explicitly choose equality / inclusion?
+
+OPEN-4:
+What is the exact intended relationship between DS-6.2 compositional
+coherence and selector-level global compatibility?
+
+OPEN-5:
+Which apartness carrier(s), witness semantics, and scopes are
+intended in the DS-6 realization? Are A1-A3 justified there?
+
+OPEN-6:
+Which auxiliary admissibility constraints are required, and which
+are realization-specific?
+
+OPEN-7:
+Does the intended realization admit finite domains and a finite
+constraint presentation? If so, prove it.
+
+OPEN-8:
+Can every required admissibility predicate be represented on a
+proper local scope, with the extensionality condition of Record 070?
+
+OPEN-9:
+Under what structural hypotheses is G_DS6 nonempty?
+
+OPEN-10:
+Under what structural hypotheses is G_DS6 a singleton without
+simply assuming a singleton local domain or a unique extension map?
+
+OPEN-11:
+Can any uniqueness result be generalized to infinite carriers or
+infinite constraint systems?
+
+OPEN-12:
+Which parts of this proposal, if any, should be adopted as the
+canonical DS-6 specification after independent audit?
+
+======================================================================
+12. PROPOSED STATUS AND GOVERNANCE
+======================================================================
+
+PROPOSED_DS6_1:
+Defined as typed multivalued extension relations M_e with fibers,
+converse relations, and path composition by relational composition.
+
+PROPOSED_DS6_2:
+Defined as compositional coherence of the relation family, with
+strict direct-to-path equality as the default declared convention,
+and selector-level satisfaction kept logically separate.
+
+PROPOSED_SELECTOR:
+A typed assignment g in Omega_D.
+
+PROPOSED_ADMISSIBILITY:
+The explicit conjunction of all declared required conditions.
+
+PROPOSED_APARTNESS:
+A realization-dependent typed relation with explicit scope and
+witness semantics. A1-A3 are optional, not universal.
+
+PROPOSED_G_DS6:
+G_DS6(D) = {g in Omega_D : Adm_D(g)=TRUE}.
+
+CANONICAL_STATUS:
+NOT PROMOTED. This is a new independent proposal only.
+
+FROZEN_CORE:
+UNCHANGED.
+
+MASTER_VOLUMES:
+UNCHANGED.
+
+THEOREM_REGISTRY:
+UNCHANGED.
+
+NEW_FOUNDATIONAL_AXIOMS:
+NONE CLAIMED.
+
+NEW_CANONICAL_DEFINITIONS:
+NONE. Proposed definitions are confined to this temporary record.
+
+INDEPENDENT AUDIT:
+REQUIRED before any canonical adoption.
+
+PROMOTION RULE:
+No definition in this record becomes canonical merely by being
+written, committed, or used in a conditional proof. Adoption requires
+an explicit review against the frozen architecture, mathematical
+audit, and project-level authorization.
+
+END OF RECORD 072
