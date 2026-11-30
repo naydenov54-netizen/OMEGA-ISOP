@@ -341,16 +341,20 @@ The realization data therefore include an explicit constraint registry:
 C = (I_req, I_opt, (C_i)_{i in I_req union I_opt},
      (scope_i)_{i in I_req union I_opt},
      (source_i)_{i in I_req union I_opt},
-     representation_mode, generation_rule).
+     F_gen, representation_mode, generation_rule).
 
+F_gen is the explicitly indexed collection of required predicate families
+that are generated from E_req, J_Q or required literals in L.
+representation_mode assigns to each family in F_gen exactly one value:
+STORED or GENERATED. In STORED mode, the predicate table explicitly
+assigns each generated C_i to its identifier. In GENERATED mode,
+generation_rule is a deterministic, fully specified rule that assigns
+each required identifier in that family exactly one predicate C_i.
 I_req is the complete identifier set for mandatory predicates in both
-representation modes. In STORED mode, the predicate table explicitly
-assigns each C_i to its identifier. In GENERATED mode, generation_rule is
-a deterministic, fully specified rule that assigns each required identifier
-exactly one predicate C_i. Thus GENERATED mode does not omit identifiers
-from I_req; it specifies how their predicates are defined. The rule must
-produce no duplicate identifiers and no identifier may receive two
-different predicates. representation_mode and generation_rule are explicit
+modes. GENERATED mode therefore does not omit identifiers from I_req; it
+specifies how their predicates are defined. The rule must produce no
+duplicate identifiers and no identifier may receive two different
+predicates. F_gen, representation_mode and generation_rule are explicit
 components of C, not undocumented conventions in Meta.
 
 For every i, C_i is a declared predicate:
