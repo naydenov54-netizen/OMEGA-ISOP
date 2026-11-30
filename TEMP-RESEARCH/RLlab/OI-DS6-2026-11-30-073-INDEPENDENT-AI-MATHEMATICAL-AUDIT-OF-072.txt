@@ -1,0 +1,311 @@
+OMEGA-ISOP
+RECORD 073
+INDEPENDENT AI MATHEMATICAL AUDIT OF DS-6 RECORD 072
+Date: 2026-11-30
+Audited commit: c5804e1c835543cf4fcf0391eb357e93c08eb40d
+Auditor type: AI-generated independent mathematical audit
+EXTERNAL_INDEPENDENT_AUDIT: NOT CERTIFIED
+Repository writes by the auditor who produced the report: NONE
+Audit coverage as reported: Records 066-072 read; selected Frozen Core FC10.2 passages read; checkpoint files not audited.
+
+======================================================================
+0. VERDICT
+======================================================================
+
+Set-theoretic core: CONSISTENT.
+Propositions 8.1 and 8.2: VALID.
+Proposition 8.3: VALID with the convention that an empty conjunction is the full candidate space, i.e. G = Omega_D intersect the empty intersection.
+
+Specification as a complete system: UNDER-SPECIFIED.
+G_DS6(D) is not uniquely determined by the tuple D in Definition 1.1.
+
+Canonical acceptance: NO.
+Continuation as temporary research: YES, after revision 072-R1.
+
+Critical defects:
+K-1: D does not determine Adm_D. No explicit relation is specified between M_e, Q_p, L and the family (Adm_i).
+K-2: package-level coherence and selector-level admissibility are mixed. Q_p = M_p is independent of g, yet Section 5.2 places it inside Adm_comp(g).
+Substantial defects:
+K-3: A1-A3 are not typed for distinct carriers X_v.
+K-4: Boolean admissibility is not generally compatible with constructive apartness without a decidability requirement or a declared classical metatheory.
+K-5: negative apartness literals have no defined semantics in D.
+K-6: transfer claims involving Records 066-068 omit hypotheses; CASE 5 is inaccurate.
+
+======================================================================
+1. DS-6.1
+======================================================================
+
+M_e subseteq X_s(e) x X_t(e) is a correct relational definition. The distinction between relations and functions is adequate. M_e is the graph of a total function exactly when every source fiber has cardinality one. Empty, singleton and multivalued fibers are correctly allowed.
+
+CASE 1 is incomplete because "required edge" is not represented in D. Counterexample:
+V={u,v}; X_u=X_v={0}; E={e:u->v}; M_e=empty.
+If e is required, G is empty. If e is not required, G={(0,0)}. The listed D data are otherwise identical.
+
+M_e^op is a converse relation, not an inverse function. For M subseteq X x Y:
+M^op o M = id_X iff M is total and distinct x have disjoint fibers.
+M o M^op = id_Y iff M is surjective and single-valued.
+Both equalities together characterize the graph of a bijection.
+The path language does not currently permit reverse traversal unless converse edges are explicitly added.
+
+Relational path composition and associativity are valid. Identity and concatenation laws are omitted but follow:
+M_id(t) o M_p = M_p = M_p o M_id(s)
+M_(p·q) = M_q o M_p.
+
+Proposition 8.1 is valid in the forward direction. Its converse is false because existential path witnesses can differ from the values of a fixed global selector. See CE-7 below.
+
+======================================================================
+2. DS-6.2
+======================================================================
+
+Without independently specified Q_p, defining M_p by relational composition is not a substantive coherence restriction. Associativity is a property of relational composition itself.
+
+The meaning of Q_p comparisons must be selected explicitly:
+M_p subseteq Q_p: every compositional endpoint pair is allowed by the direct relation.
+Q_p subseteq M_p: every direct endpoint pair has a compositional factorization.
+Q_p = M_p: both conditions.
+
+Equality can be too strong if Q_p is an additional narrowing relation. Example:
+X={0,1}; M_p=X x X; Q_p={(0,0)}.
+The equality fails, although selectors with both endpoints 0 satisfy the direct and edge constraints.
+
+K-2: two incompatible interpretations are present.
+Alpha: Q_p comparison is a package-level property Coh(D), independent of g.
+Beta: endpoint membership (g(start(p)),g(end(p))) in Q_p is a selector constraint.
+The latter is not defined in Record 072.
+
+Separating example:
+V={a,b,c}; all X={0,1}; e:a->b, f:b->c; M_e=M_f=X x X; p=(e,f); Q_p={(0,0)}; comparison Q_p subseteq M_p.
+The edge constraints admit 8 selectors.
+Under alpha, the comparison holds and all 8 remain.
+Under beta, g(a)=g(c)=0, leaving 2 selectors.
+
+If beta is selected, endpoint membership in Q_p is redundant when Q_p=M_p or M_p contains M_p, assuming all path edges are satisfied, by Proposition 8.1. A restrictive Q_p subseteq M_p or independent Q_p can add a genuine selector constraint.
+
+Other omissions:
+- the comparison convention is said to be part of realization data but is absent from D;
+- Q_p is presented as a family over all P although text permits only some paths;
+- parallel paths with common endpoints are not required to agree; diagram commutativity is not expressed.
+
+======================================================================
+3. SELECTOR SPACE AND INFINITE PRODUCTS
+======================================================================
+
+Omega_D = PRODUCT_{v in V} X_v is a correct definition. For finite V and nonempty X_v, Omega_D is nonempty in ZF. For arbitrary infinite V, nonemptiness of every such product requires an appropriate choice principle; finite carriers alone do not remove this issue in ZF.
+
+Additional compactness result T1 (ZFC):
+Assume V arbitrary, each X_v finite and nonempty, and every Adm_i depends on finitely many coordinates. Then G is nonempty iff every finite subfamily of admissibility constraints is jointly satisfiable. This follows from compactness/Tychonoff applied to the finite discrete coordinate spaces.
+
+Additional uniqueness result T2 under the same assumptions:
+G={g*} iff g* belongs to G and for every v there is a finite subfamily I_v of constraints whose every solution fixes coordinate v to g*(v). This follows by compactness applied to the closed sets excluding g*(v).
+
+The finite-carrier and finite-scope hypotheses matter. Counterexamples:
+- V={r} union N, X_r=N, X_n={0}, Adm_n(g): g(r)>n. Every finite subfamily is satisfiable but the full family is not.
+- V=N, X_n={0,1}, Adm_n(g): g(n)=0, plus Adm_*(g): exists m with g(m)=1. Every finite subfamily is satisfiable but the full family is not.
+
+======================================================================
+4. ADMISSIBILITY
+======================================================================
+
+Definitions of Adm_i and Adm_D are correct once the family is supplied, but the family is not determined by D (K-1).
+A, L and M_e do not automatically enter Adm_D. If I_Adm is empty, G=Omega_D regardless of M_e, Q_p and L, unless edge constraints are separately declared mandatory.
+
+Underdetermination claim U:
+For any H subseteq Omega_D, a single predicate 1_H produces G=H if edge relations are not mandatory by definition; if they are mandatory, any H subseteq Sat(E) can be produced. Thus the abstract predicate schema alone imposes no substantive restriction and can even encode uniqueness by Adm(g) iff g=g*.
+
+Circularity is not expressly excluded. Every Adm_i should be defined from declared primitive realization data, not from G_DS6(D), Adm_D or entities defined in terms of them.
+
+Record 072 lacks a formal definition of constraint scope. Suggested definition:
+C depends only on S iff for all g,h in Omega_D, g|S=h|S implies C(g)=C(h).
+
+For finite V and full product Omega_D, if C depends on S and T then it depends on S intersect T, so it has a least support. This can fail for a restricted candidate set Omega and for infinite V.
+
+"Optional" constraints must not silently enter a conjunction that includes every declared Adm_i. I_Adm should contain exactly constraints assigned required status. A1-A3 and bounded treewidth are realization/graph properties, not selector predicates.
+
+======================================================================
+5. APARTNESS
+======================================================================
+
+An arbitrary relation #_S on a typed product has no apartness meaning merely by its name. Positive literals are meaningful once typed. Negative literals need an explicit relation N_S and a declared interpretation, e.g. N_S disjoint from #_S or N_S equal to its complement.
+
+K-3: A1-A3 are only directly meaningful on a common carrier with a single binary relation, or after an explicit heterogeneous family formulation. One possible heterogeneous version is:
+A1: not (x #_vv x)
+A2: x #_uv y implies y #_vu x
+A3: x #_uv y implies, for every w and z in X_w, x #_uw z or z #_wv y.
+The project must choose a formulation; this audit does not select it.
+
+Indistinguishability ~ is not defined until "witness" semantics are specified. If ~ is defined as not-apartness on one common carrier, A1 gives reflexivity, A2 symmetry, and A2+A3 transitivity. The classical converse from transitivity to A3 requires the stated assumptions; intuitionistically it does not follow.
+
+If A1 holds and U is nonempty, # is not reflexive and cannot be an equivalence relation. Remove U/# as a quotient notation; use U/~ only when ~ is established as an equivalence relation.
+
+K-4: Boolean Adm_i requires a declared classical metatheory, decidability of the relevant predicates, or a Prop-valued constructive formulation.
+
+Apartness may constrain selectors without defining a transport function. However, the universal wording in CASE 6 is too strong: on U={0,1}, # is inequality, and x#y determines y=1-x. Qualify the claim as "in general".
+
+Keep distinct: x#y, x!=y, not(x~y), g!=h, and u!=v. From A1, x#y implies x!=y; the converse requires tightness. Selector identity uses equality, not ~. Uniqueness modulo ~ requires invariance of all constraints under ~.
+
+Theorem AP (as stated by auditor): under classical logic, a common carrier U, A1-A3, nonempty V and G, and only positive/negative apartness literals between selector coordinates, |G|=1 iff |U|=1. The proof uses the symmetry action on equivalence classes. This is an auxiliary theorem, not a registered project theorem.
+
+======================================================================
+6. G_DS6, EXISTENCE AND UNIQUENESS
+======================================================================
+
+G_DS6(D) = {g in Omega_D : Adm_D(g)} is a valid set definition once Adm_D is fixed. The defect is the missing determination of Adm_D.
+
+Proposition 8.3 is valid with the relative empty-intersection convention:
+G = Omega_D intersect INTERSECTION_i [Adm_i].
+
+Additional sufficient existence theorem F:
+If V is finite and the undirected multigraph is a forest without loops, parallel edges or opposing duplicate edges, each edge relation is total and surjective, and there are no other constraints, then G is nonempty. For a tree oriented outward from a root, totality alone suffices. Cycles can invalidate these guarantees.
+
+Unique solutions need not arise from singleton carriers or functional relations. Example U1:
+V={a,b}; X_a=X_b={0,1}; three parallel relations:
+M1={(0,0),(0,1),(1,0)}
+M2={(0,1),(1,0),(1,1)}
+M3={(0,0),(1,0),(1,1)}
+Each relation is total, surjective and nonfunctional. Their intersection is {(1,0)}, so the unique selector is (1,0).
+
+Symmetry obstruction SYM:
+If coordinatewise bijections sigma preserve Adm_D, then sigma maps G to itself. If some such sigma moves every selector, G cannot be a singleton.
+
+No general structural criterion for |G|=1 is supplied in 072. The general existence and uniqueness problems remain open.
+
+======================================================================
+7. FINITE COUNTEREXAMPLES
+======================================================================
+
+Unless stated otherwise, all carriers are {0,1}, I={(0,0),(1,1)}, N={(0,1),(1,0)}, and edge relations are mandatory.
+
+CE-1: compositional coherence without a global selector.
+One vertex v, loop e with M_e=N. For p=(e,e), M_p=I and Q_p=I, so Q_p=M_p. But no x satisfies (x,x) in N, hence G is empty. M_e is total and surjective.
+
+CE-2: multiple selectors despite local compatibility.
+Two vertices u,v, one edge with M_e=I. G={(0,0),(1,1)}.
+
+CE-3: apartness without uniqueness.
+Two vertices, #=N, positive literal g(u)#g(v). G={(0,1),(1,0)}.
+
+CE-4: cycle without unique realization.
+Three-cycle with identity relations on every edge. G={000,111}.
+
+CE-5: locally supported conditions without a global solution.
+Odd triangle with N on all three edges. Every value has support at each neighbor, but G is empty.
+
+CE-6: binary projections lose a ternary constraint.
+Three Boolean variables with g1 XOR g2 XOR g3=0. The ternary relation has 4 solutions; every pairwise projection is full, so the binary projection CSP has 8 solutions.
+
+CE-7: path elimination preserves endpoint reachability but can lose solution count and selector information.
+V={a,b,c}; e:a->b, f:b->c;
+M_e={(0,0),(0,1)}, M_f={(0,0),(1,0)}.
+M_p={(0,0)}.
+The endpoint-only model has one solution, while the full selector model has (0,0,0) and (0,1,0), hence two.
+Existential elimination does not preserve the number of full selectors.
+A fixed intermediate selector can also fail an edge even when its endpoint pair belongs to M_p.
+
+CE-8: G is underdetermined when edge requiredness or the interpretation of Q_p is omitted; see sections 1 and 2.
+
+Finite models CE-1 to CE-7, U1, the cited Record 066 example and independence examples for A1-A3 were reportedly exhaustively enumerated. The reverse CE-7 example, CE-8 and infinite examples were checked manually. Theorem AP was reportedly tested on 7,346 random finite nonempty models; Lemma S on all 256 predicates over {0,1}^3. Computation does not replace proof.
+
+======================================================================
+8. TRANSFER AUDIT: RECORDS 066-071
+======================================================================
+
+Claim B: exact finite CSP bridge.
+Assume V finite, each X_v finite and nonempty, and Adm_D uniquely defined. Set enc=id from Omega_D to PRODUCT X_v. E1 and E2 hold automatically; R0=Omega_D; for each H_i=[Adm_i], take its least support S_i and relation R_i=projection of H_i to S_i. Then the resulting CSP solution set is exactly G. Since Omega_D is finite, there are at most 2^|Omega_D| distinct predicates H_i, so a finite equivalent subfamily exists, even if I_Adm is infinite.
+
+Caveats:
+- Existence of a finite equivalent subfamily is classical and not necessarily effective; it does not provide a computable finite certificate.
+- Scopes may equal all of V, making the encoding exact but computationally unhelpful.
+- An always-false package constraint must be retained as a nullary empty relation.
+- R0 in Records 069/070 represents enc(Omega_D), not Adm_D.
+
+Record 066:
+Theorem 066-A is valid for its own model. Transfer requires finite nonempty V, finite domains, one binary relation per undirected pair, a connected binary graph, and all residual constraints. Record 072 does not guarantee all these.
+Normalization lemma N can preserve the solution set by intersecting parallel/opposed relations, converting loops to unary constraints, and joining disconnected components by full relations. This normalization must be declared.
+
+Record 067:
+Theorem 067-A is valid for its model and is a sufficient, not necessary, uniqueness criterion. Its hypotheses depend on the chosen representation, including root domain singleton and singleton reached fibers along a selected tree, plus checking all constraints. Equivalence of solution sets does not preserve these representation-dependent hypotheses. It is not a general criterion for arbitrary D.
+
+Record 068:
+Theorem 068-A is valid under its finite CSP, tree-decomposition and unique-owner-bag assumptions. A one-bag decomposition always exists, so application is general but not necessarily computationally useful without bounded width.
+
+Record 069:
+Theorem 069-A is valid under E1-E4. With enc=id, the representation conditions are immediate for finite V and finite carriers.
+
+Record 070:
+Theorem 070-A is valid under A-E. Terminology issue: Omega is the candidate selector set, not the admissible selector set. Its claim that examples establish independence of E2-E5 is unsupported for E2 because no E2 independence example is supplied.
+
+Record 071:
+Documentary source-recovery audit, not a mathematical result. It was not rechecked against the entire repository in this audit. Record 072 does not recover a canonical historical source and correctly states this.
+
+Record 072 inaccuracies:
+CASE 5 incorrectly says Records 066-070 provide exact finite criteria. Record 067 is sufficient, while 069/070 are representation bridges. Exact counting criteria are supplied by 066 and 068 in their own settings.
+Record 067 does not count solutions; it certifies uniqueness under its hypotheses.
+
+======================================================================
+9. REQUIRED REVISION ITEMS
+======================================================================
+
+C1: Add explicit A=(Adm_i) to D and rules deriving constraints from M_e, Q_p and L.
+C2: Define all E as mandatory or add E_req subseteq E.
+C3: Separate package coherence Coh(D) from selector predicates Adm_i(g); decide separately whether Q_p endpoint membership constrains g and whether incoherent D is invalid or yields G=empty.
+C4: Add P_Q subseteq P and a comparison map kappa:P_Q->{=, subseteq, superset}.
+C5: Put exactly required constraints in I_Adm; optional constraints enter only after explicit status change.
+C6: Exclude circular definitions of Adm_i.
+C7: Define coordinate scope/support for constraints.
+C8: Define an explicit relation N_S and semantics for negative literals.
+C9: Type A1-A3 either on one common carrier or as a typed heterogeneous family.
+C10: Declare classical metatheory, decidability, or Prop-valued constructive admissibility.
+C11: Remove U/# unless an equivalence relation is proved; define witness semantics for ~.
+C12: Correct Proposition 8.3 using Omega_D intersect the intersection.
+C13: Add proof of the finite CSP bridge (Claim B) and its caveats.
+C14: Correct CASE 5 and transfer assumptions for 066-068; distinguish exact from sufficient criteria and publish representation normalization.
+C15: Qualify CASE 6 with "in general".
+C16: Use one consistent L notation and clarify tagged/disjoint carrier union.
+
+======================================================================
+10. CLASSIFICATION
+======================================================================
+
+Correct definitions: relational edge definitions, converse, composition, selector product, selector identity, admissibility predicates once supplied, G definition once Adm_D is fixed, typed apartness relation as a bare relation.
+
+Incomplete definitions: D as a complete realization package, path comparison data, required edges, admissibility registry, negative apartness, A1-A3 over heterogeneous carriers, indistinguishability witness semantics.
+
+Proved in 072: Propositions 8.1, 8.2, and 8.3 with the empty-intersection correction.
+
+Valid in their own models: 066-A, 066-B, 067-A, 068-A, 069-A, 070-A.
+
+Additional results asserted by this audit under their stated hypotheses: T1, T2, F, SYM, S, AP, U, N and B. These are not entered into the Theorem Registry.
+
+Unsupported or inaccurate: completeness of 072 as a system; E2 independence claim in 070; CASE 5 ascribing exact criteria to all 066-070; universal CASE 6; U/# under A1 and nonempty U.
+
+Not established: general nonemptiness or uniqueness of G; any property of canonical DS-6; E1-E5 for a canonical source.
+
+Open items from 072 remain, with additions:
+N1: choose alpha or beta semantics for Q_p.
+N2: decide whether parallel paths must commute.
+N3: decide whether M_e and Adm_i must be invariant under ~.
+T1/T2 partially address OPEN-11; compactness requires finite carriers and finite scopes.
+The least-support lemma addresses finite V but does not ensure support is a proper subset of V.
+
+======================================================================
+11. RECOMMENDATION
+======================================================================
+
+Do not promote Record 072 to canonical status.
+
+Continue temporary research only after:
+- C1-C5 before using 066-068;
+- C8-C11 before using apartness;
+- all remaining corrections before the next audit.
+
+After C1-C5, the scheme can define G uniquely and provide an exact finite CSP bridge when V and all X_v are finite. This does not prove existence, uniqueness or correspondence with canonical DS-6.
+
+Recommended next mathematical step: fix one concrete realization D=(V,X_v,E,M_e, complete constraint registry), then test package coherence, nonemptiness and solution count.
+
+FROZEN_CORE: UNCHANGED
+MASTER_VOLUMES: UNCHANGED
+THEOREM_REGISTRY: UNCHANGED
+ARCHITECTURE: UNCHANGED
+RECORD 072 STATUS: PROPOSED, NOT CANONICAL
+
+END OF RECORD 073
