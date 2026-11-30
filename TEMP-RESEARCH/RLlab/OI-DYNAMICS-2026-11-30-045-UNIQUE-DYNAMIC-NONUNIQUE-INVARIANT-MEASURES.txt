@@ -1,0 +1,244 @@
+OMEGA-ISOP
+PHASE 4 -> PHASE 5 / DYNAMICS AND PERSISTENCE
+UNIQUE SELECTED KERNEL DOES NOT IMPLY UNIQUE INVARIANT MEASURE
+
+ID: OI-DYNAMICS-2026-11-30-045-UNIQUE-DYNAMIC-NONUNIQUE-INVARIANT-MEASURES
+DATE: 2026-11-30
+BRANCH: temp/91-6C-research-workspace
+PATH: TEMP-RESEARCH/RLlab/
+STATUS: FINITE COUNTEREXAMPLE + OPERATOR CONTRACTION RESULT
+CANONICAL STATUS: NO CHANGE
+FROZEN CORE: UNCHANGED
+
+======================================================================
+0. RESULT
+======================================================================
+
+Use the finite stochastic relational semantics of record 042:
+Markov kernels whose successor distributions for each R-pair
+admit an R-supported coupling, with maximum Shannon entropy
+as the selection principle.
+
+There exists a finite relational structure for which:
+- the maximum-entropy admissible Markov kernel is unique;
+- that unique kernel has more than one invariant probability measure.
+
+Therefore:
+
+UNIQUE DYNAMIC SELECTION
+DOES NOT IMPLY
+UNIQUE INVARIANT MEASURE.
+
+This separates a Phase 4 selection result from a Phase 5
+persistence/invariance result.
+
+======================================================================
+1. FINITE RELATIONAL MODEL
+======================================================================
+
+Let:
+X={0,1,2,3}.
+
+Let the binary relation be:
+R={(0,1),(2,3)}.
+
+Let P be a Markov kernel satisfying the R-supported coupling
+condition of record 042.
+
+For the R-pair (0,1), any coupling supported on R has the form:
+
+gamma_(0,1)(0,1)=p,
+gamma_(0,1)(2,3)=1-p,
+
+for some p in [0,1].
+
+Its marginals force:
+
+P(0,0)=p,
+P(0,2)=1-p,
+
+P(1,1)=p,
+P(1,3)=1-p,
+
+with all other entries in rows 0 and 1 equal to zero.
+
+For the R-pair (2,3), any coupling supported on R has the form:
+
+gamma_(2,3)(0,1)=q,
+gamma_(2,3)(2,3)=1-q,
+
+for some q in [0,1].
+
+Its marginals force:
+
+P(2,0)=q,
+P(2,2)=1-q,
+
+P(3,1)=q,
+P(3,3)=1-q,
+
+with all other entries in rows 2 and 3 equal to zero.
+
+Thus the entire admissible set is parameterized by:
+
+(p,q) in [0,1] x [0,1].
+
+======================================================================
+2. UNIQUE MAXIMUM-ENTROPY KERNEL
+======================================================================
+
+Let:
+h(t)=-t log(t)-(1-t)log(1-t),
+with 0 log 0 = 0.
+
+The total row entropy is:
+
+H(P)=2h(p)+2h(q).
+
+The binary entropy h(t) is strictly concave and uniquely
+maximized at t=1/2.
+
+Therefore the unique maximum occurs at:
+
+p=1/2,
+q=1/2.
+
+The unique selected kernel is:
+
+P* =
+row 0: (1/2, 0,   1/2, 0)
+row 1: (0,   1/2, 0,   1/2)
+row 2: (1/2, 0,   1/2, 0)
+row 3: (0,   1/2, 0,   1/2)
+
+There is exactly one maximum-entropy admissible dynamic.
+
+======================================================================
+3. MULTIPLE INVARIANT MEASURES
+======================================================================
+
+The Markov chain P* has two disjoint closed communicating
+classes:
+
+C1={0,2},
+C2={1,3}.
+
+Within C1, states 0 and 2 transition to each other with
+probability 1/2 and remain in the class.
+
+Within C2, states 1 and 3 transition to each other with
+probability 1/2 and remain in the class.
+
+Define:
+
+pi1=(1/2,0,1/2,0),
+pi2=(0,1/2,0,1/2).
+
+Direct calculation gives:
+
+pi1 P* = pi1,
+pi2 P* = pi2.
+
+Therefore, for every lambda in [0,1]:
+
+pi_lambda=lambda*pi1+(1-lambda)*pi2
+
+satisfies:
+
+pi_lambda P* = pi_lambda.
+
+There are infinitely many invariant probability measures.
+
+Hence the selected kernel is unique but its invariant
+probability measure is not.
+
+======================================================================
+4. MARKOV OPERATOR CONTRACTION
+======================================================================
+
+For a finite Markov kernel P define the Markov operator:
+
+(K_P f)(x)=SUM over y in X of P(x,y)f(y).
+
+Let pi be any invariant probability measure:
+
+pi P = pi.
+
+For any real-valued function f on X, Jensen's inequality gives:
+
+|(K_P f)(x)|^2
+<= SUM over y in X of P(x,y)|f(y)|^2.
+
+Multiply by pi(x) and sum over x:
+
+SUM_x pi(x)|(K_P f)(x)|^2
+<=
+SUM_y [SUM_x pi(x)P(x,y)] |f(y)|^2.
+
+Using invariance:
+
+SUM_x pi(x)P(x,y)=pi(y).
+
+Therefore:
+
+||K_P f||_(L2(pi)) <= ||f||_(L2(pi)).
+
+Thus every invariant probability measure supplies an L2(pi)
+contraction structure for the selected Markov operator.
+
+In the example, this contraction statement holds separately
+for every pi_lambda, even though the invariant measure is
+not unique.
+
+======================================================================
+5. MATHEMATICAL CONSEQUENCES
+======================================================================
+
+1. A unique selected evolution law does not determine a unique
+   stationary or invariant state.
+
+2. Dynamic selection and invariant-measure selection are
+   different mathematical problems.
+
+3. A unique Markov kernel can contain several closed
+   communicating classes.
+
+4. Invariant-measure uniqueness requires additional conditions,
+   such as a single closed communicating class in the finite
+   Markov setting. Irreducibility is a sufficient condition,
+   but not a necessary one for uniqueness in all finite chains.
+
+5. The existence of an invariant measure does not imply
+   convergence from every initial distribution.
+
+6. The maximum-entropy principle selects the transition law,
+   not a unique initial condition or stationary population.
+
+======================================================================
+6. SCOPE
+======================================================================
+
+The result is restricted to:
+- finite X;
+- the R-supported coupling semantics of record 042;
+- maximum Shannon entropy selection;
+- finite Markov kernels.
+
+It is not a canonical OMEGA-ISOP theorem.
+It does not establish a physical persistence law.
+It does not prove that entropy maximization is the correct
+physical selection principle.
+
+======================================================================
+7. GOVERNANCE
+======================================================================
+
+FROZEN CORE: UNCHANGED.
+MASTER VOLUMES: UNCHANGED.
+NEW AXIOMS: NONE.
+NEW CANONICAL DEFINITIONS: NONE.
+THEOREM REGISTRY: UNCHANGED.
+RL REGISTRATION: NOT PERFORMED.
+PHYSICAL CLAIM: NONE.
+
+END OF UNIQUE-DYNAMIC / MULTIPLE-INVARIANTS RESULT
