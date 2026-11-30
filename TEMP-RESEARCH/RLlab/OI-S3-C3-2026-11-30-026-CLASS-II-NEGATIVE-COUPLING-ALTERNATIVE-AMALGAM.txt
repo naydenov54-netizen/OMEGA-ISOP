@@ -1,0 +1,337 @@
+OMEGA-ISOP
+S3-C3 / CLASS II RESULT
+TRANSITIVITY + NEGATIVE APARTNESS COUPLING
+
+ID: OI-S3-C3-2026-11-30-026-CLASS-II-NEGATIVE-COUPLING-ALTERNATIVE-AMALGAM
+DATE: 2026-11-30
+BRANCH: temp/91-6C-research-workspace
+PATH: TEMP-RESEARCH/RLlab/
+STATUS: DOMAIN-RELATIVE CLASS II THEOREM
+CANONICAL S3-C3 STATUS: NOT ESTABLISHED
+FROZEN CORE: UNCHANGED
+
+======================================================================
+0. RESULT
+======================================================================
+
+For the precisely specified class K below:
+
+1. The free relational amalgam fails for at least one admissible span.
+2. Every admissible induced span has an alternative strong amalgam
+   satisfying all constraints.
+
+Therefore the class is CLASS II — ALTERNATIVE-AMALGAM ADMITTING.
+
+The result is universal over all admissible spans in K. It is not
+merely a finite successful example.
+
+======================================================================
+1. EXACT CLASS K
+======================================================================
+
+Signature:
+- binary apartness relation #;
+- binary relation R.
+
+Every structure satisfies:
+
+A1: NOT(x#x).
+A2: x#y IFF y#x.
+A3: x#y -> (x#z OR z#y), for every z.
+
+Classical Boolean convention:
+
+x~y IFF NOT(x#y).
+
+Relation constraints:
+
+T_R:
+R(x,y) AND R(y,z) -> R(x,z).
+
+C_R:
+R(x,y) -> NOT(x#y).
+Equivalently:
+R(x,y) -> x~y.
+
+I_R (coordinatewise quotient invariance):
+x~x' AND y~y'
+->
+(R(x,y) IFF R(x',y')).
+
+Embeddings are injective and preserve and reflect both # and R.
+Spans are induced embeddings:
+
+A <- C -> B.
+
+The common substructure is induced for both relations.
+
+======================================================================
+2. STRUCTURAL LEMMA: R IS A UNION OF EQUIVALENCE-CLASS SQUARES
+======================================================================
+
+In every structure in K:
+
+If R(x,y), then C_R gives x~y.
+
+By I_R, for every x'~x and y'~y:
+
+R(x,y) IFF R(x',y').
+
+Since x~y, the equivalence classes of x and y coincide.
+Therefore, if R holds for one pair in a ~-class, it holds for
+every ordered pair of elements in that same class.
+
+Conversely, R cannot hold between distinct ~-classes, by C_R.
+
+Thus each ~-class has exactly one of two states:
+- R is false on the entire square of that class;
+- R is true on the entire square of that class.
+
+On the quotient S/~, the relation is therefore a set of diagonal
+loops, one loop for each R-active equivalence class.
+
+This lemma uses both C_R and I_R. Neither is silently omitted.
+
+======================================================================
+3. ALTERNATIVE STRONG AMALGAM FOR EVERY ADMISSIBLE SPAN
+======================================================================
+
+Take any induced span A <- C -> B in K.
+
+Step 1: Construct the P2.3 apartness strong amalgam.
+
+Let:
+Q_A = A/~_A,
+Q_B = B/~_B,
+Q_C = C/~_C.
+
+The induced apartness embeddings induce injective quotient maps.
+Form their set pushout:
+
+Q = Q_A COPRODUCT_(Q_C) Q_B.
+
+Independently form the carrier set pushout:
+
+S_P = A COPRODUCT_C B.
+
+Let:
+pi_P:S_P->Q
+
+be the canonical quotient-label map from P2.3, and define:
+
+x#P y IFF pi_P(x) != pi_P(y).
+
+By the independently audited P2.3 result:
+- P satisfies A1-A3;
+- both component maps preserve and reflect apartness;
+- the intersection of component images is exactly the image of C.
+
+Step 2: Mark the active quotient classes.
+
+Define L_A subset Q_A by:
+
+q in L_A
+IFF
+there exist a,a' in A with
+[a]=[a']=q AND R_A(a,a').
+
+Define L_B analogously.
+
+By Section 2, this is equivalent to saying that R holds
+throughout the square of q.
+
+The quotient images of Q_A and Q_B intersect exactly in Q_C.
+On this common part, L_A and L_B agree because:
+- the embeddings of C are induced for R;
+- I_R makes the R-state constant on each quotient class.
+
+Therefore the following subset of Q is well-defined:
+
+L = image(L_A) UNION image(L_B).
+
+Step 3: Define the quotient-level relation.
+
+Set:
+
+R_Q(q,q') IFF (q=q' AND q in L).
+
+Thus R_Q consists only of loops at active quotient classes.
+
+Step 4: Pull the relation back to the P2.3 carrier.
+
+Define:
+
+R_P(x,y) IFF R_Q(pi_P(x),pi_P(y)).
+
+We verify all constraints and embeddings.
+
+======================================================================
+4. VERIFICATION OF THE ALTERNATIVE AMALGAM
+======================================================================
+
+4.1 Transitivity
+
+R_Q contains only diagonal loops.
+If R_Q(q1,q2) and R_Q(q2,q3), then q1=q2=q3 and that
+class is active. Hence R_Q(q1,q3).
+
+So R_Q is transitive. Its pullback R_P is transitive.
+
+4.2 Negative apartness coupling
+
+If R_P(x,y), then pi_P(x)=pi_P(y).
+By the P2.3 definition of apartness:
+
+NOT(x#P y).
+
+Therefore C_R holds.
+
+4.3 Quotient invariance
+
+If x~P x' and y~P y', then:
+pi_P(x)=pi_P(x'),
+pi_P(y)=pi_P(y').
+
+The definition of R_P depends only on these quotient labels.
+Therefore:
+
+R_P(x,y) IFF R_P(x',y').
+
+So I_R holds.
+
+4.4 Preservation and reflection on A
+
+For a,a' in A, their images have quotient labels
+j_A([a]) and j_A([a']).
+
+If R_A(a,a'), then C_R gives [a]=[a'] and the class is in L_A.
+Thus R_P(i_A(a),i_A(a')).
+
+Conversely, suppose R_P(i_A(a),i_A(a')).
+Then [a]=[a'] and this quotient class is active in L.
+If its activity comes from A, I_R gives R_A(a,a').
+If its activity comes only from B, the quotient class must lie in
+the common quotient image Q_C. Since C is induced and I_R holds,
+activity on the B-side implies activity on C and hence on A.
+Again I_R gives R_A(a,a').
+
+Therefore:
+
+R_A(a,a') IFF R_P(i_A(a),i_A(a')).
+
+The proof for B is identical.
+
+4.5 Strong intersection
+
+The carrier remains the P2.3 set pushout.
+No new carrier identifications are introduced.
+
+Thus:
+
+image(A) INTERSECTION image(B) = image(C).
+
+The alternative amalgam is strong.
+
+Conclusion:
+Every admissible span in K has an alternative strong amalgam
+satisfying A1-A3, T_R, C_R and I_R.
+
+======================================================================
+5. FREE AMALGAM FAILS FOR A CONCRETE SPAN
+======================================================================
+
+Let C={u}, with R_C={(u,u)} and no apartness pairs.
+
+Let A={a,u}, with:
+- no apartness pairs;
+- R_A = A x A (the full binary relation).
+
+Let B={u,c}, with:
+- no apartness pairs;
+- R_B = B x B.
+
+All three structures belong to K:
+- A1-A3 hold;
+- R is transitive;
+- C_R holds because # is empty;
+- I_R holds because every element is ~-equivalent and R is
+  uniformly true on the entire carrier square.
+
+The inclusions of C are induced.
+
+The free relational amalgam on the set-pushout carrier has:
+
+R(a,u),
+R(u,c),
+
+but does not add the mixed pair R(a,c).
+
+Therefore it fails T_R.
+
+This proves that the specified free relational construction is
+not constraint-preserving for every admissible span.
+
+======================================================================
+6. CLASSIFICATION
+======================================================================
+
+CLASS I:
+False for the free relational amalgam, by Section 5.
+
+CLASS II:
+True. Section 3-4 constructs an alternative strong amalgam for
+every admissible induced span in K.
+
+CLASS III:
+False for this class, because every admissible span has an
+alternative strong amalgam.
+
+Formal quantifier statement:
+
+EXISTS admissible span:
+free amalgam fails T_R.
+
+AND
+
+FOR ALL admissible induced spans A <- C -> B in K:
+EXISTS a strong amalgam P_alt in K.
+
+Therefore:
+CLASS II — ALTERNATIVE-AMALGAM ADMITTING.
+
+======================================================================
+7. SCOPE AND DEPENDENCIES
+======================================================================
+
+This result requires all of:
+- A1-A3 and classical Boolean logic;
+- T_R;
+- C_R;
+- I_R;
+- induced embeddings for both # and R.
+
+It does not establish Class II if I_R is absent.
+Without quotient invariance, the relation need not be constant on
+equivalence-class squares, and the construction above may fail
+to preserve or reflect R.
+
+It does not classify the full canonical S3-C3 class until the
+authoritative signature and the status of T_R, C_R and I_R are
+confirmed from the primary source.
+
+The result is compatible with the Class III obstruction 025:
+C_R and C_R* are different constraints and must not be conflated.
+
+======================================================================
+8. GOVERNANCE
+======================================================================
+
+FROZEN CORE: UNCHANGED.
+MASTER VOLUMES: UNCHANGED.
+NEW AXIOMS: NONE.
+NEW CANONICAL DEFINITIONS: NONE.
+THEOREM REGISTRY: UNCHANGED.
+RL REGISTRATION: NOT PERFORMED.
+CANONICAL S3-C3 CLASSIFICATION: NOT CLAIMED.
+
+END OF CLASS II RESULT
