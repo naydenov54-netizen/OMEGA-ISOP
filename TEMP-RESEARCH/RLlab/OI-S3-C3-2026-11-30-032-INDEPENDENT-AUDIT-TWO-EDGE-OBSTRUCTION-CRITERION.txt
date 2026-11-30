@@ -1,0 +1,143 @@
+OMEGA-ISOP
+S3-C3 / INDEPENDENT MATHEMATICAL AUDIT
+RECORD 031 — TWO-EDGE MINIMAL OBSTRUCTION CRITERION
+
+ID: OI-S3-C3-2026-11-30-032-INDEPENDENT-AUDIT-TWO-EDGE-OBSTRUCTION-CRITERION
+DATE: 2026-11-30
+BRANCH: temp/91-6C-research-workspace
+STATUS: INDEPENDENT PROOF AUDIT
+CANONICAL S3-C3 STATUS: NOT ESTABLISHED
+FROZEN CORE: UNCHANGED
+
+======================================================================
+0. AUDIT TARGET
+======================================================================
+
+Record 031 claims that every obstruction path from record 029
+compresses to a two-edge path through one common element, with
+opposite private endpoints whose quotient classes are identified
+through another common element.
+
+The audit checks:
+- compression of component excursions;
+- exclusion of same-side endpoints;
+- identification through a common quotient class;
+- converse;
+- minimal carrier-size bounds.
+
+======================================================================
+1. PATH COMPRESSION
+======================================================================
+
+VERDICT:
+PASS.
+
+A path from an A-private point to a B-private point must begin
+in A and end in B. Every switch of component occurs at an actual
+common carrier element in C.
+
+The final maximal B-segment begins at some c in C and ends at
+the B-private endpoint. By transitivity of R_B it compresses
+to one B-edge.
+
+Every earlier B-segment begins and ends in C. Transitivity of
+R_B compresses it to an R_B edge between common elements.
+Inducedness of C transfers that edge to R_C, and inducedness
+of A transfers it to R_A.
+
+After all such replacements, the prefix is an A-path.
+Transitivity of R_A compresses the prefix to one A-edge.
+
+Thus every opposite-private-endpoint obstruction path compresses
+to exactly the claimed two-edge form.
+
+======================================================================
+2. ENDPOINTS MUST BE PRIVATE AND ON OPPOSITE SIDES
+======================================================================
+
+VERDICT:
+PASS.
+
+If both endpoints lie in A, injectivity of Q_A->Q implies
+their quotient labels agree already in Q_A, hence they are
+~-equivalent in A. Compress every B excursion through C into
+an A-edge. The resulting A-path forces R_A between the endpoints,
+contradicting C_R*.
+
+The same applies to B.
+
+If one endpoint is in C, both endpoints belong to the same
+component, so the same argument applies.
+
+Therefore an obstruction path cannot have endpoints in the
+same component or one endpoint in C. Its endpoints must be
+private and lie on opposite sides.
+
+======================================================================
+3. COMMON CLASS WITNESS
+======================================================================
+
+VERDICT:
+PASS.
+
+The quotient images of Q_A and Q_B intersect exactly in Q_C.
+Thus equal labels for opposite-side endpoints yield a class
+represented by some d in C, giving the two component
+indistinguishability relations.
+
+No additional assumption is needed beyond the injective
+quotient pushout maps established by P2.3.
+
+======================================================================
+4. CONVERSE
+======================================================================
+
+VERDICT:
+PASS.
+
+Each stated two-edge pattern is a positive path in the free
+relation union. Its endpoints share the quotient label of d.
+It therefore violates the exact path condition of record 029,
+which rules out every ordinary amalgam.
+
+======================================================================
+5. MINIMALITY BOUNDS
+======================================================================
+
+VERDICT:
+PASS.
+
+C_R* gives a#f(c) from R_A(a,f(c)).
+Since a~f(d), c and d cannot be equivalent; otherwise
+transitivity of ~ would imply a~f(c), contradiction.
+
+Therefore C has at least two distinct quotient classes and
+at least two elements. Each side additionally contains one
+private endpoint, giving |A|>=3 and |B|>=3 for finite carriers.
+
+The witness in record 025 attains these bounds.
+
+The phrase "minimal" is valid for these carrier-size bounds and
+the two-edge path length. It is not a claim of uniqueness of the
+minimal obstruction up to isomorphism.
+
+======================================================================
+6. FINAL AUDIT
+======================================================================
+
+RECORD 031:
+PASS — necessary-and-sufficient two-edge obstruction criterion
+under the exact assumptions of record 029.
+
+MINIMAL CARRIER BOUNDS:
+PASS — |C|>=2, |A|>=3, |B|>=3 for finite obstruction spans.
+
+CANONICAL S3-C3 TRANSFER:
+OPEN.
+
+FROZEN CORE: UNCHANGED.
+MASTER VOLUMES: UNCHANGED.
+THEOREM REGISTRY: UNCHANGED.
+RL REGISTRATION: NOT PERFORMED.
+
+END OF INDEPENDENT AUDIT
