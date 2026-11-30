@@ -1,0 +1,226 @@
+OMEGA-ISOP
+PHASE 5 / PERSISTENCE
+FINITE MARKOV INVARIANCE AND CONVERGENCE — EXACT CRITERIA
+
+ID: OI-PERSISTENCE-2026-11-30-047-FINITE-MARKOV-INVARIANCE-AND-CONVERGENCE-CRITERIA
+DATE: 2026-11-30
+BRANCH: temp/91-6C-research-workspace
+PATH: TEMP-RESEARCH/RLlab/
+STATUS: FINITE-STATE NECESSARY-AND-SUFFICIENT THEOREMS
+CANONICAL STATUS: NO CHANGE
+FROZEN CORE: UNCHANGED
+
+======================================================================
+0. DOMAIN
+======================================================================
+
+Let X be a finite nonempty set and P a Markov kernel on X.
+
+Define the directed support graph G_P:
+x -> y iff P(x,y)>0.
+
+A communicating class is an equivalence class under mutual
+reachability in G_P.
+
+A communicating class C is closed iff:
+P(x,y)=0
+for every x in C and y outside C.
+
+A closed communicating class is a recurrent class in the
+finite-state setting.
+
+A probability distribution pi is invariant iff:
+pi P = pi.
+
+======================================================================
+1. EXISTENCE OF INVARIANT DISTRIBUTION
+======================================================================
+
+THEOREM 1:
+Every finite Markov kernel P has at least one invariant
+probability distribution.
+
+PROOF:
+Choose any initial probability distribution mu.
+
+Define the Cesaro averages:
+mu_n = (1/n) SUM_(k=0 to n-1) mu P^k.
+
+The probability simplex is compact, so some subsequence
+mu_(n_j) converges to a probability distribution pi.
+
+Now:
+mu_n P - mu_n
+= (mu P^n - mu)/n.
+
+The total variation norm of the numerator is at most 2,
+so:
+||mu_n P - mu_n|| -> 0.
+
+Passing to the convergent subsequence gives:
+pi P = pi.
+
+Therefore pi is invariant.
+
+======================================================================
+2. EXACT UNIQUENESS CRITERION
+======================================================================
+
+THEOREM 2:
+For a finite Markov kernel P:
+
+P has exactly one invariant probability distribution
+IFF
+its support graph has exactly one closed communicating class.
+
+More precisely:
+- each closed communicating class supports a unique invariant
+  probability distribution for the irreducible chain restricted
+  to that class;
+- every invariant probability distribution of P is a convex
+  combination of these class-supported invariant distributions;
+- transient states carry zero mass in every invariant distribution.
+
+Therefore the number of extreme invariant probability
+distributions equals the number of closed communicating classes.
+
+COROLLARY:
+Unique invariant distribution is not equivalent to irreducibility.
+A chain may have transient states and one closed aperiodic
+class while still having a unique invariant distribution.
+
+======================================================================
+3. EXACT CONVERGENCE CRITERION
+======================================================================
+
+THEOREM 3:
+For a finite Markov kernel P, the following are equivalent:
+
+A. For every initial distribution mu:
+   mu P^n converges to the same invariant distribution pi.
+
+B. The support graph has exactly one closed communicating
+   class, and that class is aperiodic.
+
+If there is more than one closed communicating class, the
+limiting distribution depends on the initial absorption
+probabilities and there is no unique invariant distribution.
+
+If there is exactly one closed communicating class but it is
+periodic, the invariant distribution is unique but P^n need
+not converge from every initial distribution.
+
+Thus:
+unique invariant distribution
+does not by itself imply
+convergence of the dynamics.
+
+======================================================================
+4. FINITE EXAMPLES SEPARATING THE CONDITIONS
+======================================================================
+
+4.1 Multiple closed classes
+
+P=identity on X={0,1}.
+
+Closed classes:
+{0}, {1}.
+
+Invariant distributions include:
+delta_0 and delta_1, and every convex combination.
+
+Invariant distribution is not unique.
+
+4.2 Unique invariant distribution but no convergence
+
+P =
+row 0: (0,1)
+row 1: (1,0).
+
+There is one closed communicating class {0,1}.
+Its period is 2.
+
+The unique invariant distribution is:
+pi=(1/2,1/2).
+
+But from delta_0:
+delta_0 P^n alternates between delta_0 and delta_1.
+Therefore convergence fails.
+
+4.3 Unique invariant distribution and convergence
+
+P =
+row 0: (1/2,1/2)
+row 1: (1/2,1/2).
+
+There is one closed communicating class {0,1}, and it is
+aperiodic because each state has a self-loop.
+
+The unique invariant distribution is:
+pi=(1/2,1/2).
+
+For every initial distribution mu:
+mu P = pi.
+
+Convergence occurs in one step.
+
+======================================================================
+5. CONNECTION TO RECORD 045
+======================================================================
+
+The maximum-entropy kernel in record 045 has two closed
+communicating classes:
+{0,2} and {1,3}.
+
+Therefore Theorem 2 predicts multiple invariant distributions,
+as explicitly calculated in record 045.
+
+This confirms that a unique selected Markov kernel in Phase 4
+does not automatically establish a unique persistent or
+stationary distribution in Phase 5.
+
+======================================================================
+6. CLAIM-CONTROL SEPARATIONS
+======================================================================
+
+Dynamic selection != invariant-measure uniqueness.
+
+Invariant-measure uniqueness != convergence.
+
+Convergence != robustness under perturbations.
+
+Invariant measure != operational persistence.
+
+A stationary distribution is a mathematical invariant object.
+It is not by itself evidence that a physical system persists,
+is robust, or maintains operational identity.
+
+======================================================================
+7. SCOPE
+======================================================================
+
+The results are exact for finite-state Markov kernels.
+
+They do not automatically extend to:
+- countably infinite state spaces;
+- general measurable state spaces;
+- continuous-time Markov processes;
+- deterministic non-Markovian dynamics;
+- perturbation robustness;
+- physical persistence.
+
+Those extensions require separate assumptions and proofs.
+
+======================================================================
+8. GOVERNANCE
+======================================================================
+
+FROZEN CORE: UNCHANGED.
+MASTER VOLUMES: UNCHANGED.
+NEW AXIOMS: NONE.
+NEW CANONICAL DEFINITIONS: NONE.
+THEOREM REGISTRY: UNCHANGED.
+RL REGISTRATION: NOT PERFORMED.
+PHYSICAL CLAIM: NONE.
+
+END OF FINITE MARKOV PERSISTENCE CRITERIA
