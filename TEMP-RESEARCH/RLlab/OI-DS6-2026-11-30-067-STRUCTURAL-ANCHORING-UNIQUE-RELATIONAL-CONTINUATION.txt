@@ -1,0 +1,468 @@
+OMEGA-ISOP — TEMPORARY RESEARCH RECORD 067
+DS-6.2-E: STRUCTURAL ANCHORING AND UNIQUE RELATIONAL CONTINUATION
+DATE: 2026-11-30
+WORKSTREAM: DS-6 Mathematical Development
+PREDECESSOR: Record 066 / DS-6.2-D
+EVIDENCE_CLASS: Conditional structural sufficient theorem
+STATUS: TEMPORARY RESEARCH — NOT CANONICAL
+CANONICAL_STATUS: UNCHANGED
+FROZEN_CORE: UNCHANGED
+NEW_AXIOMS: NONE
+NEW_CANONICAL_DEFINITIONS: NONE
+INDEPENDENT_EXTERNAL_AUDIT: NOT PERFORMED
+
+======================================================================
+0. PURPOSE AND CLAIM BOUNDARY
+======================================================================
+
+Record 066 gives an exact finite uniqueness criterion by counting
+root fibers after a spanning-tree decomposition and residual filtering.
+
+This record establishes a stronger-form sufficient criterion for
+uniqueness that does not enumerate the global solution set.
+
+The method uses:
+(1) local projection-based anchoring of one root value;
+(2) singleton compatible fibers along a rooted spanning tree;
+(3) direct verification of the one constructed assignment against
+    every remaining constraint.
+
+The theorem permits finite multivalued, partial, non-injective, and
+non-surjective relations. It does not require any full local domain
+to be a singleton, and it does not require any edge relation to be
+globally functional or bijective.
+
+IMPORTANT:
+This is a conditional theorem for the explicitly defined finite CSP
+semantics below. It is not yet a theorem of the full canonical
+OMEGA-ISOP DS-6 architecture. The exact identification of the
+candidate CSP solutions with G_DS6 must still be verified against
+the authoritative DS-6 signature and selector semantics.
+
+======================================================================
+1. FINITE RELATIONAL INSTANCE
+======================================================================
+
+Let V be a finite nonempty set of variables.
+
+For each v in V, let A_v be a finite nonempty domain.
+
+Let C_1,...,C_m be finite-arity constraints. Constraint C_j has
+scope S_j subseteq V and relation
+
+C_j subseteq PRODUCT_{v in S_j} A_v.
+
+Binary constraints are represented by oriented relations
+R_uv subseteq A_u x A_v. Their underlying constraint graph is
+assumed connected.
+
+Unary restrictions are included among the C_j. Higher-arity
+constraints are allowed without an arity-two restriction.
+
+A global solution is an assignment s in PRODUCT_v A_v satisfying
+
+s restricted to S_j belongs to C_j, for every j.
+
+Let Sol be the set of all global solutions.
+
+For each v and each constraint C_j with v in S_j, let
+pi_v(C_j) denote the coordinate projection of C_j onto A_v.
+
+Define the locally projected candidate domain:
+
+D_v = A_v INTERSECTION
+      INTERSECTION_{j: v in S_j} pi_v(C_j).
+
+If no constraint has v in its scope, define D_v=A_v.
+
+Every global solution necessarily satisfies s(v) in D_v.
+This is a necessary local filter only. It is not claimed to be
+globally complete or equivalent to arc consistency.
+
+======================================================================
+2. ROOT ANCHORING
+======================================================================
+
+Choose a root r in V.
+
+The projected root domain is D_r.
+
+ROOT ANCHOR CONDITION:
+
+D_r = {a*}
+
+for one value a* in A_r.
+
+This condition can be established using only the coordinate
+projections of constraints whose scopes contain r. It does not
+require enumerating global assignments.
+
+Interpretation:
+Every global solution, if one exists, must assign a* to the root.
+
+The condition is sufficient, not necessary. A unique global solution
+may exist even when D_r contains more than one value, because
+correlations among constraints may eliminate the other root values.
+
+======================================================================
+3. UNIQUE RELATIONAL CONTINUATION
+======================================================================
+
+Choose a spanning tree T of the connected binary constraint graph,
+rooted at r.
+
+For each tree edge from parent p to child v, write its oriented
+binary relation as R_pv subseteq A_p x A_v. If the stored orientation
+is reversed, use the converse relation; no inverse function is
+assumed.
+
+For a in D_p define the projected compatible fiber:
+
+F_pv(a) = {b in D_v : (a,b) belongs to R_pv}.
+
+Starting with a_r=a*, recursively define the values a_v along T.
+
+UNIQUE CONTINUATION CONDITION:
+
+For every tree edge p -> v, once a_p has been defined,
+
+F_pv(a_p) = {a_v}
+
+for exactly one value a_v.
+
+This condition is required only on the values reached by the
+recursive construction. It is NOT required for every a in A_p.
+
+In particular:
+- R_pv may be multivalued on unreachable parent values;
+- R_pv may be partial;
+- R_pv may be non-injective;
+- R_pv may be non-surjective;
+- no global bijection or global function is assumed.
+
+Because T is finite, the recursion defines one tuple
+
+s*(v)=a_v, for every v in V.
+
+======================================================================
+4. RESIDUAL COMPATIBILITY CONDITION
+======================================================================
+
+The constructed tuple s* must satisfy every constraint in the
+original instance:
+
+s* restricted to S_j belongs to C_j, for every j.
+
+This includes:
+- all non-tree binary constraints / chords;
+- all higher-arity constraints;
+- all explicit apartness constraints;
+- all other declared relational compatibility constraints.
+
+The residual condition is a direct check of one constructed tuple.
+It is not a search through all global assignments.
+
+No assumption is made that checking simple cycles separately is
+sufficient. Every declared constraint must be checked on its full
+scope.
+
+======================================================================
+5. THEOREM 067-A — STRUCTURAL UNIQUE-REALIZATION THEOREM
+======================================================================
+
+THEOREM.
+
+Under the finite relational setup of Section 1, suppose:
+
+(A) Root anchoring:
+    D_r = {a*}.
+
+(B) Unique relational continuation:
+    For every rooted tree edge p -> v, the compatible projected
+    fiber F_pv(a_p) is a singleton, defining a_v recursively.
+
+(C) Full residual compatibility:
+    The recursively constructed tuple s* satisfies every
+    constraint C_j, including non-tree and higher-arity constraints.
+
+Then:
+
+Sol = {s*}
+
+and therefore:
+
+|Sol| = 1.
+
+PROOF.
+
+Existence:
+By construction, s* assigns a value in D_v subseteq A_v to every
+variable. Condition (B) ensures that every tree-edge constraint is
+satisfied. Condition (C) ensures that every remaining constraint,
+and indeed every declared constraint, is satisfied. Therefore
+s* belongs to Sol.
+
+Uniqueness:
+Let s be any element of Sol.
+
+Since every global solution belongs coordinatewise to the projected
+candidate domains, s(r) belongs to D_r. By (A), D_r={a*}, so
+
+s(r)=a*=s*(r).
+
+Proceed by induction on the distance from r in the rooted tree.
+
+Assume s(p)=s*(p)=a_p for a parent p and let v be a child of p.
+Because s is a global solution, it satisfies the tree-edge relation
+and its coordinate s(v) belongs to D_v. Hence
+
+s(v) belongs to F_pv(a_p).
+
+By (B), F_pv(a_p)={a_v}. Therefore
+
+s(v)=a_v=s*(v).
+
+Induction over the finite tree gives s(v)=s*(v) for every v in V.
+Thus s=s*.
+
+We have shown both existence and uniqueness, so Sol={s*}. QED.
+
+======================================================================
+6. WHY THIS IS STRONGER THAN THE RECORD 066 COUNTING CRITERION
+======================================================================
+
+Record 066 proves uniqueness by the exact identity
+
+|Sol| = SUM_{a in A_r} N_T(a)
+
+and then characterizes when that sum equals one.
+
+Theorem 067-A instead constructs one assignment using:
+- unary coordinate projections of the declared constraints;
+- one singleton root candidate;
+- singleton compatible fibers only along one spanning tree;
+- one final verification against all constraints.
+
+It never enumerates the global solution set and never computes all
+root-fiber counts N_T(a).
+
+The theorem is structurally stronger in proof method and certificate
+form, but its hypotheses are more restrictive than the exact
+criterion in Record 066. It is a sufficient criterion, not an
+equivalent reformulation of all unique-solution instances.
+
+======================================================================
+7. NON-BIJECTIVE EXAMPLE
+======================================================================
+
+Let
+
+A_1=A_2=A_3={0,1,2}.
+
+Use the relations from Record 066:
+
+R_12 = {(0,0),(0,1),(1,1),(2,2)}.
+
+R_23 = {(0,0),(1,2),(2,2)}.
+
+R_31 = {(2,2)}.
+
+Take root r=1 and spanning tree edges 1->2 and 2->3.
+
+The projected root domain is
+
+D_1 = pi_1(R_31) = {2}.
+
+Thus the root is anchored at a_1=2.
+
+The first tree fiber is
+
+F_12(2) = {b in D_2 : (2,b) in R_12} = {2}.
+
+The second tree fiber is
+
+F_23(2) = {c in D_3 : (2,c) in R_23} = {2}.
+
+Therefore the unique tree-generated tuple is
+
+s*=(2,2,2).
+
+The residual chord constraint R_31 is satisfied because (2,2)
+belongs to R_31.
+
+Hence Theorem 067-A gives
+
+Sol = {(2,2,2)}.
+
+All three original domains have cardinality three. The relations
+are not globally bijective. R_12 is multivalued at parent value 0,
+but that value is unreachable from the anchored root.
+
+This example demonstrates that global bijectivity is unnecessary.
+
+======================================================================
+8. COUNTEREXAMPLES AND LIMITS OF THE HYPOTHESES
+======================================================================
+
+8.1 Root anchoring alone is insufficient.
+
+A root value may be fixed while one or more tree fibers contain
+multiple compatible values. Distinct branches can then yield
+multiple global assignments if the residual constraints permit them.
+
+8.2 Unique tree continuation without residual compatibility is
+insufficient.
+
+The recursively generated tuple may violate a non-tree edge or a
+higher-arity constraint. In that case the hypotheses do not establish
+existence. A different root or a different tree does not repair the
+proof automatically.
+
+8.3 Local projection consistency is not global consistency.
+
+The sets D_v are necessary coordinate projections. Their nonemptiness
+does not imply that a global assignment exists. The odd-cycle
+2-colouring counterexample from Record 066 remains valid.
+
+8.4 The conditions are not necessary.
+
+A unique global solution can occur even if a tree fiber contains
+several values before non-tree or higher-arity constraints are
+applied. Such residual constraints may eliminate all but one branch.
+Theorem 067-A deliberately does not cover every such case.
+
+8.5 Apartness alone does not imply the theorem.
+
+Apartness constraints may be included among the C_j. The theorem
+does not derive root anchoring or singleton continuation from A1-A3
+alone. Any such derivation requires additional, explicitly stated
+coupling hypotheses.
+
+======================================================================
+9. APARTNESS AND RELATIONAL INTEGRATION
+======================================================================
+
+If the declared instance includes Boolean apartness #, an explicit
+constraint involving x_u # x_v is included as a binary relation
+among the C_j.
+
+Under the frozen Boolean apartness framework, the axioms remain:
+
+A1: NOT(x # x).
+
+A2: x # y IFF y # x.
+
+A3: x # y -> (x # z OR z # y), for every z.
+
+Under the complete Boolean realization and classical logic:
+
+x ~ y IFF NOT(x # y).
+
+These axioms may constrain the candidate domains and compatible
+fibers through their explicitly declared relational instances.
+
+However, A1-A3 do not, by themselves, imply:
+- a unique root candidate;
+- singleton extension fibers;
+- existence of a globally compatible tuple.
+
+No such implication is claimed here.
+
+The theorem remains valid when apartness and other relations are
+included, provided every relevant constraint is included in the
+finite instance and Conditions (A)-(C) are independently verified.
+
+======================================================================
+10. COMPUTABLE STRUCTURAL CERTIFICATE
+======================================================================
+
+A certificate for Theorem 067-A consists of:
+
+1. The finite variable set V and all domains A_v.
+2. The complete constraint list, scopes, and relation tables or
+   exact symbolic definitions.
+3. The projected candidate domains D_v.
+4. The selected root r and proof that D_r={a*}.
+5. The rooted spanning tree T.
+6. For every tree edge p->v, the explicit fiber calculation
+   F_pv(a_p)={a_v}.
+7. The recursively generated tuple s*.
+8. A direct verification that s* satisfies every declared
+   constraint, including all chords and higher-arity constraints.
+
+The certificate is independently checkable without enumerating
+global solutions.
+
+For finite explicit relation tables, each projection and fiber
+can be checked by finite inspection of the relevant local relation.
+The certificate size is governed by the supplied local constraint
+representations; this theorem does not claim polynomial complexity
+for arbitrary succinctly encoded constraints.
+
+======================================================================
+11. RELATION TO THE TARGET G_DS6
+======================================================================
+
+The desired project-level conclusion is:
+
+G_DS6 = {g*}
+
+and therefore
+
+|G_DS6| = 1.
+
+Theorem 067-A yields this conclusion only if the project semantics
+establishes all of the following:
+
+(i) the global DS-6 selectors are exactly the solutions of the
+    finite relational instance defined here;
+
+(ii) every canonical DS-6 constraint is represented in the
+     constraint list, with its exact scope and semantics;
+
+(iii) the chosen root, projections, and tree fibers are derived
+      from those canonical constraints rather than from an
+      incomplete research abstraction;
+
+(iv) the constructed tuple corresponds to a valid DS-6 selector.
+
+Until these identifications are verified, the theorem proves
+|Sol|=1 for the stated finite relational model, not automatically
+|G_DS6|=1 for the full canonical theory.
+
+======================================================================
+12. STATUS AND GOVERNANCE
+======================================================================
+
+DS-6.2-A — exact abstract uniqueness criterion:
+ESTABLISHED in the finite candidate-selector setting.
+
+DS-6.2-B — structural sufficient conditions:
+EXTENDED by Theorem 067-A, conditional on root anchoring,
+unique continuation, and full residual compatibility.
+
+DS-6.2-C — counterexamples:
+RETAINED. Connectivity, local projection consistency, and arc
+consistency alone remain insufficient.
+
+DS-6.2-D — generalized non-bijective relations:
+EXACT FINITE CRITERION PROVED in Record 066.
+
+DS-6.2-E — structural anchoring and unique continuation:
+CONDITIONAL STRUCTURAL SUFFICIENT THEOREM PROVED for the finite
+relational semantics stated in this record.
+
+FULL CANONICAL DS-6 CLOSURE:
+OPEN pending exact signature/selector correspondence and independent
+audit.
+
+CANONICAL_STATUS: UNCHANGED.
+FROZEN_CORE: UNCHANGED.
+CANONICAL_DEFINITIONS: UNCHANGED.
+THEOREM_REGISTRY: UNCHANGED.
+NEW_AXIOMS: NONE.
+MASTER VOLUMES: UNCHANGED.
+EXTERNAL INDEPENDENT AUDIT: NOT PERFORMED.
+GITHUB RECORD: TEMPORARY RESEARCH ONLY.
+
+END OF RECORD 067
