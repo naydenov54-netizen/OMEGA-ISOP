@@ -1,0 +1,228 @@
+OMEGA-ISOP
+DYNAMIC SELECTION — CATEGORY-LEVEL UNIVERSAL SELECTOR
+RESEARCH RECORD: 066
+DATE: 2026-11-30
+BRANCH: temp/91-6C-research-workspace
+PATH: TEMP-RESEARCH/RLlab/
+STATUS: CONDITIONAL GENERAL MATHEMATICAL RESULT
+CANONICAL STATUS: RESEARCH ONLY
+FROZEN CORE: UNCHANGED
+MASTER VOLUMES: UNCHANGED
+THEOREM REGISTRY: UNCHANGED
+
+======================================================================
+1. PURPOSE AND SOURCE BOUNDARY
+======================================================================
+
+This record develops the general Dynamic Selection Problem from
+Volume II v1.4, Sections II, V.1-V.5, XIV.1 and XVI.
+
+Canonical conventions retained:
+
+  Phi : Real(R) -> M
+
+  A(R;Phi) subseteq Evol(X)
+
+A(R;Phi) is realization-dependent and may be empty, singleton,
+or contain multiple dynamics. The relational structure does not
+by itself select a unique dynamic law.
+
+No entropy, metric, optimization functional, probability law,
+or additional physical semantics is introduced as a canonical
+selection principle.
+
+The category of realizations and its morphisms below are
+research-level structures. Volume II does not yet canonically
+specify this category.
+
+======================================================================
+2. CATEGORY-LEVEL SETUP
+======================================================================
+
+Let C_R be a SMALL category of selected admissible realizations
+of R. Smallness (or an explicit universe convention) is required
+so that the collection of compatible families is a set.
+
+For each object r of C_R, let A(r) be its set of admissible
+dynamics, i.e. the relevant realization-specific A(R;Phi_r).
+
+For every morphism u:r->s, assume a specified transport map:
+
+  A(u): A(r) -> A(s)
+
+These maps must satisfy the functor laws:
+
+  A(id_r) = id_A(r)
+
+  A(v o u) = A(v) o A(u)
+
+Thus A is a covariant functor C_R -> Set.
+
+This functorial transport is an explicit research hypothesis.
+It is not automatic for arbitrary maps between state spaces.
+
+======================================================================
+3. DEFINITION: UNIVERSAL NATURAL DYNAMIC SELECTOR
+======================================================================
+
+A universal natural dynamic selector is a family (T_r), indexed
+by all objects r of C_R, such that:
+
+  T_r in A(r)
+
+and for every morphism u:r->s:
+
+  A(u)(T_r) = T_s.
+
+Define the set of compatible families:
+
+  S_R = {
+    (T_r) :
+    T_r in A(r) for every object r, and
+    A(u)(T_r)=T_s for every morphism u:r->s
+  }.
+
+In categorical notation:
+
+  S_R = lim A.
+
+======================================================================
+4. THEOREM DS-3: EXACT EXISTENCE AND UNIQUENESS CRITERION
+======================================================================
+
+THEOREM DS-3.
+
+Under the category and functor assumptions in Section 2:
+
+(a) A universal natural dynamic selector exists if and only if
+
+  S_R is nonempty.
+
+(b) The universal natural dynamic selector is unique if and only if
+
+  |S_R| = 1.
+
+PROOF.
+
+If a universal natural selector exists, its chosen dynamics form
+a family (T_r) satisfying T_r in A(r) and A(u)(T_r)=T_s for every
+morphism. Hence (T_r) is an element of S_R, so S_R is nonempty.
+
+Conversely, every element of S_R is, by definition, a family of
+admissible dynamics compatible with every morphism. It therefore
+defines a universal natural selector.
+
+The selector is unique precisely when there is exactly one such
+family, i.e. |S_R|=1. QED.
+
+STATUS:
+PROVED under the explicitly stated category, smallness, and
+functorial transport assumptions.
+
+INTERPRETATION:
+This is an exact compatibility criterion. It reformulates
+universality as the existence of a global section of the
+admissible-dynamics functor. It does not by itself prove that
+the limit is nonempty for the canonical OMEGA-ISOP domain.
+
+======================================================================
+5. COUNTEREXAMPLE: LOCAL NONEMPTY FIBERS DO NOT SUFFICE
+======================================================================
+
+Take a category with two objects r,s and two distinct parallel
+morphisms:
+
+  u:r->s
+  v:r->s
+
+Let:
+
+  A(r)={0}
+  A(s)={a,b}
+
+with:
+
+  A(u)(0)=a
+  A(v)(0)=b
+
+There are no nontrivial automorphisms in this category, and both
+local admissible sets are nonempty.
+
+A compatible family would require:
+
+  T_s=A(u)(T_r)=a
+
+and simultaneously:
+
+  T_s=A(v)(T_r)=b.
+
+Since a != b, no compatible family exists:
+
+  A(r) != empty
+  A(s) != empty
+  S_R = empty.
+
+Thus local existence, even with trivial local automorphism groups,
+does not imply a universal natural selector. Compatibility along
+all morphisms, including parallel morphisms, is necessary.
+
+This is an abstract categorical counterexample, not a canonical
+OMEGA-ISOP realization.
+
+======================================================================
+6. RELATION TO DS-1 AND DS-2
+======================================================================
+
+DS-1:
+For a single realization with automorphism group G, an
+automorphism-invariant selected dynamic must belong to the
+fixed-point subset A(r)^G.
+
+DS-2:
+For a groupoid of isomorphic realizations, a natural selector
+exists exactly when each isomorphism class has an admissible
+automorphism-fixed dynamic; uniqueness requires exactly one such
+fixed dynamic per isomorphism class.
+
+DS-3:
+For a general category of realizations, including noninvertible
+morphisms and parallel arrows, the exact condition is the
+nonemptiness of the global compatible-family set S_R=lim A.
+
+DS-3 is the broader formulation. DS-1 and DS-2 are special cases
+when the domain is restricted appropriately.
+
+======================================================================
+7. LIMITATIONS AND OPEN REQUIREMENTS
+======================================================================
+
+The following are NOT established by DS-3:
+
+1. A canonical category C_R for all OMEGA-ISOP realizations.
+2. Canonical morphisms between all admissible realizations.
+3. Existence of transport maps A(u) for every such morphism.
+4. Nonemptiness of lim A for the canonical domain.
+5. Uniqueness of lim A for the canonical domain.
+6. A selector independent of the chosen realization domain.
+7. A physical or causal interpretation of the selected dynamics.
+
+The next mathematical task is to derive or justify C_R and A(u)
+from the authoritative OMEGA-ISOP definitions, rather than
+postulating them. If this cannot be done from the current core,
+the exact missing structure must be identified without silently
+promoting a research choice into a canonical axiom.
+
+======================================================================
+8. GOVERNANCE AND REGISTRATION
+======================================================================
+
+Frozen Core: unchanged.
+Volume II: unchanged.
+M3.2: unchanged.
+Master volumes: unchanged.
+Canonical definitions: unchanged.
+Theorem registry: unchanged.
+RL / CE / CE-V status: unchanged.
+No physical claim is made.
+
+END OF RECORD 066
