@@ -1,0 +1,407 @@
+OMEGA-ISOP — TEMPORARY RESEARCH RECORD 066
+DS-6.2-D: GENERALIZED CYCLIC RIGIDITY FOR NON-BIJECTIVE RELATIONS
+DATE: 2026-11-30
+WORKSTREAM: DS-6 Mathematical Development
+EVIDENCE_CLASS: Exact finite relational criterion; conditional structural theorem
+STATUS: TEMPORARY RESEARCH — NOT CANONICAL
+CANONICAL_STATUS: UNCHANGED
+FROZEN_CORE: UNCHANGED
+NEW_AXIOMS: NONE
+NEW_CANONICAL_DEFINITIONS: NONE
+EXTERNAL_INDEPENDENT_AUDIT: NOT PERFORMED
+
+======================================================================
+0. PURPOSE AND SCOPE
+======================================================================
+
+This record extends the DS-6.2 investigation beyond bijective edge
+constraints. Local domains may be finite and multivalued. Binary
+extension relations may be partial, non-injective, non-surjective,
+and may have fibers of different cardinalities. Additional relational
+constraints, including explicitly specified apartness constraints,
+may have arbitrary finite scopes.
+
+The target is an exact criterion for exactly one global selector,
+without assuming any local domain is a singleton.
+
+This is a finite CSP / relational-structure result under the explicit
+semantics below. It is not asserted to be the canonical semantics of
+OMEGA-ISOP, because the complete canonical DS-6 signature and all
+coupling constraints have not been recovered in the inspected source
+material.
+
+======================================================================
+1. FINITE RELATIONAL SETUP
+======================================================================
+
+Let V be a finite nonempty set of variables / extension positions.
+
+For each v in V, let A_v be a finite nonempty domain.
+
+Let E be a set of binary constraint scopes. The underlying graph
+G=(V,E) is assumed connected.
+
+For each edge e={u,v}, choose an orientation (u,v) and a binary
+relation:
+
+R_uv subseteq A_u x A_v.
+
+No functionality or totality is assumed. In particular:
+- a value may have zero, one, or several R_uv-successors;
+- different values may have fibers of different sizes;
+- R_uv need not be injective or surjective;
+- reverse traversal uses the converse relation R_uv^op, not an
+  assumed inverse function.
+
+Let K_1,...,K_m be additional finite-arity constraints. Each K_j has
+a scope S_j subseteq V and is a relation:
+
+K_j subseteq PRODUCT_{v in S_j} A_v.
+
+These may encode further relational requirements, composition
+compatibility, apartness literals, or other declared constraints.
+
+Important apartness boundary:
+An apartness condition is included only in the form required by the
+declared model. For example, a required literal x_u # x_v is encoded
+by restricting the corresponding pair to the declared apartness
+relation. A condition involving non-apartness / equivalence must be
+encoded according to its own declared semantics. This record does
+not identify every relational edge with apartness and does not infer
+apartness from graph connectivity.
+
+A global assignment is a tuple s in PRODUCT_{v in V} A_v.
+
+It is a global solution iff:
+(1) (s(u),s(v)) belongs to R_uv for every oriented edge (u,v) in E;
+(2) s restricted to S_j belongs to K_j for every j.
+
+Let Sol denote the set of all such assignments. In the DS-6 notation,
+G_DS6 is identified with Sol only when the project-level selector
+semantics makes that identification valid.
+
+======================================================================
+2. SPANNING-TREE DECOMPOSITION
+======================================================================
+
+Choose a root r in V and a spanning tree T of G.
+
+Let E_T be the tree edges and E_C=E\E_T the chord / non-tree edges.
+
+Define the tree-compatible assignment relation:
+
+F_T = {s in PRODUCT_v A_v :
+       (s(u),s(v)) in R_uv for every tree edge (u,v) in E_T}.
+
+No uniqueness of extension along a tree edge is assumed. F_T may
+contain zero, one, or many assignments over a fixed root value.
+
+For each a in A_r define the root fiber:
+
+F_T(a) = {s in F_T : s(r)=a}.
+
+Define the residual filter B_T(s) to mean that:
+(a) every chord constraint is satisfied; and
+(b) every additional constraint K_j is satisfied.
+
+Then:
+
+Sol = {s in F_T : B_T(s)}.
+
+For each root value a define the residual count:
+
+N_T(a) = |{s in F_T(a) : B_T(s)}|.
+
+All these sets and counts are finite.
+
+======================================================================
+3. THEOREM 066-A — EXACT ROOT-FIBER UNIQUENESS CRITERION
+======================================================================
+
+THEOREM.
+
+Under the finite setup in Sections 1-2:
+
+|Sol| = SUM_{a in A_r} N_T(a).
+
+Consequently, exactly one global solution exists iff there is exactly
+one root value a* such that N_T(a*)=1, and N_T(a)=0 for every
+a != a*.
+
+Equivalently:
+
+|Sol|=1
+IFF
+EXISTS UNIQUE a* in A_r:
+    N_T(a*)=1
+    AND
+    FOR ALL a in A_r, a!=a*:
+        N_T(a)=0.
+
+PROOF.
+
+Every assignment s has exactly one root value s(r). Hence the sets
+F_T(a), for a in A_r, are pairwise disjoint and their union is F_T.
+
+Filtering each disjoint root fiber by the same residual condition
+B_T preserves disjointness and gives exactly the global solution set.
+Therefore Sol is the disjoint union, over a in A_r, of the sets
+counted by N_T(a).
+
+Taking cardinalities gives:
+
+|Sol| = SUM_a N_T(a).
+
+Since every N_T(a) is a nonnegative integer, this sum equals one
+exactly when one summand equals one and every other summand equals
+zero. QED.
+
+COMMENTS.
+
+1. This theorem does not require bijective, functional, or total
+   extension relations.
+2. It does not require any A_v to be a singleton.
+3. It distinguishes root-value uniqueness from uniqueness of the
+   entire tree extension. Both are required: one root value with two
+   tree extensions still gives at least two global solutions unless
+   residual constraints remove all but one.
+4. The criterion is independent of the chosen root and spanning
+   tree, although the individual counts N_T(a) depend on that choice.
+   The total |Sol| does not.
+
+======================================================================
+4. THEOREM 066-B — RELATIONAL JOIN / CYCLE-FILTER FORM
+======================================================================
+
+The same result can be written as a finite relational join.
+
+Let JOIN_T be the natural join of:
+- the unary domain relations A_v;
+- all binary relations R_uv on tree edges.
+
+Let FILTER_C be the conjunction of all chord relations and all
+additional constraints K_j.
+
+Then:
+
+Sol = JOIN_T INTERSECT FILTER_C.
+
+Therefore:
+
+|G_DS6|=1
+IFF
+the finite join JOIN_T, after applying FILTER_C, contains exactly
+one tuple.
+
+This form is exact for arbitrary finite-arity residual constraints.
+
+The phrase "cycle filter" refers to all constraints omitted from the
+chosen spanning tree, not only simple graph cycles. A higher-arity
+constraint whose scope is not contained in a tree edge is also part
+of the residual filter.
+
+The decomposition is a theorem about finite relational joins. It is
+not a claim that checking each simple cycle separately is sufficient
+when constraints have overlapping scopes or when assignments carry
+correlations across branches.
+
+======================================================================
+5. NON-BIJECTIVE EXAMPLE WITH UNIQUE GLOBAL SOLUTION
+======================================================================
+
+Let:
+
+A_1=A_2=A_3={0,1,2}.
+
+Define three binary relations:
+
+R_12 = {(0,0),(0,1),(1,1),(2,2)}.
+
+R_23 = {(0,0),(1,2),(2,2)}.
+
+R_31 = {(2,2)}.
+
+The global constraints are:
+(x_1,x_2) in R_12,
+(x_2,x_3) in R_23,
+(x_3,x_1) in R_31.
+
+Since R_31 requires x_3=2 and x_1=2, R_12 then forces x_2=2.
+R_23 accepts (2,2).
+
+Thus the unique global solution is:
+
+(x_1,x_2,x_3)=(2,2,2).
+
+Every local domain has cardinality three. The relations are not
+bijections; R_12 has a non-singleton fiber at 0, R_23 is not
+surjective onto all values in A_3, and R_31 is partial.
+
+This verifies that non-bijective, non-total relations can still
+produce exactly one global solution without singleton local domains.
+
+======================================================================
+6. COUNTEREXAMPLE — CONNECTIVITY AND ARC CONSISTENCY DO NOT SUFFICE
+======================================================================
+
+Let V={1,2,3}, A_1=A_2=A_3={0,1}, and impose inequality on all
+three edges of the triangle:
+
+R_12=R_23=R_31={(0,1),(1,0)}.
+
+The graph is connected. Every value at every variable has support
+in each neighboring domain, so the binary network is arc-consistent.
+
+Nevertheless, no assignment satisfies all three inequalities:
+a 2-coloring of an odd cycle is impossible.
+
+Therefore:
+
+connectedness + arc consistency
+does not imply global existence.
+
+In particular, local propagation cannot replace the exact global
+join / root-fiber count.
+
+This is consistent with the previously recorded DS-6.6
+arc-consistency limitation; it is not a replacement for that record.
+
+======================================================================
+7. APARTNESS INTEGRATION
+======================================================================
+
+Let # be the apartness relation supplied by the relevant declared
+model.
+
+An explicit positive apartness requirement between variables u,v
+can be represented by an additional constraint:
+
+K_# = {(a,b) in A_u x A_v : a # b}.
+
+An explicit negative / non-apartness requirement must be represented
+by its own declared relation, for example the complement of # only
+if the model's logic and domain make that complement appropriate.
+
+For multiple apartness literals, include each as a residual
+constraint K_j, or as an edge constraint if its scope is binary and
+the chosen graph includes it.
+
+Then Theorems 066-A and 066-B remain valid without modification:
+apartness constraints simply participate in B_T.
+
+No general uniqueness theorem follows from apartness alone.
+No equivalence between apartness propagation and functional
+transport is assumed.
+
+Structural sufficient conditions based only on the axioms A1-A3,
+without the complete DS-6 constraint signature and exact scopes,
+remain open.
+
+======================================================================
+8. COMPUTABLE FINITE CERTIFICATE
+======================================================================
+
+For a fixed finite instance, uniqueness can be certified by exact
+counting with saturation at 2.
+
+Define capped addition:
+a PLUS_2 b = MIN(2,a+b).
+
+Define capped multiplication:
+a TIMES_2 b = MIN(2,a*b).
+
+A dynamic-programming implementation may use these operations on a
+tree when all constraints are local to the tree edges. Residual chord
+or higher-arity constraints require retaining enough boundary
+assignment information; naive independent cycle checks are not
+generally sound.
+
+A simple exact certificate is:
+
+1. Fix and publish the variable order, root, and spanning tree.
+2. Enumerate or symbolically represent all tree-compatible tuples.
+3. Apply every non-tree and higher-arity constraint.
+4. Stop counting once two distinct global solutions are found.
+5. Report:
+   - ZERO: no global solution;
+   - ONE: exactly one global solution;
+   - MANY: at least two global solutions.
+
+The certificate must include the complete constraint list and
+domain declarations. A claim of uniqueness without these inputs is
+not independently reproducible.
+
+For larger instances, use a tree decomposition / variable
+elimination method and report its width and boundary-state encoding.
+Finite treewidth can make exact counting tractable for fixed width;
+it does not make arbitrary CSP instances tractable.
+
+======================================================================
+9. NECESSARY LIMITATIONS
+======================================================================
+
+1. Finiteness is essential to the finite counting statement as
+   presented. Infinite domains require separate compactness or
+   model-theoretic hypotheses.
+2. The result is exact but instance-relative. It does not yet give a
+   compact universal structural condition on A1-A3 alone.
+3. Connectedness is convenient for a single spanning tree. For a
+   disconnected constraint graph, each component needs a root; the
+   global solution set is a product of component solution sets
+   before any cross-component constraints are added.
+4. Pairwise cycle projections may lose correlations. The exact
+   criterion uses complete compatible assignments / relational joins.
+5. Arc consistency and ordinary local propagation are not complete
+   for general cyclic CSPs.
+6. This record does not prove a universal amalgamation theorem.
+7. It does not identify the research binary relation R with the
+   complete canonical S3-C3 signature.
+8. No physical interpretation or empirical claim is made.
+
+======================================================================
+10. DS-6.2 STATUS UPDATE
+======================================================================
+
+DS-6.2-A — exact abstract uniqueness criterion:
+ESTABLISHED in the finite candidate-selector setting.
+
+DS-6.2-B — structural sufficient conditions:
+PARTIALLY ESTABLISHED.
+The spanning-tree / residual-filter decomposition gives an exact
+finite relational criterion. A simpler criterion derived solely
+from graph connectivity, A1-A3, or apartness propagation remains
+OPEN.
+
+DS-6.2-C — counterexamples:
+ESTABLISHED for connectivity and arc consistency as insufficient.
+
+DS-6.2-D — generalized non-bijective relations:
+EXACT FINITE CRITERION PROVED (Theorems 066-A and 066-B).
+Universal structural reduction remains OPEN.
+
+DS-6.2 overall:
+NOT CLOSED for the full OMEGA-ISOP canonical domain.
+
+======================================================================
+11. GOVERNANCE AND AUDIT
+======================================================================
+
+CANONICAL_STATUS: UNCHANGED.
+FROZEN_CORE: UNCHANGED.
+CANONICAL_DEFINITIONS: UNCHANGED.
+THEOREM_REGISTRY: UNCHANGED.
+NEW_AXIOMS: NONE.
+MASTER VOLUMES: UNCHANGED.
+GITHUB RECORD: TEMPORARY RESEARCH ONLY.
+EXTERNAL INDEPENDENT AUDIT: NOT PERFORMED.
+
+This record documents a mathematical result under explicit finite
+research semantics. It must not be promoted to the Frozen Core or
+represented as a completed canonical DS-6 theorem without:
+(a) recovery of the authoritative DS-6 definitions and constraint
+    signature;
+(b) verification that the candidate selector set is exactly the
+    intended G_DS6;
+(c) independent audit of the proof and examples.
+
+END OF RECORD 066
