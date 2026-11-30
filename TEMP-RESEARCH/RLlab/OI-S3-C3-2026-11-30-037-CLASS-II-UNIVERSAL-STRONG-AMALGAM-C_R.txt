@@ -1,0 +1,332 @@
+OMEGA-ISOP
+S3-C3 / CLASS II THEOREM
+UNIVERSAL STRONG AMALGAM UNDER NEGATIVE APARTNESS COUPLING
+
+ID: OI-S3-C3-2026-11-30-037-CLASS-II-UNIVERSAL-STRONG-AMALGAM-C_R
+DATE: 2026-11-30
+BRANCH: temp/91-6C-research-workspace
+PATH: TEMP-RESEARCH/RLlab/
+STATUS: UNIVERSAL ALTERNATIVE STRONG-AMALGAM THEOREM
+CANONICAL S3-C3 STATUS: NOT ESTABLISHED
+FROZEN CORE: UNCHANGED
+
+======================================================================
+0. MAIN RESULT
+======================================================================
+
+Let K_C be the class of structures (X,#,R) satisfying:
+
+A1: NOT(x#x).
+A2: x#y IFF y#x.
+A3: x#y -> (x#z OR z#y), for every z.
+Classical Boolean logic:
+x~y IFF NOT(x#y).
+
+T_R:
+R(x,y) AND R(y,z) -> R(x,z).
+
+C_R:
+R(x,y) -> NOT(x#y).
+Equivalently:
+R(x,y) -> x~y.
+
+Embeddings are injective and preserve and reflect both # and R.
+Spans A <- C -> B are induced for both relations.
+
+THEOREM:
+Every admissible induced span in K_C has an alternative
+strong amalgam.
+
+Construction:
+1. Form the P2.3 set-pushout carrier S0.
+2. Equip it with P2.3 apartness:
+   x#P y IFF pi0(x)!=pi0(y).
+3. Let R0 be the free relational union R_A UNION R_B on S0.
+4. Define R_P as the positive transitive closure R0^+.
+
+Then:
+- P satisfies A1-A3;
+- P satisfies T_R;
+- P satisfies C_R;
+- both component embeddings preserve and reflect # and R;
+- the component images intersect exactly in C.
+
+Moreover, the free relational union itself fails T_R for some
+admissible spans.
+
+Therefore, relative to the free relational union as the specified
+canonical construction, K_C is CLASS II:
+the canonical free construction fails somewhere, but an
+alternative admissible strong amalgam exists for every span.
+
+No quotient-invariance axiom I_R is required.
+
+======================================================================
+1. P2.3 APARTNESS CARRIER
+======================================================================
+
+For an induced apartness span A <- C -> B, form:
+
+Q_A = A/~_A,
+Q_B = B/~_B,
+Q_C = C/~_C.
+
+Let:
+Q = Q_A COPRODUCT_(Q_C) Q_B.
+
+Form the set pushout:
+S0 = A COPRODUCT_C B.
+
+Let:
+pi0:S0->Q
+
+be the canonical quotient-label map.
+
+Define:
+
+x#P y IFF pi0(x) != pi0(y).
+
+By P2.3:
+- A1-A3 hold in P;
+- component apartness is preserved and reflected;
+- image(A) INTERSECTION image(B) = image(C).
+
+======================================================================
+2. DEFINE THE RELATION BY TRANSITIVE CLOSURE
+======================================================================
+
+Let:
+
+R0 = R_A UNION R_B
+
+on S0, with agreement on C because the span is induced.
+
+Let:
+
+R_P = R0^+,
+
+where R0^+ is the positive transitive closure: (x,y) belongs
+to R0^+ iff there is a finite directed R0-path of length at
+least one from x to y.
+
+By definition, R_P is transitive. Therefore T_R holds.
+
+======================================================================
+3. PROOF OF C_R WITHOUT QUOTIENT INVARIANCE
+======================================================================
+
+Take any edge R0(x,y).
+
+It belongs to one component relation.
+
+If it belongs to R_A, then C_R in A gives:
+NOT(x#_A y),
+hence x~_A y,
+so pi0(x)=pi0(y).
+
+The same holds for an edge from R_B.
+
+Therefore every R0 edge preserves the quotient-pushout label.
+
+For any finite positive R0-path:
+
+x=x0 -> x1 -> ... -> xn=y,
+
+each edge gives:
+pi0(x_i)=pi0(x_(i+1)).
+
+By equality transitivity:
+pi0(x)=pi0(y).
+
+Hence every R_P pair satisfies:
+pi0(x)=pi0(y).
+
+By the P2.3 definition of apartness:
+NOT(x#P y).
+
+Therefore:
+
+R_P(x,y) -> NOT(x#P y).
+
+So C_R holds.
+
+No coordinatewise quotient invariance I_R was used.
+
+======================================================================
+4. PRESERVATION AND REFLECTION OF R ON EACH COMPONENT
+======================================================================
+
+We prove:
+
+R_P restricted to A x A equals R_A.
+
+The inclusion R_A subseteq R_P is immediate.
+
+For the reverse inclusion, take a finite positive R0-path:
+
+x=x0 -> x1 -> ... -> xn=y,
+
+where x,y belong to A.
+
+The path can move between A and B only at elements of C,
+because S0 is the set pushout identifying the two components
+exactly on C.
+
+Every maximal segment of the path lying in B and having
+endpoints in A therefore has both endpoints in C.
+
+For any such B-segment from c1 to c2:
+
+c1 -> ... -> c2,
+
+transitivity of R_B gives R_B(c1,c2).
+
+Since C is induced in B:
+R_C(c1,c2).
+
+Since C is induced in A:
+R_A(c1,c2).
+
+Replace the B-segment by the corresponding A-edge.
+
+After finitely many replacements, the path becomes an
+R_A-path from x to y.
+
+By transitivity of R_A:
+R_A(x,y).
+
+Thus R_P adds no new R-pairs inside A.
+
+The same argument with A and B interchanged proves:
+
+R_P restricted to B x B equals R_B.
+
+Therefore both component embeddings preserve and reflect R.
+
+======================================================================
+5. STRONG INTERSECTION
+======================================================================
+
+The carrier remains the set pushout S0.
+
+No additional points or identifications are introduced.
+
+Therefore:
+
+image(A) INTERSECTION image(B) = image(C).
+
+The amalgam is strong.
+
+======================================================================
+6. FREE RELATIONAL UNION FAILS: CLASS II WITNESS
+======================================================================
+
+Let C={u}.
+
+Let A={a,u}, with:
+- no apartness pairs;
+- R_A = A x A.
+
+Let B={u,b}, with:
+- no apartness pairs;
+- R_B = B x B.
+
+The common substructure C has R_C={(u,u)} and no apartness pairs.
+
+Both A and B satisfy A1-A3, T_R and C_R.
+The inclusions of C are induced.
+
+The free relational union on the set-pushout carrier contains:
+R(a,u),
+R(u,b),
+
+but does not contain the mixed pair R(a,b).
+
+Therefore it is not transitive.
+
+The transitive-closure alternative adds R(a,b) and, by the
+construction above, yields a strong amalgam satisfying all
+constraints.
+
+Thus the free construction fails for this span, but the
+alternative strong amalgam exists.
+
+======================================================================
+7. CLASSIFICATION
+======================================================================
+
+For K_C={A1-A3,T_R,C_R} with induced embeddings:
+
+CLASS I:
+FALSE for the free relational union, by Section 6.
+
+CLASS II:
+TRUE. Theorem Sections 1-5 construct an alternative strong
+amalgam for every admissible induced span.
+
+CLASS III:
+FALSE. No admissible span lacks an amalgam in this class.
+
+Formal quantifiers:
+
+EXISTS an admissible span for which the free relational union
+fails T_R.
+
+AND
+
+FOR ALL admissible induced spans A <- C -> B in K_C,
+EXISTS a strong amalgam P in K_C.
+
+Therefore:
+CLASS II — UNIVERSAL ALTERNATIVE STRONG AMALGAMATION.
+
+======================================================================
+8. RELATION TO RECORD 026
+======================================================================
+
+Record 026 proves Class II for the narrower class:
+{A1-A3,T_R,C_R,I_R}.
+
+The present theorem removes I_R entirely.
+It therefore strictly strengthens the earlier existence result.
+
+The earlier quotient-loop construction remains valid under I_R,
+but it is not needed. The transitive-closure construction works
+because C_R forces every R-edge to remain within a single
+P2.3 quotient class, and transitive closure preserves that fact.
+
+======================================================================
+9. SCOPE LIMITS
+======================================================================
+
+The theorem assumes:
+- a binary relation R;
+- transitivity T_R;
+- negative apartness coupling C_R;
+- A1-A3 under classical Boolean logic;
+- induced embeddings for both # and R;
+- an induced common substructure C.
+
+It does not establish:
+- a result for positive coupling C_R*;
+- a result for arbitrary additional constraints;
+- quotient descent of R to S/~;
+- a canonical S3-C3 theorem without primary-source confirmation.
+
+The binary relation R and T_R/C_R remain research-level notation
+until their canonical status is confirmed by an authoritative
+primary S3-C3 source.
+
+======================================================================
+10. GOVERNANCE
+======================================================================
+
+FROZEN CORE: UNCHANGED.
+MASTER VOLUMES: UNCHANGED.
+NEW AXIOMS: NONE.
+NEW CANONICAL DEFINITIONS: NONE.
+THEOREM REGISTRY: UNCHANGED.
+RL REGISTRATION: NOT PERFORMED.
+CANONICAL S3-C3 CLASSIFICATION: NOT CLAIMED.
+
+END OF CLASS II THEOREM
