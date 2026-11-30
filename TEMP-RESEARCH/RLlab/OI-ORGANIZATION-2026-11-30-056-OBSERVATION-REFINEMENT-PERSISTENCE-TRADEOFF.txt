@@ -1,0 +1,172 @@
+OMEGA-ISOP
+PHASE 6 / ORGANIZATION
+OBSERVATION REFINEMENT — DISTINGUISHABILITY/PERSISTENCE TRADE-OFF
+
+ID: OI-ORGANIZATION-2026-11-30-056-OBSERVATION-REFINEMENT-PERSISTENCE-TRADEOFF
+DATE: 2026-11-30
+BRANCH: temp/91-6C-research-workspace
+PATH: TEMP-RESEARCH/RLlab/
+STATUS: NECESSARY MONOTONICITY THEOREM IN A FINITE OPERATIONAL MODEL
+CANONICAL STATUS: NO CHANGE
+FROZEN CORE: UNCHANGED
+
+======================================================================
+0. DOMAIN AND DEFINITIONS
+======================================================================
+
+Let X be finite with |X|>=2.
+Let P be a Markov kernel on X.
+Let h:X->Y be a finite-valued operational response map.
+
+For y in h(X), define the response fiber:
+F_y={x in X | h(x)=y}.
+
+For horizon N>=1, define:
+
+Pers_N(h,P)=
+min over x in X
+Pr_x(X_1,...,X_N all belong to F_(h(x))).
+
+Define normalized distinguishability:
+
+D(h)=(|h(X)|-1)/(|X|-1).
+
+Let h':X->Y' be a refinement of h iff there exists a map
+f:Y'->Y such that:
+
+h=f composed with h'.
+
+Equivalently, every h'-fiber is contained in an h-fiber.
+
+======================================================================
+1. REFINEMENT MONOTONICITY THEOREM
+======================================================================
+
+THEOREM:
+If h' refines h, then:
+
+D(h') >= D(h),
+
+AND
+
+Pers_N(h',P) <= Pers_N(h,P).
+
+Thus observation refinement cannot decrease distinguishability,
+but cannot increase persistence of the finer response classes.
+
+PROOF OF DISTINGUISHABILITY:
+Since h=f∘h', every value in h(X) is the image under f of
+at least one value in h'(X). Hence:
+|h'(X)| >= |h(X)|.
+The normalization denominator is the same, so:
+D(h')>=D(h).
+
+PROOF OF PERSISTENCE:
+Fix x in X.
+
+Because h' refines h:
+F'_(h'(x)) subseteq F_(h(x)).
+
+The event:
+X_1,...,X_N all belong to F'_(h'(x))
+is therefore a subset of the event:
+X_1,...,X_N all belong to F_(h(x)).
+
+Hence:
+s_N(x,F'_(h'(x))) <= s_N(x,F_(h(x))).
+
+This holds for every x.
+Taking the minimum over x gives:
+Pers_N(h',P)<=Pers_N(h,P).
+
+======================================================================
+2. STRICTNESS IS NOT GUARANTEED
+======================================================================
+
+The inequalities may be equalities.
+
+Example:
+If P is the identity kernel, every response fiber is preserved
+forever. Thus:
+Pers_N(h,P)=Pers_N(h',P)=1
+for every refinement h' of h.
+
+Distinguishability may still increase under refinement.
+
+Therefore the theorem gives monotonicity, not a strict
+trade-off in every model.
+
+======================================================================
+3. TWO-STATE EXTREMAL EXAMPLE
+======================================================================
+
+Let X={0,1} and P be the deterministic swap.
+
+Let h be constant:
+h(0)=h(1).
+
+Then:
+D(h)=0,
+Pers_1(h,P)=1.
+
+Let h' be injective:
+h'(0) != h'(1).
+
+Then h' refines h, and:
+D(h')=1,
+Pers_1(h',P)=0.
+
+This attains both directions of the refinement inequalities.
+
+======================================================================
+4. CONSEQUENCE FOR ORGANIZATION PROFILES
+======================================================================
+
+For the profile:
+V_N(h,P)=(Pers_N(h,P),D(h)),
+
+refinement moves the profile weakly toward:
+- higher distinguishability;
+- lower or equal persistence.
+
+Thus a more discriminating operational language can fragment
+an identity class and reduce its persistence under the same
+dynamics.
+
+Neither coordinate dominates the other in general.
+
+This supports a Pareto profile rather than a unique scalar
+organization score unless an additional trade-off principle
+is declared.
+
+======================================================================
+5. SCOPE
+======================================================================
+
+The result assumes:
+- finite X;
+- finite response maps;
+- exact response fibers;
+- fixed Markov kernel P;
+- finite horizon N.
+
+It does not cover approximate equivalence relations defined
+by a tolerance unless those relations are replaced by a
+well-defined partition.
+
+It does not establish a universal organization metric or
+a physical emergence law.
+
+======================================================================
+6. GOVERNANCE
+======================================================================
+
+FROZEN CORE: UNCHANGED.
+MASTER VOLUMES: UNCHANGED.
+NEW AXIOMS: NONE.
+NEW CANONICAL DEFINITIONS: NONE.
+THEOREM REGISTRY: UNCHANGED.
+RL REGISTRATION: NOT PERFORMED.
+PHYSICAL CLAIM: NONE.
+
+END OF OBSERVATION REFINEMENT THEOREM
