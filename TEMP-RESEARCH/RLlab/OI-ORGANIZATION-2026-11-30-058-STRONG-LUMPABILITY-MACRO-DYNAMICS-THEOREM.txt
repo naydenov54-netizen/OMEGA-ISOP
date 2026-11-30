@@ -1,0 +1,240 @@
+OMEGA-ISOP
+PHASE 6 / ORGANIZATION
+STRONG LUMPABILITY — EXACT MACRO-DYNAMICS EXISTENCE CRITERION
+
+ID: OI-ORGANIZATION-2026-11-30-058-STRONG-LUMPABILITY-MACRO-DYNAMICS-THEOREM
+DATE: 2026-11-30
+BRANCH: temp/91-6C-research-workspace
+PATH: TEMP-RESEARCH/RLlab/
+STATUS: NECESSARY-AND-SUFFICIENT FINITE MACRO-DYNAMICS THEOREM
+CANONICAL STATUS: NO CHANGE
+FROZEN CORE: UNCHANGED
+
+======================================================================
+0. DOMAIN
+======================================================================
+
+Let X be a finite microstate space and P a Markov kernel on X.
+
+Let X_bar be a finite macrostate space and:
+xi:X->X_bar
+be a surjective coarse-graining map.
+
+For each macrostate a in X_bar, define its fiber:
+
+X_a={x in X | xi(x)=a}.
+
+A macro Markov kernel P_bar on X_bar is an exact dynamical
+coarse-graining of P through xi iff:
+
+SUM over y in X_b of P(x,y) = P_bar(a,b)
+
+for every a,b in X_bar and every x in X_a.
+
+This requires the macro transition probabilities to depend
+only on the macrostate, not on the hidden microstate.
+
+======================================================================
+1. STRONG LUMPABILITY CRITERION
+======================================================================
+
+THEOREM:
+A macro Markov kernel P_bar satisfying the exact coarse-graining
+identity exists iff:
+
+FOR ALL a,b in X_bar,
+FOR ALL x,x' in X_a:
+
+SUM over y in X_b of P(x,y)
+=
+SUM over y in X_b of P(x',y).
+
+This condition is strong lumpability of P with respect to
+the partition induced by xi.
+
+When it holds, P_bar is unique and is given by:
+
+P_bar(a,b)=SUM over y in X_b of P(x,y),
+
+for any x in X_a.
+
+PROOF OF NECESSITY:
+If P_bar exists, the coarse-graining identity holds for both
+x and x' in the same fiber X_a. Therefore their transition
+probabilities into X_b are equal.
+
+PROOF OF SUFFICIENCY:
+Assume the equality condition.
+
+For each a,b, choose any x in X_a and define:
+
+P_bar(a,b)=SUM over y in X_b of P(x,y).
+
+The equality condition makes this definition independent of
+the chosen representative x.
+
+Nonnegativity is immediate.
+
+For each a:
+SUM over b in X_bar P_bar(a,b)
+=
+SUM over b SUM over y in X_b P(x,y)
+=
+SUM over y in X P(x,y)
+=1.
+
+Thus P_bar is a Markov kernel and satisfies the exact
+coarse-graining identity.
+
+Uniqueness follows because every entry P_bar(a,b) is forced
+by the micro-kernel and any representative x in X_a.
+
+======================================================================
+2. MARKOV PROPERTY OF THE COARSE-GRAINED PROCESS
+======================================================================
+
+If strong lumpability holds, then for every initial
+distribution on X, the macrostate process:
+
+Y_t=xi(X_t)
+
+is a Markov chain with transition kernel P_bar.
+
+For any current microstate x in X_a:
+
+Pr(Y_(t+1)=b | X_t=x)
+=
+SUM over y in X_b P(x,y)
+=
+P_bar(a,b).
+
+The right-hand side depends only on the current macrostate a.
+Therefore conditioning on the full micro-history adds no
+further information about the next macrostate transition.
+
+This establishes an autonomous macro-level Markov dynamics.
+
+======================================================================
+3. FAILURE WHEN STRONG LUMPABILITY DOES NOT HOLD
+======================================================================
+
+Let:
+X={0,1,2},
+X_bar={A,B},
+xi(0)=A,
+xi(1)=A,
+xi(2)=B.
+
+Define P by:
+P(0,2)=1,
+P(1,1)=1,
+P(2,2)=1,
+
+with all other entries zero.
+
+For x=0 in A:
+Pr(next macrostate=B | X_t=0)=1.
+
+For x=1 in A:
+Pr(next macrostate=B | X_t=1)=0.
+
+The strong-lumpability condition fails.
+
+Therefore no single macro transition probability P_bar(A,B)
+can represent both microstates.
+
+The macro evolution is not autonomous under this coarse-graining.
+Its next-step behavior depends on the hidden microstate.
+
+======================================================================
+4. CONSEQUENCE FOR HIERARCHICAL ORGANIZATION
+======================================================================
+
+Strong lumpability provides an exact criterion for one
+important part of hierarchical organization:
+
+A selected coarse-graining supports a closed macro-level
+Markov description iff the micro-dynamics is strongly lumpable
+with respect to its fibers.
+
+When the criterion holds:
+- the macro transition kernel exists;
+- it is unique;
+- it is independent of the representative microstate;
+- every initial distribution induces a macro Markov process.
+
+This is a rigorous structural correspondence between
+micro-dynamics and a selected macro-dynamics.
+
+It is not by itself a complete theorem of organization.
+
+Additional requirements may include:
+- operational distinguishability of macro variables;
+- persistence of macro response classes;
+- response stability;
+- effective reduction of descriptive complexity;
+- independent operational relevance.
+
+Strong lumpability does not establish those properties.
+
+======================================================================
+5. RECURSIVE COARSE-GRAINING
+======================================================================
+
+Suppose:
+xi1:X0->X1
+and
+xi2:X1->X2
+
+are two surjective coarse-grainings.
+
+If P0 is strongly lumpable with respect to xi1, it induces
+a unique P1 on X1.
+
+If P1 is strongly lumpable with respect to xi2, it induces
+a unique P2 on X2.
+
+Then the composite:
+xi2 composed with xi1:X0->X2
+
+also defines an exact macro Markov kernel P2.
+
+Thus exact hierarchical Markov descriptions compose when
+each successive lumping satisfies its own strong-lumpability
+condition.
+
+This is a conditional recursive organization result.
+It does not establish that an arbitrary sequence of
+coarse-grainings is lumpable.
+
+======================================================================
+6. SCOPE
+======================================================================
+
+The result assumes:
+- finite microstate and macrostate spaces;
+- discrete-time Markov dynamics;
+- a fixed surjective coarse-graining map;
+- exact Markovian macro-dynamics for every initial distribution.
+
+It does not cover:
+- weak lumpability for selected initial distributions;
+- approximate lumpability;
+- non-Markovian macro-dynamics;
+- continuous state spaces;
+- physical interpretation;
+- universal emergence or organization.
+
+======================================================================
+7. GOVERNANCE
+======================================================================
+
+FROZEN CORE: UNCHANGED.
+MASTER VOLUMES: UNCHANGED.
+NEW AXIOMS: NONE.
+NEW CANONICAL DEFINITIONS: NONE.
+THEOREM REGISTRY: UNCHANGED.
+RL REGISTRATION: NOT PERFORMED.
+PHYSICAL CLAIM: NONE.
+
+END OF STRONG LUMPABILITY THEOREM
