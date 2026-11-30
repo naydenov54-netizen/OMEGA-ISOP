@@ -1,0 +1,473 @@
+OMEGA-ISOP — TEMPORARY RESEARCH RECORD 070
+DS-6 EXACT SELECTOR-TO-CSP BRIDGE:
+EXTENSIONALITY, FINITE PRESENTATION, AND BIJECTION AUDIT
+DATE: 2026-11-30
+WORKSTREAM: DS-6 Mathematical Development
+PREDECESSOR: Record 069
+RELATED RESULTS: Records 066, 067, 068
+EVIDENCE_CLASS: Conditional representation theorem and strengthened proof obligations
+STATUS: TEMPORARY RESEARCH — NOT CANONICAL
+CANONICAL_STATUS: UNCHANGED
+FROZEN_CORE: UNCHANGED
+NEW_AXIOMS: NONE
+NEW_CANONICAL_DEFINITIONS: NONE
+INDEPENDENT_EXTERNAL_AUDIT: NOT PERFORMED
+
+======================================================================
+0. PURPOSE AND CLAIM BOUNDARY
+======================================================================
+
+Record 069 stated a representation bridge from canonical selectors
+to finite relational/CSP models. This record sharpens that bridge.
+
+The key correction is:
+
+Injectivity of a global encoding does NOT by itself imply that a
+canonical predicate can be represented by a relation on a proposed
+local coordinate scope.
+
+A local relation representing C_u exists exactly when C_u is
+extensional with respect to that coordinate projection on the
+admissible selector set.
+
+A second independent requirement is finite presentation: a finite
+CSP cannot be inferred merely from an arbitrary or infinite family
+of canonical constraints.
+
+No canonical DS-6 source definitions have been supplied or verified
+by this record. Therefore every result below is conditional.
+
+======================================================================
+1. ABSTRACT CANONICAL SELECTOR DATA
+======================================================================
+
+Let:
+
+Omega = a set of candidate canonical selectors.
+
+U = an index set of canonical constraints.
+
+For each u in U:
+
+C_u : Omega -> {FALSE, TRUE}.
+
+Define the canonical global selector set by the working
+characterization:
+
+G_DS6 = { g in Omega : C_u(g)=TRUE for every u in U }.
+
+This is the working expression recorded in Record 069. It is not
+asserted here to be a complete or authoritative canonical definition.
+
+Assume a coordinate system:
+
+V = a finite set of CSP variables.
+
+For every v in V, let A_v be a finite nonempty domain.
+
+X = PRODUCT_{v in V} A_v.
+
+Let enc : Omega -> X be a proposed encoding.
+
+For S subseteq V, write:
+
+pi_S(x) = x restricted to S.
+
+For g in Omega:
+
+x_g = enc(g).
+
+======================================================================
+2. OBLIGATION E1: WELL-TYPED COORDINATE ENCODING
+======================================================================
+
+E1 requires:
+
+enc : Omega -> X.
+
+Every encoded selector must assign exactly one value in A_v to
+every coordinate v in V.
+
+No undefined, out-of-domain, or multi-valued coordinate is allowed
+unless the canonical source explicitly defines such semantics and
+the CSP model represents them exactly.
+
+E1 is a typing requirement, not a consequence of the selector
+intersection formula.
+
+======================================================================
+3. OBLIGATION E2: GLOBAL INJECTIVITY
+======================================================================
+
+E2 requires:
+
+For all g,h in Omega:
+
+enc(g)=enc(h) => g=h.
+
+This prevents two distinct canonical selectors from being
+identified as the same complete CSP assignment.
+
+E2 alone does not establish local representability of any C_u.
+
+If X is finite and E2 holds, then Omega is finite. Thus a proposed
+finite-domain encoding cannot injectively represent an infinite
+selector set.
+
+This cardinality consequence must be checked before applying any
+finite-CSP theorem.
+
+======================================================================
+4. OBLIGATION E3: EXACT ADMISSIBILITY
+======================================================================
+
+The CSP must exclude coordinate assignments that do not encode
+admissible canonical selectors.
+
+One exact option is a global admissibility relation:
+
+R_0 = enc(Omega) subseteq X.
+
+Then:
+
+x belongs to R_0 IFF there exists g in Omega with enc(g)=x.
+
+Together with E2, every x in R_0 represents exactly one g in Omega.
+
+Alternative encodings may distribute admissibility across local
+constraints, but then they must prove that the conjunction of those
+constraints defines exactly enc(Omega), with neither extra nor
+missing assignments.
+
+If R_0 is represented as one full-scope constraint, the encoding
+may be mathematically exact but computationally unhelpful. It can
+destroy locality and increase treewidth.
+
+E3 must not be silently omitted unless enc is proved surjective
+onto the complete product X, or unless the remaining constraints
+are independently proved to enforce exactly the image enc(Omega).
+
+======================================================================
+5. OBLIGATION E4: LOCAL EXTENSIONALITY OF EACH CANONICAL PREDICATE
+======================================================================
+
+For each u in U, choose a proposed finite scope S_u subseteq V.
+
+The necessary local extensionality condition is:
+
+For all g,h in Omega:
+
+pi_{S_u}(enc(g)) = pi_{S_u}(enc(h))
+IMPLIES
+C_u(g) = C_u(h).
+
+In words: the truth value of C_u must depend only on the proposed
+local coordinates, over the whole admissible selector set Omega.
+
+If this condition holds, define:
+
+R_u = {
+  pi_{S_u}(enc(g)) :
+  g in Omega AND C_u(g)=TRUE
+}.
+
+Then, for every g in Omega:
+
+C_u(g)=TRUE
+IFF
+pi_{S_u}(enc(g)) belongs to R_u.
+
+Proof:
+
+(=>) If C_u(g)=TRUE, the projected tuple is included in R_u by
+definition.
+
+(<=) Suppose pi_{S_u}(enc(g)) belongs to R_u. Then there exists
+h in Omega with C_u(h)=TRUE and
+pi_{S_u}(enc(h))=pi_{S_u}(enc(g)).
+By local extensionality, C_u(g)=C_u(h)=TRUE.
+
+Therefore R_u represents C_u exactly on encoded admissible
+selectors.
+
+If local extensionality fails, no relation on S_u alone can
+represent C_u exactly over Omega. A larger scope, additional
+coordinates, or a different encoding is required.
+
+IMPORTANT:
+Global injectivity E2 does not imply E4. Two selectors can be
+distinguished by the full coordinate vector while agreeing on
+S_u and having different C_u truth values.
+
+======================================================================
+6. OBLIGATION E5: FINITE PRESENTATION OF THE CONSTRAINT FAMILY
+======================================================================
+
+A finite CSP representation requires a finite constraint
+presentation, or a proof that the possibly infinite canonical
+constraint family is exactly equivalent to a finite family.
+
+Sufficient alternatives include:
+
+E5-A:
+U is finite.
+
+E5-B:
+There exists a finite index set J and predicates
+D_j : Omega -> {FALSE, TRUE}, j in J, such that:
+
+For every g in Omega:
+
+[ C_u(g)=TRUE for every u in U ]
+IFF
+[ D_j(g)=TRUE for every j in J ].
+
+Each D_j must itself satisfy E4 for an identified finite scope.
+
+E5-C:
+A finite effective constraint schema is supplied together with a
+proof that its finite instantiation captures all canonical
+constraints for the particular finite model under consideration.
+
+A merely enumerable infinite list is not a finite CSP
+presentation. A computational stopping rule or finite equivalent
+basis must be proved, not assumed.
+
+======================================================================
+7. EXACT REPRESENTATION THEOREM
+======================================================================
+
+THEOREM 070-A — CONDITIONAL SELECTOR/CSP BIJECTION
+
+Assume:
+
+A. E1 holds.
+
+B. E2 holds.
+
+C. E3 holds exactly.
+
+D. Every canonical constraint has an exact local representation
+   as in E4, or the constraint family has been replaced by a
+   proved equivalent finite family satisfying E4.
+
+E. The resulting CSP has a finite set of variables, finite domains,
+   and a finite constraint presentation.
+
+Define the CSP model M by:
+
+Variables: V.
+
+Domains: A_v for v in V.
+
+Admissibility: R_0, unless exactly enforced by other constraints.
+
+For every represented canonical constraint u:
+
+pi_{S_u}(x) belongs to R_u.
+
+Then the map:
+
+F : G_DS6 -> Sol(M)
+
+F(g) = enc(g)
+
+is a bijection.
+
+PROOF:
+
+1. Well-definedness:
+   Let g belong to G_DS6.
+   Then g belongs to Omega and every canonical constraint holds.
+   By E3, enc(g) is admissible.
+   By E4, every corresponding local CSP relation is satisfied.
+   Hence enc(g) belongs to Sol(M).
+
+2. Injectivity:
+   If F(g)=F(h), then enc(g)=enc(h).
+   By E2, g=h.
+
+3. Surjectivity:
+   Let x belong to Sol(M).
+   By exact admissibility E3, there exists g in Omega such that
+   x=enc(g).
+   Every CSP relation R_u is satisfied by x.
+   By E4, C_u(g)=TRUE for every represented canonical constraint.
+   By E5, this is equivalent to satisfaction of the complete
+   canonical constraint family.
+   Hence g belongs to G_DS6 and F(g)=x.
+
+Therefore F is bijective.
+
+COROLLARY:
+
+|G_DS6| = |Sol(M)|.
+
+In particular:
+
+G_DS6 is a singleton
+IFF
+Sol(M) is a singleton.
+
+Thus:
+
+|G_DS6|=1
+IFF
+|Sol(M)|=1.
+
+This corollary is conditional on A-E. It is not an unconditional
+DS-6 uniqueness theorem.
+
+======================================================================
+8. COUNTEREXAMPLES TO INSUFFICIENT BRIDGES
+======================================================================
+
+8.1 Global injectivity does not imply local extensionality.
+
+Let:
+
+Omega = {g0,g1}.
+
+Let V={a,b}, with A_a=A_b={0,1}.
+
+Set:
+
+enc(g0)=(0,0).
+enc(g1)=(0,1).
+
+The encoding is injective.
+
+Choose S_u={a}, and define:
+
+C_u(g0)=TRUE.
+C_u(g1)=FALSE.
+
+Both selectors have the same projection on S_u, namely a=0,
+but C_u has different truth values.
+
+No unary relation R_u on coordinate a can represent C_u exactly.
+
+8.2 Omitting exact admissibility can add spurious solutions.
+
+Let Omega contain only one selector g0 with encoding (0,0)
+inside X={0,1}x{0,1}.
+
+If no admissibility condition or equivalent constraints exclude
+the other assignments, the CSP may contain solutions that do not
+represent any canonical selector.
+
+3. Infinite constraints do not automatically form a finite CSP.
+
+A representation with one distinct constraint for every u in an
+infinite U is not a finite CSP merely because each individual
+constraint has finite scope.
+
+A finite equivalent basis must be proved.
+
+These examples show why E2, E3, E4, and E5 are independent
+obligations.
+
+======================================================================
+9. CONNECTION TO RECORD 068
+======================================================================
+
+Record 068 proves an exact solution-counting criterion for a
+finite CSP equipped with an appropriate tree decomposition and
+constraint ownership:
+
+|Sol(M)| = 1 IFF N_root(empty)=1.
+
+Record 070-A supplies a conditional bridge from G_DS6 to Sol(M).
+
+Therefore, only after E1-E5 are verified for the canonical DS-6
+definitions may Record 068 be applied to infer:
+
+|G_DS6|=1 IFF N_root(empty)=1.
+
+A tree decomposition and bounded treewidth are additional
+structural/computational requirements for the dynamic-programming
+method. They are not required merely for the abstract bijection
+in Theorem 070-A.
+
+For the Record 068 recurrence, every constraint scope must be
+contained in an assigned bag, and every constraint must have
+exactly one owner bag. The decomposition certificate must verify
+these facts.
+
+No polynomial-time claim is made without a bound on treewidth and
+the relevant domain/constraint representation sizes.
+
+======================================================================
+10. CANONICAL VERIFICATION MATRIX
+======================================================================
+
+The following source facts remain unverified:
+
+1. Exact canonical definition of Omega.
+2. Exact type and identity conditions for a DS-6 selector g.
+3. Authoritative definition of G_DS6.
+4. Exact DS-6.1 multivalued extension relation.
+5. Exact DS-6.2 composition compatibility relation.
+6. Exact admissibility conditions.
+7. Exact apartness semantics and scope.
+8. Complete family of global and local constraints.
+9. Whether the canonical constraint family has a finite equivalent
+   presentation for the intended finite model.
+10. Whether each predicate is extensional on its proposed scope.
+11. Whether a finite injective coordinate encoding exists.
+12. Whether the finite CSP model preserves all canonical solutions
+    without adding or deleting selectors.
+
+No missing item is filled by conjecture.
+
+Required next artifact from the canonical source:
+
+CANONICAL SYMBOL
+| CANONICAL DEFINITION
+| SELECTOR DOMAIN Omega
+| ENCODING COORDINATES
+| PROPOSED SCOPE
+| EXTENSIONALITY PROOF
+| CSP RELATION
+| EXACT EQUIVALENCE PROOF
+| FINITE-PRESENTATION PROOF
+
+======================================================================
+11. RESULT STATUS
+======================================================================
+
+ESTABLISHED CONDITIONALLY IN THIS RECORD:
+
+- A precise local extensionality condition for representing C_u
+  on a proposed coordinate scope.
+- A proof that this condition yields an exact local relation.
+- A finite-presentation obligation for the canonical constraint
+  family.
+- A conditional bijection theorem from canonical selectors to
+  finite CSP solutions under E1-E5.
+- A precise composition rule for applying Record 068 after the
+  representation bridge is verified.
+
+NOT ESTABLISHED:
+
+- E1-E5 for canonical DS-6.
+- Canonical finite representability.
+- Canonical DS-6 uniqueness.
+- |G_DS6|=1.
+- Global mathematical closure of OMEGA-ISOP.
+
+======================================================================
+12. GOVERNANCE
+======================================================================
+
+This is a TEMPORARY RESEARCH record.
+
+CANONICAL_STATUS: UNCHANGED.
+FROZEN_CORE: UNCHANGED.
+MASTER VOLUMES: UNCHANGED.
+THEOREM REGISTRY: UNCHANGED.
+NEW_AXIOMS: NONE.
+NEW_CANONICAL_DEFINITIONS: NONE.
+EXTERNAL INDEPENDENT AUDIT: NOT PERFORMED.
+
+END OF RECORD 070
