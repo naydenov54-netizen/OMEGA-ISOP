@@ -1,0 +1,160 @@
+OMEGA-ISOP
+PHASE 4 / DYNAMICS
+INDEPENDENT AUDIT OF RECORDS 041 AND 042
+
+ID: OI-DYNAMICS-2026-11-30-043-INDEPENDENT-AUDIT-DETERMINISTIC-AND-MARKOV-SELECTION
+DATE: 2026-11-30
+BRANCH: temp/91-6C-research-workspace
+STATUS: INDEPENDENT MATHEMATICAL AUDIT
+CANONICAL STATUS: NO CHANGE
+FROZEN CORE: UNCHANGED
+
+======================================================================
+0. AUDIT SCOPE
+======================================================================
+
+Record 041:
+Finite deterministic dynamics defined as endomorphisms of a
+binary relational structure.
+
+Record 042:
+Finite stochastic dynamics defined by Markov kernels whose
+successor distributions admit R-supported couplings, with
+maximum Shannon entropy as an added selection principle.
+
+======================================================================
+1. RECORD 041 — DETERMINISTIC ENDOMORPHISMS
+======================================================================
+
+VERDICT:
+PASS.
+
+Identity preservation is immediate:
+R(x,y) implies R(id(x),id(y)).
+
+The uniqueness criterion is exactly the negation of existence
+of a nonidentity endomorphism:
+End(X,R)={id} iff every nonidentity map violates at least one
+R-pair.
+
+Finite examples:
+- R={(0,1)} on {0,1}: preservation forces T(0)=0,T(1)=1.
+  The identity is the unique endomorphism.
+- R=empty on {0,1}: every map preserves R, giving four
+  endomorphisms.
+
+The realization-filter example correctly demonstrates that an
+additional Phi-dependent filter can make the admissible set empty.
+
+No mathematical gap found.
+
+======================================================================
+2. RECORD 042 — NON-EMPTINESS
+======================================================================
+
+VERDICT:
+PASS.
+
+The identity Markov kernel is feasible. For every (x,y) in R,
+the point mass at (x,y) is an R-supported coupling of the
+identity rows delta_x and delta_y.
+
+Therefore K_R is nonempty for every finite relational structure.
+
+======================================================================
+3. RECORD 042 — CONVEXITY
+======================================================================
+
+VERDICT:
+PASS.
+
+For each R-pair, convex combinations of two R-supported
+couplings remain R-supported and have the convex-combination
+marginals. Hence the convex combination of two feasible kernels
+is feasible.
+
+======================================================================
+4. RECORD 042 — COMPACTNESS
+======================================================================
+
+VERDICT:
+PASS.
+
+The joint set of stochastic matrices and finitely many coupling
+witnesses is a closed bounded polytope in finite dimensions.
+Its projection onto the kernel coordinates is compact.
+
+The number of coupling witnesses is finite because X and R
+are finite.
+
+======================================================================
+5. RECORD 042 — UNIQUE MAXIMUM ENTROPY
+======================================================================
+
+VERDICT:
+PASS.
+
+Shannon entropy is continuous on the finite stochastic-matrix
+polytope under 0 log 0 = 0.
+
+It is strictly concave on the product of row simplices.
+The feasible set K_R is nonempty, compact and convex.
+
+Therefore a maximizer exists and strict concavity makes it unique.
+
+======================================================================
+6. RECORD 042 — AUTOMORPHISM EQUIVARIANCE
+======================================================================
+
+VERDICT:
+PASS.
+
+Relabeling a feasible kernel by an automorphism of (X,R)
+relabels each coupling and preserves support in R.
+Entropy is invariant under the same permutation.
+
+Uniqueness therefore forces the maximizing kernel to be fixed
+under every relational automorphism.
+
+======================================================================
+7. SCOPE LIMITS
+======================================================================
+
+Both records are valid mathematical constructions for their
+explicit finite-state semantics.
+
+They do not establish:
+- that the chosen endomorphism or coupling semantics is the
+  canonical meaning of A(R;Phi);
+- that maximum entropy is a Frozen Core selection principle;
+- a unique physical dynamic;
+- an infinite-state or continuous-time result;
+- a physical prediction.
+
+The extra selection principle must remain explicit.
+
+======================================================================
+8. FINAL AUDIT
+======================================================================
+
+RECORD 041:
+PASS — finite deterministic endomorphism existence and
+necessary-and-sufficient uniqueness criterion.
+
+RECORD 042:
+PASS — finite Markov coupling set is nonempty, convex and
+compact; maximum entropy gives a unique selected kernel.
+
+CANONICAL STATUS:
+UNCHANGED.
+
+FROZEN CORE:
+UNCHANGED.
+
+THEOREM REGISTRY:
+UNCHANGED.
+
+RL REGISTRATION:
+NOT PERFORMED.
+
+END OF INDEPENDENT DYNAMICS AUDIT
