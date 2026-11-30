@@ -1,0 +1,259 @@
+OMEGA-ISOP
+PHASE 5 / PERSISTENCE
+FINITE-HORIZON OPERATIONAL PERSISTENCE — EXACT CRITERION
+
+ID: OI-PERSISTENCE-2026-11-30-052-FINITE-HORIZON-OPERATIONAL-PERSISTENCE-CRITERION
+DATE: 2026-11-30
+BRANCH: temp/91-6C-research-workspace
+PATH: TEMP-RESEARCH/RLlab/
+STATUS: NECESSARY-AND-SUFFICIENT FINITE-HORIZON THEOREM + ROBUSTNESS BOUND
+CANONICAL STATUS: NO CHANGE
+FROZEN CORE: UNCHANGED
+
+======================================================================
+0. OPERATIONAL MODEL
+======================================================================
+
+Let X be a finite state space and P a Markov kernel on X.
+
+Let C be a nonempty subset of X representing one selected
+identity-relevant operational response class.
+
+This is a realization-specific operational criterion.
+It does not identify C with an ontological state or a
+fundamental physical object.
+
+For x in C and integer N>=0, define the finite-horizon
+survival probability:
+
+s_N^P(x) =
+Pr_x(X_1 in C, X_2 in C, ..., X_N in C).
+
+For N=0:
+s_0^P(x)=1.
+
+Let P_C be the sub-stochastic matrix obtained by restricting
+P to rows and columns in C.
+
+Let 1_C be the all-ones column vector on C.
+
+Then:
+
+s_N^P = P_C^N 1_C.
+
+======================================================================
+1. EXACT FINITE-HORIZON PERSISTENCE CRITERION
+======================================================================
+
+Fix:
+N>=0,
+epsilon in [0,1].
+
+Define:
+C is (N,epsilon)-persistent under P
+IFF
+for every x in C:
+s_N^P(x)>=1-epsilon.
+
+THEOREM 1:
+C is (N,epsilon)-persistent under P
+IFF
+min over x in C of (P_C^N 1_C)(x) >= 1-epsilon.
+
+This is an exact necessary-and-sufficient criterion.
+
+PROOF:
+By the Markov property, the probability of remaining in C
+for N consecutive transitions is the sum of the weights of
+all length-N paths whose states remain in C.
+
+Matrix multiplication by P_C accumulates exactly these path
+probabilities. Therefore the survival vector is P_C^N 1_C.
+
+The stated inequality is precisely the definition of
+(N,epsilon)-persistence for every starting state in C.
+
+======================================================================
+2. EXACT PERSISTENCE FOR ALL TIME
+======================================================================
+
+THEOREM 2:
+The following are equivalent:
+
+A. For every x in C:
+   Pr_x(X_t in C for all t>=0)=1.
+
+B. C is closed under P:
+   SUM over y in C of P(x,y)=1
+   for every x in C.
+
+C. P(x,X\C)=0 for every x in C.
+
+PROOF:
+If C is closed, no one-step transition from C leaves C.
+By induction, no finite-time transition leaves C, and the
+probability of ever leaving C is zero.
+
+Conversely, if some x in C has positive one-step probability
+of leaving C, then starting at x the probability of remaining
+in C forever is at most the probability of remaining for
+one step, which is strictly less than 1.
+
+Thus exact infinite-horizon persistence is equivalent to
+closedness of C.
+
+This condition does not require the chain restricted to C
+to be irreducible, aperiodic, or stationary in a unique way.
+
+======================================================================
+3. FINITE-HORIZON ROBUSTNESS UNDER KERNEL PERTURBATION
+======================================================================
+
+Let P and Q be Markov kernels on the same finite state space.
+
+Define the maximum rowwise perturbation:
+
+delta = max over x in X
+||P(x,.)-Q(x,.)||_TV.
+
+THEOREM 3:
+For every x in C and every finite N:
+
+|s_N^P(x)-s_N^Q(x)| <= N*delta.
+
+PROOF:
+Couple the P-chain and Q-chain so that they start at the
+same state x.
+
+Whenever the two chains are currently at the same state z,
+choose a maximal coupling of P(z,.) and Q(z,.).
+The probability that the next states differ is exactly their
+total variation distance, which is at most delta.
+
+By the union bound, the probability that the two coupled
+trajectories differ at any of the first N transitions is
+at most N*delta.
+
+If the trajectories agree throughout the horizon, their
+events of remaining in C agree.
+
+Therefore the absolute difference between the two survival
+probabilities is bounded by the probability of a path
+mismatch, giving:
+
+|s_N^P(x)-s_N^Q(x)| <= N*delta.
+
+COROLLARY:
+If C is (N,epsilon)-persistent under P, then it is
+(N,epsilon+N*delta)-persistent under Q, with the tolerance
+capped at 1.
+
+Thus finite-horizon persistence is quantitatively robust
+under bounded rowwise perturbations.
+
+======================================================================
+4. INFINITE-HORIZON ROBUSTNESS DOES NOT FOLLOW
+======================================================================
+
+Let:
+X={c,d},
+C={c}.
+
+Define P by:
+P(c,c)=1,
+P(d,d)=1.
+
+Then C is exactly persistent forever under P.
+
+For any 0<delta<1, define Q by:
+Q(c,c)=1-delta,
+Q(c,d)=delta,
+Q(d,d)=1.
+
+The maximum rowwise total-variation perturbation is delta.
+
+But under Q, starting from c:
+
+s_N^Q(c)=(1-delta)^N.
+
+Therefore:
+
+lim as N->infinity of s_N^Q(c)=0.
+
+So an arbitrarily small one-step leakage can destroy
+infinite-horizon persistence over sufficiently long time.
+
+This does not contradict Theorem 3, whose bound is finite-horizon
+and grows with N.
+
+======================================================================
+5. SEPARATION FROM INVARIANCE
+======================================================================
+
+The operational persistence criterion above does not require
+an invariant probability measure.
+
+It tracks the probability that a selected response class
+remains occupied over a declared finite horizon.
+
+A finite-horizon persistent class may fail to be closed.
+A closed class may contain multiple communicating classes.
+A unique invariant measure is neither required nor sufficient
+for the operational criterion without specifying C and N.
+
+Therefore:
+
+Operational persistence != invariant-measure existence.
+Operational persistence != invariant-measure uniqueness.
+Operational persistence != robustness for all horizons.
+
+======================================================================
+6. RELATION TO VOLUME II OPERATIONAL DEFINITIONS
+======================================================================
+
+Volume II defines persistence as continuation of identity-relevant
+properties over an operational horizon, relative to a declared
+response class, transitions and admissible perturbations.
+
+The finite-state construction here supplies one explicit
+probabilistic realization of that definition:
+
+- C is the selected identity-relevant response class;
+- P is the realized transition law;
+- N is the operational horizon;
+- epsilon is the tolerated failure probability.
+
+It is one admissible operationalization, not a universal
+definition for every OMEGA-ISOP realization.
+
+======================================================================
+7. SCOPE
+======================================================================
+
+The theorem is restricted to:
+- finite state spaces;
+- discrete-time Markov kernels;
+- a fixed operational class C;
+- finite horizons N;
+- total-variation rowwise perturbations.
+
+It does not establish:
+- continuous-time persistence;
+- infinite-state persistence;
+- persistence under arbitrary perturbations;
+- physical persistence without a physical realization;
+- universal operational identity.
+
+======================================================================
+8. GOVERNANCE
+======================================================================
+
+FROZEN CORE: UNCHANGED.
+MASTER VOLUMES: UNCHANGED.
+NEW AXIOMS: NONE.
+NEW CANONICAL DEFINITIONS: NONE.
+THEOREM REGISTRY: UNCHANGED.
+RL REGISTRATION: NOT PERFORMED.
+PHYSICAL CLAIM: NONE.
+
+END OF FINITE-HORIZON OPERATIONAL PERSISTENCE RESULT
