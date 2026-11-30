@@ -1,0 +1,289 @@
+OMEGA-ISOP — TEMPORARY RESEARCH RECORD 069
+DS-6 REPRESENTATION BRIDGE:
+CANONICAL SELECTORS TO FINITE RELATIONAL/CSP MODELS
+DATE: 2026-11-30
+WORKSTREAM: DS-6 Mathematical Development
+PREDECESSORS: Records 066, 067, 068
+EVIDENCE_CLASS: Conditional representation lemma and exact proof obligations
+STATUS: TEMPORARY RESEARCH — NOT CANONICAL
+CANONICAL_STATUS: UNCHANGED
+FROZEN_CORE: UNCHANGED
+NEW_AXIOMS: NONE
+NEW_CANONICAL_DEFINITIONS: NONE
+INDEPENDENT_EXTERNAL_AUDIT: NOT PERFORMED
+
+======================================================================
+0. PURPOSE AND CLAIM BOUNDARY
+======================================================================
+
+The current working characterization of the DS-6 global selector set
+is recorded as:
+
+G_DS6 = INTERSECTION_u C_u
+
+equivalently, for a candidate selector g:
+
+g belongs to G_DS6
+IFF
+C_u(g)=TRUE for every u.
+
+This expression alone does not establish that G_DS6 is the solution
+set of a finite CSP with useful local scopes. The purpose of this
+record is to state the exact representation conditions required to
+make that identification rigorous.
+
+This record does NOT claim that the missing canonical DS-6 source
+definitions have been recovered. It does NOT prove that canonical
+OMEGA-ISOP DS-6 satisfies the representation conditions below.
+
+======================================================================
+1. ABSTRACT CANONICAL SELECTOR DATA
+======================================================================
+
+Let Omega be the canonical ambient set of candidate DS-6 selectors.
+For every index u in an index set U, let C_u be a predicate on Omega,
+or equivalently the subset:
+
+C_u = {g in Omega : C_u(g)=TRUE}.
+
+Then the global selector set is:
+
+G_DS6 = {g in Omega : for every u in U, C_u(g)=TRUE}
+       = INTERSECTION_{u in U} C_u.
+
+This is the selector-level starting point. It does not yet assume
+that Omega is finite, decomposable, or coordinate-based.
+
+======================================================================
+2. EXACT ENCODING INTO A RELATIONAL INSTANCE
+======================================================================
+
+Let V be a finite coordinate set, with a finite nonempty domain A_v
+for every v in V. Put:
+
+X = PRODUCT_{v in V} A_v.
+
+An exact encoding consists of:
+
+(E1) A map enc: Omega -> X.
+
+(E2) enc is injective. This prevents distinct canonical selectors
+     from collapsing to the same encoded tuple.
+
+(E3) An admissibility relation R_0 subseteq X such that:
+
+     x belongs to R_0
+     IFF
+     x=enc(g) for some g in Omega.
+
+     Thus R_0=enc(Omega). It may be omitted only if enc is already
+     surjective onto X.
+
+(E4) For each canonical predicate index u, a finite scope
+     S_u subseteq V and a relation
+
+     R_u subseteq PRODUCT_{v in S_u} A_v
+
+     such that for every g in Omega:
+
+     C_u(g)=TRUE
+     IFF
+     enc(g) restricted to S_u belongs to R_u.
+
+The relational instance contains R_0 and all R_u. Its solution set is:
+
+Sol(M) = {x in X :
+          x belongs to R_0 and
+          x restricted to S_u belongs to R_u for every u}.
+
+======================================================================
+3. THEOREM 069-A — EXACT SELECTOR/RELATIONAL CORRESPONDENCE
+======================================================================
+
+THEOREM.
+
+If (E1)-(E4) hold, then enc restricts to a bijection:
+
+enc: G_DS6 -> Sol(M).
+
+Consequently:
+
+|G_DS6| = |Sol(M)|.
+
+In particular:
+
+G_DS6 is a singleton
+IFF
+Sol(M) is a singleton.
+
+PROOF.
+
+Let g belong to G_DS6. Then g belongs to Omega and satisfies every
+C_u. By (E3), enc(g) belongs to R_0. By (E4), its restriction to
+every S_u belongs to R_u. Hence enc(g) belongs to Sol(M).
+
+Conversely, let x belong to Sol(M). Since x belongs to R_0, (E3)
+gives a g in Omega with x=enc(g). Since x satisfies every R_u,
+(E4) gives C_u(g)=TRUE for every u. Hence g belongs to G_DS6.
+
+Thus enc maps G_DS6 onto Sol(M). Injectivity from (E2) makes this
+map one-to-one. Therefore it is a bijection, and the cardinalities
+are equal. QED.
+
+======================================================================
+4. FINITENESS CONDITIONS FOR RECORD 068
+======================================================================
+
+Theorem 069-A alone does not guarantee a finite CSP.
+
+To apply Record 068 as written, the following must additionally hold:
+
+(F1) V is finite.
+(F2) Every coordinate domain A_v is finite.
+(F3) The admissibility relation R_0 is finite and exactly represented.
+(F4) Every relation R_u has an exact finite representation.
+(F5) Every constraint scope is contained in a bag of the selected
+     tree decomposition.
+(F6) Every constraint is assigned to exactly one owner bag.
+(F7) The tree decomposition satisfies all running-intersection and
+     edge-cover conditions.
+
+If canonical selector values are infinite, function-valued without
+a finite faithful encoding, or governed by non-finitary conditions,
+Record 068 cannot be applied directly without a separately proved
+generalization.
+
+======================================================================
+5. LOCALITY IS A SEPARATE REQUIREMENT
+======================================================================
+
+The existence of an exact CSP encoding does not imply computational
+tractability.
+
+A formally valid but unhelpful encoding can assign every predicate
+the full scope V. This preserves exactness but may produce a
+decomposition of large width and no useful computational advantage.
+
+For a meaningful separator-based application, establish:
+
+(L1) Each canonical condition C_u depends only on the coordinates
+     in its declared scope S_u.
+
+(L2) The scope S_u is exact: no omitted coordinate can change the
+     truth value of C_u while the remaining scoped coordinates stay
+     fixed, unless that dependence is captured by another declared
+     constraint.
+
+(L3) The collection of scopes has a tree decomposition of verified
+     width suitable for the intended computation.
+
+(L4) Higher-arity conditions are retained with their complete scopes.
+     They must not be silently replaced by pairwise approximations.
+
+Locality and bounded width are not consequences of the formula
+G_DS6=INTERSECTION_u C_u. They require proof from the canonical
+definitions.
+
+======================================================================
+6. NO-MULTIPLICITY / NO-OMISSION AUDIT
+======================================================================
+
+The encoding must avoid both forms of semantic error:
+
+OVERCOUNT:
+One canonical selector is represented by multiple satisfying
+coordinate tuples. Injectivity of enc rules this out.
+
+UNDERCOUNT:
+A canonical selector is omitted because its encoding violates an
+artificial restriction. The admissibility relation R_0 must be
+exactly enc(Omega), and every R_u must be equivalent to C_u on
+encoded selectors.
+
+OMITTED CONSTRAINT:
+A canonical predicate C_u is absent from the relational instance.
+
+SCOPE ERROR:
+A predicate is assigned a scope that omits a coordinate on which
+its truth value actually depends.
+
+DUPLICATE COUNTING:
+One canonical condition is counted multiple times in a way that
+changes the solution semantics. Assign each constraint exactly once
+to a bag in the Record 068 implementation.
+
+APPROXIMATION ERROR:
+A relation is replaced by a weaker or stronger relation without an
+equivalence proof.
+
+Each error invalidates the claimed cardinality equality.
+
+======================================================================
+7. WHAT IS CURRENTLY KNOWN AND WHAT IS NOT
+======================================================================
+
+Known as a working statement from prior DS-6 development:
+
+G_DS6 = INTERSECTION_u C_u
+and
+g belongs to G_DS6 iff C_u(g)=TRUE for every u.
+
+Not recovered in the inspected canonical sources:
+- the authoritative definition of Omega;
+- the exact mathematical type of a selector g;
+- the coordinate structure, if any, of g;
+- the authoritative index set U;
+- the exact canonical predicates C_u;
+- the exact scopes and dependency structure of those predicates;
+- the finiteness of domains and constraints;
+- the canonical status and exact semantics of apartness;
+- the canonical composition-compatibility constraints.
+
+Therefore E1-E4 and F1-F7 remain unverified for canonical DS-6.
+
+The prior checks of Frozen Core FC10.2, Volumes II/IV/V, archive,
+and the temporary research branch did not locate the authoritative
+DS-6.1/DS-6.2 source text. This record does not repeat or reinterpret
+those searches as proof that no such source exists anywhere.
+
+======================================================================
+8. NEXT SOURCE-DRIVEN TASK
+======================================================================
+
+The next required input is the authoritative DS-6 source text or
+file location containing the definitions of:
+
+1. Omega / candidate selector space;
+2. G_DS6;
+3. DS-6.1 multivalued extension relation;
+4. DS-6.2 composition compatibility;
+5. exact admissibility and apartness semantics;
+6. all global and local selector constraints.
+
+After receiving that source, construct a definition-by-definition
+mapping table:
+
+CANONICAL SYMBOL | CANONICAL DEFINITION | CSP COORDINATES |
+CSP SCOPE | RELATION | PROOF OF EQUIVALENCE
+
+Do not fill missing entries by conjecture.
+
+Then prove E1-E4. Only after that, test F1-F7 and apply Record 068.
+
+======================================================================
+9. GOVERNANCE
+======================================================================
+
+This is a representation-obligation record, not a canonical
+definition and not a proof of full DS-6 uniqueness.
+
+CANONICAL_STATUS: UNCHANGED.
+FROZEN_CORE: UNCHANGED.
+CANONICAL_DEFINITIONS: UNCHANGED.
+THEOREM_REGISTRY: UNCHANGED.
+NEW_AXIOMS: NONE.
+MASTER VOLUMES: UNCHANGED.
+EXTERNAL INDEPENDENT AUDIT: NOT PERFORMED.
+GITHUB RECORD: TEMPORARY RESEARCH ONLY.
+
+END OF RECORD 069
