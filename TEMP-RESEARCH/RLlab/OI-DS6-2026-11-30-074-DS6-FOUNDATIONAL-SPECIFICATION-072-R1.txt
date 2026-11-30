@@ -1,0 +1,959 @@
+OMEGA-ISOP
+TEMPORARY RESEARCH RECORD 074
+DS-6 FOUNDATIONAL SPECIFICATION 072-R1
+Revision of Record 072 following the mathematical audit in Record 073
+Date: 2026-11-30
+Branch: temp/91-6C-research-workspace
+
+STATUS
+PROPOSED REVISION
+NOT CANONICAL
+NOT A RECOVERY OF A HISTORICAL SOURCE
+NOT REGISTERED IN THE THEOREM REGISTRY
+
+PROTECTED AREAS
+FROZEN_CORE: UNCHANGED
+MASTER_VOLUMES: UNCHANGED
+THEOREM_REGISTRY: UNCHANGED
+CANONICAL_ARCHITECTURE: UNCHANGED
+
+======================================================================
+0. PURPOSE, SCOPE, AND REVISION POLICY
+======================================================================
+
+This record revises the temporary foundational specification in Record 072.
+It responds to the defects K-1 through K-6 and correction requests C1-C16
+identified in Record 073.
+
+This revision does not claim that its definitions are the historical or
+canonical meaning of DS-6. It is a newly written, internally explicit
+research specification.
+
+The revision has four goals:
+(1) make the realization data determine one unambiguous candidate space and
+    one unambiguous admissible-selector set;
+(2) separate properties of a realization package from constraints on a
+    selector;
+(3) define the semantics of required edges, direct path relations,
+    admissibility, and apartness literals;
+(4) state exactly which finite CSP and uniqueness results can be transferred.
+
+No existence, uniqueness, or canonical-correspondence theorem is assumed.
+
+Design decisions made in this revision:
+- Every edge in E is not automatically mandatory. Mandatory edges are
+  explicitly identified by E_req.
+- Direct path comparisons are package-level coherence tests, parameterized
+  by an explicit comparison map kappa.
+- Direct endpoint membership in Q_p is a separate, optional selector
+  constraint and is active only when p belongs to J_Q.
+- An incoherent package is invalid. It is not silently reinterpreted as a
+  valid package with an empty solution set.
+- Only constraints marked REQUIRED enter admissibility. OPTIONAL constraints
+  are recorded but do not constrain G_DS6.
+- Classical set theory with the axiom of choice (ZFC) is the default
+  metatheory for this revision. Constructive variants are outside this
+  record and must be specified separately.
+- A1-A3 are not universal DS-6 axioms. They are an optional, explicitly
+  typed apartness profile.
+
+======================================================================
+1. METATHEORY AND BASIC DATA
+======================================================================
+
+1.1 Metatheory
+
+All sets, products, relations and predicates in this record are interpreted
+in classical ZFC unless a statement explicitly says otherwise.
+
+Boolean predicates take values in {FALSE, TRUE}. The truth of each declared
+predicate is assumed to be mathematically determined by the realization
+data and the selector. No predicate may be defined circularly through
+G_DS6(D), Adm_D, or an object whose definition depends on either of them.
+
+1.2 Typed positions and carriers
+
+Let V be a nonempty set of positions.
+
+For every v in V, let X_v be a nonempty set, called the carrier at v.
+
+To prevent accidental identification of elements belonging to different
+carriers, use the tagged disjoint union:
+
+U_D = UNION_{v in V} ({v} x X_v).
+
+A typed element is a pair (v,x), where x belongs to X_v.
+
+When convenient, write x in X_v while retaining its position type.
+
+1.3 Directed extension graph
+
+Let E be a set of directed extension steps.
+
+Let s,t : E -> V assign source and target positions.
+
+For every e in E, define a binary relation:
+
+M_e subseteq X_{s(e)} x X_{t(e)}.
+
+The mandatory edge set is explicit:
+
+E_req subseteq E.
+
+Only edges e in E_req impose selector constraints by default.
+An edge outside E_req is recorded structural data but does not constrain a
+selector unless a separate required predicate refers to it.
+
+1.4 Direct path data
+
+Let P be a declared set of finite composable paths in E.
+
+For each p in P, define:
+- start(p) in V;
+- end(p) in V;
+- M_p as the relational composite along p.
+
+Let P_Q be a subset of P for which an independent direct relation is supplied.
+
+For every p in P_Q, let:
+
+Q_p subseteq X_{start(p)} x X_{end(p)}.
+
+The set P_Q may be empty or a proper subset of P. No Q_p is presumed to
+exist for every path.
+
+1.5 Explicit comparison convention
+
+The realization data include a map:
+
+kappa : P_Q -> {EQ, Q_SUBSET_M, M_SUBSET_Q}.
+
+For each p in P_Q, the package-level comparison is:
+- EQ: Q_p = M_p;
+- Q_SUBSET_M: Q_p subseteq M_p;
+- M_SUBSET_Q: M_p subseteq Q_p.
+
+Define package coherence:
+
+Coh(D) = TRUE iff every comparison selected by kappa holds.
+
+A comparison convention is therefore part of the realization data and is
+never inferred from prose or silently defaulted.
+
+1.6 Selector-level direct-path use
+
+Let J_Q be an explicitly declared subset of P_Q.
+
+For p in J_Q, endpoint membership in Q_p is an active selector constraint:
+
+(g(start(p)), g(end(p))) in Q_p.
+
+For p in P_Q minus J_Q, Q_p is used only for package-level coherence and
+does not independently constrain selectors.
+
+This distinction is mandatory:
+- kappa compares relations and is a property of D;
+- J_Q determines whether Q_p also constrains a selector g.
+
+No package-level comparison is inserted into Adm_D as a predicate depending
+on g.
+
+======================================================================
+2. DS-6.1: MULTIVALUED EXTENSION RELATIONS
+======================================================================
+
+2.1 Extension relation
+
+For e in E:
+
+M_e subseteq X_{s(e)} x X_{t(e)}.
+
+For x in X_{s(e)}, define the extension fiber:
+
+Ext_e(x) = { y in X_{t(e)} : (x,y) in M_e }.
+
+The fiber may be:
+- empty;
+- a singleton;
+- finite with more than one element;
+- infinite.
+
+No totality, functionality, injectivity, surjectivity, or bijectivity is
+assumed unless separately stated and proved.
+
+2.2 Functional special case
+
+M_e is the graph of a total function X_{s(e)} -> X_{t(e)} iff:
+
+FOR ALL x in X_{s(e)}: |Ext_e(x)| = 1.
+
+This is a special case, not the general definition of an extension relation.
+
+2.3 Converse relation
+
+Define:
+
+M_e^op = { (y,x) : (x,y) in M_e }.
+
+M_e^op is a relation from X_{t(e)} to X_{s(e)}.
+It is not presumed to be the graph of an inverse function.
+
+Reverse traversal is not part of P unless the reverse step is explicitly
+included in E with its own source, target and relation, or a separate
+path-language rule explicitly admits converse steps.
+
+2.4 Relational composition
+
+For R subseteq X x Y and S subseteq Y x Z, define:
+
+S o R = { (x,z) : EXISTS y in Y,
+          (x,y) in R AND (y,z) in S }.
+
+For a path p=(e_1,...,e_n), in traversal order:
+
+M_p = M_{e_n} o ... o M_{e_1}.
+
+For the empty path at v:
+
+M_id(v) = { (x,x) : x in X_v }.
+
+2.5 Composition laws
+
+Relational composition is associative:
+
+T o (S o R) = (T o S) o R.
+
+Identity laws:
+
+M_id(t(p)) o M_p = M_p
+M_p o M_id(s(p)) = M_p.
+
+For composable paths p followed by q:
+
+M_(p·q) = M_q o M_p.
+
+These are algebraic properties of relational composition. They do not by
+themselves establish existence of a global selector.
+
+2.6 Fixed-selector edge satisfaction
+
+A selector g satisfies edge e iff:
+
+(g(s(e)), g(t(e))) in M_e.
+
+A selector satisfies a path edgewise iff it satisfies every edge occurrence
+in that path using the same globally defined selector values at repeated
+positions.
+
+Path composition uses existential intermediate witnesses. Those witnesses
+need not form a globally consistent selector across repeated positions or
+across distinct paths.
+
+Therefore:
+edgewise satisfaction by g implies endpoint membership in M_p;
+endpoint membership in M_p does not, in general, imply that a specified
+intermediate value of g satisfies every edge.
+
+======================================================================
+3. SELECTORS AND CANDIDATE SPACE
+======================================================================
+
+3.1 Selector
+
+A selector is a function g with domain V such that:
+
+FOR ALL v in V: g(v) in X_v.
+
+3.2 Candidate selector space
+
+Define:
+
+Omega_D = PRODUCT_{v in V} X_v.
+
+Omega_D is the set of all typed candidate selectors.
+
+Under the declared ZFC metatheory and nonempty X_v, Omega_D is nonempty.
+No finite-domain assumption is required for this statement in ZFC.
+
+3.3 Selector identity
+
+Two selectors g,h are identical iff:
+
+FOR ALL v in V: g(v) = h(v).
+
+The selector solution set is compared by ordinary function equality.
+Apartness or indistinguishability does not replace selector identity.
+
+======================================================================
+4. CONSTRAINT REGISTRY AND ADMISSIBILITY
+======================================================================
+
+4.1 Why a registry is required
+
+The tuple of carriers and extension relations alone does not determine
+which conditions are mandatory.
+
+The realization data therefore include an explicit constraint registry:
+
+C = (I_req, I_opt, (C_i)_{i in I_req union I_opt},
+     (scope_i)_{i in I_req union I_opt},
+     (source_i)_{i in I_req union I_opt}).
+
+For every i, C_i is a declared predicate:
+
+C_i : Omega_D -> {FALSE, TRUE}.
+
+Each C_i is defined from primitive realization data and the candidate
+selector. It must not refer to G_DS6(D), Adm_D, the cardinality of G_DS6(D),
+or any object circularly dependent on those.
+
+scope_i is a declared subset of V on which C_i is intended to depend.
+The exact dependency condition is defined in 4.5.
+
+source_i records the origin of the constraint, such as:
+- required edge;
+- direct path endpoint condition;
+- positive apartness literal;
+- negative apartness literal;
+- auxiliary application condition.
+
+4.2 Required and optional status
+
+I_req contains exactly the constraints that are mandatory.
+
+I_opt contains constraints that are recorded but inactive.
+
+An optional constraint does not enter Adm_D. It becomes active only by an
+explicit revision of the registry that moves it into I_req.
+
+No condition may enter the conjunction merely because it is available,
+convenient, or useful for obtaining uniqueness.
+
+4.3 Mandatory edge predicates
+
+For every e in E_req, introduce a required predicate C_e:
+
+C_e(g) = TRUE iff
+(g(s(e)), g(t(e))) in M_e.
+
+The source of C_e is the edge e.
+
+These predicates are included in I_req by construction. If an application
+wishes to treat an edge as optional, it must leave that edge outside E_req.
+
+4.4 Direct path endpoint predicates
+
+For every p in J_Q, introduce a required predicate:
+
+C_Qp(g) = TRUE iff
+(g(start(p)), g(end(p))) in Q_p.
+
+These predicates are active because p belongs to J_Q.
+For p outside J_Q, endpoint membership in Q_p is not assumed.
+
+4.5 Scope and support
+
+A predicate C depends only on S subseteq V iff:
+
+FOR ALL g,h in Omega_D:
+if g|S = h|S, then C(g) = C(h).
+
+A declared scope_i is valid only if C_i depends only on scope_i.
+
+A predicate may have more than one declared scope. The intersection of two
+supports is a support when Omega_D is the full product, but a least support
+is not assumed for arbitrary restricted candidate spaces or infinite
+coordinate sets.
+
+If no proper finite scope can be proved, the predicate is treated as global.
+
+4.6 Admissibility predicate
+
+The active admissibility predicate is:
+
+Adm_D(g) = TRUE iff:
+(1) g belongs to Omega_D;
+(2) every required edge predicate C_e is TRUE;
+(3) every required registry predicate C_i, i in I_req, is TRUE;
+(4) every required direct-path predicate C_Qp, p in J_Q, is TRUE.
+
+For clarity, the edge and direct-path predicates may be represented inside
+I_req instead of being listed separately, but they must occur exactly once
+in the active conjunction.
+
+Optional predicates in I_opt are excluded.
+
+4.7 Admissible selector set
+
+For a package D satisfying Coh(D)=TRUE, define:
+
+G_DS6(D) = { g in Omega_D : Adm_D(g)=TRUE }.
+
+This is a uniquely determined set because all required predicates and
+their statuses are part of D.
+
+If Coh(D)=FALSE, D is an invalid realization package and G_DS6(D) is
+undefined for that package. It is not silently assigned the empty set.
+
+4.8 Nonemptiness and uniqueness
+
+Nonemptiness and uniqueness are separate properties:
+
+Existence:
+G_DS6(D) is not empty.
+
+Uniqueness:
+There exists exactly one g* such that G_DS6(D)={g*}.
+
+Neither property follows from the definitions alone.
+
+4.9 Empty required registry
+
+If there are no required selector constraints and E_req is empty, then:
+
+G_DS6(D) = Omega_D.
+
+This is intentional and makes the absence of constraints explicit rather
+than hiding constraints in informal prose.
+
+======================================================================
+5. APARTNESS AND LITERAL SEMANTICS
+======================================================================
+
+5.1 Typed apartness relations
+
+For each declared finite or otherwise explicitly specified scope
+S subseteq V, an apartness relation is a typed relation:
+
+#_S subseteq PRODUCT_{v in S} X_v.
+
+A relation is not automatically an apartness relation in the stronger
+logical sense merely because it is written with the symbol #.
+Any additional axioms must be declared.
+
+5.2 Positive and negative literals
+
+A positive literal on scope S is satisfied by g iff:
+
+(g(v))_{v in S} belongs to #_S.
+
+For every negative literal, D must specify an explicit relation N_S:
+
+N_S subseteq PRODUCT_{v in S} X_v.
+
+A negative literal is satisfied iff:
+
+(g(v))_{v in S} belongs to N_S.
+
+No complement convention is implicit.
+
+If the intended meaning is exact logical negation of #_S, the data must
+explicitly declare:
+
+N_S = (PRODUCT_{v in S} X_v) minus #_S.
+
+Alternatively, N_S may be a separately specified incompatibility relation.
+These interpretations must not be conflated.
+
+5.3 Literal registry
+
+L is a finite or otherwise explicitly indexed collection of literals.
+Each literal records:
+- its scope S;
+- its relation identifier;
+- positive or negative polarity;
+- required or optional status;
+- its source and semantic interpretation.
+
+Every required literal is translated into a required predicate in the
+constraint registry. Optional literals remain inactive.
+
+This supplies the previously missing link between L and Adm_D.
+
+5.4 Optional heterogeneous apartness profile A1-A3
+
+A1-A3 are not universal DS-6 axioms.
+
+If an application elects the heterogeneous binary profile, it must provide
+relations #_{uv} subseteq X_u x X_v for the ordered pairs in scope.
+
+The profile is:
+
+A1:
+FOR ALL v and x in X_v:
+NOT (x #_{vv} x).
+
+A2:
+FOR ALL u,v,x in X_u,y in X_v:
+x #_{uv} y implies y #_{vu} x.
+
+A3:
+FOR ALL u,v,w,x in X_u,y in X_v,z in X_w:
+x #_{uv} y implies
+(x #_{uw} z) OR (z #_{wv} y).
+
+These axioms apply only if the required relations exist for all indices
+appearing in the formulas. They are properties of the declared apartness
+family, not selector predicates by themselves.
+
+5.5 Common-carrier special case
+
+If all values lie in one common carrier U and one binary relation # on U is
+used, the heterogeneous profile reduces to the usual common-carrier
+formulation.
+
+No quotient U/# is defined. Under A1 and nonempty U, # is irreflexive and
+cannot itself be an equivalence relation.
+
+5.6 Indistinguishability
+
+Under classical logic and the heterogeneous A1-A3 profile, define:
+
+x ~_{uv} y iff NOT (x #_{uv} y).
+
+On the tagged disjoint union U_D, the family ~ is an equivalence relation
+when the profile is defined for all ordered pairs and A1-A3 hold.
+
+The quotient U_D/~ may then be formed.
+
+This conclusion is conditional on the declared profile and its axioms.
+It is not a universal DS-6 fact.
+
+5.7 Apartness does not automatically define transport
+
+An apartness literal is a constraint on selector values.
+It is not, in general, a function or a transport map.
+
+In particular, no function X_u -> X_v is inferred from x #_{uv} y unless
+additional hypotheses establish existence and uniqueness of y for each x.
+
+Some special apartness relations can determine such a function. Therefore
+the correct general statement is only that apartness does not, in general,
+define transport.
+
+5.8 Distinct notions
+
+Keep distinct:
+- x # y: apartness;
+- x != y: inequality;
+- NOT(x~y): distinguishability under a defined ~;
+- g != h: distinct selectors;
+- u != v: distinct positions.
+
+A1 gives x#y implies x!=y when both values are in a common typed context.
+The converse requires an additional tightness condition.
+
+Uniqueness of selectors is equality of functions. Uniqueness modulo ~ is a
+different property and requires invariance of all constraints under ~.
+
+======================================================================
+6. PACKAGE COHERENCE VERSUS SELECTOR ADMISSIBILITY
+======================================================================
+
+6.1 Two levels
+
+Package-level coherence:
+
+Coh(D) is determined by the relation comparisons selected by kappa.
+
+Selector-level admissibility:
+
+Adm_D(g) is determined by required predicates on a selector g.
+
+These are different logical levels and must never be merged into one
+predicate without an explicit construction.
+
+6.2 Incoherent packages
+
+This revision chooses the following convention:
+
+If Coh(D)=FALSE, the package is invalid and G_DS6(D) is undefined.
+
+This is a package validation failure, not a proof that a valid package has
+no admissible selector.
+
+If Coh(D)=TRUE, the admissible-selector set is computed by Section 4.
+It may still be empty.
+
+6.3 Direct path relations do not imply pathwise selector consistency
+
+Even if Q_p=M_p, membership of endpoint values in Q_p establishes only
+existence of some intermediate witnesses. It does not force the fixed
+values of a global selector at intermediate or repeated positions to be
+those witnesses.
+
+The edgewise constraints on a global selector remain separately required.
+
+6.4 Parallel paths
+
+For parallel paths p and q with the same start and end positions, no
+equality M_p=M_q is assumed.
+
+If a realization requires path independence or diagram commutativity, it
+must declare a separate comparison family and include those comparisons in
+Coh(D), with explicit indexing and semantics.
+
+======================================================================
+7. FINITE CSP REPRESENTATION
+======================================================================
+
+7.1 Finite candidate setting
+
+Assume:
+- V is finite and nonempty;
+- every X_v is finite and nonempty;
+- Coh(D)=TRUE;
+- the required predicate family is explicitly determined.
+
+Then Omega_D is finite.
+
+7.2 Exact direct CSP encoding
+
+Use the variables indexed by V and domains X_v.
+
+For every required predicate C_i, define its exact relation on its declared
+scope S_i:
+
+R_i = { a in PRODUCT_{v in S_i} X_v :
+       C_i(g)=TRUE for an extension g in Omega_D with g|S_i=a }.
+
+Because C_i is required to depend only on S_i, this definition is
+independent of the chosen extension g.
+
+If a required predicate is global, its scope may be V.
+
+The resulting CSP has exactly the same selector solutions:
+
+Sol(CSP_D) = G_DS6(D).
+
+This is a representation identity, not an existence or uniqueness theorem.
+
+7.3 Finite equivalent subfamily
+
+Since Omega_D is finite, there are only finitely many distinct subsets
+[ C_i ] of Omega_D. Therefore any family of required predicates has a
+finite equivalent subfamily at the level of its solution set.
+
+This is a classical existence statement. It does not imply that an
+effective procedure can discover that finite subfamily from an arbitrary
+infinite or noncomputable constraint registry.
+
+For a computational certificate, the finite constraint list or a
+constructive finite-basis proof must be supplied.
+
+7.4 Computational usefulness
+
+An exact CSP encoding may use global scopes S_i=V. It remains mathematically
+exact but may be computationally useless.
+
+Efficiency requires additional structure, such as bounded treewidth,
+small scopes, a supplied tree decomposition, or another tractable
+representation. None is inferred from finiteness alone.
+
+7.5 Projection warning
+
+Replacing a path by its endpoint composite M_p is existential elimination
+of intermediate coordinates.
+
+This can preserve endpoint reachability while changing:
+- the number of full selectors;
+- uniqueness of full selectors;
+- the values at intermediate positions;
+- compatibility with a fixed global selector.
+
+Therefore endpoint projection cannot be used to transfer full-selector
+uniqueness without an additional fiber-cardinality or reconstruction
+theorem.
+
+======================================================================
+8. TRANSFER CONDITIONS FOR RECORDS 066-070
+======================================================================
+
+8.1 General transfer rule
+
+A theorem proved for a particular CSP representation transfers to D only
+after an explicit solution-preserving encoding:
+
+enc : G_DS6(D) -> Sol(CSP_D)
+
+or an explicitly proved bijection between the two solution sets.
+
+A mere relation between endpoint projections is not enough to preserve
+the number of full selectors.
+
+8.2 Record 066
+
+The result in Record 066 is valid for its stated finite binary CSP model.
+
+Transfer requires, at minimum:
+- finite nonempty V;
+- finite domains;
+- a declared binary relation for every edge of the chosen undirected
+  constraint graph;
+- connectedness where the theorem uses it;
+- all residual constraints represented.
+
+For a general D with parallel, opposing and loop edges, normalize first:
+- intersect parallel and opposing binary constraints in a declared common
+  orientation;
+- convert loop constraints to unary constraints;
+- treat disconnected components separately or connect them by full
+  relations without changing the solution set.
+
+The normalization must be explicit and its preservation of Sol proved.
+
+8.3 Record 067
+
+The uniqueness result in Record 067 is a sufficient criterion for its
+specific representation. Its root-domain and singleton-fiber hypotheses
+depend on the chosen representation, not merely on the abstract solution
+set.
+
+It is not a necessary criterion and must not be described as a general
+solution-counting theorem.
+
+For each application, publish:
+- the exact CSP representation;
+- the selected tree;
+- the root domain;
+- the relevant fibers;
+- verification of every constraint.
+
+8.4 Record 068
+
+The tree-decomposition result transfers to a finite CSP when:
+- the tree decomposition satisfies its stated axioms;
+- every constraint scope is contained in an assigned bag;
+- each constraint has exactly one owner bag, or an explicitly proved
+  equivalent ownership convention is used.
+
+A one-bag decomposition always exists, so existence of a decomposition
+does not by itself imply computational efficiency. A width bound is a
+separate hypothesis.
+
+8.5 Records 069 and 070
+
+These are representation bridges, not general existence or uniqueness
+criteria.
+
+Their encoding conditions must be verified for the concrete D and the
+chosen CSP representation.
+
+The candidate space Omega_D must not be mislabeled as the admissible
+selector set. The latter is G_DS6(D).
+
+Any claim that E1-E5 are independent must be supported by a counterexample
+for each claimed independence, including E2.
+
+8.6 No canonical transfer
+
+None of these transfers establishes that the temporary specification
+corresponds to a historical or canonical DS-6 source.
+
+======================================================================
+9. COUNTEREXAMPLE REGISTRY AND REGRESSION TESTS
+======================================================================
+
+The following examples remain mandatory regression tests for any future
+revision of the temporary specification.
+
+CE-1: package coherence does not imply selector existence.
+One position v, loop e with M_e={(0,1),(1,0)}, and Q_(e,e)=identity.
+The path composite is identity and package comparison can hold, while no
+selector satisfies the loop edge.
+
+CE-2: local compatibility does not imply uniqueness.
+Two Boolean carriers and one identity edge yield two selectors.
+
+CE-3: apartness does not imply uniqueness.
+Two Boolean carriers with the positive apartness constraint x#y for
+inequality yield two selectors.
+
+CE-4: a cycle can have multiple realizations.
+A three-cycle with identity edge relations has selectors 000 and 111.
+
+CE-5: local support does not imply global consistency.
+An odd cycle with inequality on every edge has no selector.
+
+CE-6: pairwise projections can lose a ternary constraint.
+The Boolean parity relation x1 XOR x2 XOR x3=0 has four solutions, while
+all pairwise projections are full and admit eight assignments.
+
+CE-7: path composition can lose full-selector multiplicity.
+For a->b->c, use:
+M_e={(0,0),(0,1)}
+M_f={(0,0),(1,0)}.
+The endpoint composite is {(0,0)}, but the full selector solutions are
+(0,0,0) and (0,1,0).
+
+CE-8: omitting E_req or the Q comparison convention makes the realization
+semantically underdetermined. The revised data explicitly include both.
+
+Every future change must re-evaluate these examples. Passing the examples
+is necessary regression evidence, not a proof of general correctness.
+
+======================================================================
+10. AUXILIARY RESULTS AND THEIR LIMITS
+======================================================================
+
+10.1 Compactness existence theorem
+
+Assume ZFC, finite nonempty X_v for every v, and every required predicate
+depends on a finite scope.
+
+Then G_DS6(D) is nonempty iff every finite subfamily of required
+constraints is jointly satisfiable.
+
+This is a compactness consequence for a product of finite discrete spaces.
+It does not apply when coordinate carriers are infinite or constraints
+have genuinely infinite support.
+
+10.2 Compactness uniqueness criterion
+
+Under the same assumptions, G_DS6(D)={g*} iff:
+- g* belongs to G_DS6(D); and
+- for every v in V, some finite subfamily of required constraints forces
+  the value at v to equal g*(v).
+
+This is a coordinatewise finite-witness criterion for uniqueness.
+
+10.3 Forest existence criterion
+
+If V is finite, the undirected constraint graph is a forest without loops
+or parallel-edge complications, every edge relation is total and
+surjective, and no other selector constraints are active, then a global
+selector exists.
+
+If the forest is oriented outward from a root, totality of each outward
+edge relation is sufficient.
+
+These are sufficient conditions only. Cycles or additional constraints
+require separate analysis.
+
+10.4 Symmetry obstruction
+
+If a family of coordinatewise bijections preserves every required
+constraint, it maps G_DS6(D) to itself.
+
+If one such symmetry moves every selector, G_DS6(D) cannot be a singleton.
+
+This is a sufficient obstruction to uniqueness, not a complete uniqueness
+criterion.
+
+10.5 Apartness-only uniqueness claim
+
+No general apartness-only uniqueness theorem is adopted as a DS-6 axiom.
+Any theorem of that form must state:
+- the exact typed apartness profile;
+- the negative-literal semantics;
+- the metatheory;
+- the permitted forms of literals;
+- the nonemptiness assumption;
+- the exact equivalence relation used for quotienting.
+
+The auxiliary theorem AP in Record 073 is retained as a proposed result
+requiring a separate formal proof review before any registration.
+
+======================================================================
+11. CORRECTION TRACEABILITY
+======================================================================
+
+K-1 / C1: addressed by explicit constraint registry in Section 4.
+K-2 / C3: addressed by Sections 1.5, 1.6 and 6.
+C2: addressed by explicit E_req in Sections 1.3 and 4.3.
+C4: addressed by P_Q and kappa in Sections 1.4 and 1.5.
+C5: addressed by required/optional status in Section 4.2.
+C6: addressed by non-circular predicate rule in Section 4.1.
+C7: addressed by scope/support definition in Section 4.5.
+K-5 / C8: addressed by explicit N_S and literal semantics in Section 5.2.
+K-3 / C9: addressed by optional heterogeneous profile in Section 5.4.
+K-4 / C10: addressed by declared ZFC metatheory in Section 1.1.
+C11: addressed by Section 5.5 and 5.6.
+C12: addressed by explicit G definition in Section 4.7.
+C13: addressed by exact finite CSP construction in Section 7.
+C14: addressed by transfer conditions in Section 8.
+C15: addressed by qualified general statement in Section 5.7.
+C16: addressed by tagged disjoint union U_D and single literal registry L.
+
+======================================================================
+12. OPEN QUESTIONS
+======================================================================
+
+OPEN-R1-01: Does the intended canonical DS-6 use the same relation-level
+meaning of DS-6.2 as this temporary revision?
+
+OPEN-R1-02: Which direct path comparisons are actually required in a
+concrete realization, and what is their mathematical motivation?
+
+OPEN-R1-03: Are parallel paths required to commute, and if so, under which
+explicit comparison family?
+
+OPEN-R1-04: Is endpoint membership in Q_p required for any selector, or
+are Q_p relations used only to validate package coherence?
+
+OPEN-R1-05: Which apartness profile, if any, belongs to the intended
+application: common-carrier, heterogeneous binary, or general scoped
+relations?
+
+OPEN-R1-06: Is indistinguishability intended to be the complement of
+apartness, or is there a separate witness semantics?
+
+OPEN-R1-07: Are all constraints computable/decidable, or is the present
+classical set-theoretic semantics sufficient for the application?
+
+OPEN-R1-08: Does the intended realization have finite V and finite X_v?
+
+OPEN-R1-09: Is there a finite explicit required constraint registry, or
+does the application require an infinite family?
+
+OPEN-R1-10: What structural conditions, if any, can characterize
+nonemptiness of G_DS6(D) for the intended class of realizations?
+
+OPEN-R1-11: What structural conditions, if any, can characterize
+uniqueness without encoding a target selector directly into a predicate?
+
+OPEN-R1-12: Can any result be connected to canonical DS-6 only after
+primary source recovery or a separately approved correspondence proof?
+
+OPEN-R1-13: Is the heterogeneous A1-A3 profile appropriate for all
+carrier types and scopes used by the project?
+
+OPEN-R1-14: Which finite CSP encoding is intended for certificates:
+full-scope exact encoding, finite local scopes, or a normalized binary
+representation?
+
+======================================================================
+13. STATUS AND NEXT VERIFICATION
+======================================================================
+
+Record 074 / DS-6 072-R1 is a proposed temporary specification.
+
+It addresses the definitional underdetermination and level-confusion defects
+identified in Record 073 by making the relevant data explicit.
+
+It does not prove:
+- G_DS6(D) is nonempty for arbitrary valid D;
+- G_DS6(D) is unique for arbitrary valid D;
+- apartness yields transport;
+- the temporary definitions match canonical DS-6;
+- Records 066-070 apply without their own hypotheses.
+
+Required next steps:
+1. Independently audit this 072-R1 text against Record 073.
+2. Check all definitions for type correctness and circularity.
+3. Re-evaluate CE-1 through CE-8 under the revised definitions.
+4. Verify the finite CSP construction and its stated limitations.
+5. Construct at least one concrete nontrivial realization D and compute
+   its package coherence, admissible selector set, and solution count.
+6. Keep canonical promotion blocked until the audit and source/correspondence
+   requirements are satisfied.
+
+FROZEN_CORE: UNCHANGED
+MASTER_VOLUMES: UNCHANGED
+THEOREM_REGISTRY: UNCHANGED
+ARCHITECTURE: UNCHANGED
+RECORD 072: PRESERVED
+RECORD 073: PRESERVED
+RECORD 074: PROPOSED, NOT CANONICAL
+
+END OF RECORD 074
