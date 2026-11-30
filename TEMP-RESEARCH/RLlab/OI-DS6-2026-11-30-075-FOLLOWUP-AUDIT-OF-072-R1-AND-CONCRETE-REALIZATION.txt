@@ -1,0 +1,484 @@
+OMEGA-ISOP
+TEMPORARY RESEARCH RECORD 075
+FOLLOW-UP MATHEMATICAL AUDIT OF RECORD 074 / DS-6 072-R1
+AND CONCRETE FINITE REALIZATION
+Date: 2026-11-30
+Branch: temp/91-6C-research-workspace
+
+STATUS
+FOLLOW-UP INTERNAL MATHEMATICAL REVIEW
+NOT AN EXTERNAL INDEPENDENT AUDIT
+NOT CANONICAL
+NOT REGISTERED IN THE THEOREM REGISTRY
+
+AUDITED INPUTS
+Record 072: original proposed specification
+Record 073: mathematical audit of 072
+Record 074: revised specification 072-R1
+Records 066-070: transfer claims as summarized in 073/074
+
+AUDIT LIMITATION
+This review checks the complete text of Record 074 and re-evaluates
+CE-1 through CE-7 from its definitions. It does not claim independent
+third-party status. It does not re-audit the complete contents of Records
+066-070 from primary source text in this pass. Their transfer hypotheses
+are assessed only to the extent represented in Records 073 and 074.
+
+======================================================================
+0. OVERALL VERDICT
+======================================================================
+
+Record 074 substantially repairs the central semantic defects in 072.
+
+Main verdict:
+- The realization data now determine the candidate selector space.
+- Required and optional constraints are explicitly distinguished.
+- Package coherence is separated from selector admissibility.
+- The finite CSP construction in Section 7 is mathematically valid under
+  its stated finite-product and support assumptions.
+- The heterogeneous A1-A3 profile is coherent when defined for all
+  ordered carrier pairs.
+- No general existence or uniqueness theorem is claimed.
+
+No fatal contradiction was found in the central definitions.
+
+However, Record 074 is not yet a fully closed formal specification.
+Two corrections are required before treating it as a stable temporary
+reference:
+C17: the general transfer rule in 8.1 must require a bijection, not merely
+     a map from G_DS6(D) to CSP solutions, whenever solution counts or
+     uniqueness are transferred.
+C18: CE-8 must be reclassified. Missing E_req or kappa does not create an
+     ambiguous valid 072-R1 package; it creates incomplete input that is
+     not an instance of the declared data type.
+
+One additional editorial clarification is recommended:
+C19: state once, in the formal definition of C, that generated edge and
+     direct-path predicates are either stored in I_req or supplied by the
+     equivalent explicit construction, and are never counted twice.
+
+Recommendation:
+CONTINUE TEMPORARY RESEARCH AFTER C17-C19.
+DO NOT PROMOTE TO CANONICAL STATUS.
+
+======================================================================
+1. REVIEW OF THE REPAIRED DATA MODEL
+======================================================================
+
+1.1 Complete realization tuple
+
+The tuple in 1.0 now includes:
+E_req, P_Q, Q_p, kappa, J_Q, C, Apart, L and Meta.
+
+This addresses the principal underdetermination in 072:
+the mandatory edge set is explicit; the direct-path comparison convention
+is explicit; selector-level use of Q_p is explicit; and the constraint
+registry records required versus optional predicates.
+
+The tuple is mathematically workable as a staged data structure:
+first specify V, the carriers and relation data; then form Omega_D; then
+specify predicates on Omega_D. This dependency order should be understood
+as part of the definition. It is not circular.
+
+The broad Meta field does not itself create a mathematical problem,
+provided that no additional selector constraint is allowed to enter
+through Meta without being represented in C or in the explicit
+construction rules.
+
+1.2 Required edges
+
+E_req subseteq E correctly removes the ambiguity identified in 073.
+
+For e in E_req, the edge predicate is mandatory. For e outside E_req,
+the relation remains structural data but imposes no selector condition
+unless another required predicate explicitly refers to it.
+
+This is a clear and consistent convention.
+
+1.3 Direct path data
+
+P_Q subseteq P, Q_p and kappa resolve the missing comparison convention.
+J_Q separately determines whether endpoint membership in Q_p constrains
+a selector.
+
+The three comparison modes are correctly distinguished:
+EQ, Q_SUBSET_M, M_SUBSET_Q.
+
+The choice to treat an incoherent package as invalid is a legitimate
+design convention. It is not a theorem about every possible DS-6
+formalization. The domain of G_DS6 should therefore be understood as
+valid packages D satisfying Coh(D)=TRUE.
+
+No comparison between parallel paths is inferred. Section 6.4 correctly
+leaves diagram commutativity as a separate optional structure.
+
+1.4 Constraint registry
+
+The registry resolves K-1 provided that every active condition is
+represented exactly once.
+
+There is a small presentation risk: 4.1 says generated edge and direct
+path predicates are included in C, while 4.6 also lists them separately
+in the conjunction. The sentence allowing either representation resolves
+the intended meaning, but C19 should make the data-structure convention
+unambiguous:
+
+Option A:
+Store generated edge and direct-path predicates in I_req and let the
+registry conjunction include them once.
+
+Option B:
+Do not store them as C_i; generate them from E_req and J_Q in the
+explicit construction, and let the conjunction include them once.
+
+Do not combine A and B for the same predicate.
+
+1.5 Scope
+
+The dependency definition in 4.5 is correct. If C_i depends only on S_i,
+then its truth value is well-defined on each assignment to S_i because
+Omega_D is a full product and all carriers are nonempty.
+
+A declared scope need not be minimal. Global scope S_i=V is valid.
+The specification correctly avoids assuming finite scope merely from
+the existence of a scope.
+
+======================================================================
+2. TYPE AND LOGICAL REVIEW
+======================================================================
+
+2.1 ZFC and selector space
+
+Under ZFC, nonempty carriers imply Omega_D is nonempty for arbitrary V.
+The statement in 3.2 is correct.
+
+The use of Boolean-valued predicates is consistent with the declared
+classical metatheory. ZFC does not imply that predicates are computable
+or decidable by an algorithm. Record 074 correctly leaves computability
+as a separate open application question.
+
+2.2 Apartness
+
+The heterogeneous A1-A3 profile is well-typed if the relations
+#_{uv} are supplied for every ordered pair needed by the axioms.
+
+A1 is typed on X_v.
+A2 relates #_{uv} and #_{vu}.
+A3 quantifies z in X_w and uses #_{uw} and #_{wv}.
+
+Under classical logic, when the profile is defined for all ordered pairs:
+- A1 gives reflexivity of the complement relation ~;
+- A2 gives symmetry of ~;
+- A2 and A3 give transitivity of ~.
+
+Therefore the quotient U_D/~ is legitimate under those hypotheses.
+It is not a universal DS-6 construction.
+
+The distinction between apartness, inequality, distinguishability,
+position inequality and selector inequality is correct.
+
+Negative literals are now semantically explicit because N_S is part of
+the data. The specification correctly does not silently identify N_S
+with the complement of #_S.
+
+2.3 Circularity
+
+The rule that every C_i is defined from primitive realization data and
+the candidate selector, and not from G_DS6(D), Adm_D or their dependent
+objects, is sufficient to block the circular definition identified in
+073.
+
+======================================================================
+3. FINITE CSP CONSTRUCTION
+======================================================================
+
+Section 7.2 is correct.
+
+For a required predicate C_i depending only on S_i, define:
+R_i = {a in PRODUCT_{v in S_i} X_v :
+       C_i(g)=TRUE for an extension g with g|S_i=a}.
+
+Because C_i depends only on S_i, the truth value does not depend on
+which extension is selected. Because Omega_D is a full product of
+nonempty carriers, every local assignment has an extension.
+
+The CSP uses the same coordinate variables and domains as Omega_D.
+Its solutions are exactly the selectors satisfying every required
+predicate. Therefore:
+Sol(CSP_D) = G_DS6(D).
+
+This is an identity of solution sets, not merely an existence
+correspondence.
+
+The finite equivalent-subfamily argument in 7.3 is also valid:
+when Omega_D is finite, there are only finitely many distinct truth
+subsets [C_i] of Omega_D. Selecting one representative for each distinct
+subset gives a finite family with the same conjunction.
+
+This is an existence argument in classical set theory, not an effective
+algorithm for finding the representatives.
+
+The warning about full scopes and computational uselessness is correct.
+
+======================================================================
+4. CORRECTION C17: TRANSFER MAP MUST BE BIJECTIVE FOR COUNTS
+======================================================================
+
+Section 8.1 currently says that a theorem transfers after an explicit
+solution-preserving encoding:
+enc : G_DS6(D) -> Sol(CSP_D)
+or an explicitly proved bijection between the two solution sets.
+
+This wording is too weak for solution counts and uniqueness.
+
+An arbitrary map enc is not enough:
+- a non-injective map can collapse distinct selectors;
+- a non-surjective map can omit CSP solutions;
+- either defect can change cardinality and uniqueness.
+
+Required correction:
+
+For transfer of existence alone, state the exact property needed
+(for example, a map in the appropriate direction with a proof that
+solutions are represented).
+
+For transfer of solution counts, uniqueness, or a one-to-one
+classification, require an explicit bijection:
+enc : G_DS6(D) <-> Sol(CSP_D).
+
+For the canonical CSP construction in Section 7.2, this condition is
+satisfied by the identity map on the same coordinate assignments.
+Thus the defect is in the general wording of 8.1, not in the exact
+construction of 7.2.
+
+======================================================================
+5. RE-EVALUATION OF CE-1 THROUGH CE-8
+======================================================================
+
+CE-1: package coherence without selector existence.
+PASS.
+Take V={v}, X_v={0,1}, one required loop e with
+M_e={(0,1),(1,0)}. Let p=(e,e), so M_p is identity. Set Q_p=identity
+and kappa(p)=EQ. Then Coh(D)=TRUE, but no selector satisfies the
+required loop edge because neither (0,0) nor (1,1) belongs to M_e.
+The package is valid and G_DS6(D)=empty.
+
+CE-2: multiple selectors despite local compatibility.
+PASS.
+Two Boolean carriers, one required edge with M_e=identity.
+Then G={(0,0),(1,1)}.
+
+CE-3: apartness without uniqueness.
+PASS.
+Two Boolean carriers and one required positive literal using inequality
+as the apartness relation. The solutions are (0,1) and (1,0).
+The common-carrier inequality relation satisfies A1-A3.
+
+CE-4: cycle without unique realization.
+PASS.
+Three Boolean positions on a directed cycle, every required edge
+relation identity. The solutions are 000 and 111.
+
+CE-5: local support without global consistency.
+PASS.
+Three Boolean positions on an odd cycle, every required edge relation
+inequality. Every value has a compatible value at each individual
+neighbor, but no assignment satisfies all three edges.
+
+CE-6: pairwise projections lose a ternary constraint.
+PASS.
+The required predicate x1 XOR x2 XOR x3=0 has four solutions.
+Each pairwise projection is the full Boolean square. Replacing the
+ternary relation by its pairwise projections admits all eight
+assignments.
+This does not contradict the exact CSP construction in Section 7,
+because that construction retains the full-scope predicate.
+
+CE-7: path elimination changes full-selector multiplicity.
+PASS.
+For a->b->c:
+M_e={(0,0),(0,1)}
+M_f={(0,0),(1,0)}
+The composite endpoint relation is {(0,0)}.
+The endpoint-only model has one assignment, while the full model has
+(0,0,0) and (0,1,0).
+Thus existential elimination preserves endpoint reachability but not
+the number of full selectors.
+
+CE-8: missing E_req or kappa.
+RECLASSIFY.
+Under 072-R1, E_req and kappa are required fields of D. If either is
+missing, the input is not a complete realization package. It is not
+a counterexample showing that a valid D has an ambiguous G.
+CE-8 should be renamed:
+"INCOMPLETE INPUT REJECTION: omission of E_req or kappa means the
+provided data do not instantiate the 072-R1 realization type."
+
+The CE-1 through CE-7 models remain valid under the revised definitions.
+They demonstrate that package coherence, local compatibility,
+apartness and relational composition do not independently guarantee
+global existence or uniqueness.
+
+======================================================================
+6. CONCRETE NONTRIVIAL REALIZATION D*
+======================================================================
+
+This realization tests whether the revised data model can represent
+a unique global selector without assuming singleton carriers or
+functional edge relations.
+
+6.1 Positions and carriers
+
+V={a,b,c}
+X_a=X_b=X_c={0,1}
+
+6.2 Directed edges and mandatory set
+
+E={e1,e2,e3,f}
+All four edges have source/target:
+e1:a->b
+e2:a->b
+e3:a->b
+f:b->c
+
+E_req=E.
+
+6.3 Extension relations
+
+M_e1={(0,0),(0,1),(1,0)}
+M_e2={(0,1),(1,0),(1,1)}
+M_e3={(0,0),(1,0),(1,1)}
+M_f={(0,0),(1,1)}
+
+Each of M_e1, M_e2 and M_e3 is total, surjective and nonfunctional.
+M_f is the identity relation.
+
+The common intersection of the three parallel edge relations is:
+M_e1 INTERSECTION M_e2 INTERSECTION M_e3 = {(1,0)}.
+
+Therefore the three mandatory edge predicates together force:
+g(a)=1 and g(b)=0.
+
+The mandatory edge f then forces:
+g(c)=g(b)=0.
+
+6.4 Direct path data and package coherence
+
+Let p=(f), a one-edge path from b to c.
+P={p}
+P_Q={p}
+Q_p={(0,0),(1,1)}
+kappa(p)=EQ
+J_Q={p}
+
+Since M_p=M_f=Q_p, the package comparison holds:
+Coh(D*)=TRUE.
+
+The selector-level endpoint predicate for p repeats the identity
+condition already imposed by f. It does not change the solution set.
+
+6.5 Constraint registry
+
+The required registry contains exactly the four mandatory edge
+predicates, or uses the equivalent explicit generation from E_req.
+No additional selector predicate is imposed.
+There are no required apartness literals.
+
+6.6 Candidate and admissible selector sets
+
+The candidate space has:
+|Omega_D*| = 2*2*2 = 8.
+
+The three parallel edge constraints force (g(a),g(b))=(1,0).
+The edge f forces g(c)=0.
+
+Thus:
+G_DS6(D*) = {(1,0,0)}.
+
+Therefore:
+Coh(D*)=TRUE
+G_DS6(D*) is nonempty
+|G_DS6(D*)|=1
+
+This is a concrete existence-and-uniqueness result for D*, not a
+general theorem.
+
+It demonstrates that unique realization can arise from the intersection
+of several multivalued relations even when every carrier has two
+elements and no individual parallel relation is a function.
+
+======================================================================
+7. AUXILIARY RESULTS IN 074
+======================================================================
+
+10.1 Compactness existence criterion:
+VALID under the stated assumptions: ZFC, finite nonempty coordinate
+carriers and finite support for every required predicate.
+
+10.2 Compactness uniqueness criterion:
+VALID under the same assumptions, with g* required to be admissible.
+For each coordinate v, compactness yields a finite subfamily forcing
+that coordinate to equal g*(v).
+
+10.3 Forest existence criterion:
+VALID as a sufficient condition. For arbitrary edge orientations,
+totality and surjectivity allow extension from either endpoint when
+growing a tree from a root. If all edges point outward from a root,
+totality alone suffices.
+
+10.4 Symmetry obstruction:
+VALID. A symmetry preserving all required constraints maps G to itself.
+If it moves every selector, G cannot be a singleton.
+
+10.5 Apartness-only uniqueness:
+Correctly not adopted as a project theorem. The AP argument from 073
+requires separate formal review and is not needed for this revision.
+
+======================================================================
+8. REQUIRED EDITS TO RECORD 074
+======================================================================
+
+C17. In Section 8.1, distinguish:
+- existence-preserving maps;
+- bijections required for solution-count and uniqueness transfer.
+The Section 7.2 identity encoding is already a bijection.
+
+C18. Reclassify CE-8 as incomplete-input rejection, not semantic
+underdetermination within a valid 072-R1 package.
+
+C19. Clarify that generated edge and direct-path predicates are included
+in the required registry or generated by explicit construction, exactly
+once, never both.
+
+These edits are local. They do not require changing the tuple architecture.
+
+======================================================================
+9. FINAL STATUS
+======================================================================
+
+Record 074 is MATHEMATICALLY SUBSTANTIAL AND LARGELY CONSISTENT.
+Its central finite CSP bridge is valid.
+CE-1 through CE-7 remain valid regression tests.
+CE-8 requires reclassification.
+A concrete valid D* has exactly one admissible selector.
+
+Remaining blockers:
+- C17-C19 before treating 072-R1 as a stable temporary specification;
+- a separate external independent audit if the project requires one;
+- concrete application-level justification for Q_p, J_Q and the
+  chosen apartness profile;
+- source recovery or approved correspondence proof before any claim
+  about canonical DS-6.
+
+No canonical promotion is recommended.
+
+FROZEN_CORE: UNCHANGED
+MASTER_VOLUMES: UNCHANGED
+THEOREM_REGISTRY: UNCHANGED
+CANONICAL_ARCHITECTURE: UNCHANGED
+RECORD 072: PRESERVED
+RECORD 073: PRESERVED
+RECORD 074: PRESERVED
+RECORD 075: FOLLOW-UP REVIEW, NOT CANONICAL
+
+END OF RECORD 075
