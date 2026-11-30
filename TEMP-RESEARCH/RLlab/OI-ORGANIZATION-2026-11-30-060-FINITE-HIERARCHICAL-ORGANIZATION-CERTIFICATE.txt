@@ -1,0 +1,252 @@
+OMEGA-ISOP
+PHASE 6 / ORGANIZATION
+FINITE HIERARCHICAL OPERATIONAL ORGANIZATION CERTIFICATE
+
+ID: OI-ORGANIZATION-2026-11-30-060-FINITE-HIERARCHICAL-ORGANIZATION-CERTIFICATE
+DATE: 2026-11-30
+BRANCH: temp/91-6C-research-workspace
+PATH: TEMP-RESEARCH/RLlab/
+STATUS: FINITE-STATE NECESSARY-AND-SUFFICIENT COMPONENT CRITERIA
+CANONICAL STATUS: NO CHANGE
+FROZEN CORE: UNCHANGED
+
+======================================================================
+0. DOMAIN
+======================================================================
+
+Let:
+- X be a finite microstate space;
+- P be a Markov kernel on X;
+- R be a binary relation on X;
+- xi:X->X_bar be a surjective coarse-graining;
+- Y be a finite metric response space;
+- h_bar:X_bar->Y be a macro response map;
+- y* be a selected response value.
+
+Define the macro identity class:
+
+D={a in X_bar | h_bar(a)=y*}.
+
+Assume D is nonempty and not all of X_bar.
+
+This is a realization-specific finite operational model.
+It is not a universal definition of organization.
+
+======================================================================
+1. RELATIONAL DESCENT
+======================================================================
+
+THEOREM 1:
+There exists a unique relation R_bar on X_bar such that:
+
+R(x,y) IFF R_bar(xi(x),xi(y))
+
+for all x,y in X
+
+IFF
+
+for all x,x',y,y' in X:
+xi(x)=xi(x') AND xi(y)=xi(y')
+IMPLIES
+(R(x,y) IFF R(x',y')).
+
+This is coordinatewise fiber invariance.
+
+If it holds, define:
+R_bar(a,b)=R(x,y)
+for any representatives x,y with xi(x)=a and xi(y)=b.
+
+The condition makes the definition well-defined.
+Surjectivity of xi gives uniqueness.
+
+======================================================================
+2. DYNAMIC DESCENT
+======================================================================
+
+THEOREM 2:
+There exists a unique macro Markov kernel P_bar satisfying:
+
+SUM over y in xi^(-1)(b) P(x,y)=P_bar(xi(x),b)
+
+for every x in X and b in X_bar
+
+IFF P is strongly lumpable with respect to the partition
+induced by xi:
+
+for all x,x' with xi(x)=xi(x'), and all b:
+
+SUM over y in xi^(-1)(b) P(x,y)
+=
+SUM over y in xi^(-1)(b) P(x',y).
+
+When this condition holds, the coarse-grained process
+xi(X_t) is Markov for every initial distribution and has
+transition kernel P_bar.
+
+======================================================================
+3. OPERATIONAL DISTINGUISHABILITY
+======================================================================
+
+Define the response separation of D from its complement:
+
+d_sep(D)=
+min over a in D and b in X_bar\D
+d_Y(h_bar(a),h_bar(b)).
+
+Since D is the fiber h_bar^(-1)(y*), if every state outside D
+has a response different from y*, then finiteness of X_bar
+and the metric property imply:
+
+d_sep(D)>0.
+
+Thus D is operationally distinguishable from its complement
+at the declared response resolution.
+
+This is an operational separation statement, not an
+ontological distinction claim.
+
+======================================================================
+4. OPERATIONAL PERSISTENCE
+======================================================================
+
+Fix a horizon N>=1.
+
+Let P_bar_D be the restriction of P_bar to rows and columns
+in D.
+
+Define:
+
+Pers_N(D,P_bar)=
+min over a in D
+(P_bar_D^N 1_D)(a).
+
+For epsilon in [0,1], D is (N,epsilon)-persistent iff:
+
+Pers_N(D,P_bar)>=1-epsilon.
+
+This is an exact necessary-and-sufficient finite-horizon
+survival criterion.
+
+Exact persistence for all time with probability one holds iff:
+
+SUM over b in D P_bar(a,b)=1
+for every a in D.
+
+Equivalently, D is closed under P_bar.
+
+======================================================================
+5. ROBUSTNESS OF FINITE-HORIZON PERSISTENCE
+======================================================================
+
+Let Q_bar be another macro Markov kernel and define:
+
+delta=max over a in X_bar
+||P_bar(a,.)-Q_bar(a,.)||_TV.
+
+Then for every a in D:
+
+|s_N^(P_bar)(a,D)-s_N^(Q_bar)(a,D)|<=N*delta.
+
+Therefore, if D is (N,epsilon)-persistent under P_bar,
+then it is (N,epsilon+N*delta)-persistent under Q_bar,
+with the tolerance capped at 1.
+
+This is finite-horizon robustness only.
+
+======================================================================
+6. FINITE HIERARCHICAL ORGANIZATION CERTIFICATE
+======================================================================
+
+Under the declared finite model, the tuple
+(X,P,R,xi,h_bar,D) is CERTIFIED as a hierarchical operational
+organization at horizon N and tolerance epsilon when all
+conditions hold:
+
+O1. Relational descent:
+    R descends uniquely to R_bar on X_bar.
+
+O2. Dynamic descent:
+    P is strongly lumpable and induces P_bar.
+
+O3. Operational distinguishability:
+    d_sep(D)>0.
+
+O4. Operational persistence:
+    Pers_N(D,P_bar)>=1-epsilon.
+
+O5. Optional robustness requirement:
+    for the selected perturbation family Q_bar, the survival
+    probability remains above the declared tolerance bound.
+
+If O1-O4 hold, the selected macro response class is:
+- defined independently of the microstate representative;
+- governed by a unique macro Markov kernel;
+- operationally distinguishable from its complement;
+- persistent over the declared horizon.
+
+If D is closed under P_bar, exact all-time persistence follows.
+
+This is a necessary-and-sufficient certificate relative to
+the selected definitions O1-O4. It is not a universal
+necessary-and-sufficient law for every possible organization.
+
+======================================================================
+7. RECURSIVE HIERARCHY
+======================================================================
+
+If a second coarse-graining:
+xi2:X_bar->X_doublebar
+
+is also strongly lumpable for P_bar, it induces a unique
+second-level kernel P_doublebar.
+
+The composite coarse-graining xi2∘xi then has an exact
+macro Markov kernel.
+
+If the macro relation R_bar also descends under xi2, the
+relational structure descends recursively.
+
+Thus the certificate can be iterated across levels, provided
+each successive relation-descent and strong-lumpability
+condition is verified.
+
+No arbitrary coarse-graining is guaranteed to satisfy these
+conditions.
+
+======================================================================
+8. LIMITATIONS
+======================================================================
+
+This certificate is restricted to:
+- finite state spaces;
+- discrete-time Markov dynamics;
+- exact relational fiber invariance;
+- strong lumpability;
+- finite response spaces with a metric;
+- a declared identity class and finite operational horizon.
+
+It does not establish:
+- a universal organizational metric Omega;
+- universal minimality;
+- organization from relation alone;
+- a causal mechanism;
+- a physical organization law;
+- universal emergence;
+- a canonical OMEGA-ISOP theorem.
+
+The choice of xi, h_bar, y*, N, epsilon and perturbation family
+is part of the selected operational realization.
+
+======================================================================
+9. GOVERNANCE
+======================================================================
+
+FROZEN CORE: UNCHANGED.
+MASTER VOLUMES: UNCHANGED.
+NEW AXIOMS: NONE.
+NEW CANONICAL DEFINITIONS: NONE.
+THEOREM REGISTRY: UNCHANGED.
+RL REGISTRATION: NOT PERFORMED.
+PHYSICAL CLAIM: NONE.
+
+END OF FINITE ORGANIZATION CERTIFICATE
