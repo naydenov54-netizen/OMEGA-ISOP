@@ -1,0 +1,253 @@
+OMEGA-ISOP
+PHASE 4 / DYNAMICS
+DETERMINISTIC ENDOMORPHISM SELECTION — EXACT FINITE CRITERION
+
+ID: OI-DYNAMICS-2026-11-30-041-DETERMINISTIC-ENDOMORPHISM-SELECTION-CRITERION
+DATE: 2026-11-30
+BRANCH: temp/91-6C-research-workspace
+PATH: TEMP-RESEARCH/RLlab/
+STATUS: DOMAIN-RELATIVE FORMAL RESULT / DETERMINISTIC SUBCASE
+CANONICAL STATUS: NO CHANGE
+FROZEN CORE: UNCHANGED
+
+======================================================================
+0. PURPOSE AND DOMAIN
+======================================================================
+
+Volume II defines, for a fixed realization Phi:
+
+A(R;Phi) subseteq Evol(X),
+
+where A(R;Phi) is the class of evolution laws compatible with
+the realized relational structure.
+
+This record closes one precisely defined deterministic subcase.
+It does not define the complete canonical admissible-dynamics
+class and does not claim that every OMEGA-ISOP realization uses
+this endomorphism semantics.
+
+Fix a finite nonempty carrier X and a binary relation R subseteq X x X.
+
+Define:
+
+Evol_det(X) = X^X.
+
+Define the relation-preserving deterministic dynamics:
+
+End(X,R) =
+{T:X->X | for all x,y in X:
+ R(x,y) -> R(T(x),T(y))}.
+
+This is the endomorphism monoid of the relational structure (X,R).
+
+For this selected realization:
+
+A_end(R) := End(X,R).
+
+======================================================================
+1. EXISTENCE THEOREM
+======================================================================
+
+THEOREM 1:
+For every relational structure (X,R), the identity map id_X
+belongs to End(X,R).
+
+PROOF:
+For every x,y:
+if R(x,y), then
+R(id_X(x),id_X(y)) = R(x,y).
+Thus id_X preserves R.
+
+Therefore:
+A_end(R) is nonempty.
+
+This existence result is specific to the selected admissibility
+definition A_end(R)=End(X,R). It does not prove that the more
+general A(R;Phi) is nonempty when Phi imposes additional
+realization-specific constraints.
+
+======================================================================
+2. EXACT UNIQUENESS CRITERION
+======================================================================
+
+THEOREM 2:
+For a finite relational structure (X,R):
+
+A_end(R) is a singleton
+IFF
+for every map T:X->X with T != id_X,
+there exist x,y in X such that:
+
+R(x,y) AND NOT R(T(x),T(y)).
+
+Equivalently:
+the only endomorphism of (X,R) is the identity.
+
+This property is called endomorphism-rigidity.
+
+PROOF:
+By definition, T belongs to End(X,R) exactly when it preserves
+every R-pair.
+
+The identity always belongs to End(X,R) by Theorem 1.
+
+Thus End(X,R)={id_X} exactly when every nonidentity map fails
+to preserve at least one R-pair.
+
+This is a necessary-and-sufficient finite criterion.
+
+======================================================================
+3. FINITE EXAMPLE WITH UNIQUE DETERMINISTIC DYNAMICS
+======================================================================
+
+Let:
+X={0,1},
+R={(0,1)}.
+
+For an endomorphism T, preservation requires:
+
+R(0,1) -> R(T(0),T(1)).
+
+Since (0,1) is the only R-pair, this forces:
+
+T(0)=0,
+T(1)=1.
+
+Therefore:
+
+End(X,R)={id_X}.
+
+The unique relation-preserving deterministic dynamics is the
+identity map.
+
+This example proves that relational constraints can select a
+unique deterministic endomorphism in a particular finite
+realization.
+
+It does NOT prove that relational constraints always do so.
+
+======================================================================
+4. FINITE EXAMPLE WITH MULTIPLE DYNAMICS
+======================================================================
+
+Let:
+X={0,1},
+R=empty.
+
+Every map T:X->X preserves the empty relation.
+
+There are exactly four maps:
+- id: 0->0, 1->1;
+- swap: 0->1, 1->0;
+- constant-0: 0->0, 1->0;
+- constant-1: 0->1, 1->1.
+
+Thus:
+
+|End(X,R)|=4.
+
+The same general definition of admissibility therefore allows
+multiple dynamics for another relational structure.
+
+Consequently, no universal uniqueness theorem follows from
+relation preservation alone.
+
+======================================================================
+5. EMPTY ADMISSIBLE SET UNDER AN ADDITIONAL REALIZATION FILTER
+======================================================================
+
+Keep:
+X={0,1},
+R={(0,1)}.
+
+The relation-preserving endomorphism class is:
+End(X,R)={id_X}.
+
+Now let a particular realization Phi impose an additional
+dynamical filter Gamma consisting only of the swap map.
+
+Define:
+
+A(R;Phi)=End(X,R) INTERSECTION Gamma.
+
+Since swap is not an endomorphism of (X,R):
+
+A(R;Phi)=empty.
+
+This is a formal example of realization incompatibility:
+the relational structure has an endomorphism, but the selected
+realization filter excludes it.
+
+The example does not claim that any specific physical Phi in
+OMEGA-ISOP imposes this filter. It shows why the general
+A(R;Phi) can be empty even though End(X,R) is nonempty.
+
+======================================================================
+6. DYNAMIC SELECTION BOUNDARY
+======================================================================
+
+The deterministic endomorphism subcase establishes:
+
+1. Existence:
+   id_X is always admissible under pure relation-preservation.
+
+2. Uniqueness:
+   equivalent to endomorphism-rigidity.
+
+3. Non-uniqueness:
+   occurs for relational structures with nontrivial endomorphisms.
+
+4. Realization incompatibility:
+   additional Phi-dependent constraints can make the admissible
+   set empty.
+
+Therefore the correct logical form remains:
+
+R -> A(R;Phi)
+
+does not imply:
+
+|A(R;Phi)|=1.
+
+A unique dynamic requires a specific admissibility semantics
+and a uniqueness condition. A general physical selection
+principle has not been derived.
+
+======================================================================
+7. LIMITATIONS AND NON-IMPLICATIONS
+======================================================================
+
+This record covers:
+- finite carrier X;
+- deterministic maps;
+- one binary relation;
+- preservation-only endomorphisms.
+
+It does not cover:
+- stochastic Markov kernels;
+- multiple relational symbols or higher arities;
+- invertibility or automorphism-only dynamics;
+- continuous state spaces;
+- differential equations or semigroups;
+- realization maps Phi beyond an abstract additional filter;
+- physical derivation or empirical predictions.
+
+Do not infer that the identity is physically realized merely
+because it is a mathematical endomorphism.
+
+Do not infer that endomorphism-rigidity is a canonical
+OMEGA-ISOP axiom.
+
+======================================================================
+8. GOVERNANCE
+======================================================================
+
+FROZEN CORE: UNCHANGED.
+MASTER VOLUMES: UNCHANGED.
+NEW AXIOMS: NONE.
+NEW CANONICAL DEFINITIONS: NONE.
+THEOREM REGISTRY: UNCHANGED.
+RL REGISTRATION: NOT PERFORMED.
+PHYSICAL CLAIM: NONE.
+
+END OF DETERMINISTIC SELECTION RESULT
