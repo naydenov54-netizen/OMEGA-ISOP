@@ -1,0 +1,292 @@
+OMEGA-ISOP
+TEMPORARY RESEARCH RECORD 077
+SEPARATE MATHEMATICAL AUDIT OF DS-6 FOUNDATIONAL SPECIFICATION 072-R2
+Audit target: Record 076
+Date: 2026-11-30
+Branch: temp/91-6C-research-workspace
+
+STATUS
+INTERNAL SEPARATE REVIEW
+NOT AN EXTERNAL THIRD-PARTY AUDIT
+NOT CANONICAL
+NO THEOREM REGISTRY PROMOTION
+
+AUDIT TARGET
+Record 076:
+TEMP-RESEARCH/RLlab/OI-DS6-2026-11-30-076-DS6-FOUNDATIONAL-SPECIFICATION-072-R2.txt
+
+Final target blob SHA at audit time:
+22881f6263ab297e5c0da70e81ea341f4142ef37
+
+======================================================================
+0. AUDIT SCOPE AND METHOD
+======================================================================
+
+This is a separate review pass over the saved 072-R2 text, not a continuation
+of the drafting operation. The review specifically checks corrections
+C17-C19, the affected definitions, retained CE-1 through CE-8 tests, and
+the concrete realization D* documented in Record 075.
+
+The review also checks that the protected project areas remain unchanged.
+
+This is an internal mathematical and specification audit by the assistant.
+It is not an external audit by Claude or another independent third party.
+
+======================================================================
+1. EXECUTIVE VERDICT
+======================================================================
+
+C17: PASS.
+C18: PASS.
+C19: PASS, with an explicit cross-record documentation qualification
+     concerning the D* description in Record 075.
+Core 072-R1 architecture: PRESERVED.
+No fatal type inconsistency or circular definition introduced by C17-C19
+was found in the reviewed passages.
+Canonical promotion: NOT APPROVED.
+
+The three requested corrections are present in Record 076. One separate
+documentation inconsistency remains in Record 075, Section 6.5, concerning
+the redundant direct-path selector predicate in D*. It does not change the
+computed solution set of D*, but the registry description must be read
+carefully.
+
+======================================================================
+2. C17 AUDIT: CSP TRANSFER STRENGTH
+======================================================================
+
+Record 076, Section 8.1, now distinguishes three different claims.
+
+2.1 One-way existence transfer
+
+Given a function:
+enc_GS : G_DS6(D) -> Sol(CSP_D)
+
+the implication:
+G_DS6(D) nonempty => Sol(CSP_D) nonempty
+
+is valid.
+
+A function in the reverse direction:
+enc_SG : Sol(CSP_D) -> G_DS6(D)
+
+is needed for the reverse nonemptiness implication. Maps in both directions
+are sufficient for equivalence of nonemptiness. Other direct proofs may
+also establish the reverse implication.
+
+2.2 Exact cardinality and uniqueness
+
+An explicit bijection is sufficient and, as a general representation rule,
+the appropriate requirement for transferring exact cardinality and the
+claim that there is exactly one solution.
+
+A mere function, injection, surjection or arbitrary relation does not in
+general preserve exact solution counts in both directions.
+
+2.3 Exact construction in Section 7.2
+
+The CSP construction in Section 7.2 uses the same typed assignments and
+the exact same required predicates. Its solution set is identified with
+G_DS6(D) by identity on assignments. This is a bijection.
+
+C17 VERDICT: PASS.
+
+Qualification: the statement is a general safe transfer rule. Special
+one-directional conclusions can sometimes be obtained from weaker maps
+plus additional hypotheses, but those are not the general rule claimed
+in Section 8.1.
+
+======================================================================
+3. C18 AUDIT: CE-8 CLASSIFICATION
+======================================================================
+
+Record 076 correctly classifies CE-8 as incomplete-input rejection.
+
+A purported realization missing E_req or required kappa data is not a
+complete instance of the declared realization type. It must be rejected
+before coherence or selector admissibility is evaluated.
+
+This is not a counterexample demonstrating ambiguity among valid
+realizations. It is an input-validation condition.
+
+C18 VERDICT: PASS.
+
+======================================================================
+4. C19 AUDIT: EXACTLY-ONCE CONSTRAINT REPRESENTATION
+======================================================================
+
+Record 076 now makes the representation choice explicit in the constraint
+registry C.
+
+The registry includes:
+- I_req and I_opt;
+- the predicate table;
+- scope and source data;
+- F_gen, the indexed generated predicate families;
+- representation_mode, assigning exactly one mode to each family;
+- generation_rule, defining the generated predicates deterministically.
+
+I_req remains the complete identifier set for required predicates in both
+modes.
+
+For each generated family, exactly one of the following is selected:
+(STORED) each predicate is explicitly assigned in the predicate table;
+(GENERATED) each required identifier receives exactly one predicate from
+a deterministic generation rule.
+
+The text prohibits:
+- representing the same family in both modes;
+- duplicate generated identifiers;
+- assigning two different predicates to one identifier;
+- omitting a required identifier from I_req.
+
+Sections 4.3 and 4.4 apply the same exactly-once rule to required edge and
+direct-path predicate families. Section 4.6 applies it to the active
+required conjunction, including required literal predicates.
+
+C19 VERDICT: PASS.
+
+Important semantic distinction:
+Two different source obligations may happen to define extensionally
+equivalent predicates. That is not automatically duplicate generation if
+they have distinct source identifiers and each source obligation is
+deliberately required. The prohibition concerns double representation or
+duplicate generation of the same indexed obligation. If the project intends
+to eliminate logically redundant obligations as well, it must add a
+separate normalization rule. R2 does not silently identify distinct source
+obligations merely because their truth sets coincide.
+
+======================================================================
+5. REGRESSION TEST REVIEW
+======================================================================
+
+CE-1: package coherence does not imply selector existence.
+PASS. A coherent relation-level loop comparison can coexist with an
+unsatisfied required loop edge.
+
+CE-2: local compatibility does not imply uniqueness.
+PASS. An identity relation between two Boolean carriers admits two global
+selectors.
+
+CE-3: apartness does not imply uniqueness.
+PASS. A binary inequality constraint on two Boolean carriers admits two
+selectors.
+
+CE-4: a cycle can have multiple realizations.
+PASS. A three-cycle of identity relations admits 000 and 111.
+
+CE-5: local support does not imply global consistency.
+PASS. An odd cycle of Boolean inequality constraints has no global selector.
+
+CE-6: pairwise projections can lose a ternary constraint.
+PASS. The even-parity ternary relation has four solutions; its pairwise
+projections are full and admit eight assignments.
+
+CE-7: path composition can lose full-selector multiplicity.
+PASS. Existential elimination of the intermediate coordinate preserves
+endpoint reachability but can merge distinct full selectors.
+
+CE-8: incomplete-input rejection.
+PASS. This is a type/validation rejection, not an ambiguity counterexample.
+
+The retained tests are useful regression tests. They do not prove general
+correctness of the entire specification.
+
+======================================================================
+6. CROSS-RECORD CHECK: CONCRETE REALIZATION D*
+======================================================================
+
+Record 075, Section 6, defines:
+V={a,b,c}
+X_a=X_b=X_c={0,1}
+E_req={e1,e2,e3,f}
+
+The three parallel relations from a to b have intersection:
+M_e1 INTERSECTION M_e2 INTERSECTION M_e3 = {(1,0)}.
+
+The edge f is the identity relation from b to c.
+
+Therefore the mandatory edge constraints force:
+g(a)=1
+g(b)=0
+g(c)=0
+
+and the computed solution set is:
+G_DS6(D*) = {(1,0,0)}.
+
+The direct path p=(f) is also placed in J_Q, with Q_p=M_f=identity.
+Thus its endpoint predicate repeats the condition already imposed by
+the mandatory edge f. This extra predicate is logically redundant and
+does not alter the singleton solution set.
+
+DOCUMENTATION QUALIFICATION:
+Record 075, Section 6.5, says that the required registry contains exactly
+the four mandatory edge predicates and that no additional selector
+predicate is imposed. That sentence is inconsistent with Section 6.4 and
+the declared J_Q={p}: the direct-path predicate is active under the
+specification and is a fifth required predicate, albeit redundant.
+
+The mathematical conclusion for D* remains valid:
+Coh(D*)=TRUE
+G_DS6(D*)={(1,0,0)}
+|G_DS6(D*)|=1
+
+But the registry count in Record 075, Section 6.5, must not be cited as
+an exact count of all active predicates. To make the example contain only
+the four edge predicates, J_Q must be empty. To retain J_Q={p}, the
+registry description must acknowledge the fifth, redundant direct-path
+predicate. No change to Record 075 is made by this audit.
+
+This is a cross-record documentation issue, not a defect in the C17-C19
+rules of Record 076.
+
+======================================================================
+7. ARCHITECTURE AND PROTECTED-AREA CHECK
+======================================================================
+
+Record 076 identifies itself as a revision of Record 074 and states that
+the remaining definitions and architectural choices are preserved.
+
+The changes are confined to:
+- the CSP transfer wording in Section 8.1;
+- the CE-8 classification in Section 9;
+- the exactly-once representation rule in the realization and constraint
+  registry definitions;
+- traceability and next-verification wording reflecting C17-C19.
+
+Protected areas remain unchanged:
+FROZEN_CORE: UNCHANGED
+MASTER_VOLUMES: UNCHANGED
+THEOREM_REGISTRY: UNCHANGED
+CANONICAL_ARCHITECTURE: UNCHANGED
+
+Records 072, 073, 074 and 075 are preserved.
+
+======================================================================
+8. FINAL AUDIT RESULT
+======================================================================
+
+072-R2 is ACCEPTABLE AS A TEMPORARY PROPOSED FOUNDATIONAL SPECIFICATION
+WITH THE CROSS-RECORD D* DOCUMENTATION QUALIFICATION IN SECTION 6.
+
+C17: PASS
+C18: PASS
+C19: PASS
+CE-1 THROUGH CE-8: PASS AS REGRESSION TESTS
+D*: UNIQUE SOLUTION COMPUTATION RETAINED; RECORD 075 SECTION 6.5
+    CONTAINS A REDUNDANT-PREDICATE COUNTING INCONSISTENCY.
+
+This audit does not establish:
+- that 072-R2 is canonical DS-6;
+- that its definitions recover a historical source;
+- that arbitrary valid D has a nonempty or unique G_DS6(D);
+- that the finite CSP results apply outside their stated hypotheses;
+- that Records 066-070 transfer without application-specific verification.
+
+Recommended next step:
+Create a separate correction note for the D* registry wording in Record 075,
+or explicitly accept the fifth redundant predicate in the interpretation
+of that example. Do not modify the Frozen Core, Master Volumes, Theorem
+Registry or canonical architecture.
+
+END OF RECORD 077
