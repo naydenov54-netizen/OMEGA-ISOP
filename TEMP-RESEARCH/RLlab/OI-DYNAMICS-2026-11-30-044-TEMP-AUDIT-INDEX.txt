@@ -14,72 +14,48 @@ FROZEN CORE: UNCHANGED
 ======================================================================
 
 041. OI-DYNAMICS-2026-11-30-041-DETERMINISTIC-ENDOMORPHISM-SELECTION-CRITERION.txt
-
-Finite deterministic subcase:
-A_end(R)=End(X,R).
-Identity always exists.
-Unique dynamics iff the relational structure is endomorphism-rigid:
-every nonidentity map violates at least one R-pair.
-Examples demonstrate both unique and multiple endomorphisms.
+Finite deterministic subcase: A_end(R)=End(X,R). Identity always
+exists. Unique dynamics iff the structure is endomorphism-rigid.
 A realization-specific additional filter can make the admissible
 set empty.
 
 042. OI-DYNAMICS-2026-11-30-042-FINITE-MARKOV-MAXIMUM-ENTROPY-SELECTION.txt
-
-Finite stochastic subcase:
-Markov kernels whose successor distributions for each R-pair
-admit an R-supported coupling.
-The admissible set K_R is nonempty, convex and compact.
-The identity kernel proves nonemptiness.
-Shannon entropy is continuous and strictly concave, so its
-maximum on K_R exists and is unique.
-The selected kernel is equivariant under automorphisms of (X,R).
-The coupling semantics and entropy principle are additional
-research choices, not canonical axioms.
+Finite R-coupled Markov subcase. K_R is nonempty, convex and
+compact. Shannon entropy is continuous and strictly concave, so
+its maximum exists and is unique. The coupling semantics and
+entropy principle are research choices, not canonical axioms.
 
 043. OI-DYNAMICS-2026-11-30-043-INDEPENDENT-AUDIT-DETERMINISTIC-AND-MARKOV-SELECTION.txt
-
-Independent audit of 041 and 042:
-PASS.
-Finite endomorphism criterion, Markov-kernel nonemptiness,
-convexity, compactness, strict-concavity selection and
-automorphism equivariance verified.
+Independent audit of 041 and 042: PASS.
 
 045. OI-DYNAMICS-2026-11-30-045-UNIQUE-DYNAMIC-NONUNIQUE-INVARIANT-MEASURES.txt
-
-Finite counterexample: the maximum-entropy admissible Markov
-kernel is unique, but it has two disjoint closed communicating
-classes and infinitely many invariant probability measures.
-Also proves the Markov operator is a contraction in L2(pi) for
-every invariant probability pi.
+Unique maximum-entropy kernel with two disjoint closed classes
+and infinitely many invariant probability measures.
 
 046. OI-DYNAMICS-2026-11-30-046-INDEPENDENT-AUDIT-UNIQUE-DYNAMIC-MULTIPLE-INVARIANTS.txt
-
-Independent audit of 045: PASS. Kernel parameterization,
-maximum-entropy uniqueness, invariant measures, and L2(pi)
-contraction verified.
+Independent audit of 045: PASS.
 
 066. OI-DYNAMICS-2026-11-30-066-CATEGORY-LEVEL-UNIVERSAL-SELECTOR.txt
-
 DS-3: For a specified small category C_R and covariant functor
-A:C_R->Set of admissible dynamics, the set S_R=lim A is exactly
-the set of universal natural selectors.
-A selector exists iff S_R is nonempty and is unique iff |S_R|=1.
-A parallel-arrow counterexample proves that nonempty local fibers
-and trivial local automorphism groups do not suffice.
-The category and transport functor are research-level structures,
-not canonical Volume II definitions.
+A:C_R->Set, S_R=lim A is exactly the set of universal natural
+selectors. Existence iff S_R is nonempty; uniqueness iff |S_R|=1.
+Parallel-arrow counterexample: nonempty local fibers and trivial
+local automorphism groups do not suffice. Category and functor
+are research-level, not canonical Volume II definitions.
 
 067. OI-DYNAMICS-2026-11-30-067-TRANSPORT-OF-ADMISSIBLE-DYNAMICS.txt
+DS-4A: Deterministic descent through surjective u:X->Y iff
+u(x)=u(x') implies u(Tx)=u(Tx'). For a whole admissible class,
+the condition must hold for every admissible T.
+DS-4B: Finite Markov descent iff strong lumpability.
+Transport respects composition when required descents hold.
 
-DS-4A: A deterministic map T descends uniquely through a
-surjective u:X->Y iff u(x)=u(x') implies u(Tx)=u(Tx').
-For transport of an entire admissible class, this must hold
-for every admissible T.
-DS-4B: Finite Markov descent is equivalent to strong lumpability.
-Transport respects composition when the required descents hold.
-These are transport criteria, not a proof of global selector
-existence.
+068. OI-DYNAMICS-2026-11-30-068-EMBEDDING-TRANSPORT-OBSTRUCTION.txt
+DS-5: A non-surjective embedding does not, by its embedding
+property alone, determine a unique extension of dynamics.
+Explicit witness X={0}, Y={0,1}, with two distinct extensions
+of the identity on X. Volume II configuration embeddings alone
+therefore do not provide unique forward transport A(X)->A(Y).
 
 ======================================================================
 2. CURRENT PHASE 4 STATUS
@@ -92,10 +68,11 @@ STOCHASTIC FINITE SUBCASE:
 CLOSED UNDER THE DECLARED R-COUPLING + MAXIMUM-ENTROPY SEMANTICS.
 
 GENERAL A(R;Phi):
-OPEN. No universal selection principle is derived from R alone.
-DS-3 provides an exact conditional categorical criterion.
-DS-4 provides transport criteria for selected quotient maps.
-The canonical realization category and its morphisms remain open.
+OPEN. DS-3 gives an exact conditional categorical criterion.
+DS-4 gives transport criteria for selected quotient maps.
+DS-5 shows that configuration embeddings alone do not provide
+unique covariant extension of dynamics. The canonical realization
+category and its morphisms remain open.
 
 CONTINUOUS-TIME / SEMIGROUP DYNAMICS:
 OPEN.
@@ -109,22 +86,21 @@ assumption and existing audit boundary. Do not restate as universal.
 
 PHYSICALIZATION:
 NO PHYSICAL TARGET OR PHYSICAL LAW CLAIM IS ESTABLISHED BY 041-043
-OR 066-067.
+OR 066-068.
 
 ======================================================================
 3. PHASE BOUNDARIES
 ======================================================================
 
 PHASE 4 -> PHASE 5:
-- Unique dynamic selection does not imply a unique invariant measure.
-- Invariant-measure uniqueness and convergence remain separate
-  obligations for Phase 5.
+Unique dynamic selection does not imply a unique invariant
+measure. Invariant-measure uniqueness and convergence remain
+separate obligations for Phase 5.
 
 PHASE 6 LINK:
-- DS-4B is the finite strong-lumpability condition already used
-  for exact macro dynamics.
-- The link is a shared mathematical criterion, not circular
-  evidence for universal dynamic selection.
+DS-4B is the finite strong-lumpability condition already used
+for exact macro dynamics. This is a shared mathematical criterion,
+not circular evidence for universal dynamic selection.
 
 ======================================================================
 4. GOVERNANCE
