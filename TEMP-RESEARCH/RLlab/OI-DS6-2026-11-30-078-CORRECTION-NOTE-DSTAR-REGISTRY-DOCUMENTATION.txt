@@ -1,0 +1,235 @@
+OMEGA-ISOP
+TEMPORARY RESEARCH RECORD 078
+CORRECTION NOTE: D* REQUIRED-PREDICATE REGISTRY DOCUMENTATION
+Date: 2026-11-30
+Branch: temp/91-6C-research-workspace
+
+STATUS
+DOCUMENTATION CLARIFICATION
+SUPPLEMENTS RECORD 075 AND THE AUDIT IN RECORD 077
+DOES NOT REPLACE OR REWRITE RECORD 075
+DOES NOT MODIFY RECORD 076 / DS-6 072-R2
+NOT CANONICAL
+NO THEOREM REGISTRY PROMOTION
+
+======================================================================
+0. PURPOSE
+======================================================================
+
+This note resolves the cross-record documentation inconsistency identified
+in Record 077, Section 6, concerning the concrete realization D* in
+Record 075, Sections 6.4-6.5.
+
+Record 075 declares:
+- E_req=E={e1,e2,e3,f};
+- p=(f);
+- P_Q={p};
+- Q_p=M_f;
+- kappa(p)=EQ;
+- J_Q={p}.
+
+Under the definitions retained in 072-R1 and 072-R2, the membership
+p in J_Q activates a required direct-path endpoint predicate in addition
+to the four required edge predicates.
+
+However, Record 075, Section 6.5, describes the required registry as
+containing exactly the four mandatory edge predicates and says that no
+additional selector predicate is imposed.
+
+Those two statements cannot both be literally correct under the declared
+D* data.
+
+This note preserves the declared D* data and corrects the interpretation
+of the registry count. It does not change the mathematical realization.
+
+======================================================================
+1. EXACT REQUIRED PREDICATE ACCOUNTING FOR D*
+======================================================================
+
+1.1 Four mandatory edge obligations
+
+Because E_req=E, the following four edge predicates are required:
+
+C_e1(g): (g(a),g(b)) in M_e1.
+C_e2(g): (g(a),g(b)) in M_e2.
+C_e3(g): (g(a),g(b)) in M_e3.
+C_f(g):  (g(b),g(c)) in M_f.
+
+1.2 One required direct-path endpoint obligation
+
+The declared path is p=(f), with start(p)=b and end(p)=c.
+
+Because p belongs to J_Q, the direct-path predicate is also required:
+
+C_Qp(g): (g(b),g(c)) in Q_p.
+
+The data declare Q_p=M_f and M_f={(0,0),(1,1)}.
+Therefore C_Qp and C_f are extensionally identical predicates on the
+selector space.
+
+1.3 Correct count
+
+At the level of indexed required obligations, D* has five required
+predicate obligations:
+- four mandatory edge obligations;
+- one direct-path endpoint obligation.
+
+At the level of distinct truth conditions, there are four distinct
+conditions, because C_Qp and C_f are extensionally identical.
+
+These are different counts and must not be conflated.
+
+The direct-path predicate is logically redundant relative to C_f, but it
+is still an activated required obligation under the declared J_Q={p}.
+
+======================================================================
+2. APPLICATION OF THE 072-R2 EXACTLY-ONCE RULE
+======================================================================
+
+Record 076 / 072-R2 requires generated required predicates to be
+represented exactly once, using the declared representation mode:
+(STORED) or (GENERATED).
+
+For D*, the implementation of the registry must follow one of these
+consistent approaches:
+
+A. STORED MODE
+Store the four edge predicates and the direct-path predicate under
+distinct source-obligation identifiers. The direct-path predicate must
+not also be generated from J_Q.
+
+B. GENERATED MODE
+Generate the four edge predicates from E_req and the direct-path predicate
+from J_Q, each exactly once under its own source-obligation identifier.
+Do not also store those same generated obligations in the predicate table.
+
+A mixed implementation is permissible only if the representation modes
+are assigned per distinct generated family in accordance with Record 076.
+The same indexed obligation must never be both stored and generated.
+
+The fact that C_Qp and C_f have the same truth set does not by itself
+make them the same indexed obligation. They arise from different declared
+sources: the mandatory edge f and the required direct-path condition p.
+072-R2 does not automatically delete one merely because the two predicates
+are extensionally equivalent.
+
+If the project later wishes to remove logically redundant obligations,
+that requires a separately stated normalization policy. No such policy is
+introduced by this note.
+
+======================================================================
+3. D* SOLUTION SET IS UNCHANGED
+======================================================================
+
+The three parallel edge relations satisfy:
+
+M_e1 INTERSECTION M_e2 INTERSECTION M_e3 = {(1,0)}.
+
+Therefore the first three required edge predicates force:
+
+g(a)=1
+g(b)=0
+
+The required edge f then forces:
+
+g(c)=0
+
+The required direct-path predicate C_Qp repeats the same identity
+condition as C_f. It is satisfied by the forced values and removes no
+additional selector.
+
+Consequently:
+
+Coh(D*)=TRUE
+G_DS6(D*)={(1,0,0)}
+|G_DS6(D*)|=1
+
+The result remains a unique admissible selector for this concrete
+realization. No general existence or uniqueness theorem follows.
+
+======================================================================
+4. CORRECTED READING OF RECORD 075, SECTION 6.5
+======================================================================
+
+For interpretation of Record 075, Section 6.5, replace the sentence:
+
+"The required registry contains exactly the four mandatory edge
+predicates, or uses the equivalent explicit generation from E_req.
+No additional selector predicate is imposed."
+
+with the following corrected text:
+
+"The required obligations comprise the four mandatory edge predicates
+generated from E_req and the required direct-path endpoint predicate
+generated from J_Q={p}. The direct-path predicate is extensionally
+identical to the mandatory edge predicate for f and is therefore
+logically redundant, but it remains a separately indexed source
+obligation. Under 072-R2, each obligation is represented exactly once,
+either as STORED or as GENERATED, never both. There are five indexed
+required obligations and four distinct truth conditions."
+
+This is a documentation correction only. Record 075 remains preserved
+unchanged as the historical record of the earlier review.
+
+======================================================================
+5. ALTERNATIVE NOT SELECTED
+======================================================================
+
+One could instead set J_Q=empty for D*, which would deactivate the
+direct-path selector predicate and leave exactly four indexed required
+obligations.
+
+That alternative is not adopted here because it changes the declared
+D* realization data in Record 075. The present note preserves the
+originally declared J_Q={p} and records its actual consequences.
+
+If a future application deliberately chooses J_Q=empty, it must create
+and identify a separately versioned realization rather than silently
+reinterpret the existing D*.
+
+======================================================================
+6. SCOPE AND PROTECTED AREAS
+======================================================================
+
+This note:
+- clarifies the predicate accounting for D*;
+- applies the exactly-once representation rule of 072-R2;
+- preserves the five source obligations implied by the declared inputs;
+- preserves the computed solution set.
+
+This note does not:
+- edit Record 075;
+- edit Record 076 / 072-R2;
+- change any definition in DS-6;
+- alter the tuple architecture;
+- alter the Frozen Core;
+- alter Master Volumes;
+- alter the Theorem Registry;
+- establish canonical status.
+
+FROZEN_CORE: UNCHANGED
+MASTER_VOLUMES: UNCHANGED
+THEOREM_REGISTRY: UNCHANGED
+CANONICAL_ARCHITECTURE: UNCHANGED
+RECORD 075: PRESERVED
+RECORD 076 / 072-R2: PRESERVED
+RECORD 077: PRESERVED
+RECORD 078: DOCUMENTATION CLARIFICATION ONLY
+
+======================================================================
+7. FINAL STATUS
+======================================================================
+
+The D* registry documentation inconsistency is resolved by distinguishing
+indexed source obligations from extensionally distinct truth conditions.
+
+Correct D* accounting:
+- 5 indexed required obligations;
+- 4 distinct truth conditions;
+- 1 redundant direct-path predicate;
+- 1 admissible selector: (1,0,0).
+
+The mathematical conclusion of Record 075 and the audit verdict in
+Record 077 remain unchanged.
+
+END OF RECORD 078
