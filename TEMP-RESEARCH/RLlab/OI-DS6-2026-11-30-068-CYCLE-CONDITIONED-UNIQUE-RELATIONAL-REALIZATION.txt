@@ -1,0 +1,456 @@
+OMEGA-ISOP — TEMPORARY RESEARCH RECORD 068
+DS-6.2-F: CYCLE-CONDITIONED UNIQUE RELATIONAL REALIZATION
+DATE: 2026-11-30
+WORKSTREAM: DS-6 Mathematical Development
+PREDECESSORS: Records 066 and 067
+EVIDENCE_CLASS: Exact finite-CSP uniqueness criterion by tree-decomposition dynamic programming
+STATUS: TEMPORARY RESEARCH — NOT CANONICAL
+CANONICAL_STATUS: UNCHANGED
+FROZEN_CORE: UNCHANGED
+NEW_AXIOMS: NONE
+NEW_CANONICAL_DEFINITIONS: NONE
+INDEPENDENT_EXTERNAL_AUDIT: NOT PERFORMED
+
+======================================================================
+0. PURPOSE AND CLAIM BOUNDARY
+======================================================================
+
+Record 067 gives a sufficient structural theorem based on a singleton
+projected root domain and singleton tree fibers. Those hypotheses are
+not necessary: non-tree constraints and cycles may eliminate locally
+available alternatives only after global compatibility is imposed.
+
+This record develops a more general finite-CSP method. It counts
+globally compatible assignments by dynamic programming over a tree
+decomposition. It does not require:
+- singleton local domains;
+- singleton edge fibers;
+- functional or bijective binary relations;
+- uniqueness to be visible before cyclic constraints are applied.
+
+The theorem is exact for the finite relational/CSP semantics defined
+below. It is NOT yet a theorem of canonical OMEGA-ISOP DS-6. The exact
+correspondence between canonical DS-6 selectors and the finite CSP
+solutions remains an open dependency.
+
+======================================================================
+1. FINITE RELATIONAL INSTANCE
+======================================================================
+
+Let V be a finite set of variables. Each v in V has a finite,
+nonempty domain A_v.
+
+Let C_1,...,C_m be finite-arity constraints. Constraint C_j has scope
+S_j subseteq V and relation
+
+C_j subseteq PRODUCT_{v in S_j} A_v.
+
+A global assignment s assigns one value s(v) in A_v to every v.
+It is a solution iff
+
+s restricted to S_j belongs to C_j, for every j=1,...,m.
+
+Let Sol denote the set of all such solutions.
+
+Construct the primal graph: two distinct variables are adjacent
+whenever they occur together in the scope of some constraint.
+
+Let (T,{B_t}) be a tree decomposition of the primal graph, with a
+chosen root t0. Thus:
+(TD1) every variable occurs in at least one bag B_t;
+(TD2) for every primal-graph edge {u,v}, some bag contains u and v;
+(TD3) for every variable v, the bags containing v form a connected
+      subtree of T.
+
+Every constraint scope S_j must be contained in at least one bag.
+This follows from the clique-in-a-bag property for finite tree
+decompositions of the primal graph, since each scope is a clique.
+For safety, the certificate must explicitly identify a bag
+containing each S_j.
+
+Assign each constraint C_j to exactly one bag t, denoted owner(j),
+such that S_j subseteq B_t. This avoids double-counting constraints.
+
+For each node t, define the local bag relation L_t as the set of
+assignments alpha:B_t -> PRODUCT_{v in B_t} A_v that satisfy every
+constraint assigned to t:
+
+L_t = { alpha in PRODUCT_{v in B_t} A_v :
+        alpha restricted to S_j belongs to C_j
+        for every j with owner(j)=t }.
+
+An empty set of assigned constraints imposes no local restriction.
+
+======================================================================
+2. SEPARATORS AND SUBTREE STATES
+======================================================================
+
+Root T at t0. For every non-root node t, let p(t) be its parent and
+define the separator
+
+S_t = B_t INTERSECTION B_{p(t)}.
+
+Let V_t be the union of all bags in the subtree rooted at t.
+
+For an assignment sigma:S_t -> PRODUCT_{v in S_t} A_v, define
+N_t(sigma) to be the number of assignments x to V_t such that:
+(i) x restricted to S_t equals sigma;
+(ii) x satisfies every constraint whose owner lies in the subtree
+     rooted at t.
+
+At the root, S_t0 is empty. There is exactly one assignment on the
+empty set. Therefore N_t0(empty) counts all global solutions.
+
+The connectedness condition (TD3) ensures that the intersection
+between a child subtree and the remainder of the decomposition is
+contained in the corresponding separator. Consequently, child
+subtree extensions are conditionally independent once the parent
+bag assignment is fixed.
+
+======================================================================
+3. DYNAMIC-PROGRAMMING RECURRENCE
+======================================================================
+
+For each node t and each separator assignment sigma on S_t:
+
+N_t(sigma) =
+  SUM over all alpha in L_t with alpha restricted to S_t = sigma
+  of
+  PRODUCT over children u of t of
+      N_u(alpha restricted to S_u).
+
+At a leaf, the product over children is the empty product, equal to 1.
+Thus:
+
+N_t(sigma) =
+  number of alpha in L_t extending sigma.
+
+At the root:
+
+N_root(empty) =
+  SUM over alpha in L_root
+  of
+  PRODUCT over children u of root
+      N_u(alpha restricted to S_u).
+
+The exact root identity is:
+
+N_root(empty) = |Sol|.
+
+This recurrence includes all constraints, including constraints
+corresponding to non-tree edges, cycles, and higher-arity relations.
+Such constraints are enforced in the bag to which they are assigned.
+Cycle-conditioned elimination is therefore represented directly
+through compatibility across separators and bags.
+
+======================================================================
+4. THEOREM 068-A — EXACT UNIQUE-REALIZATION CRITERION
+======================================================================
+
+THEOREM.
+
+For every finite relational instance and every valid tree
+decomposition with each constraint assigned to exactly one bag
+containing its scope, the recurrence in Section 3 computes the exact
+number of global solutions at the root:
+
+N_root(empty) = |Sol|.
+
+Consequently:
+
+|Sol| = 1
+IFF
+N_root(empty) = 1.
+
+Equivalently, the finite relational instance has exactly one global
+realization iff its root dynamic-programming count is exactly one.
+
+PROOF SKETCH BY INDUCTION ON THE DECOMPOSITION TREE.
+
+For a node t, fix a separator assignment sigma.
+
+Every valid assignment to V_t restricting to sigma has a unique
+restriction alpha to B_t. Since all constraints owned by t have
+scope inside B_t, alpha must belong to L_t.
+
+Once alpha is fixed, each child subtree u must be assigned an
+extension whose restriction to S_u equals alpha restricted to S_u.
+By the running-intersection property, distinct child subtrees have
+no shared variables outside B_t. Therefore their extensions can be
+chosen independently conditional on alpha, and the number of
+combined extensions is the product of their counts.
+
+Different bag assignments alpha yield disjoint sets of assignments
+to V_t. Summing over all compatible alpha gives the recurrence.
+
+The leaf case holds because there are no child subtrees. Induction
+therefore establishes the interpretation of N_t for every node.
+
+At the root, V_root=V and S_root is empty. Every constraint is owned
+by exactly one node. Hence the root count is exactly the number of
+global solutions. The uniqueness equivalence follows immediately.
+QED.
+
+======================================================================
+5. SATURATING COUNT: A UNIQUENESS CERTIFICATE WITHOUT FULL COUNTS
+======================================================================
+
+To decide only whether the number of solutions is zero, one, or at
+least two, exact large integer counts are unnecessary.
+
+Use the set K={0,1,2}, where:
+0 means no solution;
+1 means exactly one solution;
+2 means at least two solutions.
+
+Define saturated addition and multiplication:
+
+a PLUS_CAP b = min(2, a+b).
+
+a TIMES_CAP b = min(2, a*b).
+
+The dynamic-programming recurrence is evaluated using PLUS_CAP and
+TIMES_CAP instead of ordinary addition and multiplication.
+
+The resulting root value k_root satisfies:
+
+k_root = 0  IFF |Sol|=0;
+k_root = 1  IFF |Sol|=1;
+k_root = 2  IFF |Sol|>=2.
+
+This is exact because truncation at 2 preserves the distinction
+between zero, one, and at least two under nonnegative addition and
+multiplication.
+
+The certificate therefore does not require enumerating or storing
+all global solutions. It does require processing the bag states
+specified by the chosen decomposition.
+
+======================================================================
+6. ROOT ANCHORING AS A CONSEQUENCE, NOT AN EXTRA AXIOM
+======================================================================
+
+Choose any variable r in V.
+
+If |Sol|=1 and the unique solution is s*, then necessarily:
+
+{ s(r) : s in Sol } = { s*(r) }.
+
+Thus the global root value is unique as a consequence of global
+uniqueness. It need not be assumed from local coordinate projections.
+
+Important distinction:
+
+The projection-based domain D_r from Record 067 may contain multiple
+values even when the global solution is unique. Cyclic and
+higher-arity constraints can eliminate all but one of those values.
+
+The exact tree-decomposition count detects this global elimination.
+It does not falsely infer root anchoring from local projections.
+
+======================================================================
+7. UNIQUE RELATIONAL CONTINUATION AS A CONSEQUENCE
+======================================================================
+
+Suppose |Sol|=1, with unique solution s*.
+
+For any separator S_t and the separator state
+sigma*=s* restricted to S_t, the number of subtree extensions
+compatible with sigma* is exactly one:
+
+N_t(sigma*)=1.
+
+There is at least one such extension, namely the restriction of s*.
+If there were a second distinct extension inside V_t with the same
+separator state, the running-intersection property would permit it
+to be combined with the unique outside assignment, producing a
+second global solution. This contradicts |Sol|=1.
+
+Therefore every separator state reached by the unique global
+solution has exactly one compatible subtree continuation.
+
+This is a contextual, separator-conditioned uniqueness statement.
+It is not the same as requiring every individual binary relation
+fiber to be singleton. A local relation may remain multivalued while
+the complete subtree constraints and cyclic compatibility leave
+only one extension.
+
+Thus root anchoring and unique continuation can be derived from
+global uniqueness in this dynamic-programming representation, rather
+than postulated as independent local hypotheses.
+
+======================================================================
+8. RELATION TO RECORD 067
+======================================================================
+
+Record 067 proves a sufficient certificate using:
+(A) singleton projected root domain;
+(B) singleton fibers along a selected spanning tree;
+(C) full residual compatibility.
+
+Record 068 replaces these sufficient local conditions with an exact
+global count over a tree decomposition.
+
+The logical distinction is:
+
+Record 067:
+  Conditions (A)-(C) imply |Sol|=1.
+
+Record 068:
+  The dynamic-programming recurrence computes |Sol| exactly;
+  root count 1 is equivalent to |Sol|=1.
+
+Record 068 covers cases in which:
+- D_r contains multiple locally possible values;
+- individual tree-edge fibers are multivalued;
+- non-tree constraints or cycles eliminate alternatives;
+- higher-arity constraints participate in the elimination.
+
+Record 068 is an exact criterion for finite CSP semantics, but it
+may require more computational work than the structural certificate
+of Record 067.
+
+======================================================================
+9. COMPLEXITY AND LIMITATIONS
+======================================================================
+
+Let w be the width of the tree decomposition, so each bag has at
+most w+1 variables. Let q be the maximum domain size.
+
+A direct table implementation has at most q^(w+1) bag assignments
+per bag. Runtime is exponential in the decomposition width in the
+general case, with additional factors depending on the number of
+bags and constraints.
+
+For bounded treewidth and bounded finite domains, the dynamic
+program is tractable (polynomial in the instance size for fixed
+bounds).
+
+No polynomial-time claim is made for arbitrary treewidth, arbitrary
+domain sizes, or succinctly encoded relations.
+
+A tree decomposition is not a proof of uniqueness by itself.
+The recurrence must be executed or independently checked, and every
+constraint must be assigned to a bag containing its complete scope.
+
+For non-finite domains or infinite relations, this record does not
+establish a corresponding algorithm or theorem.
+
+======================================================================
+10. COMPUTABLE CERTIFICATE
+======================================================================
+
+A checkable certificate consists of:
+
+1. Variables and their finite domains.
+2. Every constraint, exact scope, and relation semantics.
+3. A tree decomposition and its bags.
+4. Verification of TD1, TD2, and TD3.
+5. For every constraint, the unique owner bag containing its scope.
+6. The local bag relations L_t or a reproducible procedure to derive
+   them from the declared constraints.
+7. The separator-state tables N_t, or their saturated values
+   in {0,1,2}.
+8. The recurrence verification at every node.
+9. The root result k_root=1.
+
+The certificate must permit independent checking without relying on
+an assertion that the solution set is unique.
+
+======================================================================
+11. RELATION TO THE TARGET G_DS6
+======================================================================
+
+The project target remains:
+
+G_DS6 = {g*}
+
+and
+
+|G_DS6| = 1.
+
+Theorem 068-A establishes this target only after a formal
+representation theorem proves that:
+
+(i) the canonical DS-6 global selectors are exactly the solutions
+    of the represented finite relational instance;
+
+(ii) every canonical DS-6 constraint is represented with its exact
+     scope and semantics;
+
+(iii) the chosen finite domains faithfully represent the admissible
+      DS-6 values;
+
+(iv) the tree-decomposition recurrence counts each canonical
+     selector exactly once;
+
+(v) no canonical condition is omitted or added by the encoding.
+
+Until this correspondence is proved, the result is:
+
+|Sol(M)|=1 for the stated finite CSP model,
+
+not automatically:
+
+|G_DS6|=1 for canonical OMEGA-ISOP.
+
+======================================================================
+12. OPEN MATHEMATICAL AND CANONICAL DEPENDENCIES
+======================================================================
+
+OPEN-1: Recover the authoritative DS-6.1 and DS-6.2 definitions,
+including the exact definition of G_DS6.
+
+OPEN-2: Establish whether DS-6 admissible selectors form a finite
+relational/CSP instance, or whether a more general semantic model
+is required.
+
+OPEN-3: Prove exact correspondence between canonical selectors and
+the solutions counted by the representation.
+
+OPEN-4: Determine whether the canonical DS-6 constraints admit a
+useful tree decomposition, bounded-width representation, or another
+separator-based structure.
+
+OPEN-5: Audit apartness semantics in the canonical DS-6 source.
+Do not assume the realization-dependent A1-A3 package is universal.
+
+OPEN-6: Independently verify the recurrence and its encoding against
+the complete canonical constraint set.
+
+No open item is silently assumed solved by this record.
+
+======================================================================
+13. STATUS AND GOVERNANCE
+======================================================================
+
+DS-6.2-F:
+EXACT FINITE-CSP UNIQUE-REALIZATION CRITERION PROVED, conditional on
+the finite relational representation and valid tree decomposition.
+
+CYCLE-CONDITIONED ELIMINATION:
+FORMALIZED in the finite CSP setting through separator-conditioned
+dynamic programming.
+
+ROOT ANCHORING:
+DERIVED as a consequence of a unique global solution, not required
+as a local projection hypothesis.
+
+UNIQUE RELATIONAL CONTINUATION:
+DERIVED for separator states reached by the unique global solution.
+No global singleton-fiber condition is claimed.
+
+FULL CANONICAL DS-6 CLOSURE:
+OPEN pending authoritative definitions and exact selector/CSP
+correspondence.
+
+CANONICAL_STATUS: UNCHANGED.
+FROZEN_CORE: UNCHANGED.
+CANONICAL_DEFINITIONS: UNCHANGED.
+THEOREM_REGISTRY: UNCHANGED.
+NEW_AXIOMS: NONE.
+MASTER VOLUMES: UNCHANGED.
+EXTERNAL INDEPENDENT AUDIT: NOT PERFORMED.
+GITHUB RECORD: TEMPORARY RESEARCH ONLY.
+
+END OF RECORD 068
