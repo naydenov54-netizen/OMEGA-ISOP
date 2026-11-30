@@ -1,0 +1,111 @@
+OMEGA-ISOP
+PHASE 5 / PERSISTENCE
+INDEPENDENT AUDIT OF RECORD 047
+
+ID: OI-PERSISTENCE-2026-11-30-048-INDEPENDENT-AUDIT-FINITE-MARKOV-PERSISTENCE-CRITERIA
+DATE: 2026-11-30
+BRANCH: temp/91-6C-research-workspace
+STATUS: INDEPENDENT MATHEMATICAL AUDIT
+CANONICAL STATUS: NO CHANGE
+FROZEN CORE: UNCHANGED
+
+======================================================================
+0. AUDIT TARGET
+======================================================================
+
+Record 047 establishes finite-state Markov criteria for:
+- existence of invariant distributions;
+- uniqueness of invariant distributions;
+- convergence from every initial distribution.
+
+======================================================================
+1. INVARIANT DISTRIBUTION EXISTENCE
+======================================================================
+
+VERDICT:
+PASS.
+
+The Cesaro averages lie in the compact probability simplex.
+The difference:
+mu_n P - mu_n = (mu P^n - mu)/n
+has total variation norm tending to zero.
+Every convergent subsequence therefore has an invariant limit.
+
+======================================================================
+2. UNIQUE INVARIANT DISTRIBUTION
+======================================================================
+
+VERDICT:
+PASS.
+
+Every finite Markov chain has at least one closed communicating
+class. Each closed irreducible class has a unique stationary
+probability supported on that class.
+
+Transient states have zero mass in every invariant probability.
+Every invariant probability is a convex combination of the
+class-supported stationary probabilities.
+
+Thus there is exactly one invariant probability iff there is
+exactly one closed communicating class.
+
+======================================================================
+3. CONVERGENCE FROM ALL INITIAL DISTRIBUTIONS
+======================================================================
+
+VERDICT:
+PASS.
+
+If there is exactly one closed communicating class and it is
+aperiodic, the finite irreducible chain on that class converges
+to its unique stationary distribution. The transient mass
+vanishes, so every initial distribution converges to the same
+stationary distribution.
+
+Conversely:
+- if there are at least two closed classes, their distinct
+  class-supported stationary distributions already prevent
+  convergence to a common limit for every initial distribution;
+- if the unique closed class is periodic, convergence fails
+  for some initial distributions supported in that class.
+
+The corrected wording in record 047 properly separates the
+multiple-class case from periodicity.
+
+======================================================================
+4. EXAMPLES
+======================================================================
+
+VERDICT:
+PASS.
+
+Identity on two states has two closed singleton classes and
+multiple stationary distributions.
+
+The two-cycle has one closed class of period 2, a unique
+stationary distribution, and no convergence from a point mass.
+
+The uniform two-state kernel has one closed aperiodic class
+and reaches its unique stationary distribution in one step.
+
+======================================================================
+5. FINAL AUDIT
+======================================================================
+
+RECORD 047:
+PASS — finite-state invariant existence, uniqueness and
+all-initial-state convergence criteria.
+
+CANONICAL STATUS:
+UNCHANGED.
+
+FROZEN CORE:
+UNCHANGED.
+
+THEOREM REGISTRY:
+UNCHANGED.
+
+RL REGISTRATION:
+NOT PERFORMED.
+
+END OF INDEPENDENT AUDIT
