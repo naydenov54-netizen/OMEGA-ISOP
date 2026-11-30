@@ -1,0 +1,261 @@
+OMEGA-ISOP
+PHASE 6 / ORGANIZATION
+FINITE OPERATIONAL PROFILE AND NON-UNIQUENESS OF SCALARIZATION
+
+ID: OI-ORGANIZATION-2026-11-30-054-PARETO-ORGANIZATION-PROFILE-NO-GENERIC-SCALAR
+DATE: 2026-11-30
+BRANCH: temp/91-6C-research-workspace
+PATH: TEMP-RESEARCH/RLlab/
+STATUS: DOMAIN-RELATIVE ORGANIZATIONAL CRITERION + NO-GO RESULT
+CANONICAL STATUS: NO CHANGE
+FROZEN CORE: UNCHANGED
+
+======================================================================
+0. PURPOSE AND DOMAIN
+======================================================================
+
+Volume II treats operational organization as criterion-relative
+and identifies several possible dimensions:
+- persistence of identity-relevant response classes;
+- operational distinguishability;
+- response stability;
+- relational coherence;
+- admissible dynamics.
+
+It does not establish a universal scalar organizational metric.
+
+This record formalizes a finite two-criterion subcase and proves
+that the selected criteria do not determine a unique scalar
+ranking without an additional preference parameter.
+
+Let:
+X be a finite set with |X|>=2,
+P a Markov kernel on X,
+h:X->Y a finite-valued operational response map.
+
+The response classes are the nonempty fibers:
+
+F_y={x in X | h(x)=y},
+for y in h(X).
+
+======================================================================
+1. OPERATIONAL DISTINGUISHABILITY SCORE
+======================================================================
+
+Define:
+
+D(h)=(|h(X)|-1)/(|X|-1).
+
+Then:
+0<=D(h)<=1.
+
+Boundary cases:
+- D(h)=0 iff h is constant;
+- D(h)=1 iff h is injective.
+
+This is a normalized finite-state distinguishability score.
+It is relative to the selected response map h and is not
+an ontological measure of distinctness.
+
+======================================================================
+2. FINITE-HORIZON IDENTITY PERSISTENCE SCORE
+======================================================================
+
+Fix an operational horizon N>=1.
+
+For x in F_y define:
+
+s_N(x,F_y)=
+Pr_x(X_1 in F_y, ..., X_N in F_y).
+
+Define:
+
+Pers_N(h,P)=
+min over y in h(X)
+min over x in F_y
+s_N(x,F_y).
+
+Then:
+0<=Pers_N(h,P)<=1.
+
+Interpretation:
+The score is the worst-case probability that a state remains
+inside its own operational response class throughout the
+declared horizon.
+
+This is a finite-horizon operational persistence score of the
+type formalized in record 052.
+
+======================================================================
+3. THE TWO-CRITERION ORGANIZATION PROFILE
+======================================================================
+
+Define the operational profile:
+
+V_N(h,P)=(Pers_N(h,P),D(h)).
+
+Order profiles by Pareto dominance:
+
+(p1,d1) >=_Pareto (p2,d2)
+IFF
+p1>=p2 AND d1>=d2.
+
+Two profiles are incomparable when one has greater persistence
+and the other has greater distinguishability.
+
+A threshold-based operational organization criterion may be
+declared as:
+
+Pers_N(h,P)>=p_min
+AND
+D(h)>=d_min,
+
+where p_min and d_min are explicitly selected thresholds.
+
+This is a criterion-relative organization definition.
+It is not a universal necessary-and-sufficient law for every
+possible organizational formalism.
+
+======================================================================
+4. CONCRETE TRADE-OFF EXAMPLE
+======================================================================
+
+Let:
+X={0,1}.
+
+MODEL A:
+P_A is the identity kernel.
+h_A is constant:
+h_A(0)=h_A(1).
+
+Then:
+D(h_A)=0.
+There is one response class X.
+The identity kernel never leaves X, so:
+Pers_1(h_A,P_A)=1.
+
+Thus:
+V_1(A)=(1,0).
+
+MODEL B:
+P_B is the deterministic swap:
+P_B(0,1)=1,
+P_B(1,0)=1.
+
+h_B is injective:
+h_B(0) != h_B(1).
+
+Then:
+D(h_B)=1.
+Each response class is a singleton.
+The swap leaves the initial response class after one step, so:
+Pers_1(h_B,P_B)=0.
+
+Thus:
+V_1(B)=(0,1).
+
+Both kernels are admissible under the unconstrained finite
+Markov realization R=empty.
+
+The two profiles are Pareto-incomparable:
+(1,0) is better in persistence;
+(0,1) is better in distinguishability.
+
+======================================================================
+5. NO UNIQUE SCALARIZATION FROM THE TWO CRITERIA ALONE
+======================================================================
+
+For any alpha in (0,1), define:
+
+Omega_alpha(p,d)=alpha*p+(1-alpha)*d.
+
+Every Omega_alpha:
+- maps [0,1]^2 into [0,1];
+- is strictly increasing in each coordinate;
+- respects Pareto dominance.
+
+But:
+
+Omega_alpha(V_1(A))=alpha.
+
+Omega_alpha(V_1(B))=1-alpha.
+
+Therefore:
+- if alpha>1/2, Model A ranks higher;
+- if alpha<1/2, Model B ranks higher;
+- if alpha=1/2, they tie.
+
+All these scalarizations satisfy the same normalization
+and monotonicity conditions.
+
+Hence the two operational criteria do not determine a unique
+scalar organizational ranking.
+
+A scalar Omega requires an additional preference rule,
+weighting principle, lexicographic priority, or other
+selection axiom.
+
+This is a non-uniqueness theorem for scalarization, not a proof
+that scalar organizational metrics are impossible.
+
+======================================================================
+6. CONSEQUENCE FOR THE OMEGA ORGANIZATION METRIC
+======================================================================
+
+The Volume II expression:
+
+Omega(org | L,O)=F(C,P,D,S,Rel,A_D)
+
+cannot become a unique canonical scalar merely by listing
+its arguments.
+
+At minimum, a proposed scalar must declare:
+- the domain of candidate organizations;
+- the codomain and normalization;
+- the exact definitions of C, P, D, S, Rel and A_D;
+- invariance under the admissible transformations;
+- the monotonicity or ordering requirements;
+- how trade-offs between criteria are resolved.
+
+The present finite result shows why the trade-off rule matters.
+
+A vector-valued profile with Pareto order is available without
+choosing arbitrary scalar weights. A scalarization is an
+additional modeling decision.
+
+======================================================================
+7. SCOPE AND NON-IMPLICATIONS
+======================================================================
+
+This record covers:
+- finite state spaces;
+- one finite operational response map;
+- one finite Markov kernel;
+- finite-horizon persistence;
+- normalized distinguishability by number of response classes.
+
+It does not establish:
+- a universal organizational metric;
+- universal minimality;
+- causal organization;
+- physical organization;
+- emergence;
+- an OMEGA-specific empirical prediction.
+
+High persistence alone is not organization.
+High distinguishability alone is not organization.
+A Pareto profile is not an ontological measure.
+
+======================================================================
+8. GOVERNANCE
+======================================================================
+
+FROZEN CORE: UNCHANGED.
+MASTER VOLUMES: UNCHANGED.
+NEW AXIOMS: NONE.
+NEW CANONICAL DEFINITIONS: NONE.
+THEOREM REGISTRY: UNCHANGED.
+RL REGISTRATION: NOT PERFORMED.
+PHYSICAL CLAIM: NONE.
+
+END OF FINITE ORGANIZATION PROFILE RESULT
