@@ -1,0 +1,225 @@
+OMEGA-ISOP
+DYNAMIC SELECTION — TRANSPORT OF ADMISSIBLE DYNAMICS
+RESEARCH RECORD: 067
+DATE: 2026-11-30
+BRANCH: temp/91-6C-research-workspace
+PATH: TEMP-RESEARCH/RLlab/
+STATUS: CONDITIONAL GENERAL MATHEMATICAL RESULT
+CANONICAL STATUS: RESEARCH ONLY
+FROZEN CORE: UNCHANGED
+
+======================================================================
+1. PURPOSE
+======================================================================
+
+Record 066 formulated universal selection as a compatible family
+over a category of realizations and a covariant admissible-dynamics
+functor A:C_R->Set.
+
+A key missing ingredient is a justified transport map:
+
+  A(u):A(r)->A(s)
+
+for a morphism u:r->s.
+
+This record gives exact transport criteria for deterministic
+finite/set-based dynamics and finite-state Markov kernels.
+
+The results do not define a canonical category of all
+OMEGA-ISOP realizations. They specify when a chosen class of
+surjective coarse-graining maps can transport all admissible
+dynamics.
+
+======================================================================
+2. DETERMINISTIC DESCENT
+======================================================================
+
+Let X,Y be sets, let u:X->Y be surjective, and let T:X->X.
+
+We seek T_bar:Y->Y satisfying:
+
+  u o T = T_bar o u.
+
+THEOREM DS-4A.
+
+Such a map T_bar exists if and only if:
+
+  FOR ALL x,x' in X:
+    u(x)=u(x') -> u(T(x))=u(T(x')).
+
+When it exists, it is unique.
+
+PROOF.
+
+Necessity:
+If u o T=T_bar o u and u(x)=u(x'), then
+
+  u(T(x))=T_bar(u(x))
+         =T_bar(u(x'))
+         =u(T(x')).
+
+Sufficiency:
+For y in Y, choose x with u(x)=y and define
+
+  T_bar(y)=u(T(x)).
+
+The stated condition makes this definition independent of the
+choice of x. Surjectivity ensures that every y has a preimage.
+Uniqueness follows because every y is u(x) for some x. QED.
+
+The condition says that the equivalence relation induced by u
+is a congruence for T.
+
+======================================================================
+3. TRANSPORT OF THE WHOLE ADMISSIBLE CLASS
+======================================================================
+
+Let A(X) be a selected class of deterministic maps X->X.
+
+For a fixed surjective u:X->Y, a total transport map
+
+  A(u):A(X)->A(Y)
+
+is defined by descent for every member T of A(X) if and only if:
+
+  FOR ALL T in A(X), FOR ALL x,x' in X:
+    u(x)=u(x') -> u(T(x))=u(T(x')).
+
+For each T, the transported dynamic is the unique T_bar from
+DS-4A.
+
+This condition is stronger than descent of one selected dynamic.
+It is necessary when the functor is intended to transport the
+entire admissible fiber A(X).
+
+======================================================================
+4. FUNCTORIALITY UNDER COMPOSABLE QUOTIENT MAPS
+======================================================================
+
+Let u:X->Y and v:Y->Z be surjective maps.
+
+Suppose every T in A(X) descends along u, and its induced
+dynamic T_Y descends along v to T_Z.
+
+Then:
+
+  u o T = T_Y o u
+  v o T_Y = T_Z o v
+
+Consequently:
+
+  (v o u) o T = T_Z o (v o u).
+
+By uniqueness in DS-4A, the dynamic induced along v o u is T_Z.
+
+Thus transport respects composition:
+
+  A(v o u) = A(v) o A(u)
+
+on every dynamic for which the stated descents hold.
+
+Identity maps induce identity transports.
+
+Therefore a collection of such quotient maps, closed under
+composition and identities, yields a covariant transport
+structure on the corresponding admissible-dynamics classes.
+
+This establishes the functor laws for this restricted class of
+maps. It does not show that all realization morphisms in
+OMEGA-ISOP must be quotient maps.
+
+======================================================================
+5. FINITE MARKOV DESCENT
+======================================================================
+
+Let X,Y be finite sets, u:X->Y be surjective, and P be a Markov
+kernel on X.
+
+For B subseteq Y define the probability of reaching its fiber:
+
+  P(x,u^(-1)(B))
+    = SUM_{z in u^(-1)(B)} P(x,z).
+
+THEOREM DS-4B (STRONG LUMPABILITY TRANSPORT).
+
+There exists a Markov kernel P_bar on Y satisfying
+
+  P_bar(u(x),B)=P(x,u^(-1)(B))
+
+for all x in X and B subseteq Y if and only if:
+
+  FOR ALL x,x' in X with u(x)=u(x'),
+  FOR ALL B subseteq Y:
+
+    SUM_{z in u^(-1)(B)} P(x,z)
+    =
+    SUM_{z in u^(-1)(B)} P(x',z).
+
+When it exists, P_bar is unique.
+
+This is the finite-state strong lumpability criterion.
+
+For a whole admissible class K(X) of kernels, a total transport
+K(u):K(X)->K(Y) by this construction requires the criterion
+for every P in K(X).
+
+Successive strong lumpings compose, so these transports respect
+composition whenever all required lumpability conditions hold.
+
+======================================================================
+6. CONSEQUENCE FOR DS-3
+======================================================================
+
+A candidate realization category can be built from selected
+state spaces and surjective coarse-graining maps, but only those
+maps for which every admissible dynamic descends can be used as
+morphisms if A is to be a total covariant functor on the full
+admissible-dynamics fibers.
+
+For deterministic dynamics, the required condition is DS-4A
+uniformly over A(X).
+
+For finite Markov kernels, the required condition is DS-4B
+uniformly over K(X).
+
+Once such a category and transport functor are specified, DS-3
+applies:
+
+  S_R = lim A.
+
+A universal natural selector exists iff S_R is nonempty and is
+unique iff |S_R|=1.
+
+DS-4A and DS-4B provide transport criteria; they do not prove
+that S_R is nonempty.
+
+======================================================================
+7. LIMITATIONS
+======================================================================
+
+1. The category of all OMEGA-ISOP realizations remains undefined
+   at the canonical level.
+2. Not every structure-preserving map is a quotient map.
+3. Not every deterministic dynamic descends through every
+   coarse-graining.
+4. Not every Markov kernel is strongly lumpable for a given
+   coarse-graining.
+5. The finite Markov theorem is not, without additional
+   measurable-space hypotheses, a general infinite-state result.
+6. No universal selector, universal uniqueness, or physical
+   interpretation follows from these transport criteria alone.
+
+======================================================================
+8. GOVERNANCE
+======================================================================
+
+Frozen Core: unchanged.
+Volume II: unchanged.
+M3.2: unchanged.
+Master volumes: unchanged.
+Canonical definitions: unchanged.
+Theorem registry: unchanged.
+RL / CE / CE-V status: unchanged.
+No physical claim is made.
+
+END OF RECORD 067
