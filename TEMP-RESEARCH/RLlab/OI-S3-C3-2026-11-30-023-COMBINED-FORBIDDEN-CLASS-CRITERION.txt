@@ -1,0 +1,277 @@
+OMEGA-ISOP
+S3-C3 / COMBINED RELATIONAL CLOSURE RESULT
+S3.6 + S3.12 + QUOTIENT-PULLBACK
+
+ID: OI-S3-C3-2026-11-30-023-COMBINED-FORBIDDEN-CLASS-CRITERION
+DATE: 2026-11-30
+BRANCH: temp/91-6C-research-workspace
+PATH: TEMP-RESEARCH/RLlab/
+STATUS: CONDITIONAL ANALYTICAL RESULT / INDEPENDENT AUDIT REQUIRED
+CANONICAL STATUS: NOT REGISTERED
+FROZEN CORE: UNCHANGED
+
+======================================================================
+0. SCOPE
+======================================================================
+
+This record combines the existing S3.6-T1 free-amalgamation
+characterization with S3.12's exact fiber-capacity criterion.
+
+The result is universal over the explicitly specified purely
+relational domain below. It is not yet asserted to cover any
+additional canonical S3-C3 symbols or constraints that have not
+been recovered and checked.
+
+No functions or constants are included. Relation symbols have fixed
+finite arities. Nullary relations, if present, must have compatible
+truth values on all structures in the span and are not used to connect
+distinct carrier elements.
+
+======================================================================
+1. FORMAL DOMAIN
+======================================================================
+
+Let Sigma be a relational signature with finite arities.
+
+Let K = Forb(ForbSet), where ForbSet is a family of finite
+Sigma-structures, and membership in K is determined by avoiding
+induced copies of every F in ForbSet.
+
+Assume:
+(K1) K is hereditary under induced substructures.
+(K2) Every failure of membership in K has a finite forbidden
+     induced witness.
+(K3) Every minimal finite forbidden structure for K is irreducible:
+     every pair of distinct vertices occurs together in at least
+     one relation tuple.
+(K4) All embeddings are induced embeddings, preserving and
+     reflecting every relation.
+(K5) The common structure C is an induced substructure of A and B.
+(K6) Nullary relation interpretations are compatible.
+
+Let A,B belong to K and share C by induced embeddings.
+
+Let D = A ⊕_C B be the free relational amalgam on the set pushout:
+each relation on D is exactly the union of the transported relation
+tuples from A and B; no new mixed tuples are added.
+
+Let pi:P->Q be a surjective map and let P^pi be the pullback
+Sigma-structure:
+R_P(x1,...,xn) IFF R_Q(pi(x1),...,pi(xn)).
+
+======================================================================
+2. THEOREM A — FREE-AMALGAM PRESERVATION
+======================================================================
+
+Under (K1)-(K6), D belongs to K.
+
+PROOF:
+
+Assume for contradiction that D is not in K.
+
+By (K2), D contains a finite forbidden induced substructure.
+Choose an induced substructure F of D that is minimal outside K.
+By (K3), F is irreducible.
+
+If the image of F meets both AC and BC, choose
+x in F intersect (AC) and y in F intersect (BC).
+
+Irreducibility gives a relation tuple of F containing both x and y.
+Its image would be a mixed tuple in D.
+
+But D has no mixed tuples by its definition.
+
+Contradiction.
+
+Therefore the image of F lies wholly in A or wholly in B.
+This contradicts A,B in K.
+
+Hence D belongs to K. QED.
+
+This is the S3.6-T1 argument, stated for the exact domain above.
+
+======================================================================
+3. THEOREM B — EXACT QUOTIENT-PULLBACK PRESERVATION
+======================================================================
+
+For each finite forbidden structure F in ForbSet, define an
+induced relational map h:F->Q as a map that preserves AND reflects
+every relation tuple, including negative instances and repeated
+coordinates. h need not be injective.
+
+For q in h(F), define:
+F_h(q) = {v in F : h(v)=q}.
+
+Then:
+
+P^pi belongs to K
+
+IFF
+
+for every F in ForbSet, there is no induced relational map h:F->Q
+such that, for every q in h(F):
+
+|F_h(q)| <= |pi^(-1)({q})|.
+
+PROOF:
+
+By definition, P^pi belongs to K exactly when no F in ForbSet
+embeds as an induced substructure of P^pi.
+
+By S3.12, for each finite F, such an induced embedding exists
+exactly when there is an induced relational map h:F->Q whose
+every h-fiber has enough distinct representatives in the
+corresponding pi-fiber.
+
+Negating this equivalence for every F in ForbSet gives the result.
+QED.
+
+No finiteness of the family ForbSet is required. Each individual
+forbidden structure F must be finite.
+
+======================================================================
+4. THEOREM C — COMBINED QUOTIENT CLOSURE
+======================================================================
+
+Assume in addition:
+
+(Q1) The side relations descend to the quotient structures.
+     Coordinatewise invariance is verified for every relation.
+(Q2) The quotient images of A and B are induced embeddings.
+(Q3) Their intersection is exactly the image of C.
+(Q4) The quotient amalgam Q is the free relational amalgam of
+     the two quotient sides over the common quotient.
+(Q5) The quotient sides belong to K.
+(Q6) K satisfies (K1)-(K6).
+
+Then Q belongs to K by Theorem A.
+
+The pullback P^pi belongs to K if and only if the
+fiber-capacity obstruction in Theorem B is absent for every
+F in ForbSet.
+
+In particular, Q belonging to K is not sufficient by itself
+to guarantee P^pi belongs to K.
+
+PROOF:
+
+Q1-Q4 make Q the free relational amalgam of the quotient sides.
+By Q5 and Theorem A, Q belongs to K.
+
+Theorem B gives the exact necessary-and-sufficient condition
+for P^pi to belong to K.
+
+Thus both assertions follow. QED.
+
+======================================================================
+5. UNIQUENESS RESULT — EXACT AND LIMITED
+======================================================================
+
+On the fixed set-pushout carrier A coproduct_C B, the free relational
+amalgam is unique among relational expansions satisfying BOTH:
+
+(U1) each canonical component map is an induced embedding;
+(U2) no relation tuple is added unless it is already transported
+     from A or B.
+
+For every relation symbol R, conditions U1-U2 fix its interpretation
+to exactly the union of the component interpretations. Therefore
+any two such expansions have identical relation interpretations
+on the same carrier.
+
+This proves uniqueness of the free expansion on the fixed carrier
+under the no-new-mixed-tuples condition.
+
+It does NOT prove uniqueness among all ordinary or strong amalgams.
+Other amalgams may contain additional mixed relation tuples while
+preserving both component embeddings.
+
+It does NOT prove uniqueness of quotient amalgams on carriers other
+than the specified pushout.
+
+======================================================================
+6. CONSEQUENCES FOR CLASSIFICATION
+======================================================================
+
+The combined result separates four questions:
+
+1. FREE AMALGAM PRESERVATION:
+   Answered by irreducibility of all minimal finite forbidden
+   structures, under K1-K6.
+
+2. QUOTIENT DESCENT:
+   Answered relation-by-relation by coordinatewise invariance.
+
+3. QUOTIENT-PULLBACK PRESERVATION:
+   Answered exactly by the S3.12 induced-map plus fiber-capacity test.
+
+4. EXISTENCE OF SOME OTHER AMALGAM:
+   Not decided by failure of the free construction or by failure
+   of this particular quotient pullback.
+
+Therefore:
+- failure of fiber saturation alone does not imply failure of K;
+- failure of this pullback to belong to K does not imply that no
+  alternative amalgam in K exists;
+- a Class III conclusion requires ruling out every admissible
+  amalgam for the precisely quantified span class.
+
+======================================================================
+7. UNIVERSALITY BOUNDARY
+======================================================================
+
+Theorem A is universal over all admissible spans A<-C->B in K
+satisfying K1-K6.
+
+Theorem B is necessary and sufficient for every finite forbidden
+structure and every surjection pi:P->Q in the stated pure relational
+signature.
+
+Theorem C is universal over quotient spans satisfying Q1-Q6.
+
+None of these results automatically covers:
+- functional symbols or constants;
+- infinite forbidden structures without finite witnesses;
+- extra cross-relational axioms not included in K;
+- dynamical or operational constraints;
+- canonical S3-C3 constraints not yet checked against this domain.
+
+======================================================================
+8. NEXT PROOF OBLIGATIONS
+======================================================================
+
+1. Independently audit the combined proof and all quantifiers.
+2. Recover the exact canonical S3-C3 signature and compare it with
+   the pure relational domain above.
+3. Verify Q1-Q6 for the actual P2.3 quotient construction.
+4. Determine whether the canonical forbidden class satisfies K1-K6.
+5. For each canonical forbidden F, characterize all induced
+   non-injective maps h:F->Q and their fiber-capacity inequalities.
+6. Determine whether the obstruction criterion can be simplified
+   using irreducibility or additional canonical constraints.
+7. Classify alternative amalgams when the free quotient pullback
+   fails.
+8. Prove or refute uniqueness of all admissible strong amalgams
+   under the exact OMEGA-ISOP equivalence notion.
+9. Only then derive Class I / II / III and indecomposability results.
+
+======================================================================
+9. EVIDENCE AND GOVERNANCE
+======================================================================
+
+DERIVED FROM:
+- OI-M3.2-CP-2026-11-27-01 (S3.3-S3.8)
+- OI-M3.2-CP-2026-11-27-02 (S3.9)
+- OI-M3.2-CP-2026-11-27-05 (S3.12)
+- OI-S3-C3-2026-11-29-015 (P2.3 independent audit)
+
+NEW COMBINED RESULT:
+CONDITIONAL ANALYTICAL DERIVATION; INDEPENDENT AUDIT REQUIRED.
+
+NEW AXIOMS: NONE.
+FROZEN CORE: UNCHANGED.
+MASTER VOLUMES: UNCHANGED.
+THEOREM REGISTRY: UNCHANGED.
+CANONICAL PROMOTION: NOT PERFORMED.
+
+END OF RECORD
