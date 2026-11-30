@@ -1,0 +1,104 @@
+OMEGA-ISOP
+PHASE 5 / PERSISTENCE
+INDEPENDENT MATHEMATICAL AUDIT OF RECORD 050
+
+ID: OI-PERSISTENCE-2026-11-30-051-INDEPENDENT-AUDIT-DOBRUSHIN-ROBUSTNESS-BOUND
+DATE: 2026-11-30
+BRANCH: temp/91-6C-research-workspace
+STATUS: INDEPENDENT MATHEMATICAL AUDIT
+CANONICAL STATUS: NO CHANGE
+FROZEN CORE: UNCHANGED
+
+======================================================================
+0. AUDIT TARGET
+======================================================================
+
+Record 050 proves:
+- geometric mixing under delta(P)<1;
+- uniqueness of the invariant distribution;
+- a quantitative perturbation bound for stationary distributions;
+- strict positivity as a sufficient condition.
+
+======================================================================
+1. DOBRUSHIN CONTRACTION
+======================================================================
+
+VERDICT:
+PASS.
+
+By definition of delta(P), one application of P contracts
+total variation by at most delta(P). Iteration gives the
+geometric bound.
+
+If pi and rho are invariant:
+||pi-rho|| <= delta(P)||pi-rho||.
+For delta(P)<1 this forces equality of the distributions.
+
+Finite-state existence was independently established in
+record 047, so uniqueness follows.
+
+======================================================================
+2. STATIONARY PERTURBATION BOUND
+======================================================================
+
+VERDICT:
+PASS.
+
+The identity:
+pi_P-pi_Q=(pi_P-pi_Q)P+pi_Q(P-Q)
+is correct.
+
+The first term is bounded by delta(P) times the stationary
+distance. The second is bounded by the maximum rowwise
+total-variation difference epsilon(P,Q), by convexity of
+the total-variation norm.
+
+Rearranging gives:
+||pi_P-pi_Q|| <= epsilon(P,Q)/(1-delta(P)).
+
+No uniqueness assumption on pi_Q is needed for the inequality;
+it applies to any invariant distribution of Q.
+
+======================================================================
+3. STRICT POSITIVITY
+======================================================================
+
+VERDICT:
+PASS.
+
+If every matrix entry is positive, every pair of rows has
+strictly positive overlap. Since there are finitely many
+row pairs, the minimum overlap is positive, yielding
+delta(P)<1.
+
+This is sufficient, not necessary.
+
+======================================================================
+4. SCOPE
+======================================================================
+
+The theorem is correctly restricted to finite Markov kernels.
+It does not claim that delta(P)=1 implies instability, and it
+does not transfer automatically to continuous-state systems.
+
+======================================================================
+5. FINAL AUDIT
+======================================================================
+
+RECORD 050:
+PASS — finite-state geometric mixing and stationary
+perturbation bound.
+
+CANONICAL STATUS:
+UNCHANGED.
+
+FROZEN CORE:
+UNCHANGED.
+
+THEOREM REGISTRY:
+UNCHANGED.
+
+RL REGISTRATION:
+NOT PERFORMED.
+
+END OF DOBRUSHIN AUDIT
