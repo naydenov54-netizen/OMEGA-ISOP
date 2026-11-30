@@ -1,0 +1,115 @@
+OMEGA-ISOP
+PHASE 5 / PERSISTENCE
+INDEPENDENT AUDIT OF RECORD 052
+
+ID: OI-PERSISTENCE-2026-11-30-053-INDEPENDENT-AUDIT-OPERATIONAL-PERSISTENCE-CRITERION
+DATE: 2026-11-30
+BRANCH: temp/91-6C-research-workspace
+STATUS: INDEPENDENT MATHEMATICAL AUDIT
+CANONICAL STATUS: NO CHANGE
+FROZEN CORE: UNCHANGED
+
+======================================================================
+0. AUDIT TARGET
+======================================================================
+
+Record 052 defines finite-horizon operational persistence for
+a selected response class C under a finite Markov kernel P,
+proves an exact survival criterion, an exact infinite-horizon
+closedness criterion, and a finite-horizon perturbation bound.
+
+======================================================================
+1. SURVIVAL MATRIX FORMULA
+======================================================================
+
+VERDICT:
+PASS.
+
+The sub-stochastic matrix P_C retains only transitions whose
+destination remains in C. The row sum of P_C^N is exactly the
+probability that all N successive states remain in C.
+Therefore:
+s_N^P=P_C^N 1_C
+is correct.
+
+======================================================================
+2. INFINITE-HORIZON CLOSEDNESS
+======================================================================
+
+VERDICT:
+PASS.
+
+If C is closed, no transition can leave C, so all-time
+survival probability is one.
+
+If some x in C has positive one-step exit probability,
+the all-time survival probability from x is already bounded
+above by a one-step survival probability strictly below one.
+
+Thus the equivalence is exact.
+
+======================================================================
+3. FINITE-HORIZON PERTURBATION BOUND
+======================================================================
+
+VERDICT:
+PASS.
+
+At each step where the coupled P and Q chains agree, a maximal
+coupling of the next-state rows has mismatch probability at
+most delta.
+
+The probability of any mismatch in N transitions is at most
+N*delta by the union bound.
+
+The survival-event indicators can differ only if the paths
+differ. Hence:
+|s_N^P(x)-s_N^Q(x)|<=N*delta.
+
+The persistence-tolerance corollary follows directly.
+
+======================================================================
+4. INFINITE-HORIZON COUNTEREXAMPLE
+======================================================================
+
+VERDICT:
+PASS.
+
+P keeps c fixed forever.
+Q leaks from c to d with probability delta per step.
+The N-step survival probability is exactly (1-delta)^N and
+tends to zero.
+
+This correctly shows that the finite-horizon bound does not
+yield a uniform infinite-horizon robustness guarantee.
+
+======================================================================
+5. SCOPE
+======================================================================
+
+The construction is a valid finite-state operationalization
+of a selected response class over a declared horizon.
+It is not a universal definition of persistence and does not
+establish physical persistence.
+
+======================================================================
+6. FINAL AUDIT
+======================================================================
+
+RECORD 052:
+PASS — exact finite-horizon survival criterion, infinite-horizon
+closedness criterion, and finite-horizon perturbation bound.
+
+CANONICAL STATUS:
+UNCHANGED.
+
+FROZEN CORE:
+UNCHANGED.
+
+THEOREM REGISTRY:
+UNCHANGED.
+
+RL REGISTRATION:
+NOT PERFORMED.
+
+END OF OPERATIONAL PERSISTENCE AUDIT
