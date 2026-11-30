@@ -1,0 +1,327 @@
+OMEGA-ISOP
+S3-C3 / INDEPENDENT MATHEMATICAL AUDIT
+RECORD 023 — COMBINED FORBIDDEN-CLASS CRITERION
+
+ID: OI-S3-C3-2026-11-30-024-INDEPENDENT-AUDIT-COMBINED-FORBIDDEN-CLASS-CRITERION
+DATE: 2026-11-30
+BRANCH: temp/91-6C-research-workspace
+PATH: TEMP-RESEARCH/RLlab/
+STATUS: INDEPENDENT PROOF AUDIT / CONDITIONAL RESULT
+CANONICAL STATUS: NOT REGISTERED
+FROZEN CORE: UNCHANGED
+
+======================================================================
+0. AUDIT TARGET AND STANDARD
+======================================================================
+
+Audited record:
+OI-S3-C3-2026-11-30-023-COMBINED-FORBIDDEN-CLASS-CRITERION.txt
+
+Audit targets:
+A. Free-amalgam preservation theorem.
+B. Exact quotient-pullback fiber-capacity theorem.
+C. Combined quotient closure theorem.
+D. Fixed-carrier uniqueness statement.
+E. Quantifier scope and canonical-domain applicability.
+
+The audit checks mathematical validity under the hypotheses actually
+written. It does not silently identify the conditional pure-relational
+domain with the canonical S3-C3 domain.
+
+======================================================================
+1. THEOREM A — FREE-AMALGAM PRESERVATION
+======================================================================
+
+VERDICT:
+VALID UNDER K1-K6, WITH THE PRIVATE-SIDE INTERSECTION MADE EXPLICIT.
+
+Formal carrier decomposition:
+D = image(A) UNION image(B)
+image(A) INTERSECTION image(B) = image(C).
+
+The relevant crossing condition is:
+F intersects image(A) minus image(C),
+AND
+F intersects image(B) minus image(C).
+
+The notation "AC" and "BC" in record 023 must be read as these
+private sides, not as the intersections A INTERSECTION C and
+B INTERSECTION C.
+
+Proof audit:
+
+1. Assume D is not in K.
+2. By finite-witness assumption K2, some finite induced substructure
+   of D is outside K.
+3. Choose an induced substructure F of minimum finite cardinality
+   outside K.
+4. Every proper induced substructure of F belongs to K.
+   Thus F is a minimal finite forbidden structure for K.
+5. By K3, every two distinct vertices of F occur together in at
+   least one positive-arity relation tuple.
+6. If F has vertices x and y on opposite private sides, such a
+   tuple contains both x and y.
+7. Since F is induced in D, that tuple is also present in D.
+8. The tuple is mixed, contradicting the definition of the free
+   relational amalgam, which adds no mixed tuples.
+9. Hence F lies wholly in one component image.
+10. This contradicts A in K or B in K, since K is hereditary and
+    the component embeddings are induced.
+
+Nullary relations do not connect distinct carrier vertices.
+Their interpretations must agree on the common structure, as K6
+requires. The irreducibility condition in K3 concerns pairs of
+distinct vertices and therefore must be witnessed by a positive-
+arity tuple.
+
+Boundary cases:
+- If F has zero or one vertex, it cannot meet both private sides.
+- Repeated coordinates in a positive-arity tuple do not affect the
+  crossing argument.
+- The proof works for arbitrary finite positive arities.
+- The proof requires the free-amalgam carrier to have exactly the
+  set-pushout intersection and no mixed tuples.
+
+No counterexample to Theorem A was found under its stated assumptions.
+
+======================================================================
+2. THEOREM B — EXACT QUOTIENT-PULLBACK CRITERION
+======================================================================
+
+VERDICT:
+VALID UNDER THE PURE RELATIONAL PULLBACK DEFINITION AND FINITE F.
+
+Let pi:P->Q be surjective and define each n-ary relation by:
+R_P(x1,...,xn) IFF R_Q(pi(x1),...,pi(xn)).
+
+For a finite forbidden structure F, an induced relational map
+h:F->Q must preserve and reflect every relation on every tuple.
+This includes:
+- positive relation instances;
+- negative relation instances;
+- tuples with repeated coordinates;
+- nullary relation truth values.
+
+Necessity:
+
+If g:F->P is an induced embedding into P^pi, set h=pi composed
+with g. The pullback definition gives preservation and reflection
+of every relation by h. Since g is injective, for each q in h(F),
+the distinct vertices in h^(-1)(q) have distinct images under g
+inside pi^(-1)(q). Therefore:
+|h^(-1)(q)| <= |pi^(-1)(q)|.
+
+Sufficiency:
+
+Suppose an induced relational map h:F->Q satisfies all fiber
+capacity inequalities. For each q in h(F), choose an injection
+from h^(-1)(q) into pi^(-1)(q). Combining these injections gives
+an injective map g:F->P with pi composed with g = h.
+By the pullback definition and the induced property of h, g
+preserves and reflects every relation. Thus g is an induced
+embedding of F into P^pi.
+
+Therefore:
+F embeds inducedly into P^pi
+IFF
+there exists an induced relational map h:F->Q satisfying all
+fiber-capacity inequalities.
+
+Negating this equivalence for every F in ForbSet proves Theorem B.
+
+Nullary relations are checked as part of the induced-map condition;
+they are unaffected by the choice of representatives.
+
+No finiteness of the family ForbSet is needed. Each individual
+forbidden structure must be finite. For infinite fibers, the
+capacity comparison is cardinal comparison; the finite domain F
+requires only finitely many distinct representatives per fiber.
+
+No counterexample to Theorem B was found under its stated assumptions.
+
+======================================================================
+3. THEOREM C — COMBINED QUOTIENT CLOSURE
+======================================================================
+
+VERDICT:
+VALID AS A CONDITIONAL COMPOSITION OF THEOREMS A AND B.
+
+Q1 ensures relation descent is well-defined.
+Q2 and Q3 ensure the quotient sides form the required induced span
+with exact common intersection.
+Q4 identifies Q as the free relational amalgam of that span.
+Q5 supplies membership of the quotient sides in K.
+Q6 supplies the hypotheses of Theorem A.
+
+Therefore Q belongs to K.
+
+The membership of P^pi in K is then characterized independently
+and exactly by Theorem B.
+
+Important distinction retained:
+Q in K does not imply P^pi in K.
+A non-injective induced relational map from a forbidden F into Q
+may lift to an induced copy in P when the corresponding pi-fibers
+have sufficient representative capacity.
+
+No gap was found in the stated implication chain Q1-Q6 -> Q in K,
+provided Q1-Q6 are verified for the concrete construction.
+
+======================================================================
+4. UNIQUENESS STATEMENT
+======================================================================
+
+VERDICT:
+VALID, BUT STRICTLY RESTRICTED.
+
+On the fixed set-pushout carrier, if:
+U1. Component maps are induced embeddings.
+U2. No relation tuple is added except tuples transported from A
+    or B.
+
+then each relation interpretation is exactly the union of the
+transported component interpretations. Thus the relational
+expansion is unique on that fixed carrier.
+
+This is uniqueness of the free relational expansion under the
+no-new-tuples rule.
+
+It is NOT uniqueness:
+- among all ordinary amalgams;
+- among all strong amalgams;
+- across different carriers;
+- up to every possible equivalence notion;
+- for the quotient-based P2.3 construction with extra constraints.
+
+The theorem does not prove that the no-new-mixed-tuples rule is
+forced by OMEGA-ISOP. It is an explicit restriction defining the
+unique free expansion.
+
+======================================================================
+5. QUANTIFIER AND DOMAIN AUDIT
+======================================================================
+
+Theorem A:
+Universal over all admissible spans A <- C -> B in K satisfying
+K1-K6 and the specified induced-embedding/free-amalgam semantics.
+
+Theorem B:
+Necessary and sufficient for each finite F in ForbSet, each
+surjection pi:P->Q, and the specified pure relational pullback.
+
+Theorem C:
+Universal over quotient spans satisfying Q1-Q6.
+
+Uniqueness:
+Universal only over relational expansions on one fixed set-pushout
+carrier satisfying U1-U2.
+
+These are genuine domain-relative universal statements. None is
+universal over arbitrary signatures or arbitrary OMEGA-ISOP
+structures outside the stated domain.
+
+======================================================================
+6. CANONICAL S3-C3 ALIGNMENT AUDIT
+======================================================================
+
+The inspected authoritative records establish:
+- A1-A3 Boolean apartness under the stated classical logic boundary;
+- ~ as the induced equivalence relation;
+- embeddings preserving and reflecting apartness;
+- P2.3 as a quotient-based strong apartness amalgam under stated
+  assumptions;
+- P2.4.1 as free relational amalgamation only when there are no
+  extra relation-apartness coupling axioms;
+- coordinatewise ~-invariance as the quotient-descent condition.
+
+The source-reconciliation record OI-S3-C3-2026-11-27-002 explicitly
+marks the following as not recovered:
+- exact S3-C3 relation-apartness coupling constraints;
+- formal decomposition/indecomposability definition;
+- minimal forbidden configurations for the actual constrained class;
+- necessary-and-sufficient structural connectedness criterion.
+
+The Volume II governance addendum supplies the general apartness
+and compatibility framework, but does not supply the missing
+S3-C3-specific relational signature or decomposition semantics.
+
+The Volume V controlled master does not convert the research
+Appendix G into a canonical S3-C3 constraint specification.
+
+Consequently:
+Theorems A and B are independently audited conditional results.
+Theorem C is independently audited conditional on Q1-Q6.
+Their application to canonical S3-C3 and P2.3 remains unproved
+until the exact S3-C3 signature and all coupling constraints are
+recovered and checked.
+
+Critical separation:
+C_R: R(x,y) -> x~y
+does NOT imply coordinatewise ~-invariance of R.
+Thus C_R alone does not establish quotient descent.
+The separate alignment audit 020 correctly records this distinction.
+
+======================================================================
+7. FINAL AUDIT CLASSIFICATION
+======================================================================
+
+THEOREM A:
+PASS — valid under K1-K6 and the exact free-amalgam semantics.
+
+THEOREM B:
+PASS — exact necessary-and-sufficient criterion under the stated
+pure-relational pullback semantics.
+
+THEOREM C:
+PASS — valid conditional composition under Q1-Q6.
+
+FIXED-CARRIER UNIQUENESS:
+PASS — valid under U1-U2 only.
+
+CANONICAL S3-C3 APPLICATION:
+OPEN — exact signature and coupling constraints not recovered.
+
+P2.3 RELATIONAL LIFT:
+OPEN — Q1-Q6 not verified for the canonical construction.
+
+CLASS I / II / III:
+OPEN — no classification of the complete canonical class.
+
+STRUCTURAL INDECOMPOSABILITY:
+OPEN — authoritative decomposition semantics absent from inspected
+sources.
+
+======================================================================
+8. NEXT MATHEMATICAL TARGETS
+======================================================================
+
+1. Preserve Theorems A and B as audited conditional results.
+2. Do not promote the pure-relational domain to canonical S3-C3.
+3. Recover the exact S3-C3 signature, relation arities, coupling
+   constraints, embeddings and decomposition semantics from the
+   authoritative source set.
+4. Once recovered, test K1-K6 individually, not collectively by
+   assumption.
+5. Verify Q1-Q6 for the actual P2.3 quotient construction.
+6. If the canonical class is not a finite-forbidden hereditary
+   class, derive the correct replacement criterion rather than
+   forcing it into Forb(ForbSet).
+7. Classify all admissible amalgams, then prove or refute uniqueness
+   under the exact OMEGA-ISOP equivalence.
+8. Continue the full mathematical completion program through
+   dynamics, persistence and organization after the structural
+   domain is closed.
+
+======================================================================
+9. GOVERNANCE
+======================================================================
+
+FROZEN CORE: UNCHANGED.
+MASTER VOLUMES: UNCHANGED.
+NEW AXIOMS: NONE.
+NEW CANONICAL DEFINITIONS: NONE.
+THEOREM REGISTRY: UNCHANGED.
+RL REGISTRATION: NOT PERFORMED.
+CANONICAL S3-C3 CLOSURE: NOT CLAIMED.
+
+END OF INDEPENDENT AUDIT
