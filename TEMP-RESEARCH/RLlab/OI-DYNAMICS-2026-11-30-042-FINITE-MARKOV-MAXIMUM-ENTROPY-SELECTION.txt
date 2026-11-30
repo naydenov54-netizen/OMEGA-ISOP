@@ -1,0 +1,307 @@
+OMEGA-ISOP
+PHASE 4 / DYNAMICS
+FINITE MARKOV DYNAMICS — MAXIMUM-ENTROPY SELECTION THEOREM
+
+ID: OI-DYNAMICS-2026-11-30-042-FINITE-MARKOV-MAXIMUM-ENTROPY-SELECTION
+DATE: 2026-11-30
+BRANCH: temp/91-6C-research-workspace
+PATH: TEMP-RESEARCH/RLlab/
+STATUS: DOMAIN-RELATIVE EXISTENCE AND UNIQUE-SELECTION THEOREM
+CANONICAL STATUS: NO CHANGE
+FROZEN CORE: UNCHANGED
+
+======================================================================
+0. PURPOSE AND FORMAL DOMAIN
+======================================================================
+
+Volume II allows stochastic dynamics to be represented by
+Markov kernels and states that:
+
+A(R;Phi) subseteq Evol(X).
+
+This record defines one precise finite-state stochastic
+realization and proves that a maximum-entropy selection exists
+and is unique.
+
+It is a research construction. The relation-coupling semantics
+and the maximum-entropy principle are additional choices;
+neither is claimed to be a canonical OMEGA-ISOP axiom.
+
+Let X be a finite nonempty set and let R subseteq X x X.
+
+A Markov kernel is a matrix:
+P:X x X -> [0,1]
+
+with:
+SUM over z in X of P(x,z) = 1
+for every x in X.
+
+For each (x,y) in R, require the existence of a coupling
+gamma_(x,y):X x X -> [0,1] such that:
+
+(1) SUM over v in X of gamma_(x,y)(u,v) = P(x,u)
+    for every u in X.
+
+(2) SUM over u in X of gamma_(x,y)(u,v) = P(y,v)
+    for every v in X.
+
+(3) gamma_(x,y)(u,v)=0 whenever (u,v) is not in R.
+
+Thus the successor distributions P(x,.) and P(y,.) admit
+a joint coupling supported on R.
+
+Define K_R as the set of all Markov kernels satisfying this
+condition for every R-related pair (x,y).
+
+======================================================================
+1. NON-EMPTINESS
+======================================================================
+
+THEOREM 1:
+K_R is nonempty for every finite relational structure (X,R).
+
+PROOF:
+Take the identity Markov kernel I:
+
+I(x,z)=1 if z=x,
+I(x,z)=0 otherwise.
+
+For every (x,y) in R, define gamma_(x,y) to place unit mass
+at the pair (x,y):
+
+gamma_(x,y)(u,v)=1 if (u,v)=(x,y),
+and 0 otherwise.
+
+Its first marginal is delta_x=I(x,.).
+Its second marginal is delta_y=I(y,.).
+Its support is the singleton {(x,y)}, which is contained in R.
+
+Thus I belongs to K_R.
+
+Therefore K_R is nonempty.
+
+This proves existence only for the selected coupling semantics.
+Additional Phi-dependent constraints may still make
+A(R;Phi) empty.
+
+======================================================================
+2. CONVEXITY
+======================================================================
+
+THEOREM 2:
+K_R is convex.
+
+PROOF:
+Let P1,P2 belong to K_R and let lambda in [0,1].
+
+Define:
+P=lambda P1+(1-lambda)P2.
+
+P is a Markov kernel because each row is a convex combination
+of probability distributions.
+
+Fix any (x,y) in R.
+Since P1 and P2 belong to K_R, there are R-supported couplings
+gamma1_(x,y) and gamma2_(x,y) for their respective row pairs.
+
+Define:
+gamma=lambda gamma1_(x,y)+(1-lambda)gamma2_(x,y).
+
+Its support remains inside R.
+Its first marginal is:
+lambda P1(x,.)+(1-lambda)P2(x,.)=P(x,.).
+
+Its second marginal is:
+lambda P1(y,.)+(1-lambda)P2(y,.)=P(y,.).
+
+Thus P belongs to K_R.
+
+======================================================================
+3. COMPACTNESS
+======================================================================
+
+THEOREM 3:
+K_R is compact in the finite-dimensional Euclidean space
+of stochastic matrices.
+
+PROOF:
+There are finitely many entries of P and finitely many
+R-related pairs.
+
+For each R-related pair, introduce a finite coupling matrix
+gamma_(x,y).
+
+The joint feasible set of all P and all coupling matrices is
+defined by:
+- nonnegativity constraints;
+- row-sum equalities for P;
+- marginal equalities for each coupling;
+- zero constraints outside R.
+
+It is a closed and bounded subset of a finite-dimensional
+Euclidean space, hence compact.
+
+The projection of a compact set onto the P-coordinates is
+compact. That projection is exactly K_R.
+
+======================================================================
+4. MAXIMUM-ENTROPY SELECTION
+======================================================================
+
+Define the Shannon entropy of a Markov kernel:
+
+H(P) =
+- SUM over x in X
+  SUM over z in X
+  P(x,z) log(P(x,z)),
+
+with convention:
+0 log(0)=0.
+
+H is continuous on the compact set of stochastic matrices.
+
+H is strictly concave:
+each row entropy is strictly concave on the probability
+simplex, and H is the sum of the row entropies.
+
+Since K_R is nonempty, compact and convex, H attains a maximum
+on K_R.
+
+Since H is strictly concave, that maximizer is unique.
+
+THEOREM 4:
+There exists exactly one kernel P_R^* in K_R such that:
+
+H(P_R^*) >= H(P)
+for every P in K_R.
+
+Thus the maximum-entropy selection principle defines a unique
+stochastic dynamics in this finite-state realization.
+
+======================================================================
+5. EQUIVARIANCE UNDER RELATIONAL AUTOMORPHISMS
+======================================================================
+
+Let sigma:X->X be an automorphism of (X,R).
+
+Define the relabeled kernel:
+
+P^sigma(x,z)=P(sigma^(-1)(x),sigma^(-1)(z)).
+
+The coupling condition is preserved under simultaneous
+relabeling of both coordinates, because sigma preserves and
+reflects R.
+
+Therefore:
+P in K_R -> P^sigma in K_R.
+
+Entropy is invariant under permutation of state labels:
+H(P^sigma)=H(P).
+
+By uniqueness of the maximum-entropy kernel:
+
+(P_R^*)^sigma = P_R^*.
+
+Hence the selected kernel is equivariant under every
+automorphism of the finite relational structure.
+
+This is a consequence of the chosen entropy principle and
+the relational coupling semantics.
+
+======================================================================
+6. EXAMPLES
+======================================================================
+
+6.1 Empty relation
+
+If R=empty, there are no coupling constraints.
+K_R is the set of all stochastic matrices.
+
+The unique maximum-entropy kernel is the uniform kernel:
+
+P_R^*(x,z)=1/|X|
+for every x,z in X.
+
+6.2 Single directed edge
+
+Let:
+X={0,1},
+R={(0,1)}.
+
+An R-supported coupling of P(0,.) and P(1,.) must be
+supported on the single pair (0,1).
+
+Therefore:
+P(0,.)=delta_0,
+P(1,.)=delta_1.
+
+K_R contains only the identity kernel.
+The unique maximum-entropy selection is the identity.
+
+These examples show that the relational constraints can
+substantially change the selected stochastic dynamics.
+
+======================================================================
+7. SELECTION BOUNDARY
+======================================================================
+
+The theorem establishes:
+
+- K_R is nonempty;
+- K_R is convex;
+- K_R is compact;
+- maximum entropy selects exactly one kernel;
+- the selected kernel respects all automorphisms of (X,R).
+
+But uniqueness comes from the added selection principle H,
+not from the relation R alone.
+
+The correct logical separation is:
+
+R + chosen coupling semantics -> K_R.
+
+K_R + maximum-entropy principle -> unique P_R^*.
+
+Do not rewrite this as:
+R -> unique physical dynamics.
+
+The entropy principle is an independent mathematical selection
+rule. A physical interpretation would require a separate
+justification and empirical test.
+
+======================================================================
+8. LIMITATIONS
+======================================================================
+
+This result is restricted to:
+- finite nonempty X;
+- finite binary relation R;
+- Markov kernels on X;
+- the stated coupling-lifting condition;
+- Shannon entropy as the selection functional.
+
+It does not establish:
+- a unique deterministic map;
+- a unique continuous-time generator;
+- a unique semigroup;
+- an infinite-state maximum-entropy theorem;
+- a physical law;
+- a canonical OMEGA-ISOP selection principle.
+
+For infinite state spaces, compactness, entropy finiteness,
+tightness, and upper/lower semicontinuity require separate
+assumptions and proof.
+
+======================================================================
+9. GOVERNANCE
+======================================================================
+
+FROZEN CORE: UNCHANGED.
+MASTER VOLUMES: UNCHANGED.
+NEW AXIOMS: NONE.
+NEW CANONICAL DEFINITIONS: NONE.
+THEOREM REGISTRY: UNCHANGED.
+RL REGISTRATION: NOT PERFORMED.
+PHYSICAL CLAIM: NONE.
+
+END OF FINITE MARKOV SELECTION THEOREM
