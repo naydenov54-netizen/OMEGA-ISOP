@@ -1,0 +1,380 @@
+OMEGA-ISOP
+S3-C3 / CLASS III OBSTRUCTION
+TRANSITIVITY + POSITIVE APARTNESS COUPLING
+
+ID: OI-S3-C3-2026-11-30-025-CLASS-III-OBSTRUCTION-TR-C-RSTAR
+DATE: 2026-11-30
+BRANCH: temp/91-6C-research-workspace
+PATH: TEMP-RESEARCH/RLlab/
+STATUS: FORMAL OBSTRUCTION PROVED FOR THE SPECIFIED SUBTHEORY
+CANONICAL S3-C3 STATUS: NOT ESTABLISHED
+FROZEN CORE: UNCHANGED
+
+======================================================================
+0. RESULT
+======================================================================
+
+For the class of structures satisfying:
+- apartness axioms A1-A3;
+- classical Boolean logic and x~y iff NOT(x#y);
+- transitivity of a binary relation R;
+- positive apartness coupling R(x,y) -> x#y;
+
+there exists an admissible induced embedding span A <- C -> B
+having NO amalgam in this class.
+
+The obstruction applies to ordinary amalgamation. Therefore it
+also rules out strong amalgamation for this span.
+
+This is a Class III result for the explicitly defined subtheory
+{A1-A3, T_R, C_R*}. It is not yet a Class III classification for
+the full canonical S3-C3 theory, whose complete signature and
+coupling constraints remain unrecovered.
+
+======================================================================
+1. EXACT THEORY AND EMBEDDING NOTION
+======================================================================
+
+Signature:
+- binary apartness relation #;
+- binary relation R.
+
+Apartness axioms, for all x,y,z:
+
+A1: NOT(x#x).
+
+A2: x#y IFF y#x.
+
+A3: x#y -> (x#z OR z#y).
+
+Classical Boolean convention:
+
+x~y IFF NOT(x#y).
+
+Additional constraints:
+
+T_R:
+R(x,y) AND R(y,z) -> R(x,z).
+
+C_R*:
+R(x,y) -> x#y.
+
+An embedding is injective and preserves and reflects both relations:
+x#y IFF f(x)#f(y),
+R(x,y) IFF R(f(x),f(y)).
+
+The span embeddings are induced embeddings. An amalgam is any
+structure P satisfying A1-A3, T_R and C_R*, with embeddings of A
+and B into P that agree on C. No strong-intersection condition
+is assumed for the impossibility proof.
+
+======================================================================
+2. CONSTRUCTION OF THE SPAN
+======================================================================
+
+Let the common structure C have carrier:
+
+C = {u,v}.
+
+Apartness in C:
+
+u#v,
+v#u,
+NOT(u#u),
+NOT(v#v).
+
+Relation:
+
+R_C = empty.
+
+Thus C has two distinct ~-classes, represented by u and v.
+
+Define A with carrier:
+
+A = {a,u,v}.
+
+Apartness is determined by the two equivalence classes:
+
+[a] = [u],
+[v] = {v}.
+
+Equivalently:
+
+NOT(a#u),
+NOT(u#a),
+a#v,
+v#a,
+u#v,
+v#u,
+and no element is apart from itself.
+
+Relation:
+
+R_A = {(a,v)}.
+
+Define B with carrier:
+
+B = {c,u,v}.
+
+Apartness is determined by:
+
+[c] = [u],
+[v] = {v}.
+
+Equivalently:
+
+NOT(c#u),
+NOT(u#c),
+c#v,
+v#c,
+u#v,
+v#u,
+and no element is apart from itself.
+
+Relation:
+
+R_B = {(v,c)}.
+
+The inclusions of C into A and B are the span maps.
+
+======================================================================
+3. VERIFICATION THAT A, B AND C ARE ADMISSIBLE
+======================================================================
+
+3.1 Apartness A1-A3
+
+In each structure, define x#y exactly when x and y belong to
+different displayed equivalence classes.
+
+A1 holds because no element belongs to a different class from itself.
+
+A2 holds because inequality of classes is symmetric.
+
+A3 holds:
+if x and y belong to different classes, then for any z, z cannot
+belong to the class of both x and y. Hence x#z or z#y.
+
+Thus A, B and C satisfy A1-A3.
+
+3.2 Transitivity of R
+
+R_A contains only (a,v). There is no R_A edge leaving v.
+Therefore there is no composable pair of R_A edges, and T_R holds.
+
+R_B contains only (v,c). There is no R_B edge leaving c.
+Therefore there is no composable pair of R_B edges, and T_R holds.
+
+R_C is empty, so T_R holds trivially.
+
+3.3 Positive apartness coupling
+
+In A, the only R-pair is (a,v), and a#v holds.
+
+In B, the only R-pair is (v,c), and v#c holds.
+
+C has no R-pairs.
+
+Therefore C_R* holds in all three structures.
+
+3.4 Induced common substructure
+
+The restrictions of # from A and B to {u,v} agree with C.
+The restrictions of R_A and R_B to {u,v} are both empty and agree
+with R_C.
+
+Thus both inclusions C->A and C->B are induced embeddings.
+
+======================================================================
+4. IMPOSSIBILITY OF EVERY AMALGAM
+======================================================================
+
+Assume for contradiction that an amalgam P exists.
+
+Let the embedding maps be:
+
+f_A:A->P,
+f_B:B->P,
+
+with agreement on C:
+
+f_A(u)=f_B(u)=u_P,
+f_A(v)=f_B(v)=v_P.
+
+For readability write:
+
+a_P=f_A(a),
+c_P=f_B(c).
+
+Step 1: The A-side forces a_P~u_P.
+
+In A, NOT(a#u). Since f_A preserves and reflects apartness:
+
+NOT(a_P#u_P).
+
+By the Boolean definition of ~:
+
+a_P~u_P.
+
+Step 2: The B-side forces c_P~u_P.
+
+In B, NOT(c#u). Since f_B preserves and reflects apartness:
+
+NOT(c_P#u_P).
+
+Therefore:
+
+c_P~u_P.
+
+By symmetry and transitivity of ~ in every A1-A3 structure:
+
+a_P~u_P AND u_P~c_P
+IMPLIES
+a_P~c_P.
+
+Consequently:
+
+NOT(a_P#c_P).
+
+Step 3: The two component R-relations force a new R-pair.
+
+Since embeddings preserve R:
+
+R_P(a_P,v_P),
+R_P(v_P,c_P).
+
+By T_R in P:
+
+R_P(a_P,c_P).
+
+Step 4: Positive coupling contradicts the forced equivalence.
+
+By C_R* in P:
+
+R_P(a_P,c_P) -> a_P#c_P.
+
+Hence:
+
+a_P#c_P.
+
+This contradicts Step 2:
+
+NOT(a_P#c_P).
+
+Therefore no such amalgam P exists.
+
+The contradiction does not use the strong-intersection condition.
+It rules out every ordinary amalgam in the specified theory.
+
+======================================================================
+5. CLASSIFICATION AND SCOPE
+======================================================================
+
+For the exact subtheory:
+
+T = {A1, A2, A3, T_R, C_R*}
+
+the displayed admissible span is an amalgamation obstruction.
+
+Classification:
+CLASS III — AMALGAMATION OBSTRUCTED.
+
+Quantifier:
+THERE EXISTS an admissible span A <- C -> B
+such that THERE EXISTS NO T-amalgam P.
+
+This is a genuine universal impossibility over all candidate
+amalgam structures for this one fixed span. It is not merely a
+failure of P2.3, a failure of the free amalgam, or a failure of
+one selected alternative construction.
+
+The witness has:
+|C|=2,
+|A|=3,
+|B|=3,
+with one private point on each side.
+
+No claim is made here that this witness is globally minimal among
+all possible obstruction spans.
+
+======================================================================
+6. RELATION TO THE PREVIOUS II-4 TEST
+======================================================================
+
+The earlier II-4 test used only:
+
+R(a,b),
+R(b,c),
+a#b,
+b#c.
+
+That test did not force a~c, so A1-A3 did not produce a
+contradiction with the required a#c.
+
+The present span adds the missing shared equivalence bridge:
+
+a~u in A,
+c~u in B,
+where u belongs to the common structure C.
+
+The common bridge forces a~c in every possible amalgam.
+Transitivity forces R(a,c).
+Positive coupling then requires a#c.
+
+This is the obstruction mechanism absent from the earlier minimal
+three-point test.
+
+======================================================================
+7. CONSEQUENCES
+======================================================================
+
+1. The positive coupling C_R* is not universally compatible with
+   transitive R over all induced spans in the A1-A3 class.
+
+2. No alternative amalgam can repair this particular span.
+   The contradiction follows from constraints that every amalgam
+   must satisfy.
+
+3. The quotient-based P2.3 construction cannot be extended to
+   satisfy both T_R and C_R* for this span.
+
+4. A general Class II claim for {T_R,C_R*} is false.
+
+5. The obstruction is stronger than failure of a chosen canonical
+   construction: ordinary amalgamation itself fails.
+
+6. The negative coupling C_R and positive coupling C_R* must be
+   analyzed separately. This obstruction concerns C_R* only.
+
+======================================================================
+8. CANONICAL S3-C3 ALIGNMENT LIMIT
+======================================================================
+
+Appendix G records C_R* and T_R as research constraints, but the
+complete canonical S3-C3 signature and the authoritative status
+of every coupling axiom have not yet been recovered.
+
+Therefore the result is:
+
+PROVED for the explicitly defined subtheory {A1-A3,T_R,C_R*}.
+
+NOT YET ESTABLISHED as a theorem about the complete canonical
+S3-C3 class.
+
+If the primary S3-C3 constraint set includes both T_R and C_R*
+with the embedding semantics specified here, this span is a
+canonical Class III obstruction. If either constraint or the
+embedding semantics differs, the transfer must be rechecked.
+
+======================================================================
+9. GOVERNANCE
+======================================================================
+
+FROZEN CORE: UNCHANGED.
+MASTER VOLUMES: UNCHANGED.
+NEW AXIOMS: NONE.
+NEW CANONICAL DEFINITIONS: NONE.
+THEOREM REGISTRY: UNCHANGED.
+RL REGISTRATION: NOT PERFORMED.
+CANONICAL S3-C3 CLASSIFICATION: NOT CLAIMED.
+
+END OF OBSTRUCTION PROOF
