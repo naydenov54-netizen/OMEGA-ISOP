@@ -1,0 +1,192 @@
+OMEGA-ISOP
+S3-C3 / INDEPENDENT AUDIT
+RECORDS 025, 026 AND 027
+
+ID: OI-S3-C3-2026-11-30-028-INDEPENDENT-AUDIT-CLASS-II-III-UNIQUENESS
+DATE: 2026-11-30
+BRANCH: temp/91-6C-research-workspace
+STATUS: INDEPENDENT LOGICAL AUDIT
+CANONICAL S3-C3 STATUS: NOT ESTABLISHED
+FROZEN CORE: UNCHANGED
+
+======================================================================
+0. AUDIT SCOPE
+======================================================================
+
+Audited records:
+025 — Class III obstruction for {A1-A3,T_R,C_R*}.
+026 — Class II theorem for {A1-A3,T_R,C_R,I_R}.
+027 — Fixed-carrier strong-amalgam classification and uniqueness
+       criterion for {A1-A3,T_R,C_R,I_R}.
+
+The audit checks internal mathematical validity under each record's
+explicit domain. It does not assert that these constraint sets are
+the complete canonical S3-C3 signature.
+
+======================================================================
+1. RECORD 025 — CLASS III OBSTRUCTION
+======================================================================
+
+VERDICT:
+PASS.
+
+Checks:
+
+1. A, B and C are admissible apartness structures.
+   Their apartness is the complement of an explicitly given
+   equivalence relation with classes {a,u},{v} and {c,u},{v}.
+   The complement of an equivalence relation satisfies A1-A3.
+
+2. T_R holds in each component.
+   Each component has exactly one R-edge, so no composable pair
+   of edges exists.
+
+3. C_R* holds.
+   The only R-pairs are (a,v) and (v,c), and both pairs are
+   apart in their respective components.
+
+4. The common substructure is induced.
+   Its apartness is u#v, and its R-relation is empty, exactly the
+   restrictions from A and B.
+
+5. In every candidate amalgam, preservation/reflection of apartness
+   forces a~u and c~u. A1-A3 imply transitivity of ~, hence a~c.
+
+6. Preservation of R and T_R force R(a,c).
+
+7. C_R* forces a#c, contradicting a~c.
+
+The contradiction does not require strong intersection. It rules
+out every ordinary amalgam for this span.
+
+No gap found.
+
+======================================================================
+2. RECORD 026 — CLASS II ALTERNATIVE AMALGAM
+======================================================================
+
+VERDICT:
+PASS UNDER THE STATED CLASS K AND INDUCED-EMBEDDING SEMANTICS.
+
+Key structural fact:
+
+C_R plus I_R imply that R is either true on the entire square of
+a ~-class or false on the entire square. R cannot connect distinct
+~-classes.
+
+The quotient-level relation therefore consists only of loops.
+
+Construction audit:
+
+1. P2.3 gives the set-pushout carrier and the quotient pushout Q.
+2. The quotient embeddings are injective.
+3. The images of Q_A and Q_B intersect exactly in Q_C.
+4. The activity flags agree on Q_C because both component
+   embeddings are induced and I_R holds.
+5. The union of the active quotient loops is well-defined.
+6. Pullback along pi_P preserves T_R, C_R and I_R.
+7. For a component pair, relation preservation/reflection holds:
+   - private quotient classes can only be flagged from that side;
+   - on common quotient classes, inducedness of C and I_R force
+     the two side flags to agree.
+8. The carrier remains the P2.3 set pushout, so strong intersection
+   is preserved.
+
+The free-amalgam failure example is valid:
+R_A=A x A and R_B=B x B, with one common element u, produce
+R(a,u) and R(u,c) but omit R(a,c) in the free union. Thus
+transitivity fails.
+
+Therefore:
+- free relational union is not universally constraint-preserving;
+- an alternative strong amalgam exists for every admissible span.
+
+This is Class II for exactly {A1-A3,T_R,C_R,I_R}.
+
+No gap found under the stated assumptions.
+
+======================================================================
+3. RECORD 027 — ALL FIXED-CARRIER STRONG AMALGAMS
+======================================================================
+
+VERDICT:
+PASS FOR THE FIXED SET-PUSHOUT CARRIER AND CANONICAL COMPONENT MAPS.
+
+Necessity audit:
+
+Any amalgam apartness induces an equivalence relation E_P.
+Its restriction to each component must equal that component's
+equivalence relation, because embeddings preserve and reflect #.
+
+Hence an E_P-class can contain at most one quotient class from A
+and at most one from B.
+
+A common quotient class cannot be merged with a private class:
+both have representatives in the same component, so that would
+collapse two distinct component classes.
+
+The only additional identifications are therefore pairings of
+one private A-class with one private B-class. Injectivity on both
+sides makes these pairings a partial matching.
+
+I_R makes R constant on each E_P-class. Therefore paired classes
+must have equal activity flags.
+
+Sufficiency audit:
+
+Given any partial matching with equal flags:
+- generate the corresponding equivalence relation;
+- define apartness as its complement;
+- define R as the full square on active equivalence classes and
+  nowhere else.
+
+The matching condition prevents collapse of distinct component
+classes. Equal flags make R well-defined. The resulting structure
+satisfies A1-A3, T_R, C_R and I_R, and both component embeddings
+are induced. The underlying carrier intersection remains C.
+
+Bijection:
+
+The matching is recoverable from the cross-side equivalence
+classes, so distinct matchings give distinct amalgams over the
+fixed span.
+
+The empty matching is P2.3. It is unique exactly when no
+equal-flag private pair exists.
+
+No gap found.
+
+======================================================================
+4. SCOPE LIMITS
+======================================================================
+
+The three records are valid domain-relative results.
+
+They do NOT establish:
+- that T_R, C_R, C_R* or I_R are all canonical S3-C3 axioms;
+- that the complete canonical signature has no other relations;
+- uniqueness across arbitrary carriers;
+- uniqueness among ordinary amalgams with extra elements;
+- Class II or Class III for the complete canonical S3-C3 class.
+
+The distinction between C_R and C_R* is essential.
+The Class II and Class III results concern different theories and
+are not contradictory.
+
+======================================================================
+5. FINAL AUDIT
+======================================================================
+
+025: PASS — Class III for {A1-A3,T_R,C_R*}.
+026: PASS — Class II for {A1-A3,T_R,C_R,I_R}.
+027: PASS — exact fixed-carrier strong-amalgam classification
+           and necessary-and-sufficient uniqueness criterion.
+
+CANONICAL S3-C3 TRANSFER: OPEN.
+AUTHORITATIVE SIGNATURE RECOVERY: REQUIRED.
+FROZEN CORE: UNCHANGED.
+MASTER VOLUMES: UNCHANGED.
+THEOREM REGISTRY: UNCHANGED.
+RL REGISTRATION: NOT PERFORMED.
+
+END OF INDEPENDENT AUDIT
