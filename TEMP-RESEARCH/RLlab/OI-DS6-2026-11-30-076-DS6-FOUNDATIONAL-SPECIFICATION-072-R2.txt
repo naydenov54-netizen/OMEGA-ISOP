@@ -101,7 +101,8 @@ predicate family, D must choose exactly one representation mode:
 each generated predicate into the active required family exactly once.
 A predicate must never be both stored and generated. Duplicate generation
 is forbidden. No required condition may remain only in informal prose.
-The selected mode and its indexing rule are part of D.
+The selected mode and its indexing rule are explicit components of
+C, as defined in Section 4.1.
 
 1.1 Metatheory
 
@@ -339,7 +340,18 @@ The realization data therefore include an explicit constraint registry:
 
 C = (I_req, I_opt, (C_i)_{i in I_req union I_opt},
      (scope_i)_{i in I_req union I_opt},
-     (source_i)_{i in I_req union I_opt}).
+     (source_i)_{i in I_req union I_opt},
+     representation_mode, generation_rule).
+
+I_req is the complete identifier set for mandatory predicates in both
+representation modes. In STORED mode, the predicate table explicitly
+assigns each C_i to its identifier. In GENERATED mode, generation_rule is
+a deterministic, fully specified rule that assigns each required identifier
+exactly one predicate C_i. Thus GENERATED mode does not omit identifiers
+from I_req; it specifies how their predicates are defined. The rule must
+produce no duplicate identifiers and no identifier may receive two
+different predicates. representation_mode and generation_rule are explicit
+components of C, not undocumented conventions in Meta.
 
 For every i, C_i is a declared predicate:
 
