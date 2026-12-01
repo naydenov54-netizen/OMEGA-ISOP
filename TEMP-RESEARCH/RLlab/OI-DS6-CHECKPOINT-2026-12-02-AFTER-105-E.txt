@@ -1,0 +1,335 @@
+OMEGA-ISOP
+DS-6 / RECORD 092 — TEMPORARY CONTINUATION CHECKPOINT
+
+CHECKPOINT_ID:
+OI-DS6-CHECKPOINT-2026-12-02-AFTER-105-E
+
+DATE:
+2026-12-02
+
+WORKSTREAM:
+DS-6 / INFINITE TREE DECOMPOSITIONS / OMEGA-ITERATION CLOSURE
+
+STATUS:
+TEMPORARY RESEARCH CHECKPOINT.
+PROOF-AUDIT CORRECTION RECORDED.
+RECORD 105-D AND 105-E PROVED UNDER THE EXACT RECORD 092 MODEL.
+NO CANONICAL PROMOTION.
+
+REPOSITORY:
+naydenov54-netizen/OMEGA-ISOP
+
+BRANCH:
+temp/91-6C-research-workspace
+
+LOCATION:
+TEMP-RESEARCH/RLlab/
+
+======================================================================
+1. PURPOSE AND CONTINUATION RULE
+======================================================================
+
+This checkpoint supersedes the earlier working position at
+RECORD 104-L for the DS-6 / RECORD 092 workstream.
+
+The latest branch state contains RECORD 105 and Addenda 105-C,
+105-D, and 105-E.
+
+Continue from TASK 105-F below.
+Do not repeat proofs in RECORDS 092, 103, 105-A, 105-C1,
+105-D, or 105-E unless a specific defect, counterexample,
+or missing hypothesis is identified.
+
+All work remains restricted to the exact operator model
+stated in RECORD 092 and the explicitly cited derived results.
+
+======================================================================
+2. EXACT SOURCE MODEL
+======================================================================
+
+Use the rooted-tree model:
+
+Q_t = admissible bag relation at node t.
+
+For every parent-child edge t-u:
+
+K_tu = B_t INTERSECTION B_u.
+
+a_tu and b_ut are the parent and child restriction maps
+to the common separator.
+
+The monotone operator is:
+
+F(P)_t =
+{q in Q_t :
+ FOR EVERY child u of t,
+ a_tu(q) in b_ut(P_u)}.
+
+Descending iteration:
+
+P^0_t = Q_t
+P^(n+1) = F(P^n)
+P^omega_t = INTERSECTION_(n>=0) P^n_t.
+
+Greatest fixed point:
+
+nu F.
+
+THEOREM 092-A:
+
+GLOBAL SOLUTION EXISTS
+IFF
+(nu F)_rho != EMPTY.
+
+THEOREM 103-A:
+
+UWC-1
+IFF
+P^omega = nu F.
+
+These are used only under their stated definitions and
+set-theoretic assumptions.
+
+======================================================================
+3. RESULTS CARRIED FORWARD
+======================================================================
+
+RECORD 105 / THEOREM 105-A:
+
+Finite relevant fibres FF:
+
+For every edge t-u and every q in Q_t,
+K_u(q) is finite.
+
+Then:
+
+P^omega = nu F.
+
+FF is sufficient, not necessary.
+
+ADDENDUM 105-B:
+
+A countable-domain, width-1 infinite-tree countermodel
+has one infinite root fibre and:
+
+P^omega != nu F.
+
+This shows that arbitrary uncontrolled infinite fibres
+can cause failure of omega-closure.
+
+ADDENDUM 105-C:
+
+Trace descending-chain condition TDCC is sufficient
+for omega-closure.
+
+The original Section 5 model shows TDCC is not necessary:
+the relevant trace can strictly decrease forever while
+retaining a nonempty intersection.
+
+ADDENDUM 105-C1:
+
+Corrected the presentation error in the original 105-C.
+
+The original Section 5 model does NOT witness TDCC holding
+with an infinite fibre; it witnesses omega-closure without TDCC.
+
+A separate exact RECORD 092 model now proves strictness
+of FF => TDCC:
+
+- an infinite relevant fibre exists;
+- its trace is constant and infinite;
+- TDCC holds;
+- FF fails;
+- P^omega=nu F.
+
+ADDENDUM 105-D / THEOREM 105-D1:
+
+If every child-private variable set
+
+W_(t,u)=B_u \ K_tu
+
+is finite and every variable domain on that set is finite,
+then every relevant fibre is finite.
+
+Thus:
+
+FINITE CHILD-PRIVATE DOMAINS
+=> FF
+=> P^omega=nu F.
+
+The converse from FF to finite child-private domains is false.
+An infinite private domain can be restricted by a child-local
+constraint to finitely many extensions per separator value.
+
+ADDENDUM 105-E:
+
+Define FT by finiteness of every relevant compatibility trace
+E_n(t,u,q), for q in P^omega_t.
+
+The exact strict implication hierarchy is:
+
+D => FF => FT => TDCC => UWC-1
+IFF
+P^omega=nu F.
+
+All four forward implications are strict.
+Countermodels are supplied in Sections 5-8 of Addendum 105-E.
+
+======================================================================
+4. CORRECTED PROOF-AUDIT STATUS
+======================================================================
+
+Theorem 105-A:
+PROVED under FF and exact RECORD 092 definitions.
+
+Theorem 105-C:
+PROVED under TDCC and exact RECORD 092 definitions.
+
+FF => TDCC:
+PROVED; strictness witness added in 105-C1.
+
+TDCC => UWC-1:
+PROVED; strictness witness is the original 105-C Section 5 model.
+
+Theorem 105-D1:
+PROVED.
+
+The 105-D converse countermodel:
+PROVIDED.
+
+The 105-E implication hierarchy:
+PROVED under the exact RECORD 092 definitions.
+
+All cited countermodels are finite- or countable-description
+operator models; no universal DS-6 claim is made.
+
+======================================================================
+5. GITHUB READBACK AND COMMIT TRACE
+======================================================================
+
+RECORD 105:
+Commit:
+a40f42c23cf91be0f859d2b11ce3c1cd3a40a441
+
+ADDENDUM 105-C1:
+Commit:
+8c811a9b14bcb08b120c5f0c3a6302928ddf1ba2
+
+ADDENDUM 105-D initial commit:
+616bf2f5f5d5930fce77ef3ed449f7bb9b0c0512
+
+ADDENDUM 105-D correction/update:
+3ac1eb6084ca5069d9403ac38594b0c8d46d122e
+
+ADDENDUM 105-E:
+Commit:
+203df322926abc6ac22ce5660250297d80f7d74e
+
+All three new records 105-C1, 105-D, and 105-E were
+fetched back from the target branch after writing.
+Their expected titles, proof markers, and end markers
+were confirmed.
+
+Branch HEAD at checkpoint preparation:
+
+203df322926abc6ac22ce5660250297d80f7d74e
+
+======================================================================
+6. OPEN LIMITATIONS
+======================================================================
+
+Not established:
+
+1. Necessity of FF.
+2. Necessity of FT.
+3. Necessity of TDCC.
+4. An effective decision procedure for UWC-1.
+5. A weakest independently checkable structural condition.
+6. A uniform bound on trace stabilization indices.
+7. Algorithmic complexity for computing nu F or P^omega.
+8. Universal applicability to all DS-6 packages.
+9. Any uniqueness result for local or global solutions.
+
+Do not infer decidability from a finite mathematical
+characterization or from an abstract fixed-point theorem.
+
+======================================================================
+7. NEXT TASK — 105-F
+======================================================================
+
+Investigate whether the semantic restriction
+
+q in P^omega_t
+
+in FT and TDCC can be replaced by an independently specified
+subset S_t of Q_t without losing the implication to UWC-1.
+
+Required:
+
+1. Define the admissible class of subsets S_t.
+2. State whether S_t must contain P^omega_t or equal it.
+3. Prove the exact implication to UWC-1.
+4. Test strictness using the models from Addendum 105-E.
+5. Do not call the condition effective unless membership
+   in S_t is independently decidable or otherwise certified.
+6. Do not replace P^omega_t by Q_t without recording
+   the resulting strengthening.
+
+The first objective is to separate:
+- a logically sufficient over-approximation of P^omega;
+- an independently specified set S_t;
+- an effectively checkable certificate;
+- a condition that merely hides the original semantic quantifier.
+
+No result is to be promoted beyond its proved scope.
+
+======================================================================
+8. PROTECTED INVARIANTS
+======================================================================
+
+FROZEN CORE:
+UNCHANGED.
+
+MASTER VOLUMES:
+UNCHANGED.
+
+THEOREM REGISTRY:
+UNCHANGED.
+
+CANONICAL ARCHITECTURE:
+UNCHANGED.
+
+CORE INTEGRATION:
+NOT AUTHORIZED.
+
+CE / CE-V:
+UNCHANGED.
+
+NEW AXIOMS:
+NONE.
+
+NEW CANONICAL DEFINITIONS:
+NONE.
+
+NEW THEOREM REGISTRATION:
+NONE.
+
+======================================================================
+9. CONTINUATION PRINCIPLES
+======================================================================
+
+НЕ Е ДОКАЗАНО ≠ НЕВЯРНО.
+
+НЕ Е НАМЕРЕН КОНТРПРИМЕР ≠ ДОКАЗАНО.
+
+ЛОКАЛНО ДОКАЗАНО ≠ УНИВЕРСАЛНО ДОКАЗАНО.
+
+FROZEN ≠ CLOSED.
+
+Не се твърди уникалност.
+Не се твърди универсалност.
+Не се променя Frozen Core.
+Всеки резултат се ограничава до точния домейн,
+обектите, предпоставките и кванторите.
+
+END OF CHECKPOINT
