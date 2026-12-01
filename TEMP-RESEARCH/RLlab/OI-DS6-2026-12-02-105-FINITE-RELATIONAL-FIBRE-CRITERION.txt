@@ -618,3 +618,280 @@ necessary. It proves that removing all control over infinite
 relevant fibres can make omega-closure fail, even at treewidth 1.
 
 END OF ADDENDUM 105-B
+
+
+======================================================================
+ADDENDUM 105-C — TRACE-DCC SUFFICIENT CONDITION
+AND STRICT COMPARISONS
+======================================================================
+
+STATUS:
+PROVED AS A SUFFICIENT CONDITION.
+STRICTLY WEAKER THAN FINITE-FIBRE CONDITION FF.
+NOT NECESSARY FOR OMEGA-CLOSURE.
+NO CLAIM OF UNIVERSAL MINIMALITY.
+
+1. DEFINITIONS
+
+For every parent-child edge t-u and q in Q_t define:
+
+K_u(q) = {r in Q_u : b_ut(r)=a_tu(q)}
+
+and:
+
+E_n(t,u,q) = P^n_u INTERSECTION K_u(q).
+
+As in RECORD 105:
+
+P^0_t=Q_t
+P^(n+1)=F(P^n)
+P^omega_t=INTERSECTION_{n>=0} P^n_t.
+
+For q in P^omega_t, every E_n(t,u,q) is nonempty and:
+
+E_(n+1)(t,u,q) SUBSETEQ E_n(t,u,q).
+
+2. CONDITION TDCC — TRACE DESCENDING CHAIN CONDITION
+
+For every parent-child edge t-u and every q in P^omega_t,
+the sequence:
+
+E_0(t,u,q), E_1(t,u,q), E_2(t,u,q), ...
+
+eventually stabilizes.
+
+That is, there exists N=N(t,u,q) such that:
+
+E_n(t,u,q)=E_N(t,u,q)
+
+for every n>=N.
+
+Equivalently, the particular nested family of nonempty traces
+has no infinite strictly descending tail under inclusion.
+
+This is a local condition on the actual trace sequence.
+It does not require the full fibre K_u(q) to be finite.
+
+3. THEOREM 105-C — TDCC IMPLIES OMEGA-CLOSURE
+
+CLAIM:
+
+Under the exact operator model of RECORD 092, if TDCC holds,
+then:
+
+P^omega = nu F.
+
+Consequently:
+
+P^omega_rho != EMPTY
+IFF
+a global solution exists.
+
+PROOF:
+
+Fix any parent-child edge t-u and any q in P^omega_t.
+
+For every n, q belongs to P^(n+1)_t.
+Since P^(n+1)=F(P^n), the definition of F gives:
+
+a_tu(q) in b_ut(P^n_u).
+
+Therefore E_n(t,u,q) is nonempty for every n.
+
+The sequence E_n(t,u,q) is descending.
+
+By TDCC, there is N such that:
+
+E_n(t,u,q)=E_N(t,u,q) for every n>=N.
+
+Since E_N is nonempty:
+
+INTERSECTION_{n>=0} E_n(t,u,q)
+= E_N(t,u,q)
+!= EMPTY.
+
+But:
+
+INTERSECTION_{n>=0} E_n(t,u,q)
+=
+K_u(q) INTERSECTION
+(INTERSECTION_{n>=0} P^n_u)
+=
+K_u(q) INTERSECTION P^omega_u.
+
+Thus there exists r in P^omega_u satisfying:
+
+b_ut(r)=a_tu(q).
+
+This is exactly the one-step continuation condition UWC-1
+for every edge and every q in P^omega_t.
+
+By THEOREM 103-A, P^omega is a fixed point of F.
+Since P^omega is obtained by descending iteration from the
+top element, it contains every fixed point and is therefore
+the greatest fixed point.
+
+Hence:
+
+P^omega=nu F.
+
+The global-existence equivalence follows from THEOREM 092-A.
+QED.
+
+4. COMPARISON WITH FF
+
+FF requires:
+
+K_u(q) is finite for every edge t-u and every q in Q_t.
+
+TDCC requires stabilization only of the particular nested
+trace sequence E_n(t,u,q), and only for q in P^omega_t.
+
+Therefore FF implies TDCC:
+
+If K_u(q) is finite, then every E_n is a subset of a finite
+set. A descending sequence of nonempty subsets of a finite
+set eventually stabilizes.
+
+The converse is false.
+
+5. COUNTERMODEL: TDCC HOLDS WITH INFINITE FIBRES
+
+Let T be the one-way path:
+
+t_0 - t_1 - t_2 - ...
+
+Use variables x_0,x_1 and bags:
+
+B_0={x_0}
+B_1={x_0,x_1}
+B_n={x_1} for n>=2.
+
+All domains are N_0.
+
+Assign x_0=0 to t_0.
+There is no constraint assigned to t_1.
+For every n>=2 assign at t_n the unary relation:
+
+x_1=0 OR x_1>=n.
+
+Then:
+
+Q_0={(x_0=0)}.
+Q_1=N_0^2.
+Q_n={k in N_0 : k=0 OR k>=n}, for n>=2.
+
+Every bag relation is nonempty.
+The tree decomposition has bag size at most 2 and width at most 1.
+The running-intersection property holds.
+
+For the root configuration q_0=(x_0=0), the fibre on edge
+t_0-t_1 is:
+
+K_1(q_0)={(0,k): k in N_0},
+
+which is infinite.
+
+For m>=1, the trace at t_1 is:
+
+E_m(t_0,t_1,q_0)
+=
+{(0,0)} UNION {(0,k): k>=m+1}.
+
+Also:
+
+E_0(t_0,t_1,q_0)=K_1(q_0).
+
+The sequence is strictly descending at every finite stage,
+but its intersection is:
+
+INTERSECTION_m E_m(t_0,t_1,q_0)={(0,0)}.
+
+Thus TDCC fails, while the required nonempty intersection
+still exists.
+
+For every node t_n with n>=2, the greatest persistent
+configuration is x_1=0. The root and t_1 also retain the
+configuration x_0=0,x_1=0.
+
+Consequently P^omega is a fixed point and:
+
+P^omega=nu F.
+
+This model proves that TDCC is not necessary for omega-closure.
+It also exhibits an infinite root fibre with successful
+global continuation.
+
+6. STRICTNESS SUMMARY
+
+FF => TDCC => UWC-1 => P^omega=nu F.
+
+The first implication is strict:
+the model in Section 5 has an infinite relevant fibre but
+satisfies omega-closure.
+
+The second implication is strict in general:
+a nested sequence of nonempty sets can have nonempty
+intersection without eventual stabilization.
+
+Example:
+
+E_n={0} UNION {k in N : k>=n}.
+
+Then E_n is strictly descending for every n, but:
+
+INTERSECTION_n E_n={0}.
+
+Section 5 realizes this pattern inside a tree-decomposition
+constraint system.
+
+No converse is claimed for any of the displayed implications.
+
+7. IMPORTANT DOMAIN QUALIFICATION
+
+TDCC is formulated using q in P^omega_t.
+It is therefore a semantic sufficient condition, not
+automatically an effective input test.
+
+It may be difficult to decide whether q belongs to P^omega_t.
+No algorithm for checking TDCC is established here.
+
+A stronger, more directly stated condition could quantify
+over all q in Q_t and all nonempty trace sequences, but that
+would be a different and potentially stronger hypothesis.
+It is not substituted silently for TDCC.
+
+8. WHAT IS NOW ESTABLISHED
+
+PROVED:
+- FF implies omega-closure.
+- TDCC implies omega-closure.
+- FF is strictly stronger than TDCC.
+- TDCC is not necessary for omega-closure.
+- Infinite relevant fibres are compatible with omega-closure.
+- Infinite relevant fibres can also support failure of omega-closure,
+  as shown by ADDENDUM 105-B.
+
+NOT PROVED:
+- A weakest structural sufficient condition.
+- An effective decision procedure for TDCC.
+- A necessary-and-sufficient characterization simpler than
+  the direct one-step continuation condition UWC-1.
+- Any universal claim for all DS-6 packages.
+
+FROZEN CORE:
+UNCHANGED.
+
+MASTER VOLUMES:
+UNCHANGED.
+
+THEOREM REGISTRY:
+UNCHANGED.
+
+CANONICAL ARCHITECTURE:
+UNCHANGED.
+
+CORE INTEGRATION:
+NOT AUTHORIZED.
+
+END OF ADDENDUM 105-C
