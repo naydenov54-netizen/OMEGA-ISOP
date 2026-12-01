@@ -1,0 +1,158 @@
+OMEGA-ISOP
+DS-6 / RECORD 092 — TEMPORARY CONTINUATION CHECKPOINT
+
+CHECKPOINT_ID:
+OI-DS6-CHECKPOINT-2026-12-02-AFTER-105-H
+
+DATE:
+2026-12-02
+
+WORKSTREAM:
+DS-6 / INFINITE TREE DECOMPOSITIONS / OMEGA-ITERATION CLOSURE
+
+STATUS:
+TASK 105-H COMPLETED UNDER THE EXACT RECORD 092 MODEL.
+PATH-TREE EQUIVALENCE TDCC(Q) IFF TDCC PROVED.
+NON-NECESSITY OF FF IN THE PATH SUBCLASS VERIFIED.
+GITHUB READBACK VERIFIED.
+NO CANONICAL PROMOTION.
+
+REPOSITORY:
+naydenov54-netizen/OMEGA-ISOP
+
+BRANCH:
+temp/91-6C-research-workspace
+
+LOCATION:
+TEMP-RESEARCH/RLlab/
+
+======================================================================
+1. RESULTS CARRIED FORWARD
+======================================================================
+
+ADDENDUM 105-G:
+
+FF => TDCC(Q) => TDCC => UWC-1
+IFF
+P^omega=nu F.
+
+Both first two implications are strict in the full
+rooted-tree model class.
+
+ADDENDUM 105-H:
+
+Structural hypothesis H_path:
+Every node of the rooted tree has at most one child.
+
+Under H_path:
+
+TDCC(Q) IFF TDCC.
+
+Proof:
+- For q in P^omega_t, original TDCC applies.
+- For q outside P^omega_t, there is a finite m>=1
+  with q notin P^m_t.
+- Since t has only one child u, failure of membership
+  in F(P^(m-1))_t means no compatible child extension.
+- Therefore E_(m-1)(t,u,q)=EMPTY.
+- Descendingness makes all later traces empty.
+Thus every transient trace stabilizes.
+
+The reverse implication TDCC(Q)=>TDCC is immediate
+from P^omega_t subseteq Q_t.
+
+FF is not necessary in the path subclass:
+Model A from 105-G is a path, has TDCC(Q), and fails FF
+because its root fibre is infinite.
+
+Important limitation:
+H_path alone does not imply TDCC(Q).
+The non-stabilizing persistent trace model from 105-E,
+Section 8, is itself a path.
+The exact theorem is H_path => (TDCC(Q) iff TDCC).
+
+Model B from 105-G violates H_path because its root
+has two children. Its transient q=1 has a nonempty
+strictly descending trace on one edge while another
+child eliminates it.
+
+Open:
+Can H_path be generalized to branching trees using
+a condition on relevant children or local relations?
+
+======================================================================
+2. VERIFIED GITHUB RECORD
+======================================================================
+
+ADDENDUM 105-H:
+
+Path:
+TEMP-RESEARCH/RLlab/OI-DS6-2026-12-02-105-H-PATH-TREE-TRANSIENT-TRACE-ELIMINATION.txt
+
+Creation commit:
+088a63e7a0a134b504f3c052735ae0b184b5f551
+
+Blob SHA after readback:
+dfbe7e22fec7014a9e42b92986af95c662eade52
+
+Readback:
+VERIFIED.
+Theorem 105-H1, proof of equivalence, Model A,
+Model B audit, limitation, and end marker confirmed.
+
+======================================================================
+3. NEXT TASK — 105-I
+======================================================================
+
+Investigate possible generalizations of H_path to
+branching trees.
+
+Candidate directions:
+1. A condition on the number of children that can
+   support a persistent compatibility trace.
+2. A condition ensuring that if q is transient,
+   every fixed child trace becomes empty at finite stage.
+3. A local relation condition that prevents elimination
+   by one child while another edge trace persists.
+4. Exact countermodels separating any proposed condition
+   from FF and from H_path.
+
+Requirements:
+- State every quantifier exactly.
+- Distinguish structural from semantic conditions.
+- Do not claim decidability without a procedure.
+- Test against 105-G Models A and B and 105-E Section 8.
+- Do not assert global strictness without both implications
+  and a countermodel for the converse.
+
+This remains open.
+
+======================================================================
+4. PROTECTED INVARIANTS
+======================================================================
+
+FROZEN CORE:
+UNCHANGED.
+
+MASTER VOLUMES:
+UNCHANGED.
+
+THEOREM REGISTRY:
+UNCHANGED.
+
+CANONICAL ARCHITECTURE:
+UNCHANGED.
+
+CORE INTEGRATION:
+NOT AUTHORIZED.
+
+CE / CE-V:
+UNCHANGED.
+
+NEW AXIOMS:
+NONE.
+
+NEW CANONICAL DEFINITIONS:
+NONE.
+
+END OF CHECKPOINT
