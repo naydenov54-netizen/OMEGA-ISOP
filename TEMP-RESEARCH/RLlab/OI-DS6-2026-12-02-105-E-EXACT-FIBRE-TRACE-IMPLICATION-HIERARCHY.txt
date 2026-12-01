@@ -1,0 +1,598 @@
+OMEGA-ISOP
+ВРЕМЕНЕН ИЗСЛЕДОВАТЕЛСКИ ADDENDUM 105-E
+
+ЗАГЛАВИЕ:
+EXACT IMPLICATION HIERARCHY FOR FINITE FIBRES,
+FINITE TRACES, TRACE-DCC, AND UWC-1
+
+ДАТА:
+2026-12-02
+
+WORKSTREAM:
+DS-6 / RECORD 092 / OMEGA-ITERATION CLOSURE
+
+PARENT:
+OI-DS6-2026-12-02-105-FINITE-RELATIONAL-FIBRE-CRITERION.txt
+RELATED:
+ADDENDUM 105-C1
+ADDENDUM 105-D
+
+STATUS:
+IMPLICATIONS PROVED UNDER THE EXACT RECORD 092 MODEL.
+ALL DISPLAYED IMPLICATIONS ARE STRICT.
+NO NECESSITY CLAIM FOR FF OR TDCC.
+
+REPOSITORY:
+naydenov54-netizen/OMEGA-ISOP
+
+BRANCH:
+temp/91-6C-research-workspace
+
+LOCATION:
+TEMP-RESEARCH/RLlab/
+
+======================================================================
+1. PURPOSE AND DOMAIN
+======================================================================
+
+This addendum completes TASK 105-E.
+
+All statements below use exactly the rooted-tree operator
+model of RECORD 092 and the UWC-1 definitions of RECORD 103.
+
+Let:
+
+P^0_t = Q_t
+P^(n+1) = F(P^n)
+P^omega_t = INTERSECTION_(n>=0) P^n_t.
+
+For every parent-child edge t-u and q in P^omega_t define:
+
+K_u(q) =
+{r in Q_u : b_ut(r)=a_tu(q)}
+
+and:
+
+E_n(t,u,q) = P^n_u INTERSECTION K_u(q).
+
+The following facts are automatic from the operator definition:
+
+1. E_n(t,u,q) is nonempty for every n.
+2. E_(n+1)(t,u,q) is a subset of E_n(t,u,q).
+
+Proof:
+q in P^omega_t implies q in P^(n+1)_t=F(P^n)_t.
+The definition of F gives a child extension r in P^n_u
+with b_ut(r)=a_tu(q). Thus r belongs to E_n.
+The descending property follows from P^(n+1)_u subseteq P^n_u.
+
+These automatic facts are used throughout.
+
+======================================================================
+2. SIX DISTINCT CONDITIONS
+======================================================================
+
+CONDITION D — FINITE CHILD-PRIVATE DOMAIN PACKAGE
+
+For every parent-child edge t-u:
+
+W_(t,u) = B_u \ K_tu
+
+is finite, and every variable domain X_v for v in W_(t,u)
+is finite.
+
+CONDITION FF — FINITE RELEVANT FIBRES
+
+For every parent-child edge t-u and every q in Q_t:
+
+K_u(q) is finite.
+
+CONDITION FT — FINITE INDIVIDUAL COMPATIBILITY TRACES
+
+For every parent-child edge t-u, every q in P^omega_t,
+and every n>=0:
+
+E_n(t,u,q) is finite.
+
+CONDITION TDCC — TRACE DESCENDING CHAIN CONDITION
+
+For every parent-child edge t-u and every q in P^omega_t,
+there exists N=N(t,u,q) such that:
+
+E_n(t,u,q)=E_N(t,u,q)
+
+for every n>=N.
+
+CONDITION UWC-1 — NONEMPTY TRACE INTERSECTION
+
+For every parent-child edge t-u and every q in P^omega_t:
+
+INTERSECTION_(n>=0) E_n(t,u,q) is nonempty.
+
+By RECORD 103-A, under the exact stated definitions:
+
+UWC-1
+IFF
+P^omega = nu F.
+
+The six conditions are not interchangeable.
+
+======================================================================
+3. EXACT IMPLICATION DIAGRAM
+======================================================================
+
+D
+=>
+FF
+=>
+FT
+=>
+TDCC
+=>
+UWC-1
+IFF
+P^omega = nu F.
+
+Every forward implication is valid.
+
+Every displayed forward implication is strict.
+
+No reverse implication is asserted.
+
+======================================================================
+4. PROOFS OF THE IMPLICATIONS
+======================================================================
+
+4.1. D => FF
+
+Fix an edge t-u and q in Q_t.
+
+As proved in ADDENDUM 105-D, restriction to the child-private
+variables gives an injective map:
+
+K_u(q) -> PRODUCT_(v in W_(t,u)) X_v.
+
+Under D, W_(t,u) is finite and every factor is finite.
+The product is finite.
+
+Therefore K_u(q) is finite.
+
+Since t-u and q were arbitrary, FF holds.
+
+4.2. FF => FT
+
+Fix an edge t-u, q in P^omega_t, and n>=0.
+
+By definition:
+
+E_n(t,u,q) subseteq K_u(q).
+
+Under FF, K_u(q) is finite for every q in Q_t.
+Since P^omega_t is a subset of Q_t, the relevant fibre is finite.
+
+Every E_n is therefore finite.
+
+Thus FT holds.
+
+4.3. FT => TDCC
+
+Fix an edge t-u and q in P^omega_t.
+
+The sequence:
+
+E_0, E_1, E_2, ...
+
+is descending and every E_n is nonempty.
+
+Under FT, every E_n is finite.
+
+The cardinalities form a nonincreasing sequence of positive
+integers:
+
+|E_(n+1)| <= |E_n|.
+
+A nonincreasing sequence of positive integers is eventually
+constant. Hence there exists N such that:
+
+|E_n|=|E_N|
+
+for every n>=N.
+
+Because E_n is a subset of E_N and both are finite with
+equal cardinality:
+
+E_n=E_N
+
+for every n>=N.
+
+Therefore TDCC holds.
+
+4.4. TDCC => UWC-1
+
+Fix an edge t-u and q in P^omega_t.
+
+By the automatic nonemptiness fact in Section 1,
+E_N(t,u,q) is nonempty.
+
+By TDCC, every later trace equals E_N.
+Since the sequence is descending, every earlier trace
+contains E_N.
+
+Therefore:
+
+INTERSECTION_(n>=0) E_n(t,u,q) = E_N(t,u,q) != EMPTY.
+
+This is UWC-1.
+
+4.5. UWC-1 IFF P^omega=nu F
+
+This is THEOREM 103-A under the exact definitions.
+
+For completeness:
+
+UWC-1 gives, for every q in P^omega_t and every child u,
+an r in P^omega_u with matching separator restriction.
+Thus:
+
+P^omega subseteq F(P^omega).
+
+Monotonicity and descending iteration always give:
+
+F(P^omega) subseteq P^omega.
+
+Hence P^omega is a fixed point. Since it is the greatest
+post-fixed point below the top element, it equals nu F.
+
+Conversely, if P^omega=nu F, then P^omega is a fixed point.
+Every q in P^omega_t therefore has a compatible child
+configuration in P^omega_u, which belongs to every E_n.
+Thus UWC-1 holds.
+
+======================================================================
+5. STRICTNESS WITNESS D => FF
+======================================================================
+
+D is not necessary for FF.
+
+Take one parent-child edge t-u:
+
+B_t={x_0}
+B_u={x_0,x_1}.
+
+Domains:
+
+X_(x_0)=N_0
+X_(x_1)=N_0.
+
+At child u impose the unary constraint:
+
+x_1 in {0,1}.
+
+Then:
+
+Q_t=N_0
+Q_u=N_0 x {0,1}.
+
+The child-private set is:
+
+W_(t,u)={x_1},
+
+but its domain is infinite.
+
+For every q=n in Q_t:
+
+K_u(q)={(n,0),(n,1)}.
+
+Thus FF holds while D fails.
+
+The implication D => FF is strict.
+
+======================================================================
+6. STRICTNESS WITNESS FF => FT
+======================================================================
+
+FF is not necessary for FT.
+
+Take the path:
+
+t_0 - t_1 - t_2
+
+with bags:
+
+B_0={x_0}
+B_1={x_0,x_1}
+B_2={x_1}.
+
+Domains:
+
+X_(x_0)={0,1}
+X_(x_1)=N_0.
+
+Bag relations:
+
+Q_0={0,1}
+Q_1={(0,0)} UNION {(1,k): k>=1}
+Q_2={0}.
+
+These relations can be realized by assigning the displayed
+relation on (x_0,x_1) to t_1 and the unary constraint x_1=0
+to t_2.
+
+FINITE ITERATION:
+
+At t_2:
+
+P^n_2={0} for every n.
+
+At t_1:
+
+P^0_1=Q_1.
+
+For every n>=1:
+
+P^n_1={(0,0)}.
+
+At the root:
+
+P^0_0=P^1_0={0,1},
+and:
+
+P^n_0={0} for every n>=2.
+
+Therefore:
+
+P^omega_0={0}
+P^omega_1={(0,0)}
+P^omega_2={0}.
+
+RELEVANT TRACES:
+
+For the root q=0, the root-child fibre is:
+
+K_1(0)={(0,0)}.
+
+For the only q=(0,0) in P^omega_1, the next fibre is:
+
+K_2((0,0))={0}.
+
+All relevant E_n are finite.
+
+Thus FT holds.
+
+But for q=1 in Q_0:
+
+K_1(1)={(1,k): k>=1},
+
+which is infinite.
+
+Therefore FF fails.
+
+The implication FF => FT is strict.
+
+======================================================================
+7. STRICTNESS WITNESS FT => TDCC
+======================================================================
+
+FT is not necessary for TDCC.
+
+Use the model from ADDENDUM 105-C1, Section 3:
+
+T is the infinite path:
+
+t_0 - t_1 - t_2 - ...
+
+B_0={x_0}
+B_1={x_0,x_1}
+B_n={x_1} for n>=2.
+
+Domains:
+
+X_(x_0)=X_(x_1)=N_0.
+
+The only constraint is x_0=0 at t_0.
+
+Thus:
+
+Q_0={(0)}
+Q_1=N_0 x N_0
+Q_n=N_0 for n>=2.
+
+The top family Q is a fixed point:
+
+F(Q)=Q.
+
+Therefore:
+
+P^n=Q for every n
+and
+P^omega=nu F=Q.
+
+For the root edge and q_0=0:
+
+K_1(q_0)={(0,k):k in N_0}.
+
+For every n:
+
+E_n(t_0,t_1,q_0)=K_1(q_0).
+
+This trace is infinite, so FT fails.
+
+But it is constant, so TDCC holds.
+
+For every other relevant edge and q, the fibre is a singleton,
+hence the traces also stabilize.
+
+Therefore TDCC holds globally in this model.
+
+The implication FT => TDCC is strict.
+
+======================================================================
+8. STRICTNESS WITNESS TDCC => UWC-1
+======================================================================
+
+TDCC is not necessary for UWC-1.
+
+Use the model from original ADDENDUM 105-C, Section 5.
+
+T is the infinite path:
+
+t_0 - t_1 - t_2 - ...
+
+B_0={x_0}
+B_1={x_0,x_1}
+B_n={x_1} for n>=2.
+
+All domains are N_0.
+
+Constraints:
+- x_0=0 at t_0;
+- at each t_n, n>=2, the unary relation
+  x_1=0 OR x_1>=n.
+
+Thus:
+
+Q_0={(0)}
+Q_1=N_0 x N_0
+Q_n={0} UNION {k in N_0:k>=n}, for n>=2.
+
+For the root configuration q_0=0, the root-child trace is:
+
+E_m(t_0,t_1,q_0)
+=
+{(0,0)} UNION {(0,k):k>=m+1}.
+
+This sequence is strictly descending at every finite stage.
+
+Hence TDCC fails.
+
+However:
+
+INTERSECTION_(m>=0) E_m(t_0,t_1,q_0)={(0,0)}.
+
+For every other relevant edge and q, the persistent
+configuration x_1=0 gives a compatible child extension.
+
+Consequently UWC-1 holds.
+
+By THEOREM 103-A:
+
+P^omega=nu F.
+
+Thus TDCC is not necessary for omega-closure.
+
+The implication TDCC => UWC-1 is strict.
+
+======================================================================
+9. SUMMARY OF THE STRICTNESS RESULTS
+======================================================================
+
+D => FF:
+STRICT.
+Witness: Section 5.
+
+FF => FT:
+STRICT.
+Witness: Section 6.
+
+FT => TDCC:
+STRICT.
+Witness: Section 7.
+
+TDCC => UWC-1:
+STRICT.
+Witness: Section 8.
+
+UWC-1 IFF P^omega=nu F:
+EXACT EQUIVALENCE under RECORD 103-A.
+
+Therefore:
+
+D => FF => FT => TDCC => UWC-1
+IFF
+P^omega=nu F.
+
+No converse of the four strict implications is valid
+in the exact RECORD 092 model class.
+
+======================================================================
+10. MATHEMATICAL INTERPRETATION
+======================================================================
+
+FF controls every fibre, including fibres over parent
+configurations that are eventually eliminated by iteration.
+
+FT controls only traces over configurations that survive
+all finite stages, that is, q in P^omega_t.
+
+This difference explains why FT can hold while FF fails.
+
+TDCC permits infinite traces, provided each relevant
+descending sequence eventually stabilizes.
+
+UWC-1 permits non-stabilizing traces, provided their
+total intersection remains nonempty.
+
+Thus the exact closure requirement is intersection
+nonemptiness, not finiteness or stabilization.
+
+FF and TDCC are useful sufficient mechanisms, but neither
+is necessary for omega-closure.
+
+The condition UWC-1 remains semantic because it quantifies
+over q in P^omega_t. No effective decision procedure
+is obtained from this equivalence alone.
+
+======================================================================
+11. NON-CLAIMS
+======================================================================
+
+Not established:
+
+1. An effective algorithm for deciding UWC-1.
+2. A weakest independently checkable structural condition.
+3. Necessity of FF.
+4. Necessity of FT.
+5. Necessity of TDCC.
+6. A uniform finite bound on the stabilization indices N.
+7. A universal result beyond the exact RECORD 092 operator.
+8. Any uniqueness of local or global solutions.
+
+No Core Integration is proposed.
+
+======================================================================
+12. NEXT PRECISE TASK
+======================================================================
+
+TASK 105-F:
+
+Investigate whether the semantic restriction q in P^omega_t
+in FT and TDCC can be replaced by an independently specified
+subset S_t of Q_t, without losing the implication to UWC-1.
+
+Required:
+
+1. Define the admissible class of subsets S_t.
+2. State whether S_t must contain P^omega_t or equal it.
+3. Prove the exact implication to UWC-1.
+4. Test strictness using the models from Sections 6-8.
+5. Do not call the condition effective unless membership
+   in S_t is independently decidable or otherwise certified.
+6. Do not replace P^omega_t by Q_t without recording
+   the resulting strengthening.
+
+FROZEN CORE:
+UNCHANGED.
+
+MASTER VOLUMES:
+UNCHANGED.
+
+THEOREM REGISTRY:
+UNCHANGED.
+
+CANONICAL ARCHITECTURE:
+UNCHANGED.
+
+CORE INTEGRATION:
+NOT AUTHORIZED.
+
+END OF ADDENDUM 105-E
