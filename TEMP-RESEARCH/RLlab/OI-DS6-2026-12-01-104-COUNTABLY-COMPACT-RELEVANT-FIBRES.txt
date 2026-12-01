@@ -1,0 +1,396 @@
+OMEGA-ISOP
+TEMPORARY RESEARCH RECORD 104
+COUNTABLY COMPACT RELEVANT FIBRES
+AND RELATIVE TRACE-CLOSEDNESS
+
+REPOSITORY:
+naydenov54-netizen/OMEGA-ISOP
+
+BRANCH:
+temp/91-6C-research-workspace
+
+LOCATION:
+TEMP-RESEARCH/RLlab/
+
+STATUS:
+TEMPORARY RESEARCH ONLY.
+NO CORE INTEGRATION.
+NO THEOREM-REGISTRY UPDATE.
+NO MASTER-VOLUME UPDATE.
+
+PURPOSE:
+Continue TASK 103-E2 from RECORD 103:
+test replacement of compactness of the relevant fibre
+by countable compactness, while retaining relative
+closedness of the nested compatibility traces.
+
+======================================================================
+1. EXACT DOMAIN AND DEFINITIONS
+======================================================================
+
+Let T be the rooted tree and let Q_t, Y_tu, a_tu, b_ut,
+F, P^n, and P^omega be exactly as defined in RECORD 103.
+
+For an edge t-u and q in P^omega_t, define the relevant
+fibre:
+
+K_u(q) = b_ut^(-1)({a_tu(q)}).
+
+For every n in N_0, define the compatibility trace:
+
+E_n(q) = P^n_u INTERSECTION K_u(q).
+
+All topological statements about K_u(q) use its subspace
+topology inherited from Q_u.
+
+A space K is COUNTABLY COMPACT if every countable open
+cover of K has a finite subcover.
+
+No T1, Hausdorff, regularity, or metrizability assumption
+is included unless separately stated.
+
+======================================================================
+2. THEOREM 104-A
+COUNTABLY COMPACT RELEVANT-FIBRE CRITERION
+======================================================================
+
+ASSUMPTIONS:
+
+(A1) The operator F and descending iteration P^0=Q,
+     P^(n+1)=F(P^n), are as in RECORD 103.
+
+(A2) For every edge t-u and every q in P^omega_t,
+     the relevant fibre K_u(q) is countably compact.
+
+(A3) For every edge t-u, every q in P^omega_t,
+     and every n in N_0, E_n(q) is closed in K_u(q).
+
+CONCLUSION:
+
+P^omega = nu F.
+
+In particular, global compactness of Q_u is not required
+for this argument, and compactness of the whole relevant
+fibre can be replaced by countable compactness.
+
+PROOF:
+
+Fix an edge t-u and q in P^omega_t.
+
+For every n:
+
+q in P^omega_t
+implies q in P^(n+1)_t
+because P^omega_t is the intersection of all P^m_t.
+
+Since P^(n+1)=F(P^n), the definition of F gives:
+
+a_tu(q) in b_ut(P^n_u).
+
+By the definition of image, there exists r in P^n_u
+such that:
+
+b_ut(r)=a_tu(q).
+
+Therefore:
+
+E_n(q) is nonempty.
+
+The iteration is descending, so:
+
+P^(n+1)_u subseteq P^n_u.
+
+Intersecting with the fixed fibre K_u(q) gives:
+
+E_(n+1)(q) subseteq E_n(q).
+
+Thus {E_n(q)} is a countable nested family of nonempty
+subsets of K_u(q).
+
+By (A3), every E_n(q) is closed in K_u(q).
+
+A countably compact space has the countable closed-set
+finite-intersection property: every countable family
+of closed subsets with the finite intersection property
+has nonempty total intersection.
+
+The nested nonempty family {E_n(q)} has the finite
+intersection property, because every finite intersection
+equals its smallest-indexed member.
+
+By (A2) and (A3):
+
+INTERSECTION_n E_n(q) IS NONEMPTY.
+
+Choose r in this intersection. Then:
+
+r in INTERSECTION_n P^n_u = P^omega_u
+
+and:
+
+b_ut(r)=a_tu(q).
+
+This holds for every edge t-u and every q in P^omega_t.
+Consequently the local compatibility condition UWC-1
+from RECORD 103 holds.
+
+By THEOREM 103-A:
+
+UWC-1 IFF P^omega = nu F.
+
+Therefore:
+
+P^omega = nu F.
+
+QED.
+
+======================================================================
+3. REDUNDANCY AUDIT
+======================================================================
+
+The explicit nonemptiness condition on E_n(q) is not an
+additional assumption in this theorem.
+
+It follows from:
+- q in P^omega_t;
+- P^omega_t subseteq P^(n+1)_t;
+- P^(n+1)=F(P^n);
+- the existential definition of F at the edge t-u.
+
+The nesting of E_n(q) follows from the descending iteration.
+
+Thus the only new topological hypotheses used in the
+intersection step are:
+- countable compactness of K_u(q);
+- relative closedness of E_n(q) in K_u(q).
+
+No separation axiom is used in the proof.
+
+======================================================================
+4. RELATION TO RECORD 103-E
+======================================================================
+
+RECORD 103-E assumes compactness of K_u(q) and relative
+closedness of E_n(q).
+
+THEOREM 104-A replaces:
+
+K_u(q) IS COMPACT
+
+with the weaker assumption:
+
+K_u(q) IS COUNTABLY COMPACT.
+
+All other definitions and the local proof mechanism
+remain unchanged.
+
+This is a valid weakening of the sufficient hypothesis
+in RECORD 103-E.
+
+It does NOT establish that countable compactness is
+necessary for P^omega=nu F.
+
+It does NOT establish that compactness or countable
+compactness is necessary in the full OMEGA-ISOP model class.
+
+======================================================================
+5. STRICTNESS OF THE TOPOLOGICAL WEAKENING
+======================================================================
+
+Countable compactness is strictly weaker than compactness
+in general topological spaces.
+
+Standard example:
+K=[0, omega_1), with the order topology, where omega_1
+is the first uncountable ordinal.
+
+This space is countably compact but not compact.
+
+Therefore THEOREM 104-A permits relevant fibres that are
+not compact, while satisfying its countable-compactness
+hypothesis.
+
+This comparison concerns the topological hypothesis only.
+It does not assert that this particular ordinal space
+is realized as a fibre in a specific OMEGA-ISOP instance.
+
+======================================================================
+6. COUNTEREXAMPLE WHEN RELATIVE CLOSEDNESS IS REMOVED
+======================================================================
+
+Let K=[0,1] with its usual topology.
+
+For n>=1, let:
+
+E_n=(0,1/n].
+
+Then:
+- K is compact, hence countably compact;
+- every E_n is nonempty;
+- E_(n+1) subseteq E_n;
+- no E_n is closed in K;
+- INTERSECTION_n E_n = EMPTY.
+
+Conclusion:
+countable compactness of the fibre does not replace
+relative closedness of the traces.
+
+This is a counterexample to the abstract nested-intersection
+implication when relative closedness is omitted.
+
+It is NOT claimed to be a complete countermodel of the
+operator F from RECORD 103.
+
+======================================================================
+7. COUNTEREXAMPLE WHEN COUNTABLE COMPACTNESS IS REMOVED
+======================================================================
+
+Let K=N with the discrete topology.
+
+For n>=1, let:
+
+E_n={n,n+1,n+2,...}.
+
+Then:
+- K is not countably compact;
+- every E_n is nonempty;
+- every E_n is closed in K;
+- E_(n+1) subseteq E_n;
+- INTERSECTION_n E_n = EMPTY.
+
+Conclusion:
+relative closedness and nested nonemptiness alone do not
+guarantee the required intersection.
+
+This is a counterexample to the abstract nested-intersection
+implication when countable compactness is omitted.
+
+It is NOT claimed to be a complete countermodel of the
+operator F from RECORD 103.
+
+======================================================================
+8. COUNTABLE COMPACTNESS IS NOT NECESSARY FOR AN
+INDIVIDUAL NESTED FAMILY
+======================================================================
+
+Let K=N with the discrete topology and define:
+
+E_n={0} for every n.
+
+Then K is not countably compact, but:
+
+INTERSECTION_n E_n={0}.
+
+Therefore countable compactness is not necessary for
+the intersection of every particular nested family.
+
+This does not settle whether a weaker uniform condition
+is necessary for all compatibility families arising
+from a specified OMEGA-ISOP model class.
+
+======================================================================
+9. PRECISE RESULT AND LIMITATIONS
+======================================================================
+
+PROVED:
+
+1. Countably compact relevant fibres plus relative
+   closedness of all compatibility traces imply
+   nonempty nested intersection.
+
+2. Under the exact RECORD 103 operator definitions,
+   this yields UWC-1.
+
+3. By RECORD 103-A, this yields P^omega=nu F.
+
+4. Global compactness of Q_u is not needed for this
+   local intersection argument.
+
+5. Compactness of the relevant fibre in RECORD 103-E
+   can be weakened to countable compactness.
+
+NOT PROVED:
+
+1. Necessity of countable compactness.
+2. Necessity of relative closedness.
+3. A complete operator countermodel when either
+   topological hypothesis is removed.
+4. Applicability to RECORD 092 without checking its
+   exact structural assumptions and identification maps.
+5. A structural characterization weaker than countable
+   compactness for the relevant fibres.
+6. Uniqueness of any global realization.
+7. Universal applicability beyond the stated model class.
+8. Algorithmic decidability or complexity.
+
+======================================================================
+10. NEXT RESEARCH TASKS
+======================================================================
+
+TASK 104-A1:
+Determine whether the specific family {E_n(q)} has a
+weaker, independently checkable intersection criterion
+than countable compactness of the whole fibre.
+
+TASK 104-A2:
+Construct complete OMEGA-ISOP operator countermodels
+for failure of relative closedness and failure of
+countable compactness, preserving all other stated
+hypotheses where possible.
+
+TASK 104-A3:
+Audit whether RECORD 092 supplies additional structure
+that guarantees relative closedness of E_n(q).
+
+TASK 104-A4:
+Compare countable compactness with:
+- sequential compactness, under explicit first-countability
+  or metrizability assumptions;
+- limit-point compactness, with definitions fixed;
+- family-specific countable intersection properties.
+
+TASK 104-A5:
+Do not call any candidate condition necessary until
+a proof of necessity or a correctly scoped counterexample
+has been supplied.
+
+======================================================================
+FINAL STATUS
+======================================================================
+
+THEOREM 104-A:
+PROVED UNDER A1-A3.
+
+COMPACT RELEVANT FIBRE:
+WEAKENED TO COUNTABLY COMPACT RELEVANT FIBRE.
+
+RELATIVE TRACE-CLOSEDNESS:
+RETAINED.
+
+GLOBAL COMPACTNESS OF Q_u:
+NOT REQUIRED BY THIS LOCAL ARGUMENT.
+
+NECESSITY:
+NOT ESTABLISHED.
+
+FULL OPERATOR COUNTERMODELS:
+NOT YET CONSTRUCTED.
+
+RECORD 092 APPLICATION:
+NOT VERIFIED.
+
+FROZEN CORE:
+UNCHANGED.
+
+THEOREM REGISTRY:
+UNCHANGED.
+
+MASTER VOLUMES:
+UNCHANGED.
+
+CANONICAL ARCHITECTURE:
+UNCHANGED.
+
+NO CORE INTEGRATION.
+
+END OF RECORD 104-A
