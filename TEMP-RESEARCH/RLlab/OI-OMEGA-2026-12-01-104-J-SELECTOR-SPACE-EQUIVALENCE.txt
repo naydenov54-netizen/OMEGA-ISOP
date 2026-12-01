@@ -1,0 +1,54 @@
+OMEGA-ISOP — TEMPORARY RESEARCH RECORD 104-J
+Title: Selector-Space Equivalence and Compact-Range Reduction
+Date: 2026-12-01
+Status: PROVED EQUIVALENCE / NO NEW INDEPENDENT CRITERION ESTABLISHED
+Workspace: TEMP-RESEARCH/RLlab
+
+1. SETUP
+Let K be a topological space and let (F_n)_{n>=1} be a decreasing sequence of nonempty closed subsets of K:
+F_(n+1) subseteq F_n.
+A selector is a sequence s=(x_n) with x_n in F_n for every n.
+Write Sel(F_n)=product_{n>=1} F_n.
+A point x is a cluster point of s if every neighborhood of x contains x_n for infinitely many indices n.
+
+2. THEOREM 104-J1 — EXACT SELECTOR EQUIVALENCE
+The following are equivalent:
+(A) intersection_{n>=1} F_n is nonempty.
+(B) There exists a selector s in Sel(F_n) having a cluster point in K.
+
+Proof (A => B): Choose x in intersection_n F_n and take the constant selector x_n=x. Then x is a cluster point.
+
+Proof (B => A): Let x be a cluster point of a selector (x_n). Fix m. For every n>=m, x_n belongs to F_n subseteq F_m. Thus the tail {x_n:n>=m} is contained in F_m. Since x is a cluster point of the full sequence, x belongs to the closure of every tail. As F_m is closed, x belongs to F_m. Since m was arbitrary, x belongs to intersection_n F_n.
+
+Consequently, for a fixed decreasing closed sequence, the selector-cluster formulation is not an independent sufficient criterion: it is exactly FS-NIP for that sequence.
+
+3. COMPACT-RANGE SELECTOR CONDITION
+If there exists a selector s=(x_n) whose range has compact closure C=closure({x_n:n>=1}) in K, then s has a cluster point in C, hence intersection_n F_n is nonempty by Theorem 104-J1.
+
+For this fixed decreasing sequence, existence of such a compact-range selector is equivalent to existence of a compact set C subseteq K meeting every F_n:
+- From a compact-range selector, its compact range closure meets every F_n because x_n belongs to F_n.
+- Conversely, if compact C meets every F_n, choose x_n in C intersect F_n. The resulting sequence in compact C has a cluster point in C.
+
+This is the chain-specific compact witness principle already present in RECORD 104-A. It is therefore a selector-space translation of 104-A, not a stronger theorem.
+
+4. RELATION TO RECORD 104-I
+The coercive chain condition in 104-I supplies exactly such a compact witness for the given chain: if C_R={x:phi(x)<=R} is compact and sup_n inf_{x in F_n} phi(x)<infinity, choose R strictly larger than that supremum. Then every F_n meets the same C_R.
+Thus 104-I is a verifiable sufficient mechanism for the 104-A compact-witness condition. It does not establish necessity.
+
+5. WHAT HAS NOT BEEN ESTABLISHED
+- No independent compactness property of the bare product Sel(F_n)=product F_n has been shown to yield a genuinely weaker criterion than the existing compact-witness condition.
+- The selector-cluster statement itself is equivalent to the target intersection property and must not be presented as a new independent theorem.
+- No necessary-and-sufficient structural characterization beyond the equivalences above is claimed.
+- No application to RECORD 092 is verified.
+
+6. RESEARCH CONCLUSION
+The selector-space route, in its direct form, closes into an equivalence or reduces to RECORD 104-A. A genuinely new criterion must impose independently checkable structure on selectors or on their joint range, without simply assuming a cluster point or a common compact witness. Candidate directions may include quantitative tightness, compactness in a stronger function-space topology, or constraints linking coordinates, but each requires a separate proof and a strict comparison with 104-A and 104-I.
+
+7. ARCHITECTURAL STATUS
+FROZEN_CORE: UNCHANGED
+MASTER_VOLUMES: UNCHANGED
+THEOREM_REGISTRY: UNCHANGED
+CORE INTEGRATION: NOT AUTHORIZED
+RECORD 092 APPLICATION: NOT VERIFIED
+
+END OF RECORD 104-J
