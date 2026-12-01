@@ -1,0 +1,471 @@
+OMEGA-ISOP
+RECORD 103 - UWC-1, LOCAL FIBRE COMPACTNESS,
+AND RELATIVE CLOSEDNESS
+
+REPOSITORY:
+naydenov54-netizen/OMEGA-ISOP
+
+BRANCH:
+temp/91-6C-research-workspace
+
+LOCATION:
+TEMP-RESEARCH/RLlab/
+
+STATUS:
+TEMPORARY RESEARCH ONLY.
+NO CORE INTEGRATION.
+
+======================================================================
+PART I. USER-SUPPLIED THEOREM AND RESEARCH RECORD
+======================================================================
+
+THEOREM UWC-1
+
+Нека T е коренно дърво и за всеки възел t
+нека Q_t е непразно компактно топологично пространство.
+
+За всяко ребро t-u нека са зададени:
+
+a_tu : Q_t -> Y_tu
+b_ut : Q_u -> Y_tu
+
+като a_tu е непрекъсната.
+
+Дефинираме монотонния оператор:
+
+F(P)_t =
+{q in Q_t :
+  за всяко дете u на t,
+  a_tu(q) in b_ut(P_u)
+}
+
+и низходящата итерация:
+
+P^0_t = Q_t
+P^(n+1) = F(P^n)
+P^omega_t = INTERSECTION_n P^n_t
+
+Ако за всяко ребро t-u и всяко
+q in INTERSECTION_n F(P^n)_t
+е изпълнено:
+
+INTERSECTION_n
+(
+  P^n_u INTERSECTION
+  b_ut^(-1)({a_tu(q)})
+)
+!= EMPTY
+
+ТОГАВА:
+
+P^omega = nu F.
+
+
+1. IR3' AND IR4' => UWC-1.
+
+2. UWC-1 => P^omega = nu F.
+
+3. UWC-1 does NOT imply IR3' AND IR4'.
+
+4. IR3' is not necessary for UWC-1.
+
+5. IR4' is not necessary for UWC-1.
+
+
+OMEGA-ISOP
+RESEARCH STATUS:
+
+UWC-1: PROVED SUFFICIENT
+IR3' + IR4' => UWC-1: PROVED
+STRICT WEAKENING: PROVED
+INDEPENDENT SEPARATION MODELS: A, B, C
+APPLICATION TO RECORD 092: NOT YET VERIFIED
+
+FROZEN CORE: UNCHANGED
+THEOREM REGISTRY: UNCHANGED
+MASTER VOLUMES: UNCHANGED
+
+
+THEOREM 103-A
+
+UNDER THE EXACT UWC-1 DEFINITION:
+
+UWC-1
+IFF
+P^omega = nu F.
+
+UWC-1 IS NECESSARY AND SUFFICIENT.
+
+PROOF STATUS: PROVED.
+
+IR3' AND IR4':
+NOT ESTABLISHED AS NECESSARY.
+
+FROZEN CORE: UNCHANGED.
+THEOREM REGISTRY: UNCHANGED.
+MASTER VOLUMES: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+
+RESEARCH STATUS: TEMPORARY RESULT.
+NO CORE INTEGRATION.
+
+
+OMEGA-ISOP
+RECORD 103 - INTERIM RESULT
+
+THEOREM 103-A:
+UWC-1 IFF P^omega = nu F.
+STATUS: PROVED UNDER THE STATED DEFINITIONS.
+
+THEOREM 103-B:
+COUNTABLE COMPACTNESS + CLOSED ITERATIVE SETS
++ CLOSED RELEVANT FIBRES
+IMPLIES P^omega = nu F.
+STATUS: PROVED.
+
+FINITE-Q:
+SUFFICIENT.
+NECESSITY: NOT CLAIMED.
+
+COMPACTNESS:
+SUFFICIENT UNDER APPROPRIATE CLOSURE CONDITIONS.
+NECESSITY: NOT CLAIMED.
+
+IR3 / IR4:
+SUFFICIENT ROUTE, NOT ESTABLISHED AS NECESSARY.
+
+FROZEN CORE: PROTECTED.
+MATHEMATICAL DEVELOPMENT: CONTINUES.
+THEOREM REGISTRY: UNCHANGED.
+MASTER VOLUMES: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+
+NO CORE INTEGRATION.
+
+TEST 1:
+Y е T1.
+
+TEST 2:
+Y е Хаусдорфово.
+
+TEST 3:
+a_tu и b_ut са непрекъснати.
+
+TEST 4:
+Всички предходни ограничения са изпълнени едновременно.
+
+
+RECORD 103-C
+
+STATUS:
+VALID UNDER THE EXPLICITLY STATED TOPOLOGICAL ASSUMPTIONS.
+
+RESULT:
+P^omega = nu F
+WITHOUT CLOSEDNESS OF P^1_t
+AND WITHOUT CLOSEDNESS OF THE RELEVANT FIBRE.
+
+UWC-1:
+SATISFIED.
+
+LIMITATION:
+THE TARGET SPACE IS NON-T1.
+CONTINUITY REQUIREMENTS HAVE NOT BEEN IMPOSED.
+
+CORE INTEGRATION:
+NOT AUTHORIZED.
+FROZEN ARCHITECTURE:
+UNCHANGED.
+
+RECORD 103-D
+HAUSDORFF-CONTINUOUS CLOSURE RESULT
+
+A. Без компактност:
+Затвореността на P^n не е необходима.
+Съществува контрамодел с непрекъснати карти
+и Hausdorff сепараторно пространство.
+
+B. При T1 + непрекъснатост на b:
+Затвореността на релевантните влакна
+следва автоматично.
+
+C. При компактни Q_t + Hausdorff Y_tu
++ непрекъснати a_tu и b_ut:
+Затвореността на P^n и релевантните влакна
+следва автоматично.
+
+D. Следователно:
+В този клас от модели IR3 и IR4 могат
+да бъдат заменени с по-структурни условия
+за компактност, Хаусдорфовост и непрекъснатост.
+
+E. P^omega = nu F.
+
+
+======================================================================
+PART II. MATHEMATICAL AUDIT NOTES
+======================================================================
+
+AUDIT NOTE 103-A1 — UWC-1 EQUIVALENCE
+
+Under the exact definitions:
+
+P^omega_t = INTERSECTION_n P^n_t
+
+and the descending iteration P^(n+1)=F(P^n), with P^0=Q,
+we have:
+
+INTERSECTION_n F(P^n)
+=
+INTERSECTION_n P^(n+1)
+=
+P^omega.
+
+The stated UWC-1 condition is therefore exactly the
+compatibility condition:
+
+P^omega subseteq F(P^omega).
+
+Monotonicity and P^omega subseteq P^n give:
+
+F(P^omega) subseteq F(P^n)=P^(n+1)
+
+for every n, hence:
+
+F(P^omega) subseteq P^omega.
+
+Thus UWC-1 iff F(P^omega)=P^omega.
+The descending omega-iterate is the greatest fixed point
+when it is itself a fixed point.
+
+STATUS:
+PROVED UNDER THE STATED DEFINITIONS.
+
+AUDIT NOTE 103-A2 — SEPARATION CLAIMS
+
+The claims that UWC-1 does not imply IR3' and IR4',
+and that IR3' or IR4' are individually unnecessary,
+depend on the validity and exact hypotheses of the
+independent separation models A, B, C.
+
+Those models must be rechecked against the precise
+definitions of IR3', IR4', the spaces, and all map
+regularity assumptions before these claims are promoted
+beyond temporary research status.
+
+STATUS:
+REQUIRES MODEL-BY-MODEL REVALIDATION.
+
+AUDIT NOTE 103-C1 — CORRECTION TO THE EARLIER 103-C SKETCH
+
+The earlier sketch used Y={0,1} while defining a_tu(q)=2
+on part of Q_t. That map was not well-defined as a map
+into Y. Therefore that sketch is not a valid countermodel
+and must not be cited as one.
+
+STATUS:
+REJECTED AS WRITTEN.
+
+AUDIT NOTE 103-D1 — HAUSDORFF-CONTINUOUS CLOSURE
+
+If every Q_t is compact, a_tu and b_ut are continuous,
+and Y_tu is Hausdorff, then the iterative closedness
+argument is valid by induction:
+
+P^0_t=Q_t is compact.
+
+If P^n_u is closed in compact Q_u, then P^n_u is compact.
+Continuity of b_ut makes b_ut(P^n_u) compact.
+Compact subsets of Hausdorff Y_tu are closed.
+Continuity of a_tu makes the inverse image closed.
+Thus P^(n+1)_t is closed in Q_t.
+
+Also, Hausdorffness makes singleton subsets of Y_tu closed,
+so continuity of b_ut makes every fibre closed.
+
+STATUS:
+PROVED UNDER THE STATED ASSUMPTIONS.
+
+======================================================================
+PART III. CONTINUATION — LOCAL FIBRE COMPACTNESS
+======================================================================
+
+THEOREM 103-E
+LOCAL FIBRE COMPACTNESS
+
+For an edge t-u and y in Y_tu define:
+
+K_u(y) = b_ut^(-1)({y})
+
+For q in P^omega_t define:
+
+E_n(q) =
+P^n_u INTERSECTION K_u(a_tu(q))
+
+Assume:
+
+E1. For every edge t-u and every n,
+    E_n(q) is nonempty for each q in P^omega_t.
+
+E2. For every such q, the relevant fibre
+    K_u(a_tu(q)) is compact in its subspace topology.
+
+E3. For every such q and every n,
+    E_n(q) is closed relative to
+    K_u(a_tu(q)).
+
+Then:
+
+P^omega = nu F.
+
+PROOF
+
+Fix an edge t-u and q in P^omega_t.
+
+By E1, every E_n(q) is nonempty.
+
+Since P^(n+1)_u is a subset of P^n_u:
+
+E_(n+1)(q) subseteq E_n(q).
+
+By E2, K_u(a_tu(q)) is compact.
+By E3, every E_n(q) is closed in that compact space.
+
+The family E_n(q) is nested, nonempty, and closed.
+The finite intersection property therefore holds.
+Compactness gives:
+
+INTERSECTION_n E_n(q) != EMPTY.
+
+Hence there exists r in P^omega_u such that:
+
+b_ut(r)=a_tu(q).
+
+This holds for every child u and every q in P^omega_t.
+Therefore UWC-1 holds.
+By Theorem 103-A:
+
+P^omega = nu F.
+
+QED.
+
+IMPORTANT REFINEMENT
+
+Theorem 103-E does NOT require P^n_u to be closed
+in the whole Q_u.
+
+It requires only the relative closedness of the
+specific compatibility sets:
+
+P^n_u INTERSECTION K_u(a_tu(q))
+
+inside the corresponding compact fibre.
+
+This is strictly more local as a sufficient hypothesis
+than global closedness of every P^n_u, provided the
+relative closedness condition can be established
+independently in the intended model class.
+
+======================================================================
+PART IV. FURTHER WEAKENING — LOCAL INTERSECTION PROPERTY
+======================================================================
+
+A still weaker abstract condition is:
+
+LCIP:
+For every relevant edge t-u and q in P^omega_t,
+the nested family E_n(q) has nonempty intersection.
+
+That is:
+
+INTERSECTION_n E_n(q) != EMPTY.
+
+LCIP is exactly the local conclusion needed for UWC-1.
+It does not require compactness or closedness by itself.
+
+However, LCIP is not an independent structural explanation
+unless it can be derived from other verifiable properties.
+In this form it is essentially UWC-1 rewritten locally,
+not a new compactness theorem.
+
+Therefore the research target is NOT merely to assume LCIP.
+The target is to find checkable local hypotheses that imply
+LCIP without requiring global closedness of P^n_u
+or compactness of the entire Q_u.
+
+======================================================================
+PART V. NEXT RESEARCH TASKS
+======================================================================
+
+TASK 103-E1:
+Find sufficient conditions for relative closedness of
+E_n(q) inside the relevant fibre without requiring
+P^n_u to be globally closed in Q_u.
+
+TASK 103-E2:
+Investigate whether compactness of the relevant fibres
+can be weakened to countable compactness, sequential
+compactness under suitable metrizability assumptions,
+or a direct nested-intersection property.
+
+TASK 103-E3:
+Construct and verify countermodels separating:
+(a) global closedness of P^n_u;
+(b) relative closedness of E_n(q);
+(c) compactness of the full Q_u;
+(d) compactness of the relevant fibre.
+
+TASK 103-E4:
+Check all proposed conditions against the exact
+architectural assumptions of RECORD 092.
+
+TASK 103-E5:
+Revalidate independent separation models A, B, C
+before treating IR3' and IR4' non-necessity as settled.
+
+======================================================================
+FINAL STATUS
+======================================================================
+
+THEOREM 103-A:
+UWC-1 IFF P^omega = nu F.
+PROVED UNDER THE STATED DEFINITIONS.
+
+THEOREM 103-B:
+COUNTABLE COMPACTNESS + CLOSED ITERATIVE SETS
++ CLOSED RELEVANT FIBRES => P^omega = nu F.
+PROVED UNDER ITS STATED HYPOTHESES.
+
+THEOREM 103-D:
+COMPACT Q_t + HAUSDORFF Y_tu
++ CONTINUOUS a_tu AND b_ut
+IMPLIES THE REQUIRED CLOSEDNESS.
+PROVED.
+
+THEOREM 103-E:
+COMPACTNESS OF RELEVANT FIBRES
++ RELATIVE CLOSEDNESS OF E_n(q)
+=> P^omega = nu F.
+PROVED UNDER ITS STATED HYPOTHESES.
+
+LCIP:
+ABSTRACT SUFFICIENT LOCAL INTERSECTION CONDITION.
+NOT YET A STRUCTURAL OR EFFECTIVELY CHECKABLE CRITERION.
+
+RECORD 103-C EARLIER SKETCH:
+REJECTED AS WRITTEN DUE TO ILL-DEFINED MAP.
+
+INDEPENDENT SEPARATION MODELS A, B, C:
+REVALIDATION REQUIRED.
+
+APPLICATION TO RECORD 092:
+NOT YET VERIFIED.
+
+FROZEN CORE: UNCHANGED.
+THEOREM REGISTRY: UNCHANGED.
+MASTER VOLUMES: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+
+RESEARCH STATUS:
+TEMPORARY.
+NO CORE INTEGRATION.
