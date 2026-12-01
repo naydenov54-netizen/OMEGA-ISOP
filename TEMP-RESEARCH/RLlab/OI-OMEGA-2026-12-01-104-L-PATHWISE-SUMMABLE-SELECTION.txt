@@ -1,0 +1,67 @@
+OMEGA-ISOP — TEMPORARY RESEARCH RECORD 104-L
+Title: Pathwise Summable Selection and Exact Equivalence
+Date: 2026-12-01
+Status: PROVED EQUIVALENCE IN COMPLETE METRIC SPACES
+Workspace: TEMP-RESEARCH/RLlab
+
+1. SETUP
+Let (K,d) be a metric space and let (F_n)_{n>=1} be nonempty closed sets with
+F_(n+1) subseteq F_n.
+A selector is a sequence (x_n) satisfying x_n in F_n.
+Call the selector pathwise summable if
+ sum_{n=1}^infinity d(x_n,x_(n+1)) < +infinity.
+
+2. THEOREM 104-L1 — PATHWISE SUMMABLE SELECTION EQUIVALENCE
+If K is complete, then the following are equivalent:
+(A) intersection_{n>=1} F_n is nonempty.
+(B) There exists a pathwise summable selector x_n in F_n.
+
+Proof (B => A):
+For p>q,
+ d(x_p,x_q) <= sum_{n=q}^{p-1} d(x_n,x_(n+1)).
+The tails of a convergent nonnegative series tend to zero. Hence (x_n) is Cauchy. By completeness, x_n converges to some x in K.
+Fix m. For every n>=m, nesting gives x_n in F_n subseteq F_m. Since F_m is closed, the limit x belongs to F_m. This holds for all m, so x belongs to intersection_n F_n.
+
+Proof (A => B):
+Choose x in intersection_n F_n and set x_n=x for every n. This is a selector with total movement zero. QED.
+
+3. STRICT COMPARISON WITH RECORD 104-K
+The pathwise condition is weaker than summability of the one-sided excesses e_n from 104-K.
+Example in K=R:
+ F_n = {0} union [n,+infinity).
+Then intersection_n F_n={0}. The constant selector x_n=0 has total movement zero. However, e_n=sup_{x in F_n}dist(x,F_(n+1))=1 for every n, so sum e_n diverges.
+Thus 104-K's uniform worst-case excess condition is strictly stronger than the existence of a summable path.
+
+4. LOGICAL LIMIT
+In a complete metric space, the pathwise summable selector condition is equivalent to the target conclusion itself. Therefore it is not an independent structural criterion for FS-NIP. It is a constructive certificate when a selector is explicitly supplied, but merely asserting that such a selector exists restates the conclusion in equivalent form.
+
+5. COMPLETENESS COUNTEREXAMPLE
+Completeness cannot be dropped.
+Let K=Q with its usual metric and
+ F_n = Q intersect [sqrt(2),sqrt(2)+1/n].
+These are nonempty closed nested subsets of Q, and their intersection in Q is empty.
+Define
+ x_n = ceil(2^n sqrt(2))/2^n.
+Then x_n is rational and
+ sqrt(2) <= x_n < sqrt(2)+2^(-n) <= sqrt(2)+1/n,
+so x_n belongs to F_n.
+Moreover,
+ d(x_n,x_(n+1)) <= |x_n-sqrt(2)|+|x_(n+1)-sqrt(2)|
+ < 2^(-n)+2^(-(n+1)).
+The right-hand side is summable, so this is a pathwise summable selector despite the empty intersection. Its limit sqrt(2) lies in the completion R but not in Q.
+
+6. RESEARCH CONCLUSION
+- A summable selected path improves on the uniform excess hypothesis of 104-K.
+- In complete metric spaces, its existence is exactly equivalent to nonempty intersection.
+- Without completeness, the statement fails, as shown by the rational example.
+- To obtain a genuinely independent criterion, the summable path must be generated or certified by additional data that can be checked without assuming its existence. For example, an explicit transition rule with verified orbit estimates may provide such data; no general theorem of that form is claimed here.
+- No application to RECORD 092 is verified.
+
+7. ARCHITECTURAL STATUS
+FROZEN_CORE: UNCHANGED
+MASTER_VOLUMES: UNCHANGED
+THEOREM_REGISTRY: UNCHANGED
+CORE INTEGRATION: NOT AUTHORIZED
+RECORD 092 APPLICATION: NOT VERIFIED
+
+END OF RECORD 104-L
