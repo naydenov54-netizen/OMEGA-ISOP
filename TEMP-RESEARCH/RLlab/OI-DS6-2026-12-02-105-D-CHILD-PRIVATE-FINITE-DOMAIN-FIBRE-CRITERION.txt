@@ -54,7 +54,7 @@ K_tu = B_t INTERSECTION B_u.
 
 Define the child-private variable set:
 
-W_(t,u) = B_u  K_tu.
+W_(t,u) = B_u \ K_tu.
 
 For q in Q_t, the relevant fibre is:
 
@@ -221,7 +221,7 @@ The theorem proves only that each fixed separator assignment
 has finitely many child extensions.
 
 ======================================================================
-6. STRICT SCOPE EXAMPLE — INFINITE BAG RELATION,
+6. EXAMPLE — INFINITE BAG RELATIONS,
 FINITE RELEVANT FIBRES
 ======================================================================
 
@@ -261,7 +261,59 @@ This shows that finiteness of the entire bag relations
 is not needed for FF.
 
 ======================================================================
-7. RELATION TO THE COUNTERMODELS IN RECORD 105
+7. THE CONVERSE DOES NOT HOLD
+======================================================================
+
+The finite child-private domain condition is sufficient
+for FF, but it is not necessary.
+
+Consider one parent-child edge t-u with:
+
+B_t={x_0}
+B_u={x_0,x_1}
+
+and domains:
+
+X_(x_0)=N_0
+X_(x_1)=N_0.
+
+Assign at child u the unary constraint:
+
+x_1 in {0,1}.
+
+Then:
+
+Q_t=N_0
+Q_u=N_0 x {0,1}.
+
+The child-private set is:
+
+W_(t,u)={x_1}.
+
+Its variable domain is infinite:
+
+X_(x_1)=N_0.
+
+Nevertheless, for every q=n in Q_t:
+
+K_u(q)={(n,0),(n,1)}.
+
+Therefore:
+
+|K_u(q)|=2.
+
+So FF holds although the child-private variable domain
+is infinite.
+
+This counterexample proves that finite child-private
+domains are not necessary for finite relevant fibres.
+
+The local constraints can restrict an infinite domain
+to finitely many admissible extensions for each fixed
+separator assignment.
+
+======================================================================
+8. RELATION TO THE COUNTERMODELS IN RECORD 105
 ======================================================================
 
 ADDENDUM 105-B:
@@ -285,7 +337,7 @@ Theorem 105-D1 is only a sufficient route to finite fibres.
 It does not classify all successful infinite-fibre cases.
 
 ======================================================================
-8. LOGICAL STATUS AND NON-CLAIMS
+9. LOGICAL STATUS AND NON-CLAIMS
 ======================================================================
 
 PROVED:
@@ -302,25 +354,27 @@ PROVED:
 
 5. The domains of separator variables may remain infinite.
 
+6. Finite child-private domains are not necessary for FF.
+
 NOT PROVED:
 
-1. Necessity of finite child-private domains.
-2. Necessity of finite relevant fibres.
-3. That infinite child-private domains force infinite fibres.
-4. That every finite-width DS-6 model satisfies FF.
-5. That bounded treewidth alone implies omega-closure.
-6. Algorithmic complexity for computing P^omega.
-7. Any universal statement beyond the exact RECORD 092 model.
+1. Necessity of finite relevant fibres.
+2. That infinite child-private domains force infinite fibres.
+3. That every finite-width DS-6 model satisfies FF.
+4. That bounded treewidth alone implies omega-closure.
+5. Algorithmic complexity for computing P^omega.
+6. Any universal statement beyond the exact RECORD 092 model.
 
 An infinite domain may still produce finite fibres because
 the child bag relation or its constraints may admit only
 finitely many extensions for each fixed separator value.
 
 Conversely, finite width alone does not bound the number
-of extensions when child-private domains are infinite.
+of extensions when child-private domains are infinite
+and no effective local restriction is imposed.
 
 ======================================================================
-9. NEXT PRECISE TASK
+10. NEXT PRECISE TASK
 ======================================================================
 
 TASK 105-E:
@@ -341,12 +395,6 @@ Required output:
 - a countermodel for each converse claimed false;
 - exact domain and quantifiers;
 - no claim of necessity without proof.
-
-Special attention:
-Finite child-private domains imply FF, but the converse need
-not hold. A child-private variable may have an infinite
-domain while the constraints permit only finitely many
-extensions for each fixed separator assignment.
 
 FROZEN CORE:
 UNCHANGED.
