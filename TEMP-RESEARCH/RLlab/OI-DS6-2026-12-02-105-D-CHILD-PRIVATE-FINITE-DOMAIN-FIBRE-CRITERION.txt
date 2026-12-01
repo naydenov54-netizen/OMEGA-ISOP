@@ -1,0 +1,366 @@
+OMEGA-ISOP
+ВРЕМЕНЕН ИЗСЛЕДОВАТЕЛСКИ ADDENDUM 105-D
+
+ЗАГЛАВИЕ:
+FINITE CHILD-PRIVATE DOMAINS IMPLY FINITE RELATIONAL FIBRES
+
+ДАТА:
+2026-12-02
+
+WORKSTREAM:
+DS-6 / RECORD 092 / OMEGA-ITERATION CLOSURE
+
+PARENT:
+OI-DS6-2026-12-02-105-FINITE-RELATIONAL-FIBRE-CRITERION.txt
+
+STATUS:
+PROVED STRUCTURAL SUFFICIENT SUBCLASS OF FF.
+NOT A NECESSARY CONDITION.
+NOT A CANONICAL RESULT.
+
+REPOSITORY:
+naydenov54-netizen/OMEGA-ISOP
+
+BRANCH:
+temp/91-6C-research-workspace
+
+LOCATION:
+TEMP-RESEARCH/RLlab/
+
+======================================================================
+1. PURPOSE
+======================================================================
+
+TASK 105-D asks whether the exact structure of the bags and
+variable domains in RECORD 092 can force finite relevant fibres
+in identifiable subclasses.
+
+This addendum gives a direct sufficient condition based on
+the variables introduced by a child bag beyond its separator.
+
+The condition is local to each parent-child edge. It does not
+require finite domains for separator variables, finite bag
+relations, a finite tree, or finite branching.
+
+======================================================================
+2. EXACT DEFINITIONS
+======================================================================
+
+Use the operator model of RECORD 092.
+
+For a parent-child edge t-u define:
+
+K_tu = B_t INTERSECTION B_u.
+
+Define the child-private variable set:
+
+W_(t,u) = B_u  K_tu.
+
+For q in Q_t, the relevant fibre is:
+
+K_u(q) =
+{r in Q_u : r|K_tu = q|K_tu}.
+
+Equivalently, using the restriction maps:
+
+K_u(q) =
+{r in Q_u : b_ut(r)=a_tu(q)}.
+
+Every r in Q_u is an assignment on the entire child bag B_u.
+
+On the fibre K_u(q), the values on K_tu are fixed by q.
+Only the values on W_(t,u) can vary.
+
+======================================================================
+3. THEOREM 105-D1 — FINITE CHILD-PRIVATE DOMAIN CRITERION
+======================================================================
+
+ASSUMPTIONS:
+
+D1. The model, bag relations, restriction maps, and operator F
+    are exactly those of RECORD 092.
+
+D2. For every parent-child edge t-u, the set W_(t,u) is finite.
+
+D3. For every parent-child edge t-u and every v in W_(t,u),
+    the variable domain X_v is finite.
+
+CONCLUSION:
+
+For every edge t-u and every q in Q_t:
+
+K_u(q) is finite.
+
+Consequently, condition FF from RECORD 105 is satisfied.
+
+Therefore:
+
+P^omega = nu F.
+
+And, by THEOREM 092-A:
+
+P^omega_rho != EMPTY
+IFF
+a global solution exists.
+
+PROOF:
+
+Fix an arbitrary parent-child edge t-u and q in Q_t.
+
+Consider the restriction map:
+
+rho_(t,u,q) : K_u(q) -> PRODUCT_(v in W_(t,u)) X_v
+
+defined by:
+
+rho_(t,u,q)(r) = r|W_(t,u).
+
+We first prove injectivity.
+
+Let r,s in K_u(q) and suppose:
+
+r|W_(t,u) = s|W_(t,u).
+
+Since r,s both belong to K_u(q), their restrictions to
+the separator are fixed and equal:
+
+r|K_tu = q|K_tu = s|K_tu.
+
+The child bag is the disjoint union:
+
+B_u = K_tu UNION W_(t,u).
+
+Thus r and s agree on every variable in B_u.
+
+Therefore:
+
+r=s.
+
+So rho_(t,u,q) is injective.
+
+By D2, W_(t,u) is finite.
+By D3, every factor X_v in the product is finite.
+
+A finite product of finite sets is finite.
+
+Hence:
+
+PRODUCT_(v in W_(t,u)) X_v
+
+is finite.
+
+Because K_u(q) injects into this finite product:
+
+|K_u(q)| <= PRODUCT_(v in W_(t,u)) |X_v| < infinity.
+
+If W_(t,u) is empty, the product has one element and
+the fibre has at most one element.
+
+Since t-u and q were arbitrary, FF holds for every
+parent-child edge and every q in Q_t.
+
+By THEOREM 105-A:
+
+P^omega = nu F.
+
+The global-existence equivalence follows from THEOREM 092-A.
+QED.
+
+======================================================================
+4. COROLLARY FOR BOUNDED TREEWIDTH
+======================================================================
+
+Suppose the tree decomposition has finite width k:
+
+|B_t| <= k+1
+
+for every node t.
+
+Then every child-private set W_(t,u) is finite.
+
+If every variable that occurs in at least one child-private
+set has a finite domain, Theorem 105-D1 applies.
+
+In particular, if every variable domain in the model is finite,
+then FF holds.
+
+This yields:
+
+FINITE BAG WIDTH
++ FINITE DOMAINS ON CHILD-PRIVATE VARIABLES
+=> FF
+=> P^omega = nu F.
+
+The finite-domain assumption is needed only for variables
+that can vary inside the child bag after the separator values
+have been fixed.
+
+No finiteness assumption is imposed on the domains of
+separator variables.
+
+======================================================================
+5. WHAT THE CRITERION DOES NOT REQUIRE
+======================================================================
+
+The theorem does NOT require:
+
+1. Q_t to be finite.
+2. Q_u to be finite.
+3. The parent bag relation to be finite.
+4. The separator variable domains to be finite.
+5. The entire variable set V to be finite.
+6. The tree T to be finite.
+7. The tree to be locally finite.
+8. A uniform bound on the number of children.
+9. A unique child extension.
+10. A finite number of global solutions.
+
+The fibre may contain several extensions.
+
+The theorem proves only that each fixed separator assignment
+has finitely many child extensions.
+
+======================================================================
+6. STRICT SCOPE EXAMPLE — INFINITE BAG RELATION,
+FINITE RELEVANT FIBRES
+======================================================================
+
+Let the parent bag be:
+
+B_t={x_0}
+
+and the child bag be:
+
+B_u={x_0,x_1}.
+
+Let:
+
+X_(x_0)=N_0
+X_(x_1)={0,1}.
+
+Take:
+
+Q_t=N_0
+Q_u=N_0 x {0,1}.
+
+The parent bag relation and child bag relation are both
+infinite because x_0 has an infinite domain.
+
+But for every q=n in Q_t:
+
+K_u(q)={(n,0),(n,1)}.
+
+Thus:
+
+|K_u(q)|=2.
+
+The finite-fibre condition holds although Q_t and Q_u
+are infinite.
+
+This shows that finiteness of the entire bag relations
+is not needed for FF.
+
+======================================================================
+7. RELATION TO THE COUNTERMODELS IN RECORD 105
+======================================================================
+
+ADDENDUM 105-B:
+
+The root-child edge has an infinite child-private variable
+x_1 with domain N_0 and no local restriction that bounds
+its values for the fixed root separator assignment.
+
+Its relevant fibre is infinite.
+
+Theorem 105-D1 therefore does not apply to that edge.
+The countermodel remains valid and shows that arbitrary
+infinite fibres can prevent omega-closure.
+
+ADDENDUM 105-C:
+
+An infinite relevant fibre may still be harmless when
+the nested traces retain a nonempty intersection or stabilize.
+
+Theorem 105-D1 is only a sufficient route to finite fibres.
+It does not classify all successful infinite-fibre cases.
+
+======================================================================
+8. LOGICAL STATUS AND NON-CLAIMS
+======================================================================
+
+PROVED:
+
+1. Finite child-private variable sets with finite domains
+   force every relevant fibre to be finite.
+
+2. This gives FF under the exact RECORD 092 definitions.
+
+3. FF implies P^omega=nu F by THEOREM 105-A.
+
+4. Finite bag width plus finite domains on child-private
+   variables is sufficient.
+
+5. The domains of separator variables may remain infinite.
+
+NOT PROVED:
+
+1. Necessity of finite child-private domains.
+2. Necessity of finite relevant fibres.
+3. That infinite child-private domains force infinite fibres.
+4. That every finite-width DS-6 model satisfies FF.
+5. That bounded treewidth alone implies omega-closure.
+6. Algorithmic complexity for computing P^omega.
+7. Any universal statement beyond the exact RECORD 092 model.
+
+An infinite domain may still produce finite fibres because
+the child bag relation or its constraints may admit only
+finitely many extensions for each fixed separator value.
+
+Conversely, finite width alone does not bound the number
+of extensions when child-private domains are infinite.
+
+======================================================================
+9. NEXT PRECISE TASK
+======================================================================
+
+TASK 105-E:
+
+Compare the following conditions without identifying them:
+
+1. Finite relevant fibre FF.
+2. Finite child-private variable domains.
+3. Finite individual compatibility traces E_n(q).
+4. DCC for the nested trace family E_n(q).
+5. Nonempty intersection of the trace family.
+6. UWC-1.
+
+Required output:
+
+- exact implication diagram;
+- proof of each valid implication;
+- a countermodel for each converse claimed false;
+- exact domain and quantifiers;
+- no claim of necessity without proof.
+
+Special attention:
+Finite child-private domains imply FF, but the converse need
+not hold. A child-private variable may have an infinite
+domain while the constraints permit only finitely many
+extensions for each fixed separator assignment.
+
+FROZEN CORE:
+UNCHANGED.
+
+MASTER VOLUMES:
+UNCHANGED.
+
+THEOREM REGISTRY:
+UNCHANGED.
+
+CANONICAL ARCHITECTURE:
+UNCHANGED.
+
+CORE INTEGRATION:
+NOT AUTHORIZED.
+
+END OF ADDENDUM 105-D
