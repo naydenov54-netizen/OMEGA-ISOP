@@ -1,0 +1,406 @@
+OMEGA-ISOP
+RESEARCH DEVELOPMENT RECORD
+
+TITLE:
+INDEPENDENT PROOF AUDIT OF P2.3 QUOTIENT-BASED STRONG APARTNESS AMALGAM
+
+DOCUMENT ID:
+OI-S3-C3-P23-INDEPENDENT-PROOF-AUDIT-v0.1
+
+DATE:
+2026-12-02
+
+WORKSTREAM:
+S3-C3 / Constraint Amalgamation Classification
+
+STATUS:
+INDEPENDENT MATHEMATICAL PROOF AUDIT
+VALID UNDER THE EXPLICIT ASSUMPTIONS BELOW
+NOT A CANONICAL THEOREM REGISTRATION
+
+PARENT RESEARCH RECORDS:
+- OI-S3-C3-2026-11-27-002-SOURCE-RECONCILIATION
+- OI-S3-C3-TEMP-CHECKPOINT-002-2026-11-28
+- OMEGA-ISOP VOLUME V APPENDIX G, 2026-11-28
+
+PRIMARY ARCHITECTURAL SOURCE:
+OMEGA-ISOP VOLUME II v1.4 GOVERNANCE ADDENDUM, Sections III.2-III.5 and IV.1-IV.3.
+
+================================================================
+1. PURPOSE
+================================================================
+
+This record supplies an explicit independent proof audit of the quotient-based strong apartness amalgam designated P2.3.
+
+The audit separates:
+1. the pure apartness construction, which is proved here;
+2. arbitrary relational expansions and coupling constraints, which are not covered by this proof;
+3. the unresolved S3-C3 decomposition and indecomposability problem.
+
+No Frozen Core definition, axiom, canonical volume, theorem registry, CE/CE-V record, or RL status is changed.
+
+================================================================
+2. FORMAL SETUP AND ASSUMPTIONS
+================================================================
+
+Let A=(S_A,#_A), B=(S_B,#_B), and C=(S_C,#_C) be apartness structures.
+
+For each X in {A,B,C}, assume #_X is a complete Boolean apartness relation satisfying:
+
+A1: NOT(x #_X x).
+
+A2: x #_X y IFF y #_X x.
+
+A3: x #_X y -> (x #_X z OR z #_X y), for every z in S_X.
+
+Assume the indistinguishability relation is defined by the Boolean complement:
+
+x ~_X y IFF NOT(x #_X y).
+
+Under the stated complete Boolean realization and A1-A3, ~_X is an equivalence relation.
+
+Let i_C_A:C->A and i_C_B:C->B be injective maps preserving and reflecting apartness:
+
+c1 #_C c2 IFF i_C_A(c1) #_A i_C_A(c2),
+
+c1 #_C c2 IFF i_C_B(c1) #_B i_C_B(c2).
+
+The proof uses pushouts in the category of sets, Set.
+
+No assumption is made that the construction is a categorical pushout in every category of apartness structures.
+
+================================================================
+3. QUOTIENT MAPS INDUCED BY THE EMBEDDINGS
+================================================================
+
+Let:
+
+Q_A = S_A / ~_A
+Q_B = S_B / ~_B
+Q_C = S_C / ~_C.
+
+Write q_A:S_A->Q_A, q_B:S_B->Q_B, and q_C:S_C->Q_C for the quotient maps.
+
+Because the embeddings preserve and reflect apartness, they also preserve and reflect its Boolean complement ~.
+
+For example:
+
+c1 ~_C c2
+IFF NOT(c1 #_C c2)
+IFF NOT(i_C_A(c1) #_A i_C_A(c2))
+IFF i_C_A(c1) ~_A i_C_A(c2).
+
+Therefore each embedding induces a well-defined map on quotient sets:
+
+j_A:Q_C->Q_A,
+j_A([c]_C) = [i_C_A(c)]_A,
+
+j_B:Q_C->Q_B,
+j_B([c]_C) = [i_C_B(c)]_B.
+
+These induced maps are injective.
+
+Proof of injectivity for j_A:
+If j_A([c1]_C)=j_A([c2]_C), then
+i_C_A(c1) ~_A i_C_A(c2).
+Reflection of ~ gives c1 ~_C c2.
+Hence [c1]_C=[c2]_C.
+The proof for j_B is identical.
+
+================================================================
+4. FIRST PUSHOUT: THE QUOTIENT SET
+================================================================
+
+Form the pushout in Set:
+
+Q = Q_A UNION_(Q_C) Q_B.
+
+Concretely, Q is the disjoint union of Q_A and Q_B modulo the identifications j_A(u)~j_B(u) for u in Q_C.
+
+Let:
+
+k_A:Q_A->Q,
+k_B:Q_B->Q
+
+be the canonical maps.
+
+Because j_A and j_B are injective, the canonical maps k_A and k_B are injective, and:
+
+k_A(Q_A) INTERSECTION k_B(Q_B) = k_A(j_A(Q_C)) = k_B(j_B(Q_C)).
+
+This is the standard set-pushout property for a span of injections.
+
+================================================================
+5. SECOND PUSHOUT: THE UNDERLYING SET
+================================================================
+
+Form the pushout in Set:
+
+S_P = S_A UNION_(S_C) S_B.
+
+Let:
+
+e_A:S_A->S_P,
+e_B:S_B->S_P
+
+be the canonical maps.
+
+Since i_C_A and i_C_B are injective, e_A and e_B are injective, and:
+
+e_A(S_A) INTERSECTION e_B(S_B) = e_A(i_C_A(S_C)) = e_B(i_C_B(S_C)).
+
+Thus the underlying-set amalgam is strong: the two component images intersect exactly in the common image of C.
+
+================================================================
+6. CONSTRUCTION OF THE QUOTIENT MAP ON THE AMALGAM
+================================================================
+
+Define component maps:
+
+p_A = k_A o q_A : S_A->Q,
+p_B = k_B o q_B : S_B->Q.
+
+For every c in S_C:
+
+p_A(i_C_A(c))
+= k_A(q_A(i_C_A(c)))
+= k_A(j_A(q_C(c))),
+
+and:
+
+p_B(i_C_B(c))
+= k_B(q_B(i_C_B(c)))
+= k_B(j_B(q_C(c))).
+
+By the defining identification in the quotient pushout Q, these values are equal.
+
+Therefore p_A and p_B agree on the identified copy of S_C.
+
+By the universal property of the set pushout S_P, there exists a unique map:
+
+pi_P:S_P->Q
+
+such that:
+
+pi_P o e_A = p_A,
+pi_P o e_B = p_B.
+
+This establishes that pi_P is well-defined.
+
+================================================================
+7. DEFINE APARTNESS ON THE AMALGAM
+================================================================
+
+For x,y in S_P, define:
+
+x #_P y IFF pi_P(x) != pi_P(y).
+
+We now verify the axioms and the embedding properties.
+
+================================================================
+8. VERIFICATION OF A1-A3
+================================================================
+
+A1 — IRREFLEXIVITY
+
+For every x in S_P:
+
+pi_P(x) = pi_P(x).
+
+Therefore NOT(x #_P x).
+
+A2 — SYMMETRY
+
+For every x,y in S_P:
+
+pi_P(x) != pi_P(y)
+IFF
+pi_P(y) != pi_P(x).
+
+Therefore:
+
+x #_P y IFF y #_P x.
+
+A3 — COTRANSITIVITY
+
+Assume x #_P y. Then:
+
+pi_P(x) != pi_P(y).
+
+Let z be any element of S_P.
+
+It is impossible to have both:
+
+pi_P(x) = pi_P(z)
+and
+pi_P(z) = pi_P(y),
+
+because those equalities would imply pi_P(x)=pi_P(y).
+
+Consequently at least one of the following holds:
+
+pi_P(x) != pi_P(z),
+
+or
+
+pi_P(z) != pi_P(y).
+
+Equivalently:
+
+x #_P z OR z #_P y.
+
+Thus A3 holds.
+
+The constructed relation is a complete Boolean apartness relation by definition.
+
+================================================================
+9. PRESERVATION AND REFLECTION BY THE COMPONENT EMBEDDINGS
+================================================================
+
+We prove the result for e_A. The proof for e_B is identical.
+
+For x,y in S_A:
+
+e_A(x) #_P e_A(y)
+
+IFF
+pi_P(e_A(x)) != pi_P(e_A(y))
+
+IFF
+k_A(q_A(x)) != k_A(q_A(y)).
+
+Since k_A is injective, this is equivalent to:
+
+q_A(x) != q_A(y).
+
+For the quotient by ~_A:
+
+q_A(x) != q_A(y)
+IFF
+NOT(x ~_A y).
+
+By the complete Boolean definition of ~_A:
+
+NOT(x ~_A y)
+IFF
+x #_A y.
+
+Therefore:
+
+x #_A y IFF e_A(x) #_P e_A(y).
+
+Hence e_A preserves AND reflects apartness.
+
+The same argument gives:
+
+x #_B y IFF e_B(x) #_P e_B(y).
+
+Both component maps are injective by the underlying-set pushout property.
+
+Thus both are embeddings in the exact preserve-and-reflect sense required by the source framework.
+
+================================================================
+10. STRONG INTERSECTION PROPERTY
+================================================================
+
+From Section 5:
+
+e_A(S_A) INTERSECTION e_B(S_B)
+= e_A(i_C_A(S_C))
+= e_B(i_C_B(S_C)).
+
+Therefore the intersection of the two embedded component structures is exactly the common image of C.
+
+This is strong amalgamation, not merely ordinary amalgamation.
+
+================================================================
+11. AUDIT CONCLUSION
+================================================================
+
+THEOREM P2.3 — AUDITED FORM
+
+Under the assumptions in Section 2, the span:
+
+A <- C -> B
+
+admits a strong amalgam P in the category of complete Boolean apartness structures with A1-A3 and embeddings that preserve and reflect apartness.
+
+The amalgam is obtained by:
+1. forming the quotient sets by indistinguishability;
+2. taking their pushout in Set;
+3. taking the pushout of the underlying sets in Set;
+4. defining apartness in the resulting underlying pushout by inequality of the induced quotient images.
+
+The resulting structure satisfies A1-A3.
+The component maps are injective and preserve and reflect apartness.
+Their images intersect exactly in the image of C.
+
+AUDIT CLASSIFICATION:
+PROVED UNDER THE EXPLICIT ASSUMPTIONS OF THIS RECORD.
+
+This is an independent proof audit of the set-theoretic construction described as P2.3. It is not a proof of every broader statement that might be associated with P2.3 in other settings.
+
+================================================================
+12. SCOPE LIMITS AND NON-IMPLICATIONS
+================================================================
+
+The proof does NOT establish any of the following:
+
+1. Amalgamation after adding arbitrary relations.
+2. Preservation of arbitrary first-order constraints.
+3. Compatibility with arbitrary operations or dynamics.
+4. Amalgamation under arbitrary relation-apartness coupling axioms.
+5. A universal classification into Class I, Class II, or Class III.
+6. A structural connectedness criterion.
+7. A decomposition or indecomposability criterion for S3-C3.
+8. Any physical interpretation or empirical validity.
+9. That the construction is a categorical pushout in every category of apartness structures.
+
+For relational expansions, further work must specify the signature, constraints, embeddings, induced-substructure requirements, and whether ordinary or strong amalgamation is required.
+
+In particular, this audit does not resolve the missing primary S3-C3 relational signature or the missing formal decomposition semantics recorded in Appendix G.
+
+================================================================
+13. TECHNICAL CHECKS AND LIMITATIONS
+================================================================
+
+Checks completed:
+- Well-definedness of the quotient maps induced by the embeddings.
+- Injectivity of the induced quotient maps.
+- Set-pushout intersection property for quotient sets.
+- Set-pushout intersection property for underlying sets.
+- Well-definedness of pi_P.
+- A1, A2, and A3 for the constructed relation.
+- Injectivity of component embeddings.
+- Preservation and reflection of apartness.
+- Strong intersection property.
+
+Not performed:
+- Proof-assistant formalization.
+- Independent expert peer review.
+- Extension to relational signatures.
+- Full primary-source reconstruction of all S3-C3 definitions.
+
+No counterexample to the audited P2.3 construction was found under the stated assumptions. This is not a claim about extensions outside those assumptions.
+
+================================================================
+14. GOVERNANCE
+================================================================
+
+FROZEN CORE v2.0-FC10.2: UNCHANGED.
+VOLUME II: UNCHANGED.
+VOLUME IV v1.4-R-RESTORED: UNCHANGED.
+VOLUME V v2.4-C-1.5 MASTER: UNCHANGED.
+VOLUME V APPENDIX G: UNCHANGED.
+NEW AXIOMS: NONE.
+THEOREM REGISTRY: UNCHANGED.
+CE / CE-V STATUS: UNCHANGED.
+RL STATUS: UNCHANGED.
+GLOBAL OMEGA-ISOP CERTIFICATION: NOT GRANTED.
+S3-C3 RELATIONAL CLASSIFICATION: OPEN.
+CLASS III OBSTRUCTION: NOT ESTABLISHED.
+STRUCTURAL CONNECTEDNESS CRITERION: OPEN.
+
+This is a derivative research and proof-audit record. It does not amend or replace any canonical source.
+
+END OF RECORD
