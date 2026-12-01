@@ -381,9 +381,9 @@ FF е достатъчно условие, а не необходима хара
 ======================================================================
 
 TASK 105-B:
-Построяване на пълен операторен контрамодел, в който
-релевантно влакно е безкрайно и P^omega != nu F,
-при запазване на останалите допустими предпоставки.
+COMPLETED. See Addendum 105-B below. The countermodel has
+countable domains, nonempty bag relations, a path decomposition
+of width 1, and exactly one infinite relevant fibre on the root edge.
 
 TASK 105-C:
 Изследване дали крайността може да се отслаби до:
@@ -426,7 +426,7 @@ NECESSITY OF FF:
 NOT ESTABLISHED.
 
 INFINITE-FIBRE COUNTERMODEL:
-NOT YET CONSTRUCTED.
+CONSTRUCTED AND VERIFIED IN ADDENDUM 105-B.
 
 APPLICATION TO ALL DS-6 PACKAGES:
 NOT CLAIMED.
@@ -447,3 +447,174 @@ CORE INTEGRATION:
 NOT AUTHORIZED.
 
 КРАЙ НА RECORD 105
+
+
+======================================================================
+ADDENDUM 105-B — INFINITE-FIBRE OPERATOR COUNTERMODEL
+======================================================================
+
+STATUS:
+CONSTRUCTED AND VERIFIED UNDER THE EXACT RECORD 092 MODEL.
+THE COUNTERMODEL HAS TREEWIDTH 1.
+
+1. VARIABLES AND DOMAINS
+
+Let:
+
+V = {x_0,x_1,x_2,...}
+X_(x_n) = N_0 for every n.
+
+2. TREE AND BAGS
+
+Let T be the one-way infinite path:
+
+t_0 - t_1 - t_2 - t_3 - ...
+
+Define:
+
+B_0 = {x_0}
+B_1 = {x_0,x_1}
+B_n = {x_(n-1),x_n} for n>=2.
+
+This is a tree decomposition of the infinite path primal graph.
+Every bag has size at most 2, so the width is 1.
+The running-intersection property holds:
+- x_0 occurs in t_0,t_1;
+- each x_n for n>=1 occurs in exactly t_n,t_(n+1).
+
+3. CONSTRAINTS AND BAG RELATIONS
+
+Assign the constraint x_0=0 to t_0.
+
+For every n>=2, assign the constraint:
+
+x_(n-1) > x_n
+
+to t_n.
+
+There is no constraint assigned to t_1.
+
+The resulting bag relations are:
+
+Q_0 = {x_0=0}.
+
+Q_1 = all assignments (x_0,x_1) in N_0^2.
+
+For n>=2:
+
+Q_n = {(x_(n-1),x_n) in N_0^2 :
+       x_(n-1) > x_n}.
+
+Every Q_n is nonempty.
+Every variable domain is nonempty.
+Every original constraint is assigned to exactly one bag
+containing its scope.
+All bags are finite and the decomposition has width 1.
+
+4. SEPARATOR MAPS
+
+For edge t_0-t_1, the separator is {x_0}.
+The child restriction map forgets x_1.
+For the parent configuration x_0=0, the relevant fibre is:
+
+K_1(q_0) = {(0,k): k in N_0}.
+
+This fibre is countably infinite.
+
+For every edge t_n-t_(n+1), n>=1, the separator is {x_n}.
+A fixed parent configuration with x_n=k has child extensions
+x_(n+1)=j satisfying 0<=j<k.
+There are exactly k such extensions.
+Thus every relevant fibre on these later edges is finite.
+
+5. EXACT FINITE-ITERATION COMPUTATION
+
+At t_1, after m rounds of descending iteration:
+
+P^m_1 =
+{(x_0,x_1) in Q_1 : x_1>=m}.
+
+More generally, for n>=1, the component P^m_n consists
+exactly of the configurations whose final coordinate x_n
+satisfies:
+
+x_n >= m.
+
+Proof by induction on m:
+
+For m=0 this is Q_n, since x_n>=0.
+
+Assume the formula at round m.
+A configuration at t_n survives one more round precisely
+when it has an extension to t_(n+1) whose new final coordinate
+is at least m and is strictly smaller than x_n.
+Such an integer exists exactly when x_n>=m+1.
+
+At the root, the unique configuration q_0=(x_0=0) survives
+every finite round: for every m, choose x_1>=m in P^m_1.
+Therefore:
+
+P^m_0 = Q_0 for every finite m,
+
+and:
+
+P^omega_0 = Q_0 != EMPTY.
+
+But for every n>=1, no finite natural number x_n is at least
+every m. Hence:
+
+P^omega_n = EMPTY for every n>=1.
+
+Consequently:
+
+F(P^omega)_0 = EMPTY,
+
+while:
+
+P^omega_0 = Q_0 != EMPTY.
+
+Therefore:
+
+P^omega != F(P^omega).
+
+Since nu F is a fixed point, it follows that:
+
+P^omega != nu F.
+
+By THEOREM 092-A, no global solution exists.
+
+6. GLOBAL OBSTRUCTION
+
+A global solution would require:
+
+x_0=0
+and
+x_1>x_2>x_3>...>=0.
+
+There is no infinite strictly decreasing sequence of
+nonnegative integers.
+
+Thus the global CSP is unsatisfiable, consistently with
+P^omega != nu F.
+
+7. MATHEMATICAL CONCLUSION
+
+This is a complete operator-level countermodel showing:
+
+- nonempty Q_t for every node;
+- countable variable domains;
+- finite bags;
+- treewidth exactly 1;
+- all finite descending approximants have a nonempty root
+  component;
+- the omega-intersection has a nonempty root component;
+- the omega-intersection is not a fixed point;
+- the greatest fixed point has empty root component;
+- one infinite relevant fibre can support arbitrarily long
+  finite extensions without an infinite global extension.
+
+The example does NOT prove that finite relevant fibres are
+necessary. It proves that removing all control over infinite
+relevant fibres can make omega-closure fail, even at treewidth 1.
+
+END OF ADDENDUM 105-B
