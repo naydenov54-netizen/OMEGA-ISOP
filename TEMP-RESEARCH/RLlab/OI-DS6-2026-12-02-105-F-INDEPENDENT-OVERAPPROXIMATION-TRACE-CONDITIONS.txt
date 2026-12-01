@@ -1,0 +1,441 @@
+OMEGA-ISOP
+ВРЕМЕНЕН ИЗСЛЕДОВАТЕЛСКИ ADDENDUM 105-F
+
+ЗАГЛАВИЕ:
+INDEPENDENT OVER-APPROXIMATIONS OF P^omega
+AND TRACE CONDITIONS FOR OMEGA-CLOSURE
+
+ДАТА:
+2026-12-02
+
+WORKSTREAM:
+DS-6 / RECORD 092 / OMEGA-ITERATION CLOSURE
+
+PARENT:
+OI-DS6-CHECKPOINT-2026-12-02-AFTER-105-E.txt
+
+STATUS:
+CORE SUFFICIENCY LEMMA PROVED.
+EXACT STRENGTHENING FOR S_t=Q_t PROVED.
+GENERAL EFFECTIVITY AND STRICTNESS CLASSIFICATION OPEN.
+NOT A CANONICAL RESULT.
+
+REPOSITORY:
+naydenov54-netizen/OMEGA-ISOP
+
+BRANCH:
+temp/91-6C-research-workspace
+
+LOCATION:
+TEMP-RESEARCH/RLlab/
+
+======================================================================
+1. PURPOSE AND EXACT MODEL
+======================================================================
+
+This addendum investigates whether the semantic restriction
+
+q in P^omega_t
+
+in FT and TDCC can be replaced by an independently specified
+family S=(S_t), where S_t is a subset of Q_t.
+
+All definitions of Q_t, restriction maps, F, P^n, P^omega,
+and nu F are exactly those of RECORD 092.
+
+For each parent-child edge t-u and q in Q_t define:
+
+K_u(q) =
+{r in Q_u : b_ut(r)=a_tu(q)}
+
+and:
+
+E_n(t,u,q) = P^n_u INTERSECTION K_u(q).
+
+The sequence E_n(t,u,q) is descending for every q in Q_t:
+
+E_(n+1)(t,u,q) subseteq E_n(t,u,q).
+
+Unlike the case q in P^omega_t, its terms need not be
+nonempty for arbitrary q.
+
+======================================================================
+2. INDEPENDENT OVER-APPROXIMATION
+======================================================================
+
+DEFINITION 105-F1:
+
+A family S=(S_t) is an over-approximation of P^omega if:
+
+P^omega_t subseteq S_t subseteq Q_t
+
+for every node t.
+
+The inclusion P^omega_t subseteq S_t is an independent
+proof obligation. It is not assumed to be decidable merely
+because S_t has been written down.
+
+S is called proper at t if:
+
+P^omega_t is a proper subset of S_t.
+
+No equality S_t=P^omega_t is required.
+
+======================================================================
+3. S-TRACE FINITENESS
+======================================================================
+
+DEFINITION 105-F2 — FT(S):
+
+For every parent-child edge t-u, every q in S_t,
+and every n>=0:
+
+E_n(t,u,q) is finite.
+
+THEOREM 105-F3:
+
+If S is an over-approximation of P^omega and FT(S) holds,
+then UWC-1 holds.
+
+Consequently:
+
+P^omega = nu F.
+
+PROOF:
+
+Fix any parent-child edge t-u and any q in P^omega_t.
+
+Since S is an over-approximation:
+
+q in S_t.
+
+By FT(S), E_n(t,u,q) is finite for every n>=0.
+
+By the definition of P^omega and the operator F,
+the standard RECORD 105 argument gives:
+
+E_n(t,u,q) != EMPTY
+
+for every n>=0.
+
+Also E_n is descending.
+
+A descending sequence of finite nonempty sets stabilizes:
+there exists N such that:
+
+E_n(t,u,q)=E_N(t,u,q)
+
+for every n>=N.
+
+Therefore:
+
+INTERSECTION_(n>=0) E_n(t,u,q)
+= E_N(t,u,q)
+!= EMPTY.
+
+This is UWC-1 for the arbitrary edge and q selected.
+
+Hence UWC-1 holds globally.
+
+By THEOREM 103-A:
+
+P^omega = nu F.
+
+QED.
+
+======================================================================
+4. S-TRACE DESCENDING-CHAIN CONDITION
+======================================================================
+
+DEFINITION 105-F4 — TDCC(S):
+
+For every parent-child edge t-u and every q in S_t,
+there exists N=N(t,u,q) such that:
+
+E_n(t,u,q)=E_N(t,u,q)
+
+for every n>=N.
+
+The terms are allowed to be empty.
+
+THEOREM 105-F5:
+
+If S is an over-approximation of P^omega and TDCC(S) holds,
+then UWC-1 holds and:
+
+P^omega = nu F.
+
+PROOF:
+
+Fix t-u and q in P^omega_t.
+
+The over-approximation property gives q in S_t.
+Therefore TDCC(S) supplies N such that E_n=E_N for all n>=N.
+
+Since q belongs to P^omega_t, the RECORD 105 nonemptiness
+argument applies: E_n is nonempty for every n.
+
+In particular E_N is nonempty.
+
+The sequence is descending, and its tail is constant.
+Thus its total intersection equals E_N and is nonempty.
+
+This proves UWC-1.
+
+By THEOREM 103-A:
+
+P^omega = nu F.
+
+QED.
+
+REMARK:
+
+For q in S_t but not in P^omega_t, the trace sequence
+may be empty at some stages or may remain nonempty.
+TDCC(S) imposes stabilization on these additional q as well.
+That extra demand is not used in the proof of UWC-1.
+
+======================================================================
+5. IMPLICATIONS AND EXACT SCOPE
+======================================================================
+
+For any fixed over-approximation S:
+
+FT(S) => TDCC(S) => UWC-1
+=> P^omega=nu F.
+
+The first implication follows because every E_n is finite
+and descending. A descending sequence of finite sets,
+including a sequence that may become empty, eventually
+stabilizes.
+
+The second implication is THEOREM 105-F5.
+
+The implications are valid under the exact RECORD 092 model.
+
+No converse is asserted.
+
+FT(S) and TDCC(S) are stronger than the original FT and TDCC
+when S strictly contains P^omega, because they quantify over
+additional parent configurations.
+
+======================================================================
+6. THE EXTREME CHOICE S_t=Q_t
+======================================================================
+
+Take:
+
+S_t=Q_t
+
+for every node t.
+
+This is always an over-approximation because:
+
+P^omega_t subseteq Q_t.
+
+For this choice:
+
+FT(Q) IFF FF.
+
+PROOF:
+
+If FT(Q) holds, then it applies to every q in Q_t
+and in particular to n=0.
+
+But:
+
+P^0_u=Q_u.
+
+Therefore:
+
+E_0(t,u,q)
+= P^0_u INTERSECTION K_u(q)
+= K_u(q).
+
+So FT(Q) implies every K_u(q) is finite, which is FF.
+
+Conversely, if FF holds, then every E_n(t,u,q) is a
+subset of the finite fibre K_u(q), for every q in Q_t.
+Thus every E_n is finite and FT(Q) holds.
+
+Hence:
+
+FT(Q) IFF FF.
+
+By RECORD 105:
+
+FT(Q) => P^omega=nu F.
+
+This is not a new closure theorem stronger than FF.
+It is exactly FF expressed through all Q_t-traces.
+
+For TDCC(Q), no equivalence with FF is asserted.
+Eventual stabilization does not require the initial trace
+E_0=K_u(q) to be finite.
+
+======================================================================
+7. STRICTNESS AND MODEL AUDIT
+======================================================================
+
+MODEL FROM ADDENDUM 105-E, SECTION 6:
+
+This model satisfies original FT but fails FF.
+
+For the transient root configuration q=1:
+
+K_1(1)={(1,k): k>=1}
+
+is infinite.
+
+Thus:
+
+E_0(t_0,t_1,1)=K_1(1)
+
+is infinite.
+
+Consequently FT(Q) fails.
+
+This confirms that replacing P^omega_t by Q_t in
+the finite-trace condition can be strictly stronger
+than original FT.
+
+The model does not establish a strictness result for
+TDCC(Q), because its transient trace for q=1 becomes
+empty after a finite stage and therefore stabilizes.
+
+MODEL FROM ADDENDUM 105-E, SECTION 7:
+
+Here P^omega=Q, so the original and Q-quantified
+versions of TDCC coincide. It does not distinguish them.
+
+MODEL FROM ADDENDUM 105-E, SECTION 8:
+
+This model shows that original TDCC is not necessary
+for UWC-1. It does not by itself settle whether a
+proper over-approximation S can satisfy TDCC(S)
+while retaining a strict distinction from original TDCC.
+
+STRICTNESS STATUS:
+
+FT(Q) is exactly FF and can be strictly stronger than FT.
+
+A general strictness classification for TDCC(S), including
+TDCC(Q), is NOT ESTABLISHED in this addendum.
+
+No countermodel is claimed where none has been verified.
+
+======================================================================
+8. INDEPENDENCE AND EFFECTIVITY AUDIT
+======================================================================
+
+The logical implication in THEOREMS 105-F3 and 105-F5
+requires two separate facts:
+
+A. S is specified independently of P^omega.
+
+B. The inclusion P^omega_t subseteq S_t is proved.
+
+Merely defining S_t by:
+
+S_t = P^omega_t
+
+does not solve the original semantic problem.
+
+Merely giving a decidable membership test for S_t also
+does not suffice unless the over-approximation inclusion
+is proved.
+
+An effective certificate would need to provide:
+
+1. A concrete specification of S_t.
+2. A method to test q in S_t, if effectivity is claimed.
+3. A proof that every q in P^omega_t belongs to S_t.
+4. A proof of FT(S) or TDCC(S).
+
+No general construction satisfying all four requirements
+has been established here.
+
+The choice S_t=Q_t has trivial membership and trivial
+over-approximation certification, but FT(Q) is exactly FF.
+It therefore gives no improvement over the known
+finite-fibre sufficient condition.
+
+======================================================================
+9. CURRENT MATHEMATICAL VERDICT
+======================================================================
+
+PROVED:
+
+1. Any over-approximation S of P^omega may be used in
+   FT(S) or TDCC(S) as a stronger quantification domain.
+
+2. FT(S) implies UWC-1.
+
+3. TDCC(S) implies UWC-1.
+
+4. Both therefore imply P^omega=nu F.
+
+5. FT(Q) is equivalent to FF.
+
+6. The FT(Q) strengthening can be strict relative to FT,
+   as shown by ADDENDUM 105-E, Section 6.
+
+NOT PROVED:
+
+1. A nontrivial effectively checkable S strictly between
+   P^omega and Q that improves on FF.
+2. A general strictness classification for TDCC(S).
+3. Equivalence of TDCC(Q) with any previously defined condition.
+4. A procedure to construct the least suitable over-approximation.
+5. A decision procedure for P^omega membership.
+6. A weakest effective sufficient condition.
+7. Any universal result beyond the exact RECORD 092 model.
+
+The semantic obstacle has not disappeared merely because
+the quantifier has been written over S.
+
+======================================================================
+10. NEXT PRECISE TASK — 105-G
+======================================================================
+
+TASK 105-G:
+
+Investigate TDCC(S), especially TDCC(Q), independently
+of finite trace conditions.
+
+Required:
+
+1. Determine whether TDCC(Q) is strictly weaker than FF.
+2. Determine whether TDCC(Q) is strictly stronger than
+   original TDCC.
+3. Supply exact RECORD 092 models for each strictness claim.
+4. If an implication is an equivalence, prove it.
+5. Audit the transient-q case carefully: q not in P^omega_t
+   does not automatically imply E_n(t,u,q) becomes empty
+   for every fixed child edge u.
+6. Do not infer finite fibres from stabilization of traces.
+7. State exact assumptions on tree, bags, domains, and
+   local relations in every model.
+
+FROZEN CORE:
+UNCHANGED.
+
+MASTER VOLUMES:
+UNCHANGED.
+
+THEOREM REGISTRY:
+UNCHANGED.
+
+CANONICAL ARCHITECTURE:
+UNCHANGED.
+
+CORE INTEGRATION:
+NOT AUTHORIZED.
+
+NEW AXIOMS:
+NONE.
+
+NEW CANONICAL DEFINITIONS:
+NONE.
+
+END OF ADDENDUM 105-F
