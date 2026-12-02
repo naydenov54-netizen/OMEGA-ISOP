@@ -1,0 +1,157 @@
+OMEGA-ISOP
+ВРЕМЕНЕН ИЗСЛЕДОВАТЕЛСКИ CHECKPOINT
+
+ЗАГЛАВИЕ:
+CHECKPOINT AFTER TASK 105-P — FINITE HEIGHT AND LOCAL TRACE STABILIZATION
+
+ДАТА:
+2026-12-02
+
+WORKSTREAM:
+DS-6 / RECORD 092 / OMEGA-ITERATION CLOSURE
+
+CURRENT_TASK:
+105-P — крайна височина и стабилизация на transient traces.
+
+REPOSITORY:
+naydenov54-netizen/OMEGA-ISOP
+
+BRANCH:
+temp/91-6C-research-workspace
+
+LOCATION:
+TEMP-RESEARCH/RLlab/
+
+======================================================================
+1. ПОСЛЕДЕН ИЗСЛЕДОВАТЕЛСКИ АРТЕФАКТ
+======================================================================
+
+ADDENDUM:
+OI-DS6-2026-12-02-105-P-FINITE-HEIGHT-AND-LOCAL-TRACE-STABILIZATION.txt
+
+PATH:
+TEMP-RESEARCH/RLlab/OI-DS6-2026-12-02-105-P-FINITE-HEIGHT-AND-LOCAL-TRACE-STABILIZATION.txt
+
+STATUS:
+TEMPORARY RESEARCH RESULT.
+NO CANONICAL PROMOTION.
+
+======================================================================
+2. ОСНОВЕН РЕЗУЛТАТ
+======================================================================
+
+За възел u с крайна естествена височина h(u):
+
+P^n_u = P^h(u)_u за всяко n>=h(u).
+
+Следователно за всяко parent-child edge t-u и всяко q in Q_t:
+
+E_n(t,u,q) = E_h(u)(t,u,q) за всяко n>=h(u).
+
+Затова:
+
+NODEWISE FINITE HEIGHT => TDCC(Q).
+
+Не се изисква:
+- оригиналното TDCC;
+- FF;
+- TFF;
+- PIS;
+- G, G_N или H_N;
+- крайност на bag relations;
+- крайно разклонение.
+
+Ако цялото дърво има глобална крайна височина H,
+има равномерна граница H-1 за edge traces.
+
+======================================================================
+3. ВАЖНИ РАЗГРАНИЧЕНИЯ
+======================================================================
+
+1. Глобална крайна височина:
+една обща крайна граница за всички пътища.
+Дава равномерна стабилизация.
+
+2. Nodewise finite height:
+всяко фиксирано child-subtree има собствена крайна
+височина, но височините могат да са неограничени.
+Дава точкова, не непременно равномерна стабилизация.
+
+3. Крайно разклонение:
+не е достатъчно. 105-G Model B е контрапример:
+локално крайно разклонено дърво с безкраен лъч,
+оригинално TDCC вярно, TDCC(Q) невярно.
+
+4. Безкрайна височина:
+не означава автоматично провал на TDCC(Q).
+105-G Model A и 105-O показват стабилизиращи се
+безкрайни следи.
+
+5. Крайна височина:
+достатъчна, но не е необходима за TDCC(Q).
+
+======================================================================
+4. ИЗТОЧНИЦИ И ПРОВЕРЕНА ОСНОВА
+======================================================================
+
+RECORD 092:
+OI-DS6-2026-12-01-092-INFINITE-TREE-GREATEST-FIXED-POINT-VIABILITY.txt
+
+RECORD 093:
+OI-DS6-2026-12-01-093-INTERNAL-AUDIT-INFINITE-TREE-092.txt
+
+105-G:
+OI-DS6-2026-12-02-105-G-TDCC-Q-STRICTNESS-CLASSIFICATION.txt
+
+105-H:
+OI-DS6-2026-12-02-105-H-PATH-TREE-TRANSIENT-TRACE-ELIMINATION.txt
+
+105-O:
+OI-DS6-2026-12-02-105-O-INFINITE-STABILIZING-TRANSIENT-TRACES.txt
+
+Всички са прочетени от работния клон преди формулиране
+на резултата.
+
+======================================================================
+5. ЗАЩИТЕНИ ИНВАРИАНТИ
+======================================================================
+
+FROZEN CORE:
+UNCHANGED.
+
+MASTER VOLUMES:
+UNCHANGED.
+
+THEOREM REGISTRY:
+UNCHANGED.
+
+CANONICAL ARCHITECTURE:
+UNCHANGED.
+
+CORE INTEGRATION:
+NOT AUTHORIZED.
+
+CE / CE-V:
+UNCHANGED.
+
+NEW AXIOMS:
+NONE.
+
+NEW CANONICAL DEFINITIONS:
+NONE.
+
+CANONICAL PROMOTION:
+NONE.
+
+======================================================================
+6. СЛЕДВАЩА РАБОТА
+======================================================================
+
+Да се сравнят:
+- безкрайни child-subtrees с TDCC(Q);
+- безкрайни child-subtrees с нестабилизиращи transient traces.
+
+Да не се твърди, че безкрайната височина е достатъчна
+за провал или че nodewise finite height е необходимо.
+
+END OF CHECKPOINT
