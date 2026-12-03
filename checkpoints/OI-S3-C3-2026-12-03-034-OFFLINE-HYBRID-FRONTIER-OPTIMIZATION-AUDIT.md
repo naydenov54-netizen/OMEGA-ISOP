@@ -217,47 +217,84 @@ T_33 = O(OPT_HYB).
 
 ### Случай I: има dense predecessor
 
-По Лема 2 всяка нормализирана offline политика трябва да използва Dense за C, а dense merge е асимптотично не по-скъп от sparse merge.
+По Лема 2 нормализираният output за C е Dense.
 
-AUDIT 33 използва точно dense merge:
-- dense predecessors се OR-ват;
-- sparse predecessors се вмъкват чрез set-bit операции;
-- локалните labels се обработват;
-- няма dense-to-sparse conversion.
+Нека r_C>=1 е броят на dense предшествениците. За всеки такъв P имаме f_P>=Q, следователно:
 
-Следователно локалната цена на AUDIT 33 е O(1)-съпоставима с най-добрата нормализирана offline цена за C.
+r_C*Q <= SUM_{P dense} f_P <= h_C.
+
+AUDIT 33 изгражда dense destination чрез Q-word initialization, OR на dense predecessors и set-bit insertion на sparse predecessors. Цената е:
+
+O(Q + r_C*Q + h_sparse + L_C)
+= O(h_C + L_C).
+
+Ако offline политиката се опита да използва sparse merge, dense predecessor-ите трябва да бъдат конвертирани към sparse. Дори при кеширане това струва O(Q+f_P)=O(f_P) за всеки такъв predecessor. Освен това heap merge обработва общо h_C pair records. Следователно тази алтернатива не е асимптотично по-евтина от O(h_C+L_C).
+
+Значи AUDIT 33 е O(1)-конкурентен в този случай.
 
 ### Случай II: всички predecessors са sparse
 
-Нека:
+Тук нормализираният offline избор за C се определя от f_C:
 
-S_C = h_C*log2(d_C+1) + L_C + f_C
+- ако f_C<Q, output трябва да е Sparse;
+- ако f_C>=Q, output трябва да е Dense.
 
-е sparse heap-merge оценката, включително евентуалната Sparse -> Dense конверсия, когато f_C>=Q.
+Имаме и точната горна граница:
 
-Нека:
+f_C <= h_C + L_C,
 
-D_C = h_C + 2Q + L_C + f_C
+защото frontier union съдържа не повече от входните pair occurrences плюс най-много L_C локални нови двойки.
 
-е dense-scratch оценката, включително евентуалната Dense -> Sparse конверсия, когато f_C<Q.
+**II-A. f_C<Q.**
 
-AUDIT 33 избира по-малката от тези две оценки чрез сравнението:
+Нормализираният offline output е Sparse.
+
+Offline sparse merge струва O(h_C*log2(d_C+1)+L_C+f_C).
+
+AUDIT 33 може да избере:
+- директен sparse heap merge; или
+- dense scratch merge, последван от Dense -> Sparse conversion с цена O(Q+f_C).
+
+Вторият вариант се избира само ако:
 
 h_C + 2Q <= h_C*log2(d_C+1).
 
-Нормализираната offline политика има същите входни представяния и същия задължителен изходен формат:
-- Sparse, ако f_C<Q;
-- Dense, ако f_C>=Q.
+Следователно неговата обща цена O(h_C+2Q+L_C+f_C) е ограничена от sparse merge оценката. Ако AUDIT 33 избере sparse merge, цената е директно от същия порядък като offline sparse merge.
 
-В разглеждания модел тя може да използва sparse heap merge или dense scratch merge. Следователно не може да има по-ниска асимптотична локална цена от по-евтиния от S_C и D_C, освен константен фактор.
+Значи AUDIT 33 е O(1)-конкурентен за f_C<Q.
 
-AUDIT 33 избира точно тази по-евтина операция.
+**II-B. f_C>=Q.**
+
+Нормализираният offline output е Dense.
+
+Dense scratch merge струва O(h_C+Q+L_C).
+
+AUDIT 33:
+- ако избере dense scratch, плаща O(h_C+Q+L_C);
+- ако избере sparse heap merge, след това конвертира Sparse -> Dense с цена O(Q+f_C).
+
+Във втория случай условието за избор на sparse вариант е:
+
+h_C*log2(d_C+1) < h_C + 2Q.
+
+Следователно:
+
+h_C*log2(d_C+1) = O(h_C+Q).
+
+А понеже f_C<=h_C+L_C, цялата sparse-plus-conversion цена е:
+
+O(h_C*log2(d_C+1)+L_C+f_C)
+= O(h_C+Q+L_C).
+
+Това е от същия порядък като dense merge цената на нормализирания offline output.
+
+Значи AUDIT 33 е O(1)-конкурентен и за f_C>=Q.
 
 ### Сумиране
 
-За всеки компонент локалната цена на AUDIT 33 е O(1)-съпоставима с най-добрата нормализирана offline локална цена.
+За всеки компонент AUDIT 33 е O(1)-конкурентен спрямо нормализираната offline политика. По Теорема 1 всяка offline политика може да бъде нормализирана с най-много константен асимптотичен overhead.
 
-Сумирането по всички компоненти, заедно с Теорема 1, дава:
+Следователно:
 
 T_33 = O(OPT_HYB).
 
