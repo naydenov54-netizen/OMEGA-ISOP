@@ -60,7 +60,7 @@ A_C^Q = {T IN Q_A : T INTERSECTION A_C != EMPTY}.
 
 x ~_A y
 IMPLIES
-для всяка C IN C_X:
+for every C IN C_X:
 [x IN Mask[C] IFF y IN Mask[C]].
 
 ### Доказателство
