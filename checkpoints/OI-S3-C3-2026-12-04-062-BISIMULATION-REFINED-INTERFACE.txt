@@ -1,0 +1,525 @@
+OMEGA-ISOP
+S3-C3 / FACTORIZATION REACHABILITY RESEARCH
+AUDIT 62 — BISIMULATION-REFINED INTERFACE
+DATE: 2026-12-04
+STATUS: RESEARCH RESULTS ONLY
+BRANCH: main
+
+==================================================
+1. PURPOSE AND SCOPE
+==================================================
+
+AUDIT 61 established that the coarse factor data
+
+D_F = (Z, ->_Z, E_a, T_b)
+
+do not determine original entry-to-exit reachability over the full abstract graph class.
+
+AUDIT 62 tests a more informative but potentially compressive interface:
+
+a quotient of internal representatives by behavioral equivalence, constrained to refine the original factor map pi and preserve all boundary-entry and boundary-exit labels.
+
+The target is exact existential entry-to-exit reachability for every boundary pair (a,b), not preservation of every path, path count, path length, or internal identity.
+
+This audit remains in the abstract graph setting. It does not claim a D_CC realization or restoration of the S3-C3 signature.
+
+Direct boundary-to-boundary edges are outside the internal-path statement below and remain separately handled in the earlier boundary-edge audit.
+
+==================================================
+2. BASE SETUP
+==================================================
+
+Let:
+
+A be a set of boundary vertices;
+I be a set of internal vertices;
+Q be a binary relation on A UNION I;
+Z be a set of factor states;
+pi: I -> Z be a surjection.
+
+Write Q_I for the restriction of Q to I x I.
+
+For each a in A, define the entry label:
+
+In_a(u) IFF (a,u) in Q.
+
+For each b in A, define the exit label:
+
+Out_b(u) IFF (u,b) in Q.
+
+An original internal path from a to b is a finite sequence
+u_0,...,u_n in I, n>=0, such that:
+
+In_a(u_0);
+(u_i,u_(i+1)) in Q_I for every i<n;
+Out_b(u_n).
+
+The factor map pi is retained as a mandatory observable label. The quotient is not permitted to merge representatives from different pi-fibers.
+
+==================================================
+3. CANDIDATE INTERFACE: FIBER-RESPECTING BISIMILARITY
+==================================================
+
+Define a relation B on I to be an admissible bisimulation when, whenever u B v:
+
+(1) pi(u)=pi(v);
+
+(2) for every a in A:
+    In_a(u) IFF In_a(v);
+
+(3) for every b in A:
+    Out_b(u) IFF Out_b(v);
+
+(4) for every u' in I with (u,u') in Q_I,
+    there exists v' in I such that
+    (v,v') in Q_I and u' B v';
+
+(5) symmetrically, for every v' in I with (v,v') in Q_I,
+    there exists u' in I such that
+    (u,u') in Q_I and u' B v'.
+
+Let approximately denote the greatest admissible bisimulation equivalence on I.
+
+Equivalently, approximately is the greatest strong-bisimilarity relation for the internal transition system whose observable labels are:
+
+- the factor label pi(u);
+- the complete boundary-entry incidence profile;
+- the complete boundary-exit incidence profile.
+
+The identity relation is always an admissible bisimulation, so the class of admissible relations is nonempty.
+
+The greatest bisimilarity relation is an equivalence relation. It is the coarsest equivalence relation that respects pi and all boundary labels while satisfying the two-way successor-matching condition.
+
+This is a definition over the representative-level transition system. It is not assumed that approximately coincides with pi-equivalence.
+
+==================================================
+4. QUOTIENT INTERFACE
+==================================================
+
+Let J = I / approximately be the set of behavioral classes.
+
+For u in I, write [u] for its approximately-class.
+
+Define the quotient factor label:
+
+pi_bar([u]) = pi(u).
+
+This is well-defined by condition (1).
+
+Define quotient entry labels:
+
+In_bar_a([u]) IFF In_a(u).
+
+Define quotient exit labels:
+
+Out_bar_b([u]) IFF Out_b(u).
+
+These are well-defined by conditions (2) and (3).
+
+Define quotient transitions:
+
+[u] ->_J [v]
+IFF
+there exist u' in [u], v' in [v] with (u',v') in Q_I.
+
+By bisimulation, this transition relation has the stronger representative-independent property:
+
+if one representative in [u] has a successor in [v], then every representative in [u] has at least one successor in [v].
+
+The quotient interface is therefore:
+
+D_BISIM = (J, ->_J, pi_bar, {In_bar_a}_{a in A}, {Out_bar_b}_{b in A}).
+
+Unlike D_F, it does not collapse all representatives in a pi-fiber into one state when those representatives have different boundary behavior or different successor behavior.
+
+==================================================
+5. THEOREM 62.1 — EXACT REACHABILITY THROUGH THE BISIMULATION QUOTIENT
+==================================================
+
+For every a,b in A, the following are equivalent:
+
+(A) There exists an original internal Q-path from a to b.
+
+(B) There exists a finite quotient path
+    C_0 ->_J C_1 ->_J ... ->_J C_n
+    such that:
+
+    In_bar_a(C_0) is true;
+    Out_bar_b(C_n) is true.
+
+Zero-edge quotient paths n=0 are allowed.
+
+PROOF
+
+(A) => (B):
+
+Suppose u_0,...,u_n is an original path from a to b.
+
+Set C_i=[u_i].
+
+By definition of the quotient entry labels,
+In_bar_a(C_0) holds.
+
+For every i<n, (u_i,u_(i+1)) in Q_I, so
+C_i ->_J C_(i+1).
+
+By definition of quotient exit labels,
+Out_bar_b(C_n) holds.
+
+Thus (B) follows.
+
+(B) => (A):
+
+Suppose C_0 ->_J ... ->_J C_n is a quotient path with the stated entry and exit labels.
+
+Because In_bar_a(C_0) is well-defined, choose any u_0 in C_0. Then In_a(u_0) holds.
+
+For each quotient edge C_i ->_J C_(i+1), the bisimulation successor-matching condition guarantees that every representative of C_i has at least one Q_I-successor in C_(i+1).
+
+Starting from the selected u_0, choose recursively u_(i+1) in C_(i+1) such that
+(u_i,u_(i+1)) in Q_I.
+
+After finitely many steps, obtain u_n in C_n.
+
+Because Out_bar_b(C_n) is well-defined and true, Out_b(u_n) holds.
+
+Therefore u_0,...,u_n is an original internal Q-path from a to b.
+
+For n=0, the entry and exit labels hold on the same quotient class and hence on the selected representative. The same conclusion follows.
+
+QED.
+
+CLASSIFICATION:
+Theorem 62.1 is PROVED UNDER THE EXPLICIT ABSTRACT DEFINITIONS ABOVE.
+
+It establishes exact preservation of existential boundary reachability by the bisimulation-refined quotient.
+
+==================================================
+6. WHY THIS IS A GENUINE REFINEMENT, NOT A RE-LABELING OF Q
+==================================================
+
+The quotient does not store the original identities of all representatives or the original edge relation as a table.
+
+It stores behavioral classes and transitions between those classes.
+
+If two or more representatives in one pi-fiber have identical boundary labels and matching successor behavior modulo the same equivalence, they are merged.
+
+Thus the quotient can be strictly smaller than I.
+
+However, no guaranteed compression factor is established.
+
+In the worst case, every representative may be behaviorally distinct. Then approximately is the identity relation and J has the same cardinality as I.
+
+The quotient is therefore a potentially compressive representation, not a guaranteed reduction.
+
+It is not merely the original Q written with different symbols when nontrivial behavioral classes exist. Nevertheless, its construction is derived from Q and cannot be claimed to be independent of the original representative-level structure.
+
+==================================================
+7. FINITE CONSTRUCTION AND COMPUTABILITY
+==================================================
+
+For finite I, the greatest bisimulation equivalence can be computed by partition refinement.
+
+Initial partition:
+
+Two representatives may remain in the same initial block only if they have:
+
+- the same pi value;
+- the same In_a label for every a in A;
+- the same Out_b label for every b in A.
+
+Refinement:
+
+Split any block whenever two of its representatives have different successor-existence profiles into the current blocks.
+
+For a current block C and representative u, the relevant profile records, for every block D, whether there exists v in D with (u,v) in Q_I.
+
+Continue until no block splits.
+
+At termination, representatives in the same block have matching entry labels, exit labels, pi labels, and successor-existence profiles into every quotient block. The resulting equivalence is the greatest admissible bisimulation equivalence.
+
+For finite I, refinement terminates after finitely many strict splits. A concrete complexity bound depends on the selected partition-refinement implementation and data structures; no particular asymptotic bound is asserted here.
+
+For infinite I, the greatest bisimulation equivalence is well-defined set-theoretically under the stated relation semantics, but effective computation, decidability, and finite representation are not guaranteed.
+
+The construction therefore gives an effective procedure only under additional effective presentation assumptions, and in particular for finite explicitly represented systems.
+
+==================================================
+8. COUNTERMODEL — FACTOR DATA AND DEGREE PROFILES ARE INSUFFICIENT
+==================================================
+
+Let:
+
+A={a,b}
+I={u0,u1,v0,v1}
+Z={s,t}
+
+pi(u0)=pi(u1)=s
+pi(v0)=pi(v1)=t.
+
+GOOD system:
+
+Q_GOOD={
+(a,u0),
+(u0,v0),
+(u1,v1),
+(v0,b)
+}.
+
+BAD system:
+
+Q_BAD={
+(a,u0),
+(u0,v1),
+(u1,v0),
+(v0,b)
+}.
+
+In both systems:
+
+E_a={s};
+T_b={t};
+the only factor transition is s ->_Z t.
+
+The per-representative boundary labels are also identical:
+
+In_a(u0)=TRUE;
+In_a(u1)=FALSE;
+In_a(v0)=FALSE;
+In_a(v1)=FALSE.
+
+Out_b(v0)=TRUE;
+Out_b(v1)=FALSE;
+Out_b(u0)=FALSE;
+Out_b(u1)=FALSE.
+
+The internal degree profile is identical in both systems:
+
+u0: internal outdegree 1;
+u1: internal outdegree 1;
+v0: internal indegree 1;
+v1: internal indegree 1.
+
+All other internal indegrees/outdegrees are zero.
+
+Yet the reachability outcomes differ.
+
+GOOD:
+
+a -> u0 -> v0 -> b.
+
+Therefore REACH_GOOD(a,b)=TRUE.
+
+BAD:
+
+The only internal successor of the entry representative u0 is v1.
+The only representative with an exit to b is v0.
+There is no internal edge from u0 to v0.
+
+The edge u1 -> v0 does not help because u1 is not reachable from a.
+
+Therefore REACH_BAD(a,b)=FALSE.
+
+The two systems have identical:
+
+- coarse factor data D_F;
+- entry and exit labels on each named representative;
+- per-representative internal degree profiles.
+
+The difference lies in the compatibility pairing of source representatives with target representatives.
+
+The bisimulation quotient distinguishes the two systems because it preserves successor behavior into behavioral classes, not merely the number of successors.
+
+CONCLUSION:
+Even factor data augmented by local degree counts and boundary labels are insufficient in general. Compatibility of successor witnesses must be represented.
+
+This countermodel does not show that the full relation Q is the only possible representation. It refutes only the stated weaker summaries.
+
+==================================================
+9. RELATION TO AUDITS 57–61
+==================================================
+
+AUDIT 57:
+Global Q2+Q3 are sufficient for exactness in the stated abstraction; Q1 is not necessary.
+
+AUDIT 58:
+The Q2/Q3 requirements can be restricted to factor classes reachable from entry classes.
+
+AUDIT 59:
+Target-specific reachable-representative lifting and exit consistency give sufficient conditions for a fixed target.
+
+AUDIT 60:
+Exact existential reachability is equivalent to the existence of at least one liftable factor path. This is an exact characterization but retains representative-level relational information.
+
+AUDIT 61:
+The coarse factor graph, entry classes and exit classes alone do not determine original reachability.
+
+AUDIT 62:
+A refined quotient by fiber-respecting strong bisimilarity preserves the behavioral distinctions needed for exact existential reachability, while permitting representatives with indistinguishable future and boundary behavior to be merged.
+
+Important distinction:
+
+AUDIT 58 attempts to make each original pi-fiber behaviorally uniform.
+
+AUDIT 62 does not require that. It allows one pi-fiber to split into several behavioral classes. Each resulting class is uniform with respect to the quotient transition behavior and boundary labels.
+
+Thus AUDIT 62 is not a proof that Q2-R/Q3-R hold on the original pi-fibers. It constructs a finer quotient in which the required successor consistency is built into the equivalence classes.
+
+==================================================
+10. NECESSITY, SUFFICIENCY, MINIMALITY
+==================================================
+
+SUFFICIENCY:
+
+Established by Theorem 62.1. The bisimulation-refined quotient preserves existential entry-to-exit reachability for every boundary pair.
+
+COARSENESS WITHIN THE BISIMULATION CLASS:
+
+The greatest admissible bisimilarity is the coarsest equivalence quotient that:
+
+- refines pi;
+- preserves all boundary-entry labels;
+- preserves all boundary-exit labels;
+- satisfies strong successor matching.
+
+This is a maximal-compression statement only within the specified class of bisimulation-respecting quotients.
+
+GLOBAL MINIMALITY:
+
+NOT ESTABLISHED.
+
+It is not proved that every reachability-preserving interface must preserve bisimulation classes, nor that no quotient coarser than this one can preserve only the existential boundary reachability relation.
+
+A coarser interface may preserve a particular finite set of boundary queries while losing other transition behavior. Other algebraic or automata-theoretic summaries may also preserve the same reachability relation.
+
+NECESSITY OF STRONG BISIMULATION:
+
+NOT ESTABLISHED as a necessary condition for existential reachability preservation.
+
+Strong bisimulation is a sufficient behavioral congruence, not yet a proven weakest condition for the target property.
+
+NECESSITY OF RETAINING pi:
+
+This audit imposes pi-refinement as a design constraint so that the new interface remains a refinement of the existing factorization. It does not prove that every possible reachability-preserving abstraction must retain pi.
+
+==================================================
+11. CIRCULARITY AND INFORMATION AUDIT
+==================================================
+
+The construction does not define equivalence by saying that two representatives have the same entry-to-exit reachability outcomes.
+
+Instead, equivalence is defined locally through:
+
+- equality of factor labels;
+- equality of boundary-entry incidence;
+- equality of boundary-exit incidence;
+- two-way matching of one-step internal successors modulo the equivalence.
+
+No target reachability conclusion appears as a premise.
+
+For finite systems, the partition refinement can be performed from the explicitly represented transition relation and labels without first solving each entry-to-exit query.
+
+This avoids the specific circularity identified in AUDIT 60, where a proposed condition could merely restate the desired reachability conclusion.
+
+However, the construction still uses representative-level Q as input. It is not a factor-only certificate and is not independent of the original graph.
+
+The information retained is the coarsest behavioral quotient under the stated bisimulation constraints, not a proven information-theoretic minimum for existential reachability.
+
+==================================================
+12. LIMITATIONS AND FAILURE MODES
+==================================================
+
+1. Worst-case no compression:
+   All representatives may be behaviorally distinct.
+
+2. Stronger than the target:
+   Bisimulation preserves branching behavior in both directions. Existential reachability alone may need less information.
+
+3. Infinite systems:
+   Existence of the greatest bisimulation does not imply effective computation.
+
+4. Model presentation:
+   Finite partition refinement requires an explicit finite representation of I, Q_I and boundary labels.
+
+5. Factor compatibility:
+   The quotient is a refinement of pi. No claim is made that the original coarse factor graph becomes exact without using the refined quotient states.
+
+6. Direct boundary edges:
+   They are not included in the internal-path theorem and must continue to be treated separately.
+
+7. OMEGA-ISOP realization:
+   No mapping from this abstract bisimulation quotient to D_CC has been supplied or proved.
+
+8. S3-C3 signature:
+   No conclusion is drawn about restoration of the frozen S3-C3 relational signature.
+
+==================================================
+13. EVIDENCE CLASSIFICATION
+==================================================
+
+ESTABLISHED:
+
+- Coarse factor data D_F alone do not determine original reachability in the general abstract class (AUDIT 61).
+- Local degree profiles, even when combined with the same factor data and boundary labels, remain insufficient in the explicit countermodel of AUDIT 62.
+- The bisimulation-refined quotient is a well-defined sufficient interface for exact existential entry-to-exit reachability under the definitions in this audit.
+- The quotient can strictly reduce the number of internal states when non-bisimilar representatives are not all distinct.
+- It may also fail to reduce the state count in the worst case.
+
+PROVED UNDER CONDITIONS:
+
+- Theorem 62.1 for arbitrary sets under the stated set-theoretic definitions of Q, pi and greatest bisimilarity.
+- Finite partition-refinement construction when I and the relevant transition/label data are explicitly finite.
+
+NOT ESTABLISHED:
+
+- Strong bisimulation is necessary for existential reachability preservation.
+- The quotient is globally minimal among all exact reachability interfaces.
+- A guaranteed compression ratio or computational speedup.
+- A factor-only certificate.
+- A D_CC realization.
+- A restored S3-C3 signature.
+- Any change to RB-2 status.
+
+==================================================
+14. GOVERNANCE
+==================================================
+
+Frozen Core: UNCHANGED.
+Volume II: UNCHANGED.
+Volume III: UNCHANGED.
+Volume IV: UNCHANGED.
+Volume V: UNCHANGED.
+Appendix G: UNCHANGED.
+Theorem Registry: UNCHANGED.
+RL / CE / CE-V: UNCHANGED.
+
+New axioms: NONE.
+Architecture changes: NONE.
+Canonical changes: NONE.
+Core theorem changes: NONE.
+
+RB-2: OPEN.
+D_CC: OPEN FORMALIZATION PROGRAM.
+S3-C3 SIGNATURE: UNRESOLVED.
+
+STATUS: RESEARCH RESULTS ONLY.
+
+==================================================
+15. NEXT MATHEMATICAL TEST
+==================================================
+
+The next audit should test whether strong bisimulation can be weakened while retaining exact existential boundary reachability.
+
+A controlled route is:
+
+1. Define a weaker one-way simulation or a target-restricted behavioral equivalence.
+2. Prove or refute preservation of entry-to-exit existence.
+3. Test whether the weaker quotient can merge representatives that strong bisimulation keeps separate.
+4. Construct a countermodel if the proposed weakening loses reachability.
+5. Separate a fixed boundary pair (a,b) from simultaneous preservation for all a,b.
+6. Determine whether a strictly coarser exact quotient exists in nontrivial finite examples.
+7. Do not claim global minimality without a proof over the full abstract class.
+
+No result from this audit authorizes a Frozen Core, Volume, Registry, RL, CE or CE-V modification.
+
+END OF AUDIT 62
