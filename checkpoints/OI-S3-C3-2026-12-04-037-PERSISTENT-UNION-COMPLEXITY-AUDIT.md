@@ -291,7 +291,7 @@ S(F_P) <= min(2M-1, f_P*(h+1)),
 
 получаваме и:
 
-V_C = O(1 + SUM_{P != P_*} min(N,f_P log N)).
+V_C = O(1 + SUM_{P != P_*} min(N,f_P log(N+1))).
 
 Константите и h+1 са погълнати в асимптотичната нотация.
 
@@ -343,7 +343,7 @@ Memoization не доказва, че P_total е малък. Силните пр
 2. За binary union броят на разширените calls е W(A,B)<=min(S(A),S(B)), а общият брой calls е O(1+min(S(A),S(B))).
 3. За sequential fold, започващ от predecessor root с максимален support size, общият брой посещения е O(1+SUM_{P != P_*} S(F_P)).
 4. S(F_P) <= min(2M-1,f_P*(h+1)).
-5. Новите local pairs могат да бъдат приложени с най-много O(t_C log N) структурни посещения преди interning accounting.
+5. Новите local pairs могат да бъдат приложени с най-много O(t_C log(N+1)) структурни посещения преди interning accounting.
 6. Има допустим frontier контрамодел с R_C=0 и V_C=Omega(N).
 7. Следователно output-new-node count сам по себе си не ограничава union traversal cost.
 8. Точната memoization по canonical node-pair IDs ограничава повторното разширяване на една и съща двойка в рамките на живота на кеша.
