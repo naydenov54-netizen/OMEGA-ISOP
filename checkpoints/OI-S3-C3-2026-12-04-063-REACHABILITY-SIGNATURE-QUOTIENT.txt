@@ -1,0 +1,398 @@
+OMEGA-ISOP
+S3-C3 / FACTORIZATION REACHABILITY RESEARCH
+AUDIT 63 — REACHABILITY-SIGNATURE QUOTIENT
+DATE: 2026-12-04
+STATUS: RESEARCH RESULTS ONLY
+BRANCH: main
+
+==================================================
+1. PURPOSE
+==================================================
+
+AUDIT 62 established that a fiber-respecting strong-bisimulation quotient preserves exact existential entry-to-exit reachability.
+
+AUDIT 63 tests a strictly weaker equivalence. Instead of preserving one-step successor behavior, it preserves only the set of boundary exits reachable from each internal representative.
+
+The central question is whether this weaker quotient still preserves the target property, and what is lost operationally by using it.
+
+The result is an exact reachability-summary quotient, not an independent factor-only certificate.
+
+No Frozen Core, Volume, Registry, RL, CE or CE-V change is proposed.
+
+==================================================
+2. BASE SETUP
+==================================================
+
+Let:
+
+A be a set of boundary vertices;
+I be a set of internal vertices;
+Q be a binary relation on A UNION I;
+Q_I be the restriction of Q to I x I;
+Z be a set of factor states;
+pi: I -> Z be a surjection.
+
+For a in A and u in I:
+
+In_a(u) IFF (a,u) in Q.
+
+For u in I and b in A, define the reachable-exit set:
+
+X(u) = { b in A | there exist n>=0 and u_0,...,u_n in I such that
+         u_0=u,
+         (u_i,u_(i+1)) in Q_I for every i<n,
+         and (u_n,b) in Q }.
+
+The case n=0 is allowed. Thus a direct internal-to-boundary exit from u is included.
+
+The definition of X(u) uses finite paths only.
+
+==================================================
+3. WEAKER EQUIVALENCE
+==================================================
+
+Define u ≡_X v iff all three conditions hold:
+
+(1) pi(u)=pi(v);
+
+(2) for every a in A:
+    In_a(u) IFF In_a(v);
+
+(3) X(u)=X(v).
+
+This is an equivalence relation because it is equality of the combined signatures:
+
+Sig_X(u) = (pi(u), InProfile(u), X(u)).
+
+It is fiber-respecting: equivalent representatives have the same pi value.
+
+Unlike AUDIT 62 bisimilarity, ≡_X does not require:
+
+- equality of immediate exit labels;
+- matching of one-step successors;
+- matching of successor classes;
+- any reverse or forward transition condition.
+
+It preserves only the complete set of boundary exits reachable from each representative, together with the factor label and entry profile.
+
+==================================================
+4. QUOTIENT AND EXACTNESS THEOREM
+==================================================
+
+Let J_X = I / ≡_X.
+
+For a class C in J_X, define:
+
+pi_X(C)=pi(u), for any u in C.
+
+In_X,a(C) is true iff In_a(u) is true for any u in C.
+
+X_X(C)=X(u), for any u in C.
+
+These definitions are well-defined by ≡_X.
+
+Optionally define an existential quotient transition:
+
+C ->_X D
+IFF
+there exist u in C and v in D such that (u,v) in Q_I.
+
+This quotient transition is not required for the exactness test below. It is included to compare the construction with the transition quotients in AUDITS 58–62.
+
+THEOREM 63.1 — EXACT BOUNDARY REACHABILITY FROM REACHABILITY SIGNATURES
+
+For every a,b in A, the following are equivalent:
+
+(A) There exists an original finite internal Q-path from a to b.
+
+(B) There exists a class C in J_X such that:
+
+    In_X,a(C) is true;
+    b belongs to X_X(C).
+
+PROOF
+
+(A) => (B):
+
+Suppose there is an original path
+a,u_0,...,u_n,b.
+
+Then In_a(u_0) holds and b belongs to X(u_0), by the definition of X.
+
+Let C=[u_0]_X.
+
+By definition, In_X,a(C) is true and b belongs to X_X(C).
+
+Therefore (B) holds.
+
+(B) => (A):
+
+Suppose there is a class C with In_X,a(C) true and b in X_X(C).
+
+Choose any u in C.
+
+Because the entry profile is constant on C, In_a(u) holds.
+
+Because X is constant on C, b belongs to X(u).
+
+By the definition of X(u), there exists a finite internal path from u to some internal vertex with an exit to b.
+
+Prepending the boundary edge (a,u) gives an original finite internal Q-path from a to b.
+
+Therefore (A) holds.
+
+QED.
+
+CLASSIFICATION:
+Theorem 63.1 is PROVED UNDER THE EXPLICIT DEFINITIONS ABOVE.
+
+The proof is direct. It does not rely on AUDIT 62 bisimulation or on quotient-path lifting.
+
+==================================================
+5. STRICTLY COARSER THAN THE AUDIT 62 BISIMULATION
+==================================================
+
+Consider:
+
+A={a,b}
+I={u,v,w,x,y}
+Z={z}
+
+pi(u)=pi(v)=pi(w)=pi(x)=pi(y)=z.
+
+Let:
+
+Q={
+(a,u),
+(a,v),
+(u,w),
+(v,x),
+(x,y),
+(w,b),
+(y,b)
+}.
+
+The reachable-exit sets are:
+
+X(u)={b};
+X(v)={b};
+X(w)={b};
+X(x)={b};
+X(y)={b}.
+
+The entry profiles are:
+
+In_a(u)=TRUE;
+In_a(v)=TRUE;
+In_a(w)=FALSE;
+In_a(x)=FALSE;
+In_a(y)=FALSE.
+
+Therefore:
+
+u ≡_X v.
+
+Also:
+
+w ≡_X x ≡_X y.
+
+But w and x are not strong-bisimilar under the AUDIT 62 observable labels:
+
+Out_b(w)=TRUE;
+Out_b(x)=FALSE.
+
+Thus they differ in immediate exit labels, so AUDIT 62 bisimulation must keep them separate.
+
+Likewise, x and y differ in immediate successor behavior and immediate exit labels.
+
+Therefore ≡_X is strictly coarser than the AUDIT 62 bisimulation equivalence on this finite example.
+
+The quotient merges states with different local transition and exit structure because they have the same total set of boundary exits reachable in the future.
+
+This is a genuine strict coarsening, not merely a different notation for the AUDIT 62 quotient.
+
+==================================================
+6. WHAT THE WEAKER QUOTIENT DOES NOT PRESERVE
+==================================================
+
+The quotient J_X does not preserve:
+
+- one-step transition behavior;
+- exact internal path structure;
+- path length;
+- number of paths;
+- immediate exit incidence;
+- a representative-by-representative lifting of quotient paths.
+
+It preserves only the data needed by Theorem 63.1:
+
+- factor label pi;
+- entry incidence profile;
+- total reachable boundary-exit set.
+
+Consequently, J_X is not a transition-system quotient in the strong-bisimulation sense.
+
+Even if the optional existential quotient transition ->_X is included, exactness in Theorem 63.1 does not depend on it.
+
+A quotient path under ->_X is therefore not the certificate used by this theorem. The exact test uses the precomputed exit signature X_X(C).
+
+==================================================
+7. CIRCULARITY AND COMPUTATIONAL COST
+==================================================
+
+The definition of X(u) is not syntactically circular: it is defined directly from finite Q_I paths and boundary exits, without assuming the desired boundary-pair conclusion.
+
+However, computing X(u) for every u generally requires solving internal reachability to boundary exits.
+
+For a finite explicitly represented graph, the sets X(u) can be computed by reverse graph traversal from each boundary exit, or by an appropriate multi-target reachability procedure.
+
+After these sets are computed, constructing ≡_X and answering all entry-to-exit queries from the quotient signatures is straightforward.
+
+But the expensive or difficult reachability information has already been computed.
+
+Therefore:
+
+- The quotient is an exact compressed summary of the reachability result.
+- It is not a factor-only certificate.
+- It does not by itself provide a cheaper method for establishing the original reachability relation.
+- It cannot be used to claim that the original factorization has become exact without additional representative-level analysis.
+
+This is the principal operational limitation.
+
+The construction avoids the logical circularity of assuming the target pair (a,b) is reachable. It does not avoid the computational task of determining the sets X(u).
+
+==================================================
+8. RELATION TO AUDIT 62
+==================================================
+
+AUDIT 62:
+
+The equivalence preserves:
+- pi labels;
+- entry labels;
+- immediate exit labels;
+- successor behavior modulo equivalence.
+
+It is a structural congruence suitable for a transition quotient and finite partition refinement.
+
+AUDIT 63:
+
+The equivalence preserves:
+- pi labels;
+- entry labels;
+- complete future boundary-exit reachability sets.
+
+It may merge representatives with different immediate exits and different successor structure.
+
+The trade-off:
+
+AUDIT 62 retains more transition structure and supports quotient-path lifting.
+
+AUDIT 63 retains less structure and gives a direct exact boundary-reachability summary.
+
+AUDIT 63 is strictly coarser on the explicit finite example in Section 5.
+
+Neither result proves global minimality among all possible reachability-preserving interfaces.
+
+==================================================
+9. NECESSITY, SUFFICIENCY AND MINIMALITY
+==================================================
+
+SUFFICIENCY:
+
+Established by Theorem 63.1.
+
+The quotient signatures preserve exact existential entry-to-exit reachability for all boundary pairs.
+
+STRICT COARSENING:
+
+Established by the finite example in Section 5.
+
+The reachability-signature equivalence can merge representatives that AUDIT 62 bisimulation separates.
+
+NECESSITY:
+
+Not established that every exact reachability interface must retain the complete set X(u).
+
+Not established that preserving pi and entry profiles is necessary for every possible representation. These are retained as design constraints to remain compatible with the existing factorization.
+
+GLOBAL MINIMALITY:
+
+Not established.
+
+The equivalence is the coarsest equality-of-signatures quotient for the chosen signature Sig_X. This is tautological at the level of that signature, not a proof of minimum information among all possible encodings.
+
+A different interface might encode the boundary-pair relation more compactly, or might preserve only the finite query set actually required.
+
+No information-theoretic lower bound is claimed.
+
+==================================================
+10. EVIDENCE CLASSIFICATION
+==================================================
+
+ESTABLISHED:
+
+- The relation ≡_X is an equivalence relation.
+- The quotient signatures are well-defined.
+- Theorem 63.1 preserves exact existential entry-to-exit reachability.
+- The quotient can be strictly coarser than AUDIT 62 bisimulation.
+- The quotient does not preserve local transition structure or path witnesses.
+- Computing X(u) generally requires representative-level reachability analysis.
+
+PROVED UNDER CONDITIONS:
+
+- Theorem 63.1 under the stated abstract definitions.
+- Finite computation of X(u) when the graph and boundary sets are finite and explicitly represented.
+
+NOT ESTABLISHED:
+
+- Global minimality of the reachability-signature quotient.
+- Necessity of X(u) as the unique or weakest possible summary.
+- An independent factor-only certificate.
+- A guaranteed computational speedup.
+- D_CC realization.
+- Restoration of the S3-C3 signature.
+
+==================================================
+11. GOVERNANCE
+==================================================
+
+Frozen Core: UNCHANGED.
+Volume II: UNCHANGED.
+Volume III: UNCHANGED.
+Volume IV: UNCHANGED.
+Volume V: UNCHANGED.
+Appendix G: UNCHANGED.
+Theorem Registry: UNCHANGED.
+RL / CE / CE-V: UNCHANGED.
+
+New axioms: NONE.
+Architecture changes: NONE.
+Canonical changes: NONE.
+Core theorem changes: NONE.
+
+RB-2: OPEN.
+D_CC: OPEN FORMALIZATION PROGRAM.
+S3-C3 SIGNATURE: UNRESOLVED.
+
+STATUS: RESEARCH RESULTS ONLY.
+
+==================================================
+12. NEXT MATHEMATICAL TEST
+==================================================
+
+AUDIT 64 should investigate whether the reachability-signature summary can be reduced further without precomputing all X(u).
+
+Possible controlled directions:
+
+1. Preserve only boundary-pair reachability bits rather than a full exit set for every representative.
+2. Determine whether the exact relation on A x A is a sufficient and minimal output object for the stated query family.
+3. Separate a query-specific summary from a reusable all-boundary summary.
+4. Test whether any compositional summary can be computed from factor data plus strictly less than the full representative-level reachability solution.
+5. Seek lower bounds or indistinguishable-system countermodels before claiming minimality.
+
+Do not infer that the reachability-signature quotient solves the original factor-only problem. It summarizes the result after representative-level reachability information has been obtained.
+
+No result from this audit authorizes a Frozen Core, Volume, Registry, RL, CE or CE-V modification.
+
+END OF AUDIT 63
