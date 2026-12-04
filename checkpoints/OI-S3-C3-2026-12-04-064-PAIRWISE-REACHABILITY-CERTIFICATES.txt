@@ -1,0 +1,394 @@
+OMEGA-ISOP
+S3-C3 / FACTORIZATION REACHABILITY RESEARCH
+AUDIT 64 — PAIR-SPECIFIC PRIMAL-DUAL REACHABILITY CERTIFICATES
+DATE: 2026-12-04
+STATUS: RESEARCH RESULTS ONLY
+BRANCH: main
+
+==================================================
+1. PURPOSE
+==================================================
+
+AUDIT 63 defined a reachability-signature quotient using X(u), the complete set of boundary exits reachable from each internal representative. That quotient is exact, but computing every X(u) generally requires representative-level reachability analysis.
+
+AUDIT 64 tests a different representation of the answer for one fixed boundary pair (a,b).
+
+The candidate is a pair-specific certificate system:
+
+POSITIVE CERTIFICATE:
+A finite original internal path from a to b.
+
+NEGATIVE CERTIFICATE:
+A forward-closed subset S of internal vertices that contains every internal entry representative from a and contains no internal representative with an exit to b.
+
+The central result is an exact equivalence: exactly one of these certificate types exists according to the truth value of internal entry-to-exit reachability. This avoids constructing all sets X(u), but it does not establish a factor-only test or a guaranteed computational speedup.
+
+No Frozen Core, Volume, Registry, RL, CE or CE-V change is proposed.
+
+==================================================
+2. BASE SETUP AND SCOPE
+==================================================
+
+Let A be a set of boundary vertices.
+Let I be a set of internal vertices, disjoint from A.
+Let Q be a binary relation on A UNION I.
+Let Q_I = Q INTERSECT (I x I).
+
+For a,b in A define:
+
+E_a = {u in I | (a,u) in Q}.
+
+F_b = {u in I | (u,b) in Q}.
+
+The internal entry-to-exit reachability predicate is:
+
+Reach_I(a,b) = TRUE
+
+IFF there exist n>=0 and u_0,...,u_n in I such that:
+
+u_0 in E_a;
+(u_i,u_(i+1)) in Q_I for every i<n;
+u_n in F_b.
+
+The case n=0 is allowed.
+
+A direct boundary edge (a,b) in Q is deliberately excluded from Reach_I(a,b). If the application counts direct boundary edges as reachability, define:
+
+Reach_total(a,b) = TRUE
+IFF (a,b) in Q OR Reach_I(a,b)=TRUE.
+
+The direct-edge test is independent and must be checked separately. This audit concerns the internal-path component only.
+
+No finiteness assumption is needed for the set-theoretic equivalence in Section 4. Effective finite verification is treated separately.
+
+==================================================
+3. POSITIVE CERTIFICATE
+==================================================
+
+A positive certificate for Reach_I(a,b) is a finite sequence:
+
+P=(u_0,...,u_n), with n>=0 and every u_i in I,
+
+satisfying:
+
+(P1) u_0 in E_a;
+(P2) (u_i,u_(i+1)) in Q_I for every i<n;
+(P3) u_n in F_b.
+
+Verification requires checking only the listed entry, internal edges and exit.
+
+THEOREM 64.1 — POSITIVE SOUNDNESS AND COMPLETENESS
+
+Reach_I(a,b)=TRUE IFF a positive certificate exists.
+
+PROOF
+
+If a positive certificate exists, P1, P2 and P3 are exactly an internal path from a to b. Thus Reach_I(a,b)=TRUE.
+
+Conversely, if Reach_I(a,b)=TRUE, its definition supplies a finite sequence satisfying P1, P2 and P3. That sequence is a positive certificate.
+
+QED.
+
+==================================================
+4. NEGATIVE CERTIFICATE
+==================================================
+
+A negative certificate for Reach_I(a,b) is a subset S of I satisfying all three conditions:
+
+(N1) ENTRY CONTAINMENT:
+E_a is a subset of S.
+
+(N2) FORWARD CLOSURE:
+For all u in S and all v in I:
+if (u,v) in Q_I, then v is in S.
+
+(N3) EXIT SEPARATION:
+S INTERSECT F_b is empty.
+
+Interpretation:
+
+- Every possible first internal vertex after a is inside S.
+- No internal transition can leave S.
+- No vertex in S has an exit edge to b.
+
+Thus an internal path starting from a cannot reach an exit representative for b.
+
+THEOREM 64.2 — NEGATIVE SOUNDNESS AND COMPLETENESS
+
+Reach_I(a,b)=FALSE IFF a negative certificate S exists.
+
+PROOF: NEGATIVE CERTIFICATE IMPLIES NO PATH
+
+Assume S satisfies N1, N2 and N3.
+
+Suppose, for contradiction, that an internal path exists:
+
+u_0,...,u_n.
+
+By the path definition, u_0 is in E_a. By N1, u_0 is in S.
+
+Assume u_i is in S for some i<n.
+Since (u_i,u_(i+1)) is in Q_I, N2 gives u_(i+1) in S.
+
+By induction, every vertex on the path, including u_n, belongs to S.
+
+But u_n is in F_b, while N3 says S INTERSECT F_b is empty.
+
+Contradiction.
+
+Therefore no internal path exists.
+
+PROOF: NO PATH IMPLIES A NEGATIVE CERTIFICATE
+
+Assume Reach_I(a,b)=FALSE.
+
+Define R_a as the set of all internal vertices reachable by a finite internal path from some vertex in E_a, including paths of length zero:
+
+R_a = {v in I | there exist u in E_a and a finite Q_I-path from u to v}.
+
+If E_a is empty, R_a is empty.
+
+We verify the three conditions.
+
+N1:
+Every u in E_a is reachable from itself by a zero-edge path. Hence E_a is a subset of R_a.
+
+N2:
+If u is in R_a and (u,v) is in Q_I, append this edge to the finite path witnessing u in R_a. Then v is in R_a.
+
+N3:
+If some u were in R_a INTERSECT F_b, a finite path from E_a to u followed by the exit edge (u,b) would establish Reach_I(a,b)=TRUE. This contradicts the assumption.
+
+Therefore R_a satisfies N1, N2 and N3. It is a negative certificate.
+
+QED.
+
+CLASSIFICATION:
+Theorem 64.2 is PROVED under the stated definitions, including for infinite I when arbitrary subsets S are admitted.
+
+==================================================
+5. WHY ALL THREE NEGATIVE CONDITIONS MATTER
+==================================================
+
+The three conditions are jointly sound. Dropping any one permits a false negative certificate.
+
+5.1 DROPPING ENTRY CONTAINMENT
+
+Let:
+
+A={a,b}
+I={u,v}
+Q={(a,u),(a,v),(u,b)}.
+
+There is a path a-u-b.
+
+If N1 is dropped, S={v} is forward-closed and disjoint from F_b, but it does not contain the actual entry representative u. It would falsely certify non-reachability.
+
+5.2 DROPPING FORWARD CLOSURE
+
+Let:
+
+A={a,b}
+I={u,v}
+Q={(a,u),(u,v),(v,b)}.
+
+There is a path a-u-v-b.
+
+If N2 is dropped, S={u} contains E_a and is disjoint from F_b, but the path leaves S through u->v. It would falsely certify non-reachability.
+
+5.3 DROPPING EXIT SEPARATION
+
+Let:
+
+A={a,b}
+I={u}
+Q={(a,u),(u,b)}.
+
+There is a path a-u-b.
+
+If N3 is dropped, S={u} contains E_a and is forward-closed, but it also contains an exit representative. It would falsely certify non-reachability.
+
+Therefore none of N1, N2 or N3 can simply be omitted from this certificate schema while retaining universal soundness.
+
+This does not prove that every alternative negative-certificate format must encode these conditions in exactly this form.
+
+==================================================
+6. RELATION TO AUDIT 63: LESS INFORMATION THAN ALL X(u)
+==================================================
+
+AUDIT 63 stores, for every internal representative u, the set:
+
+X(u) = {b in A | u can reach an internal representative with an exit to b}.
+
+AUDIT 64 instead treats one fixed pair (a,b).
+
+For that pair, it needs either:
+
+- one finite path P; or
+- one forward-closed separator S.
+
+Neither certificate requires constructing X(u) for every u in I.
+
+The negative certificate is not required to equal the full reachable set R_a. Any S satisfying N1-N3 is valid. In some systems, such an S may be a strict subset of R_a.
+
+The positive certificate may be much smaller than a global reachability summary when a short path exists.
+
+However, no uniform size bound is established:
+
+- a positive path may be long;
+- every valid negative separator may be large;
+- a compact description of S may require additional structure;
+- for many boundary pairs, certificates may collectively be larger than a reusable global summary.
+
+Therefore the result establishes a different certificate format, not a universal compression theorem.
+
+==================================================
+7. VERIFICATION COST VERSUS CERTIFICATE CONSTRUCTION
+==================================================
+
+For a finite explicitly represented graph:
+
+POSITIVE VERIFICATION:
+Check the entry edge, each listed internal edge and the exit edge. The work is proportional to the certificate path length, assuming adjacency membership checks are available.
+
+NEGATIVE VERIFICATION:
+Check E_a subset S; inspect every internal edge leaving vertices in S to verify forward closure; and check S INTERSECT F_b is empty. With explicit adjacency lists, this can be done by scanning the relevant vertices and outgoing edges.
+
+But verification and construction are different tasks.
+
+A positive path can be found by a graph-search procedure that stops when b's exit set is reached.
+
+A canonical negative certificate is R_a, the complete set of vertices internally reachable from E_a. Constructing R_a is itself a reachability computation from the source entry set. A different separator S might be smaller, but finding one is not guaranteed to be cheaper.
+
+Thus AUDIT 64 does not establish a lower computational complexity than computing X(u), nor does it establish that a negative certificate can always be found without solving an equivalent reachability problem.
+
+For infinite graphs, Theorem 64.2 remains set-theoretically valid. But R_a or another valid S may be infinite and may have no finite effective representation. No general finite verification algorithm for arbitrary infinite systems is claimed.
+
+==================================================
+8. FACTOR-ONLY LIMITATION REMAINS
+==================================================
+
+AUDIT 61 established that the factor data:
+
+D_F=(Z, ->_Z, E_a, T_b)
+
+do not determine original entry-to-exit reachability over the full abstract class.
+
+AUDIT 64 does not contradict that result.
+
+Both certificate types use representative-level information from Q:
+
+- a positive path lists actual internal representatives and actual Q-edges;
+- a negative separator is checked against actual entry representatives, internal Q-edges and actual exit representatives.
+
+Therefore these are certificates over the original relational system, not certificates derived from D_F alone.
+
+The AUDIT 61 GOOD/BAD countermodel remains valid. Identical factor data can correspond to different original reachability outcomes. A factor-only procedure cannot know which certificate outcome applies unless additional information distinguishes the systems.
+
+The new result is narrower and constructive: once the original representative-level relation is available, a single pair's answer can be certified by a path or a closed separator without first constructing every X(u).
+
+==================================================
+9. QUERY-SPECIFIC AND MULTI-QUERY USE
+==================================================
+
+For one fixed pair (a,b), the certificate is query-specific.
+
+For a fixed source a and several target vertices b, the reachable set R_a is a reusable negative-separation basis:
+
+- if b has no exit representative in R_a, then no internal path from a to b exists;
+- if b has an exit representative in R_a, then a path exists.
+
+This is equivalent to computing source reachability once and testing multiple exit sets.
+
+For many sources and targets, one may choose between:
+
+- pair-specific paths and separators;
+- source-specific reachable sets;
+- the AUDIT 63 all-representative exit signatures;
+- another representation not yet established.
+
+No universal best representation follows without a specified query workload, graph representation, memory model and verification-cost model.
+
+The phrase "minimum sufficient information" is therefore underdetermined until those operational costs and query requirements are fixed.
+
+==================================================
+10. EVIDENCE CLASSIFICATION
+==================================================
+
+ESTABLISHED:
+
+1. A finite internal path is a sound and complete positive certificate for Reach_I(a,b).
+2. A forward-closed separator S satisfying N1-N3 is a sound and complete negative certificate.
+3. The negative certificate exists whenever no internal path exists; R_a is one canonical construction.
+4. The pair-specific certificate system does not require precomputing all X(u).
+5. The negative-certificate conditions N1, N2 and N3 are each necessary for soundness of this exact certificate schema, as shown by separate finite countermodels.
+6. The certificates use representative-level Q information and are not factor-only certificates.
+7. No universal certificate-size or computational-speed advantage is established.
+
+PROVED UNDER CONDITIONS:
+
+Theorems 64.1 and 64.2 under the abstract definitions in Sections 2–4.
+Finite verification statements under explicit finite graph representation.
+
+NOT ESTABLISHED:
+
+1. A guaranteed reduction in computation or storage relative to AUDIT 63.
+2. A compact negative separator for every finite graph under any fixed encoding.
+3. A finite effective certificate for arbitrary infinite systems.
+4. A universal factor-only reachability test.
+5. A globally minimal interface representation.
+6. D_CC realization.
+7. Restoration of the S3-C3 signature.
+
+==================================================
+11. GOVERNANCE
+==================================================
+
+Frozen Core: UNCHANGED.
+Volume II: UNCHANGED.
+Volume III: UNCHANGED.
+Volume IV: UNCHANGED.
+Volume V: UNCHANGED.
+Appendix G: UNCHANGED.
+Theorem Registry: UNCHANGED.
+RL / CE / CE-V: UNCHANGED.
+
+New axioms: NONE.
+Architecture changes: NONE.
+Canonical changes: NONE.
+Core theorem changes: NONE.
+
+RB-2: OPEN.
+D_CC: OPEN FORMALIZATION PROGRAM.
+S3-C3 SIGNATURE: UNRESOLVED.
+
+STATUS: RESEARCH RESULTS ONLY.
+
+==================================================
+12. NEXT MATHEMATICAL TEST
+==================================================
+
+AUDIT 65 should specify an operational cost model and compare four representations on finite explicit graphs:
+
+1. AUDIT 62 bisimulation quotient.
+2. AUDIT 63 all-representative reachable-exit signatures.
+3. AUDIT 64 pair-specific path/separator certificates.
+4. Source-specific reachable sets R_a.
+
+The comparison must separate:
+
+- preprocessing cost;
+- per-query cost;
+- certificate size;
+- verification cost;
+- memory use;
+- number and distribution of boundary queries;
+- worst-case versus instance-specific behavior.
+
+At least one family should demonstrate a genuine advantage for a pair-specific certificate, and at least one counterexample should show why no universal advantage follows.
+
+Do not infer a complexity improvement from the existence theorem alone.
+Do not convert the certificate scheme into a canonical OMEGA-ISOP component without separate authorization and formal review.
+Do not change Frozen Core, Volumes, Registry, RL, CE or CE-V.
+
+END OF AUDIT 64
