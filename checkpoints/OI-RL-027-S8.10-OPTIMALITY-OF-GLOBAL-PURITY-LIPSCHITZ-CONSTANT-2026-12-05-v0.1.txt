@@ -1,0 +1,234 @@
+OMEGA-ISOP
+RL-027 S8.10
+ОПТИМАЛНОСТ НА ГЛОБАЛНАТА TRACE-DISTANCE ОЦЕНКА ЗА SUBSYSTEM PURITY
+
+DOCUMENT_ID: OI-RL-027-S8.10-OPTIMALITY-OF-GLOBAL-PURITY-LIPSCHITZ-CONSTANT
+VERSION: 0.1
+DATE: 2026-12-05
+WORKSTREAM: RL-027
+PARENT: OI-RL-027-S8.1-FORMAL-SETUP-AND-TRACE-DISTANCE-BOUND
+STATUS: RESEARCH CHECKPOINT
+EVIDENCE_CLASS: ANALYTICALLY PROVED
+BRANCH: main
+
+==================================================
+1. ТОЧНА ЦЕЛ
+==================================================
+
+S8.1 доказва за крайномерни бипартитни density operators:
+
+|Q_A(rho_AB)-Q_A(rho'_AB)| <= 2 D(rho_AB,rho'_AB),
+
+където:
+Q_A(rho_AB)=Tr(rho_A^2);
+rho_A=Tr_B(rho_AB);
+D(rho,sigma)=(1/2)||rho-sigma||_1.
+
+S8.1 оставя отворен въпроса дали константата 2 е оптимална.
+
+ЦЕЛ:
+Да се намери най-малката универсална константа C за неравенството
+
+|Q_A(rho_AB)-Q_A(rho'_AB)| <= C D(rho_AB,rho'_AB)
+
+в класа на всички крайномерни бипартитни density operators с d_A>=2.
+
+==================================================
+2. ТЕОРЕМА
+==================================================
+
+ТЕОРЕМА S8.10:
+
+За всяка фиксирана размерност d_A>=2 и всяка d_B>=1 най-малката универсална константа в горното неравенство е точно:
+
+C*=2.
+
+Тоест:
+- C=2 е достатъчна константа по S8.1;
+- никоя константа C<2 не е достатъчна за целия клас.
+
+Специален случай:
+Ако d_A=1, тогава rho_A винаги е единственото едномерно състояние и Q_A=1. В този тривиален клас най-малката константа е C*=0.
+
+==================================================
+3. ДОКАЗАТЕЛСТВО ЗА ОСТРОТА
+==================================================
+
+Нека H_A съдържа две ортонормални състояния |0> и |1>.
+Нека tau_B е произволен density operator върху H_B.
+
+За 0<epsilon<1/2 дефинираме:
+
+rho_A = |0><0|
+
+sigma_A(epsilon)
+= (1-epsilon)|0><0|
+  + epsilon|1><1|.
+
+Поставяме:
+
+rho_AB = rho_A tensor tau_B
+
+sigma_AB(epsilon) = sigma_A(epsilon) tensor tau_B.
+
+Това са валидни бипартитни density operators.
+
+Техните A-маргинали са rho_A и sigma_A(epsilon), а B-маргиналите са еднакви и равни на tau_B.
+
+GLOBAL TRACE DISTANCE:
+
+rho_A-sigma_A(epsilon)
+има собствени стойности epsilon и -epsilon върху span{|0>,|1>}.
+
+Следователно:
+
+||rho_A-sigma_A(epsilon)||_1 = 2*epsilon.
+
+Понеже tau_B е положителен density operator с ||tau_B||_1=1:
+
+||(rho_A-sigma_A(epsilon)) tensor tau_B||_1
+= ||rho_A-sigma_A(epsilon)||_1 * ||tau_B||_1
+= 2*epsilon.
+
+Следователно:
+
+D(rho_AB,sigma_AB(epsilon)) = epsilon.
+
+PURITY DIFFERENCE:
+
+Q_A(rho_AB)=Tr(rho_A^2)=1.
+
+Q_A(sigma_AB(epsilon))
+= Tr(sigma_A(epsilon)^2)
+= (1-epsilon)^2 + epsilon^2.
+
+Тогава:
+
+|Q_A(rho_AB)-Q_A(sigma_AB(epsilon))|
+= 1 - (1-epsilon)^2 - epsilon^2
+= 2*epsilon*(1-epsilon).
+
+RATIO:
+
+|Delta Q_A| / D(rho_AB,sigma_AB(epsilon))
+= 2*epsilon*(1-epsilon)/epsilon
+= 2*(1-epsilon).
+
+При epsilon -> 0+:
+
+2*(1-epsilon) -> 2.
+
+Следователно супремумът на отношението върху класа на различните допустими двойки състояния е поне 2.
+
+От горната оценка в S8.1 супремумът е най-много 2.
+
+Значи:
+
+sup |Delta Q_A| / D = 2.
+
+Следователно никоя универсална константа C<2 не може да работи. Заедно с горната оценка от S8.1:
+
+C*=2.
+
+QED.
+
+==================================================
+4. ТОЧНОСТ НА ТВЪРДЕНИЕТО
+==================================================
+
+Константата 2 е оптимална като универсална Lipschitz константа.
+
+Остротата се достига като супремум при epsilon -> 0+, а не е необходимо да се достига от една фиксирана различна двойка състояния.
+
+Примерът е още по-силен в едно отношение:
+rho_B=sigma_B=tau_B точно за цялото семейство, докато глобалното състояние се изменя и Q_A се изменя с първи ред по epsilon.
+
+Това не противоречи на домейн-зависимите резултати за идентифицируемост. Тук е ограничено глобалното trace distance между двете състояния, а не само разликата между B-маргиналите.
+
+==================================================
+5. LOOP AUDIT
+==================================================
+
+L1 — EXACT TARGET:
+Най-малката универсална константа C в глобалната purity Lipschitz оценка.
+
+L2 — ASSUMPTIONS:
+Крайномерни Hilbert пространства.
+d_A>=2, d_B>=1.
+Density operators.
+Trace distance с фактор 1/2.
+
+L3 — DEPENDENCY CHAIN:
+S8.1 доказва горната граница C<=2.
+Изричната продуктова конструкция дава отношение 2*(1-epsilon).
+Границата epsilon -> 0+ дава C>=2.
+Следователно C=2.
+
+L4 — INDEPENDENT PROOF:
+Остротата се доказва чрез директно изчисляване на trace norm и purity за две диагонални състояния. Не се използва заключението като предпоставка.
+
+L5 — COUNTERMODEL TO C<2:
+За всяко C<2 се избира достатъчно малко epsilon>0 така, че 2*(1-epsilon)>C. Получената двойка нарушава неравенството с константа C.
+
+L6 — PREMISE REMOVAL:
+При d_A=1 purity е постоянно равна на 1 и най-малката константа е 0.
+При d_A>=2 двете ортонормални състояния са налични и доказателството работи за всяка фиксирана d_A.
+Не се изисква никакво ограничение върху tau_B извън това да е density operator.
+
+L7 — CLASSIFICATION:
+ANALYTICALLY PROVED.
+Това затваря конкретния въпрос за оптималността на константата 2 в S8.1.
+
+L8 — NON-IMPLICATIONS:
+Не се доказва аналогична оптималност за други метрики.
+Не се извежда безкрайномерно обобщение.
+Не се доказва идентифицируемост само от rho_B.
+Не се променят S8.2 количествените корелационни домейни.
+Не се променя S8.5/S8.6 rank-constrained spectral optimization.
+
+==================================================
+6. GOVERNANCE
+==================================================
+
+Frozen Core: UNCHANGED.
+TEST-I DRAFT-0.2: NOT FROZEN.
+CE-V: NOT PROMOTED.
+Volume V: NO INTEGRATION.
+RL Registry: NO CHANGE.
+Canonical acceptance: NOT PERFORMED.
+Original S7 62 failures: UNRESOLVED.
+RL-027 overall: UNDER AUDIT.
+
+==================================================
+7. END-OF-STAGE REPORT
+==================================================
+
+WORK_COMPLETED:
+Доказана е оптималността на константата 2 в S8.1.
+
+RESULT:
+За всяка фиксирана d_A>=2 най-малката универсална константа е C*=2.
+За d_A=1 тя е C*=0.
+
+EVIDENCE:
+Аналитично доказателство чрез двусъстояниен диагонален пример, продуктово разширение с произволно фиксирано tau_B и точна граница epsilon -> 0+.
+
+FILES:
+Този checkpoint.
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+
+COMMIT:
+To be filled from the successful GitHub operation result.
+
+READBACK:
+To be filled after fetching and verifying the saved checkpoint.
+
+LIMITATIONS:
+Не се прави промяна на Frozen Core или RL registration. Не се твърди цялостно затваряне на RL-027.
+
+NEXT_STEP:
+Продължи отделния proof-dependency audit на S8.5/S8.6 спрямо наличните S8.1-S8.4 дефиниции. Не използвай липсващия consolidated Library artifact като доказателствен източник; той не беше открит в текущата Library listing. Ако стане достъпен по нов път, сравни го тогава. До този момент запази разграничението между наличните research checkpoints и consolidated RL-027 record.
+
+END OF CHECKPOINT
