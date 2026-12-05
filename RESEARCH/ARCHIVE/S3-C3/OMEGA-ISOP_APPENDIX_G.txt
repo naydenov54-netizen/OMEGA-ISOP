@@ -1,0 +1,413 @@
+OMEGA-ISOP
+APPENDIX G
+S3-C3 / P2.3 / C_R
+RESEARCH ADDENDUM TO VOLUME V v2.4-C-1.5
+
+DOCUMENT STATUS: SEPARATE RESEARCH ADDENDUM
+DOCUMENT ROLE: NON-CANONICAL RESEARCH RECORD
+PARENT DOCUMENT: VOLUME V v2.4-C-1.5
+DATE: 2026-11-28
+
+==================================================
+G.1. PURPOSE AND SCOPE
+==================================================
+
+This Appendix records the current investigation of S3-C3: compatibility and amalgamation in the presence of ordinary relational structure, Boolean apartness, the equivalence relation induced by apartness, and additional relation-apartness constraints.
+
+The research questions are:
+
+1. Which amalgamation results follow from the recovered apartness framework?
+2. Under what assumptions can relational structure be added to an apartness amalgam?
+3. What follows from constraint C_R?
+4. Does the available evidence establish a Class III amalgamation obstruction?
+5. Is there a universal necessary-and-sufficient criterion for structural connectedness or indecomposability?
+
+The present record does not establish a Class III obstruction. It does not establish a universal criterion for structural connectedness. It registers no new theorem.
+
+==================================================
+G.2. RECOVERED FROZEN APARTNESS FRAMEWORK
+==================================================
+
+The apartness structure is:
+
+A = (U0, #)
+
+# : U0 x U0 -> {TRUE, FALSE}
+
+The recovered frozen apartness axioms are:
+
+A1: NOT(x # x)
+
+A2: x # y IFF y # x
+
+A3: x # y -> (x # z OR z # y), for every z
+
+Under the complete Boolean apartness realization and classical Boolean logic, define:
+
+x ~ y IFF NOT(x # y)
+
+Under A1-A3, the relation ~ is an equivalence relation. Its quotient is:
+
+DS = U0 / ~
+
+LOGIC BOUNDARY:
+
+The derivation uses classical Boolean logic and Boolean negation. No intuitionistic, non-Boolean, or otherwise generalized apartness result is claimed.
+
+EMBEDDING REQUIREMENT:
+
+An apartness embedding must preserve and reflect apartness:
+
+x #1 y IFF f(x) #2 f(y)
+
+Preservation alone is insufficient.
+
+CORRECTION TO AN EARLIER ABSTRACT TEST:
+
+The triple
+
+a ~ b
+b ~ c
+a # c
+
+is not an admissible configuration under the recovered frozen axioms A1-A3 and classical Boolean logic. A3 excludes it. It must not be used as an S3-C3 counterexample within the recovered frozen class.
+
+==================================================
+G.3. P2.3: QUOTIENT-BASED STRONG APARTNESS AMALGAM
+==================================================
+
+The recovered P2.3 construction proceeds through quotient structures.
+
+For structures S_A, S_B, and their common substructure S_C, form:
+
+Q_A = S_A / ~_A
+Q_B = S_B / ~_B
+Q_C = S_C / ~_C
+
+Take the pushout Q of Q_A and Q_B over Q_C.
+
+Take the pushout S_P of the underlying sets S_A and S_B over S_C.
+
+Define the quotient map pi_P on the two component images using the component quotient maps into Q.
+
+Define apartness in the amalgam by:
+
+x #_P y IFF pi_P(x) != pi_P(y)
+
+The recovered source records that, under its stated assumptions, the construction satisfies A1-A3 and the component embeddings preserve and reflect apartness. The intersection of the component images is exactly the common image of C.
+
+EVIDENCE STATUS:
+
+SOURCE-REPORTED PROOF UNDER EXPLICIT ASSUMPTIONS.
+
+An independent proof audit remains required before formal theorem registration.
+
+SCOPE LIMITATION:
+
+P2.3 establishes a strong amalgam for the stated pure apartness setting under the recovered assumptions. It is not, by itself, a proof of categorical pushout in every category of apartness structures. It does not establish amalgamation for arbitrary added relations, constraints, operations, or dynamics.
+
+==================================================
+G.4. P2.4.1 AND QUOTIENT DESCENT
+==================================================
+
+P2.4.1: RESTRICTED FREE RELATIONAL AMALGAM
+
+For a pure relational signature with no additional axioms coupling the relations to apartness, the free relational amalgam interprets each relation as the union of the two component relations. Mixed tuples are false.
+
+This result assumes agreement on the common substructure.
+
+It does not establish amalgamation for arbitrary relational constraints coupled to apartness.
+
+QUOTIENT DESCENT:
+
+For an n-ary relation R, coordinatewise ~-invariance is:
+
+(x1 ~ y1 AND ... AND xn ~ yn)
+IMPLIES
+(R(x1,...,xn) IFF R(y1,...,yn))
+
+This condition is necessary and sufficient for R to descend to a well-defined relation on S/~.
+
+It is not, by itself, a compatibility criterion for arbitrary constraint theories.
+
+==================================================
+G.5. CLASSIFICATION FRAMEWORK
+==================================================
+
+Let K be a specified class of structures, Gamma a specified set of constraints, and:
+
+A <- C -> B
+
+an admissible embedding span.
+
+An amalgam is a structure P with embeddings of A and B into P that agree on C.
+
+A strong amalgam additionally requires:
+
+image(A) INTERSECTION image(B) = image(C)
+
+CLASS I — CANONICAL-AMALGAM PRESERVING
+
+For every admissible span, the specified canonical construction P_can satisfies Gamma.
+
+FOR ALL admissible spans:
+P_can(A,B,C) satisfies Gamma
+
+CLASS II — ALTERNATIVE-AMALGAM ADMITTING
+
+The canonical construction fails for at least one admissible span, but an alternative admissible amalgam exists for every span in the specified class.
+
+Some P_can fails Gamma
+AND
+FOR ALL admissible spans, SOME P_alt satisfies Gamma
+
+A failure of the canonical construction is not evidence of Class III.
+
+CLASS III — AMALGAMATION OBSTRUCTED
+
+There exists at least one admissible span for which no amalgam in the specified class satisfies the constraints.
+
+EXISTS admissible span:
+NO P in K is a Gamma-amalgam of A and B over C
+
+To establish Class III, impossibility must be proved for every possible amalgam in the specified class, not merely for the canonical construction or one alternative construction.
+
+PRECONDITION:
+
+These classes are meaningful only after fixing the structure class K, signature, constraint semantics, embedding notion, common-substructure spans, and whether ordinary or strong amalgamation is required.
+
+==================================================
+G.6. CONSTRAINT C_R AND THE RECORDED TESTS
+==================================================
+
+The negative apartness coupling constraint is:
+
+C_R:
+R(x,y) -> NOT(x # y)
+
+Equivalently:
+
+C_R:
+R(x,y) -> x ~ y
+
+The transitivity condition tested alongside it is:
+
+T_R:
+R(x,y) AND R(y,z) -> R(x,z)
+
+MINIMAL TEST:
+
+R(a,b)
+R(b,c)
+
+By T_R, the relation must also contain:
+R(a,c)
+
+Under C_R, each R-edge lies within one ~-equivalence class. A path consisting of such edges remains within that equivalence class.
+
+For the minimal path, the construction adds R(a,c), and the three elements remain indistinguishable under the stated assumptions.
+
+RECORDED RESULT:
+
+No obstruction appears in this minimal test.
+
+This is not a proof of a universal alternative-amalgamation result for all admissible spans. The larger construction and embedding audit remains necessary.
+
+==================================================
+G.7. POSITIVE APARTNESS COUPLING: COMPARISON CASE
+==================================================
+
+For comparison, the positive coupling constraint is:
+
+C_R*:
+R(x,y) -> x # y
+
+Together with T_R, the minimal path gives:
+
+R(a,b)
+R(b,c)
+
+and therefore:
+
+a # b
+b # c
+
+Transitivity of R adds:
+R(a,c)
+
+The coupling then requires:
+a # c
+
+This finite configuration is consistent with A1-A3. A3 does not force a#c from a#b and b#c, but it also does not prohibit a#c.
+
+RECORDED RESULT:
+
+The minimal test produces no contradiction and does not establish Class III.
+
+A general amalgamation claim for {T_R, C_R*} has not been proved. A larger-span obstruction search and a construction audit remain necessary.
+
+==================================================
+G.8. STATUS OF THE TRANSITIVE-CLOSURE ALTERNATIVE
+==================================================
+
+A candidate alternative construction was investigated at the quotient level.
+
+Let:
+
+E = R_QA UNION R_QB
+
+R_Q = TC(E)
+
+where TC denotes transitive closure.
+
+Then define:
+
+R_P(x,y) IFF R_Q(pi_P(x), pi_P(y))
+
+A proposed preservation argument requires, at minimum:
+
+1. The component relations are transitive.
+2. The common substructure is induced for R.
+3. The quotient pushout and induced quotient relations are correctly defined.
+4. The construction preserves and reflects the required embeddings.
+5. The resulting relation satisfies every additional coupling constraint.
+6. The required ordinary or strong intersection property is verified.
+
+The proof idea for preservation inside each component is that a path leaving one component must pass through the common substructure. Inducedness and transitivity may then allow outside path segments between common-substructure points to be replaced by relation pairs already present in the component.
+
+STATUS:
+
+CONDITIONAL CONSTRUCTION RESULT; FORMAL PROOF AUDIT REQUIRED.
+
+This construction must not be presented as the recovered canonical P2.3 construction. Nor may it be treated as a proved universal solution for the complete S3-C3 signature.
+
+==================================================
+G.9. EVIDENCE CLASSIFICATION
+==================================================
+
+A. SOURCE-RECOVERED
+
+1. The frozen A1-A3 apartness framework.
+2. Under classical Boolean logic, ~ defined as NOT # is an equivalence relation.
+3. Apartness embeddings must preserve and reflect apartness.
+4. P2.3 gives a quotient-based strong apartness amalgam under its stated assumptions, as reported by the source.
+5. P2.4.1 gives a free relational amalgam only for pure relational signatures without extra relation-apartness coupling axioms, assuming agreement on the common substructure.
+6. Coordinatewise ~-invariance is necessary and sufficient for quotient descent of a relation.
+
+B. CONDITIONAL / REQUIRES PROOF AUDIT
+
+1. The transitive-closure alternative amalgam for transitive quotient relations over induced common substructures.
+2. Its compatibility with the complete S3-C3 relational signature.
+3. Preservation and reflection of all required embeddings.
+4. Preservation of the required strong-intersection property.
+5. Compatibility with C_R over arbitrary admissible spans.
+6. Any extension from the pure apartness amalgam to richer relational or constrained structures.
+
+C. NOT ESTABLISHED
+
+1. A universal alternative-amalgamation theorem for C_R.
+2. A Class III obstruction for C_R or for the investigated S3-C3 class.
+3. A universal necessary-and-sufficient criterion for structural connectedness.
+4. A universal necessary-and-sufficient criterion for structural indecomposability.
+5. A complete characterization of minimal forbidden configurations for the actual constrained S3-C3 class.
+6. Equivalence between a proposed hypergraph criterion and the original OMEGA-ISOP decomposition semantics.
+7. A new theorem eligible for registration through this revision.
+
+==================================================
+G.10. STRUCTURAL CONNECTEDNESS AND DECOMPOSITION
+==================================================
+
+A distinction has been considered between:
+
+R-decomposability:
+decomposition determined only by the ordinary relational structure R;
+
+full structural decomposability:
+decomposition determined by the combined structure involving R, #, ~, and the specified constraints.
+
+The distinction is a research framework, not a proved theorem for the frozen OMEGA-ISOP architecture.
+
+A candidate hypergraph representation has been discussed:
+
+H(M) = (V,E)
+
+E = E_R UNION E_C
+
+where E_R would represent supports of actual relational dependencies and E_C would represent supports of constraints.
+
+CRITICAL LIMITATION:
+
+Pairs related by # or ~ must not automatically be treated as positive dependency edges. Under the Boolean complement definition, every pair is classified by one of these relations. Treating every such classification as a connectivity edge can make the proposed connectedness criterion vacuous.
+
+A valid dependency/support semantics must be derived from the original OMEGA-ISOP decomposition definition.
+
+STATUS:
+
+The hypergraph criterion remains OPEN. It has not been shown necessary and sufficient for the original S3-C3 indecomposability criterion.
+
+The exact decomposition definition and the complete S3-C3 relational signature and coupling constraints must be recovered from primary frozen sources before a definitive criterion can be formulated.
+
+==================================================
+G.11. METHODOLOGICAL SAFEGUARDS
+==================================================
+
+1. Do not use the triple a~b, b~c, a#c as an S3-C3 counterexample under frozen A1-A3 and classical Boolean logic.
+2. Do not confuse failure of the free relational amalgam with failure of amalgamation.
+3. Do not classify a constraint as Class II from one successful finite alternative construction. Class II requires a universal existence result over the specified admissible spans.
+4. Do not classify a constraint as Class III without proving that every possible amalgam fails for at least one admissible span.
+5. Coordinatewise ~-invariance characterizes quotient descent, not arbitrary compatibility with all constraints.
+6. Transitive closure must be checked against every other relation constraint and against embedding reflection.
+7. Ordinary amalgamation and strong amalgamation must be tracked separately.
+8. No unspecified S3-C3 coupling constraint may be silently assumed to belong to the frozen source.
+9. Do not promote conditional constructions into canonical results.
+10. Do not infer universal validity from the absence of a counterexample in a finite test.
+11. Do not modify the Frozen Core or the controlled Volume V master through this Appendix.
+
+==================================================
+G.12. NEXT JUSTIFIED RESEARCH ACTIONS
+==================================================
+
+1. Recover the exact S3-C3 relational signature and every coupling constraint from the primary frozen sources.
+2. Recover the formal decomposition and indecomposability definitions.
+3. Complete an independent proof audit of P2.3 under its exact assumptions.
+4. Formalize the transitive-closure alternative lemma with explicit hypotheses and a complete proof.
+5. Test C_R on larger admissible spans, including paths that alternate between the two sides through the common substructure.
+6. Verify ordinary amalgamation and strong amalgamation separately.
+7. Check preservation and reflection of all relevant embeddings.
+8. Only after these steps, continue the search for a minimal Class III obstruction.
+9. Record missing source definitions explicitly instead of filling gaps by assumption.
+
+==================================================
+G.13. FINAL RESEARCH CONCLUSION
+==================================================
+
+The recovered apartness framework and the P2.3 quotient-based strong apartness amalgam provide a sound source-based foundation for the current investigation, subject to the stated assumptions and independent proof audit.
+
+The restricted free relational amalgam and quotient-descent criterion have limited, clearly specified scopes. They do not settle arbitrary relation-apartness coupling constraints.
+
+The recorded tests involving T_R, C_R, and C_R* do not establish a Class III obstruction. The minimal positive-coupling test is consistent with A1-A3. The negative-coupling case C_R has not been proved to admit an amalgam for every admissible span.
+
+No universal criterion for structural connectedness or indecomposability has been established.
+
+Accordingly:
+
+NO PROVEN CLASS III OBSTRUCTION.
+NO UNIVERSAL STRUCTURAL-CONNECTEDNESS CRITERION.
+NO NEW THEOREM REGISTERED.
+NO NEW AXIOMS.
+NO FROZEN CORE CHANGE.
+
+==================================================
+G.14. DOCUMENT CONTROL
+==================================================
+
+Frozen Core v2.0-FC10.2: UNCHANGED
+Volume IV v1.4-R-RESTORED: UNCHANGED
+Volume V v2.4-C-1.5: UNCHANGED
+Appendix G: SEPARATE ADDENDUM
+Theorem registry: UNCHANGED
+Canonical status: UNCHANGED
+
+Appendix G preserves research findings and open obligations. It is not a replacement master, not a canonical amendment, and not a theorem-registration record.
+
+END OF APPENDIX G
