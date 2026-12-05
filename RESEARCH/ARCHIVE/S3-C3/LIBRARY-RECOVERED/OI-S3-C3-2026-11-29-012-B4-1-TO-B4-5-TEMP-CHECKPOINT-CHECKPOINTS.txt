@@ -1,0 +1,342 @@
+OMEGA-ISOP / S3-C3
+TEMPORARY RESEARCH CHECKPOINT
+ID: OI-S3-C3-2026-11-29-012
+DATE: 2026-11-29
+SCOPE: B4.1-B4.5, P2.3 maximality and non-uniqueness of strong amalgams
+DESTINATION: /checkpoints/
+
+======================================================================
+0. GOVERNANCE AND SCOPE
+======================================================================
+
+FROZEN CORE: UNCHANGED.
+NEW AXIOMS: NONE.
+NEW CANONICAL DEFINITIONS: NONE.
+CANONICAL S3-C3 TRANSFER: NOT ESTABLISHED.
+
+This checkpoint records the exploratory results developed in the current
+session. It does not modify the Frozen Core, Volume V master, theorem registry,
+or canonical S3-C3 definitions. All results are restricted to the explicitly
+stated mathematical classes and assumptions below.
+
+The central distinction must be preserved:
+- existence of a strong amalgam;
+- existence of a particular P2.3 realization;
+- maximality of P2.3 in a fixed class;
+- uniqueness of all strong amalgams;
+are different claims and must not be conflated.
+
+======================================================================
+1. RECOVERED BASE FRAMEWORK
+======================================================================
+
+Boolean apartness axioms:
+A1: NOT(x # x)
+A2: x # y IFF y # x
+A3: x # y IMPLIES (x # z) OR (z # y), for all z.
+
+Indistinguishability:
+x ~ y IFF NOT(x # y).
+
+Under classical Boolean logic and A1-A3, ~ is an equivalence relation.
+
+P2.3 quotient-based strong apartness amalgam:
+Q_A = S_A / ~_A
+Q_B = S_B / ~_B
+Q_C = S_C / ~_C
+
+Form the set pushout Q of Q_A and Q_B over Q_C, and the set pushout
+S_P of S_A and S_B over S_C. Define pi_P on component images by the
+canonical quotient maps, then:
+
+x #_P y IFF pi_P(x) != pi_P(y).
+
+Under the stated pure Boolean-apartness assumptions, this gives A1-A3,
+preserves and reflects component apartness, and has strong intersection:
+image(A) INTERSECT image(B) = image(C).
+
+Scope limitation: this is a strong amalgam for the stated pure-apartness
+class. It is not automatically a categorical pushout in every category,
+nor a theorem for arbitrary richer signatures, constraints, operations,
+or dynamics.
+
+======================================================================
+2. P2.3 MAXIMALITY RESULT (B4.1)
+======================================================================
+
+Fix:
+- the same set-pushout carrier S_P;
+- the same component embeddings;
+- Boolean apartness structures satisfying A1-A3;
+- the class of admissible extensions whose indistinguishability relations
+  are equivalence relations and which preserve/reflect component apartness.
+
+Define:
+E_P = EquivalenceClosure(
+      i_A(~_A) UNION i_B(~_B)
+      )
+
+and:
+x #_P y IFF NOT(x E_P y).
+
+For any other admissible apartness #* on this fixed carrier, define:
+E*(x,y) IFF NOT(x #* y).
+
+E* is an equivalence relation and contains the images of the component
+indistinguishability relations. By minimality of E_P:
+E_P SUBSET E*.
+
+Taking Boolean complements reverses inclusion:
+#* SUBSET #_P.
+
+Therefore, in this precisely fixed class, #_P is the greatest admissible
+apartness relation by inclusion. The greatest element is unique.
+
+STATUS:
+P2.3 MAXIMALITY: PROVED UNDER THE FIXED-CLASS ASSUMPTIONS.
+P2.3 UNIQUENESS OF GREATEST APARTNESS: PROVED.
+
+This does NOT imply uniqueness of every strong amalgam.
+It does NOT imply a universal property over arbitrary ambient structures.
+
+======================================================================
+3. NON-UNIQUENESS AND NON-ISOMORPHISM (B4.3)
+======================================================================
+
+Minimal span:
+A = {a}
+B = {b}
+C = EMPTY
+S_P = {a,b}
+#_A = #_B = EMPTY
+
+P2.3 yields:
+#_P = {(a,b),(b,a)}.
+
+Alternative:
+#* = EMPTY.
+
+Both satisfy A1-A3, the component embeddings preserve/reflect apartness,
+and strong intersection is empty. The two structures are not abstractly
+isomorphic because their apartness relations have different cardinalities:
+|#_P| = 2, |#*| = 0.
+
+STATUS:
+ALTERNATIVE STRONG AMALGAM: EXISTS.
+NON-ISOMORPHIC ALTERNATIVE: EXISTS.
+UNIQUE STRONG AMALGAM: FALSE in this class.
+
+======================================================================
+4. NONTRIVIAL COMMON CORE (B4.4)
+======================================================================
+
+Span:
+C = {c1,c2}
+A = {c1,c2,a}
+B = {c1,c2,b}
+A INTERSECT B = C
+
+Component apartness is inequality:
+x #_A y IFF x != y
+x #_B y IFF x != y
+x #_C y IFF x != y
+
+P2.3 on S_P = {c1,c2,a,b} gives:
+x #_P y IFF x != y.
+
+Alternative equivalence classes:
+[a] = {a,b}
+[c1] = {c1}
+[c2] = {c2}
+
+Define:
+x #* y IFF NOT(x ~* y).
+
+Then c1 #* c2, while NOT(a #* b) and NOT(b #* a).
+A1-A3 hold because #* is the complement of an equivalence relation.
+Component embeddings preserve/reflect apartness because no two distinct
+points within either component have been identified by ~*.
+Strong intersection remains exactly C.
+
+Non-isomorphism:
+|#_P| = 4*3 = 12
+|#*| = 12-2 = 10
+Hence the two apartness structures are not abstractly isomorphic.
+
+STATUS:
+NONEMPTY COMMON CORE: YES.
+NONTRIVIAL CORE APARTNESS: YES.
+ALTERNATIVE NON-ISOMORPHIC STRONG AMALGAM: EXISTS.
+
+======================================================================
+5. ADDING TRANSITIVE R AND POSITIVE COUPLING (B4.5)
+======================================================================
+
+Span:
+C = {c1,c2}
+A = {c1,c2,a}
+B = {c1,c2,b}
+A INTERSECT B = C
+
+Component apartness remains inequality.
+
+Define the same relation in all three components:
+R_C = {(c1,c2)}
+R_A = {(c1,c2)}
+R_B = {(c1,c2)}
+
+H2: R is binary and transitive in each component.
+This singleton relation is transitive: there is no composable pair of
+R-edges that could require an additional edge.
+
+H3 positive coupling:
+C_R*: R(x,y) -> x # y.
+This holds because c1 # c2 in every component.
+
+H4:
+Embeddings preserve/reflect both # and R; C is induced for R.
+This holds because the R-restrictions agree exactly and component
+apartness is inequality.
+
+P2.3 amalgam:
+S_P = {c1,c2,a,b}
+x #_P y IFF x != y
+R_P = {(c1,c2)}
+
+Alternative amalgam:
+Equivalence classes:
+[a] = {a,b}
+[c1] = {c1}
+[c2] = {c2}
+
+x #* y IFF NOT(x ~* y)
+R* = {(c1,c2)}
+
+Checks:
+- A1-A3 hold.
+- R* is transitive.
+- C_R* holds: the only R-edge is (c1,c2), and c1 #* c2.
+- Component embeddings preserve/reflect apartness.
+- Component embeddings preserve/reflect R.
+- C is induced for R.
+- Strong intersection is exactly C.
+- No R-edge is placed between a and b, so their new indistinguishability
+  does not violate positive coupling.
+
+Non-isomorphism:
+|#_P| = 12
+|#*| = 10
+R_P = R* = {(c1,c2)}
+The apartness-pair count is an isomorphism invariant, so the structures
+are not abstractly isomorphic.
+
+F.5 check for this example:
+The F.5 forbidden configuration requires a~c and b~c for some c in C,
+plus one of the specified cross-side R paths through C. Here a~*b, but
+neither a nor b is indistinguishable from c1 or c2. Thus the stated F.5
+obstruction is absent in this example.
+
+STATUS:
+NONTRIVIAL COMMON CORE: YES.
+NONTRIVIAL TRANSITIVE R: YES.
+POSITIVE COUPLING C_R*: SATISFIED.
+ALTERNATIVE STRONG AMALGAM: EXISTS FOR THIS SPAN.
+NON-ISOMORPHIC TO P2.3: YES.
+F.5 OBSTRUCTION: ABSENT IN THIS EXAMPLE.
+
+Important limitation: this is one explicit span. It does not prove that
+an alternative exists for every admissible span in H1-H6.
+
+======================================================================
+6. RELATION TO F.5 AND CANONICAL ALIGNMENT
+======================================================================
+
+The recovered F.5 theorem is proved under explicit assumptions H1-H6:
+H1: Boolean apartness A1-A3 and ~ as its complement.
+H2: R is binary and transitive.
+H3: C_R*: R(x,y) -> x # y.
+H4: embeddings preserve/reflect # and R; C is induced for R.
+H5: the apartness span belongs to the P2.3 class and the corresponding
+    strong apartness amalgam exists.
+H6: TC(E) denotes finite-path transitive closure.
+
+Under precisely H1-H6, the F.5 obstruction criterion is proved for the
+specified class: an obstruction excludes amalgamation; in its absence,
+a strong amalgam is constructed using the apartness amalgam and the
+transitive closure of the union of component R-relations.
+
+However, canonical alignment audit records:
+- H1: established for the selected standard realization, not as the only
+  realization in all OMEGA-ISOP contexts.
+- H2: not formally defined as a canonical S3-C3 requirement.
+- H3: not formally defined as a canonical S3-C3 constraint.
+- H4: not formally defined for the canonical S3-C3 class.
+- H5: source-reported for the explicit pure-apartness assumptions; it
+  does not supply H2-H4.
+- H6: definition of the F.5 research construction, not a recovered
+  canonical S3-C3 requirement.
+
+Therefore:
+F.5 UNDER H1-H6: PROVED.
+F.5 CANONICAL S3-C3 TRANSFER: NOT ESTABLISHED.
+This definition gap is not a counterexample and does not prove F.5 false.
+
+======================================================================
+7. CONSOLIDATED STATUS
+======================================================================
+
+P2.3 EXISTENCE:
+PROVED UNDER STATED PURE-APARTNESS ASSUMPTIONS.
+
+P2.3 MAXIMALITY ON FIXED CARRIER AND FIXED SPAN:
+PROVED UNDER THE SPECIFIED ADMISSIBLE CLASS.
+
+P2.3 UNIQUENESS OF GREATEST APARTNESS:
+PROVED.
+
+UNIQUENESS OF ALL STRONG AMALGAMS:
+FALSE; explicit non-isomorphic alternatives exist.
+
+NON-UNIQUENESS WITH NONEMPTY COMMON CORE:
+ESTABLISHED BY EXAMPLE.
+
+NON-UNIQUENESS WITH TRANSITIVE R AND POSITIVE C_R*:
+ESTABLISHED FOR THE EXPLICIT B4.5 SPAN.
+
+UNIVERSAL EXISTENCE OF ALTERNATIVE STRONG AMALGAMS FOR ALL H1-H6 SPANS:
+NOT ESTABLISHED BY B4.5.
+
+F.5 UNDER H1-H6:
+PROVED UNDER EXPLICIT ASSUMPTIONS.
+
+CANONICAL S3-C3 TRANSFER:
+NOT ESTABLISHED; SOURCE-DEFINITION GAP REMAINS.
+
+FROZEN CORE:
+UNCHANGED.
+NEW AXIOMS:
+NONE.
+NEW CANONICAL DEFINITIONS:
+NONE.
+VOLUME V MASTER UPDATE:
+NOT PERFORMED.
+THEOREM REGISTRY UPDATE:
+NOT PERFORMED.
+
+======================================================================
+8. NEXT JUSTIFIED ACTION: B4.6
+======================================================================
+
+Investigate a family of examples, increasing the size of C and the number
+of private elements, while preserving:
+- H1-H6 where applicable;
+- strong intersection;
+- nontrivial transitive R;
+- positive coupling C_R*;
+- non-isomorphism between P2.3 and an alternative strong amalgam.
+
+The purpose is to test structural robustness, not to infer a universal
+classification from finite examples. A universal claim requires a separate
+proof over all admissible spans.
+
+END OF TEMPORARY CHECKPOINT.
