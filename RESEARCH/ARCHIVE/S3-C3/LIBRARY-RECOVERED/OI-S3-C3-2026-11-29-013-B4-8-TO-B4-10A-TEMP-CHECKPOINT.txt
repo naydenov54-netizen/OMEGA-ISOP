@@ -1,0 +1,208 @@
+OMEGA-ISOP
+S3-C3 RESEARCH CHECKPOINT
+B4.8–B4.10-A VERIFICATION
+Date: 2026-11-29
+Status: TEMPORARY RESEARCH CHECKPOINT
+FROZEN CORE: UNCHANGED
+NEW AXIOMS: NONE
+CANONICAL DEFINITIONS: NONE
+CANONICAL TRANSFER: NOT ESTABLISHED
+
+============================================================
+0. SCOPE AND FIXED ASSUMPTIONS
+============================================================
+
+This checkpoint records results for a restricted research model only.
+
+Let:
+C = {c1,...,ck}
+A = C ∪ A_private, where A_private = {a1,...,an}
+B = C ∪ B_private, where B_private = {b1,...,bm}
+
+k >= 2, n >= 1, m >= 1
+S = C ∪ A_private ∪ B_private
+N = k+n+m
+
+The component apartness relations are ordinary inequality:
+x #A y iff x != y, for x,y in A
+x #B y iff x != y, for x,y in B
+x #C y iff x != y, for x,y in C
+
+The research assumptions include:
+- A1–A3 for the amalgam apartness #*.
+- H4: the component embeddings preserve and reflect apartness.
+- Boolean complement: x ~* y iff NOT(x #* y).
+- Fixed set-pushout carrier and fixed component embeddings.
+- Strong intersection condition:
+  image(A) ∩ image(B) = image(C).
+
+The binary relation R in the tested family is:
+R_C = R_A = R_B = R* = {(c1,c2)}.
+The earlier research condition C_R* is satisfied in this example because c1 and c2 are distinct. These R-related assumptions are not needed for the equivalence-class classification below.
+
+IMPORTANT: H2–H4 and C_R* have been used as explicit research assumptions in this construction. Their status as canonical requirements of the full S3-C3 framework has NOT been established.
+
+============================================================
+1. B4.8 — NO EQUIVALENCE CLASSES OF SIZE >= 3
+============================================================
+
+From H4 and component apartness being inequality:
+
+For every equivalence class K:
+|K ∩ A| <= 1
+|K ∩ B| <= 1
+
+Since every c in C belongs to both A and B, if K contains c and any other element x, then x belongs to A or B together with c, contradicting one of the above bounds. Hence:
+K ∩ C != EMPTY implies K = {c}.
+
+If K contains no element of C, it can contain at most one A-private element and at most one B-private element.
+
+Therefore every class has one of the forms:
+K = {x}
+or
+K = {ai,bj}.
+
+Consequently:
+|K| <= 2.
+
+Conclusion:
+Equivalence classes of size 3 or greater are impossible under the stated H4 assumptions. This is a restricted structural impossibility result, not a canonical S3-C3 theorem.
+
+============================================================
+2. B4.9 — CLASSIFICATION OF ALL ADMISSIBLE EQUIVALENCE CLASSES
+============================================================
+
+Every admissible non-singleton class must be a cross-side pair:
+{ai,bj}, with ai in A_private and bj in B_private.
+
+No element can occur in more than one such pair, because ~* is an equivalence relation and the class containing that element is unique.
+
+Thus every admissible equivalence is determined by a partial matching:
+M ⊆ A_private × B_private,
+where no element occurs in more than one pair.
+
+The equivalence is:
+x ~* y iff
+  x = y
+  OR (x,y) ∈ M
+  OR (y,x) ∈ M.
+
+All elements not occurring in M are singleton classes.
+
+This proves necessity of the partial-matching form under the fixed assumptions.
+
+============================================================
+3. B4.10-A — NECESSITY AND SUFFICIENCY
+============================================================
+
+A1–A3 themselves force ~* := NOT #* to be an equivalence relation:
+
+- A1 gives reflexivity of ~*.
+- A2 gives symmetry of ~*.
+- A3 gives transitivity of ~*.
+
+Transitivity proof:
+Assume x ~* y and y ~* z.
+Suppose x #* z.
+By A3, x #* y OR y #* z.
+This contradicts the assumptions.
+Therefore x ~* z.
+
+Necessity:
+H4 implies that no equivalence class can contain two distinct elements from A or two distinct elements from B. The common core argument then excludes any non-singleton class containing an element of C. Hence only cross-side private pairs are possible.
+
+Sufficiency:
+Given any partial matching M between A_private and B_private, define ~* by equality plus the matched pairs, and define #* as its Boolean complement.
+
+Because M is a matching, the equivalence classes are exactly singleton sets and the matched two-element sets. Thus ~* is an equivalence relation, and its Boolean complement satisfies A1–A3. No two distinct elements of A or of B are merged, so H4 is satisfied. The fixed strong-intersection condition is retained on the fixed set-pushout carrier.
+
+Therefore:
+Under the stated assumptions, admissible Boolean-apartness structures are in one-to-one correspondence with partial matchings between A_private and B_private.
+
+This is a necessary-and-sufficient classification for the restricted model.
+
+============================================================
+4. COUNTING
+============================================================
+
+For exactly t matched pairs:
+Q(t) = C(n,t) * C(m,t) * t!
+
+Reason:
+1. Choose t elements from A_private: C(n,t).
+2. Choose t elements from B_private: C(m,t).
+3. Match them bijectively: t!.
+
+The total number of partial matchings is:
+Q_total = SUM[t=0..min(n,m)] C(n,t) * C(m,t) * t!
+
+The t=0 term is the original unmerged construction.
+
+Let N = k+n+m.
+
+For the pure-apartness P2.3 construction:
+|#P| = N(N-1).
+
+For a matching with t pairs:
+|#*| = N(N-1) - 2t.
+
+Each matched pair removes exactly two ordered apartness pairs, (ai,bj) and (bj,ai).
+
+For t >= 1:
+|#*| < |#P|.
+
+Since the cardinality of the apartness relation is an isomorphism invariant on this finite carrier, the t>=1 structures are not isomorphic to P2.3.
+
+============================================================
+5. ISOMORPHISM CLARIFICATION
+============================================================
+
+Different partial matchings on the fixed labelled carrier are different constructions.
+
+However, if isomorphisms are allowed to permute private elements within A and within B while preserving the component structure A, B, C and R, then all matchings with the same t are isomorphic to one another.
+
+Thus, in this restricted class:
+- Different M with the same t: distinct labelled constructions, but isomorphic when private labels are not fixed pointwise.
+- Different t: non-isomorphic, because |#*| differs.
+- If embeddings are required to be fixed pointwise, distinct M are not equivalent over that fixed span.
+
+This distinction is essential: the number of labelled constructions is not the number of isomorphism types.
+
+============================================================
+6. VERIFICATION STATUS
+============================================================
+
+B4.5: Specific one-pair example.
+B4.6: Parametric one-pair family.
+B4.7: Parametric t-pair family.
+B4.8: Classes of size >= 3 excluded under H4.
+B4.9: Partial-matching classification.
+B4.10-A: Necessity and sufficiency proved under explicit assumptions.
+
+Verified:
+- A1–A3 imply Boolean complement equivalence.
+- H4 class-size restrictions.
+- Exclusion of classes of size >= 3.
+- Necessity of partial-matching form.
+- Sufficiency of every partial matching.
+- Strong intersection on the fixed set-pushout carrier.
+- Counting formula Q(t) and Q_total.
+- Apartness cardinality formula.
+- Non-isomorphism for different t.
+- Isomorphism clarification for equal t under unlabelled private permutations.
+
+Limitations:
+- This does not classify all possible strong amalgams outside the fixed set-pushout / Boolean-apartness / H4 model.
+- It does not establish that H4, binary transitive R, or C_R* are canonical requirements of S3-C3.
+- It does not establish transfer to the canonical S3-C3 class.
+- No universal theorem beyond the stated restricted assumptions is claimed.
+
+============================================================
+7. FROZEN-CORE SAFEGUARD
+============================================================
+
+FROZEN CORE: UNCHANGED
+NEW AXIOMS: NONE
+CANONICAL DEFINITIONS: NONE
+MASTER VOLUME / THEOREM REGISTRY: NOT UPDATED
+STATUS: TEMPORARY RESEARCH CHECKPOINT ONLY
