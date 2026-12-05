@@ -1,0 +1,385 @@
+OMEGA-ISOP
+S3-C3 / RB-2 / FACTORIZATION REACHABILITY RESEARCH
+AUDIT 77.3 — CLOSURE BOUNDARY OF THE STRATEGY-SELECTION QUESTION
+DATE: 2026-12-05
+STATUS: BOUNDED COMPARISON ESTABLISHED; UNIVERSAL SELECTOR NOT ESTABLISHED
+RESEARCH RESULTS ONLY
+NO ARCHITECTURAL CHANGE
+
+============================================================
+1. EXACT TARGET
+============================================================
+
+This audit determines whether the strategy-selection question left by
+AUDITS 77.1 and 77.2 can be closed within their existing finite-graph
+model, and what claims remain unsupported.
+
+The three already-defined strategies are unchanged:
+
+A. FULL BOUNDARY RECOMPUTATION.
+B. INCREMENTAL BOUNDARY MAINTENANCE.
+C. DIRECT Q_I MAINTENANCE.
+
+The target predicate remains N2, with the exact boundary equivalence
+from AUDIT 74 and the fixed-S update scope from AUDIT 76.
+
+This audit introduces no new graph object, primitive symbol, axiom,
+canonical construction, or implementation architecture.
+
+============================================================
+2. PREMISES READ
+============================================================
+
+The audit depends on the following established results:
+
+AUDIT 74:
+N2 IFF P INTERSECTION (U(S) x B(I\S)) = EMPTY.
+
+AUDIT 75:
+The relative cost of direct Q_I verification and boundary E/P
+verification depends on graph representation and workload. Neither
+representation universally dominates.
+
+AUDIT 76:
+The exact boundary state (U,B,kappa) can be maintained under single-edge
+E/P updates for fixed S. E deletions may require large restricted
+recomputation. A change of S is outside the fixed-S update guarantee.
+
+AUDIT 77.1:
+The witness-count identity
+M(u,v)=SUM_(x,y) in P R(u,x)R(y,v)
+is exact, with (u,v) in Q IFF M(u,v)>0.
+P-edge updates affect the corresponding predecessor-successor
+Cartesian product. E updates may affect many reachability factors.
+A common total-cost model was defined.
+
+AUDIT 77.2:
+Exact break-even inequalities, workload-dependent examples, switching
+cost accounting, and a countermodel to selection from the stated coarse
+global statistics were established.
+
+============================================================
+3. INFORMATION MODEL I — COARSE GLOBAL STATISTICS
+============================================================
+
+Consider a selector whose input is restricted to the statistics tested
+in AUDIT 77.2, including:
+
+n, mE, mP, mQ,
+the E indegree/outdegree sequence,
+and even the explicit P and Q relations.
+
+AUDIT 77.2 gives two finite structures with identical values of all
+these data, but different U(S) and different P-incidence scan work for
+the same S.
+
+Therefore these statistics do not determine the exact boundary
+traversal regions or the exact boundary scan work.
+
+FORMAL SCOPE OF THE RESULT:
+
+The stated coarse statistics are insufficient to reconstruct those
+instance-specific costs.
+
+This does NOT prove that two such instances must have different optimal
+strategies. A cost difference alone is not a winner-separation proof.
+No strategy-selection lower bound follows unless the two instances are
+also shown to require different optimal decisions under the same fully
+specified cost model.
+
+No universal impossibility theorem for every selector using every
+possible local statistic is claimed.
+
+CLASSIFICATION: INSUFFICIENCY FOR EXACT BOUNDARY-COST RECONSTRUCTION
+ESTABLISHED FOR THE STATED STATISTIC SET.
+UNIVERSAL SELECTOR IMPOSSIBILITY NOT ESTABLISHED.
+
+============================================================
+4. INFORMATION MODEL II — MAINTAINED EXACT REACHABILITY SUMMARIES
+============================================================
+
+Suppose exact reachability summaries are maintained and available to a
+selector.
+
+For the current query, exact U(S) and B(I\S) determine the boundary
+sets. If the required P incidence indexes are also exact, the current
+boundary crossing test can be evaluated without constructing all of Q.
+
+This is a valid exact query interface, but it does not by itself provide
+a universally cheap selector among A, B, and C.
+
+Reasons:
+
+1. Construction and maintenance of the summaries have costs.
+2. AUDIT 76's exact B maintenance is certified only for fixed S.
+3. E deletions may require work proportional to large affected regions.
+4. A change of S requires reinitialization under the present proof.
+5. The current exact reachability state does not reveal an unknown future
+   sequence of E/P updates or S changes.
+6. Exact C cost estimation also requires accounting for Q_I or witness
+   state, its construction, update volumes, and memory.
+7. Maintaining all information needed to compare all three strategies
+   may cost as much as, or more than, executing one of them.
+
+Thus exact maintained summaries can support an exact current boundary
+decision. They do not automatically provide an efficient forecast of
+total future workload cost.
+
+No lower bound is claimed against all possible dynamic reachability
+indexes. No claim is made that every useful selector must materialize
+all-pairs E* or Q.
+
+CLASSIFICATION: EXACT CURRENT BOUNDARY DECISION CONDITIONAL ON THE
+AVAILABLE EXACT INDEXES; LOW-COST UNIVERSAL STRATEGY SELECTION NOT
+ESTABLISHED.
+
+============================================================
+5. INFORMATION MODEL III — OFFLINE KNOWN WORKLOAD
+============================================================
+
+Suppose the complete finite workload W is known in advance and a fixed
+primitive-operation cost model is specified.
+
+Let A_A(W), A_B(W), A_C(W) be the fully charged total costs from
+AUDITS 77.1 and 77.2, including:
+
+- preprocessing and index construction;
+- all queries;
+- all E/P updates;
+- all S-change reinitializations;
+- memory feasibility;
+- strategy conversion and switching costs, if a hybrid is considered.
+
+Then the exact offline optimization statement is:
+
+Choose a feasible strategy X minimizing A_X(W).
+
+If all exact total costs are available, this is simply:
+
+argmin { A_A(W), A_B(W), A_C(W) }
+
+over the strategies satisfying the resource constraints.
+
+This is an exact characterization of the offline choice, not a proof of
+a computationally efficient selector.
+
+In particular, obtaining the exact cost values may require executing
+the reachability computations, maintaining the indexes, or otherwise
+doing work comparable to the strategy being evaluated. The offline
+argmin therefore does not establish a shortcut that avoids the
+underlying reachability work.
+
+If only certified intervals are available, X is certified faster than
+each competitor Y only when:
+
+UB_X < LB_Y.
+
+If intervals overlap, the winner is not certified by those bounds.
+
+CLASSIFICATION: OFFLINE ARGMIN CHARACTERIZATION ESTABLISHED.
+EFFICIENT PRE-EXECUTION SELECTOR NOT ESTABLISHED.
+
+============================================================
+6. UNKNOWN FUTURE WORKLOAD
+============================================================
+
+The current audits do not define:
+
+- a probability distribution over future queries and updates;
+- a prediction model and its error guarantees;
+- an adversary model;
+- a competitive-analysis cost model;
+- a formal class of online selectors and permitted observations.
+
+Consequently, a universal online lower bound or competitive ratio
+cannot be stated from the present premises.
+
+It would be invalid to assert that every online selector fails, or that
+no useful online selector exists, without first fixing those objects.
+
+The correct present classification is UNRESOLVED, not IMPOSSIBLE.
+
+============================================================
+7. CLOSURE RESULT
+============================================================
+
+The strategy-selection question has the following exact boundary:
+
+A. Mathematical correctness:
+All three strategies are required to decide the same N2 predicate.
+Their correctness is not in dispute within the stated domains and
+assumptions.
+
+B. Cost comparison:
+For a specified workload and fixed operation model, the total-cost
+inequalities in AUDIT 77.2 are exact comparisons.
+
+C. Workload dependence:
+AUDITS 75 and 77.2 establish that different graph/workload families
+favor different strategies. No universal winner follows.
+
+D. Coarse selector:
+The specific coarse statistics listed in AUDIT 77.2 do not determine
+exact boundary costs. A stronger selector impossibility theorem has
+not been proved.
+
+E. Exact-index selector:
+Exact maintained summaries can answer the current boundary query, but
+their maintenance and future-workload limitations prevent a general
+claim of cheap universal selection.
+
+F. Offline selector:
+The exact argmin is defined when the complete workload and exact costs
+are known. This is an oracle characterization unless an efficient
+cost-evaluation procedure is separately proved.
+
+G. Online selector:
+No universal online selector, lower bound, or competitive ratio is
+established under the current unspecified information/adversary model.
+
+Therefore:
+
+NO UNIVERSAL STRATEGY WINNER IS ESTABLISHED.
+NO UNIVERSAL HYBRID SUPERIORITY IS ESTABLISHED.
+NO UNIVERSAL SELECTOR IMPOSSIBILITY IS ESTABLISHED.
+THE EXACT OFFLINE COST COMPARISON IS ESTABLISHED.
+THE PRACTICAL SELECTOR QUESTION REMAINS CONDITIONAL ON INFORMATION,
+COST, AND WORKLOAD ASSUMPTIONS.
+
+This is the stopping boundary of AUDIT 77 under the current model.
+Further work on selector lower bounds would require a separately
+specified information/adversary model and is not necessary to preserve
+the established mathematical results here.
+
+============================================================
+8. L1-L9 AUDIT
+============================================================
+
+L1 — EXACT TARGET:
+Determine what is and is not established about choosing A, B, or C
+under the information models already raised.
+
+L2 — PREMISES:
+AUDITS 74, 75, 76, 77.1, and 77.2, as listed in Section 2.
+
+L3 — CIRCULARITY:
+The offline argmin is a definition over fully evaluated total costs.
+It is not used as evidence that those costs are cheap to obtain.
+The coarse-statistic limitation uses the explicit countermodel of
+AUDIT 77.2 and is not extended to a universal impossibility claim.
+
+L4 — INDEPENDENT PROOF:
+The three information models are separated by what information they
+supply: coarse counts, maintained exact current summaries, or the
+complete workload and exact total costs. Each conclusion is restricted
+to what follows from that information.
+
+L5 — COUNTERMODEL:
+The E1/E2 countermodel from AUDIT 77.2 establishes that the listed
+coarse statistics do not determine exact boundary work. It is not
+misrepresented as proving different optimal strategies.
+
+L6 — PREMISE REMOVAL:
+Without a fixed primitive cost model, numerical total-cost comparison
+is undefined.
+Without exact indexes, exact current boundary sets may require
+reachability computation.
+Without a known future workload or justified model, future amortized
+cost cannot be certified.
+Without a formal adversary and selector model, no online competitive
+lower bound is established.
+
+L7 — DOMAIN:
+Finite explicit directed relations and finite query/update workloads
+as specified in AUDITS 74-77.2.
+
+L8 — CLASSIFICATION:
+Exact offline argmin characterization: ESTABLISHED.
+Coarse-statistic insufficiency for exact boundary-cost reconstruction:
+ESTABLISHED for the stated statistics.
+Exact current boundary decision from exact maintained summaries:
+CONDITIONAL ON INDEX CORRECTNESS AND AVAILABILITY.
+Efficient universal selector: NOT ESTABLISHED.
+Universal selector impossibility: NOT ESTABLISHED.
+Universal online lower bound or competitive ratio: UNRESOLVED.
+Universal strategy winner: NOT ESTABLISHED.
+
+L9 — NON-IMPLICATIONS:
+This audit does not prove:
+- that A, B, or C is universally optimal;
+- that every hybrid loses or wins;
+- that all online selectors fail;
+- that a useful selector cannot exist;
+- that exact cost evaluation can be performed cheaply;
+- that a competitive ratio exists or does not exist;
+- that RB-2 is resolved;
+- that D_CC is formalized;
+- that the S3-C3 signature is complete;
+- that the Frozen Core is closed.
+
+============================================================
+9. GOVERNANCE AND END-OF-AUDIT REPORT
+============================================================
+
+Frozen Core: UNCHANGED.
+Volumes II-V: UNCHANGED.
+Appendix G: UNCHANGED.
+Theorem Registry: UNCHANGED.
+RL / CE / CE-V: UNCHANGED.
+
+New axioms: NONE.
+New primitive relation symbols: NONE.
+New canonical constructions: NONE.
+Architecture changes: NONE.
+
+WORK_COMPLETED:
+AUDIT 77.3 — bounded the strategy-selection claims under coarse
+statistics, maintained exact reachability summaries, and offline
+known-workload information.
+
+RESULT:
+The exact offline cost comparison is established. The stated coarse
+statistics do not determine exact boundary work. Exact maintained
+summaries support current exact boundary decisions only subject to
+their maintenance and integrity costs. No universal efficient selector,
+universal impossibility theorem, or online competitive guarantee is
+established.
+
+EVIDENCE:
+AUDIT 74 boundary equivalence.
+AUDIT 75 workload-dependent comparison.
+AUDIT 76 fixed-S exact update rules and deletion limitations.
+AUDIT 77.1 common total-cost model and witness-count identity.
+AUDIT 77.2 break-even inequalities, workload counterexamples, and
+switching-cost accounting.
+The information-model separation and scope analysis in this audit.
+
+FILES:
+AUDITS 74, 75, 76, 77.1, and 77.2 read from main.
+This checkpoint records the closure boundary of the strategy-selection
+subproblem only.
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+No Frozen Core or architecture change.
+
+COMMIT:
+To be recorded after successful GitHub write.
+
+READBACK:
+To be completed after commit and content verification.
+
+LIMITATIONS:
+No empirical benchmark constants.
+No universal selector.
+No universal online lower bound or competitive ratio.
+No proof that every possible useful selector is impossible.
+No promotion of this research result into canonical OMEGA-ISOP theory.
+
+NEXT_STEP:
+STOP AUDIT 77 HERE.
+Return to the existing unresolved mathematical dependencies of
+OMEGA-ISOP. Do not start another selector sub-audit unless a precise
+dependency of the existing closure task requires it.
+
+END OF AUDIT 77.3
