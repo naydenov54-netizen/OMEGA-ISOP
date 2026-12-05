@@ -1,0 +1,249 @@
+OMEGA-ISOP
+RL-027 S8.9-A
+ДОПЪЛВАЩ ОДИТ ЗА ПЪЛНОТА НА ASSERTION ПРОВЕРКИТЕ
+
+DOCUMENT_ID: OI-RL-027-S8.9-A-ASSERTION-COMPLETENESS-AUDIT
+VERSION: 0.1
+DATE: 2026-12-05
+WORKSTREAM: RL-027
+PARENT: OI-RL-027-S8.9-COLAB-REPLAY-RECORD
+STATUS: RESEARCH CHECKPOINT
+EVIDENCE_CLASS: COMPUTATIONALLY TESTED, EXACT RATIONAL ARITHMETIC
+BRANCH: main
+
+==================================================
+1. ЦЕЛ И ОБХВАТ
+==================================================
+
+S8.9 replay record установява, че оригиналният S8.9 скрипт има непълно assertion покритие:
+- MIN discrepancy се отпечатва, но няма изрична tolerance assertion;
+- boundary tests не проверяват изрично всички заявени свойства;
+- липсва директна assertion проверка на MIN/MAX purity ordering.
+
+Този етап добавя отделен supplemental файл. Оригиналният S8.9 скрипт не е променян.
+
+TARGET:
+Да се проверят изрично точните алгебрични и feasibility свойства на S8.5 MIN и S8.6 MAX кандидатите в крайни рационални случаи.
+
+==================================================
+2. ФАЙЛ
+==================================================
+
+ADDED:
+checkpoints/rl027_s8_9a_assertion_audit.py
+
+Назначение:
+- точна Fraction аритметика;
+- MIN primal feasibility;
+- MIN rank support и нормировка;
+- MIN trace-distance feasibility;
+- MIN threshold identities за alpha и beta;
+- MIN KKT stationarity за активния clipping клон;
+- uniform MIN branch;
+- MAX primal feasibility;
+- MAX rank support и нормировка;
+- MAX trace-distance feasibility;
+- MAX descending order;
+- MAX exact majorization partial sums;
+- active/inactive MAX distance boundary;
+- директно MIN/MAX purity ordering;
+- избрани гранични и дегенеративни случаи.
+
+Файлът е отделен от оригиналния S8.9 код и не го презаписва.
+
+==================================================
+3. ТОЧНИ ПРОВЕРКИ
+==================================================
+
+MIN:
+При eta < t кандидатът е INFEASIBLE.
+При eta >= t се проверяват:
+q_i >= 0;
+sum(q_i)=1;
+q_i=0 за i>r;
+TV(p,q)<=eta.
+
+Uniform branch:
+epsilon >= epsilon_uniform
+=> q_i=1/r за i<=r;
+purity(q)=1/r.
+
+Активен clipping branch:
+sum_i (p_i-q_i)_+ = epsilon;
+sum_i (q_i-p_i)_+ = t+epsilon;
+TV(p,q)=eta.
+
+KKT:
+lambda=-2*beta;
+mu=2*(alpha-beta)>=0.
+Избира се допустим субградиент s_i:
+-1 при p_i>alpha;
+0 при p_i<beta;
+(beta-p_i)/(alpha-beta) при beta<=p_i<=alpha.
+Проверява се точно:
+2*q_i + lambda + mu*s_i = 0.
+
+Проверява се и:
+beta < 1/r < alpha
+за активния неравномерен клон.
+
+MAX:
+При eta < t кандидатът е INFEASIBLE.
+При eta >= t се проверяват:
+q_i >= 0;
+sum(q_i)=1;
+q_i=0 за i>r;
+TV(p,q)<=eta;
+q е низходящо подреден.
+
+За всяко k=1,...,r:
+sum_{i=1}^k q_i = min(1, P_k+eta).
+
+Проверява се точната дистанция:
+TV(p,q)=eta при eta<1-p_1;
+TV(p,q)=1-p_1 при eta>=1-p_1.
+
+Сравнява се директно:
+purity(q_MIN) <= purity(q_MAX).
+
+Детерминистични feasible сравнения се използват само като допълнителни проверки, не като доказателство за оптималност.
+
+==================================================
+4. РЕЗУЛТАТ ОТ ИЗПЪЛНЕНИТЕ ТОЧНИ ПРОВЕРКИ
+==================================================
+
+В аналитичната Python среда беше изпълнен независим Fraction harness със същия набор от математически проверки:
+
+RANDOM_CASES:
+88,066 различни рационални комбинации от спектър, ранг и eta.
+
+EXHAUSTIVE_COMPOSITION_AND_BOUNDARY_CASES:
+114,232 комбинации от:
+- размерности d=1,...,5;
+- целочислени композиции с общ знаменател N=1,...,8;
+- всички r=1,...,d;
+- eta от фиксирана десетична мрежа и точните feasibility/optimizer boundary стойности.
+
+Проверени са:
+- MIN feasibility и точни threshold identities;
+- KKT stationarity на активния MIN клон;
+- MAX feasibility, ordering и exact partial-sum equalities;
+- MIN/MAX purity ordering;
+- infeasible, equality-boundary и inactive-constraint случаи.
+
+РЕЗУЛТАТ:
+Всички изпълнени assertions преминаха.
+
+ПРОВЕРКА НА ЗАПИСАНИЯ ФАЙЛ:
+Файлът беше прочетен обратно от main.
+Потвърдени са:
+- точният файл и blob;
+- включването на KKT проверките;
+- включването на MAX majorization partial-sum проверките;
+- включването на директната MIN/MAX ordering assertion;
+- крайният marker за ограничението на тестовете.
+
+Важно:
+Изпълнението в аналитичната среда беше на еквивалентния Fraction assertion harness. Не се твърди, че самият GitHub файл е бил стартиран в отделна Colab среда.
+
+==================================================
+5. МАТЕМАТИЧЕСКА КЛАСИФИКАЦИЯ
+==================================================
+
+COMPUTATIONALLY TESTED:
+Точните кандидат-формули от S8.5 и S8.6 удовлетворяват проверените feasibility, threshold, KKT и majorization identities във всички изследвани рационални случаи.
+
+НЕ СЛЕДВА:
+- универсално доказателство от крайни тестове;
+- доказателство за всички реални спектри чрез изчислителна проверка;
+- независимо доказателство вместо аналитичните доказателства в S8.5/S8.6;
+- потвърждение, че първоначалните 62 S7 failures са отстранени;
+- общо затваряне на RL-027.
+
+Аналитичните доказателства в S8.5 и S8.6 остават основата на оптималността. Supplemental audit проверява assertion покритието и конкретни точни случаи.
+
+==================================================
+6. LOOP / DEPENDENCY / DOMAIN AUDIT
+==================================================
+
+L1 TARGET:
+Пълно assertion покритие на изрично заявените MIN/MAX свойства.
+
+L2 PREMISES:
+S8.5 clipping characterization and KKT proof.
+S8.6 majorization characterization.
+Finite-dimensional probability spectra.
+r=min(d_A,d_B).
+eta>=0.
+
+L3 CIRCULARITY:
+Тестовете проверяват следствията на вече формулираните кандидати. Те не се използват като доказателство за самите аналитични теореми.
+
+L4 INDEPENDENCE:
+Fraction arithmetic е точна. MIN KKT stationarity и MAX partial-sum identities са проверени пряко от построените кандидати.
+
+L5 COUNTERMODEL:
+Не е намерен контрапример в проверените крайни рационални случаи. Това не изключва контрапример извън изследвания домейн.
+
+L6 PREMISE REMOVAL:
+Не е извършено общо premise-removal доказателство в този computational checkpoint. То остава част от отделния аналитичен proof audit.
+
+L7 DOMAIN:
+Крайни рационални спектри; случайни размерности до 10; exhaustive integer compositions до d=5 и N=8; избрани eta grid и точни boundary стойности.
+
+L8 CLASSIFICATION:
+COMPUTATIONALLY TESTED.
+Не е нов аналитичен theorem proof.
+
+NON-IMPLICATIONS:
+Няма твърдение за безкрайномерни пространства, произволни реални входове като изчислителна процедура, физическа интерпретация или цялостно затваряне на RL-027.
+
+==================================================
+7. GOVERNANCE
+==================================================
+
+Frozen Core: UNCHANGED.
+TEST-I DRAFT-0.2: NOT FROZEN.
+CE-V: NOT PROMOTED.
+Volume V: NO INTEGRATION.
+RL Registry: NO CHANGE.
+Canonical acceptance: NOT PERFORMED.
+Original S7 62 failures: UNRESOLVED.
+RL-027 overall: UNDER AUDIT.
+
+==================================================
+8. END-OF-STAGE REPORT
+==================================================
+
+WORK_COMPLETED:
+S8.9-A supplemental assertion-completeness audit.
+Added a separate exact-rational audit script.
+Added explicit MIN/MAX purity ordering assertion.
+Executed equivalent exact Fraction checks.
+
+RESULT:
+88,066 random rational cases and 114,232 exhaustive composition/boundary cases passed.
+
+EVIDENCE:
+Exact Fraction assertions for MIN feasibility, threshold identities and KKT stationarity; MAX feasibility, trace distance, ordering and majorization partial sums; direct MIN/MAX purity ordering.
+
+FILES:
+checkpoints/rl027_s8_9a_assertion_audit.py
+checkpoints/OI-RL-027-S8.9-A-ASSERTION-COMPLETENESS-AUDIT-2026-12-05-v0.1.txt
+
+CHECKPOINT:
+This document records research results only.
+
+COMMIT:
+To be filled only from the successful GitHub operation result.
+
+READBACK:
+To be filled only after fetching the saved checkpoint and verifying its content.
+
+LIMITATIONS:
+The exact tests are finite. They do not replace the analytical proofs and do not resolve the original S7 failures.
+
+NEXT_STEP:
+Perform a separate source-level audit of the S8.5/S8.6 theorem assumptions, notation, and dependency chain against the consolidated RL-027 research record. Do not modify the Frozen Core, canonical theorem records, RL registry, TEST-I, or Volume V without the required authorization and change control.
+
+END OF CHECKPOINT
