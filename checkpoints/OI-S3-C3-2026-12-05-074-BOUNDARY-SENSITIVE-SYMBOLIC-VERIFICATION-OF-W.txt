@@ -1,0 +1,435 @@
+OMEGA-ISOP
+S3-C3 / RB-2 / FACTORIZATION REACHABILITY RESEARCH
+AUDIT 74 — BOUNDARY-SENSITIVE AND SYMBOLIC VERIFICATION OF W(S)
+DATE: 2026-12-05
+STATUS: EXACT BOUNDARY CHARACTERIZATION ESTABLISHED; COMPUTATIONAL ADVANTAGE CONDITIONAL
+RESEARCH RESULTS ONLY
+
+============================================================
+1. PURPOSE AND SCOPE
+============================================================
+
+AUDIT 73 established the exact equivalence:
+
+N2 IFF W(S) subset S,
+
+where Q=P#=E* o P o E* and W(S) is obtained by the successive E*, P, E* witness stages, with final endpoints restricted to I.
+
+This audit asks whether the inclusion can be checked in a boundary-sensitive or symbolic form using the E/P representations, and what representation properties such a procedure would require.
+
+The audit is abstract and relational. It does not assert that E or P has an authoritative OMEGA-ISOP-native interpretation, and it does not add axioms, primitives, or architecture.
+
+============================================================
+2. FIXED DEFINITIONS
+============================================================
+
+Let S0 be the carrier.
+Let I be the internal subset.
+Let S be any subset of I.
+Let T = I \ S.
+
+Assume E and P are binary relations on S0.
+E* is the reflexive-transitive closure of E.
+Composition uses the path convention.
+
+Recall:
+
+U(S) = {x in S0 | EXISTS u in S: u E* x}.
+
+V(S) = {y in S0 | EXISTS x in U(S): (x,y) in P}.
+
+W(S) = {v in I | EXISTS y in V(S): y E* v}.
+
+Define the reverse E*-boundary set:
+
+B(T) = {y in S0 | EXISTS v in T: y E* v}.
+
+Thus:
+- U(S) contains all E*-successors of S;
+- B(T) contains all E*-predecessors of the internal complement T.
+
+No finiteness assumption is needed for the set-theoretic results below.
+
+============================================================
+3. THEOREM 74.1 — EXACT BOUNDARY-SENSITIVE CHARACTERIZATION
+============================================================
+
+For every S subset I:
+
+W(S) subset S
+IFF
+(U(S) x B(T)) INTERSECTION P = EMPTY,
+
+where T=I\S.
+
+Equivalently, N2 holds exactly when there are no x,y such that:
+
+x in U(S),
+y in B(I\S),
+and (x,y) in P.
+
+PROOF: FORWARD DIRECTION.
+
+Assume W(S) subset S.
+
+Suppose, for contradiction, that there are x in U(S) and y in B(T) with (x,y) in P.
+
+By x in U(S), there exists u in S with u E* x.
+By y in B(T), there exists v in T with y E* v.
+
+Combining these witnesses:
+
+u E* x,
+(x,y) in P,
+y E* v.
+
+Therefore v belongs to W(S).
+
+But W(S) subset S, so v belongs to S.
+At the same time v belongs to T=I\S.
+Contradiction.
+
+Hence (U(S) x B(T)) INTERSECTION P is empty.
+
+PROOF: REVERSE DIRECTION.
+
+Assume (U(S) x B(T)) INTERSECTION P is empty.
+
+Take arbitrary v in W(S).
+
+By definition of W(S), there exist u in S and x,y in S0 such that:
+
+u E* x,
+(x,y) in P,
+y E* v,
+v in I.
+
+If v were not in S, then v would belong to T=I\S.
+
+The first witness gives x in U(S).
+The last witness gives y in B(T).
+Together with (x,y) in P, this gives:
+
+(x,y) in (U(S) x B(T)) INTERSECTION P,
+
+contrary to the assumption.
+
+Therefore v belongs to S.
+
+Since v was arbitrary, W(S) subset S.
+
+QED.
+
+CLASSIFICATION: ESTABLISHED.
+DOMAIN: arbitrary finite or infinite relational structures under the stated definitions.
+
+COROLLARY:
+N2 IFF (U(S) x B(I\S)) INTERSECTION P = EMPTY.
+
+This is an exact reformulation of N2, not a weaker condition and not a new closure principle.
+
+============================================================
+4. INTERPRETATION
+============================================================
+
+A violation of N2 exists exactly when there is a three-stage witness:
+
+S --E*--> x --P--> y --E*--> I\S.
+
+The boundary-sensitive test isolates the only P-edges that can cause a violation:
+
+- their source x must be E*-reachable from S;
+- their target y must be able to E*-reach an internal vertex outside S.
+
+All other P-edges are irrelevant to this particular closure query.
+
+This does not mean that all such P-edges can be ignored without proving the two reachability conditions. The exactness depends on computing or deciding U(S) and B(I\S) correctly.
+
+The test is query-sensitive to the boundary T=I\S. A different candidate S generally produces different U and B sets.
+
+============================================================
+5. FINITE EXPLICIT-GRAPH VERIFICATION
+============================================================
+
+Assume S0 is finite and E and P are given as explicit adjacency lists.
+
+A direct exact procedure is:
+
+STEP 1:
+Compute U(S) by a forward graph traversal in E starting from every vertex in S.
+
+STEP 2:
+Compute B(T) by a reverse graph traversal in E starting from every vertex in T.
+
+STEP 3:
+Inspect P-edges with source in U(S). Reject closure if an inspected edge has target in B(T).
+
+STEP 4:
+If no such P-edge exists after all relevant outgoing P-edges from U(S) have been checked, accept the inclusion W(S) subset S.
+
+The reverse traversal in Step 2 requires reverse E adjacency.
+
+If reverse adjacency is not supplied, it can be constructed by scanning all E-edges and building the transpose representation. That preprocessing cost must be counted.
+
+For n=|S0|, mE=|E|, and mP=|P|, a straightforward worst-case implementation with adjacency and membership indexes takes:
+
+O(n + mE + mP) time,
+O(n + mE) additional storage in a simple implementation that builds reverse E adjacency and stores the two reached-set markers.
+
+A more instance-sensitive accounting is:
+
+O(|U(S)| + number of E-edges scanned from U(S))
++
+O(|B(T)| + number of reverse E-edges scanned from B(T))
++
+O(number of P-edges scanned from U(S)).
+
+The last term can be written as:
+SUM over x in U(S) of outdegree_P(x).
+
+Membership testing for B(T) must be O(1) expected or O(log n) deterministic under the chosen set representation; that assumption belongs in the cost model.
+
+The procedure can stop early when it finds a violating P-edge. A successful closure result, however, requires completing the relevant searches and checking all P-edges from U(S), unless an exact index or proof mechanism certifies the absence of a crossing edge.
+
+The stated O(n+mE+mP) bound is an upper bound for this direct implementation, not a proven improvement over direct Q_I verification.
+
+============================================================
+6. SYMBOLIC VERIFICATION ROUTE
+============================================================
+
+The boundary characterization suggests a symbolic decision interface.
+
+Required exact operations:
+
+(S1) E-FORWARD:
+Return or decide membership in U(S)=E*(S).
+
+(S2) E-BACKWARD:
+Return or decide membership in B(T)={y | EXISTS v in T: y E* v}.
+
+(S3) P-CROSSING:
+Decide whether there exists (x,y) in P with x in U(S) and y in B(T).
+
+Then:
+
+N2 holds IFF P-CROSSING returns FALSE.
+
+A symbolic implementation need not materialize every pair in Q or Q_I. It may operate on symbolic set descriptions, decision diagrams, automata, predicates, or exact reachability indexes, provided the three operations are sound and complete for the represented E and P.
+
+However, merely writing U(S), B(T), or the crossing test symbolically is not a computational result. The representation must support the operations with a stated cost and a soundness/completeness argument.
+
+============================================================
+7. ADDITIONAL REPRESENTATION PROPERTIES REQUIRED
+============================================================
+
+The following are sufficient interface requirements for a meaningful symbolic or boundary-sensitive implementation. They are representation requirements, not new axioms of OMEGA-ISOP.
+
+R1 — CARRIER AND MEMBERSHIP:
+The carrier S0, internal subset I, and candidate S must have exact membership tests.
+
+R2 — EXACT E-REACHABILITY:
+The representation must support exact forward reachability from S under E, or return an exact symbolic representation of U(S).
+
+R3 — EXACT REVERSE E-REACHABILITY:
+The representation must support exact predecessor reachability into T under E, or return an exact symbolic representation of B(T).
+
+R4 — EXACT P-CROSSING QUERY:
+The representation must decide whether any P-edge leaves U(S) and enters B(T), with no false negatives.
+
+R5 — COMPLETENESS / INTEGRITY:
+Any precomputed index, summary, or symbolic representation must be guaranteed to describe the actual E and P relations being audited. A digest or an unverified summary alone does not establish this.
+
+R6 — UPDATE CONSISTENCY:
+If E, P, I, or S can change, the index must either be updated soundly or invalidated and recomputed. Stale reachability or crossing summaries are not admissible evidence.
+
+R7 — COST ACCOUNTING:
+Preprocessing time, memory, query time, update time, and verification of the index or proof object must all be counted.
+
+R8 — FINITE REPRESENTABILITY WHEN CLAIMED:
+For infinite structures, exact symbolic operations require an effective representation and decision procedure. Set-theoretic existence alone does not imply computability or finite certificates.
+
+Without these properties, a claimed symbolic shortcut is only a notation change.
+
+============================================================
+8. POSSIBLE FINITE-GRAPH INDEXES AND THEIR LIMITS
+============================================================
+
+A. REVERSE ADJACENCY FOR E
+
+A reverse E index makes B(T) computable by ordinary traversal from T in the transpose graph.
+
+It costs O(n+mE) to build in the usual explicit representation and O(n+mE) space in the worst case.
+
+This is a practical access improvement, not an asymptotic worst-case improvement over a full scan.
+
+B. STRONGLY CONNECTED COMPONENT CONDENSATION OF E
+
+Collapsing E strongly connected components yields a directed acyclic condensation graph. Reachability from S and into T can then be computed on that DAG.
+
+This can reduce repeated work when many queries reuse the same E, but:
+- building the condensation has preprocessing cost;
+- the condensation may still have Theta(n) vertices and Theta(mE) edges;
+- reachability on a DAG is not automatically constant-time;
+- transitive-closure indexes can require quadratic-scale storage in the worst case.
+
+No universal speedup follows.
+
+C. BITSET OR SYMBOLIC REACHABILITY INDEXES
+
+Bitsets or compressed symbolic sets may accelerate set unions and membership tests on some graph families.
+
+Their actual advantage depends on:
+- graph density and structure;
+- number of queries;
+- bitset width and memory limits;
+- compression effectiveness;
+- preprocessing and update costs.
+
+No general sublinear bound is established here.
+
+D. P-CROSSING INDEX
+
+A P-edge index may answer whether P intersects U(S) x B(T).
+
+For arbitrary explicit P, an exact worst-case query may still require inspecting all P-edges from U(S), or an equivalent precomputed structure whose construction and integrity costs must be counted.
+
+No universal constant-time crossing oracle is assumed.
+
+============================================================
+9. RELATION TO AUDIT 69 LOWER BOUND
+============================================================
+
+AUDIT 69 proves an adjacency-entry inspection limitation for exact deterministic verification in its stated explicit Q-adjacency-list model, under its stated nonempty-exit and reachable-vertex conditions and without trusted aggregate summaries.
+
+AUDIT 74 does not refute or bypass that result.
+
+The two audits use different access descriptions:
+
+- AUDIT 69 exposes Q_I adjacency entries directly.
+- AUDIT 74 factors Q as E* o P o E* and asks whether E/P representations provide a more useful access path.
+
+If E and P are merely explicit arbitrary adjacency lists with no additional structure, the boundary procedure may still inspect a worst-case linear number of E- and P-edges. The decomposition alone does not defeat the AUDIT 69 indistinguishability argument.
+
+If a reachability or crossing index is supplied, the model has changed. Its preprocessing, storage, integrity, and update costs must be included. An index is not free information.
+
+Therefore:
+- AUDIT 69 remains valid in its original model.
+- AUDIT 74 establishes a new exact query decomposition.
+- No universal lower complexity or universal upper improvement relative to AUDIT 69 is claimed.
+
+============================================================
+10. COUNTERCASES TO OVERCLAIMING
+============================================================
+
+CASE 1 — WORST-CASE DENSE E:
+
+If E is dense, computing U(S) or B(T) may itself require inspecting Theta(n^2) relation entries in an explicit representation. The boundary decomposition cannot guarantee a subquadratic procedure.
+
+CASE 2 — WORST-CASE P CROSSING SCAN:
+
+Even if U(S) and B(T) are already known, deciding that no P-edge crosses U(S) x B(T) may require inspecting every P-edge leaving U(S) when no crossing exists and no trusted crossing index is available.
+
+CASE 3 — MANY QUERIES WITH FIXED E/P:
+
+Preprocessing SCCs, reverse adjacency, or reachability indexes may amortize across many candidate sets S. This can yield practical gains for a specified workload, but the result is workload- and representation-dependent.
+
+CASE 4 — INFINITE STRUCTURES:
+
+The exact sets U(S) and B(T) exist set-theoretically, but may be non-computable or lack finite symbolic descriptions. No algorithm is implied for arbitrary infinite E and P.
+
+These cases prevent promoting the boundary characterization into a universal complexity theorem.
+
+============================================================
+11. OMEGA-ISOP SOURCE BOUNDARY
+============================================================
+
+AUDIT 70 found that the inspected primary sources do not provide an authoritative OMEGA-ISOP interpretation of Q_I on the abstract internal carrier, nor an existing closure theorem for a candidate S.
+
+AUDIT 74 works only after abstract E, P, S0, I, and S have been supplied.
+
+It does not establish:
+- that E and P are derived from D_CC;
+- that U(S) or B(T) are existing Frozen Core constructions;
+- that a symbolic reachability index exists in OMEGA-ISOP;
+- that the S3-C3 signature is complete;
+- that RB-2 is resolved.
+
+D_CC remains OPEN FORMALIZATION.
+RB-2 remains OPEN.
+S3-C3 signature remains UNRESOLVED.
+
+============================================================
+12. FINAL CLASSIFICATION
+============================================================
+
+ESTABLISHED:
+
+1. W(S) subset S IFF (U(S) x B(I\S)) INTERSECTION P = EMPTY.
+2. The condition is exactly equivalent to N2.
+3. The boundary form isolates the P-edges that can witness failure of N2.
+4. For finite explicit graphs, forward E traversal, reverse E traversal, and a P-crossing scan give a direct exact procedure.
+5. Exact symbolic verification is possible conditionally on exact E-forward, E-backward, and P-crossing operations.
+
+CONDITIONAL:
+
+A practical speedup may occur when E/P representations provide reusable reverse indexes, reachability indexes, compressed sets, or exact crossing queries, and when preprocessing and update costs are amortized over a suitable workload.
+
+NOT ESTABLISHED:
+
+1. A universal asymptotic improvement.
+2. A sublinear worst-case verifier for arbitrary explicit E/P graphs.
+3. A compact symbolic representation for arbitrary infinite structures.
+4. A free or trusted P-crossing oracle.
+5. An OMEGA-ISOP-native realization.
+6. A resolution of the AUDIT 69 lower bound in its original model.
+
+============================================================
+13. ARCHITECTURE PROTECTION
+============================================================
+
+Frozen Core: UNCHANGED.
+Volumes II-V: UNCHANGED.
+Appendix G: UNCHANGED.
+Theorem Registry: UNCHANGED.
+RL / CE / CE-V: UNCHANGED.
+
+New axioms: NONE.
+New primitive relation symbols: NONE.
+New canonical constructions: NONE.
+Architecture changes: NONE.
+
+All U, B, and crossing objects in this audit are auxiliary mathematical constructions for abstract relational analysis only.
+
+============================================================
+14. END-OF-SESSION REPORT
+============================================================
+
+WORK_COMPLETED:
+AUDIT 74 — exact boundary-sensitive characterization and symbolic verification requirements for W(S) subset S.
+
+RESULT:
+N2 IFF W(S) subset S IFF (U(S) x B(I\S)) INTERSECTION P = EMPTY.
+
+EVIDENCE:
+Direct two-direction proof of Theorem 74.1.
+Finite explicit-graph traversal procedure.
+Representation-property analysis.
+Consistency check against AUDITS 64, 69, 70, 72, and 73.
+
+FILES:
+This checkpoint only.
+
+CHECKPOINT:
+Research result only. No Frozen Core or architecture change.
+
+COMMIT:
+To be filled after successful GitHub write.
+
+READBACK:
+To be completed after commit.
+
+LIMITATIONS:
+No universal complexity improvement, no new lower-bound result, and no OMEGA-ISOP-native realization.
+
+NEXT_STEP:
+AUDIT 75 — define a precise finite-graph query workload and compare direct Q_I verification against the boundary-sensitive E/P procedure, including preprocessing, repeated-query amortization, memory, and adversarial graph families. Keep the comparison empirical/theoretical and do not infer a universal advantage.
