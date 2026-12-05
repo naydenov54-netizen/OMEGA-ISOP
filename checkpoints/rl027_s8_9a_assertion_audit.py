@@ -152,6 +152,10 @@ def check_max(p, r, eta):
         assert q[0] == 1
         assert tv(p, q) == 1-p[0]
 
+    qlo, _ = min_candidate(p, r, eta)
+    assert qlo is not None
+    assert purity(qlo) <= purity(q), ("MIN/MAX ordering", p, r, eta, qlo, q)
+
     # Deterministic feasible comparison points: checks only, not proof.
     for weights in ([1]*r, list(range(1, r+1)), list(range(r, 0, -1))):
         z = [F(w, sum(weights)) for w in weights] + [F(0)]*(len(p)-r)
