@@ -1,0 +1,246 @@
+OMEGA-ISOP
+S3-C3 / RB-2 / FACTORIZATION REACHABILITY RESEARCH
+AUDIT 72 — EXACT E/P CLOSURE DECOMPOSITION FOR Q=P#
+DATE: 2026-12-05
+STATUS: ABSTRACT RESULT ESTABLISHED; OMEGA-ISOP SOURCE REALIZATION OPEN
+RESEARCH RESULTS ONLY
+
+============================================================
+1. PURPOSE AND SCOPE
+============================================================
+
+Determine whether AUDIT 64 condition N2, under the AUDIT 71 identification Q=P#=E* o P o E*, can be replaced by separate closure conditions with respect to E and P.
+
+This audit concerns the abstract relational model only. It does not claim that S0, E, P, R_A, or R_B have been authoritatively induced by D_CC. No Frozen Core or architecture change is made.
+
+============================================================
+2. VERIFIED DEFINITIONS AND DOMAIN
+============================================================
+
+AUDIT 15:
+P# = E* o P o E*.
+
+AUDIT 54:
+Q = P#.
+
+AUDIT 64:
+I is the internal vertex set;
+Q_I = Q INTERSECTION (I x I);
+S is a subset of I.
+
+N2:
+For every u in S and every v in I:
+(u,v) in Q_I IMPLIES v in S.
+
+Equivalently, S is forward-closed under Q_I.
+
+E* denotes reflexive-transitive closure of E. Relational composition is read in the path sense:
+(x,z) in E* o P o E* iff there exist x1,x2 with
+x E* x1, (x1,x2) in P, and x2 E* z.
+
+Define:
+E_I = E INTERSECTION (I x I)
+P_I = P INTERSECTION (I x I).
+
+============================================================
+3. THEOREM 72.1 — GLOBAL E/P CLOSURE IS SUFFICIENT FOR N2
+============================================================
+
+Assume S subset I and S is forward-closed under E and P on the full carrier S0.
+
+Then S is forward-closed under E*:
+closure under E implies closure under every finite E-path, including zero-length paths.
+
+Take u in S and v in I with (u,v) in Q_I.
+By Q=E* o P o E*, there exist x,y in S0 such that:
+u E* x,
+(x,y) in P,
+y E* v.
+
+E*-closure gives x in S.
+P-closure gives y in S.
+E*-closure gives v in S.
+
+Therefore N2 holds.
+
+CLASSIFICATION: ESTABLISHED.
+The result is valid for arbitrary relational structures, finite or infinite, under the stated forward-closure convention.
+
+============================================================
+4. THEOREM 72.2 — N2 IMPLIES INTERNAL P-CLOSURE
+============================================================
+
+Since E* is reflexive:
+P subset E* o P o E* = Q.
+
+Restricting to I x I:
+P_I subset Q_I.
+
+If N2 holds, then for every u in S and v in I:
+(u,v) in P_I IMPLIES (u,v) in Q_I IMPLIES v in S.
+
+Therefore N2 implies forward closure of S under P_I.
+
+CLASSIFICATION: ESTABLISHED.
+
+Important scope qualification:
+N2 only implies P_I-closure. It does not in general imply closure under P-edges whose target lies outside I.
+
+============================================================
+5. COUNTERMODEL 72-A — N2 DOES NOT IMPLY E-CLOSURE
+============================================================
+
+Let:
+S0 = I = {0,1,2}
+E = {(0,1)}
+P = {(2,2)}
+S = {0}.
+
+Then:
+E* = {(0,0),(0,1),(1,1),(2,2)}.
+
+Because P has only the loop at 2:
+Q = E* o P o E* = {(2,2)}.
+
+N2 holds for S={0}: there is no Q-edge whose source belongs to S.
+
+P-closure holds.
+
+E-closure fails because:
+(0,1) in E,
+0 in S,
+1 not in S.
+
+Thus:
+N2 DOES NOT IMPLY E-CLOSURE.
+
+This is a finite countermodel. It refutes equivalence between N2 and the conjunction of global E- and P-closure.
+
+============================================================
+6. COUNTERMODEL 72-B — INTERNAL E_I/P_I CLOSURE IS NOT SUFFICIENT
+============================================================
+
+Let:
+S0 = {s,a,b,t}
+I = {s,t}
+E = {(s,a),(b,t)}
+P = {(a,b)}
+S = {s}.
+
+Then:
+E_I = EMPTY
+P_I = EMPTY.
+
+Consequently S is forward-closed under both E_I and P_I.
+
+However:
+s E* a,
+(a,b) in P,
+b E* t.
+
+Therefore:
+(s,t) in E* o P o E* = Q_I.
+
+Since t not in S, N2 fails.
+
+Thus:
+E_I-CLOSURE AND P_I-CLOSURE DO NOT IMPLY N2.
+
+The reason is that the intermediate vertices a and b lie outside I. Restricting E and P to I x I discards the path segments that generate an internal Q-edge.
+
+============================================================
+7. EXACT LOGICAL RELATION
+============================================================
+
+The established implications are:
+
+GLOBAL E-CLOSURE AND GLOBAL P-CLOSURE
+IMPLIES N2
+IMPLIES P_I-CLOSURE.
+
+The first implication is strict: Countermodel 72-A.
+
+The reverse implication from E_I/P_I closure to N2 is false: Countermodel 72-B.
+
+No equivalence between N2 and separate E/P closure has been established.
+
+In particular, replacing N2 by global E/P closure is a sound sufficient substitute but is strictly stronger in general. Replacing it by closure under E_I and P_I is unsound.
+
+============================================================
+8. CONSEQUENCES FOR AUDITS 64-69
+============================================================
+
+AUDIT 64 uses N2 as the forward-closure condition in its negative-certificate schema.
+
+AUDIT 69 studies the cost of verifying that condition under its explicit adjacency-list model.
+
+AUDIT 72 does not remove N2 from that certificate schema and does not invalidate the AUDIT 69 lower bound.
+
+A global E/P closure proof could establish N2 by a different proof route, but only if:
+(a) E and P are available on the full carrier S0;
+(b) the candidate S is independently proved closed under both relations;
+(c) the intermediate vertices in the E*-P-E* witness remain covered by those global closure facts.
+
+No reduction in verification cost follows automatically. The cost of establishing global E/P closure must also be counted.
+
+============================================================
+9. SOURCE-REALIZATION BOUNDARY
+============================================================
+
+The results above are abstract relational theorems.
+
+They do not establish:
+- that S0 is authoritatively constructed from D_CC;
+- that E is source-authoritatively induced by R_A and R_B;
+- that P is an admissible OMEGA-ISOP relation;
+- that a candidate certificate S is closed under E or P by an existing Frozen Core rule;
+- that Q=P# is a primitive or canonical Frozen Core relation.
+
+D_CC formalization remains OPEN.
+RB-2 remains OPEN.
+S3-C3 signature remains UNRESOLVED.
+
+============================================================
+10. ARCHITECTURE PROTECTION
+============================================================
+
+Frozen Core: UNCHANGED.
+New axioms: NONE.
+New primitive relation symbols: NONE.
+Architecture changes: NONE.
+Volumes / Registry / CE / CE-V / RL: UNCHANGED.
+
+============================================================
+11. END-OF-SESSION REPORT
+============================================================
+
+WORK_COMPLETED:
+AUDIT 72 abstract E/P closure decomposition for Q=P#.
+
+RESULT:
+Global E- and P-forward-closure imply N2.
+N2 implies P_I-forward-closure because P_I is a subset of Q_I.
+N2 does not imply E-forward-closure.
+E_I/P_I closure alone does not imply N2.
+
+EVIDENCE:
+Direct repository readback of AUDIT 71, AUDIT 15, AUDIT 54, AUDIT 64, AUDIT 69, and AUDIT 70.
+Two explicit finite countermodels and direct relational proofs.
+
+FILES:
+This checkpoint.
+
+CHECKPOINT:
+Created as RESEARCH RESULTS ONLY.
+
+COMMIT:
+To be filled after successful GitHub write.
+
+READBACK:
+To be completed after commit.
+
+LIMITATIONS:
+No OMEGA-ISOP-native realization or complexity improvement is established.
+
+NEXT_STEP:
+AUDIT 73 — determine whether the AUDIT 64 certificate can use a weaker, exact condition based on the E*-P-E* witnesses reachable from S into I, without assuming global E/P closure; compare its logical strength and verification cost with N2.
