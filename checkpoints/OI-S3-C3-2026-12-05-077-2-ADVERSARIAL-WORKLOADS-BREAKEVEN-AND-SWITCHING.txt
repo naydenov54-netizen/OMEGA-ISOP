@@ -219,10 +219,13 @@ The exact Q_I contains only (b,c).
 After its initial construction, every query with S_i subset A scans
 no outgoing Q_I entry from S_i. Its per-query work is O(|S_i|).
 
-The straightforward construction of Q from E/P has a one-time
-polynomial preprocessing cost, including all-pairs E* and witness counts.
-For this family that cost is O(n^2) with the direct traversal and
-single-P-edge construction.
+For this family, compute the strongly connected components of E
+using a linear-time SCC algorithm in O(n+mE)=O(n^2). The condensation
+has only three vertices: the component A and the singleton components
+{b} and {c}. The P-edge (b,c) then induces exactly one Q-edge.
+Constructing this Q_I therefore costs O(n^2) including SCC preprocessing.
+This is a family-specific bound; SCC condensation does not yield a
+universal small quotient for arbitrary E.
 
 For sufficiently many distinct S_i queries, the one-time construction
 can be amortized against repeated Theta(n^2) boundary recomputations.
@@ -287,14 +290,13 @@ preprocessing.
 AUDIT 76 gives an exact E-deletion procedure, but it recomputes U and B
 inside their old regions to preserve alternative paths and cycles.
 
-Consider a sequence in which each deleted E-edge is a bridge-like
-connection from the S-reachable region to a large downstream region.
-A single deletion can remove Theta(n) vertices from U.
+For example, let one edge connect S to the head of a long directed
+chain. Repeatedly delete and reinsert that same edge. Each deletion
+removes the entire downstream chain from U; each reinsertion restores
+it. Thus the exact restricted traversal can repeatedly pay
+Theta(n+mE) work per toggle.
 
 The affected-P-edge correction may then inspect Theta(mP) incidences.
-
-For a sequence of such deletions, Strategy B can repeatedly pay
-Theta(n+mE+mP) per update.
 
 The fact that B is called incremental does not imply a small update cost.
 
