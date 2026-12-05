@@ -1,0 +1,632 @@
+OMEGA-ISOP
+S3-C3 / RB-2 / FACTORIZATION REACHABILITY RESEARCH
+AUDIT 77.2 — ADVERSARIAL WORKLOADS, BREAK-EVEN RULES, AND SWITCHING COSTS
+DATE: 2026-12-05
+STATUS: CONDITIONAL BREAK-EVEN CRITERIA ESTABLISHED; COARSE-STATISTIC SELECTOR REFUTED
+RESEARCH RESULTS ONLY
+
+============================================================
+1. EXACT TARGET
+============================================================
+
+AUDIT 77.2 tests whether the cost framework of AUDIT 77.1 yields a
+mathematically justified strategy choice among:
+
+A. FULL BOUNDARY RECOMPUTATION.
+B. INCREMENTAL BOUNDARY MAINTENANCE.
+C. DIRECT Q_I MAINTENANCE.
+
+The audit:
+- derives explicit break-even inequalities;
+- constructs workloads favoring each representation;
+- charges strategy-switching and state-conversion costs;
+- tests whether coarse graph statistics suffice to predict the winner.
+
+The domain remains finite explicit directed relations with Q=P#=E* o P o E*.
+No universal selector or OMEGA-ISOP-native implementation is assumed.
+
+============================================================
+2. COMMON COST NOTATION
+============================================================
+
+For a fixed workload W, use the following total costs:
+
+A_A(W) = Strategy A preprocessing plus all full boundary recomputations.
+
+A_B(W) = Strategy B initialization, all incremental E/P updates,
+         all reinitializations caused by changes of S, and query reads.
+
+A_C(W) = Strategy C construction of E*, M and Q_I, all exact E/P
+         maintenance, and all direct-Q queries.
+
+All costs are measured in one fixed primitive-operation model.
+Memory and worst-case latency remain separate feasibility/objective
+dimensions unless explicit weights are supplied.
+
+Let:
+q = number of queries;
+rS = number of candidate-set S changes;
+N_E+ = number of E insertions;
+N_E- = number of E deletions;
+N_P+ = number of P insertions;
+N_P- = number of P deletions.
+
+Let:
+a_i = actual cost of Strategy A at query i;
+b_j = actual cost of the corresponding Strategy B update j;
+c_j = actual cost of the corresponding Strategy C update j;
+qB_i = Strategy B query-read cost;
+qC_i = Strategy C direct-Q query cost;
+I_B = Strategy B initialization cost;
+I_C = Strategy C initial Q construction cost;
+R_B = cost of one Strategy B reinitialization after an S change.
+
+Then:
+
+A_A(W) = preprocessing_A + SUM_i a_i.
+
+A_B(W) = I_B
+         + SUM_j b_j
+         + rS * R_B
+         + SUM_i qB_i.
+
+A_C(W) = I_C
+         + SUM_j c_j
+         + SUM_i qC_i.
+
+Common input-update costs may be cancelled only if they are genuinely
+identical for all strategies. Strategy-specific indexes and their
+maintenance cannot be cancelled.
+
+============================================================
+3. EXACT BREAK-EVEN INEQUALITIES
+============================================================
+
+B BEATS A on the specified workload exactly when:
+
+I_B + SUM_j b_j + rS*R_B + SUM_i qB_i
+<
+preprocessing_A + SUM_i a_i,
+
+subject to B's memory and latency constraints.
+
+C BEATS A exactly when:
+
+I_C + SUM_j c_j + SUM_i qC_i
+<
+preprocessing_A + SUM_i a_i,
+
+subject to C's memory and latency constraints.
+
+C BEATS B exactly when:
+
+I_C + SUM_j c_j + SUM_i qC_i
+<
+I_B + SUM_j b_j + rS*R_B + SUM_i qB_i,
+
+again subject to memory and latency constraints.
+
+These are necessary-and-sufficient comparisons of the actual total costs
+under the fixed primitive-operation model. They are not yet a cheap
+decision procedure: some terms, especially reachability-affected regions,
+may require performing or maintaining the very structures being compared.
+
+For certified estimates, let LB_X and UB_X be valid lower and upper
+bounds on strategy X's total cost.
+
+X is certified faster than Y only if:
+
+UB_X < LB_Y.
+
+If the intervals overlap, the winner is not certified by those bounds.
+
+Big-O estimates alone cannot establish a concrete break-even point.
+
+============================================================
+4. ADVERSARIAL FAMILY A — B FAVORED BY FIXED S AND SMALL P UPDATES
+============================================================
+
+Let I=S0 have n vertices.
+Let E be the complete directed relation on I.
+Let S be a fixed nonempty proper subset of I, and T=I\S.
+
+Then:
+
+U(S)=I.
+B(T)=I.
+
+Therefore:
+
+kappa = |P INTERSECTION (U x B)| = |P|.
+
+For any insertion or deletion of one P-edge:
+- Strategy B changes kappa by exactly +1 or -1;
+- its P-update work is O(1) expected with the indexes of AUDIT 76.
+
+Now consider Strategy C for insertion of p=(x,y).
+
+Since E is complete:
+
+Pred_I(x)=I.
+Succ_I(y)=I.
+
+Thus every one of the n^2 witness counts M(u,v) changes by 1.
+The exact Strategy C P-update touches n^2 entries in this representation.
+
+A full boundary recomputation by Strategy A also scans dense E and the
+relevant P incidence on each query.
+
+For a workload with:
+- fixed S;
+- many queries;
+- a small number of P updates;
+- exact B state already initialized;
+
+B can amortize initialization and answer queries by reading kappa=0.
+It can be asymptotically cheaper than repeatedly recomputing the boundary
+state and cheaper than the straightforward all-pairs witness-count update
+of C.
+
+This family does not prove B is universally optimal. It isolates a
+workload in which the fixed-S incremental state is particularly useful.
+
+============================================================
+5. ADVERSARIAL FAMILY B — C FAVORED BY MANY S-CHANGES AND SPARSE Q
+============================================================
+
+Let A be a set of n internal vertices, with n>=2.
+Add two internal vertices b and c.
+Set I=S0=A UNION {b,c}.
+
+Let E contain every directed edge between distinct vertices of A.
+There are no E-edges between A and {b,c}, and no E-edges incident to b
+or c except reflexive reachability in E*.
+
+Let:
+
+P={(b,c)}.
+
+Then:
+
+Q=E* o P o E* = {(b,c)}.
+
+Thus Q_I has exactly one edge.
+
+For every query S_i satisfying:
+EMPTY != S_i != A,
+with S_i subset A:
+
+U(S_i)=A.
+B(I\S_i)=A UNION {b,c}.
+
+The unique P-edge has source b, which is not in U(S_i).
+Therefore the boundary crossing set is empty and N2 is true.
+
+COST CONSEQUENCES:
+
+Strategy A:
+Each query must recompute U and B from E. Since E on A is dense,
+the ordinary explicit traversal scans Theta(n^2) E-entries.
+
+Strategy B:
+The maintained U, B and kappa are specific to S_i.
+Under AUDIT 76, a change of S requires exact reinitialization.
+For rS distinct candidate-set changes, the safe cost includes
+rS boundary reinitializations, each with dense-E work.
+
+Strategy C:
+The exact Q_I contains only (b,c).
+After its initial construction, every query with S_i subset A scans
+no outgoing Q_I entry from S_i. Its per-query work is O(|S_i|).
+
+The straightforward construction of Q from E/P has a one-time
+polynomial preprocessing cost, including all-pairs E* and witness counts.
+For this family that cost is O(n^2) with the direct traversal and
+single-P-edge construction.
+
+For sufficiently many distinct S_i queries, the one-time construction
+can be amortized against repeated Theta(n^2) boundary recomputations.
+
+Therefore C can be preferable on this family.
+
+The result is conditional on the stated workload and representation.
+It is not a universal advantage for direct Q maintenance.
+
+============================================================
+6. ADVERSARIAL FAMILY C — A/B FAVORED BY SPARSE FACTORS AND DENSE Q
+============================================================
+
+Use the AUDIT 75 chain family.
+
+Let A={a1,...,a(2r)} and add isolated t.
+Set S0=I=A UNION {t}.
+Let E be the directed chain:
+
+a1 -> a2 -> ... -> a(2r).
+
+Let:
+
+P={(ar,a(r+1))}.
+S=A.
+T={t}.
+
+Then:
+
+|E|=2r-1.
+|P|=1.
+|Q_I|=r^2.
+
+The boundary state is:
+
+U=A.
+B={t}.
+
+There is no P-edge crossing U x B, so N2 is true.
+
+Strategy A computes the two boundary sets and scans one P-edge:
+Theta(r) edge work.
+
+Strategy B has the same order of initialization for fixed S and can
+answer repeated queries by reading its exact crossing count. With no
+updates, its one-time state can be amortized.
+
+Strategy C must maintain or construct the dense explicit Q_I.
+Its query from S scans r^2 Q-entries to certify the true closure result,
+and its Q representation requires Theta(r^2) output storage.
+
+Thus explicit direct-Q maintenance can be substantially worse than
+boundary E/P for this family.
+
+This is the counterexample to any claim that C must win after
+preprocessing.
+
+============================================================
+7. ADVERSARIAL FAMILY D — FREQUENT E DELETIONS CAN ERASE B'S ADVANTAGE
+============================================================
+
+AUDIT 76 gives an exact E-deletion procedure, but it recomputes U and B
+inside their old regions to preserve alternative paths and cycles.
+
+Consider a sequence in which each deleted E-edge is a bridge-like
+connection from the S-reachable region to a large downstream region.
+A single deletion can remove Theta(n) vertices from U.
+
+The affected-P-edge correction may then inspect Theta(mP) incidences.
+
+For a sequence of such deletions, Strategy B can repeatedly pay
+Theta(n+mE+mP) per update.
+
+The fact that B is called incremental does not imply a small update cost.
+
+Strategy A can be competitive if queries are infrequent relative to
+updates, or if a full recomputation is already needed after each state
+change. Strategy C may also be expensive because E deletions can alter
+all-pairs E* and many witness counts.
+
+No strategy is guaranteed to win on this family without the exact
+query/update schedule and representation costs.
+
+============================================================
+8. SWITCHING COST AND HYBRID SCHEDULE
+============================================================
+
+A hybrid is a schedule of strategy choices, not a free fourth algorithm.
+
+Let the workload be partitioned into consecutive phases:
+
+W = W_1, W_2, ..., W_h.
+
+Let s_j in {A,B,C} be the strategy used in phase j.
+
+Let K(s_(j-1),s_j) be the exact conversion cost when switching from
+the previous strategy to the next. It includes:
+- construction of the new strategy's state;
+- validation of transferred state;
+- index construction;
+- discarded-state costs where relevant;
+- any temporary extra memory required during conversion.
+
+Then:
+
+T_H(W) =
+SUM over j of T_(s_j)(W_j | actual starting state)
++
+SUM over j=2..h K(s_(j-1),s_j).
+
+If a state cannot be transferred with a proved invariant, its conversion
+cost must include full initialization of the destination strategy.
+
+The hybrid beats a fixed strategy X only if:
+
+T_H(W) < T_X(W),
+
+with all conversion, memory, and latency costs included.
+
+A hybrid cannot be declared superior merely because it chooses the
+locally cheapest-looking strategy at each query. Repeated switching can
+cost more than the saved query work.
+
+A switching policy also needs a rule for when to switch. A threshold
+based only on current query cost is insufficient if future workload
+length is unknown.
+
+============================================================
+9. COARSE-STATISTIC SELECTOR — EXPLICIT LIMITATION
+============================================================
+
+Global counts such as:
+
+n, mE, mP, mQ,
+
+and even the in/out-degree sequence of E, do not determine the exact
+boundary regions U, B or the affected regions after an update.
+
+COUNTERMODEL:
+
+Take S0=I={1,2,3,4}.
+Let:
+
+P={(1,1),(1,3),(3,1),(3,3)}.
+
+Define E1 as the directed 4-cycle:
+
+1->2, 2->3, 3->4, 4->1.
+
+Define E2 as two directed 2-cycles:
+
+1->2, 2->1, 3->4, 4->3.
+
+Both E1 and E2 have:
+- n=4;
+- mE=4;
+- indegree 1 and outdegree 1 at every vertex.
+
+P is identical in both structures, with mP=4.
+
+For E1, E* is the complete relation on all four vertices.
+Since P is nonempty:
+
+Q1=E1* o P o E1*=I x I,
+so mQ1=16.
+
+For E2, E* has two strongly connected blocks:
+{1,2} and {3,4}.
+The four P-edges cover all four ordered pairs of blocks.
+Therefore:
+
+Q2=E2* o P o E2*=I x I,
+so mQ2=16.
+
+Thus both structures have the same:
+- n;
+- mE;
+- mP;
+- mQ;
+- E indegree/outdegree sequence;
+- P relation;
+- Q relation.
+
+Now set:
+
+S={1}.
+T={2,3,4}.
+
+For E1:
+
+U1={1,2,3,4}.
+B1={1,2,3,4}.
+The number of P-edges with source in U1 is 4.
+
+For E2:
+
+U2={1,2}.
+B2={1,2,3,4}.
+The number of P-edges with source in U2 is 2.
+
+Therefore the same coarse global statistics and even the same explicit
+Q relation do not determine the actual boundary traversal region or
+P-incidence scan count.
+
+This refutes a selector that claims to infer exact A/B boundary costs
+from only those coarse statistics.
+
+SCOPE:
+
+The countermodel does not refute every possible selector using richer
+information. A selector may inspect more of E/P or maintain reachability
+summaries. But then the cost of obtaining, validating, and updating that
+information must be counted.
+
+No universal impossibility theorem for all local-statistic selectors is
+claimed. The term "locally observable" must be formally defined before
+such a theorem can be stated.
+
+============================================================
+10. WHAT A CERTIFIABLE SELECTOR MAY USE
+============================================================
+
+A selector may use certified bounds on:
+
+For A:
+- forward and reverse traversal work for the current S;
+- relevant P-edge incidence from U;
+- preprocessing/index costs.
+
+For B:
+- current exact U and B;
+- exact affected-region sizes for a proposed update;
+- P incidence around changed U/B vertices;
+- remaining query count or a justified workload horizon;
+- S-change frequency.
+
+For C:
+- Q_I size and relevant outgoing volume from S;
+- witness-count update volumes;
+- all-pairs E* construction/maintenance costs;
+- matrix memory and threshold-update costs.
+
+However, several of these quantities are not free observations:
+- U and B require exact reachability;
+- changed U/B regions require dynamic reachability analysis;
+- Q_I and dQ(S) require exact Q information;
+- M update volumes require predecessor/successor reachability sets.
+
+If the selector computes these quantities from scratch at every decision,
+its selection overhead may erase the benefit it seeks.
+
+A valid selector therefore needs one of:
+1. maintained exact statistics whose update costs are included;
+2. certified upper/lower bounds cheap to obtain from the representation;
+3. a stated probabilistic workload model with justified estimates;
+4. an offline known workload.
+
+No such universal selector is established in this audit.
+
+============================================================
+11. FINAL DECISION RULE
+============================================================
+
+For a known workload and fixed operation model:
+
+1. Remove strategies that violate the memory budget.
+2. Compute or certify total cost intervals for A, B and C.
+3. Include all preprocessing, updates, S-change reinitializations,
+   query work, and switching costs.
+4. Select X only when its upper bound is below the lower bounds of
+   all competing feasible strategies, if a certified winner is required.
+5. If bounds overlap, report the decision as unresolved or choose only
+   under an explicitly stated estimation policy.
+6. Re-evaluate only when new information is obtained; charge the
+   information-gathering and state-conversion costs.
+
+For multiple objectives without specified weights, retain the
+Pareto-optimal strategies rather than forcing a single winner.
+
+============================================================
+12. AUDIT L1-L9
+============================================================
+
+L1 — EXACT TARGET:
+Derive break-even criteria and test selectors for A/B/C on finite
+explicit graph workloads.
+
+L2 — PREMISES:
+AUDIT 74 boundary equivalence; AUDIT 76 fixed-S maintenance;
+AUDIT 77.1 witness-count characterization and cost framework;
+AUDIT 75 workload families.
+
+L3 — CIRCULARITY:
+The break-even inequalities compare total costs without presupposing
+a winning strategy. The countermodels are explicit graph constructions.
+
+L4 — INDEPENDENT PROOF:
+Each workload family is analyzed from its exact E, P, E*, Q, U, B,
+and query/update structure. Switching cost is added explicitly.
+
+L5 — COUNTERMODEL:
+The E1/E2 construction shows that coarse global counts and degree
+sequences do not determine boundary work, even when Q is identical.
+
+L6 — PREMISE REMOVAL:
+Without a fixed primitive cost model, numerical break-even comparisons
+are undefined.
+Without a specified workload horizon, online amortization cannot be
+certified.
+Without conversion costs, hybrid comparisons are incomplete.
+Without a formal definition of "local statistics", no universal
+impossibility theorem for local selectors is well-posed.
+
+L7 — DOMAIN:
+Finite explicit directed relations and finite update/query workloads.
+
+L8 — CLASSIFICATION:
+Break-even inequalities: ESTABLISHED as exact cost comparisons.
+Adversarial workload families: ESTABLISHED.
+Switching-cost accounting: ESTABLISHED.
+Coarse-count selector limitation: REFUTED by countermodel.
+Universal online selector: UNRESOLVED.
+Universal hybrid superiority: REFUTED as a general claim by
+workload-dependent counterexamples.
+
+L9 — NON-IMPLICATIONS:
+This audit does not prove:
+- that A, B, or C is universally optimal;
+- that every hybrid loses or wins;
+- that no useful local selector can exist;
+- that all exact cost estimates require full reachability recomputation;
+- a universal competitive ratio;
+- an OMEGA-ISOP-native implementation;
+- resolution of RB-2 or the S3-C3 signature.
+
+============================================================
+13. GOVERNANCE
+============================================================
+
+Frozen Core: UNCHANGED.
+Volumes II-V: UNCHANGED.
+Appendix G: UNCHANGED.
+Theorem Registry: UNCHANGED.
+RL / CE / CE-V: UNCHANGED.
+
+New axioms: NONE.
+New primitive relation symbols: NONE.
+New canonical constructions: NONE.
+Architecture changes: NONE.
+
+All graph families and selector models are auxiliary finite-graph
+research objects only.
+
+STATUS: RESEARCH RESULTS ONLY.
+
+============================================================
+14. END-OF-SESSION REPORT
+============================================================
+
+WORK_COMPLETED:
+AUDIT 77.2. Derived exact break-even inequalities, constructed workloads
+favoring B, C, and boundary E/P over direct Q, included switching costs,
+and refuted the sufficiency of coarse global counts and degree sequences
+for determining exact boundary work.
+
+RESULT:
+No strategy is universally optimal. A hybrid is justified only when
+its phase-specific savings exceed all conversion and switching costs.
+The exact offline selector is argmin of fully charged total costs subject
+to resource constraints. A universal online selector is not established.
+Coarse graph statistics alone are insufficient.
+
+EVIDENCE:
+Explicit finite graph constructions.
+AUDIT 75 sparse-factor/dense-Q and sparse-Q/dense-E families.
+AUDIT 76 exact fixed-S update rules.
+AUDIT 77.1 exact witness-count and common cost framework.
+E1/E2 countermodel with identical n, mE, mP, mQ and degree sequence.
+
+FILES:
+AUDIT 75, AUDIT 76, AUDIT 77.1 read from main.
+This checkpoint records the present sub-audit.
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+No Frozen Core or architecture change.
+
+COMMIT:
+To be filled after successful GitHub write.
+
+READBACK:
+To be completed after commit.
+
+LIMITATIONS:
+No empirical benchmark constants.
+No universal online/competitive selector.
+"Locally observable" remains a family of models until formally specified.
+No OMEGA-ISOP-native source realization.
+
+NEXT_STEP:
+AUDIT 77.3 — formalize a selector under a precisely stated information
+model. Compare (i) coarse statistics only, (ii) maintained exact
+reachability summaries, and (iii) offline workload knowledge. Determine
+which guarantees are possible in each model and state any lower bound
+only for the exact model proved.
+
+END OF AUDIT 77.2
