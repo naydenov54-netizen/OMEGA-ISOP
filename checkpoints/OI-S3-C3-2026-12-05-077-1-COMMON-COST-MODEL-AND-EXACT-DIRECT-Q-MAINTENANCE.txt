@@ -1,0 +1,651 @@
+OMEGA-ISOP
+S3-C3 / RB-2 / FACTORIZATION REACHABILITY RESEARCH
+AUDIT 77.1 — COMMON COST MODEL AND EXACT DIRECT-Q MAINTENANCE
+DATE: 2026-12-05
+STATUS: EXACT COST FRAMEWORK ESTABLISHED; STRATEGY SELECTION CONDITIONAL
+RESEARCH RESULTS ONLY
+
+============================================================
+1. EXACT TARGET
+============================================================
+
+AUDIT 77.1 establishes a common finite-graph workload model for the three
+strategies proposed after AUDIT 76:
+
+A. FULL BOUNDARY RECOMPUTATION.
+B. INCREMENTAL BOUNDARY MAINTENANCE.
+C. DIRECT Q_I MAINTENANCE.
+
+The target predicate is the same in all three strategies:
+
+N2:
+For every u in S and v in I:
+(u,v) in Q_I IMPLIES v in S.
+
+The audit must:
+- charge preprocessing, queries, updates, and memory;
+- respect the fixed-S scope of AUDIT 76;
+- give an exact witness-count representation for Q=P#;
+- avoid claiming that a strategy is universally optimal.
+
+The domain is finite explicit directed relations. No claim is made for
+arbitrary infinite structures or an OMEGA-ISOP-native implementation.
+
+============================================================
+2. COMMON MODEL AND WORKLOAD
+============================================================
+
+Let S0 be a finite carrier, n=|S0|.
+Let I subset S0.
+Let E and P be binary relations on S0.
+Let E* be reflexive-transitive closure.
+Let:
+
+Q = E* o P o E*.
+Q_I = Q INTERSECTION (I x I).
+
+For each query time i, the candidate set is S_i subset I and
+T_i = I \ S_i.
+
+Define:
+
+U_i = {x in S0 | EXISTS s in S_i: s E* x}.
+
+B_i = {y in S0 | EXISTS t in T_i: y E* t}.
+
+By AUDIT 74:
+
+N2 for S_i
+IFF
+P INTERSECTION (U_i x B_i) = EMPTY.
+
+A workload W consists of:
+- q closure queries (S_i);
+- a sequence of single-edge insertions/deletions in E and P;
+- possible changes of S_i between queries;
+- a fixed carrier S0 and fixed internal set I.
+
+All strategies must process the same update/query sequence and return the
+same N2 answer after each query.
+
+Notation:
+mE=|E|, mP=|P|, mQ=|Q_I|.
+eF_i = number of E-edges scanned by the forward traversal for U_i.
+eB_i = number of reverse-E edges scanned by the reverse traversal for B_i.
+pU_i = number of P-edges scanned with source in U_i.
+dQ_i = number of Q_I outgoing entries scanned from S_i before completion
+       or the first detected violation.
+
+Cost accounting uses explicit primitive-operation counts where available.
+Big-O bounds are upper bounds, not exact crossover estimates.
+
+============================================================
+3. STRATEGY A — FULL BOUNDARY RECOMPUTATION
+============================================================
+
+For every query S_i:
+
+1. Compute U_i by forward E traversal from S_i.
+2. Compute B_i by reverse E traversal from T_i.
+3. Scan P-edges with source in U_i.
+4. Reject N2 if a scanned P-edge has target in B_i.
+5. Accept N2 only after all relevant P-edges have been checked.
+
+A direct instance-sensitive query cost is:
+
+A_i =
+O(n + |U_i| + eF_i + |B_i| + eB_i + pU_i).
+
+The O(n) term is a conservative allowance for fresh membership-marker
+initialization. Timestamped markers can reduce repeated initialization,
+but their implementation cost must be counted.
+
+If reverse E adjacency is not supplied, construct it once at cost
+O(n+mE) time and O(n+mE) storage. Reuse is valid only while E is unchanged;
+updates to E must also update this index.
+
+For q queries over a fixed E/P state:
+
+A_TOTAL = preprocessing_A + SUM(i=1..q) A_i.
+
+For changing E/P, A recomputes the boundary state at each query. The input
+adjacency indexes are updated as part of the common representation cost.
+A does not retain U_i, B_i, or the crossing count as a maintained state.
+
+Worst-case per-query upper bound:
+
+A_i = O(n + mE + mP).
+
+This is exact boundary recomputation, not construction of all of Q.
+
+============================================================
+4. STRATEGY B — INCREMENTAL BOUNDARY MAINTENANCE
+============================================================
+
+AUDIT 76 maintains, for fixed S and T=I\S:
+
+U = Reach_E(S).
+B = Pre_E(T).
+kappa = |P INTERSECTION (U x B)|.
+
+The exact decision is:
+
+N2 IFF kappa=0.
+
+AUDIT 76 establishes:
+- exact E insertion propagation for U and B;
+- exact E deletion by recomputation restricted to old U and old B;
+- exact P-edge insertion/deletion updates to kappa;
+- exact affected-P-edge correction when U or B changes.
+
+The straightforward state storage is:
+
+O(n + mE + mP),
+
+including forward/reverse E indexes, forward/reverse P indexes,
+membership markers, and traversal workspace.
+
+For fixed S:
+
+B_TOTAL =
+initialization_B
++ SUM(update costs from AUDIT 76)
++ O(1) per query to read (kappa=0).
+
+Update bounds:
+
+P insertion/deletion:
+O(1) expected membership/count work with suitable edge indexes.
+
+E insertion:
+new forward/reverse reachability propagation plus affected-P-edge
+enumeration; safe worst-case O(n+mE+mP).
+
+E deletion:
+restricted recomputation inside old U and old B plus affected-P-edge
+enumeration; safe worst-case O(n+mE+mP).
+
+These are worst-case upper bounds. AUDIT 76 does not establish a
+sublinear worst-case or amortized update bound.
+
+CRITICAL FIXED-S LIMIT:
+
+AUDIT 76 assumes S and T remain fixed during the update sequence.
+If S changes, the old U, B, and kappa are not certified as the new state.
+The safe exact action is to reinitialize from the new S and T, at a cost
+of the same order as Strategy A initialization.
+
+Therefore, for a workload with S changes:
+
+B_TOTAL must include one full boundary reinitialization after each
+candidate-set change, unless a separately proved set-update algorithm is
+introduced. No such general set-update algorithm is assumed here.
+
+A change to S is not an E/P edge update and must not be treated as free.
+
+============================================================
+5. STRATEGY C — EXACT DIRECT-Q MAINTENANCE
+============================================================
+
+This strategy maintains Q_I explicitly while E and P change.
+
+For finite S0 define the reachability indicator:
+
+R(u,x)=1 if u E* x;
+R(u,x)=0 otherwise.
+
+For u,v in S0 define the nonnegative integer witness count:
+
+M(u,v) =
+SUM over (x,y) in P of R(u,x) * R(y,v).
+
+THEOREM 77.1 — EXACT WITNESS-COUNT CHARACTERIZATION
+
+For every u,v in S0:
+
+(u,v) in Q
+IFF
+M(u,v)>0.
+
+PROOF:
+
+By relational composition:
+
+(u,v) in E* o P o E*
+
+iff there exist x,y in S0 such that:
+u E* x,
+(x,y) in P,
+y E* v.
+
+Each P-edge (x,y) contributes exactly 1 to M(u,v) precisely when both
+reachability conditions hold. Therefore at least one such witness exists
+iff the finite sum M(u,v) is positive.
+
+QED.
+
+Consequently, for u,v in I:
+
+(u,v) in Q_I IFF M(u,v)>0.
+
+The count M is not the number of paths in E. It counts P-edge witnesses
+for the two-sided E*-reachability composition. Multiple witnesses are
+allowed and must be counted separately.
+
+============================================================
+6. EXACT P-EDGE UPDATES FOR STRATEGY C
+============================================================
+
+Assume E is unchanged, so R is unchanged.
+
+Let p=(x,y) be inserted into P and assume p was absent.
+
+Define:
+
+Pred_I(x) = {u in I | u E* x}.
+Succ_I(y) = {v in I | y E* v}.
+
+Then for every pair:
+
+u in Pred_I(x), v in Succ_I(y):
+
+M'(u,v)=M(u,v)+1.
+
+All other M entries remain unchanged.
+
+For deletion of an existing P-edge (x,y), subtract 1 on exactly the same
+Cartesian product Pred_I(x) x Succ_I(y).
+
+Q_I adjacency changes only at threshold crossings:
+
+- On insertion, add (u,v) to Q_I only if old M(u,v)=0.
+- On deletion, remove (u,v) from Q_I only if new M'(u,v)=0.
+
+This is exact because Q membership is equivalent to M>0.
+
+The update work for one P-edge is proportional to:
+
+|Pred_I(x)| * |Succ_I(y)|
+
+plus the cost of updating the Q_I adjacency index at threshold crossings.
+
+The worst-case number of affected pairs is |I|^2.
+
+Thus a P-only update is not generally O(1) for Strategy C. Treating it as
+constant-time would omit the Cartesian-product witness updates.
+
+============================================================
+7. EXACT E-EDGE UPDATES FOR STRATEGY C
+============================================================
+
+An E update changes E* and can therefore change many entries of R and M.
+
+Let R' be the exact reflexive-transitive reachability relation after the
+single E-edge update. Let P remain fixed.
+
+The exact new witness count is:
+
+M'(u,v) =
+SUM over (x,y) in P of R'(u,x) * R'(y,v).
+
+Therefore:
+
+M'(u,v)-M(u,v) =
+SUM over (x,y) in P [
+  R'(u,x)*R'(y,v) - R(u,x)*R(y,v)
+].
+
+This identity is exact for both insertion and deletion. It accounts for
+the case where both reachability factors change for the same P-edge; no
+endpoint-only update rule is valid in general.
+
+SAFE EXACT FALLBACK:
+
+1. Compute the new all-pairs E* relation R'.
+2. Recompute all M'(u,v) from R' and P.
+3. Rebuild or update Q_I from the condition M'(u,v)>0.
+
+A straightforward bound is:
+
+All-pairs E*:
+O(n*(n+mE)) by a graph traversal from each source.
+
+Witness-count recomputation:
+O(n^2*mP) by direct enumeration of all (u,v) pairs and all P-edges.
+
+Threshold extraction for Q_I:
+O(n^2).
+
+Thus a safe simple E-update bound is:
+
+O(n*(n+mE) + n^2*mP + n^2).
+
+Storage is O(n^2 + n + mE + mP), including the reachability and
+witness-count matrices.
+
+These are fallback upper bounds, not lower bounds. A more advanced exact
+dynamic transitive-closure or witness-maintenance algorithm may improve
+some instances, but it requires a separate proof and a complete cost
+accounting. AUDIT 76 does not provide such an all-pairs index: it maintains
+only U and B for one fixed S.
+
+============================================================
+8. QUERY COST AND S-CHANGES UNDER STRATEGY C
+============================================================
+
+Once Q_I is maintained exactly, a query S checks all Q_I outgoing entries
+from vertices in S until either:
+- an edge to I\S is found, proving N2 false; or
+- all such entries have been inspected, proving N2 true.
+
+The query cost is:
+
+C_QUERY_i = O(|S_i| + dQ_i).
+
+Worst case:
+
+O(|S_i| + mQ).
+
+A change of S does not require updating Q_I, because Q_I depends on E and
+P, not on the candidate S. Only the next query scan changes.
+
+This is a genuine distinction from Strategy B, whose maintained U, B,
+and kappa are candidate-S-specific.
+
+If an authoritative explicit Q_I is already supplied independently,
+Strategy C may start without constructing it. In this audit, however,
+Q is identified with E* o P o E*. Any claim that Q_I is already available
+must state how its exact consistency with E and P is established and
+charge that validation or trust assumption.
+
+============================================================
+9. COMMON TOTAL-COST COMPARISON
+============================================================
+
+For a fixed finite workload W, define:
+
+T_A(W) = all Strategy A preprocessing and per-query costs.
+
+T_B(W) = Strategy B initialization
+         + all E/P update costs
+         + all reinitializations caused by S changes
+         + query-read costs.
+
+T_C(W) = Strategy C construction
+         + all E/P update costs
+         + all direct-Q query costs.
+
+Memory bounds:
+
+A:
+O(n+mE+mP), with reverse-E storage if required.
+
+B:
+O(n+mE+mP), including reverse E and both P incidence directions.
+
+C:
+O(n^2+n+mE+mP) for the straightforward all-pairs R and M representation;
+Q_I can be represented by the positive entries of M rather than stored
+as a second independent matrix.
+
+All strategy-specific preprocessing, index construction, adjacency
+maintenance, invalidation, and memory must be included.
+
+Costs common to all strategies may be omitted from a comparison only
+when they are genuinely identical and have the same implementation cost.
+
+============================================================
+10. MATHEMATICALLY JUSTIFIED SELECTION CRITERION
+============================================================
+
+There is no workload-independent winner.
+
+For a fully specified finite workload and a fixed primitive-operation
+model, the offline time selector is:
+
+Choose argmin {T_A(W), T_B(W), T_C(W)}
+
+subject to the chosen memory and latency constraints.
+
+If memory is a hard budget M_max, a strategy is feasible only if:
+
+Memory_X(W) <= M_max.
+
+If time, memory, and worst-case update latency are all objectives without
+a specified exchange rate, the correct comparison is Pareto dominance,
+not an arbitrary weighted sum.
+
+A strategy X Pareto-dominates Y only if:
+- X uses no more total time;
+- X uses no more memory;
+- X has no greater relevant update/query latency;
+- at least one comparison is strict.
+
+A weighted scalar objective is permissible only after its weights or
+resource priorities have been specified. No weights are assumed here.
+
+For certified rather than estimated selection, let:
+LB_X(W) and UB_X(W) be valid lower and upper bounds on total cost.
+
+X is certified faster than Y only if:
+
+UB_X(W) < LB_Y(W).
+
+If the intervals overlap, the comparison is unresolved. Big-O upper
+bounds alone cannot prove a practical break-even point.
+
+For an online workload whose future updates and queries are unknown,
+no globally optimal selector follows from the present results. Such a
+claim would require a workload model, prediction assumptions, or a
+competitive-analysis theorem. Switching strategies also has a conversion
+cost and must be charged.
+
+============================================================
+11. BREAK-EVEN CONDITIONS
+============================================================
+
+For fixed S and a known sequence of updates:
+
+B is faster than A only if:
+
+initialization_B
++ SUM(B update costs)
++ SUM(B query costs)
+<
+SUM(A full-recomputation query costs),
+
+and B satisfies the memory budget.
+
+For Strategy C:
+
+construction_C
++ SUM(C update costs)
++ SUM(C direct-Q query costs)
+<
+SUM(A full-recomputation query costs),
+
+and C satisfies the memory budget.
+
+C beats B only if its full construction, all P/E witness updates, direct
+query scans, and memory constraints compare favorably against B's
+initialization, affected-region updates, S-change reinitializations,
+and query reads.
+
+These inequalities are exact decision templates. Their terms must be
+instantiated from the actual graph and workload. They do not imply that
+the required estimates are always cheap to obtain.
+
+============================================================
+12. COUNTERMODELS TO PREMATURE SELECTION
+============================================================
+
+CASE A — MANY QUERIES, FIXED S, FEW SMALL UPDATES:
+
+B can amortize its one-time initialization and answer each query by
+reading kappa=0. This can beat repeated A recomputation when affected
+regions remain small.
+
+This is conditional; an E deletion can still trigger large restricted
+recomputation.
+
+CASE B — MANY DIFFERENT CANDIDATE SETS S_i, FIXED E/P:
+
+B must reinitialize for each S change under the present theorem.
+C does not rebuild Q_I merely because S changes.
+A also recomputes per query.
+
+This workload can favor C if Q_I is not too expensive to construct and
+maintain. It does not prove that C wins for all such workloads.
+
+CASE C — SPARSE E/P, DENSE Q:
+
+AUDIT 75's chain family gives a genuine setting where boundary E/P
+verification is cheaper than scanning an already materialized dense Q_I.
+This can favor A or B over C, depending on query/update frequency.
+
+CASE D — SPARSE Q_I, DENSE E:
+
+AUDIT 75's dense-E counterfamily gives a setting where direct Q_I
+verification can be much cheaper than recomputing E-boundary reachability.
+This can favor C if Q_I is already available or its construction cost is
+amortized.
+
+CASE E — FREQUENT E UPDATES:
+
+Strategy C's safe fallback may recompute all-pairs E* and all witness
+counts. Strategy B can also incur large deletion recomputations, but
+AUDIT 76's fixed-S state can remain cheaper on instances with small
+affected regions.
+
+No case establishes a universal winner.
+
+============================================================
+13. AUDIT L1-L9
+============================================================
+
+L1 — EXACT TARGET:
+Compare A, B, C on the same finite E/P update and S-query workload.
+
+L2 — PREMISES:
+AUDIT 74 exact boundary equivalence; AUDIT 76 fixed-S exact maintenance;
+Q=P#=E* o P o E* from the abstract research layer.
+
+L3 — CIRCULARITY:
+The witness-count theorem follows directly by expanding relational
+composition. The strategy selector does not assume a winner.
+
+L4 — INDEPENDENT PROOF:
+Theorem 77.1 proves Q membership iff M>0. P-update and E-update formulas
+follow by exact finite-sum identities.
+
+L5 — COUNTERMODEL:
+AUDIT 75's sparse-factor/dense-Q and sparse-Q/dense-E families prevent
+universal dominance. S changes separately expose the fixed-S boundary
+of AUDIT 76.
+
+L6 — PREMISE REMOVAL:
+Without finite S0, the finite witness-count matrix and stated algorithms
+do not apply as written.
+Without exact E* maintenance, Strategy C cannot claim exact Q updates.
+Without fixed S, AUDIT 76 cannot be applied without reinitialization or
+a new theorem.
+Without a specified memory budget or cost priorities, there is no
+single multi-objective optimum.
+
+L7 — DOMAIN:
+Finite explicit directed relations and finite update/query sequences.
+No universal result for infinite or symbolic structures.
+
+L8 — CLASSIFICATION:
+Theorem 77.1: ESTABLISHED.
+P-edge witness update: ESTABLISHED.
+E-edge witness-count identity: ESTABLISHED.
+Straightforward exact Strategy C fallback bounds: PROVED UNDER CONDITIONS.
+Common cost framework: ESTABLISHED AS AN ACCOUNTING FRAMEWORK.
+Universal strategy winner: NOT ESTABLISHED.
+Online optimal selector: UNRESOLVED.
+
+L9 — NON-IMPLICATIONS:
+This audit does not prove:
+- Strategy B is always fastest;
+- Strategy C is always fastest;
+- the hybrid is always fastest;
+- a sublinear dynamic transitive-closure algorithm;
+- a universal break-even point;
+- a compact Q_I representation for arbitrary systems;
+- OMEGA-ISOP-native admissibility of E/P operations;
+- resolution of RB-2 or the S3-C3 signature.
+
+============================================================
+14. GOVERNANCE
+============================================================
+
+Frozen Core: UNCHANGED.
+Volumes II-V: UNCHANGED.
+Appendix G: UNCHANGED.
+Theorem Registry: UNCHANGED.
+RL / CE / CE-V: UNCHANGED.
+
+New axioms: NONE.
+New primitive relation symbols: NONE.
+New canonical constructions: NONE.
+Architecture changes: NONE.
+
+All R, M, U, B, and kappa objects are auxiliary finite-graph research
+objects. No source-level OMEGA-ISOP promotion is made.
+
+STATUS: RESEARCH RESULTS ONLY.
+
+============================================================
+15. END-OF-SESSION REPORT
+============================================================
+
+WORK_COMPLETED:
+AUDIT 77.1. Established a common workload/cost framework for A, B, and C;
+proved the exact witness-count characterization for Q=P#; derived exact
+P-update and E-update identities; identified the fixed-S limitation of B;
+and stated a conditional offline/Pareto selector.
+
+RESULT:
+The three strategies can be compared rigorously only after fixing the
+same workload, primitive cost model, memory budget, and update/query
+sequence. Strategy C admits exact witness-count maintenance. P updates
+affect a Cartesian product of E-predecessors and E-successors; E updates
+can change all-pairs reachability and require a separately proved dynamic
+closure method or the stated full fallback. No strategy is universally
+optimal.
+
+EVIDENCE:
+Direct derivation from relational composition and finite-sum identities.
+AUDIT 74 exact boundary theorem.
+AUDIT 76 exact fixed-S maintenance rules.
+AUDIT 75 workload counterfamilies.
+
+FILES:
+AUDIT 74, AUDIT 75, AUDIT 76 read from main.
+This checkpoint records the present sub-audit.
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+No Frozen Core or architecture change.
+
+COMMIT:
+To be filled after successful GitHub write.
+
+READBACK:
+To be completed after commit.
+
+LIMITATIONS:
+No measured implementation constants.
+No specialized dynamic all-pairs E* algorithm proved.
+No universal online selector.
+No OMEGA-ISOP-native source realization.
+
+NEXT_STEP:
+AUDIT 77.2 — derive explicit adversarial workload families and exact
+break-even inequalities for A/B/C, including the cost of switching
+between strategies. Determine whether any nontrivial selector can be
+certified from locally observable graph statistics without solving the
+same reachability problem it is trying to optimize.
+
+END OF AUDIT 77.1
