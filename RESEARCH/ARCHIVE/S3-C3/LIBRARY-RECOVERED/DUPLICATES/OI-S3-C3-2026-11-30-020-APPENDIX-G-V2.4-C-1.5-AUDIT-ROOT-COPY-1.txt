@@ -1,0 +1,161 @@
+OMEGA-ISOP
+S3-C3 / APPENDIX G v2.4-C-1.5
+FOLLOW-UP SOURCE ALIGNMENT AND LOGICAL AUDIT
+RECORD: OI-S3-C3-2026-11-30-020-APPENDIX-G-V2.4-C-1.5-AUDIT
+STATUS: TEMPORARY RESEARCH RECORD; NON-CANONICAL
+DATE: 2026-11-30
+BRANCH TARGET: temp/91-6C-research-workspace
+PATH TARGET: TEMP-RESEARCH/RLlab/
+
+1. INPUT AND SOURCE STATUS
+
+The complete user-supplied text of Appendix G, identified as RESEARCH ADDENDUM TO VOLUME V v2.4-C-1.5, dated 2026-11-28, was received and analyzed.
+
+The document explicitly identifies itself as separate, non-canonical research record; not a replacement master, canonical amendment, or theorem-registration record. It is evidence of recorded research assumptions and claims, not by itself an authoritative canonical specification. No claim is made that the supplied text was independently authenticated against a repository source file or historical primary source.
+
+2. SOURCE-EXPLICIT CONTENT RECOVERED
+
+G.2 records:
+A = (U0, #)
+# : U0 x U0 -> {TRUE, FALSE}
+A1: NOT(x # x)
+A2: x # y IFF y # x
+A3: x # y -> (x # z OR z # y), for every z
+
+Under complete Boolean realization and classical logic:
+x ~ y IFF NOT(x # y)
+
+The document asserts ~ is an equivalence relation under A1-A3. It explicitly disallows intuitionistic/non-Boolean generalization and requires apartness embeddings to preserve AND reflect:
+x #1 y IFF f(x) #2 f(y).
+
+It corrects the invalid proposed pattern a~b, b~c, a#c as inadmissible under the stated frozen A1-A3/classical assumptions.
+
+G.3 records P2.3 quotient-based strong apartness amalgamation under stated assumptions. The result is source-reported and still requires independent proof audit before formal theorem registration. It is limited to pure apartness and does not cover arbitrary added relations, constraints, operations, or dynamics.
+
+G.4 records free relational amalgamation by component relation union, mixed tuples false, agreement on common substructure assumed, and restricted scope without relation-apartness coupling.
+For n-ary R, quotient descent condition:
+(x1 ~ y1 AND ... AND xn ~ yn) -> (R(x1,...,xn) IFF R(y1,...,yn))
+is stated necessary and sufficient for R to descend to S/~. This alone is not a general compatibility criterion for arbitrary constraint theories.
+
+G.5 fixes classification relative to a specified structure class K, constraints Gamma, admissible span and embedding notion, and ordinary versus strong amalgamation:
+Class I: canonical specified construction satisfies Gamma for every admissible span.
+Class II: canonical construction fails somewhere, but an alternative admissible amalgam exists for every span in the specified class.
+Class III: at least one admissible span has no amalgam in the specified class satisfying constraints.
+Failure of canonical construction alone does not establish Class III.
+
+G.6 defines C_R: R(x,y) -> NOT(x # y), equivalently R(x,y) -> x~y. It considers T_R (transitivity) and a two-edge test. No obstruction is reported in the minimal test; no universal alternative amalgamation claim is made.
+
+G.7 defines C_R*: R(x,y) -> x#y. Together with T_R, the test forces R(a,c) and hence a#c. The text states this finite configuration is consistent with A1-A3, since A3 does not force a#c from a#b and b#c and does not prohibit it. No general amalgamation theorem is claimed.
+
+G.8 describes quotient-level transitive closure:
+E = R_QA UNION R_QB
+R_Q = TC(E)
+R_P(x,y) IFF R_Q(pi_P(x), pi_P(y))
+with proof obligations including all additional coupling constraints and ordinary/strong intersection. It is conditional and is not P2.3's canonical construction.
+
+G.9-G.13 list evidence boundaries, open structural criteria, safeguards, next actions, and final status. G.14 states no changes to frozen/master/theorem registry.
+
+3. LOGICAL AUDIT: C_R
+
+C_R: R(x,y) -> x~y
+
+Any R-edge has endpoints in the same ~ equivalence class. For an R-path R(x0,x1), ..., R(x(n-1),xn), C_R yields adjacent equivalences; by transitivity of ~, all path vertices lie in one equivalence class, so x0~xn. This path statement is valid and does not require T_R.
+
+IMPORTANT QUOTIENT CONSEQUENCE:
+If R satisfies C_R and descends to Q=S/~, every quotient R-edge is a loop: R_Q([x],[y]) implies [x]=[y]. Thus the descended relation is supported only on the diagonal. Transitive closure of a diagonal-only quotient relation remains diagonal-only. Therefore quotient-level TC cannot create cross-equivalence-class connectivity in the C_R case.
+
+This is a structural consequence, not an amalgamation theorem. Additional constraints, embeddings, signature, and common-core semantics may still obstruct an amalgam.
+
+4. LOGICAL AUDIT: C_R*
+
+C_R*: R(x,y) -> x#y
+
+Together with T_R, R(a,b) AND R(b,c) -> R(a,c) -> a#c.
+The finite pattern is compatible with A1-A3 as stated. A3 is disjunctive and does not imply a#c from a#b and b#c.
+
+If the full structure imposes other axioms, additional arity relations, loops, symmetry, or mixed constraints, compatibility of this finite test is not sufficient to establish consistency of the whole theory. No Class III conclusion follows.
+
+5. T1-T5 ALIGNMENT
+
+Prior restricted model:
+T1: R binary and transitive in both components.
+T2: coordinatewise ~-invariance for quotient descent.
+T3: common quotient embeds injectively into component quotients.
+T4: common quotient is induced substructure.
+T5: descended component relations agree on common quotient.
+
+Appendix G:
+- G.4 explicitly supports quotient descent criterion for n-ary relations, not only binary R.
+- G.4 requires common-substructure agreement for the free relational amalgam.
+- G.8 lists induced common substructure, correctly defined quotient pushout, embedding preservation/reflection, coupling preservation, and ordinary/strong intersection as separate proof obligations.
+- G.5 emphasizes K, Gamma, embedding notion, and strong-vs-ordinary amalgamation must be fixed.
+
+Alignment verdict: T1-T5 are a sufficient package only for the previously specified restricted construction/model, not a recovered complete S3-C3 constraint signature. For any n-ary R_i, quotient descent requires coordinatewise ~-invariance across all n positions. A binary T1 assumption cannot be applied to an n-ary primitive relation without explicit reduction or definition.
+
+6. PRIMARY SIGNATURE RECOVERY: UPDATED STATUS
+
+Appendix G v2.4-C-1.5 does NOT provide:
+- complete primitive S3-C3 relation signature;
+- arity of every primitive relation;
+- complete Gamma coupling theory;
+- canonical interpretation of R := colim(D_CC);
+- full relational embedding semantics;
+- full induced-common-substructure semantics for all relations;
+- frozen decomposition/indecomposability definitions.
+
+It provides research variables and test constraints, notably R, C_R, C_R*, T_R, plus a proposed hypergraph dependency model. These remain research notation and must not be relabeled canonical signature or axioms.
+
+UPDATED STATUS: supplied Appendix is a complete research addendum, but authoritative canonical S3-C3 signature remains NOT RECOVERED.
+
+7. STRUCTURAL CONNECTEDNESS
+
+The proposed H(M)=(V,E), E=E_R UNION E_C remains a candidate representation only. No equivalence is proved between connectivity in this candidate hypergraph, R-only decomposition, full decomposition under R,#,~, and coupling constraints, and frozen OMEGA-ISOP decomposition semantics.
+
+Apartness or equivalence classification cannot automatically be treated as positive dependency edges. Doing so may trivialize connectivity or alter intended decomposition. Necessary-and-sufficient structural connectedness and indecomposability criteria remain OPEN.
+
+8. CLASSIFICATION AND THEOREM STATUS
+
+For C_R:
+- Minimal test: no obstruction observed.
+- Path closure stays within a single ~-class.
+- Universal alternative-amalgamation: NOT PROVED.
+- Class II: NOT ESTABLISHED.
+
+For C_R* + T_R:
+- Minimal test compatible with A1-A3.
+- Universal amalgamation: NOT PROVED.
+- Class I or II: NOT ESTABLISHED.
+- Class III: NOT ESTABLISHED.
+
+For full S3-C3:
+- K and complete Gamma not recovered.
+- Signature and arities not recovered.
+- Embedding and decomposition semantics not recovered.
+- Universal classification cannot yet be responsibly attempted.
+
+9. NEXT ACTIONS
+
+1. Independently audit P2.3 proof from primary assumptions.
+2. Recover authoritative full S3-C3 signature and arities.
+3. Recover all coupling axioms, especially relation/apartness interaction, and establish source status.
+4. Recover formal relational embedding and induced-substructure semantics.
+5. Recover frozen decomposition and indecomposability definitions.
+6. Formalize quotient-level TC alternative under explicit assumptions, including the C_R diagonal consequence.
+7. Test ordinary and strong amalgamation separately.
+8. Prove preservation/reflection of embeddings and common-core intersection for each proposed construction.
+9. Only then attempt universal classification or minimal Class III obstruction.
+
+10. GOVERNANCE
+
+Frozen Core: UNCHANGED
+Volume IV: UNCHANGED
+Volume V master: UNCHANGED
+Appendix G: remains separate non-canonical research record
+Theorem registry: UNCHANGED
+Canonical signature: NOT CLAIMED RECOVERED
+New axioms: NONE
+New canonical definitions: NONE
+New theorem registration: NONE
+Global certification: NOT CLAIMED
+
+END OF RECORD
