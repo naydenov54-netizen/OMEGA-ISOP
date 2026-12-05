@@ -1,0 +1,362 @@
+OMEGA-ISOP
+S3-C3 / FACTORIZATION REACHABILITY RESEARCH
+AUDIT 69 — LOCAL VERIFICATION OF NEGATIVE REACHABILITY CERTIFICATES
+DATE: 2026-12-05
+STATUS: RESEARCH RESULTS ONLY
+BRANCH: main
+
+==================================================
+1. EXACT TARGET
+==================================================
+
+Question:
+
+Can a verifier validate the AUDIT 64 negative certificate condition N2 (forward closure) without inspecting every outgoing adjacency entry of vertices in S?
+
+The result must distinguish:
+- arbitrary finite relational structures;
+- finite graphs represented by explicit adjacency lists;
+- graphs accompanied by additional trusted indexes or authenticated summaries;
+- certificate construction cost;
+- independent certificate verification cost.
+
+This audit proves a limitation only for a stated deterministic adjacency-list access model. It does not claim a universal impossibility for every proof system or graph representation.
+
+==================================================
+2. BASE SETUP
+==================================================
+
+Let A be a finite boundary set.
+Let I be a finite internal set, disjoint from A.
+Let Q be a binary relation on A UNION I.
+Let Q_I = Q INTERSECT (I x I).
+
+For fixed a,b in A:
+
+E_a = {u in I | (a,u) in Q}.
+F_b = {u in I | (u,b) in Q}.
+
+A negative certificate is S subset I satisfying:
+
+N1: E_a subset S.
+
+N2: For every u in S and v in I:
+    (u,v) in Q_I IMPLIES v in S.
+
+N3: S INTERSECT F_b = EMPTY.
+
+By AUDIT 64, N1-N3 imply Reach_I(a,b)=FALSE.
+
+Let Adj(u) be the explicit outgoing internal adjacency list of u.
+Let d(u) = |Adj(u)|.
+
+The adjacency-list representation stores, for each u, its degree d(u) and its d(u) neighbor entries. A verifier may query individual degree fields and individual adjacency-list entries.
+
+==================================================
+3. VERIFICATION MODEL
+==================================================
+
+Define the deterministic adjacency-entry query model:
+
+(V1) The graph is represented by explicit adjacency lists.
+
+(V2) A verifier may inspect a degree field d(u) and individual adjacency entries Adj(u)[j].
+
+(V3) The verifier may adapt its next query to all previous answers and to the supplied certificate.
+
+(V4) The verifier must be exact and sound for every finite graph represented in this model.
+
+(V5) The verifier has no trusted precomputed summary that already certifies a property of all outgoing neighbors of a vertex.
+
+(V6) The certificate may be any finite string. It is not assumed to be truthful merely because it was supplied by a prover.
+
+The query cost for N2 is the number of degree/adjacency entries inspected for vertices in S.
+
+The verifier is not given a special oracle that answers aggregate questions such as:
+"Does u have any outgoing neighbor outside S?"
+Such an oracle would be additional structural information and is excluded from V1-V6.
+
+==================================================
+4. THEOREM 69.1 — ADJACENCY-ENTRY INSPECTION REQUIREMENT
+==================================================
+
+Let G be a finite directed graph with a valid negative certificate S satisfying N1-N3.
+
+Assume:
+(a) F_b is nonempty;
+(b) F_b is disjoint from S, as required by N3;
+(c) u is a vertex in S;
+(d) the adjacency list of u contains at least one entry not inspected by a deterministic verifier.
+
+Then no deterministic verifier that accepts the supplied certificate on G and has inspected only the other entries can remain sound for all graphs in the model V1-V6.
+
+More precisely, there exists a graph G' differing from G only at that uninspected adjacency entry, for which the verifier receives exactly the same answers to all its queries, but Reach_I(a,b) is TRUE.
+
+PROOF
+
+Because S is a valid negative certificate, no outgoing edge from a vertex in S leads to F_b. In particular, the uninspected adjacency entry is not equal to any vertex in F_b.
+
+Choose z in F_b. Such z exists by assumption (a).
+
+Replace the target stored in the uninspected adjacency slot of u by z. Keep the degree of u unchanged. Since no edge from u to F_b existed in G, this replacement does not duplicate an existing edge to z.
+
+Call the resulting graph G'.
+
+All inspected degree fields and adjacency entries are unchanged. The certificate is unchanged. Therefore the deterministic verifier follows the same query path and receives the same answers on G and G'. If it accepts on G, it also accepts on G'.
+
+However, N1 gives E_a subset S, and u is assumed to be in S. For the canonical case S=R_a, u is reachable from E_a. More generally, to conclude a path to u from the assumptions, take u in R_a. Thus there is a finite internal path from E_a to u.
+
+In G', the modified edge gives u -> z, and z is in F_b. Appending this edge to the path reaching u yields an internal path from E_a to F_b.
+
+Hence Reach_I(a,b)=TRUE in G'.
+
+The verifier accepts the same certificate on G', although the claimed negative answer is false. This contradicts soundness.
+
+Therefore, for vertices u in R_a, an exact deterministic verifier in this model cannot leave a potentially relevant adjacency entry uninspected when F_b is nonempty and outside S.
+
+QED.
+
+IMPORTANT SCOPE NOTE:
+
+The proof uses u in R_a, not merely u in an arbitrary larger certificate S. If S strictly contains R_a, the argument applies directly to the reachable part R_a. Edges leaving S are already forbidden by N2, but changing an edge from an unreachable vertex in S would not by itself establish a path from E_a.
+
+The result is a worst-case indistinguishability statement in V1-V6. It is not a lower bound for all possible input representations.
+
+==================================================
+5. COROLLARY 69.1 — WORST-CASE VERIFICATION COST
+==================================================
+
+For a valid negative instance with F_b nonempty, every reachable vertex u in R_a must have its relevant outgoing adjacency entries inspected by an exact deterministic verifier in the model V1-V6, unless the verifier has additional trusted information that rules out an edge to F_b or outside the proposed closed set.
+
+Therefore the worst-case adjacency-entry inspection cost is at least:
+
+m_R = SUM over u in R_a of d(u),
+
+for instances in which all these entries are potentially relevant and no trusted aggregate summary is available.
+
+The verifier must also establish the relevant degree/list boundaries. The exact cost of degree metadata access is representation-dependent.
+
+This lower bound concerns edge-entry inspection, not necessarily total bit complexity, certificate length, or every graph instance.
+
+It does not imply that every negative instance requires Theta(n+m) work. For example, R_a may be small, F_b may be empty, or the graph representation may provide additional trusted structure.
+
+==================================================
+6. WHY A LIST OF NEIGHBORS IS NOT A FREE PROOF
+==================================================
+
+A proposed certificate may include, for every u in S, a list L(u) of all outgoing neighbors and claim:
+
+L(u) = Adj(u)
+and
+every v in L(u) belongs to S.
+
+The second statement is easy to check after the list is trusted.
+
+The first statement is the completeness requirement. Without a trusted degree/list commitment or direct comparison with the input adjacency list, the verifier cannot know that the prover omitted no neighbor.
+
+If the verifier compares every listed entry with the original input and establishes that the list is complete, it performs the same relevant adjacency-entry inspection that N2 required.
+
+Thus:
+- listing neighbors does not itself prove list completeness;
+- a degree count can detect omissions only if the count is trusted and the list is checked for exact size and validity;
+- checking the listed entries against the original input still costs proportional to the number of relevant entries in the explicit-list model.
+
+This is not a refutation of all possible proof systems. It identifies the missing completeness evidence in the plain adjacency-list model.
+
+==================================================
+7. POSSIBLE ESCAPE ROUTES AND THEIR COST
+==================================================
+
+A verifier can avoid re-reading every adjacency entry only if the input model supplies additional usable structure.
+
+Candidate route A — TRUSTED PREPROCESSING:
+
+A preprocessing phase reads the graph and constructs an index that can answer closure-related queries.
+
+Costs that must be counted:
+- preprocessing time;
+- index size;
+- update cost if Q changes;
+- query-specific work to relate the index to S;
+- trust and integrity assumptions for the index.
+
+No such index is part of AUDIT 64 by default.
+
+Candidate route B — AUTHENTICATED ADJACENCY REPRESENTATION:
+
+The graph input may carry a commitment to adjacency lists together with proofs about list completeness or aggregate properties.
+
+Required analysis:
+- who creates the commitment;
+- how the verifier knows the commitment corresponds to the actual Q;
+- how the proof establishes that every outgoing neighbor lies in S;
+- proof size;
+- verification time;
+- preprocessing and update costs.
+
+A digest or hash alone does not establish that all neighbors satisfy a predicate. A sound proof mechanism and a trusted binding between the commitment and Q would have to be specified.
+
+Candidate route C — SYMBOLIC EDGE RULE:
+
+If Q_I is given by a compact rule rather than explicit adjacency lists, N2 may be proved directly from that rule.
+
+Example form:
+
+Q_I = {(u,v) | R(u,v)}
+
+A proof would need to establish:
+
+For every u in S and every v in I:
+R(u,v) IMPLIES v in S.
+
+Whether this is shorter depends on the exact rule R and the representation of S. No general complexity result follows.
+
+Candidate route D — SPECIAL SET SHAPES:
+
+If S=I, N2 is immediate because every internal successor of a vertex in I remains in I.
+
+If S=EMPTY, N2 is vacuous.
+
+These are genuine special cases, not a general local-verification method.
+
+No candidate route is adopted as an OMEGA-ISOP axiom or architecture component in this audit.
+
+==================================================
+8. COUNTERMODEL TO A UNIVERSAL SUBLINEAR CLAIM
+==================================================
+
+For each integer k >= 1, let:
+
+I = {s_0,s_1,...,s_k,z}
+A = {a,b}
+
+E_a = {s_0}
+F_b = {z}
+
+Q_I = {(s_0,s_1),(s_1,s_2),...,(s_(k-1),s_k)}
+
+and add the boundary exit edge (z,b).
+
+There is no edge from any s_i to z.
+
+The reachable set is:
+
+R_a = {s_0,s_1,...,s_k}.
+
+It is forward-closed and disjoint from F_b. Thus it is a valid negative certificate.
+
+Suppose a deterministic verifier does not inspect one adjacency slot of some reachable s_i in an instance variant where that slot exists and is not otherwise inspected.
+
+Changing that slot to z preserves all inspected answers but creates a path from a to b.
+
+Therefore exact sound verification cannot ignore arbitrary uninspected relevant adjacency entries in this model.
+
+The family demonstrates the worst-case obstruction. It does not assert that every encoding or every graph family has the same verification cost.
+
+==================================================
+9. AUDIT L1-L9
+==================================================
+
+L1 — EXACT TARGET:
+
+Determine whether N2 can be verified without inspecting all relevant outgoing adjacency entries, under a deterministic explicit adjacency-list access model.
+
+L2 — PREMISES:
+
+V1-V6, AUDIT 64 definitions N1-N3, and finite graph structure.
+
+L3 — CIRCULARITY:
+
+The lower-bound proof does not assume the desired conclusion. It constructs a second graph with identical answers on all inspected positions but with a positive path.
+
+L4 — INDEPENDENT PROOF:
+
+Theorem 69.1 is an indistinguishability argument. A changed uninspected adjacency entry creates a path to F_b while preserving the verifier's transcript.
+
+L5 — COUNTERMODEL:
+
+The chain family in Section 8 demonstrates the obstruction to a universal sublinear deterministic verifier in the stated model.
+
+L6 — PREMISE REMOVAL:
+
+- Without determinism, the exact transcript argument requires a separate randomized analysis.
+- Without explicit adjacency lists, the inspected-entry model may not describe the input.
+- With a trusted aggregate index, the verifier may use information not covered by the lower bound.
+- If F_b is empty, the constructed edge-to-F_b argument is unavailable and S=I is already a trivial negative certificate.
+- If R_a is empty, S=EMPTY is a trivial negative certificate.
+- If a vertex is not in R_a, changing its outgoing edge alone does not establish a path from E_a.
+
+L7 — DOMAIN:
+
+Finite directed graphs with explicit adjacency lists and deterministic exact verification using individual entry access, without trusted aggregate summaries.
+
+No conclusion is claimed for arbitrary infinite systems, randomized proof systems, symbolic relations, or authenticated data structures.
+
+L8 — CLASSIFICATION:
+
+Theorem 69.1: PROVED UNDER CONDITIONS V1-V6 and the stated nondegeneracy assumptions.
+Corollary 69.1: PROVED UNDER CONDITIONS.
+Universal impossibility of local verification: NOT ESTABLISHED.
+Universal sublinear verification: NOT ESTABLISHED.
+Compact verification with additional trusted structure: UNRESOLVED.
+
+L9 — NON-IMPLICATIONS:
+
+This audit does not prove:
+- that no local proof protocol exists in any model;
+- that cryptographic or algebraic proof systems cannot help;
+- that a symbolic OMEGA-ISOP relation cannot admit a compact closure proof;
+- that all negative certificates require a full O(n+m) scan;
+- that certificate construction and independent verification have equal cost;
+- a factor-only reachability test;
+- D_CC realization;
+- restoration of the S3-C3 signature.
+
+==================================================
+10. RESULT AND RESEARCH DECISION
+==================================================
+
+ESTABLISHED UNDER CONDITIONS:
+
+1. In the deterministic explicit adjacency-list model, an exact verifier cannot safely ignore an uninspected relevant outgoing adjacency entry of a reachable vertex when F_b is nonempty and no trusted aggregate information is available.
+2. Supplying a list of neighbors does not prove that the list is complete.
+3. Avoiding direct adjacency-entry inspection requires additional trusted structure, preprocessing, or a separately specified proof mechanism.
+4. The cost of such additional structure must be counted rather than treated as free.
+
+RESEARCH DECISION:
+
+Do not claim a generic local-verification improvement for AUDIT 64.
+
+Retain N1-N3 as the negative certificate conditions.
+
+Retain direct adjacency-list verification as the baseline.
+
+Treat authenticated, indexed, or symbolic verification as separate conditional research directions only if an actual OMEGA-ISOP representation supplies the required structure.
+
+No new axiom, canonical construction, or architecture change is introduced.
+
+==================================================
+11. GOVERNANCE
+==================================================
+
+Frozen Core: UNCHANGED.
+Volume II: UNCHANGED.
+Volume III: UNCHANGED.
+Volume IV: UNCHANGED.
+Volume V: UNCHANGED.
+Appendix G: UNCHANGED.
+Theorem Registry: UNCHANGED.
+RL / CE / CE-V: UNCHANGED.
+
+New axioms: NONE.
+Architecture changes: NONE.
+Canonical changes: NONE.
+Core theorem changes: NONE.
+
+RB-2: OPEN.
+D_CC: OPEN FORMALIZATION PROGRAM.
+S3-C3 SIGNATURE: UNRESOLVED.
+
+STATUS: RESEARCH RESULTS ONLY.
+
+END OF AUDIT 69
