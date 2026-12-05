@@ -1,0 +1,393 @@
+OMEGA-ISOP
+S3-C3 / FACTORIZATION REACHABILITY RESEARCH
+AUDIT 68 — ADAPTIVE PAIR-SPECIFIC CERTIFICATE ENCODING
+DATE: 2026-12-05
+STATUS: RESEARCH RESULTS ONLY
+BRANCH: main
+
+==================================================
+1. EXACT TARGET
+==================================================
+
+Question:
+
+Can a negative certificate for one fixed pair (a,b) be generated during one source-specific graph search, without a precomputed global partition and without repeating the graph traversal?
+
+Target domain:
+
+- finite boundary set A;
+- finite internal set I;
+- binary relation Q on A UNION I;
+- Q_I = Q INTERSECT (I x I);
+- fixed a,b in A;
+- explicitly represented internal adjacency lists;
+- E_a = {u in I | (a,u) in Q};
+- F_b = {u in I | (u,b) in Q}.
+
+The target predicate is the internal reachability predicate Reach_I(a,b) from AUDIT 64. Direct boundary edge (a,b) remains a separate test.
+
+The result below concerns the representation and construction of the AUDIT 64 negative certificate. It does not replace the original representative-level relation Q by factor-only data.
+
+==================================================
+2. PREMISES AND REPRESENTATION MODEL
+==================================================
+
+Assume:
+
+(M1) I is finite, with n = |I|.
+
+(M2) Each internal vertex has a distinct identifier in {1,...,n}. This is an enumeration chosen for encoding; it is not assumed to be an OMEGA-ISOP structural order.
+
+(M3) For each u in I, the outgoing internal neighbors Adj(u) are explicitly enumerable.
+
+(M4) Membership in E_a and F_b can be tested using available indexes, or the cost of constructing/testing those indexes is counted separately.
+
+(M5) The search is for one fixed pair (a,b).
+
+No precomputed partition of I is assumed.
+
+Let R_a be the set of all vertices reachable from E_a by finite Q_I paths, including paths of length zero.
+
+AUDIT 66 established that every S satisfying AUDIT 64 conditions N1 and N2 contains R_a. Thus a negative certificate in that schema cannot contain fewer vertices than R_a. This audit tests compression of its description, not reduction of its represented set.
+
+==================================================
+3. ADAPTIVE ENCODING
+==================================================
+
+During BFS, maintain a visited bit vector B of length n.
+
+B[i] = 1 exactly when the vertex with identifier i has been discovered.
+
+If the search terminates without finding a vertex in F_b, the set represented by B is S = R_a.
+
+After the queue is exhausted, scan B once and form the maximal consecutive runs of 1s:
+
+[l_1,r_1], [l_2,r_2], ..., [l_t,r_t].
+
+These intervals are pairwise disjoint and ordered, with at least one zero between consecutive intervals.
+
+The interval list represents exactly the same set S.
+
+Two encodings are now available:
+
+ENCODING 1 — BIT VECTOR:
+Store B directly.
+
+ENCODING 2 — INTERVAL LIST:
+Store the number of intervals and their endpoint pairs.
+
+For n >= 1, each endpoint can be represented with ceil(log2(n+1)) bits. If t is the number of intervals, the endpoint payload is:
+
+L_interval_payload = 2t * ceil(log2(n+1)) bits.
+
+Let H(n,t) denote the required encoding header. The total lengths are:
+
+L_bitmap = H_bitmap(n) + n
+
+L_intervals = H_interval(n,t) + 2t * ceil(log2(n+1))
+
+Choose the shorter valid encoding.
+
+The empty set and the full set may also use dedicated constant-size tags when the verifier's input model permits those tags to be checked correctly.
+
+This is an adaptive encoding: the interval decomposition is induced by the actual visited set after the pair-specific search. It is not a precomputed global partition and it does not depend on AUDIT 62 or AUDIT 63 quotients.
+
+The final scan of B is a scan of the visited representation, not a second traversal of Q_I.
+
+==================================================
+4. THEOREM 68.1 — CORRECTNESS OF THE ADAPTIVELY ENCODED CERTIFICATE
+==================================================
+
+Assume M1-M5 and that the pair-specific BFS terminates with an empty queue without finding a vertex in F_b.
+
+Let S be the set decoded from the selected bit-vector or interval encoding.
+
+Then S satisfies AUDIT 64 conditions N1, N2 and N3. Consequently:
+
+Reach_I(a,b) = FALSE.
+
+PROOF
+
+By the BFS initialization, every vertex in E_a is marked visited. Therefore E_a is a subset of S. This is N1.
+
+Whenever a visited vertex u is dequeued, the algorithm enumerates every v in Adj(u). Every such v is marked visited, unless it was already marked. Thus every internal successor of every visited vertex is also visited. When the queue is exhausted, S is forward-closed under Q_I. This is N2.
+
+Before processing the outgoing neighbors of each dequeued vertex u, the algorithm tests whether u belongs to F_b. The search terminates with no such vertex found. Hence S INTERSECT F_b is empty. This is N3.
+
+The interval encoding is formed from the exact bit vector B, and the bit-vector encoding is B itself. Decoding either selected encoding therefore gives the same set S.
+
+By Theorem 64.2, N1, N2 and N3 imply Reach_I(a,b) = FALSE.
+
+QED.
+
+CLASSIFICATION:
+PROVED UNDER CONDITIONS M1-M5 and complete enumeration of every outgoing internal adjacency list of each dequeued vertex.
+
+==================================================
+5. THEOREM 68.2 — NO SECOND GRAPH TRAVERSAL IS NEEDED FOR CONSTRUCTION
+==================================================
+
+Under the explicit finite adjacency-list model, the negative certificate can be constructed with:
+
+1. one BFS from E_a;
+2. one scan of the visited bit vector to produce interval runs and compare encoding lengths.
+
+No second traversal of Q_I is needed by the certificate constructor.
+
+PROOF
+
+The BFS already establishes the visited set and checks every outgoing internal edge of every dequeued vertex. Those operations establish N1 and N2. The exit test on every dequeued vertex establishes N3.
+
+The bit vector records the exact visited set. Its linear scan computes the interval decomposition without reading any adjacency list or edge of Q_I.
+
+Therefore the graph relation is traversed only by the single BFS. The final encoding scan does not constitute a second graph traversal.
+
+QED.
+
+Important qualification:
+
+An independent verifier receiving only the encoded certificate and the original graph must still verify N1-N3. Unless it is given a separately trusted proof trace or a more compact verifiable structural index, it may need to inspect the relevant outgoing edges again. The theorem concerns certificate construction, not free independent verification.
+
+==================================================
+6. SIZE AND COMPUTATIONAL COST
+==================================================
+
+Let:
+
+n = |I|;
+m = |Q_I|;
+R = R_a;
+m_R = number of internal edges whose source lies in R;
+t = number of maximal consecutive runs in the identifier set of R.
+
+SEARCH COST:
+
+BFS time is O(|R| + m_R), assuming constant-time visited and exit-membership tests and adjacency-list access.
+
+Worst case: O(n+m).
+
+BIT VECTOR MEMORY:
+
+O(n) bits for visited state, in addition to queue and parent storage.
+
+ENCODING COST:
+
+Scanning the bit vector costs O(n).
+
+The interval endpoint payload is O(t log n) bits.
+
+The adaptive choice ensures that the selected representation is no longer than the shorter of the two specified encodings, including their headers.
+
+For a single interval, the interval representation uses O(log n) endpoint bits, apart from headers.
+
+For many separated runs, the interval representation may be larger than the bit vector. The adaptive choice then selects the bit vector.
+
+TOTAL CONSTRUCTION TIME:
+
+O(n+m) for BFS and the final bit-vector scan, excluding any separately required construction of E_a/F_b indexes.
+
+TOTAL SEARCH MEMORY:
+
+O(n) bits for visited state, plus O(n) worst-case queue/parent storage. The adjacency representation is input storage and is accounted for separately.
+
+No general asymptotic improvement over BFS is established.
+
+==================================================
+7. INDEPENDENT CERTIFICATE VERIFICATION
+==================================================
+
+For a decoded set S, the verifier checks:
+
+N1:
+For every u in E_a, test u in S.
+
+N2:
+For every u in S, enumerate every v in Adj(u) and test v in S.
+
+N3:
+For every u in F_b, test u not in S.
+
+With a bit-vector representation, membership tests are O(1), so verification costs:
+
+O(|E_a| + m_S + |F_b|),
+
+where m_S is the number of internal edges whose source belongs to S.
+
+With an interval representation, membership can be tested by binary search over the ordered interval list, giving an additional O(log(t+1)) factor per tested vertex under a straightforward implementation. Other indexes may alter this cost and must be counted.
+
+The constructor's BFS has already scanned the outgoing edges of S. An independent verifier generally performs its own checks. Construction cost and verification cost must not be conflated.
+
+==================================================
+8. COUNTERMODEL — NO GUARANTEED COMPRESSION
+==================================================
+
+Let:
+
+I = {1,2,...,2k};
+E_a = {2};
+F_b = {1};
+Q_I = {(2,4),(4,6),...,(2k-2,2k)}.
+
+Add the boundary exit edge (1,b).
+
+Then:
+
+R_a = {2,4,6,...,2k}.
+
+There are exactly k maximal consecutive runs, each consisting of one vertex.
+
+The interval endpoint payload requires:
+
+2k * ceil(log2(2k+1)) bits.
+
+The bit vector requires 2k bits.
+
+Therefore the interval representation is not smaller. The adaptive encoder selects the bit vector.
+
+This finite family shows that interval encoding does not guarantee compression. The adaptive choice avoids making the certificate larger than the selected bitmap baseline, but it does not guarantee a strict reduction.
+
+The outcome also depends on the chosen vertex identifiers. No structural order on I is supplied by AUDIT 64, so interval compressibility is representation-dependent.
+
+==================================================
+9. WORST-CASE EXPLORATION LIMITATION
+==================================================
+
+In the explicit adjacency-list oracle model, a negative answer may require inspection of every outgoing adjacency list of every vertex in R_a.
+
+Reason:
+
+Suppose an algorithm has established that a vertex u belongs to R_a but has not inspected all of u's outgoing adjacency information. An uninspected adjacency entry could lead to a vertex in F_b. Adding such an edge would change the answer from FALSE to TRUE while leaving all previously inspected information unchanged.
+
+Therefore, in this model, a correct algorithm cannot in general certify a negative answer while leaving potentially relevant outgoing adjacency information of reachable vertices unexamined.
+
+This is a model-dependent indistinguishability argument, not an unconditional lower bound for every possible graph representation.
+
+A structural representation, precomputed index, symbolic edge rule, or trusted external certificate could permit cheaper verification. No such mechanism is assumed here.
+
+The adaptive encoding compresses the output representation in favorable instances. It does not remove the need to establish forward closure.
+
+==================================================
+10. SPECIAL CASES
+==================================================
+
+CASE A: E_a = EMPTY.
+
+Then S = EMPTY satisfies N1-N3. A constant-size certificate is available without graph traversal, provided E_a emptiness is already known or can be checked at the input boundary.
+
+CASE B: F_b = EMPTY.
+
+Then S = I satisfies N1-N3. A constant-size certificate is available without traversing Q_I, provided F_b emptiness is already known or can be checked at the input boundary.
+
+These are endpoint degeneracies. They do not establish a general compression or search-avoidance theorem.
+
+==================================================
+11. AUDIT L1-L9
+==================================================
+
+L1 — EXACT TARGET:
+Adaptive construction of one negative certificate for one fixed pair (a,b) on a finite explicitly represented graph.
+
+L2 — PREMISES:
+M1-M5, complete adjacency enumeration during BFS, and AUDIT 64 certificate definitions.
+
+L3 — CIRCULARITY:
+The encoding does not use the truth value of Reach_I(a,b) as a premise. The visited set is computed by BFS. N1-N3 are established by the search operations and then preserved by lossless encoding.
+
+L4 — INDEPENDENT PROOF:
+Theorem 68.1 proves certificate soundness through AUDIT 64. Theorem 68.2 proves that no second graph traversal is required by the constructor.
+
+L5 — COUNTERMODEL:
+The alternating-even-vertices family refutes guaranteed interval compression.
+
+L6 — PREMISE REMOVAL:
+- Without finiteness, termination and finite bit-vector encoding are not guaranteed.
+- Without explicit adjacency enumeration, the stated BFS cost and exploration argument do not apply.
+- Without stable vertex identifiers, interval encoding is undefined until an enumeration is supplied.
+- Without indexed F_b membership, exit-test construction costs must be counted separately.
+- Without complete outgoing-edge inspection, N2 is not established by this algorithm.
+
+L7 — DOMAIN:
+Finite explicitly represented directed graphs. The set-theoretic AUDIT 64 theorem remains broader, but this algorithmic result does not extend automatically to infinite or implicitly represented systems.
+
+L8 — CLASSIFICATION:
+Theorem 68.1: PROVED UNDER CONDITIONS.
+Theorem 68.2: PROVED UNDER CONDITIONS.
+Strict compression on every instance: REFUTED.
+General avoidance of full reachable-closure exploration: NOT ESTABLISHED; in the stated adjacency-list model, the worst-case inspection argument applies.
+
+L9 — NON-IMPLICATIONS:
+This audit does not prove:
+- a factor-only reachability test;
+- a compact certificate for every graph;
+- sublinear worst-case construction or verification;
+- a complexity improvement over BFS;
+- a new OMEGA-ISOP axiom or admissible D_CC construction;
+- restoration of the S3-C3 signature;
+- global minimality of any representation.
+
+==================================================
+12. RELATION TO AUDITS 64 AND 67
+==================================================
+
+AUDIT 64 supplies the exact negative-certificate schema N1-N3.
+
+AUDIT 66 proves that every valid S in this schema contains R_a.
+
+AUDIT 67 considered block-union encodings under a supplied partition. Its potential compression depends on the availability and cost of that partition.
+
+AUDIT 68 gives a narrower adaptive alternative:
+- no global partition is needed;
+- the visited bit vector is produced by the pair-specific BFS;
+- interval runs are induced from that bit vector;
+- the graph is not traversed a second time by the constructor;
+- strict compression occurs only when the identifier pattern supports it.
+
+This is an encoding optimization, not a replacement for reachability search.
+
+==================================================
+13. FINAL RESULT
+==================================================
+
+ESTABLISHED UNDER CONDITIONS:
+
+1. A negative AUDIT 64 certificate can be encoded adaptively as either a bit vector or a run-length interval list.
+2. The encoding is generated from the visited set of one pair-specific BFS.
+3. No precomputed global partition is required.
+4. No second traversal of Q_I is required by the constructor.
+5. The selected encoding can be chosen not to exceed the bitmap baseline, subject to the stated encoding headers.
+6. Independent verification remains a separate operation and may require scanning outgoing edges.
+7. No strict compression or worst-case search reduction is guaranteed.
+
+RESEARCH DECISION:
+
+Retain the unified pair-specific BFS/DFS as the general procedure.
+
+Treat adaptive bit-vector/interval encoding as an optional output representation only.
+
+Do not add it to Frozen Core or the canonical architecture.
+
+==================================================
+14. GOVERNANCE
+==================================================
+
+Frozen Core: UNCHANGED.
+Volume II: UNCHANGED.
+Volume III: UNCHANGED.
+Volume IV: UNCHANGED.
+Volume V: UNCHANGED.
+Appendix G: UNCHANGED.
+Theorem Registry: UNCHANGED.
+RL / CE / CE-V: UNCHANGED.
+
+New axioms: NONE.
+Architecture changes: NONE.
+Canonical changes: NONE.
+Core theorem changes: NONE.
+
+RB-2: OPEN.
+D_CC: OPEN FORMALIZATION PROGRAM.
+S3-C3 SIGNATURE: UNRESOLVED.
+
+STATUS: RESEARCH RESULTS ONLY.
+
+END OF AUDIT 68
