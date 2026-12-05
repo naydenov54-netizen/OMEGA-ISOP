@@ -1,0 +1,576 @@
+OMEGA-ISOP
+S3-C3 / RB-2 / FACTORIZATION REACHABILITY RESEARCH
+AUDIT 75 — QUERY-WORKLOAD COMPARISON: DIRECT Q_I VS BOUNDARY E/P
+DATE: 2026-12-05
+STATUS: WORKLOAD-DEPENDENT ADVANTAGE ESTABLISHED; NO UNIVERSAL DOMINANCE
+RESEARCH RESULTS ONLY
+
+============================================================
+1. PURPOSE
+============================================================
+
+AUDIT 74 established the exact boundary characterization:
+
+N2
+IFF W(S) subset S
+IFF (U(S) x B(I\S)) INTERSECTION P = EMPTY,
+
+where:
+U(S) = E*(S),
+B(T) = {y | EXISTS v in T: y E* v}.
+
+AUDIT 75 compares two exact verification routes under explicit finite-graph representations:
+
+DIRECT-Q:
+Verify N2 by scanning Q_I outgoing edges from vertices in S.
+
+BOUNDARY-E/P:
+Compute U(S), compute B(I\S), then test whether a P-edge crosses from U(S) into B(I\S).
+
+The purpose is to identify:
+- exact per-query costs;
+- preprocessing and memory costs;
+- repeated-query amortization;
+- graph families where boundary E/P is advantageous;
+- graph families where it has no advantage or is worse.
+
+This is a representation- and workload-specific comparison. It is not a universal complexity theorem.
+
+============================================================
+2. COMMON MATHEMATICAL SETUP
+============================================================
+
+Let S0 be a finite carrier with n=|S0|.
+Let I subset S0 be the internal vertices.
+Let S subset I be a candidate closed set.
+Let T=I\S.
+
+Let E and P be binary relations on S0.
+Let E* be reflexive-transitive closure.
+Let:
+
+Q = E* o P o E*.
+Q_I = Q INTERSECTION (I x I).
+
+N2:
+For all u in S and v in I:
+(u,v) in Q_I IMPLIES v in S.
+
+Boundary objects:
+
+U(S) = {x in S0 | EXISTS u in S: u E* x}.
+
+B(T) = {y in S0 | EXISTS v in T: y E* v}.
+
+AUDIT 74 THEOREM:
+N2 IFF (U(S) x B(T)) INTERSECTION P = EMPTY.
+
+All algorithms compared below decide this same predicate.
+
+============================================================
+3. REPRESENTATION AND COST MODELS
+============================================================
+
+MODEL Q — EXPLICIT DIRECT RELATION:
+
+Input contains Q_I as explicit outgoing adjacency lists.
+Let mQ=|Q_I|.
+For a query S define:
+
+mQ(S) = SUM over u in S of outdegree_QI(u).
+
+A direct exact verification scans all outgoing Q_I entries from vertices in S and checks that every target belongs to S.
+
+With O(1) expected or O(log n) deterministic membership tests:
+
+C_Q(S) = O(|S| + mQ(S)).
+
+This cost excludes the prior construction of Q_I. If Q_I had to be generated from E and P, its construction and storage must be added separately.
+
+MODEL EP — FACTORED RELATIONS:
+
+Input contains explicit adjacency lists for E and P.
+Let mE=|E| and mP=|P|.
+
+For a query S:
+
+1. Forward traversal in E from S computes U(S).
+2. Reverse traversal in E from T computes B(T).
+3. Scan P-edges whose source lies in U(S); reject if a target lies in B(T).
+
+Let:
+mE(U) = number of E-edges scanned from vertices reached in U(S);
+mErev(B) = number of reverse-E edges scanned from vertices reached in B(T);
+mP(U) = SUM over x in U(S) of outdegree_P(x).
+
+Then a direct boundary implementation costs:
+
+C_EP(S) =
+O(|U(S)| + mE(U)
+  + |B(T)| + mErev(B)
+  + mP(U)).
+
+If reverse E adjacency is not supplied, building it costs O(n+mE) time and O(n+mE) storage. This preprocessing can be shared across queries on an unchanged E.
+
+A straightforward worst-case bound is:
+
+C_EP(S) = O(n + mE + mP).
+
+The bound is an upper bound, not a guaranteed improvement.
+
+MEMORY:
+
+Explicit Q representation:
+O(n + mQ).
+
+Explicit E/P representation:
+O(n + mE + mP).
+
+Additional reverse-E index:
+O(n + mE).
+
+If Q is materialized from E/P, count the construction time and O(n+mQ) output storage. Do not compare a precomputed Q against E/P while silently treating Q construction as free.
+
+============================================================
+4. SINGLE-QUERY FAMILY A — BOUNDARY METHOD HAS A REAL ADVANTAGE
+============================================================
+
+For integer r>=1 define:
+
+A = {a1,...,a(2r)}.
+Add one isolated vertex t.
+S0=I=A UNION {t}.
+
+E is the directed chain:
+
+a1 -> a2 -> ... -> a(2r).
+
+There are 2r-1 E-edges.
+
+P contains exactly one edge:
+
+(ar, a(r+1)).
+
+Let:
+
+S=A.
+T={t}.
+
+Because E* is reflexive-transitive closure of the chain:
+
+(ai,aj) in E* IFF i<=j, for ai,aj in A.
+The isolated vertex t reaches only itself.
+
+The relation Q=E* o P o E* is exactly:
+
+Q = {(ai,aj) | i<=r AND j>=r+1}.
+
+Therefore:
+
+mQ = r*r = Theta(r^2).
+
+Every Q-edge has both endpoints in S. Hence N2 is TRUE.
+
+DIRECT-Q COST:
+
+Every outgoing Q-edge from S must be checked to establish closure.
+The scan examines r^2 entries:
+
+C_Q(S) = Theta(r^2).
+
+BOUNDARY-E/P COST:
+
+U(S)=A.
+B(T)={t}.
+The only P-edge is (ar,a(r+1)), whose target is not in B(T).
+The crossing set is empty.
+
+The forward E traversal scans O(r) chain edges.
+The reverse traversal from t scans O(1) edges.
+The P scan examines one edge.
+
+Thus:
+
+C_EP(S) = Theta(r).
+
+RESULT:
+
+For this family, the factored representation has O(r) input edges while explicit Q has Theta(r^2) edges.
+The boundary procedure verifies the same true N2 instance in linear rather than quadratic edge work.
+
+This is a genuine representation-dependent advantage.
+
+IMPORTANT QUALIFICATION:
+
+If Q is already supplied as an authoritative explicit adjacency list, the direct method does not pay to construct it. If Q is instead derived from E/P, the cost and memory of materializing its Theta(r^2) edges must be counted. The comparison is between alternative available representations, not a claim that one algorithm dominates on identical free data.
+
+============================================================
+5. SINGLE-QUERY FAMILY B — NO EDGE-SCAN ADVANTAGE
+============================================================
+
+Let E=EMPTY.
+Then E*=identity and:
+
+Q = P.
+
+For every S subset I:
+
+U(S)=S.
+B(I\S)=I\S.
+
+The boundary test becomes:
+
+(S x (I\S)) INTERSECTION P = EMPTY.
+
+This is exactly the direct condition that no P=Q edge leaves S and enters I\S.
+
+Both methods must inspect the relevant outgoing relation entries from S to establish a successful closure result, absent a trusted index or aggregate summary.
+
+Therefore the edge-inspection work is the same up to representation and membership overhead.
+
+If P has many edges internal to S and no edge crossing to I\S, a successful exact check may need to inspect all those outgoing entries in either representation.
+
+RESULT:
+
+The factorization alone creates no advantage when E is empty.
+
+============================================================
+6. SINGLE-QUERY FAMILY C — BOUNDARY METHOD CAN BE WORSE
+============================================================
+
+Let A be a set of n vertices.
+Add two vertices b and c.
+Set:
+
+S0=I=A UNION {b,c}.
+
+Let E contain every directed edge between distinct vertices of A.
+There are n(n-1)=Theta(n^2) E-edges.
+There are no E-edges between A and {b,c}, and no E-edges incident from b or c.
+
+Let:
+
+P={(b,c)}.
+S={a0}, for any a0 in A.
+T=I\S.
+
+Since A is one strongly connected E-component and b,c are isolated from E:
+
+E* has all ordered pairs inside A, and identity pairs at b and c.
+
+Consequently:
+
+Q=E* o P o E* = {(b,c)}.
+
+There is no Q-edge whose source is a0.
+Therefore direct verification of N2 scans zero Q adjacency entries from S (apart from constant membership/setup work).
+
+DIRECT-Q COST:
+
+C_Q(S)=O(1).
+
+BOUNDARY-E/P COST WITHOUT A PRECOMPUTED REACHABILITY INDEX:
+
+U(S)=A.
+To establish the complete forward reachable set by ordinary adjacency-list traversal, the procedure visits A and scans its dense outgoing E-lists:
+
+Theta(n^2) E-entry inspections.
+
+B(T) includes A and the two isolated vertices.
+The P-crossing test finds no crossing because b is not in U(S).
+
+Thus the straightforward boundary procedure costs:
+
+C_EP(S)=Theta(n^2).
+
+RESULT:
+
+When Q is already available explicitly and sparse, but E is dense and its reachability structure has not been indexed, direct Q verification can be much cheaper.
+
+This family prevents any claim that the boundary procedure is universally superior.
+
+A trusted SCC/reachability index could change the per-query cost, but its construction, storage, integrity, and update costs must be counted.
+
+============================================================
+7. REPEATED-QUERY WORKLOAD
+============================================================
+
+Assume E, P, and Q remain unchanged over q queries S_1,...,S_q.
+
+DIRECT-Q TOTAL:
+
+If Q_I is already available:
+
+C_Q,total =
+SUM over i=1..q of O(|S_i| + mQ(S_i)).
+
+Memory:
+O(n+mQ).
+
+If Q_I must be constructed from E/P, add:
+C_construct(Q) and O(n+mQ) storage.
+
+BOUNDARY-E/P TOTAL:
+
+If reverse E adjacency is not initially available, build it once:
+
+C_reverse = O(n+mE).
+
+Then:
+
+C_EP,total =
+O(n+mE)
++
+SUM over i=1..q [
+  |U_i| + mE(U_i)
+  + |B_i| + mErev(B_i)
+  + mP(U_i)
+].
+
+Memory includes:
+O(n+mE+mP) for E/P and O(n+mE) for a stored reverse-E index, plus O(n) query markers if reused sequentially.
+
+The total depends on the actual reached regions and P-edge volumes for each query, not merely on q.
+
+REUSE CASES:
+
+1. Fixed E/P, many distinct S_i:
+   Reverse adjacency and SCC decomposition may amortize.
+   U_i and B_i generally still depend on each S_i.
+
+2. Repeated identical S:
+   U(S), B(T), and the crossing result can be cached while the graph and S remain unchanged.
+   This is a cache benefit, not a unique mathematical advantage of the boundary characterization. A direct-Q verifier can also cache the result.
+
+3. Many target boundary queries with fixed source set:
+   A source-reachability set may be reused, but the exit/boundary sets still determine which queries can be answered from it.
+
+4. Dynamic E/P:
+   Any changed edge can invalidate reachability and crossing indexes.
+   Update costs or full recomputation must be included.
+
+No general amortized bound is claimed without a specified query distribution and update model.
+
+============================================================
+8. PREPROCESSING AND INDEX COMPARISON
+============================================================
+
+DIRECT-Q OPTIONS:
+
+A. No preprocessing:
+   Scan Q_I adjacency lists per query.
+
+B. Cache query results:
+   Useful only when the same S or same query recurs and Q_I remains unchanged.
+
+C. Precomputed summaries:
+   May reduce query time but require storage, construction, and integrity guarantees.
+
+BOUNDARY-E/P OPTIONS:
+
+A. Reverse E adjacency:
+   O(n+mE) construction.
+   Makes predecessor traversal into T possible.
+
+B. SCC condensation of E:
+   O(n+mE) standard construction.
+   May reduce repeated reachability work on graphs with large strongly connected regions.
+   Condensation can still have Theta(n) vertices and Theta(mE) edges.
+
+C. Reachability indexes:
+   May accelerate repeated U/B queries.
+   Worst-case storage can be quadratic or otherwise large, depending on the index.
+   Exactness and update behavior must be proved.
+
+D. P-crossing indexes:
+   May accelerate the test P INTERSECTION (U x B)=EMPTY.
+   An index is not free: construction, storage, verification, and updates count.
+
+The best choice depends on:
+- whether Q or E/P is the authoritative input representation;
+- density of Q versus density of E and P;
+- number of queries;
+- overlap among S_i;
+- graph update frequency;
+- memory budget;
+- availability of exact trusted indexes.
+
+============================================================
+9. COMPARISON TABLE
+============================================================
+
+WORKLOAD / REPRESENTATION:
+Dense Q generated by sparse E/P:
+Direct Q scan can be Theta(r^2).
+Boundary E/P can be Theta(r).
+Boundary advantage: YES.
+
+E=EMPTY, Q=P:
+Both inspect the same relevant relation edges.
+Boundary advantage: NO.
+
+Sparse explicit Q, dense E, no reachability index:
+Direct Q may be O(1) for a query.
+Boundary traversal may be Theta(n^2).
+Boundary advantage: NO; direct Q can win.
+
+Many repeated queries with fixed E/P:
+Reverse indexes and cached reachability may amortize.
+Advantage: CONDITIONAL.
+
+Many repeated identical S:
+Either method can cache the answer.
+Unique boundary advantage: NO.
+
+Dynamic E/P with frequent updates:
+Index maintenance may dominate.
+Advantage: NOT ESTABLISHED.
+
+============================================================
+10. SMALL FINITE CONSISTENCY CHECKS
+============================================================
+
+The chain family in Section 4 was checked at r=2,3,5,10 by direct finite relation construction and composition.
+
+Observed exact counts:
+
+r=2:
+|Q|=4, |U|=4, |B|=1, crossing edges=0, N2=TRUE.
+
+r=3:
+|Q|=9, |U|=6, |B|=1, crossing edges=0, N2=TRUE.
+
+r=5:
+|Q|=25, |U|=10, |B|=1, crossing edges=0, N2=TRUE.
+
+r=10:
+|Q|=100, |U|=20, |B|=1, crossing edges=0, N2=TRUE.
+
+The dense-E counterfamily was checked at n=3,5,10:
+
+n=3:
+|E|=6, |Q|=1, |U|=3, crossing edges=0, direct Q entries from S=0.
+
+n=5:
+|E|=20, |Q|=1, |U|=5, crossing edges=0, direct Q entries from S=0.
+
+n=10:
+|E|=90, |Q|=1, |U|=10, crossing edges=0, direct Q entries from S=0.
+
+These finite checks are consistency checks for the stated constructions. They are not proofs of the asymptotic claims; those follow from the explicit family definitions and edge counts.
+
+============================================================
+11. WHAT IS AND IS NOT ESTABLISHED
+============================================================
+
+ESTABLISHED:
+
+1. The direct-Q and boundary-E/P procedures decide the same N2 predicate by AUDIT 74's exact theorem.
+2. There are explicit sparse-factor/dense-Q families where boundary verification uses Theta(r) edge work while direct explicit-Q scanning uses Theta(r^2).
+3. There are families with E=EMPTY where the edge-scan requirements coincide.
+4. There are sparse-Q/dense-E families where direct Q scanning can be much cheaper than the straightforward boundary traversal.
+5. Repeated-query comparisons require charging preprocessing, index memory, updates, and per-query work.
+6. No representation-independent dominance follows.
+
+CONDITIONAL:
+
+Boundary E/P can be preferable when:
+- Q is much denser than E and P;
+- E reachability can be computed cheaply or reused;
+- P-crossing queries are efficient;
+- query workload amortizes indexes.
+
+Direct Q can be preferable when:
+- Q is sparse and already available;
+- the relevant outgoing Q-neighborhoods from S are small;
+- E reachability is expensive or poorly indexed.
+
+NOT ESTABLISHED:
+
+1. A universal asymptotic advantage for either method.
+2. A universal optimal representation.
+3. A universal sublinear verification procedure.
+4. A workload-independent break-even point.
+5. An OMEGA-ISOP-native interpretation of E/P or Q.
+6. A resolution of RB-2 or the S3-C3 signature.
+
+============================================================
+12. RELATION TO PRIOR AUDITS
+============================================================
+
+AUDIT 64:
+The N1-N2-N3 negative-certificate schema remains unchanged.
+
+AUDIT 69:
+Its deterministic explicit-Q adjacency-list limitation remains valid in its stated model. AUDIT 75 does not refute it.
+
+AUDIT 70:
+The OMEGA-ISOP-native source boundary remains unresolved.
+
+AUDIT 72:
+Global E/P closure remains only a sufficient condition; the countermodels remain valid.
+
+AUDIT 73:
+N2 IFF W(S) subset S remains exact.
+
+AUDIT 74:
+N2 IFF (U(S) x B(I\S)) INTERSECTION P = EMPTY remains exact.
+
+No contradiction is introduced.
+
+============================================================
+13. ARCHITECTURE PROTECTION
+============================================================
+
+Frozen Core: UNCHANGED.
+Volumes II-V: UNCHANGED.
+Appendix G: UNCHANGED.
+Theorem Registry: UNCHANGED.
+RL / CE / CE-V: UNCHANGED.
+
+New axioms: NONE.
+New primitive relation symbols: NONE.
+New canonical constructions: NONE.
+Architecture changes: NONE.
+
+All graph families and cost models in this audit are auxiliary research models, not additions to the OMEGA-ISOP theory.
+
+============================================================
+14. END-OF-SESSION REPORT
+============================================================
+
+WORK_COMPLETED:
+AUDIT 75 — workload-specific comparison of direct Q_I verification and boundary-sensitive E/P verification.
+
+RESULT:
+The boundary method has a genuine advantage on sparse E/P representations whose composed Q is dense.
+It has no edge-scan advantage when E is empty.
+It can be substantially worse when Q is sparse but E reachability is dense and unindexed.
+Repeated-query performance is conditional on preprocessing, cache reuse, indexes, and update frequency.
+
+EVIDENCE:
+Exact family constructions and edge counts.
+Direct cost formulas for both representations.
+Small finite consistency checks.
+Consistency review against AUDITS 64, 69, 70, 72, 73, and 74.
+
+FILES:
+This checkpoint only.
+
+CHECKPOINT:
+Research result only.
+No Frozen Core or architecture change.
+
+COMMIT:
+To be filled after successful GitHub write.
+
+READBACK:
+To be completed after commit.
+
+LIMITATIONS:
+No universal complexity dominance.
+No universal break-even point.
+No empirical benchmark suite or OMEGA-ISOP-native implementation is claimed.
+
+NEXT_STEP:
+AUDIT 76 — investigate exact incremental maintenance of U(S), B(I\S), and the P-crossing predicate under single-edge updates to E or P, and determine when dynamic maintenance is cheaper than recomputation. Keep update costs, invalidation, and correctness conditions explicit. Do not add axioms or modify Frozen Core.
