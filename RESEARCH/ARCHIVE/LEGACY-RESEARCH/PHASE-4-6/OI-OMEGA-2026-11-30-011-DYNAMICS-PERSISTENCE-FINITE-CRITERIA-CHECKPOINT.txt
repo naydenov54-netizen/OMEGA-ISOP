@@ -1,0 +1,240 @@
+OMEGA-ISOP — PHASE 4/5 TEMPORARY RESEARCH CHECKPOINT
+
+CHECKPOINT_ID: OI-OMEGA-2026-11-30-011
+DATE: 2026-11-30
+WORKSTREAM: Mathematical Foundation Program / Dynamics and Persistence
+STATUS: TEMPORARY CONTINUATION CHECKPOINT
+EVIDENCE_CLASS: Independently audited finite-state theorems under explicit research semantics
+CANONICAL_STATUS: NO CHANGE
+FROZEN CORE: UNCHANGED
+STORAGE: ChatGPT Library /checkpoints
+PERMANENT RESEARCH RECORDS: GitHub TEMP-RESEARCH/RLlab/
+BRANCH: temp/91-6C-research-workspace
+
+======================================================================
+1. PURPOSE
+======================================================================
+
+This checkpoint records the Phase 4-5 milestone after checkpoint 010. Continue from records 041-053. Do not repeat their proofs/audits without a specific defect, new counterexample, or new authoritative source.
+
+The global objective remains full mathematical closure within the exact admissible OMEGA-ISOP domain, including uniqueness and universality. The six stages are research questions, not assumed theorem transitions.
+
+======================================================================
+2. SOURCE AND PRIOR-WORK BOUNDARY
+======================================================================
+
+Volume II v1.4 Governance Addendum and the current M3.2 HANDOFF were inspected.
+
+Volume II defines:
+Phi: Real(R) -> M,
+A(R;Phi) subseteq Evol(X),
+with the admissible set possibly empty, singleton, or multiple.
+It distinguishes deterministic maps T:X->X from stochastic Markov kernels and explicitly leaves universal dynamic selection open.
+
+Volume II VII.1 defines operational persistence as continuation of identity-relevant properties over a declared operational horizon, relative to a selected response class, transitions and admissible perturbations. It does not require exact state invariance, universal robustness, or an invariant measure.
+
+Prior Theorem 91 and 91.6A-D work has existing audited dispositions. Preserve the common-tau H3 condition and the recorded source/definition limitations. Do not repeat completed audits or search again for primary files already formally dispositioned as non-recoverable. Theorem 91 remains conditional; no universal non-expansion claim is made.
+
+Canonical S3-C3 source boundary remains unchanged: the binary R(x,y) semantics and its research coupling constraints are not confirmed as the complete canonical signature.
+
+======================================================================
+3. PHASE 4 — DETERMINISTIC DYNAMICS
+======================================================================
+
+Record 041:
+For a finite binary relational structure (X,R), define:
+A_end(R)=End(X,R)={T:X->X | R(x,y)->R(Tx,Ty)}.
+
+Results:
+- Identity is always an admissible endomorphism.
+- The unique deterministic endomorphism exists iff the structure is endomorphism-rigid, i.e. every nonidentity map violates at least one R-pair.
+- X={0,1}, R={(0,1)} has only the identity endomorphism.
+- X={0,1}, R=empty has four endomorphisms.
+- An additional Phi-dependent filter can make A(R;Phi) empty.
+
+This is one selected deterministic semantics, not the canonical general meaning of A(R;Phi).
+
+======================================================================
+4. PHASE 4 — FINITE STOCHASTIC DYNAMICS
+======================================================================
+
+Record 042:
+For finite X and binary R, define K_R as Markov kernels P such that for every (x,y) in R, the row distributions P(x,.) and P(y,.) admit a coupling supported on R.
+
+Proved:
+- K_R is nonempty because the identity kernel is feasible.
+- K_R is convex.
+- K_R is compact.
+- Shannon entropy H(P) is continuous and strictly concave.
+- Therefore there is a unique maximum-entropy kernel P_R*.
+- P_R* is equivariant under automorphisms of (X,R).
+
+The R-coupling semantics and entropy principle are additional research choices, not canonical axioms.
+
+Record 043 independently audits 041-042. Verdict: PASS.
+
+======================================================================
+5. PHASE 4 -> PHASE 5: UNIQUE DYNAMICS NEED NOT HAVE UNIQUE INVARIANTS
+======================================================================
+
+Record 045:
+For X={0,1,2,3}, R={(0,1),(2,3)}, the admissible Markov kernels are parameterized by p,q in [0,1]. Maximum entropy uniquely selects p=q=1/2.
+
+The selected kernel has two closed communicating classes {0,2} and {1,3}. It therefore has infinitely many invariant probability measures, all convex combinations of:
+pi1=(1/2,0,1/2,0),
+pi2=(0,1/2,0,1/2).
+
+Also proved: for any invariant pi, the Markov operator is a contraction in L2(pi).
+
+Record 046 independently audits 045. Verdict: PASS.
+
+======================================================================
+6. PHASE 5 — FINITE MARKOV INVARIANCE AND CONVERGENCE
+======================================================================
+
+Record 047:
+- Every finite Markov kernel has an invariant probability distribution.
+- It has a unique invariant probability iff its support graph has exactly one closed communicating class.
+- Every initial distribution converges to the same invariant distribution iff there is exactly one closed communicating class and it is aperiodic.
+- A unique invariant measure does not imply convergence if the unique closed class is periodic.
+
+Record 048 independently audits 047. Verdict: PASS.
+
+======================================================================
+7. PHASE 5 — QUANTITATIVE ROBUSTNESS
+======================================================================
+
+Record 050:
+Define Dobrushin coefficient delta(P) and rowwise perturbation epsilon(P,Q).
+If delta(P)<1:
+- P has a unique invariant probability;
+- convergence is geometric:
+  ||mu P^n - pi_P||_TV <= delta(P)^n;
+- for any invariant pi_Q of Q:
+  ||pi_P-pi_Q||_TV <= epsilon(P,Q)/(1-delta(P)).
+Strict positivity of P is sufficient for delta(P)<1.
+
+Record 051 independently audits 050. Verdict: PASS.
+
+This is a sufficient quantitative condition. delta(P)=1 does not by itself prove instability.
+
+======================================================================
+8. PHASE 5 — OPERATIONAL PERSISTENCE
+======================================================================
+
+Record 052:
+For a finite Markov kernel P and a selected operational response class C, define survival probability:
+s_N(x)=(P_C^N 1_C)(x).
+
+Exact finite-horizon criterion:
+C is (N,epsilon)-persistent iff min over x in C of s_N(x) >= 1-epsilon.
+
+Exact all-time persistence with probability one iff C is closed under P.
+
+Under maximum rowwise total-variation perturbation delta:
+|s_N^P(x)-s_N^Q(x)| <= N*delta.
+
+A one-state leakage example shows that arbitrarily small per-step leakage can destroy infinite-horizon persistence as N tends to infinity.
+
+Record 053 independently audits 052. Verdict: PASS.
+
+======================================================================
+9. VERIFIED GITHUB RECORDS
+======================================================================
+
+Repository:
+https://github.com/naydenov54-netizen/OMEGA-ISOP
+Branch:
+temp/91-6C-research-workspace
+
+041-043:
+TEMP-RESEARCH/RLlab/OI-DYNAMICS-2026-11-30-041-DETERMINISTIC-ENDOMORPHISM-SELECTION-CRITERION.txt
+TEMP-RESEARCH/RLlab/OI-DYNAMICS-2026-11-30-042-FINITE-MARKOV-MAXIMUM-ENTROPY-SELECTION.txt
+TEMP-RESEARCH/RLlab/OI-DYNAMICS-2026-11-30-043-INDEPENDENT-AUDIT-DETERMINISTIC-AND-MARKOV-SELECTION.txt
+TEMP-RESEARCH/RLlab/OI-DYNAMICS-2026-11-30-044-TEMP-AUDIT-INDEX.txt
+
+045-046:
+TEMP-RESEARCH/RLlab/OI-DYNAMICS-2026-11-30-045-UNIQUE-DYNAMIC-NONUNIQUE-INVARIANT-MEASURES.txt
+TEMP-RESEARCH/RLlab/OI-DYNAMICS-2026-11-30-046-INDEPENDENT-AUDIT-UNIQUE-DYNAMIC-MULTIPLE-INVARIANTS.txt
+
+047-048:
+TEMP-RESEARCH/RLlab/OI-PERSISTENCE-2026-11-30-047-FINITE-MARKOV-INVARIANCE-AND-CONVERGENCE-CRITERIA.txt
+TEMP-RESEARCH/RLlab/OI-PERSISTENCE-2026-11-30-048-INDEPENDENT-AUDIT-FINITE-MARKOV-PERSISTENCE-CRITERIA.txt
+
+050-053:
+TEMP-RESEARCH/RLlab/OI-PERSISTENCE-2026-11-30-050-DOBRUSHIN-ROBUSTNESS-BOUND-FINITE-MARKOV.txt
+TEMP-RESEARCH/RLlab/OI-PERSISTENCE-2026-11-30-051-INDEPENDENT-AUDIT-DOBRUSHIN-ROBUSTNESS-BOUND.txt
+TEMP-RESEARCH/RLlab/OI-PERSISTENCE-2026-11-30-052-FINITE-HORIZON-OPERATIONAL-PERSISTENCE-CRITERION.txt
+TEMP-RESEARCH/RLlab/OI-PERSISTENCE-2026-11-30-053-INDEPENDENT-AUDIT-OPERATIONAL-PERSISTENCE-CRITERION.txt
+TEMP-RESEARCH/RLlab/OI-PERSISTENCE-2026-11-30-049-TEMP-AUDIT-INDEX.txt
+
+All listed records and indexes were fetched back from GitHub after creation/update and content-verified.
+Latest verified commit for the Phase 5 index update:
+98ebb2a7c4389298df5b89216cadb43f3e25bf91
+
+======================================================================
+10. CURRENT PHASE STATUS
+======================================================================
+
+PHASE 4 DETERMINISTIC FINITE SUBCASE:
+CLOSED UNDER DECLARED ENDOMORPHISM SEMANTICS.
+
+PHASE 4 STOCHASTIC FINITE SUBCASE:
+CLOSED UNDER DECLARED R-COUPLING + MAXIMUM-ENTROPY SEMANTICS.
+
+GENERAL DYNAMIC SELECTION A(R;Phi):
+OPEN.
+
+PHASE 5 FINITE INVARIANT EXISTENCE / UNIQUENESS / CONVERGENCE:
+CLOSED UNDER FINITE MARKOV ASSUMPTIONS.
+
+PHASE 5 FINITE QUANTITATIVE ROBUSTNESS:
+CLOSED UNDER Dobrushin delta(P)<1.
+
+PHASE 5 FINITE-HORIZON OPERATIONAL PERSISTENCE:
+CLOSED UNDER DECLARED RESPONSE-CLASS SURVIVAL SEMANTICS.
+
+GENERAL OPERATIONAL PERSISTENCE, INFINITE-STATE EXTENSIONS,
+AND ROBUSTNESS WHEN delta(P)=1:
+OPEN.
+
+======================================================================
+11. LIMITATIONS
+======================================================================
+
+1. All results are finite-state and realization-specific.
+2. The R-supported coupling and maximum-entropy selection are research constructions, not canonical OMEGA-ISOP axioms.
+3. A unique selected dynamic does not imply a unique invariant measure.
+4. A unique invariant measure does not imply convergence unless periodicity is controlled.
+5. Finite-horizon persistence does not imply infinite-horizon persistence.
+6. Finite-horizon robustness does not imply infinite-horizon robustness under arbitrary leakage.
+7. No physical law or empirical prediction has been derived.
+8. No Frozen Core, master volume, canonical definition, theorem registry, CE/CE-V or RL status changed.
+
+======================================================================
+12. NEXT JUSTIFIED ACTION
+======================================================================
+
+Proceed to Phase 6 ORGANIZATION with the same discipline:
+- define an explicit operational criterion;
+- define response classes and their equivalence notion;
+- distinguish organization from dynamical activity, invariance, persistence and robustness;
+- derive necessary/sufficient conditions only within the declared finite-state model first;
+- do not claim a universal organizational metric Omega without its domain, codomain, normalization and invariance properties.
+
+Preserve Theorem 91's common-tau H3 condition and prior 91.6A-D audit dispositions. Do not repeat completed audits.
+
+======================================================================
+13. GOVERNANCE
+======================================================================
+
+FROZEN CORE: UNCHANGED.
+VOLUMES II-V: UNCHANGED.
+NEW AXIOMS: NONE.
+NEW CANONICAL DEFINITIONS: NONE.
+THEOREM REGISTRY: UNCHANGED.
+RL / CE / CE-V STATUS: UNCHANGED.
+GLOBAL OMEGA-ISOP CERTIFICATION: NOT CLAIMED.
+PHYSICAL CLAIM: NONE.
+
+END OF CHECKPOINT 011
