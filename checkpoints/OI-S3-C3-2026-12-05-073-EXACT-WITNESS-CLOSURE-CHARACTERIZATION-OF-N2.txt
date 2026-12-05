@@ -1,0 +1,267 @@
+OMEGA-ISOP
+S3-C3 / RB-2 / FACTORIZATION REACHABILITY RESEARCH
+AUDIT 73 — EXACT WITNESS-CLOSURE CHARACTERIZATION OF N2
+DATE: 2026-12-05
+STATUS: ABSTRACT EQUIVALENT CHARACTERIZATION ESTABLISHED; COMPUTATIONAL BENEFIT UNRESOLVED
+RESEARCH RESULTS ONLY
+
+============================================================
+1. PURPOSE
+============================================================
+
+Given Q=P#=E* o P o E* and the AUDIT 64 negative-certificate condition N2, determine whether N2 admits an exact witness-based formulation that avoids imposing global E-closure or global P-closure on S.
+
+This audit does not claim a logically weaker condition than N2. It tests an exact decomposition of the N2 obligation through the three stages E*, P, E*.
+
+============================================================
+2. VERIFIED SOURCE CONTEXT
+============================================================
+
+AUDIT 15 defines:
+P# = E* o P o E*.
+
+AUDIT 54 defines:
+Q = P#.
+
+AUDIT 64 defines, for a graph with boundary A and internal set I:
+Q_I = Q INTERSECTION (I x I).
+
+For a fixed boundary pair (a,b):
+E_a = {u in I | (a,u) in Q}.
+F_b = {u in I | (u,b) in Q}.
+
+The negative certificate S subset I must satisfy:
+N1: E_a subset S.
+N2: for every u in S and v in I,
+    (u,v) in Q_I IMPLIES v in S.
+N3: S INTERSECTION F_b = EMPTY.
+
+AUDIT 71 reconstructs Q=P# at the abstract research layer.
+AUDIT 72 proves global E/P closure sufficient for N2, proves N2 implies P_I closure, and supplies countermodels against the relevant converses.
+
+No source-level D_CC realization is inferred from these abstract definitions.
+
+============================================================
+3. WITNESS-STAGE OPERATORS
+============================================================
+
+Fix S subset I and carrier S0.
+
+Define:
+
+U(S) = {x in S0 | EXISTS u in S: u E* x}.
+
+V(S) = {y in S0 | EXISTS x in U(S): (x,y) in P}.
+
+W(S) = {v in I | EXISTS y in V(S): y E* v}.
+
+Equivalently, v belongs to W(S) exactly when there exist u in S and x,y in S0 such that:
+u E* x,
+(x,y) in P,
+y E* v,
+and v in I.
+
+These are auxiliary set constructions for this audit only. They are not introduced as Frozen Core primitives.
+
+============================================================
+4. THEOREM 73.1 — EXACT EQUIVALENCE WITH N2
+============================================================
+
+For every S subset I:
+
+N2 IFF W(S) subset S.
+
+PROOF: N2 IMPLIES W(S) subset S.
+
+Assume N2.
+Take arbitrary v in W(S).
+
+By definition of W(S), there exist u in S and x,y in S0 such that:
+u E* x,
+(x,y) in P,
+y E* v,
+and v in I.
+
+By the definition Q=E* o P o E*, (u,v) belongs to Q.
+Since u and v belong to I, (u,v) belongs to Q_I.
+
+N2 gives v in S.
+
+Thus W(S) subset S.
+
+PROOF: W(S) subset S IMPLIES N2.
+
+Assume W(S) subset S.
+Take arbitrary u in S and v in I with (u,v) in Q_I.
+
+Since Q=E* o P o E*, there exist x,y in S0 such that:
+u E* x,
+(x,y) in P,
+y E* v.
+
+The definition of W(S) gives v in W(S).
+By the assumed inclusion, v in S.
+
+This is exactly N2.
+
+Both directions hold. QED.
+
+CLASSIFICATION: ESTABLISHED.
+DOMAIN: arbitrary relational structures, finite or infinite, provided E* is reflexive-transitive closure and composition uses the stated path convention.
+
+============================================================
+5. LOGICAL STRENGTH — IMPORTANT QUALIFICATION
+============================================================
+
+The condition W(S) subset S is NOT logically weaker than N2.
+
+It is logically equivalent to N2 by Theorem 73.1.
+
+It is also not a new independent closure principle. It is an expansion of the same existential witness condition into three successive stages.
+
+The result avoids requiring:
+- global E-closure of S;
+- global P-closure of S;
+- transitivity of P#;
+- intermediate vertices x,y to lie in I.
+
+It preserves the exact boundary requirement that the final endpoint v lies in I.
+
+Therefore it is an exact witness-based reformulation, not a strict weakening.
+
+============================================================
+6. RELATION TO AUDIT 72
+============================================================
+
+AUDIT 72 established:
+
+Global E-closure AND global P-closure IMPLIES N2.
+
+AUDIT 73 refines the exact target:
+
+N2 IFF W(S) subset S.
+
+Thus global E/P closure is one sufficient route to establish the witness-stage inclusion, but it is not necessary.
+
+The countermodel in AUDIT 72-A remains valid: N2 may hold while E-closure fails.
+
+The countermodel in AUDIT 72-B remains valid: E_I/P_I closure alone may hold while N2 fails.
+
+No previous AUDIT 72 result is contradicted.
+
+============================================================
+7. RELATION TO NEGATIVE CERTIFICATES
+============================================================
+
+For the AUDIT 64 certificate schema, retain:
+
+N1: E_a subset S.
+N2: W(S) subset S.
+N3: S INTERSECTION F_b = EMPTY.
+
+By Theorem 73.1, this schema is exactly equivalent to the original N1-N2-N3 schema.
+
+Therefore the soundness proof remains unchanged:
+every internal path starting in E_a remains in S by N2, and cannot end in F_b by N3.
+
+Completeness also remains unchanged:
+if no path exists, the reachable set R_a is forward-closed under Q_I and therefore satisfies W(R_a) subset R_a.
+
+This is a reformulation of the certificate condition, not a new certificate theorem.
+
+============================================================
+8. COMPUTATIONAL COST AND LIMITATIONS
+============================================================
+
+The staged construction may be implemented by:
+1. computing E*-successors of S;
+2. computing P-successors of that set;
+3. computing E*-successors of those P-targets;
+4. restricting final endpoints to I;
+5. checking inclusion in S.
+
+However, no universal complexity improvement is established.
+
+Potential costs include:
+- computing U(S), which may be large;
+- enumerating P-successors of U(S);
+- computing E*-reachability from V(S);
+- storing or streaming the generated endpoint set W(S).
+
+The staged procedure may avoid materializing the full relation Q or Q_I if the E and P representations support efficient successor operations. That benefit is representation-dependent and remains unproved in general.
+
+AUDIT 69's lower bound remains applicable to its explicit adjacency-list model. This audit does not bypass that lower bound: it changes neither the information available to the verifier nor the need to establish exact closure.
+
+No universal sublinear verification, compact certificate, or OMEGA-ISOP-native proof is established.
+
+============================================================
+9. SOURCE-REALIZATION BOUNDARY
+============================================================
+
+This is an abstract relational characterization only.
+
+It does not establish:
+- a D_CC construction for S0;
+- an authoritative OMEGA-ISOP interpretation of E or P;
+- a source-native procedure for computing U(S), V(S), or W(S);
+- an existing Frozen Core theorem that guarantees W(S) subset S;
+- a colimit realization of Q or P#.
+
+D_CC remains OPEN FORMALIZATION.
+RB-2 remains OPEN.
+S3-C3 signature remains UNRESOLVED.
+
+No axiom or primitive is added.
+
+============================================================
+10. AUDIT 73 CONCLUSION
+============================================================
+
+ESTABLISHED:
+N2 IFF W(S) subset S.
+
+ESTABLISHED:
+The exact N2 condition can be evaluated through the ordered witness stages E*, P, E*, with final endpoint restricted to I.
+
+NOT ESTABLISHED:
+A logically weaker condition than N2.
+A universal computational improvement.
+An OMEGA-ISOP-native realization.
+A compact proof of the staged inclusion from Frozen Core data.
+
+The exact certificate condition remains N2, with W(S) subset S as an equivalent staged formulation.
+
+============================================================
+11. END-OF-SESSION REPORT
+============================================================
+
+WORK_COMPLETED:
+AUDIT 73 exact witness-stage characterization of N2.
+
+RESULT:
+Theorem 73.1 proves N2 iff W(S) subset S.
+The characterization is equivalent, not strictly weaker.
+No global E/P closure is required by the exact formulation.
+
+EVIDENCE:
+Direct repository readback of AUDITS 15, 54, 64, 69, 70, 71, and 72.
+Two-direction relational proof.
+Consistency check against AUDIT 72 countermodels and AUDIT 64 certificate proof.
+
+FILES:
+This checkpoint.
+
+CHECKPOINT:
+Created as RESEARCH RESULTS ONLY.
+
+COMMIT:
+To be filled after successful GitHub write.
+
+READBACK:
+To be completed after commit.
+
+LIMITATIONS:
+No universal complexity reduction and no D_CC-native realization.
+
+NEXT_STEP:
+AUDIT 74 — investigate whether W(S) subset S admits an exact boundary-sensitive or symbolic verification using the existing E/P representations, and identify the additional representation properties required without adding axioms.
