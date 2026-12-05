@@ -1,0 +1,407 @@
+OMEGA-ISOP
+RL-027 S8.11
+SOURCE-LEVEL PROOF AUDIT НА S8.5 MIN И S8.6 MAX
+
+DOCUMENT_ID: OI-RL-027-S8.11-SOURCE-LEVEL-PROOF-AUDIT-S8.5-S8.6
+VERSION: 0.1
+DATE: 2026-12-05
+WORKSTREAM: RL-027
+PARENTS:
+OI-RL-027-S8.1
+OI-RL-027-S8.2
+OI-RL-027-S8.3
+OI-RL-027-S8.4
+OI-RL-027-S8.5
+OI-RL-027-S8.6
+STATUS: RESEARCH CHECKPOINT
+EVIDENCE_CLASS: INDEPENDENT ANALYTICAL PROOF AUDIT
+BRANCH: main
+
+==================================================
+1. ОБХВАТ И ИЗТОЧНИКОВА ГРАНИЦА
+==================================================
+
+Извършен е proof-dependency audit на S8.5 и S8.6 спрямо наличната последователност S8.1-S8.4.
+
+Проверени са:
+- крайномерната бипартитна постановка;
+- rank условието за pure-global-state маргинал;
+- точният rank feasibility праг;
+- спектралното редуциране към фиксиран top-r support;
+- преобразуването на trace-distance ограничението;
+- MIN clipping/KKT доказателството;
+- MAX majorization доказателството.
+
+ОГРАНИЧЕНИЕ:
+Consolidated Library файлът OMEGA-ISOP_RL-027_CONSOLIDATED.txt, споменат в recovery checkpoint S8, не беше намерен в текущата Library listing. Следователно този audit не твърди сравнение с този consolidated artifact. Изводите са ограничени до наличните и прочетени S8.1-S8.6 research checkpoints.
+
+==================================================
+2. ТОЧЕН ДОМЕЙН И ЗАВИСИМОСТИ
+==================================================
+
+H_A и H_B са крайномерни Hilbert пространства.
+d_A=dim(H_A), d_B=dim(H_B).
+r=min(d_A,d_B).
+
+sigma_B е референтно B-състояние със спектър:
+p_1>=p_2>=...>=p_dB>=0,
+sum_i p_i=1.
+
+Оптимизираното локално състояние beta_B има rank(beta_B)<=d_A.
+След S8.4 точният спектрален проблем е:
+q_i>=0;
+sum_i q_i=1;
+q_{r+1}=...=q_dB=0;
+(1/2)sum_i|p_i-q_i|<=eta.
+
+Дефинираме:
+P_r=sum_{i=1}^r p_i;
+t=1-P_r;
+epsilon=eta-t.
+
+S8.3:
+Feasible set е непразно точно когато eta>=t.
+
+S8.4:
+Спектралното trace-norm неравенство и commuting construction дават точна редукция към горния rank-r спектрален проблем.
+
+S8.5/S8.6 не използват unrestricted S7 оптимизатор. Те решават отделно rank-constrained problem.
+
+==================================================
+3. КЛЮЧОВА TRACE-DISTANCE ИДЕНТИЧНОСТ
+==================================================
+
+За всеки q с q_i=0 за i>r и sum_i q_i=1:
+
+Нека:
+A_minus=sum_{i=1}^r (p_i-q_i)_+;
+A_plus=sum_{i=1}^r (q_i-p_i)_+.
+
+Понеже:
+sum_{i=1}^r p_i=1-t;
+sum_{i=1}^r q_i=1,
+
+получаваме:
+A_minus-A_plus=-t,
+следователно:
+A_plus=A_minus+t.
+
+Опашката на p има маса t, а опашката на q е нулева. Затова:
+
+TV(p,q)
+=1/2*(A_minus+A_plus+t)
+=A_minus+t.
+
+Следователно точната еквивалентност е:
+
+(1/2)sum_i|p_i-q_i|
+=t+sum_{i=1}^r(p_i-q_i)_+.
+
+Това оправдава ефективния бюджет:
+epsilon=eta-t.
+
+Идентичността не изисква q да е предварително сортиран.
+
+==================================================
+4. S8.5 MIN — PROOF AUDIT
+==================================================
+
+Задачата е:
+
+minimize sum_{i=1}^r q_i^2
+
+при:
+q_i>=0;
+sum_i q_i=1;
+sum_{i=1}^r(p_i-q_i)_+<=epsilon.
+
+A. UNIFORM BRANCH
+
+epsilon_uniform=sum_{i=1}^r(p_i-1/r)_+.
+
+Ако epsilon>=epsilon_uniform, u=(1/r,...,1/r) е допустим.
+
+За всеки probability vector q върху r координати:
+
+sum_i q_i^2 >= (sum_i q_i)^2/r=1/r.
+
+Равенство има точно при q_i=1/r.
+
+Следователно uniform vector е единственият глобален minimizer.
+
+B. ACTIVE CLIPPING BRANCH
+
+При 0<=epsilon<epsilon_uniform се дефинират alpha и beta чрез:
+
+sum_{i=1}^r(p_i-alpha)_+=epsilon;
+sum_{i=1}^r(beta-p_i)_+=t+epsilon.
+
+Понеже:
+sum_{i=1}^r(1/r-p_i)_+=t+epsilon_uniform,
+
+следва:
+beta<1/r.
+
+От:
+sum_{i=1}^r(p_i-1/r)_+=epsilon_uniform>epsilon,
+
+следва:
+alpha>1/r.
+
+Следователно:
+beta<1/r<alpha.
+
+Кандидатът е:
+q_i*=min(max(p_i,beta),alpha), i<=r;
+q_i*=0, i>r.
+
+Threshold identities дават:
+sum_i(p_i-q_i*)_+=epsilon;
+sum_i(q_i*-p_i)_+=t+epsilon.
+
+Така:
+sum_i q_i*=1,
+TV(p,q*)=t+epsilon=eta.
+
+C. KKT CERTIFICATE
+
+Избираме:
+lambda=-2*beta;
+mu=2*(alpha-beta)>=0.
+
+За hinge constraint g(q)=sum_i(p_i-q_i)_+-epsilon.
+
+Subgradient:
+-1 при p_i>alpha;
+0 при p_i<beta;
+(beta-p_i)/(alpha-beta) при beta<=p_i<=alpha.
+
+Този subgradient принадлежи на [-1,0] и удовлетворява stationarity:
+
+2*q_i*+lambda+mu*s_i=0.
+
+Ако beta=0, координатите с q_i*=0 са точно допустими гранични координати с нулев stationarity residual; nonnegativity multiplier може да бъде избран равен на нула.
+
+Complementary slackness следва от:
+g(q*)=0.
+
+Тъй като objective и constraint са convex, този KKT сертификат е достатъчен за глобална оптималност. Strict convexity на sum q_i^2 дава уникален minimizer.
+
+Граничен случай epsilon=0:
+alpha не е уникален като threshold. Изборът alpha=max_i p_i дава същия q*. Това е конвенция за представяне, не дефект на minimizer-а.
+
+D. S8.5 VERDICT
+
+PROOF AUDIT: PASS в посочения краен rank-r домейн.
+Не е открито заключение, което да е вградено като недоказана предпоставка.
+Не е открит пропуск в feasibility, threshold identities или KKT stationarity.
+
+==================================================
+5. S8.6 MAX — PROOF AUDIT
+==================================================
+
+Ако eta>=1-p_1, q*=e_1 е допустим и purity=1. Това е глобалната горна граница за всеки probability vector.
+
+При:
+t<=eta<1-p_1,
+
+epsilon=eta-t и:
+epsilon<P_r-p_1=sum_{i=2}^r p_i.
+
+Конструкция:
+q_1*=p_1+eta.
+Остатъчната маса epsilon се отнема от p_r,p_{r-1},...,p_2, отдолу нагоре, без да се отнема повече от наличната координатна маса.
+q_i*=0 за i>r.
+
+A. FEASIBILITY
+
+От epsilon<P_r-p_1 има достатъчно маса в координатите 2,...,r.
+
+Сумата е:
+p_1+eta+(P_r-p_1-epsilon)
+=P_r+eta-epsilon
+=1.
+
+Положителният excess е eta, а общият deficit е:
+t+epsilon=eta.
+
+Следователно:
+TV(p,q*)=eta.
+
+q* е низходящо подреден, защото се намаляват най-малките retained координати първи.
+
+B. UNIVERSAL PARTIAL-SUM BOUND
+
+За произволен допустим q дефинираме:
+a=sum_i(p_i-q_i)_+ <= epsilon.
+
+Тъй като q е нормализиран и има нулева опашка:
+sum_i(q_i-p_i)_+=t+a<=t+epsilon=eta.
+
+За всяко множество S от k retained координати:
+q(S)-p(S)<=sum_i(q_i-p_i)_+<=eta.
+
+Избираме S като индексите на k-те най-големи компонента на q. Понеже p е низходящо подреден:
+p(S)<=P_k.
+
+Следователно:
+sum_{i=1}^k q_i^down<=P_k+eta.
+
+Очевидно сумата е и <=1, така че:
+
+sum_{i=1}^k q_i^down<=min(1,P_k+eta).
+
+C. EXTREMIZER ATTAINS EVERY BOUND
+
+За построения q* количеството epsilon се отнема първо от координатите над k.
+
+Затова за всяко k<=r:
+
+sum_{i=1}^k q_i*
+=P_k+eta-epsilon+min(epsilon,P_r-P_k)
+=min(1,P_k+eta).
+
+q* достига едновременно горната граница за всяка частична сума.
+
+Следователно q* majorizes всеки допустим q.
+
+Функцията sum_i q_i^2 е strictly Schur-convex. Следователно q* е глобален maximizer на purity.
+
+Това доказва оптималността на конструкцията, а не само vertex feasibility.
+
+D. S8.6 VERDICT
+
+PROOF AUDIT: PASS в посочения краен rank-r домейн.
+Не е открито нарушение на majorization аргумента.
+Не е необходима глобална транзитивност или допълнителна rank хипотеза извън r=min(d_A,d_B).
+
+==================================================
+6. SORTEDNESS И ОПЕРАТОРНА РЕАЛИЗАЦИЯ
+==================================================
+
+Не се внася скрита предпоставка, че всеки q в convex formulation е предварително сортиран.
+
+За всяка допустима beta_B:
+- спектралното trace-distance неравенство дава допустим sorted eigenvalue vector;
+- rank(beta_B)<=d_A налага нулева опашка след r;
+- commuting diagonal construction в eigenbasis на sigma_B реализира всяка допустима sorted спектрална точка.
+
+Обратно, произволен допустим вектор q в координатната formulation задава валиден commuting density operator. Сортирането не променя purity, а rearrangement намалява или запазва L1 distance спрямо сортирания p.
+
+Следователно scalar extrema съвпадат с операторните extrema.
+
+MIN кандидатът е уникален като probability vector по strict convexity.
+MAX sorted spectrum е определен от majorization extremizer-а. Това не означава уникалност на всички операторни реализации при спектрални дегенерации или slack trace-distance constraint.
+
+==================================================
+7. ОБЩА КЛАСИФИКАЦИЯ
+==================================================
+
+S8.5:
+ANALYTICALLY PROVED UNDER STATED FINITE-DIMENSIONAL RANK-CONSTRAINED DOMAIN.
+Independent proof audit: PASS.
+
+S8.6:
+ANALYTICALLY PROVED UNDER STATED FINITE-DIMENSIONAL RANK-CONSTRAINED DOMAIN.
+Independent proof audit: PASS.
+
+S8.9-A:
+COMPUTATIONALLY TESTED assertion completeness, separate evidence class.
+
+S8.10:
+ANALYTICALLY PROVED optimality of the S8.1 constant 2.
+
+Не се прави промяна на S7 unrestricted results.
+Не се заличава разликата между unrestricted S7 и rank-constrained pure-domain S8.
+Не се обявява общо затваряне на RL-027.
+
+==================================================
+8. НЕРАЗРЕШЕНА ИЗТОЧНИКОВА ЗАВИСИМОСТ
+==================================================
+
+Consolidated RL-027 Library artifact не беше достъпен в текущата Library listing.
+
+Този audit затова не удостоверява:
+- пълно съответствие с consolidated RL-027 record;
+- canonical acceptance;
+- RL registration;
+- интеграция в TEST-I или Volume V.
+
+Това не обезсилва самостоятелните математически доказателства в наличните S8.1-S8.6 checkpoints. То ограничава само твърдението за съгласуване с липсващия consolidated artifact.
+
+==================================================
+9. LOOP AUDIT
+==================================================
+
+L1 — TARGET:
+Проверка на математическата валидност на S8.5 MIN и S8.6 MAX.
+
+L2 — PREMISES:
+S8.1 finite-dimensional trace distance and partial trace definitions.
+S8.2 pure-state marginal relation and rank restriction.
+S8.3 exact rank-feasibility threshold.
+S8.4 exact fixed top-r spectral reduction.
+
+L3 — CIRCULARITY:
+Нито KKT, нито majorization proof използват оптималността като предпоставка.
+
+L4 — INDEPENDENCE:
+MIN се проверява чрез точни threshold identities и convex KKT certificate.
+MAX се проверява чрез независима частично-сумова граница и extremizer, който достига всяка граница.
+
+L5 — COUNTERMODEL:
+Не е намерен контрамодел в заявения домейн. Доказателствата установяват валидността в този домейн.
+
+L6 — PREMISE REMOVAL:
+Без rank restriction проблемът се променя към unrestricted S7.
+Без eta>=t pure-domain feasible set може да е празен.
+Без trace-distance constraint threshold budgets epsilon и t+epsilon губят смисъл.
+
+L7 — DOMAIN:
+Крайномерни bipartite density operators, finite spectra, r=min(d_A,d_B).
+
+L8 — CLASSIFICATION:
+S8.5: PROVED UNDER CONDITIONS; independent proof audit PASS.
+S8.6: PROVED UNDER CONDITIONS; independent proof audit PASS.
+Consolidated-record reconciliation: UNRESOLVED due unavailable artifact.
+
+==================================================
+10. GOVERNANCE И END-OF-STAGE REPORT
+==================================================
+
+WORK_COMPLETED:
+Независим source-level proof audit на S8.5 и S8.6 спрямо наличните S8.1-S8.4 зависимости.
+
+RESULT:
+Двете аналитични доказателства са валидни в изрично заявения крайномерeн rank-constrained домейн. Не е открит математически дефект.
+
+EVIDENCE:
+Точна TV identity; MIN convexity/KKT certificate; MAX partial-sum bound and majorization extremizer; commuting realization.
+
+FILES:
+Наличните S8.1-S8.6 checkpoints.
+Този proof-audit checkpoint.
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+
+COMMIT:
+To be filled from successful GitHub operation result.
+
+READBACK:
+To be filled after final fetch and verification.
+
+LIMITATIONS:
+Не е наличен consolidated RL-027 Library artifact. Няма canonical update, registry update или промяна на Frozen Core.
+
+NEXT_STEP:
+Премини към следващата действително отворена RL-027 зависимост: количествено ограничени корелационни домейни D_I(kappa) или D_C(c), но първо фиксирай точния домейн, размерностите и параметъра. Не повтаряй S8.5/S8.6 proof audit без нов дефект или нов източник.
+
+FROZEN CORE: UNCHANGED.
+TEST-I DRAFT-0.2: NOT FROZEN.
+CE-V: NOT PROMOTED.
+VOLUME V: NO INTEGRATION.
+RL REGISTRY: NO CHANGE.
+RL-027 OVERALL: UNDER AUDIT.
+
+END OF CHECKPOINT
