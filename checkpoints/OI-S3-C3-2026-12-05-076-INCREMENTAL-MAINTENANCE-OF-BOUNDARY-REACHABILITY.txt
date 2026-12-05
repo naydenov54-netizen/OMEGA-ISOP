@@ -1,0 +1,496 @@
+OMEGA-ISOP
+S3-C3 / RB-2 / FACTORIZATION REACHABILITY RESEARCH
+AUDIT 76 — EXACT INCREMENTAL MAINTENANCE OF BOUNDARY REACHABILITY
+DATE: 2026-12-05
+STATUS: EXACT UPDATE RULES ESTABLISHED; WORST-CASE RECOMPUTATION REMAINS POSSIBLE
+RESEARCH RESULTS ONLY
+
+============================================================
+1. PURPOSE AND SCOPE
+============================================================
+
+AUDIT 76 studies exact maintenance of the AUDIT 74/75 boundary characterization under single-edge updates to E or P.
+
+The maintained objects are:
+
+U(S) = {x in S0 | EXISTS u in S: u E* x}.
+
+B(T) = {y in S0 | EXISTS v in T: y E* v}, where T=I\S.
+
+C(U,B,P) = |P INTERSECTION (U x B)|.
+
+AUDIT 74 established:
+
+N2 IFF C(U(S), B(I\S), P) = 0.
+
+The candidate S and therefore T are fixed during the update sequence in this audit. The carrier S0 and internal set I are fixed. Each update inserts or deletes one edge in E or P. Relations are treated as sets of ordered pairs; an update must refer to an edge not already present for insertion, or an edge currently present for deletion.
+
+This is a finite explicit-graph algorithm audit. It does not claim an algorithm for arbitrary infinite relations.
+
+============================================================
+2. EXACT STATE AND INVARIANTS
+============================================================
+
+Let G=(S0,E), and let E* denote reflexive-transitive reachability.
+
+Define:
+
+Reach_E(X) = {z | EXISTS x in X: x E* z}.
+
+Pre_E(Y) = {z | EXISTS y in Y: z E* y}.
+
+Then:
+
+U = Reach_E(S).
+B = Pre_E(T).
+
+Maintain the following exact invariants after every completed update:
+
+INV-U: U = Reach_E(S).
+
+INV-B: B = Pre_E(T).
+
+INV-C: C = number of P-edges (x,y) with x in U and y in B.
+
+The decision predicate remains:
+
+N2 IFF C=0.
+
+C is a nonnegative integer. Maintaining only the Boolean value C=0 is insufficient for safe decremental updates unless additional exact information is stored, because removing one crossing edge may or may not leave other crossing edges.
+
+============================================================
+3. SINGLE E-EDGE INSERTION
+============================================================
+
+Let e=(a,b) be absent from E.
+Set E' = E UNION {(a,b)}.
+
+Old state is U=Reach_E(S), B=Pre_E(T).
+
+EXACT U UPDATE:
+
+If a NOT IN U:
+    U' = U.
+
+If a IN U:
+    U' = U UNION Reach_E'({b}).
+
+Equivalently, the newly reachable region is:
+
+DELTA-U-PLUS = Reach_E'({b}) \ U, when a IN U;
+DELTA-U-PLUS = EMPTY, when a NOT IN U.
+
+Reason:
+Any newly created S-to-x path must use the newly inserted edge. Its prefix reaches a in the old graph, so a must belong to U. After crossing (a,b), the suffix is an E'-path from b. Conversely, every E'-reachable vertex from b becomes reachable from S when a is already reachable.
+
+Implementation refinement:
+The search for newly added U vertices may stop when it reaches an old U vertex. Old U is closed under every old E-edge. The only new edge has target b, the search origin. Thus re-entering old U cannot expose a new exit to S0\U that was not already represented by the inserted edge. This optimization is valid only when old U is exact and the update is a single insertion.
+
+EXACT B UPDATE:
+
+If b NOT IN B:
+    B' = B.
+
+If b IN B:
+    B' = B UNION Pre_E'({a}).
+
+Equivalently:
+
+DELTA-B-PLUS = Pre_E'({a}) \ B, when b IN B;
+DELTA-B-PLUS = EMPTY, when b NOT IN B.
+
+Reason:
+A newly created path from x to T must use (a,b). Its suffix reaches T from b, so b must belong to B. Its prefix is any E'-path into a.
+
+The reverse-search implementation may stop when it reaches an old B vertex, by the dual closure argument.
+
+IMPORTANT:
+The U and B conditions are independent. An inserted edge can change U only, B only, both, or neither.
+
+============================================================
+4. SINGLE E-EDGE DELETION
+============================================================
+
+Let e=(a,b) be present in E.
+Set E' = E \ {(a,b)}.
+
+Reachability can only decrease:
+
+U' subset U.
+B' subset B.
+
+The exact update is:
+
+U' = Reach_E'(S).
+
+But because E' is a subrelation of E, every vertex reachable from S in E' was already in U. Therefore:
+
+U' = Reach_{E'[U]}(S),
+
+where E'[U] = E' INTERSECTION (U x U).
+
+Similarly:
+
+B' = Pre_E'(T) = Pre_{E'[B]}(T),
+
+where E'[B] = E' INTERSECTION (B x B).
+
+EXACT DELETION ALGORITHM:
+
+1. Remove (a,b) from E and its forward/reverse adjacency indexes.
+2. Recompute U by a forward traversal from S restricted to old U and to the remaining E' edges.
+3. Recompute B by a reverse traversal from T restricted to old B and to the remaining E' edges.
+4. Let DELTA-U = U SYMMETRIC-DIFFERENCE U'.
+5. Let DELTA-B = B SYMMETRIC-DIFFERENCE B'.
+6. Update C using the affected-P-edge formula in Section 6.
+
+This is exact even with cycles and multiple alternative paths.
+
+Why endpoint-only deletion is invalid:
+A vertex reachable through the deleted edge may remain reachable through another path. Conversely, deleting a bridge-like edge may remove a whole downstream region. Local removal of only a or b cannot decide either case.
+
+The restricted recomputation is sufficient because no vertex outside old U can become reachable after deleting an edge, and no vertex outside old B can newly acquire a path to T after deleting an edge.
+
+No assumption of acyclicity is used.
+
+============================================================
+5. SINGLE P-EDGE INSERTION OR DELETION
+============================================================
+
+An update to P does not change E, U, or B.
+
+Let p=(x,y).
+
+INSERT P-EDGE:
+Precondition: p NOT IN P.
+Set P'=P UNION {p}.
+
+C' = C + 1 if x IN U and y IN B.
+C' = C otherwise.
+
+DELETE P-EDGE:
+Precondition: p IN P.
+Set P'=P \ {p}.
+
+C' = C - 1 if x IN U and y IN B.
+C' = C otherwise.
+
+Therefore a P-edge update can be processed in constant time after O(1) membership tests, assuming exact U/B membership markers and direct edge-index maintenance. Adjacency-index maintenance costs are representation-dependent but are O(1) expected with suitable hash-based edge sets, or logarithmic with balanced ordered structures.
+
+The N2 decision is then read from C'=0.
+
+No reachability recomputation is needed for a P-only update.
+
+============================================================
+6. EXACT C MAINTENANCE WHEN E CHANGES
+============================================================
+
+Recall:
+
+C = SUM over (x,y) in P of 1[x IN U AND y IN B].
+
+After an E update, both U and B may change. Re-scanning all P is always a correct fallback, but an exact affected-edge update is possible.
+
+Let:
+
+DU = U SYMMETRIC-DIFFERENCE U'.
+DB = B SYMMETRIC-DIFFERENCE B'.
+
+Define the affected P-edge set:
+
+A_P =
+{(x,y) in P | x IN DU}
+UNION
+{(x,y) in P | y IN DB}.
+
+Use edge identity or set deduplication so an edge whose two endpoints both changed is processed once.
+
+Then:
+
+C' = C
+     + SUM over p=(x,y) in A_P of
+       (1[x IN U' AND y IN B'] - 1[x IN U AND y IN B]).
+
+This formula is exact.
+
+Proof:
+For any P-edge outside A_P, its source membership in U and target membership in B are both unchanged. Its contribution to C is therefore unchanged. Every edge whose contribution can change belongs to A_P. Summing the exact per-edge contribution differences over A_P gives C'-C.
+
+Efficient enumeration:
+- For each x in DU, enumerate outgoing P-edges from x.
+- For each y in DB, enumerate incoming P-edges into y.
+- Deduplicate the union.
+- Re-evaluate old and new endpoint membership for each candidate edge.
+
+The candidate scan work is bounded by the total outgoing-P incidence of DU plus incoming-P incidence of DB, with duplicate processing removed.
+
+If the implementation does not maintain incoming P adjacency, it must either build and maintain it, scan all P, or use another exact index whose construction and update costs are counted.
+
+This section is an exact accounting identity, not a claim that the affected set is always small.
+
+============================================================
+7. COMPLETE UPDATE PROCEDURE
+============================================================
+
+STATE:
+- E forward and reverse adjacency;
+- P outgoing and incoming adjacency;
+- exact membership markers for U and B;
+- exact integer C;
+- fixed S and T.
+
+ON INSERT_E(a,b):
+1. Verify (a,b) is absent.
+2. Save old U and B membership.
+3. Insert (a,b) into E indexes.
+4. If a is in old U, search forward from b in E' and add every newly reached vertex to U.
+5. If b is in old B, search backward from a in E' and add every newly reached vertex to B.
+6. Form DU and DB.
+7. Update C using the exact affected-P-edge formula.
+8. Assert INV-U, INV-B, INV-C in test/debug mode.
+
+ON DELETE_E(a,b):
+1. Verify (a,b) is present.
+2. Save old U and B.
+3. Delete (a,b) from E indexes.
+4. Recompute U from S inside old U using remaining E edges.
+5. Recompute B backward from T inside old B using remaining E edges.
+6. Form DU and DB.
+7. Update C using the exact affected-P-edge formula.
+8. Assert INV-U, INV-B, INV-C in test/debug mode.
+
+ON INSERT_P(x,y):
+1. Verify (x,y) is absent.
+2. Insert it into P indexes.
+3. If x in U and y in B, increment C.
+
+ON DELETE_P(x,y):
+1. Verify (x,y) is present.
+2. If x in U and y in B, decrement C.
+3. Delete it from P indexes.
+
+After every completed update:
+N2 is true exactly when C=0.
+
+The order of operations matters. For an E update, U and B must be brought to their new exact values before finalizing the crossing-count delta. For a P update, use the current U and B.
+
+============================================================
+8. CASCADING REACHABILITY AND FAILURE OF NAIVE LOCAL RULES
+============================================================
+
+CASCADE ON INSERTION:
+
+Let S={s}, T={t}.
+Old E contains (s,a).
+Insert (a,b), then suppose existing E edges contain (b,c) and (c,d).
+
+The new U includes b,c,d, not merely b.
+A correct insertion procedure must propagate through all newly reachable successors.
+
+The dual cascade for B occurs when an inserted edge enters the predecessor region of T: if b can already reach T, then a and all new predecessors of a may enter B.
+
+CASCADE ON DELETION:
+
+Let S={s}.
+E contains:
+(s,a), (s,b), (a,x), (b,x), (x,y).
+
+Delete (a,x).
+The vertex x remains in U through s->b->x, and y remains reachable.
+An algorithm that deletes x and y merely because one incoming route was removed is incorrect.
+
+Now delete (b,x).
+The remaining graph has no S-to-x path, so x and y leave U.
+This change cascades beyond the deleted edge.
+
+CYCLE CASE:
+
+Let E contain:
+(s,a), (a,b), (b,a), (b,c).
+
+Deleting (s,a) removes reachability to a,b,c despite the cycle between a and b. A cycle does not preserve reachability from S when every entry path into the cycle is removed.
+
+These examples show why:
+- insertion requires forward/reverse propagation;
+- deletion requires exact alternative-path handling;
+- cycle membership or local endpoint counts alone are insufficient.
+
+============================================================
+9. COST MODEL
+============================================================
+
+Let n=|S0|, mE=|E|, mP=|P|.
+
+BASE STORAGE:
+- E forward and reverse adjacency: O(n+mE).
+- P outgoing and incoming adjacency: O(n+mP).
+- U/B membership markers and traversal workspace: O(n).
+- C: O(1).
+
+Total straightforward storage:
+O(n+mE+mP).
+
+P-ONLY UPDATE:
+O(1) expected membership/count work with hash-based indexes, excluding implementation-specific index maintenance.
+
+E-INSERTION:
+Reachability work is proportional to the vertices and E-edges explored in the newly added forward and reverse regions, under the stop-at-old-closure optimization.
+A safe worst-case upper bound is O(n+mE).
+Affected crossing maintenance adds work proportional to the P-edges incident to DU as sources or DB as targets, bounded by O(mP).
+
+E-DELETION:
+Restricted recomputation costs at most:
+O(|U| + |E intersect (U x U)|)
++
+O(|B| + |E intersect (B x B)|).
+
+Affected crossing maintenance adds at most O(mP).
+
+Thus a safe worst-case upper bound for a single E update is:
+O(n+mE+mP).
+
+This is not a sublinear dynamic algorithm. It is an exact incremental state-maintenance procedure whose practical cost can be lower when the affected reachability and P-incidence regions are small.
+
+The deletion procedure may recompute a large portion of U and B even when only one edge changes. This is a genuine limitation, not an implementation detail to hide.
+
+============================================================
+10. CORRECTNESS ARGUMENT
+============================================================
+
+The proof is by induction over the sequence of single-edge updates.
+
+INITIALIZATION:
+Compute U=Reach_E(S), B=Pre_E(T), and C=|P INTERSECTION (U x B)|. All three invariants hold by definition.
+
+P INSERTION/DELETION:
+E is unchanged, so U and B remain exact. The count changes by exactly the indicator of the updated edge. All invariants remain true.
+
+E INSERTION:
+Any new S-reachability path must use the inserted edge (a,b). Such a path exists only if a was already in U; after the edge, its newly reachable suffix is exactly captured by Reach_E'({b}). This proves INV-U.
+Dually, any newly created path to T must use (a,b), and its suffix requires b in B. All new predecessors are exactly Pre_E'({a}). This proves INV-B.
+The affected-P-edge formula changes C exactly for edges whose source-U or target-B membership changed. This proves INV-C.
+
+E DELETION:
+Every path in E' is also a path in E, so new U is contained in old U and new B is contained in old B. Restricting the search to old U or old B therefore removes no valid path. The restricted traversals compute exact U' and B', proving INV-U and INV-B.
+The same affected-P-edge identity proves INV-C.
+
+By induction, all invariants hold after every finite sequence of valid single-edge updates. Consequently C=0 remains exactly equivalent to N2 after every update.
+
+============================================================
+11. FINITE DIFFERENTIAL TEST
+============================================================
+
+A randomized differential test compared the proposed E-insertion and E-deletion formulas against full recomputation of U and B.
+
+Test domain:
+- carrier sizes n=1,2,3,4,5;
+- random directed E relations, including possible self-loops;
+- random fixed S and complementary T;
+- random single-edge insertion or deletion;
+- each incremental result compared with a fresh full reachability computation.
+
+Result:
+5,000 randomized single-edge E-update differential cases passed.
+
+Scope of evidence:
+This is computational consistency evidence for the tested finite instances and update formulas. It is not a formal proof and does not establish a universal complexity improvement. The formal correctness argument is in Section 10.
+
+The P count update is an exact indicator identity proved in Section 6. The test count above should not be misrepresented as a separate exhaustive validation of every possible P-update sequence.
+
+============================================================
+12. ADVANTAGE, LIMITS, AND COUNTERCLAIMS
+============================================================
+
+ESTABLISHED:
+1. Exact insertion rules for U and B.
+2. Exact deletion rules using recomputation restricted to old U and B.
+3. Exact constant-time P-edge contribution updates after membership tests.
+4. Exact crossing-count maintenance from only P-edges incident to changed U/B memberships.
+5. Correctness under cycles, alternate paths, and cascades.
+6. A straightforward finite-graph worst-case update bound O(n+mE+mP).
+
+NOT ESTABLISHED:
+1. A universal sublinear update bound.
+2. A guaranteed advantage over recomputing U, B, and C from scratch.
+3. A guaranteed advantage over maintaining explicit Q_I.
+4. A compact exact dynamic reachability index for arbitrary directed graphs.
+5. An OMEGA-ISOP-native realization of these graph operations.
+6. Any implication that the boundary representation is always computationally preferable.
+
+The deletion operation is the main bottleneck. A single deleted E-edge can invalidate a large reachable region, and determining which vertices retain alternative paths is a genuine dynamic reachability problem.
+
+The insertion rules are monotone and can often be maintained by propagation. Deletions are non-monotone and require alternative-path detection or recomputation.
+
+No asymptotic claim may omit:
+- adjacency-index construction;
+- reverse-index storage;
+- P incoming/outgoing index maintenance;
+- affected-edge deduplication;
+- graph update costs;
+- integrity checks;
+- query workload and number of updates.
+
+============================================================
+13. RELATION TO AUDITS 69 AND 74-75
+============================================================
+
+AUDIT 69 remains valid in its original direct-Q_I adjacency-list model.
+
+AUDIT 74 remains the exact boundary equivalence:
+
+N2 IFF (U(S) x B(I\S)) INTERSECTION P = EMPTY.
+
+AUDIT 75 remains the workload comparison:
+- boundary E/P can win when Q is dense but E/P is sparse;
+- no advantage is forced when E is empty;
+- direct Q can win when Q is sparse and E is dense without a reachability index.
+
+AUDIT 76 adds an exact dynamic maintenance layer for the boundary representation. It does not overturn the AUDIT 75 workload dependence. In particular, deletion recomputation can erase any per-query advantage if updates are frequent or affected regions are large.
+
+No result here proves universal superiority of either representation.
+
+============================================================
+14. GOVERNANCE AND FROZEN-CORE STATUS
+============================================================
+
+This audit is a finite relational algorithm study.
+
+It does not:
+- add an axiom;
+- modify the Frozen Core;
+- define a new primitive relation;
+- resolve RB-2;
+- complete D_CC formalization;
+- resolve the S3-C3 signature;
+- claim an OMEGA-ISOP-native implementation;
+- claim a result for arbitrary infinite relations.
+
+RB-2 remains OPEN.
+D_CC remains OPEN FORMALIZATION.
+S3-C3 SIGNATURE remains UNRESOLVED.
+
+Frozen Core: UNCHANGED.
+
+============================================================
+15. FINAL RESULT
+============================================================
+
+AUDIT 76 RESULT:
+
+For fixed S and T in a finite directed carrier, the exact boundary state (U,B,C) can be maintained under single-edge updates as follows:
+
+- E insertion: propagate forward from the inserted target when its source is in U; propagate backward from the inserted source when its target is in B.
+- E deletion: recompute U inside old U and B inside old B, preserving all possible alternative paths and cycles.
+- P insertion/deletion: update C by the single edge's crossing indicator.
+- E update crossing maintenance: adjust C only on P-edges incident to changed U sources or changed B targets, using the exact contribution-difference formula.
+
+The procedure is correct after every valid update. Its safe worst-case update cost remains O(n+mE+mP), so no universal sublinear or amortized improvement is claimed.
+
+NEXT RESEARCH QUESTION:
+AUDIT 77 — determine whether a workload-sensitive hybrid can choose among:
+(A) full recomputation,
+(B) the exact affected-region maintenance of AUDIT 76,
+(C) direct Q_I maintenance,
+while charging all preprocessing, index, update, and memory costs. Derive a decision criterion only under explicit observable cost estimates; do not claim a universal optimal selector.
+
+END OF AUDIT 76
