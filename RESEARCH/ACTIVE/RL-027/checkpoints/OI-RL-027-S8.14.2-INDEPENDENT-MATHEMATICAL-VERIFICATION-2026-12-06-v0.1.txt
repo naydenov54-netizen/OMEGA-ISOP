@@ -247,7 +247,34 @@ K=1 and mu_R=1.
 No change to the mathematical content is required. This is a simplification of the theorem statement, not a change of target.
 
 ============================================================
-9. FINAL CLASSIFICATION
+9. INDEPENDENT EXACT RESIDUAL-PROFILE CHECK
+============================================================
+
+Assume K<1 and m=mu_R(d,n,K)>=2. Put s=n-md and q=1-mK.
+
+NECESSITY:
+The orthogonal-support and flatness results give md eigenvalues K/d in beta_B. The remaining s eigenvalues r_1>=...>=r_s>=0 must satisfy:
+r_1<=K/d
+sum_l r_l=q.
+
+SUFFICIENCY:
+Take any ordered profile satisfying those constraints. Use md orthonormal B-basis vectors grouped into m blocks of size d, and s orthonormal residual vectors f_l. Define:
+|u_j>=(1/sqrt(d)) sum_(a=1)^d |a> tensor |e_(j,a)>
+rho_AB=K sum_(j=1)^m |u_j><u_j|
+       + |0><0|_A tensor sum_(l=1)^s r_l |f_l><f_l|.
+
+Then rho_AB is positive, has trace mK+q=1, and its B marginal has md eigenvalues K/d followed by the chosen residual profile. Hence K_d(beta_B)=K.
+
+The global spectrum consists of m copies of K and the residual values r_l. If d>=2, r_l<=K/d<K. If d=1, m=floor(1/K) and therefore q=1-mK<K; every nonnegative residual r_l is at most q and is strictly below K. Thus the exact multiplicity is m.
+
+If s=0, feasibility forces q=0 and the empty residual profile is the only one.
+
+Therefore the residual-profile set recorded in the target theorem is both necessary and sufficient for the maximal multiblock sector m>=2. The restriction m>=2 is essential; this audit makes no uniformity claim for the m=1 sector.
+
+EXACT RESIDUAL PROFILE CLASSIFICATION: ESTABLISHED UNDER THE STATED CONDITIONS.
+
+============================================================
+10. FINAL CLASSIFICATION
 ============================================================
 
 FEASIBILITY DOMAIN: ESTABLISHED.
@@ -258,6 +285,7 @@ MULTIBLOCK FLATNESS: ESTABLISHED UNDER ITS STATED CONDITIONS.
 EXPLICIT ATTAINABILITY: ESTABLISHED.
 EXACT MAXIMUM MULTIPLICITY FORMULA: ESTABLISHED FOR THE ABSTRACT FINITE-DIMENSIONAL DOMAIN.
 FINITE TEST GRID: COMPUTATIONALLY TESTED; 250 CASES, ZERO FAILURES.
+EXACT RESIDUAL PROFILE FOR MAXIMAL MULTIBLOCK SECTOR m>=2: ESTABLISHED.
 
 OMEGA-ISOP-SPECIFIC ADMISSIBILITY: NOT ESTABLISHED.
 CANONICAL REALIZATION / COLIMIT: NOT ESTABLISHED.
@@ -300,6 +328,6 @@ LIMITATIONS:
 Numerical checks use floating-point eigensolvers and a finite parameter grid. They are corroborative only. The original S8.14.2 source remains unrecovered. OMEGA-ISOP-specific admissibility remains unestablished.
 
 NEXT STEP:
-Review the exact residual-profile characterization and its boundary cases against the explicit construction, then decide whether the abstract S8.14.2 result can be marked mathematically closed within its declared domain.
+No further proof obligation remains for the exact abstract multiplicity theorem and its maximal multiblock residual-profile characterization within the declared finite-dimensional domain. Do not reopen this exact result absent a concrete counterexample or a newly identified premise gap. Any finite-delta extension or OMEGA-ISOP realization question is a separate research target.
 
 END OF VERIFICATION
