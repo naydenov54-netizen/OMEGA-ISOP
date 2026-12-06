@@ -1,0 +1,385 @@
+OMEGA-ISOP
+RL-027 / S8.13
+EQUALITY CHARACTERIZATION FOR THE BLOCK-MAJORIZATION ENTROPY BOUND
+
+DOCUMENT_ID: OI-RL-027-S8.13-ENTROPY-BOUND-EQUALITY-CHARACTERIZATION
+VERSION: 0.1
+DATE: 2026-12-06
+STATUS: RESEARCH RESULTS ONLY
+EVIDENCE_CLASS: NECESSARY AND SUFFICIENT MATRIX-ORBIT CRITERION; EXACT QUBIT CRITERION
+PARENT: OI-RL-027-S8.13-KY-FAN-BLOCK-MAJORIZATION-AND-ENTROPY-BOUND
+BRANCH: main
+BASE HEAD BEFORE WRITE: 113ef0f8840db7a57964f9c6759a39034474a23e
+
+============================================================
+1. TARGET AND DOMAIN
+============================================================
+
+Let dim(H_A)=d and dim(H_B)=n, with n>=d.
+
+Fix beta_B>=0, Tr(beta_B)=1, and assume:
+
+rank(beta_B)=r>d.
+
+Let its positive eigenvalues be ordered:
+
+b_1>=b_2>=...>=b_r>0.
+
+Set b_i=0 for i>r when padding is needed.
+
+Define:
+
+E_d(beta_B)={rho_AB>=0 : Tr(rho_AB)=1, Tr_A(rho_AB)=beta_B}.
+
+M_d(beta_B)=max_(rho_AB in E_d(beta_B)) I(A:B)_rho.
+
+Let q=ceil(r/d), and define the consecutive spectral blocks:
+
+B_j=(b_((j-1)d+1),...,b_min(jd,r)), j=1,...,q.
+
+Pad each block with zeros to length d. Let:
+
+C_j=diag(B_j,0,...,0) in M_d(C),
+
+where the padding is only to make every C_j a d-by-d matrix.
+
+Define:
+
+p_j=Tr(C_j)=sum_(i=(j-1)d+1)^min(jd,r) b_i.
+
+Then p_1>=...>=p_q>0 and sum_j p_j=1.
+
+The entropy bound already established is:
+
+M_d(beta_B)<=ln(d)+S(beta_B)-H(p).
+
+This checkpoint characterizes exactly when this particular upper bound is attained.
+
+============================================================
+2. EQUALITY IN THE ENTROPY MAJORIZATION STEP
+============================================================
+
+For every admissible rho_AB, the established majorization gives:
+
+spec(rho_AB) prec p,
+
+where p is padded with zeros.
+
+Since von Neumann entropy is strictly Schur-concave on probability vectors:
+
+S(rho_AB)=H(p)
+
+if and only if:
+
+spec(rho_AB)=p
+
+up to zero padding.
+
+Equality in:
+
+I(A:B)=S(rho_A)+S(beta_B)-S(rho_AB)
+<=ln(d)+S(beta_B)-H(p)
+
+therefore requires and is equivalent to both:
+
+(A) rho_A=I_d/d;
+
+(B) spec(rho_AB)=p.
+
+No cancellation between the two nonnegative entropy deficits is possible.
+
+============================================================
+3. STRUCTURE FOR EQUALITY IN THE BLOCK-MAJORIZATION INEQUALITIES
+============================================================
+
+Assume spec(rho_AB)=p, with spectral decomposition:
+
+rho_AB=sum_(j=1)^q p_j |u_j><u_j|,
+
+where the |u_j> are orthonormal.
+
+Set:
+
+sigma_j=Tr_A(|u_j><u_j|).
+
+Each sigma_j is a density operator of rank at most d, and:
+
+beta_B=sum_(j=1)^q p_j sigma_j.
+
+For k=1,...,q-1, let P_k be the projector onto the span of the supports of sigma_1,...,sigma_k.
+
+The proof of the Ky Fan block-sum inequality gives:
+
+rank(P_k)<=kd,
+
+Tr(P_k beta_B)>=sum_(j=1)^k p_j
+                =sum_(i=1)^(kd) b_i,
+
+and:
+
+Tr(P_k beta_B)<=sum_(i=1)^(kd) b_i.
+
+Hence equality holds throughout.
+
+Because r>d and all b_1,...,b_r are positive, equality forces rank(P_k)=min(kd,r). For k<q this is kd. P_k is a Ky Fan maximizing subspace of beta_B for its top kd eigenvalues and therefore reduces beta_B.
+
+The nested projectors P_k define mutually orthogonal reducing blocks:
+
+Q_1=P_1,
+Q_j=P_j-P_(j-1) for 2<=j<q,
+Q_q=supp(beta_B)-P_(q-1).
+
+The spectrum of beta_B restricted to Q_j is exactly the multiset B_j.
+
+Moreover, positivity of:
+
+beta_B-sum_(j=1)^q p_j sigma_j
+
+and equality of the block traces imply that sigma_j is supported in Q_j and:
+
+p_j sigma_j=beta_B|_(Q_j).
+
+Thus the nonzero eigenvalues of p_j sigma_j are exactly the entries of B_j.
+
+This remains valid when a cut passes through a degenerate eigenspace: the reducing block may not be unique, but its eigenvalue multiset is fixed.
+
+============================================================
+4. NECESSARY AND SUFFICIENT MATRIX-ORBIT CRITERION
+============================================================
+
+For a pure bipartite vector |u_j>, its reduced density operators on A and B have the same nonzero eigenvalues (Schmidt theorem).
+
+Therefore, under equality of the majorization entropy step, the matrix:
+
+p_j tau_j,
+where tau_j=Tr_B(|u_j><u_j|),
+
+has eigenvalues exactly B_j padded with zeros to length d.
+
+Consequently there exist unitaries U_j in U(d) such that:
+
+p_j tau_j=U_j C_j U_j^*.
+
+The condition rho_A=I_d/d is:
+
+sum_(j=1)^q p_j tau_j=I_d/d.
+
+Combining:
+
+sum_(j=1)^q U_j C_j U_j^*=I_d/d.                 (E)
+
+THEOREM 4.1:
+
+The block-majorization entropy upper bound is attained,
+
+M_d(beta_B)=ln(d)+S(beta_B)-H(p),
+
+if and only if there exist unitaries U_1,...,U_q in U(d) satisfying equation (E).
+
+PROOF OF NECESSITY:
+
+Equality in the mutual-information bound forces rho_A=I_d/d and spec(rho_AB)=p by Section 2.
+
+Sections 3 and the Schmidt theorem show that each contribution p_j tau_j is unitarily equivalent to C_j.
+
+Summing the A-marginal gives equation (E).
+
+PROOF OF SUFFICIENCY:
+
+Assume equation (E).
+
+Choose mutually orthogonal reducing subspaces Q_j of beta_B whose spectra are B_j. Such a decomposition is obtained by grouping an orthonormal eigenbasis of beta_B into the consecutive blocks; ties at block boundaries may be assigned to either adjacent block.
+
+For each j, construct a pure vector |u_j> in H_A tensor Q_j with Schmidt coefficients equal to the square roots of the eigenvalues of C_j/p_j, and choose its A Schmidt basis so that:
+
+p_j Tr_B(|u_j><u_j|)=U_j C_j U_j^*.
+
+Its B reduction is:
+
+Tr_A(|u_j><u_j|)=beta_B|_(Q_j)/p_j.
+
+The vectors |u_j> are mutually orthogonal because their B supports Q_j are orthogonal.
+
+Set:
+
+rho_AB=sum_(j=1)^q p_j |u_j><u_j|.
+
+Then rho_AB is positive, has trace one, and:
+
+Tr_A(rho_AB)=sum_j beta_B|_(Q_j)=beta_B.
+
+Its global spectrum is p, while equation (E) gives:
+
+Tr_B(rho_AB)=I_d/d.
+
+Therefore both entropy inequalities are saturated and:
+
+I(A:B)=ln(d)+S(beta_B)-H(p).
+
+This proves sufficiency. QED.
+
+============================================================
+5. EXACT SCALAR CRITERION WHEN d=2
+============================================================
+
+For d=2, each block matrix has the form:
+
+C_j=diag(b_(2j-1),b_(2j)),
+
+where b_i=0 for i>r.
+
+Every 2-by-2 Hermitian matrix with eigenvalues x_j>=y_j can be written:
+
+U_j C_j U_j^*
+=(x_j+y_j)/2 I_2 + v_j.sigma,
+
+where sigma is the Pauli-vector triple and:
+
+|v_j|=(x_j-y_j)/2.
+
+Since sum_j(x_j+y_j)=1, equation (E) is equivalent to:
+
+sum_j v_j=0.
+
+Vectors with prescribed lengths delta_j=(x_j-y_j)/2 can sum to zero in R^3 if and only if the polygon inequality holds:
+
+max_j delta_j <= sum_(l != j_max) delta_l.
+
+Equivalently:
+
+2 max_j delta_j <= sum_j delta_j.
+
+THEOREM 5.1:
+
+For d=2 and rank(beta_B)>2, the block-majorization entropy bound is attained if and only if:
+
+2 max_j (b_(2j-1)-b_(2j))
+<=
+sum_j (b_(2j-1)-b_(2j)),
+
+where b_i=0 for i>rank(beta_B).
+
+The common factor 1/2 in delta_j cancels.
+
+This is a necessary and sufficient scalar criterion, not merely a necessary bound.
+
+============================================================
+6. CHECKS AGAINST THE TWO KNOWN d=2 EXAMPLES
+============================================================
+
+EXAMPLE A: EXISTING SHARP CASE
+
+spec(beta_B)=(1/2,1/4,1/4).
+
+Pad with b_4=0.
+
+Block gaps:
+
+g_1=1/2-1/4=1/4
+g_2=1/4-0=1/4.
+
+Thus:
+
+2 max(g_1,g_2)=1/2
+sum_j g_j=1/2.
+
+The criterion holds with equality.
+
+Therefore the entropy bound is attainable, consistently with the existing exact S8.13 result.
+
+EXAMPLE B: NON-SATURATION COUNTEREXAMPLE
+
+spec(beta_B)=(1/2,1/4,3/20,1/10).
+
+Block gaps:
+
+g_1=1/2-1/4=1/4
+g_2=3/20-1/10=1/20.
+
+Then:
+
+2 max(g_1,g_2)=1/2
+sum_j g_j=3/10.
+
+The criterion fails.
+
+Therefore the entropy bound cannot be attained. This independently confirms the previously recorded non-saturation result and gives its exact obstruction.
+
+============================================================
+7. STATUS AND LIMITATIONS
+============================================================
+
+EQUALITY CONDITIONS FOR THE BLOCK-MAJORIZATION ENTROPY BOUND:
+NECESSARY AND SUFFICIENT MATRIX-ORBIT CRITERION: ESTABLISHED.
+
+QUBIT CASE d=2:
+NECESSARY AND SUFFICIENT POLYGON CRITERION: ESTABLISHED.
+
+EXISTING SHARP EXAMPLE:
+CRITERION SATISFIED.
+
+EXISTING NON-SATURATION EXAMPLE:
+CRITERION VIOLATED.
+
+GENERAL EXACT VALUE OF M_d(beta_B):
+UNRESOLVED.
+
+For d>=3, equation (E) is an exact finite-dimensional unitary-orbit feasibility criterion. This checkpoint does not replace it by a complete list of scalar Horn-type inequalities.
+
+Failure of equation (E) proves only that the block-majorization entropy bound is not attained. It does not determine the exact smaller value of M_d(beta_B).
+
+No claim is made that every optimizer has rho_A=I_d/d unless the entropy upper bound is attained.
+
+============================================================
+8. ARCHITECTURAL BOUNDARY
+============================================================
+
+This is a finite-dimensional quantum-information result within the RL-027 S8.13 domain.
+
+It does not establish an OMEGA-ISOP-specific realization map.
+It does not identify quantum correlation with the OMEGA-ISOP relational object R.
+It does not modify Frozen Core or canonical Volumes.
+It does not promote CE-V.
+It does not change the original consolidated RL-027 result.
+It does not reopen S3-C3.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+VOLUMES II-V: UNCHANGED.
+CE-V: NOT PROMOTED.
+RL REGISTRY: NO SCIENTIFIC STATUS CHANGE.
+
+============================================================
+9. END-OF-SESSION REPORT
+============================================================
+
+WORK_COMPLETED:
+Derived necessary and sufficient conditions for equality in the block-majorization entropy upper bound. Obtained a matrix-orbit criterion for arbitrary d and an exact polygon criterion for d=2.
+
+RESULT:
+For arbitrary d, equality holds exactly when the block spectral matrices C_j can be unitarily oriented so that their sum is I_d/d. For d=2 this is equivalent to the polygon inequality for consecutive spectral gaps.
+
+EVIDENCE:
+Analytical necessity and sufficiency proof in Section 4.
+Exact qubit reduction in Section 5.
+Consistency checks against the existing sharp and non-saturating examples in Section 6.
+
+FILES:
+This equality-characterization checkpoint.
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+
+COMMIT:
+PENDING.
+
+READBACK:
+PENDING.
+
+LIMITATIONS:
+The exact general M_d(beta_B) remains unresolved. For d>=3, a scalar classification of the unitary-orbit feasibility condition is not supplied. Failure of equality in the upper bound does not itself solve the residual optimization.
+
+NEXT STEP:
+For d>=3, derive usable necessary and sufficient spectral inequalities for equation (E), or derive a stronger quantitative upper bound when equation (E) is infeasible. Keep this separate from the unresolved exact optimization of M_d(beta_B).
+
+END OF CHECKPOINT
