@@ -1,6 +1,6 @@
 OMEGA-ISOP
 ACTIVE RESEARCH REGISTER AND REPOSITORY MAP
-VERSION: 1.7
+VERSION: 1.8
 DATE: 2026-12-06
 STATUS: ACTIVE GOVERNANCE INDEX
 GOVERNING PROTOCOL: GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
@@ -93,8 +93,12 @@ spec(beta_B)=(6/25,1/5,9/50,3/20,13/100,1/10),
 с нарушение 1/150 на Klyachko inequality.
 Дефинирана е Delta_Horn, която дава долна граница за operator-norm residual:
 inf_U ||SUM_j U_j C_j U_j*-I_d/d||_op >= Delta_Horn.
-За non-saturation примера Delta_Horn=1/150. Върху block-spectrum equality stratum е доказана условна entropy-gap граница >=1/45000 nats чрез quantum Pinsker.
-Тази entropy-gap граница не е установена за произволни rho_AB. Общият точен M_d(beta_B) остава UNRESOLVED.
+За non-saturation примера Delta_Horn=1/150.
+Последващият checkpoint OI-RL-027-S8.13-GENERAL-D-KLYACHKO-OBSTRUCTION-AND-UNRESTRICTED-ENTROPY-GAP-AUDIT-2026-12-06-v0.1.txt запазва тази граница, но коригира доказателствения маршрут: приложен е scalar-sum критерият към разширения набор (C_1,...,C_q,-S). Предишният директен преход от горна Horn граница е невалиден и не трябва да се цитира.
+Върху block-spectrum equality stratum условната entropy-gap граница >=1/45000 nats остава доказана чрез quantum Pinsker.
+За произволни rho_AB е установена точната декомпозиция:
+G(rho_AB)=D(rho_A||I_d/d)+[S(rho_AB)-H(p)].
+Двата члена са неотрицателни, но строго положителна unrestricted долна граница от Delta_Horn не е установена. Общият точен M_d(beta_B) остава UNRESOLVED.
 
 СЛЕДВАЩА ЗАДАЧА ПО S8.13:
 Обобщи количествената Horn obstruction към произволно d и изследвай дали от наличните спектрални данни може да се изведе entropy-gap граница за произволни rho_AB. Не разширявай условния резултат извън доказания block-spectrum stratum.
@@ -251,5 +255,25 @@ RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8-14-REALIZATION-AUDITS-SCOPE-CORR
 The realization audits apply to the independent S8.14.2 construction only and do not audit or weaken the original consolidated RL-027 purity-identifiability theorem.
 
 No canonical or architectural promotion is authorized by this index update.
+
+
+==================================================
+11. S8.13 GENERAL-D OBSTRUCTION AND ENTROPY-GAP AUDIT
+==================================================
+
+NEW CHECKPOINT:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.13-GENERAL-D-KLYACHKO-OBSTRUCTION-AND-UNRESTRICTED-ENTROPY-GAP-AUDIT-2026-12-06-v0.1.txt
+
+RESULTS:
+- The scalar Klyachko feasibility obstruction Delta_d is defined for arbitrary d and q using Schubert products that are nonzero multiples of the point class in Gr(k,d).
+- The operator-norm residual lower bound is established by applying the scalar-sum theorem to the augmented Hermitian tuple (C_1,...,C_q,-S).
+- The d=3 value Delta_3=1/150 is retained; the proof route in the preceding d=3 checkpoint is corrected by this new derivation.
+- For every unrestricted fixed-marginal state rho_AB, the entropy gap has the exact decomposition G(rho_AB)=D(rho_A||I_d/d)+[S(rho_AB)-H(p)], with both terms nonnegative.
+- A strictly positive unrestricted entropy-gap lower bound derived from Delta_d is NOT ESTABLISHED. A stability theorem linking global entropy excess to distance from the block-orbit set remains UNRESOLVED.
+- The general exact M_d(beta_B) remains UNRESOLVED.
+
+The preceding d=3 checkpoint is retained for traceability. Its direct Horn-to-residual displayed argument is superseded; use the augmented scalar-sum proof in the new general-d checkpoint.
+
+No canonical or architectural promotion is authorized.
 
 END OF REGISTER
