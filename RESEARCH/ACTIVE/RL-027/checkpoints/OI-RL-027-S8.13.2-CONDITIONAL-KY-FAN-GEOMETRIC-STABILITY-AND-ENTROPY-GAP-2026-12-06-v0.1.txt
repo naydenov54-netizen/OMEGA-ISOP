@@ -1,0 +1,603 @@
+OMEGA-ISOP
+RL-027 / S8.13.2
+CONDITIONAL KY FAN GEOMETRIC STABILITY AND ENTROPY-GAP BOUND
+
+DOCUMENT_ID: OI-RL-027-S8.13.2-CONDITIONAL-KY-FAN-GEOMETRIC-STABILITY-AND-ENTROPY-GAP
+VERSION: 0.1
+DATE: 2026-12-06
+STATUS: RESEARCH RESULTS ONLY
+EVIDENCE_CLASS: ANALYTICAL THEOREM PROVED UNDER ISOLATED BLOCK-CUT AND SMALL-EXCESS CONDITIONS
+PARENT:
+- OI-RL-027-S8.13.1-ENTROPY-EXCESS-KY-FAN-DEFICIT-STABILITY
+- OI-RL-027-S8.13-GENERAL-D-KLYACHKO-OBSTRUCTION-AND-UNRESTRICTED-ENTROPY-GAP-AUDIT
+BRANCH: main
+BASE HEAD BEFORE WRITE: 4688ea3b29fa7b0ca29bdd8e69251336c5a0756e
+
+============================================================
+1. TARGET
+============================================================
+
+The target is a quantitative passage from the global entropy excess
+
+T=S(rho_AB)-H(p)
+
+to the distance of the A-marginal from the block-orbit sum set
+
+O_C={ SUM_(j=1)^q U_j C_j U_j* : U_j in U(d) },
+
+and then to a strictly positive lower bound for the unrestricted
+fixed-marginal entropy gap whenever the Klyachko obstruction Delta_d
+is positive.
+
+The result below is conditional on isolated spectral cuts of beta_B.
+It does not settle the degenerate-cut case.
+
+All logarithms are natural. Trace distance is the unhalved trace norm.
+
+============================================================
+2. SETUP AND CONSTANTS
+============================================================
+
+Let dim(H_A)=d, dim(H_B)=n, and let beta_B be a density operator
+of rank r>d, with positive eigenvalues
+
+b_1>=...>=b_r>0,
+
+padded by b_i=0 for i>r.
+
+Set q=ceil(r/d), N=dn, and define
+
+p_j=SUM_(i=(j-1)d+1)^min(jd,r) b_i,  j=1,...,q.
+
+Pad p with zeros to length N.
+
+Let rho_AB be any density operator satisfying
+
+Tr_A(rho_AB)=beta_B.
+
+Write its eigenvalues and an orthonormal eigenbasis as
+
+rho_AB=SUM_(i=1)^N lambda_i |u_i><u_i|,
+lambda_1>=...>=lambda_N>=0.
+
+Set
+
+sigma_i=Tr_A(|u_i><u_i|),
+tau_i=Tr_B(|u_i><u_i|).
+
+The nonzero spectra of sigma_i and tau_i coincide, and
+rank(sigma_i)<=d.
+
+Define
+
+g_0=0,
+g_k=SUM_(i=1)^k(p_i-lambda_i),  k=1,...,N-1,
+g_N=0,
+
+T=S(rho_AB)-H(p).
+
+Let
+
+gamma=min_(k:p_k>p_(k+1))(p_k-p_(k+1))>0,
+
+c0=c(gamma)
+=((1+gamma)*ln(1+gamma)-gamma)/gamma.
+
+The S8.13.1 result gives
+
+0<=g_k<=T/c0
+
+and
+
+||lambda-p||_1<=2(N-1)*T/c0.                         (1)
+
+For j=1,...,q, let C_j be the d-by-d diagonal matrix containing the
+j-th consecutive block of b, padded with zeros to length d.
+
+Define the block-boundary spectral gaps
+
+delta_j=b_(jd)-b_(jd+1),  j=1,...,q-1,
+
+and
+
+b_star=min_(1<=j<q) b_(jd).
+
+============================================================
+3. ISOLATED-CUT GEOMETRIC STABILITY THEOREM
+============================================================
+
+ASSUMPTIONS:
+
+(A1) Every block boundary is spectrally isolated:
+
+delta_j>0,  j=1,...,q-1.
+
+(A2) The entropy excess is small enough that
+
+T/c0 < b_star.
+
+(A3) The entropy excess also satisfies
+
+2(N-1)*T/c0 < p_q.
+
+For j=1,...,q-1 put m_j=jd.
+
+Define
+
+F(T)=a*T+B*sqrt(T),
+
+where
+
+a=(q-1+2(N-1))/c0,
+
+B=2*sqrt((q-1)/c0)
+  +8*b_1*SUM_(j=1)^(q-1) sqrt(m_j/(c0*delta_j)).
+
+THEOREM 3.1:
+
+Under (A1)-(A3),
+
+dist_1(rho_A,O_C) <= F(T),                         (2)
+
+where
+
+dist_1(rho_A,O_C)
+=inf_(S in O_C)||rho_A-S||_1.
+
+This is a quantitative stability theorem for the reduced A-state.
+It is proved only under the isolated-cut and small-excess conditions
+(A1)-(A3).
+
+============================================================
+4. PROOF OF THE GEOMETRIC STABILITY THEOREM
+============================================================
+
+4.1 CUMULATIVE KY FAN SUPPORT PROJECTORS
+
+For k=1,...,q-1, let P_k be the orthogonal projector onto the span
+of the supports of sigma_1,...,sigma_k.
+
+Let s_k=rank(P_k)<=m_k=kd.
+
+Because beta_B=SUM_i lambda_i sigma_i and P_k contains the supports
+of sigma_1,...,sigma_k,
+
+Tr(P_k beta_B)>=SUM_(i=1)^k lambda_i.
+
+The Ky Fan variational principle gives
+
+Tr(P_k beta_B)<=SUM_(i=1)^(m_k) b_i.
+
+Consequently, defining
+
+D_k=SUM_(i=1)^(m_k)b_i-Tr(P_k beta_B),
+
+we have
+
+0<=D_k<=SUM_(i=1)^k p_i-SUM_(i=1)^k lambda_i
+      =g_k.                                             (3)
+
+4.2 RANK SATURATION AND PROJECTOR STABILITY
+
+Let R_k be the spectral projector of beta_B onto its top m_k
+eigenvectors. It is uniquely defined by delta_k>0.
+
+For an arbitrary projector P of rank s<=m, write
+
+a_i=<e_i|P|e_i>,
+
+where e_i is an eigenbasis of beta_B, and put
+
+L=SUM_(i>m)a_i=Tr(P(I-R_m)).
+
+Since SUM_(i=1)^m a_i=s-L,
+
+SUM_(i=1)^m(1-a_i)=m-s+L.
+
+Therefore the Ky Fan deficit satisfies
+
+SUM_(i=1)^m b_i-Tr(P beta_B)
+=SUM_(i=1)^m b_i(1-a_i)-SUM_(i>m)b_i a_i
+
+>=b_m(m-s+L)-b_(m+1)L
+
+=b_m(m-s)+(b_m-b_(m+1))L.                              (4)
+
+Apply (4) to P=P_k. From (3) and (A2),
+
+D_k<=g_k<=T/c0<b_(m_k).
+
+If s_k<m_k, (4) would imply D_k>=b_(m_k), a contradiction.
+Hence
+
+rank(P_k)=m_k.
+
+Also, by (4),
+
+Tr(P_k(I-R_k))<=g_k/delta_k.
+
+For two rank-m_k orthogonal projectors, the principal-angle
+identity and Cauchy-Schwarz give
+
+||P_k-R_k||_1
+<=2*sqrt(m_k*Tr(P_k(I-R_k))).
+
+Thus
+
+||P_k-R_k||_1
+<=h_k:=2*sqrt(m_k*g_k/delta_k)
+<=2*sqrt(m_k*T/(c0*delta_k)).                           (5)
+
+4.3 ORTHOGONAL BLOCK PROJECTORS
+
+Set P_0=R_0=0 and R_q=supp(beta_B).
+
+For j=1,...,q-1 define
+
+Q_j=P_j-P_(j-1),
+E_j=R_j-R_(j-1).
+
+The P_k are nested support projectors, so Q_j are orthogonal
+projectors of rank d. The E_j are the spectral projectors onto
+the consecutive eigenvalue blocks of beta_B.
+
+Since lambda_q>0 by (1) and (A3), every sigma_i for i<=q is
+supported in supp(beta_B).
+
+Define
+
+Q_q=supp(beta_B)-P_(q-1),
+E_q=supp(beta_B)-R_(q-1).
+
+Then Q_q and E_q have the same rank r-(q-1)d, which is at most d.
+
+Using (5) and the triangle inequality,
+
+SUM_(j=1)^q ||Q_j-E_j||_1
+<=2*SUM_(j=1)^(q-1) h_j.                               (6)
+
+4.4 LEAKAGE OF THE j-TH REDUCED STATE
+
+For j=1 put epsilon_1=0.
+
+For j=2,...,q define
+
+epsilon_j=Tr(P_(j-1) sigma_j).
+
+Because P_(j-1) contains the supports of sigma_1,...,sigma_(j-1),
+
+Tr(P_(j-1) beta_B)
+=SUM_(i<j)lambda_i
+ +SUM_(i>=j)lambda_i Tr(P_(j-1)sigma_i).
+
+The Ky Fan upper bound gives
+
+Tr(P_(j-1) beta_B)<=SUM_(i<j)p_i.
+
+All terms in the second sum are nonnegative. Hence
+
+lambda_j*epsilon_j<=g_(j-1).                           (7)
+
+The projector Q_j removes precisely the part of sigma_j supported
+inside P_(j-1). Since sigma_j is supported in P_j for j<q and in
+supp(beta_B) for j=q, the gentle-measurement trace-norm inequality
+gives
+
+||sigma_j-Q_j sigma_j Q_j||_1<=2*sqrt(epsilon_j).
+
+Therefore
+
+lambda_j||sigma_j-Q_j sigma_j Q_j||_1
+<=2*sqrt(lambda_j*g_(j-1)).                             (8)
+
+4.5 BLOCK RESIDUAL CONTROL
+
+For j<q, all sigma_i with i<j are supported in P_(j-1), hence
+
+Q_j beta_B Q_j
+=lambda_j Q_j sigma_j Q_j
+ +SUM_(i>j)lambda_i Q_j sigma_i Q_j.
+
+The second term is positive. Its trace is at most
+
+SUM_(i>j)lambda_i Tr(P_j sigma_i)<=g_j,
+
+by the same Ky Fan deficit calculation as in (3).
+
+For j=q, the corresponding positive tail has trace at most
+
+t_q=SUM_(i>q)lambda_i.
+
+Thus, with e_j=g_j for j<q and e_q=t_q,
+
+||Q_j beta_B Q_j-lambda_j Q_j sigma_j Q_j||_1<=e_j.    (9)
+
+For any two orthogonal projectors Q,E,
+
+||Q beta_B Q-E beta_B E||_1
+<=2*||beta_B||_op*||Q-E||_1
+=2*b_1*||Q-E||_1.
+
+Combining this with (8), (9), and (6),
+
+SUM_(j=1)^q ||lambda_j sigma_j-E_j beta_B E_j||_1
+<=SUM_(j=1)^(q-1)g_j+t_q
+ +2*SUM_(j=2)^q sqrt(lambda_j*g_(j-1))
+ +4*b_1*SUM_(j=1)^(q-1)h_j.                            (10)
+
+4.6 TRANSFER TO THE A-MARGINAL
+
+The nonzero eigenvalues of sigma_j and tau_j coincide.
+
+The nonzero eigenvalues of E_j beta_B E_j are exactly the entries
+of the j-th block C_j, including zero padding where required.
+
+By the trace-norm eigenvalue inequality for Hermitian matrices,
+the l1 distance between the eigenvalue lists of
+lambda_j sigma_j and E_j beta_B E_j is bounded by the corresponding
+trace norm in (10).
+
+Choose a unitary U_j on H_A aligning the ordered eigenvectors of
+lambda_j tau_j with those of C_j. Then
+
+||lambda_j tau_j-U_j C_j U_j*||_1
+<=||lambda_j sigma_j-E_j beta_B E_j||_1.
+
+Also,
+
+rho_A=SUM_(j=1)^q lambda_j tau_j
+      +SUM_(i>q)lambda_i tau_i,
+
+and the last positive tail has trace norm t_q. Therefore
+
+dist_1(rho_A,O_C)
+<=SUM_(j=1)^q ||lambda_j sigma_j-E_j beta_B E_j||_1+t_q.
+
+Finally, (1) implies
+
+t_q<=||lambda-p||_1/2<=(N-1)*T/c0,
+
+and
+
+SUM_(j=1)^(q-1)g_j<=(q-1)*T/c0.
+
+By Cauchy-Schwarz and SUM_(j=2)^q lambda_j<=1,
+
+2*SUM_(j=2)^q sqrt(lambda_j*g_(j-1))
+<=2*sqrt((q-1)*T/c0).
+
+Using (5) in the final term of (10) gives exactly
+
+dist_1(rho_A,O_C)
+<=((q-1+2(N-1))/c0)*T
+ +2*sqrt((q-1)*T/c0)
+ +8*b_1*SUM_(j=1)^(q-1)sqrt(m_j*T/(c0*delta_j)).
+
+This is (2). QED.
+
+============================================================
+5. CONDITIONAL UNRESTRICTED ENTROPY-GAP THEOREM
+============================================================
+
+Let
+
+U(beta_B)=ln(d)+S(beta_B)-H(p),
+
+G(rho_AB)=U(beta_B)-I(A:B)_rho.
+
+The exact unrestricted identity is
+
+G(rho_AB)
+=D(rho_A||I_d/d)+T.                                    (11)
+
+Let Delta_d be the Klyachko obstruction from the general-d
+checkpoint. Its corrected residual theorem states that every
+S in O_C satisfies
+
+||S-I_d/d||_op>=Delta_d.
+
+Consequently,
+
+inf_(S in O_C)||S-I_d/d||_1>=Delta_d.                  (12)
+
+From (2), (12), and the triangle inequality,
+
+||rho_A-I_d/d||_1>=Delta_d-F(T).
+
+Quantum Pinsker, with natural logarithms, gives
+
+D(rho_A||I_d/d)
+>=0.5*||rho_A-I_d/d||_1^2.
+
+Hence, whenever F(T)<=Delta_d,
+
+G(rho_AB)>=T+0.5*(Delta_d-F(T))^2.                     (13)
+
+This implication applies to every admissible rho_AB in the
+fixed-marginal state space, provided the fixed beta_B satisfies
+the isolated-cut assumptions and the small-excess hypotheses
+needed for Theorem 3.1.
+
+5.1 EXPLICIT POSITIVE UNRESTRICTED GAP CONSTANT
+
+Assume Delta_d>0.
+
+Write
+
+a=(q-1+2(N-1))/c0,
+
+B=2*sqrt((q-1)/c0)
+ +8*b_1*SUM_(j=1)^(q-1)sqrt(m_j/(c0*delta_j)).
+
+Then F(T)=a*T+B*sqrt(T).
+
+Let
+
+T_geom=
+((sqrt(B*B+2*a*Delta_d)-B)/(2*a))^2.
+
+Define
+
+T_star=min(
+  c0*b_star/2,
+  c0*p_q/(4*(N-1)),
+  T_geom
+).
+
+Then T_star>0 and, for every admissible rho_AB,
+
+G(rho_AB)>=min(T_star,Delta_d*Delta_d/8)>0.            (14)
+
+PROOF:
+
+If T<=T_star, the first two terms in the minimum ensure (A2)
+and (A3), while the definition of T_geom ensures
+F(T)<=Delta_d/2. Equation (13) gives
+
+G>=Delta_d^2/8.
+
+If T>T_star, equation (11) and nonnegativity of relative entropy
+give G>=T>T_star.
+
+Combining the two cases proves (14). QED.
+
+This is an unrestricted fixed-marginal entropy-gap lower bound
+within the stated isolated-cut domain. It is not a universal
+bound over beta_B with degenerate block boundaries.
+
+============================================================
+6. DEPENDENCY AND LOGICAL AUDIT
+============================================================
+
+DEPENDENCIES:
+
+1. S8.13 Ky Fan block-sum inequality and full-spectrum majorization.
+2. S8.13.1 exact entropy-deficit identity and global spectral l1 bound.
+3. S8.13 equality characterization and the matrices C_j.
+4. General-d Klyachko obstruction Delta_d and its corrected
+   operator-norm residual proof.
+5. The trace-norm eigenvalue inequality, gentle-measurement
+   inequality, and quantum Pinsker inequality.
+
+CIRCULARITY:
+
+No target distance estimate is assumed in the proof.
+The only use of O_C is its explicit definition as the sum of
+unitary orbits of the fixed matrices C_j.
+
+COUNTERMODEL / DOMAIN AUDIT:
+
+The proof uses delta_j>0 to select unique top-(jd) spectral
+projectors R_j and to convert Ky Fan deficit into projector
+distance. If delta_j=0, this conversion has a zero denominator
+and the proof does not apply.
+
+The small-excess assumptions ensure:
+- rank(P_j)=jd at every block cut;
+- lambda_q>0, so the first q reduced states are supported in
+  supp(beta_B).
+
+No conclusion is claimed when these conditions fail.
+
+CLASSIFICATION:
+
+QUANTITATIVE KY FAN SUPPORT-SUBSPACE STABILITY:
+PROVED UNDER ISOLATED-CUT AND SMALL-EXCESS CONDITIONS.
+
+QUANTITATIVE DISTANCE rho_A TO O_C:
+PROVED UNDER THE SAME CONDITIONS.
+
+STRICT POSITIVE UNRESTRICTED FIXED-MARGINAL ENTROPY GAP FROM Delta_d:
+PROVED UNDER ISOLATED-CUT CONDITIONS WHEN Delta_d>0.
+
+DEGENERATE BLOCK-BOUNDARY CASE:
+UNRESOLVED.
+
+UNIVERSAL STRICT ENTROPY-GAP BOUND FOR ALL beta_B:
+NOT ESTABLISHED.
+
+GENERAL EXACT M_d(beta_B):
+UNRESOLVED.
+
+============================================================
+7. ARCHITECTURAL BOUNDARY
+============================================================
+
+This is a conditional finite-dimensional quantum-information result
+inside RL-027 / S8.13.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+VOLUMES II-V: UNCHANGED.
+CE-V: NOT PROMOTED.
+RL REGISTRY: NOT MODIFIED.
+S3-C3: NOT REOPENED.
+
+No canonical integration or architectural promotion is implied.
+
+============================================================
+8. END-OF-SESSION REPORT
+============================================================
+
+WORK_COMPLETED:
+
+Derived a quantitative Ky Fan projector-deficit estimate.
+Proved rank saturation under an explicit small-excess condition.
+Controlled the leakage of each leading B-reduced eigenstate into
+the preceding cumulative support.
+Compared the weighted reduced states with the prescribed spectral
+blocks C_j.
+Derived an explicit trace-norm bound from T to dist(rho_A,O_C).
+Combined this with the corrected Klyachko residual obstruction and
+quantum Pinsker to obtain a strictly positive unrestricted
+fixed-marginal entropy-gap bound in the isolated-cut domain.
+
+RESULT:
+
+Under delta_j=b_(jd)-b_(jd+1)>0 for every block boundary and the
+stated small-excess conditions,
+
+dist_1(rho_A,O_C)<=F(T).
+
+If additionally Delta_d>0, then every admissible fixed-marginal
+state satisfies
+
+G(rho_AB)>=min(T_star,Delta_d^2/8)>0,
+
+with T_star explicit in Section 5.1.
+
+EVIDENCE:
+
+Analytical derivation in Sections 3-5.
+No numerical computation is used as a substitute for proof.
+
+FILES:
+
+New checkpoint:
+OI-RL-027-S8.13.2-CONDITIONAL-KY-FAN-GEOMETRIC-STABILITY-AND-ENTROPY-GAP-2026-12-06-v0.1.txt
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+
+COMMIT:
+PENDING.
+
+READBACK:
+PENDING.
+
+LIMITATIONS:
+
+The proof requires a positive spectral gap at every block boundary
+b_(jd)-b_(jd+1). Degenerate block boundaries remain unresolved.
+The exact general M_d(beta_B) remains unresolved.
+
+NEXT_STEP:
+
+Remove or weaken the isolated-cut hypothesis. In particular,
+replace the unique top-(jd) spectral projector argument by a
+quantitative estimate relative to the full set of Ky Fan maximizing
+subspaces when b_(jd)=b_(jd+1). Then determine whether the
+conditional entropy-gap constant can be extended to arbitrary
+fixed beta_B.
+
+END OF CHECKPOINT
