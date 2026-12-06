@@ -1,0 +1,396 @@
+OMEGA-ISOP
+RL-027
+S8.14.2 — OMEGA-ISOP COMPATIBILITY AND SCOPE AUDIT
+
+DOCUMENT_ID: OI-RL-027-S8.14.2-OMEGA-COMPATIBILITY-AUDIT
+VERSION: 0.1
+DATE: 2026-12-06
+WORKSTREAM: RL-027
+STATUS: RESEARCH AUDIT ONLY
+AUDIT_CLASS: SOURCE-BASED ARCHITECTURAL COMPATIBILITY REVIEW
+TARGET: OI-RL-027-S8.14.2-INDEPENDENT-MULTIPLICITY-BOUND-2026-12-06-v0.1.txt
+GOVERNING_PROTOCOL: GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
+BRANCH: main
+
+============================================================
+0. EXECUTIVE FINDING
+============================================================
+
+ОБЩА КЛАСИФИКАЦИЯ:
+
+ABSTRACT FINITE-DIMENSIONAL QUANTUM MODEL COMPATIBILITY:
+PASS, WITHIN THE STATED DOMAIN.
+
+RL-027 S8.14.8–S8.14.10 EXACT-BOUNDARY COMPATIBILITY:
+PASS AS A COMPLEMENTARY EXACT-BOUNDARY RESULT.
+The new theorem is consistent with the delta=0 multiblock regime and supplies an exact maximum-multiplicity bound.
+
+RL-027 PRIMARY PURITY-IDENTIFIABILITY TARGET:
+NOT DIRECTLY CLOSED.
+The multiplicity theorem does not by itself prove a new statement about Q_A=Tr(rho_A^2) being identifiable from rho_B, nor does it close the full S8 target.
+
+OMEGA-ISOP-SPECIFIC ADMISSIBILITY:
+NOT ESTABLISHED.
+
+CANONICAL REALIZATION / COLIMIT:
+NOT ESTABLISHED.
+
+FROZEN CORE / CE-V / VOLUME INTEGRATION:
+NO CHANGE; NO PROMOTION.
+
+ORIGINAL S8.14.2 AND ORIGINAL mu*(d,K):
+NOT RECOVERED / NOT IDENTIFIED.
+The independent theorem must not be identified with the unknown original target.
+
+The new theorem may remain an abstract mathematical research result in RL-027. It is not currently a canonical OMEGA-ISOP realization.
+
+============================================================
+1. SOURCES DIRECTLY CHECKED
+============================================================
+
+1. GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
+2. CORE/VOLUMES/OMEGA-ISOP-VOLUME-II-MATHEMATICAL-FOUNDATIONS-v1.4-GOVERNANCE-ADDENDUM-2026-11-24.txt
+3. CORE/VOLUMES/&OMEGA-ISOP-VOLUME-III-VALIDATION-FRAMEWORK-v1.1-VAL-RESTORED.txt
+4. CORE/VOLUMES/&OMEGA-ISOP-VOLUME-IV-UNIFIED-EXTENSION-FRAMEWORK-v1.4-R-RESTORED.txt
+5. CORE/VOLUMES/&OMEGA-ISOP-VOLUME-V-v2.4-C-1.5-CONTROLLED-MASTER-2026-11-22.txt
+6. RESEARCH/ARCHIVE/OMEGA-ISOP_RL-027_CONSOLIDATED.txt
+7. RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8-STARTUP-AND-RECOVERY-CHECKPOINT-2026-11-26-v0.1.txt
+8. RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.13-FIXED-MARGINAL-MUTUAL-INFORMATION-2026-12-05-v0.1.txt
+9. RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.14.8-SUPPORT-GEOMETRY-AND-RESIDUAL-SPECTRUM-2026-12-06-v0.1.txt
+10. RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.14.9-MULTIBLOCK-RESIDUAL-SPECTRUM-2026-12-06-v0.1.txt
+11. RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.14.10-OCCAM-AUDIT-AND-EXACT-RESIDUAL-REALIZABILITY-2026-12-06-v0.1.txt
+12. RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.14.2-INDEPENDENT-MULTIPLICITY-BOUND-2026-12-06-v0.1.txt
+
+The source hierarchy and limitations are retained. The Master Protocol is controlling for this audit.
+
+============================================================
+2. WHAT THE EXISTING OMEGA-ISOP ARCHITECTURE REQUIRES
+============================================================
+
+2.1 VOLUME II — EXPLICIT REALIZATION MAP
+
+Volume II defines:
+
+Phi : Real(R) -> M
+
+where:
+R = relational constraint structure;
+Real(R) = admissible mathematical realizations of R;
+M = selected mathematical model or state-space realization.
+
+It also states that admissible dynamics are realization-dependent:
+A(R;Phi) subset Evol(X).
+
+Therefore a mathematical model cannot be identified with an OMEGA-ISOP realization merely by using compatible notation or by being mathematically consistent.
+
+2.2 VOLUME II — RELATIONAL STRUCTURE
+
+The relational structure is conditionally generated from a compatibility diagram:
+
+R := colim(D_CC).
+
+The construction requires:
+- a valid compatibility diagram;
+- the relevant categorical structure;
+- existence of the required colimit or an equivalent constraint-preserving construction.
+
+2.3 VOLUME III — FORMALIZATION BOUNDARY
+
+A complete categorical realization requires:
+
+J = indexing category
+D : J -> C_METACORE
+
+with the required morphisms and compatibility conditions specified.
+
+The document explicitly classifies D_CC formalization as OPEN unless J, D and the required universal property are supplied.
+
+2.4 VOLUME V — INTEGRATION GATES
+
+RL records retain their own definitions, derivations, assumptions and validation boundaries.
+Their appearance in Volume V does not itself constitute CE-V promotion.
+No mathematical claim is strengthened by editorial integration.
+A closed RL result is not automatically a CE-V extension.
+A separate compatibility review and explicit integration decision are required for any future CE-V proposal.
+
+============================================================
+3. WHAT THE NEW S8.14.2 ACTUALLY DEFINES
+============================================================
+
+The independent checkpoint defines an abstract finite-dimensional quantum model:
+
+H_A = C^d
+H_B = C^n
+rho_AB >= 0
+Tr(rho_AB)=1
+beta_B = Tr_A(rho_AB)
+K = K_d(beta_B).
+
+It defines:
+mu_R(d,n,K)
+= max mult_K(rho_AB)
+
+over the abstract set of density operators satisfying K_d(beta_B)=K.
+
+It proves, for d<=n and d/n<=K<=1:
+
+mu_R(d,n,K)=min(floor(1/K),floor(n/d)).
+
+Because K>=d/n, floor(1/K)<=floor(n/d), so on this domain the formula can equivalently be written:
+
+mu_R(d,n,K)=floor(1/K).
+
+For d>n, K=1 and mu_R=1.
+
+For a maximal multiblock sector m>=2, it characterizes the exact abstract residual profiles:
+
+r_1>=...>=r_s>=0
+r_1<=K/d
+sum_l r_l=1-mK
+s=n-md.
+
+The proof and construction quantify over all finite-dimensional density operators in the abstract model. They do not quantify over an OMEGA-ISOP admissible realization class.
+
+============================================================
+4. COMPATIBILITY WITH RL-027 S8.14.8–S8.14.10
+============================================================
+
+4.1 EXACT-BOUNDARY COMPATIBILITY
+
+In S8.14.8–S8.14.10, the exact boundary delta=0 gives selected eigenvalues:
+
+lambda_j=K.
+
+The independent S8.14.2 theorem studies precisely this exact-eigenvalue boundary, for a fixed number m of K-eigenvectors.
+
+It independently yields:
+- pairwise orthogonal support projectors P_i P_j=0;
+- rank(P_j)=d for K<1 and m>=2;
+- sigma_j=P_j/d;
+- beta_B|ran(P_j)=(K/d)I;
+- md<=n;
+- mK<=1;
+- an exact residual profile with each residual eigenvalue at most K/d.
+
+These conclusions are compatible with the exact-limit sector recorded in S8.14.8–S8.14.10.
+
+4.2 COMPLEMENTARY, NOT IDENTICAL
+
+S8.14.8–S8.14.10 address a selected family of eigenvalues in [K-delta,K], support geometry, quantitative bounds, and residual realizability.
+
+The independent S8.14.2 theorem addresses the maximum possible multiplicity of the exact eigenvalue K under K_d(beta_B)=K.
+
+The new theorem is therefore a complementary exact-boundary result. It does not replace the finite-delta analysis and does not establish finite-delta full residual realizability.
+
+4.3 NO CONTRADICTION FOUND IN THE CHECKED STATEMENTS
+
+The exact necessary conditions:
+mK<=1
+md<=n
+are consistent with the trace and orthogonal-support bounds in the S8.14.8–S8.14.10 chain.
+
+The exact residual trace is:
+1-mK.
+
+The residual eigenvalue cap is:
+K/d.
+
+These agree with the exact multiblock residual sector.
+
+This audit is a source-level compatibility comparison, not a proof that every line of every preceding checkpoint has been independently re-proved.
+
+============================================================
+5. RELATION TO THE PRIMARY RL-027 TARGET
+============================================================
+
+The RL-027 consolidated record defines the primary domain-bounded identifiability question through:
+
+rho_A=Tr_B(rho_AB)
+rho_B=Tr_A(rho_AB)
+Q_A=Tr(rho_A^2)
+
+and asks whether there exists F such that:
+
+Q_A(rho_AB)=F(rho_B)
+
+on a specified admissible domain D.
+
+The S8 startup checkpoint likewise requires the admissible domain D, the map rho_AB -> rho_B, the target Q_A, and the perturbation model to be explicitly defined before attempting stronger results.
+
+The independent multiplicity theorem does not, by itself:
+- construct a function F for Q_A;
+- refute or establish identifiability on a new domain;
+- determine Q_A from K_d(rho_B);
+- characterize the full fibre of rho_B;
+- solve the general S8 perturbation problem.
+
+Therefore it is not a closure of the primary RL-027 purity-identifiability target.
+
+It is a mathematically related spectral side-result within the finite-dimensional bipartite quantum setting.
+
+============================================================
+6. OMEGA-ISOP BRIDGE TEST
+============================================================
+
+To transfer the abstract theorem into an OMEGA-ISOP-specific theorem, the following objects would have to be explicitly defined from existing architecture, not invented by notation:
+
+B1. A selected relational constraint structure R in the exact sense of Volume II.
+
+B2. Its admissible realization class Real(R).
+
+B3. A specified realization map:
+
+Phi_Q : Real(R) -> M_Q
+
+where M_Q contains the declared finite-dimensional quantum data:
+(H_A,H_B,rho_AB,beta_B).
+
+B4. A precise admissibility predicate identifying which quantum states in M_Q are images of admissible OMEGA-ISOP realizations.
+
+B5. If the construction is claimed to arise from the categorical core:
+an explicit indexing category J, functor D:J->C_METACORE, morphisms, compatibility conditions and the required universal property, or an explicitly justified equivalent constraint-preserving construction.
+
+B6. A proof that the realization map preserves the conditions needed for the theorem:
+- finite dimensions d,n;
+- positivity and unit trace;
+- partial-trace relation beta_B=Tr_A(rho_AB);
+- the fixed value K_d(beta_B)=K.
+
+B7. For sharpness, an OMEGA-ISOP-admissible realization attaining the abstract maximum multiplicity.
+
+None of B1-B7 is supplied by the new S8.14.2 checkpoint or by the checked RL-027 quantum statements.
+
+No missing bridge object is inferred.
+
+============================================================
+7. WHAT CAN AND CANNOT BE TRANSFERRED
+============================================================
+
+CONDITIONAL UPPER-BOUND TRANSFER:
+
+If an OMEGA-ISOP admissible realization map has been defined and its image is a subset of the abstract set E(d,n,K), then every image state satisfies:
+
+mult_K(rho_AB)<=mu_R(d,n,K).
+
+This is only a conditional upper bound.
+
+SHARPNESS DOES NOT TRANSFER AUTOMATICALLY:
+
+The abstract construction proving equality may fail to lie in the OMEGA-ISOP admissible image.
+
+Therefore:
+
+mu_OMEGA(d,n,K)<=mu_R(d,n,K)
+
+is the only justified direction once the required map and subset relation are established.
+
+Equality requires an admissible OMEGA-ISOP realization attaining the bound.
+
+RESIDUAL PROFILE:
+
+The profile constraints are necessary for any OMEGA-ISOP state that satisfies the abstract hypotheses and has m>=2 exact K-eigenvectors.
+
+The abstract sufficiency construction does not prove OMEGA-ISOP sufficiency.
+
+============================================================
+8. DUPLICATE CHECKPOINT RESOLUTION
+============================================================
+
+Two independently named S8.14.2 files were found in the active checkpoint directory.
+
+AUTHORITATIVE ACTIVE INDEPENDENT FORMULATION:
+
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.14.2-INDEPENDENT-MULTIPLICITY-BOUND-2026-12-06-v0.1.txt
+
+This is the canonical working pointer for the new independent formulation because it:
+- defines mu_R(d,n,K) without colliding with the unrecovered mu*(d,K);
+- states the broader finite-dimensional domain;
+- is indexed by the Active Research Register;
+- contains the non-identity notice and limitations.
+
+NON-AUTHORITATIVE DUPLICATE DRAFT:
+
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.14.2-EXACT-KY-FAN-MULTIPLICITY-AND-RESIDUAL-PROFILE-2026-12-06-v0.1.txt
+
+This earlier overlapping draft uses mu_exact(d,K;n), has a narrower stated domain, and contains pending commit/readback fields. It is marked SUPERSEDED DUPLICATE / NOT AUTHORITATIVE by this audit. Its historical content is retained for traceability; it must not be used as the active S8.14.2 source.
+
+Do not create a third S8.14.2 copy. Future changes belong in a new versioned revision of the authoritative active file, with the old version retained.
+
+============================================================
+9. LOOP AUDIT
+============================================================
+
+L1 EXACT TARGET:
+Compatibility of the abstract multiplicity theorem with RL-027 and OMEGA-ISOP architecture.
+
+L2 PREMISES:
+Master Protocol v1.0; Volume II realization map and conditional colimit; Volume III categorical formalization boundary; Volume V integration gates; RL-027 consolidated quantum definitions; S8 startup; S8.13; S8.14.8–S8.14.10.
+
+L3 CIRCULARITY:
+No OMEGA-ISOP admissibility is assumed or inferred.
+The abstract theorem remains in its own explicitly defined density-operator domain.
+
+L4 INDEPENDENT COMPARISON:
+The exact-boundary results were compared against the S8.14.8–S8.14.10 statements.
+The architecture requirements were compared against Volume II and Volume III.
+
+L5 COUNTERMODEL / FAILURE TEST:
+An abstractly realizable density operator need not be in the image of an unspecified OMEGA-ISOP realization map.
+Therefore abstract sufficiency does not imply OMEGA-ISOP sufficiency.
+
+L6 PREMISE REMOVAL:
+Without a realization map, no OMEGA-specific theorem follows.
+Without a declared admissible image, sharpness cannot be transferred.
+Without the exact categorical data, no colimit claim follows.
+
+L7 DOMAIN:
+Finite-dimensional complex Hilbert spaces for the abstract theorem.
+OMEGA-ISOP transfer remains undefined until its realization class is specified.
+
+L8 CLASSIFICATION:
+ABSTRACT QUANTUM RESULT: PROVED UNDER STATED CONDITIONS.
+RL-027 EXACT-BOUNDARY COMPATIBILITY: PASS.
+PRIMARY PURITY-IDENTIFIABILITY CLOSURE: NOT ESTABLISHED.
+OMEGA-ISOP ADMISSIBILITY: NOT ESTABLISHED.
+CANONICAL REALIZATION / COLIMIT: NOT ESTABLISHED.
+CE-V PROMOTION: NOT AUTHORIZED.
+
+L9 NON-IMPLICATIONS:
+No Frozen Core modification.
+No Volume integration.
+No CE-V promotion.
+No claim that mu_R equals the unrecovered mu*(d,K).
+No claim of OMEGA-ISOP admissibility or colimit realization.
+No closure of the full RL-027 S8 target.
+
+============================================================
+10. FINAL DECISION AND NEXT ACTION
+============================================================
+
+DECISION:
+
+Retain the independent S8.14.2 theorem as a RESEARCH RESULTS ONLY abstract quantum side-result under RL-027.
+
+Use it as an exact-boundary companion to S8.14.8–S8.14.10.
+
+Do not promote it to a canonical OMEGA-ISOP construction.
+Do not integrate it into Frozen Core, Volume II, Volume III, Volume IV or Volume V.
+Do not assign a CE-V identifier.
+Do not identify it with the original missing S8.14.2.
+
+NEXT ACTION:
+
+Only proceed to an OMEGA-specific bridge if an existing authoritative source supplies the exact relational object R, admissible realization class Real(R), and realization map Phi_Q, or if a separately authorized formalization task defines these without altering Frozen Core.
+
+Until then the compatibility result is:
+
+ABSTRACT COMPATIBILITY: PASS.
+OMEGA-ISOP ADMISSIBILITY: NOT ESTABLISHED.
+
+FROZEN CORE: UNCHANGED.
+CE-V: NOT PROMOTED.
+CANONICAL VOLUMES: UNCHANGED.
+VOLUME INTEGRATION: NONE.
+RL REGISTRY: NO SCIENTIFIC STATUS CHANGE.
+
+END OF COMPATIBILITY AUDIT
