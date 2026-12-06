@@ -1,0 +1,340 @@
+OMEGA-ISOP
+RL-027 / S8.13
+D=3 KLYACHKO TESTS AND QUANTITATIVE OBSTRUCTION BOUND
+
+DOCUMENT_ID: OI-RL-027-S8.13-D3-KLYACHKO-OBSTRUCTION-QUANTIFICATION
+VERSION: 0.1
+DATE: 2026-12-06
+STATUS: RESEARCH RESULTS ONLY
+EVIDENCE_CLASS: EXACT RATIONAL SPECTRAL TEST; ANALYTICAL OPERATOR-NORM OBSTRUCTION; CONDITIONAL ENTROPY-GAP BOUND
+PARENT: OI-RL-027-S8.13-KLYACHKO-SCHUBERT-SPECTRAL-EQUALITY-CRITERION
+BRANCH: main
+BASE HEAD BEFORE WRITE: e26c74362000d737353369fcd1cf4e519fb91b13
+
+============================================================
+1. TARGET
+============================================================
+
+Apply the d=3 Klyachko-Schubert equality criterion to explicit fixed-marginal spectra.
+
+Then define a quantitative obstruction score for the matrix-orbit equation:
+SUM_j U_j C_j U_j*=I_3/3.
+
+The exact general mutual-information optimization M_d(beta_B) remains outside the scope of this checkpoint.
+
+============================================================
+2. EXACT d=3 TEST PROCEDURE
+============================================================
+
+Let b_1>=...>=b_r>0, SUM_i b_i=1, with r>3.
+Set q=ceil(r/3).
+
+For each block j=1,...,q, define:
+C_j=diag(b_(3j-2),b_(3j-1),b_(3j)),
+with b_i=0 for i>r.
+Write its decreasing eigenvalues as:
+c_(j,1)>=c_(j,2)>=c_(j,3).
+
+For k=1,2, let I_j={i_1<...<i_k} be k-element subsets of {1,2,3}. Define:
+codim(I_j)=SUM_(t=1)^k (3-k+t-i_t).
+
+For d=3, Gr(1,3) and Gr(2,3) are both P^2. The Schubert product is nonzero exactly when:
+SUM_j codim(I_j)<=2.
+
+Therefore the exact d=3 test is:
+
+For every tuple (I_1,...,I_q) satisfying the codimension condition:
+SUM_j SUM_(i in I_j) c_(j,i) <= k/3.
+
+This is a finite exact rational test whenever the input spectrum is rational.
+
+For q=2, there are exactly six admissible tuples for k=1 and six for k=2, hence twelve inequalities in total.
+
+PSEUDOCODE:
+
+blocks = consecutive_sorted_blocks(b, block_size=3, zero_pad=True)
+violations = []
+
+for k in {1,2}:
+    subsets = all k-element subsets of {1,2,3}
+    for tuple (I_1,...,I_q) in CartesianPower(subsets,q):
+        codim_sum = sum(codim(I_j) for j=1,...,q)
+        if codim_sum <= 2:
+            lhs = sum(c_(j,i) for j=1,...,q and i in I_j)
+            rhs = k/3
+            if lhs > rhs:
+                record(k, tuple, lhs, rhs, lhs-rhs)
+
+SATURATION HOLDS iff violations is empty.
+
+============================================================
+3. EXACT SATURATION EXAMPLE
+============================================================
+
+Take:
+spec(beta_B)=
+(1/3, 1/5, 9/50, 23/150, 2/15).
+
+The entries are decreasing, positive, and sum exactly to one.
+Here r=5 and q=2.
+
+The blocks are:
+C_1=diag(1/3,1/5,9/50),
+C_2=diag(23/150,2/15,0).
+
+The spectra are complementary:
+spec(I_3/3-C_1)
+=(23/150,2/15,0)
+=spec(C_2).
+
+Choose U_1=I_3 and choose U_2 as the permutation unitary that maps:
+diag(23/150,2/15,0)
+to:
+diag(0,2/15,23/150).
+
+Then:
+U_1 C_1 U_1* + U_2 C_2 U_2*
+=diag(1/3,1/3,1/3)
+=I_3/3.
+
+Thus the entropy upper bound is attained.
+
+The exact d=3 Klyachko test gives twelve admissible inequalities and zero violations.
+
+CLASSIFICATION:
+MATRIX-ORBIT FEASIBILITY: ESTABLISHED BY EXPLICIT CONSTRUCTION.
+ENTROPY-BOUND SATURATION: ESTABLISHED WITHIN THE S8.13 DOMAIN.
+
+============================================================
+4. EXACT NON-SATURATION EXAMPLE
+============================================================
+
+Take:
+spec(beta_B)=
+(6/25, 1/5, 9/50, 3/20, 13/100, 1/10).
+
+The entries are decreasing, positive, and sum exactly to one.
+Here r=6 and q=2.
+
+The blocks are:
+C_1=diag(6/25,1/5,9/50),
+C_2=diag(3/20,13/100,1/10).
+
+For k=1, choose:
+I_1={1}, I_2={3}.
+
+Their Schubert codimensions are:
+codim({1})=2,
+codim({3})=0.
+The product is the point class in H*(P^2), hence nonzero.
+
+The corresponding inequality would require:
+6/25 + 1/10 <= 1/3.
+
+But:
+6/25+1/10=17/50,
+17/50-1/3=1/150>0.
+
+Therefore the matrix-orbit equation is infeasible and the entropy upper bound is not attained.
+
+The full twelve-inequality exact rational test gives three violations:
+
+k=1, I_1={1}, I_2={3}:
+lhs=17/50, rhs=1/3, violation=1/150.
+
+k=2, I_1={1,2}, I_2={2,3}:
+lhs=67/100, rhs=2/3, violation=1/300.
+
+k=2, I_1={1,3}, I_2={1,3}:
+lhs=67/100, rhs=2/3, violation=1/300.
+
+The remaining nine inequalities are satisfied.
+
+CLASSIFICATION:
+MATRIX-ORBIT FEASIBILITY: REFUTED FOR THIS SPECTRUM.
+ENTROPY-BOUND SATURATION: REFUTED FOR THIS SPECTRUM.
+
+============================================================
+5. QUANTITATIVE HORN OBSTRUCTION
+============================================================
+
+For each k and each admissible tuple (I_1,...,I_q), let K range over the k-element output index sets whose Schubert class occurs with nonzero coefficient in:
+sigma_(I_1)...sigma_(I_q).
+
+The general Horn inequality for a sum S=SUM_j U_j C_j U_j* gives:
+SUM_(l in K) lambda_l(S)
+<=
+SUM_j SUM_(i in I_j) c_(j,i).
+
+Define:
+Delta_Horn =
+max_(k,I_1,...,I_q,K)
+[SUM_j SUM_(i in I_j)c_(j,i)-k/d]_+ / k,
+where the maximum is over the valid Horn index data.
+
+For the scalar target S=(1/d)I_d, the exact Klyachko feasibility criterion is equivalent to:
+Delta_Horn=0.
+
+For any unitary choices, set:
+epsilon=||S-I_d/d||_op.
+
+Every eigenvalue of S satisfies:
+lambda_l(S)<=1/d+epsilon.
+
+Therefore, for every valid Horn index tuple:
+SUM_j SUM_(i in I_j)c_(j,i)
+>=SUM_(l in K)lambda_l(S)
+<=k/d+k*epsilon.
+
+Hence:
+epsilon >=
+[SUM_j SUM_(i in I_j)c_(j,i)-k/d]_+/k.
+
+Taking the maximum:
+INF_(U_1,...,U_q)
+||SUM_j U_j C_j U_j*-I_d/d||_op
+>=Delta_Horn.                                      (O)
+
+This is a rigorous lower bound on the best possible operator-norm residual.
+
+For the non-saturation example:
+Delta_Horn=max(1/150, (1/300)/2, (1/300)/2)=1/150.
+
+Consequently:
+INF_(U_1,U_2)
+||U_1 C_1 U_1*+U_2 C_2 U_2*-I_3/3||_op
+>=1/150.
+
+The bound is certified by an exact rational inequality, not by floating-point optimization.
+
+============================================================
+6. CONDITIONAL ENTROPY-GAP CONSEQUENCE
+============================================================
+
+Restrict attention to the block-spectrum equality stratum:
+rho_AB=SUM_j p_j |u_j><u_j|,
+where the |u_j> are mutually orthogonal pure states with B-supports in the corresponding reducing blocks, and:
+p_j=Tr(C_j).
+
+Then:
+spec(rho_AB)=p,
+rho_A=SUM_j U_j C_j U_j*,
+rho_B=beta_B.
+
+The entropy upper-bound gap is exactly:
+[ln(d)+S(beta_B)-H(p)]-I(A:B)
+=ln(d)-S(rho_A)
+=D(rho_A || I_d/d).
+
+Quantum Pinsker inequality, with natural logarithms, gives:
+D(rho_A || I_d/d)
+>= (1/2)||rho_A-I_d/d||_1^2
+>= (1/2)||rho_A-I_d/d||_op^2.
+
+Combining with (O):
+[ln(d)+S(beta_B)-H(p)]-I(A:B)
+>=Delta_Horn^2/2.
+
+For the non-saturation example:
+Delta_Horn=1/150, so within this block-spectrum equality stratum:
+entropy upper-bound gap >=1/45000 nats.
+
+IMPORTANT SCOPE LIMIT:
+This entropy-gap estimate is proved only on the stated block-spectrum equality stratum, where spec(rho_AB)=p and the block pure-state decomposition applies.
+It is NOT established for arbitrary rho_AB in E_d(beta_B).
+Therefore it is not a quantitative lower bound on the gap between the entropy upper bound and the unrestricted exact optimum M_d(beta_B).
+
+============================================================
+7. STATUS AND LIMITATIONS
+============================================================
+
+EXACT d=3 FINITE SPECTRAL TEST:
+ESTABLISHED.
+
+RATIONAL SATURATION EXAMPLE:
+ESTABLISHED BY EXPLICIT UNITARY CONSTRUCTION.
+
+RATIONAL NON-SATURATION EXAMPLE:
+ESTABLISHED BY EXACT KLYACHKO INEQUALITY VIOLATION.
+
+HORN OBSTRUCTION LOWER BOUND FOR OPERATOR-NORM RESIDUAL:
+ESTABLISHED.
+
+CONDITIONAL ENTROPY-GAP LOWER BOUND ON THE BLOCK-SPECTRUM EQUALITY STRATUM:
+ESTABLISHED.
+
+UNRESTRICTED QUANTITATIVE ENTROPY-GAP BOUND FOR ALL rho_AB:
+NOT ESTABLISHED.
+
+GENERAL EXACT VALUE OF M_d(beta_B):
+UNRESOLVED.
+
+No numerical search is used as proof. All example spectra and violations are exact rational values.
+
+============================================================
+8. ARCHITECTURAL BOUNDARY
+============================================================
+
+This is a finite-dimensional quantum-information result within RL-027 / S8.13.
+
+It does not establish an OMEGA-ISOP-specific realization map.
+It does not identify quantum correlation with the OMEGA-ISOP relational object R.
+It does not modify Frozen Core or canonical Volumes.
+It does not promote CE-V.
+It does not change the original consolidated RL-027 result.
+It does not reopen S3-C3.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+VOLUMES II-V: UNCHANGED.
+CE-V: NOT PROMOTED.
+GENERAL EXACT M_d(beta_B): UNRESOLVED.
+
+============================================================
+9. REFERENCES
+============================================================
+
+William Fulton, "Eigenvalues of sums of Hermitian matrices" [after A. Klyachko], Séminaire Bourbaki, Exp. 845 (1997-1998), Astérisque 252, pp. 255-269.
+DOI: 10.24033/ast.426.
+Theorem 1 gives the scalar-sum criterion; the discussion gives the general eigenvalue inequalities indexed by Schubert products.
+
+A. Klyachko, "Stable bundles, representation theory and Hermitian operators", Selecta Mathematica (New Series) 4 (1998), 419-445.
+
+P. Belkale, refinement of the Klyachko inequalities, summarized in Fulton, Theorem 3.
+
+============================================================
+10. END-OF-SESSION REPORT
+============================================================
+
+WORK_COMPLETED:
+Implemented the exact d=3 test on rational spectra, produced one exact saturation example and one exact non-saturation example, and derived a quantitative Horn obstruction lower bound for the operator-norm residual.
+
+RESULT:
+For the non-saturation example, Delta_Horn=1/150 and every unitary configuration has operator-norm residual at least 1/150.
+On the block-spectrum equality stratum, the corresponding entropy gap is at least 1/45000 nats.
+
+EVIDENCE:
+Exact rational enumeration of all twelve d=3 inequalities for q=2.
+Explicit permutation-unitary construction in the saturation case.
+Analytical Horn-inequality residual bound.
+Quantum Pinsker inequality for the conditional entropy-gap estimate.
+
+FILES:
+This checkpoint.
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+
+COMMIT:
+PENDING.
+
+READBACK:
+PENDING.
+
+LIMITATIONS:
+The conditional entropy-gap bound does not apply to arbitrary extensions rho_AB. The unrestricted exact M_d(beta_B) remains UNRESOLVED.
+
+NEXT STEP:
+Generalize the quantitative Horn obstruction to arbitrary d and derive a rigorous unrestricted entropy-gap estimate, or prove that no such estimate follows from the present spectral data alone.
+
+END OF CHECKPOINT
