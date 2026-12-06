@@ -1,0 +1,368 @@
+OMEGA-ISOP
+RL-027 / S8.13.1
+ENTROPY-EXCESS CONTROL OF KY FAN BLOCK DEFICITS
+
+DOCUMENT_ID: OI-RL-027-S8.13.1-ENTROPY-EXCESS-KY-FAN-DEFICIT-STABILITY
+VERSION: 0.1
+DATE: 2026-12-06
+STATUS: RESEARCH RESULTS ONLY
+EVIDENCE_CLASS: ANALYTICAL QUANTITATIVE STABILITY ESTIMATE
+PARENT:
+- OI-RL-027-S8.13-KY-FAN-BLOCK-MAJORIZATION-AND-ENTROPY-BOUND
+- OI-RL-027-S8.13-ENTROPY-BOUND-EQUALITY-CHARACTERIZATION
+BRANCH: main
+BASE HEAD BEFORE WRITE: bb9eadedfa0248de2f1e224f134824053f9367cb
+
+============================================================
+1. TARGET AND SCOPE
+============================================================
+
+We seek an explicit quantitative relation between the entropy excess
+
+T(rho_AB)=S(rho_AB)-H(p)
+
+and the Ky Fan majorization deficits, with p fixed by the spectrum of beta_B.
+
+The result is a stability estimate for the GLOBAL SPECTRUM of rho_AB.
+It does NOT yet establish a quantitative estimate for the distance of rho_A
+to the unitary-orbit sum set O_C.
+
+All logarithms are natural. Entropies are measured in nats.
+
+============================================================
+2. SETUP
+============================================================
+
+Let dim(H_A)=d, dim(H_B)=n, and N=dn.
+
+Let beta_B be a density operator of rank r>d, with positive eigenvalues
+
+b_1>=...>=b_r>0,
+
+and set b_i=0 for i>r.
+
+Put q=ceil(r/d), and define the block sums
+
+p_j=SUM_(i=(j-1)d+1)^min(jd,r) b_i,  j=1,...,q.
+
+Then p_1>=...>=p_q>0 and SUM_j p_j=1.
+
+Pad p to length N:
+
+p=(p_1,...,p_q,0,...,0).
+
+For any admissible rho_AB with Tr_A(rho_AB)=beta_B, let
+
+lambda_1>=...>=lambda_N>=0
+
+be the eigenvalues of rho_AB, including zero padding.
+
+The S8.13 full-spectrum majorization theorem gives
+
+lambda prec p.
+
+Define
+
+g_0=0,
+g_k=SUM_(i=1)^k (p_i-lambda_i),  k=1,...,N-1,
+g_N=0.
+
+Majorization implies g_k>=0 for all k.
+
+The entropy excess is
+
+T=H(lambda)-H(p)
+ =S(rho_AB)-H(p).
+
+============================================================
+3. EXACT INTEGRAL IDENTITY
+============================================================
+
+For 0<=t<=1 define
+
+x_i(t)=(1-t)p_i+t*lambda_i.
+
+For each k with g_k>0 define the improper integral
+
+A_k=INTEGRAL_0^1 t*ln(x_k(t)/x_(k+1)(t)) dt.
+
+For g_k=0, the corresponding product g_k*A_k is defined as zero.
+
+Then
+
+T=SUM_(k=1)^(N-1) g_k*A_k.                         (1)
+
+PROOF:
+
+For t in (0,1), x(t) is a decreasing probability vector. Set
+delta_i=lambda_i-p_i. The derivative of Shannon entropy is
+
+dH(x(t))/dt=-SUM_i delta_i*(ln(x_i(t))+1).
+
+The partial sums of delta satisfy
+
+SUM_(i=1)^k delta_i=-t*g_k.
+
+Discrete summation by parts therefore gives
+
+dH(x(t))/dt
+ =SUM_(k=1)^(N-1) t*g_k*ln(x_k(t)/x_(k+1)(t)).
+
+Integrating from 0 to 1 proves (1). If p has zero components, the
+integrals are understood as improper integrals at t=0. Whenever g_k>0,
+the logarithm is defined for t>0 and the possible logarithmic
+singularity at zero is integrable.
+
+Since x_k(t)>=x_(k+1)(t), every term in (1) is nonnegative.
+
+============================================================
+4. EXPLICIT LOWER BOUND AT STRICT SPECTRAL CUTS
+============================================================
+
+Define the strict-cut set
+
+J={k in {1,...,N-1}: p_k>p_(k+1)}.
+
+This set is nonempty because p_q>0 and p_(q+1)=0.
+
+Define
+
+gamma=min_(k in J)(p_k-p_(k+1))>0.
+
+For z>0 define
+
+c(z)=INTEGRAL_0^1 t*ln(1+(1-t)z) dt
+
+and equivalently
+
+c(z)=[2(1+z)^2*ln(1+z)-3z^2-2z]/(4z^2).
+
+The function c is strictly positive and strictly increasing for z>0.
+Indeed,
+
+c'(z)=INTEGRAL_0^1 [t*(1-t)/(1+(1-t)z)] dt >0.
+
+For any k in J,
+
+x_k(t)-x_(k+1)(t)
+=(1-t)(p_k-p_(k+1))
+ +t(lambda_k-lambda_(k+1))
+>=(1-t)(p_k-p_(k+1)).
+
+Also x_(k+1)(t)<=1. Hence
+
+ln(x_k(t)/x_(k+1)(t))
+>=ln(1+(1-t)(p_k-p_(k+1))).
+
+Consequently,
+
+A_k>=c(p_k-p_(k+1))>=c(gamma).
+
+Using (1) and nonnegativity of all terms:
+
+T>=g_k*c(gamma),  k in J.
+
+Thus
+
+g_k<=T/c(gamma),  k in J.                         (2)
+
+============================================================
+5. CONTROL INSIDE DEGENERATE BLOCKS
+============================================================
+
+Consider any maximal constant block of p:
+
+p_a=p_(a+1)=...=p_b.
+
+For a<=k<=b,
+
+g_k-g_(k-1)=p_k-lambda_k=p_a-lambda_k.
+
+Since lambda is decreasing, the increments
+p_a-lambda_k are nondecreasing in k.
+
+Therefore the sequence g_k is discretely convex on the index interval
+[a-1,b]. A convex sequence lies below the chord joining its endpoint
+values, and hence
+
+g_k<=max(g_(a-1),g_b),  a<=k<=b.
+
+Each endpoint is either:
+- zero (g_0=0 or g_N=0), or
+- a strict-cut deficit belonging to J.
+
+Applying (2) to all strict-cut endpoints yields
+
+0<=g_k<=T/c(gamma),  k=1,...,N-1.                 (3)
+
+This argument includes repeated eigenvalues in p and the trailing
+zero block. No simplicity or nondegeneracy assumption on p is needed.
+
+============================================================
+6. EXPLICIT SPECTRAL STABILITY THEOREM
+============================================================
+
+THEOREM 6.1:
+
+Under the setup in Section 2, define gamma as in Section 4.
+Then every admissible rho_AB satisfies
+
+max_(1<=k<N) g_k <= T/c(gamma),
+
+and
+
+SUM_(i=1)^N |lambda_i-p_i|
+ <= 2(N-1)*T/c(gamma).                             (4)
+
+PROOF:
+
+The first estimate is (3).
+
+For the second, note that
+
+p_i-lambda_i=g_i-g_(i-1),
+
+with g_0=g_N=0. Therefore
+
+SUM_i |p_i-lambda_i|
+ =SUM_i |g_i-g_(i-1)|
+ <=SUM_i (g_i+g_(i-1))
+ =2*SUM_(k=1)^(N-1) g_k
+ <=2(N-1)*T/c(gamma).
+
+QED.
+
+The bound is explicit in the fixed block-sum spectrum p and the
+ambient dimension N=dn.
+
+Equivalently,
+
+T >= [c(gamma)/(2(N-1))] * ||lambda-p||_1.
+
+This is a linear entropy-excess lower bound in the global spectral
+l1 deviation. It is valid even when p has repeated entries.
+
+============================================================
+7. STATUS AND INTERPRETATION
+============================================================
+
+EXACT KY FAN DEFICIT / ENTROPY INTEGRAL IDENTITY:
+ESTABLISHED.
+
+STRICT-CUT COEFFICIENT LOWER BOUND:
+ESTABLISHED.
+
+CONTROL OF DEFICITS INSIDE DEGENERATE BLOCKS:
+ESTABLISHED BY DISCRETE CONVEXITY.
+
+EXPLICIT GLOBAL-SPECTRUM STABILITY:
+ESTABLISHED UNDER THE FIXED-MARGINAL FINITE-DIMENSIONAL SETUP.
+
+NO NONDEGENERACY ASSUMPTION ON THE BLOCK-SUM VECTOR p:
+REQUIRED.
+
+The constant becomes weak when the smallest strict spectral gap
+gamma is small. This is a quantitative limitation of the estimate,
+not a failure of the theorem.
+
+============================================================
+8. WHAT THIS DOES NOT ESTABLISH
+============================================================
+
+The estimate controls only the eigenvalue vector of rho_AB.
+
+It does NOT yet prove
+
+T(rho_AB)>=F(dist(rho_A,O_C))
+
+for a positive explicit function F.
+
+In particular, spectral closeness lambda~p does not by itself prove
+that the reduced states of the corresponding eigenvectors have
+supports close to the reducing spectral blocks of beta_B, nor that
+their A-side reductions are close to the prescribed unitary orbits
+of C_j.
+
+The missing step is a quantitative stability theorem for the
+equality structure in the Ky Fan block-sum argument, including
+degenerate spectral cuts and possible nonunique reducing subspaces.
+
+Therefore the following remain UNRESOLVED:
+
+1. Quantitative control of the reduced-state block geometry from T.
+2. An explicit bound from T to dist(rho_A,O_C).
+3. An explicit positive unrestricted lower bound for the entropy gap
+   derived from Delta_d.
+4. The exact general value of M_d(beta_B).
+
+This checkpoint does not use compactness as a substitute for an
+explicit estimate and does not claim to solve the unrestricted
+entropy-gap problem.
+
+============================================================
+9. DEPENDENCIES AND ARCHITECTURAL BOUNDARY
+============================================================
+
+Primary mathematical dependencies:
+- S8.13 Ky Fan block-sum inequality and full-spectrum majorization.
+- S8.13 equality characterization for the block-majorization entropy bound.
+- S8.13 general-d Klyachko obstruction and unrestricted entropy-gap audit.
+
+This result is an analytical finite-dimensional quantum-information
+estimate within RL-027.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+VOLUMES II-V: UNCHANGED.
+CE-V: UNCHANGED; NOT PROMOTED.
+RL REGISTRY: NO SCIENTIFIC STATUS CHANGE.
+S3-C3: NOT REOPENED.
+
+============================================================
+10. END-OF-SESSION REPORT
+============================================================
+
+WORK_COMPLETED:
+Derived an exact integral representation of the entropy excess in
+terms of all Ky Fan majorization deficits.
+Derived an explicit positive coefficient at every strict spectral
+cut.
+Used discrete convexity inside repeated-value blocks to control
+deficits at degenerate cuts.
+Obtained an explicit l1 bound between the full spectrum of rho_AB
+and the padded block-sum vector p.
+
+RESULT:
+SUM_i |lambda_i-p_i|
+<=2(N-1)*T/c(gamma),
+where N=dn and gamma is the smallest positive adjacent drop in the
+padded block-sum vector p.
+
+EVIDENCE:
+Analytical derivation in Sections 3-6.
+No numerical evidence is used in place of proof.
+
+FILES:
+New checkpoint:
+OI-RL-027-S8.13.1-ENTROPY-EXCESS-KY-FAN-DEFICIT-STABILITY-2026-12-06-v0.1.txt
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+
+COMMIT:
+PENDING.
+
+READBACK:
+PENDING.
+
+LIMITATIONS:
+The estimate controls the global eigenvalue vector only.
+The quantitative passage from global spectral stability to A-marginal
+distance from O_C remains unproved.
+
+NEXT_STEP:
+Establish or refute a quantitative stability theorem for the
+Ky Fan equality structure, controlling the reduced-state blocks
+and their A-side unitary-orbit contributions from the entropy excess.
+
+END OF CHECKPOINT
