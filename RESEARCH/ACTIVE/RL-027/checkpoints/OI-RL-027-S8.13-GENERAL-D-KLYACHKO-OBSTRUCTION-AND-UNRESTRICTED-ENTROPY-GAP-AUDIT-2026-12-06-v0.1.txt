@@ -1,0 +1,342 @@
+OMEGA-ISOP
+RL-027 / S8.13
+GENERAL-D KLYACHKO OBSTRUCTION AND UNRESTRICTED ENTROPY-GAP AUDIT
+
+DOCUMENT_ID: OI-RL-027-S8.13-GENERAL-D-KLYACHKO-OBSTRUCTION-AND-UNRESTRICTED-ENTROPY-GAP-AUDIT
+VERSION: 0.1
+DATE: 2026-12-06
+STATUS: RESEARCH RESULTS ONLY
+EVIDENCE_CLASS: ANALYTICAL GENERAL-D RESULT; PROOF CORRECTION; UNRESTRICTED GAP IDENTITY
+PARENT: OI-RL-027-S8.13-D3-KLYACHKO-OBSTRUCTION-QUANTIFICATION
+BRANCH: main
+BASE HEAD BEFORE WRITE: 169441b3b69fbf5b9acaa1df5bb166598455aff8
+
+============================================================
+1. PURPOSE AND SCOPE
+============================================================
+
+This checkpoint:
+1. Generalizes the Klyachko scalar-feasibility obstruction to arbitrary d.
+2. Gives a corrected proof of the operator-norm residual lower bound.
+3. Audits the scope of the entropy-gap estimate for arbitrary rho_AB.
+4. Preserves the distinction between the matrix-orbit equality stratum and the unrestricted fixed-marginal state space.
+
+The general exact value of M_d(beta_B) remains UNRESOLVED.
+
+============================================================
+2. SETUP
+============================================================
+
+Let d>=2 and let beta_B be a density matrix of rank r>d, with decreasing positive eigenvalues:
+b_1>=...>=b_r>0,
+SUM_i b_i=1.
+
+Set:
+q=ceil(r/d).
+
+Partition the eigenvalues into consecutive blocks of length d, padding with zeros:
+C_j=diag(b_((j-1)d+1),...,b_min(jd,r),0,...,0),
+j=1,...,q.
+
+Let:
+c_(j,1)>=...>=c_(j,d)>=0
+be the eigenvalues of C_j.
+
+Then:
+SUM_j Tr(C_j)=1.
+
+The matrix-orbit equality equation is:
+SUM_j U_j C_j U_j*=I_d/d,
+with U_j in U(d).
+
+This is the equality condition for the S8.13 entropy upper bound, as established in the preceding equality-characterization checkpoint.
+
+============================================================
+3. GENERAL-D EXACT KLYACHKO FEASIBILITY TEST
+============================================================
+
+For each k=1,...,d-1, choose k-element subsets:
+I_j subset {1,...,d}, j=1,...,q.
+
+Use the standard Schubert classes sigma_(I_j) in H*(Gr(k,d)), with the convention:
+codim(sigma_I)=SUM_(t=1)^k (d-k+t-i_t),
+where I={i_1<...<i_k}.
+
+The scalar-target admissibility condition is:
+sigma_(I_1)...sigma_(I_q)
+is a nonzero multiple of the point class in H*(Gr(k,d)).
+
+For every such admissible tuple, Klyachko's scalar-sum theorem requires:
+SUM_j SUM_(i in I_j) c_(j,i) <= k/d.
+
+Conversely, satisfaction of all these inequalities is sufficient for the existence of Hermitian matrices with the prescribed block spectra whose sum is I_d/d.
+
+Define the exact scalar feasibility violation:
+V_Kly =
+max_(k,I_1,...,I_q admissible)
+[ SUM_j SUM_(i in I_j)c_(j,i) - k/d ]_+.
+
+Define the normalized obstruction:
+Delta_d = max_(k,I_1,...,I_q admissible)
+[ SUM_j SUM_(i in I_j)c_(j,i) - k/d ]_+ / k.
+
+Then:
+MATRIX-ORBIT FEASIBILITY
+iff V_Kly=0
+iff Delta_d=0.
+
+For rational input spectra, every candidate inequality is an exact rational comparison once the relevant Schubert/Littlewood-Richardson coefficients have been computed exactly.
+
+The d=3 procedure in the preceding checkpoint is the specialization:
+codim-sum <= 2,
+because Gr(1,3) and Gr(2,3) are both P^2.
+The q=2 twelve-inequality enumeration is therefore a finite special case of this general criterion.
+
+============================================================
+4. CORRECTED OPERATOR-NORM RESIDUAL BOUND
+============================================================
+
+Let arbitrary unitaries U_1,...,U_q be given and set:
+S=SUM_j U_j C_j U_j*.
+
+Since SUM_j Tr(C_j)=1:
+Tr(S)=1.
+
+Set:
+epsilon=||S-I_d/d||_op.
+
+We prove:
+epsilon >= Delta_d.
+
+Fix any admissible tuple (I_1,...,I_q) in the definition of Delta_d, and write:
+LHS_I=SUM_j SUM_(i in I_j)c_(j,i).
+
+Let:
+J_0={d-k+1,...,d}.
+In the Schubert convention of Section 3, sigma_(J_0) is the identity class (codimension zero).
+
+The admissibility assumption says:
+sigma_(I_1)...sigma_(I_q)
+is a nonzero multiple of the point class.
+Consequently:
+sigma_(I_1)...sigma_(I_q)sigma_(J_0)
+is also a nonzero multiple of the point class.
+
+Now apply Klyachko's scalar-sum theorem to the q+1 Hermitian matrices:
+U_1 C_1 U_1*, ..., U_q C_q U_q*, -S.
+
+Their sum is zero.
+Their eigenvalue lists are c_(j,1),...,c_(j,d) and:
+lambda_i(-S)=-lambda_(d+1-i)(S).
+
+The scalar-sum inequality for the tuple (I_1,...,I_q,J_0) gives:
+LHS_I + SUM_(i in J_0)lambda_i(-S) <= 0.
+
+Since:
+SUM_(i in J_0)lambda_i(-S)
+= -SUM_(l=1)^k lambda_l(S),
+
+we obtain:
+LHS_I <= SUM_(l=1)^k lambda_l(S).
+
+By the definition of epsilon:
+lambda_l(S) <= 1/d+epsilon
+for every l.
+
+Therefore:
+LHS_I <= k/d+k*epsilon,
+
+hence:
+epsilon >= [LHS_I-k/d]_+/k.
+
+Taking the maximum over every admissible k-tuple:
+INF_(U_1,...,U_q)
+||SUM_j U_j C_j U_j*-I_d/d||_op
+>= Delta_d.
+
+This is the corrected proof of the residual lower bound.
+
+IMPORTANT CORRECTION TO THE PREDECESSOR:
+The earlier checkpoint's displayed argument invoked a Horn inequality in the form
+SUM_(l in K)lambda_l(S)<=RHS
+and then combined it with an upper bound on lambda_l(S) to infer a lower bound on the residual. That implication does not follow from those two upper bounds.
+The numerical residual-bound claim is retained only with the corrected proof above, which applies the scalar-sum theorem to the augmented tuple (C_1,...,C_q,-S). The earlier displayed derivation must not be reused.
+
+For the d=3 non-saturation spectrum:
+Delta_3=1/150,
+so the corrected proof yields:
+INF_(U_1,U_2)
+||U_1 C_1 U_1*+U_2 C_2 U_2*-I_3/3||_op
+>=1/150.
+
+The exact rational value is unchanged. The proof route is corrected.
+
+============================================================
+5. UNRESTRICTED ENTROPY-GAP IDENTITY
+============================================================
+
+Let rho_AB be any state with fixed marginal:
+Tr_A(rho_AB)=beta_B.
+
+Let p=(p_1,...,p_q) be the block-sum vector:
+p_j=Tr(C_j).
+
+The S8.13 entropy upper bound is:
+U(beta_B)=ln(d)+S(beta_B)-H(p).
+
+The mutual information is:
+I(A:B)_rho=S(rho_A)+S(beta_B)-S(rho_AB).
+
+Therefore, for every admissible rho_AB:
+U(beta_B)-I(A:B)_rho
+=ln(d)-S(rho_A)+S(rho_AB)-H(p).
+
+Since:
+D(rho_A||I_d/d)=ln(d)-S(rho_A),
+
+we have the exact identity:
+G(rho_AB)
+:=U(beta_B)-I(A:B)_rho
+=D(rho_A||I_d/d)+[S(rho_AB)-H(p)].
+
+The full-spectrum majorization result from the S8.13 Ky Fan checkpoint gives:
+spec(rho_AB) ≺ p,
+and therefore, by Schur concavity:
+S(rho_AB)>=H(p).
+
+Thus both terms in the identity are nonnegative:
+D(rho_A||I_d/d)>=0,
+S(rho_AB)-H(p)>=0.
+
+Consequently:
+G(rho_AB)>=D(rho_A||I_d/d)>=0
+for every rho_AB in the unrestricted fixed-marginal domain.
+
+This identity is unrestricted and established, but it does not by itself give a strictly positive lower bound from Delta_d.
+
+============================================================
+6. WHY THE HORN OBSTRUCTION DOES NOT YET GIVE AN UNRESTRICTED GAP BOUND
+============================================================
+
+The residual estimate Delta_d controls the distance from I_d/d of matrices of the special form:
+rho_A=SUM_j U_j C_j U_j*.
+
+That representation is available on the block-spectrum equality stratum:
+rho_AB=SUM_j p_j |u_j><u_j|,
+where the |u_j> are mutually orthogonal pure states with the prescribed B-support blocks and:
+spec(rho_AB)=p.
+
+For arbitrary rho_AB, the global spectrum need not equal p. In general:
+rho_A is not known to belong to the unitary orbit sum
+{SUM_j U_j C_j U_j*}.
+
+The unrestricted gap identity contains two terms:
+(1) D(rho_A||I_d/d);
+(2) S(rho_AB)-H(p).
+
+The present Horn obstruction directly bounds the first term only when rho_A has the special block-orbit representation. For a general extension, the second term may be positive, but no quantitative inequality has yet been established that trades a small second term against a controlled distance of rho_A from the block-orbit set.
+
+Therefore the following implication is NOT established:
+Delta_d>0
+=> G(rho_AB)>=f(Delta_d)>0 for every rho_AB with marginal beta_B.
+
+A possible route would require a stability theorem linking:
+S(rho_AB)-H(p)
+to the distance of rho_A from the block-orbit set,
+or a direct constrained optimization of the two terms in the unrestricted gap identity.
+
+Neither such stability theorem nor such optimization is proved here.
+
+This is a proof-scope boundary, not a proof that no unrestricted quantitative bound can exist.
+
+============================================================
+7. STATUS
+============================================================
+
+GENERAL-D KLYACHKO SCALAR FEASIBILITY CRITERION:
+ESTABLISHED BY APPLICATION OF KLYACHKO'S THEOREM.
+
+GENERAL-D EXACT OBSTRUCTION SCORE Delta_d:
+ESTABLISHED.
+
+GENERAL-D OPERATOR-NORM RESIDUAL LOWER BOUND:
+ESTABLISHED BY THE AUGMENTED SCALAR-SUM ARGUMENT IN SECTION 4.
+
+d=3 VALUE Delta_3=1/150:
+RETAINED; PROOF ROUTE CORRECTED.
+
+UNRESTRICTED ENTROPY-GAP IDENTITY:
+ESTABLISHED FOR EVERY FIXED-MARGINAL rho_AB.
+
+UNRESTRICTED STRICT POSITIVE GAP BOUND FROM Delta_d:
+NOT ESTABLISHED.
+
+STABILITY LINK BETWEEN GLOBAL ENTROPY EXCESS AND DISTANCE TO THE BLOCK-ORBIT SET:
+UNRESOLVED.
+
+GENERAL EXACT VALUE OF M_d(beta_B):
+UNRESOLVED.
+
+============================================================
+8. ARCHITECTURAL BOUNDARY
+============================================================
+
+This is a finite-dimensional quantum-information result within RL-027 / S8.13.
+
+It does not establish an OMEGA-ISOP-specific realization map.
+It does not identify quantum correlation with the OMEGA-ISOP relational object R.
+It does not modify Frozen Core or canonical Volumes.
+It does not promote CE-V.
+It does not change the original consolidated RL-027 result.
+It does not reopen S3-C3.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+VOLUMES II-V: UNCHANGED.
+CE-V: NOT PROMOTED.
+GENERAL EXACT M_d(beta_B): UNRESOLVED.
+
+============================================================
+9. REFERENCES
+============================================================
+
+William Fulton, "Eigenvalues of sums of Hermitian matrices" [after A. Klyachko], Séminaire Bourbaki, Exp. 845 (1997-1998), Astérisque 252, pp. 255-269, DOI: 10.24033/ast.426.
+Theorem 1 gives the scalar-sum criterion for any number m of Hermitian matrices; the equivalent formulation for eigenvalues of sums is stated immediately after Theorem 3.
+
+============================================================
+10. END-OF-SESSION REPORT
+============================================================
+
+WORK_COMPLETED:
+Generalized the scalar Klyachko obstruction to arbitrary d; corrected the operator-norm residual proof by applying the scalar-sum theorem to (C_1,...,C_q,-S); derived an exact unrestricted entropy-gap identity and audited the scope of the existing Horn-to-gap inference.
+
+RESULT:
+Delta_d is an exact feasibility obstruction and a lower bound on the best operator-norm residual for the block-orbit matrix sum.
+For arbitrary fixed-marginal extensions, the entropy gap decomposes into two nonnegative terms. A strictly positive unrestricted lower bound from Delta_d remains unproved.
+
+EVIDENCE:
+Klyachko scalar-sum theorem for arbitrary m.
+Augmented-matrix proof in Section 4.
+Full-spectrum majorization and entropy identity in Section 5.
+Scope analysis in Section 6.
+
+FILES:
+This checkpoint.
+The predecessor d=3 checkpoint remains preserved as historical source; its residual-bound derivation is superseded by Section 4 of this document.
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+
+COMMIT:
+PENDING.
+
+READBACK:
+PENDING.
+
+LIMITATIONS:
+No stability theorem is proved between global entropy excess and distance to the block-orbit set. The unrestricted exact M_d(beta_B) remains UNRESOLVED.
+
+NEXT_STEP:
+Investigate whether S(rho_AB)-H(p) controls the distance to the block-spectrum equality stratum strongly enough to combine with Delta_d, or derive an independent unrestricted variational lower bound.
+
+END OF CHECKPOINT
