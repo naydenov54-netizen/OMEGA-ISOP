@@ -1,0 +1,440 @@
+OMEGA-ISOP
+RL-027 S8.14.2
+SOURCE-LEVEL AUDIT OF THE EXISTING REALIZATION SCHEMA
+
+DOCUMENT_ID: OI-RL-027-S8.14.2-OMEGA-REALIZATION-SCHEMA-SOURCE-AUDIT
+VERSION: 0.1
+DATE: 2026-12-06
+WORKSTREAM: RL-027
+STATUS: RESEARCH RESULTS ONLY
+AUDIT_CLASS: PRIMARY-SOURCE FORMALIZATION AND NON-IMPLICATION AUDIT
+TARGET: OMEGA-ISOP REALIZATION SCHEMA APPLIED TO THE INDEPENDENT S8.14.2 QUANTUM RESULT
+BRANCH: main
+BASE_HEAD: 4b50183ff5f8a9f3711b13ffbece3c83127f1714
+
+============================================================
+0. EXECUTIVE FINDING
+============================================================
+
+ОБЩА КЛАСИФИКАЦИЯ:
+
+GENERIC REALIZATION SCHEMA EXISTS: ESTABLISHED AT SCHEMATIC LEVEL.
+
+CONDITIONAL RELATIONAL OBJECT R: DEFINED AS R := colim(D_CC), SUBJECT TO THE STATED EXISTENCE AND FORMALIZATION CONDITIONS.
+
+GENERIC REALIZATION CLASS Real(R): NAMED AND DESCRIBED, BUT NOT EXTENSIONALLY OR CATEGORICALLY SPECIFIED FOR THE RL-027 QUANTUM TARGET.
+
+GENERIC MAP Phi : Real(R) -> M: EXPLICITLY STATED IN VOLUME II.
+
+RL-027-SPECIFIC MAP Phi_Q: NOT DEFINED BY THE INSPECTED AUTHORITATIVE SOURCES.
+
+OMEGA-ISOP ADMISSIBLE QUANTUM IMAGE: NOT ESTABLISHED.
+
+TRANSFER OF THE S8.14.2 BOUND: CONDITIONAL ONLY, PENDING AN IMAGE-INCLUSION PROOF.
+
+SHARPNESS / ATTAINABILITY IN OMEGA-ISOP: NOT ESTABLISHED.
+
+CANONICAL COLIMIT REALIZATION OF THE QUANTUM DATA: NOT ESTABLISHED.
+
+КОРЕКЦИЯ НА ПРЕДИШНАТА ФОРМУЛИРОВКА:
+
+Не е вярно, че OMEGA-ISOP изобщо няма дефиниция за Phi или Real(R). Volume II съдържа обща схема. Липсва не общият символен интерфейс, а конкретното му формално инстанциране за RL-027 квантовите обекти и доказателството, че това инстанциране е допустимо в OMEGA-ISOP.
+
+Този резултат не отхвърля съществуването на такава реализация. Той установява, че тя не следва от проверените определения.
+
+============================================================
+1. EXACT TARGET
+============================================================
+
+Проверява се дали от вече съществуващите авторитетни определения може да се изведе карта, която изпраща допустими OMEGA-ISOP реализации към квантови данни от вида:
+
+(H_A, H_B, rho_AB, beta_B),
+
+при условията на независимата формулировка S8.14.2.
+
+Там вече е дефинирано:
+
+H_A = C^d
+H_B = C^n
+rho_AB >= 0
+Tr(rho_AB) = 1
+beta_B = Tr_A(rho_AB)
+K = K_d(beta_B)
+
+E(d,n,K)
+= {rho_AB >= 0 :
+   Tr(rho_AB)=1,
+   K_d(Tr_A(rho_AB))=K }.
+
+Тази проверка НЕ предефинира E(d,n,K), R, Real(R), Phi или Frozen Core.
+
+Точният въпрос е дали съществуващите OMEGA-ISOP източници определят допустим домейн, кодомейн и карта, чиито образи удовлетворяват квантовите условия.
+
+============================================================
+2. PRIMARY SOURCES READ
+============================================================
+
+Всички изброени файлове са прочетени от branch main при BASE_HEAD.
+
+1. GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
+Blob SHA:
+f855341556eca5845de0f714f923fc86e5107f09
+
+2. CORE/VOLUMES/OMEGA-ISOP-VOLUME-II-MATHEMATICAL-FOUNDATIONS-v1.4-GOVERNANCE-ADDENDUM-2026-11-24.txt
+Blob SHA:
+a10dc1093638e1d6a0e8ad5c21df59cc56a59058
+
+3. CORE/VOLUMES/&OMEGA-ISOP-VOLUME-III-VALIDATION-FRAMEWORK-v1.1-VAL-RESTORED.txt
+Blob SHA:
+f4fe3443cea979e94b506460ec96dcadb1ffadf5
+
+4. CORE/VOLUMES/&OMEGA-ISOP-VOLUME-IV-UNIFIED-EXTENSION-FRAMEWORK-v1.4-R-RESTORED.txt
+Blob SHA:
+d73e0bbe058b407717ded0892a205d888232eb48
+
+5. CORE/VOLUMES/&OMEGA-ISOP-VOLUME-V-v2.4-C-1.5-CONTROLLED-MASTER-2026-11-22.txt
+Blob SHA:
+3a80178685fc848ee5e650f374d5ac551187dfb1
+
+6. RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.14.2-INDEPENDENT-MULTIPLICITY-BOUND-2026-12-06-v0.1.txt
+Blob SHA:
+9a9fb89d54e47b13a66de91b13af1c082c2d23bc
+
+7. RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.14.2-OMEGA-COMPATIBILITY-AUDIT-2026-12-06-v0.1.txt
+Blob SHA:
+f3f2aa73b6d4dd568a2ec706df3a512601676b1e
+
+8. RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.14.10-OCCAM-AUDIT-AND-EXACT-RESIDUAL-REALIZABILITY-2026-12-06-v0.1.txt
+Blob SHA:
+0f2c92a8b16ab4ddc0777453d4919d3a4f3cb512
+
+Repository tree inspection at BASE_HEAD found no separately named Frozen Core source file. This audit therefore does not claim an independent line-by-line reconstruction of the Frozen Core. It respects the governing protocol and the explicit preservation clauses in the inspected canonical volumes.
+
+============================================================
+3. WHAT IS ALREADY DEFINED
+============================================================
+
+3.1 Volume II, Section II
+
+Volume II explicitly states:
+
+R = relational constraint structure
+Real(R) = admissible mathematical realizations of R
+M = selected mathematical model or state-space realization
+
+Phi : Real(R) -> M
+
+For a fixed, explicitly declared realization:
+
+A(R;Phi) subseteq Evol(X)
+
+A(R;Phi) denotes the class of evolution laws on X compatible with the realized relational structure.
+
+The source also states:
+- the realization is a choice, not a unique interpretation;
+- different realizations may produce different state spaces, observables and dynamics;
+- A(R;Phi) may be empty, contain one element, or contain multiple elements;
+- no universal selection of unique dynamics from R alone is established.
+
+Therefore the generic map Phi is already part of the mathematical vocabulary. It must not be reported as wholly absent.
+
+3.2 Volume II, Sections IV.2-IV.3
+
+The relational specification is represented by:
+
+R := colim(D_CC)
+
+only where the required categorical construction exists.
+
+The source makes existence conditional on:
+- a valid compatibility diagram;
+- the relevant categorical structure;
+- existence of the required colimit or an equivalent constraint-preserving construction.
+
+Thus the expression R := colim(D_CC) is a conditional construction, not an unconditional existence theorem.
+
+3.3 Volume II, Section V.1
+
+Volume II repeats:
+
+Phi : Real(R) -> M
+
+and explains that the map represents a realization choice.
+
+This gives a general typed schema. It does not specify a particular map into finite-dimensional quantum data.
+
+3.4 Volume II, Section V.2
+
+For a realization with state space X, Volume II defines:
+
+X_R = {x in X | x satisfies the constraints induced by R}.
+
+It also requires dynamic admissibility to be checked through:
+
+A(R;Phi) != empty.
+
+This is a state-space and dynamical compatibility condition. It does not by itself define density operators, partial traces, tensor-product decompositions, or a quantum-state image.
+
+3.5 Volume III, Sections 8-10
+
+Volume III states:
+
+R = colim(D_CC)
+
+when the required colimit exists.
+
+It then makes the categorical formalization boundary explicit. A complete realization requires:
+
+J = indexing category
+D : J -> C_METACORE
+
+with the required morphisms and compatibility conditions specified.
+
+The notation D_CC alone is not a complete categorical construction. The required universal property must also be supplied.
+
+Volume III Section 10 reuses the generic map:
+
+Phi : Real(R) -> M
+
+and defines A(R;Phi) subseteq Evol(X).
+
+This confirms the generic schema, but supplies no RL-027 quantum realization functor or map.
+
+3.6 Volume IV
+
+The recovered Volume IV sections 9, 15, 17, 18, 28 and 52 preserve the conditional realization/dynamics architecture and its non-implications.
+
+Volume IV explicitly says that the recovered source is partial. It cannot be used to reconstruct absent sections or to infer an unrecorded quantum realization map.
+
+3.7 Volume V
+
+The controlled Volume V master preserves the Frozen Core and controls evidence/status promotion. Its general realization and physicalization programme does not establish a map from OMEGA-ISOP realizations to the RL-027 quantum data.
+
+No inspected Volume V clause supplies Phi_Q or an admissibility predicate for the quantum image.
+
+============================================================
+4. WHAT IS NOT DEFINED FOR RL-027
+============================================================
+
+The inspected primary sources do not instantiate the generic schema as:
+
+Phi_Q : Real(R_0) -> M_Q
+
+where M_Q is a space of declared finite-dimensional quantum data.
+
+In particular, no inspected authoritative source supplies all of the following as a single compatible construction:
+
+Q1. A selected, exact relational object R_0 for the RL-027 quantum target.
+
+Q2. An extensional or categorical specification of Real(R_0), including a membership/admissibility criterion for its elements.
+
+Q3. A specified quantum target M_Q containing the required tuple:
+(H_A,H_B,rho_AB,beta_B).
+
+Q4. A defined map Phi_Q assigning such a tuple to each admissible realization.
+
+Q5. A proof that the map preserves:
+- finite dimensions d and n;
+- positivity rho_AB >= 0;
+- unit trace Tr(rho_AB)=1;
+- beta_B = Tr_A(rho_AB);
+- K = K_d(beta_B);
+- the required fixed-(d,n,K) domain.
+
+Q6. A precisely stated image/admissibility condition establishing:
+
+Im(Phi_Q) subseteq E(d,n,K)
+
+for the relevant fixed parameters.
+
+Q7. If the construction is claimed to arise from the categorical core, the explicit indexing category J, functor D:J->C_METACORE, morphisms, compatibility data, and universal property, or an explicitly justified equivalent constraint-preserving construction.
+
+These are not new axioms proposed by this audit. They are the missing proof obligations for instantiating the already stated generic schema in the target domain.
+
+============================================================
+5. NON-IMPLICATION / COUNTERMODEL TEST
+============================================================
+
+Claim under test:
+
+"The existence of the generic typed schema Phi : Real(R) -> M entails an OMEGA-ISOP realization of the RL-027 quantum data."
+
+This implication does not follow.
+
+Reason:
+
+The generic schema specifies the type-level role of a map, but the inspected sources do not constrain M to be M_Q, do not define the elements of Real(R_0) for this target, and do not impose the quantum preservation conditions Q1-Q6.
+
+A formal underdetermination test can be made even after assuming Real(R_0) is nonempty:
+
+Interpretation A:
+M is a selected model space containing quantum tuples, and a chosen map has an image satisfying the required quantum conditions.
+
+Interpretation B:
+M is another selected mathematical model/state space, or the chosen map has an image that does not contain the required quantum tuples.
+
+Both interpretations satisfy the bare type declaration:
+
+Phi : Real(R_0) -> M
+
+because the type declaration alone imposes no quantum-target or image-preservation condition.
+
+Therefore the generic schema does not entail the existence of Phi_Q or the inclusion Im(Phi_Q) subseteq E(d,n,K).
+
+This is a countermodel to the claimed logical implication from the generic schema to the quantum realization. It is NOT a counterexample to the existence of a suitable OMEGA-ISOP quantum realization.
+
+Classification:
+NON-IMPLICATION ESTABLISHED AT THE LEVEL OF THE INSPECTED SCHEMA.
+
+============================================================
+6. CONDITIONAL TRANSFER THAT DOES FOLLOW
+============================================================
+
+The independent S8.14.2 result proves, in its abstract finite-dimensional domain, the bound:
+
+mult_K(rho_AB) <= mu_R(d,n,K)
+
+for rho_AB in E(d,n,K).
+
+Consequently, if a future proof establishes a map Phi_Q and:
+
+Im(Phi_Q) subseteq E(d,n,K),
+
+then the S8.14.2 upper bound transfers to every state in that image:
+
+For every z in Real(R_0):
+mult_K(rho_AB(Phi_Q(z))) <= mu_R(d,n,K).
+
+This is a conditional implication, not a current OMEGA-ISOP theorem.
+
+Sharpness requires more:
+
+There must exist z in Real(R_0) whose image attains the abstract maximum multiplicity.
+
+The existence of an abstract extremizer in E(d,n,K) does not prove that such an extremizer lies in Im(Phi_Q).
+
+Likewise, exact residual-profile sufficiency transfers only if the corresponding abstract residual construction is represented by an admissible image point. It is not inherited from the abstract theorem automatically.
+
+No surjectivity, uniqueness, or one-to-one correspondence is required by this audit. Such conditions must not be added without an independent mathematical reason.
+
+============================================================
+7. L1-L9 AUDIT CLASSIFICATION
+============================================================
+
+L1 EXACT TARGET:
+Whether the generic OMEGA-ISOP realization schema entails a quantum realization map for RL-027.
+
+L2 PREMISES:
+Master Protocol v1.0; Volume II sections II, IV and V; Volume III sections 8-10; recovered Volume IV sections; controlled Volume V master; S8.14.2 independent result; prior compatibility audit.
+
+L3 CIRCULARITY:
+No quantum admissibility is assumed. The desired image inclusion is treated as an obligation to prove, not as a definition inserted into the premises.
+
+L4 INDEPENDENT PROOF:
+The source-level derivation identifies the generic map and the separate missing instance-specific data. The conditional transfer follows by direct restriction of the abstract theorem to any proven image subset of E(d,n,K).
+
+L5 COUNTERMODEL:
+The generic type declaration admits interpretations that do not yield the required quantum image. Hence the claimed entailment is invalid.
+
+L6 PREMISE REMOVAL:
+Without a selected R_0, no target-specific realization domain is fixed.
+Without a specified Real(R_0), membership cannot be tested.
+Without Phi_Q, no image is defined.
+Without image inclusion, the abstract theorem cannot be transferred.
+Without an image extremizer, sharpness cannot be transferred.
+Without categorical data, no colimit realization claim follows.
+
+L7 DOMAIN:
+The abstract theorem is finite-dimensional, with H_A=C^d and H_B=C^n. The OMEGA-ISOP target-specific domain remains unspecified.
+
+L8 CLASSIFICATION:
+GENERIC SCHEMA: ESTABLISHED.
+TARGET-SPECIFIC QUANTUM REALIZATION: NOT ESTABLISHED.
+GENERIC-SCHEMA-TO-QUANTUM-REALIZATION IMPLICATION: REFUTED AS AN INFERENCE.
+EXISTENCE OF A SUITABLE QUANTUM REALIZATION: UNRESOLVED.
+CONDITIONAL UPPER-BOUND TRANSFER: PROVED UNDER THE IMAGE-INCLUSION CONDITION.
+SHARPNESS TRANSFER: NOT ESTABLISHED.
+
+L9 NON-IMPLICATIONS:
+This audit does not prove that a quantum realization is impossible.
+It does not prove that the generic realization schema is inconsistent.
+It does not refute the abstract S8.14.2 theorem.
+It does not identify the new mu_R(d,n,K) with the unrecovered original mu*(d,K).
+It does not establish a canonical colimit realization.
+It does not establish uniqueness, surjectivity, or injectivity of any realization map.
+It does not close the full RL-027 purity-identifiability target.
+
+============================================================
+8. ARCHITECTURAL DISPOSITION
+============================================================
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+VOLUME II: UNCHANGED.
+VOLUME III: UNCHANGED.
+VOLUME IV: UNCHANGED.
+VOLUME V: UNCHANGED.
+CE-V: NOT PROMOTED.
+RL-027 SCIENTIFIC STATUS: UNCHANGED.
+S3-C3: NOT REOPENED.
+NO NEW AXIOM OR CANONICAL DEFINITION INTRODUCED.
+
+This audit corrects the description of the gap. It does not fill the gap by inventing R_0, Real(R_0), M_Q, or Phi_Q.
+
+============================================================
+9. NEXT MATHEMATICAL TASK
+============================================================
+
+The next task is a source-constrained existence/instantiation test:
+
+A. Determine whether the already selected RL-027 target can be assigned to an existing relational object R in the exact Volume II sense, without introducing a new primitive object.
+
+B. Determine whether the existing configuration/compatibility architecture supplies an actual Real(R) membership predicate for that target.
+
+C. Determine whether the existing generic Phi can be instantiated with a quantum model codomain using only already-defined objects and relations.
+
+D. If any step cannot be derived, isolate the smallest missing formal datum and prove that the current sources do not imply it.
+
+E. Do not define the missing datum merely to make the diagram commute. Any proposal for new formalization must remain separate from Frozen Core and must be explicitly classified as a research proposal, not an established OMEGA-ISOP definition.
+
+============================================================
+10. END-OF-SESSION REPORT
+============================================================
+
+WORK_COMPLETED:
+Primary-source audit of the existing realization schema and its possible application to RL-027 S8.14.2.
+
+RESULT:
+The generic map Phi : Real(R) -> M already exists in Volume II and is repeated in Volume III.
+The exact RL-027 quantum instantiation Phi_Q and its admissible image are not defined by the inspected sources.
+The inference from the generic schema to a quantum realization is not valid.
+The upper-bound transfer is valid conditionally on a proven image inclusion.
+
+EVIDENCE:
+Primary-source files and blob SHAs listed in Section 2.
+Repository tree inspected at BASE_HEAD.
+Formal non-implication test in Section 5.
+Conditional transfer in Section 6.
+
+FILES:
+Primary sources read; this audit report created.
+
+CHECKPOINT:
+CREATED - RESEARCH RESULTS ONLY.
+
+COMMIT:
+PENDING.
+
+READBACK:
+PENDING.
+
+LIMITATIONS:
+No standalone Frozen Core source file was present in the inspected repository tree.
+Volume IV source is partial.
+No target-specific quantum realization map or admissible image predicate was found.
+No claim of mathematical impossibility is made.
+
+NEXT_STEP:
+Source-constrained test of whether the existing RL-027 target can instantiate the Volume II realization schema without new primitive definitions.
+
+END OF AUDIT
