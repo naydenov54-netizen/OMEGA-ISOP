@@ -11,7 +11,7 @@ PARENT:
 - OI-RL-027-S8.13-KY-FAN-BLOCK-MAJORIZATION-AND-ENTROPY-BOUND
 - OI-RL-027-S8.13-ENTROPY-BOUND-EQUALITY-CHARACTERIZATION
 BRANCH: main
-BASE HEAD BEFORE WRITE: bb9eadedfa0248de2f1e224f134824053f9367cb
+BASE HEAD BEFORE WRITE: 1b2c378502faf9877c9873f58e435147945e53df
 
 ============================================================
 1. TARGET AND SCOPE
@@ -84,7 +84,7 @@ x_i(t)=(1-t)p_i+t*lambda_i.
 
 For each k with g_k>0 define the improper integral
 
-A_k=INTEGRAL_0^1 t*ln(x_k(t)/x_(k+1)(t)) dt.
+A_k=INTEGRAL_0^1 ln(x_k(t)/x_(k+1)(t)) dt.
 
 For g_k=0, the corresponding product g_k*A_k is defined as zero.
 
@@ -95,18 +95,18 @@ T=SUM_(k=1)^(N-1) g_k*A_k.                         (1)
 PROOF:
 
 For t in (0,1), x(t) is a decreasing probability vector. Set
-delta_i=lambda_i-p_i. The derivative of Shannon entropy is
+delta_i=lambda_i-p_i. The partial sums of delta satisfy
+
+SUM_(i=1)^k delta_i=-g_k.
+
+The derivative of Shannon entropy is
 
 dH(x(t))/dt=-SUM_i delta_i*(ln(x_i(t))+1).
-
-The partial sums of delta satisfy
-
-SUM_(i=1)^k delta_i=-t*g_k.
 
 Discrete summation by parts therefore gives
 
 dH(x(t))/dt
- =SUM_(k=1)^(N-1) t*g_k*ln(x_k(t)/x_(k+1)(t)).
+ =SUM_(k=1)^(N-1) g_k*ln(x_k(t)/x_(k+1)(t)).
 
 Integrating from 0 to 1 proves (1). If p has zero components, the
 integrals are understood as improper integrals at t=0. Whenever g_k>0,
@@ -131,16 +131,16 @@ gamma=min_(k in J)(p_k-p_(k+1))>0.
 
 For z>0 define
 
-c(z)=INTEGRAL_0^1 t*ln(1+(1-t)z) dt
+c(z)=INTEGRAL_0^1 ln(1+(1-t)z) dt
 
 and equivalently
 
-c(z)=[2(1+z)^2*ln(1+z)-3z^2-2z]/(4z^2).
+c(z)=[(1+z)*ln(1+z)-z]/z.
 
 The function c is strictly positive and strictly increasing for z>0.
 Indeed,
 
-c'(z)=INTEGRAL_0^1 [t*(1-t)/(1+(1-t)z)] dt >0.
+c'(z)=[z-ln(1+z)]/z^2 >0.
 
 For any k in J,
 
