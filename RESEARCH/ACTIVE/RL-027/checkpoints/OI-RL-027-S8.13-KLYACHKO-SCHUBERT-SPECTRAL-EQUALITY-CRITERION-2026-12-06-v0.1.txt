@@ -1,0 +1,271 @@
+OMEGA-ISOP
+RL-027 / S8.13
+EXACT SPECTRAL EQUALITY CRITERION VIA KLYACHKO-SCHUBERT INEQUALITIES
+
+DOCUMENT_ID: OI-RL-027-S8.13-KLYACHKO-SCHUBERT-SPECTRAL-EQUALITY-CRITERION
+VERSION: 0.1
+DATE: 2026-12-06
+STATUS: RESEARCH RESULTS ONLY
+EVIDENCE_CLASS: NECESSARY AND SUFFICIENT FINITE SPECTRAL INEQUALITY SYSTEM
+PARENT: OI-RL-027-S8.13-ENTROPY-BOUND-EQUALITY-CHARACTERIZATION
+BRANCH: main
+BASE HEAD BEFORE WRITE: 9f7e7ca22c8cdc7e4a2d705072a16f766ef8734b
+
+============================================================
+1. TARGET AND DOMAIN
+============================================================
+
+Retain the domain of the S8.13 equality-characterization checkpoint.
+
+Let dim(H_A)=d, dim(H_B)=n, n>=d, and rank(beta_B)=r>d.
+Let b_1>=...>=b_r>0 be the positive eigenvalues of beta_B, padded by zeros after r.
+
+Set q=ceil(r/d). For j=1,...,q, let C_j be the d-by-d diagonal matrix whose diagonal is the j-th consecutive block
+(b_((j-1)d+1),...,b_min(jd,r)), padded with zeros to length d.
+
+Write the eigenvalues of C_j in decreasing order as:
+c_(j,1)>=...>=c_(j,d)>=0.
+
+By construction:
+SUM_j Tr(C_j)=SUM_(i=1)^r b_i=1.
+
+The equality question from the preceding checkpoint is exactly the feasibility of:
+SUM_j U_j C_j U_j*=I_d/d,
+with U_j in U(d).
+
+This document gives a necessary and sufficient scalar spectral-inequality criterion for that equation.
+
+============================================================
+2. KLYACHKO THEOREM FOR A SCALAR SUM
+============================================================
+
+For 1<=k<=d-1, let I_j be k-element subsets of {1,...,d}.
+
+For a k-element subset I={i_1<...<i_k}, let sigma_I denote the Schubert cohomology class associated with I in the Grassmannian Gr(k,d), with the standard Schubert indexing.
+
+A product:
+sigma_(I_1) ... sigma_(I_q)
+is called nonzero when it is nonzero in H*(Gr(k,d),Z).
+
+Klyachko's scalar-sum theorem states that Hermitian d-by-d matrices H_1,...,H_q with prescribed decreasing spectra c_(j,1),...,c_(j,d) can be chosen so that their sum is a scalar matrix c I_d if and only if, for every k=1,...,d-1 and every tuple (I_1,...,I_q) of k-element subsets for which the above Schubert product is nonzero, the inequalities hold:
+(1/k) SUM_j SUM_(i in I_j) c_(j,i)
+<=
+(1/d) SUM_j Tr(C_j).
+
+The scalar c is fixed by the trace identity:
+c=(1/d) SUM_j Tr(C_j).
+
+Here SUM_j Tr(C_j)=1, so c=1/d. Therefore the exact criterion becomes:
+
+THEOREM 2.1 (SPECIALIZED KLYACHKO CRITERION)
+
+There exist U_1,...,U_q in U(d) such that:
+SUM_j U_j C_j U_j*=I_d/d
+
+if and only if, for every k=1,...,d-1 and every tuple of k-element subsets I_1,...,I_q satisfying:
+sigma_(I_1) ... sigma_(I_q) != 0
+in H*(Gr(k,d),Z), one has:
+
+SUM_j SUM_(i in I_j) c_(j,i) <= k/d.             (K)
+
+PROOF
+
+Apply Klyachko's scalar-sum theorem to the q Hermitian matrices with prescribed spectra equal to the eigenvalue lists of C_1,...,C_q.
+
+Necessity and sufficiency give Hermitian matrices H_j with those spectra and sum I_d/d exactly when (K) holds.
+
+By the spectral theorem, every H_j with the same eigenvalue multiset as C_j has the form H_j=U_j C_j U_j* for some unitary U_j. Thus the Hermitian-matrix existence statement is equivalent to the required unitary-orbit equation.
+
+The trace condition is satisfied because SUM_j Tr(C_j)=1. QED.
+
+This is an application of the established Klyachko theorem. It is not a new proof of the general Horn-Klyachko theorem.
+
+============================================================
+3. HOW THE FINITE INEQUALITY SYSTEM IS TESTED
+============================================================
+
+For each k=1,...,d-1:
+
+1. Enumerate all k-element subsets I of {1,...,d}.
+2. Enumerate q-tuples (I_1,...,I_q).
+3. Retain only tuples for which the Schubert product sigma_(I_1)...sigma_(I_q) is nonzero in H*(Gr(k,d),Z).
+4. For each retained tuple, test the scalar inequality (K).
+
+The nonzero-product test is combinatorial and can be evaluated through Littlewood-Richardson / Schubert calculus.
+
+The system is finite for every fixed d and q. It is therefore an exact decision criterion, not an asymptotic condition or a numerical relaxation.
+
+Belkale's refinement shows that it is sufficient to check the subfamily for which the Schubert product is the point class sigma_[1,k]. This can reduce the number of inequalities. The full nonzero-product formulation above is retained because it is the direct scalar-sum statement of Klyachko's theorem.
+
+============================================================
+4. EXPLICIT REDUCTION FOR d=2
+============================================================
+
+For d=2, Gr(1,2)=P^1.
+
+The Schubert class indexed by {1} has codimension 1, while the class indexed by {2} has codimension 0. A product of q such classes is nonzero exactly when at most one factor is indexed by {1}.
+
+For each l, choose:
+I_l={1}, and I_j={2} for j!=l.
+
+Criterion (K) gives:
+c_(l,1)+SUM_(j!=l)c_(j,2)<=1/2.
+
+Define:
+g_j=c_(j,1)-c_(j,2)>=0.
+
+Since SUM_j(c_(j,1)+c_(j,2))=1, the preceding inequality is equivalent to:
+g_l<=SUM_(j!=l)g_j.
+
+For every l, this is equivalent to:
+2 max_j g_j <= SUM_j g_j.
+
+Thus the Klyachko-Schubert criterion recovers exactly the previously established d=2 polygon criterion:
+2 max_j (b_(2j-1)-b_(2j))
+<=
+SUM_j (b_(2j-1)-b_(2j)),
+with b_i=0 after rank(beta_B).
+
+This is a consistency check of the indexing and normalization.
+
+============================================================
+5. EXPLICIT REDUCTION FOR d=3
+============================================================
+
+For d=3, both Gr(1,3) and Gr(2,3) are isomorphic to P^2.
+
+For I={i_1<...<i_k}, the codimension of the Schubert class sigma_I is:
+codim(sigma_I)=SUM_(t=1)^k (3-k+t-i_t).
+
+In P^2, a product of Schubert classes is nonzero exactly when the sum of their codimensions is at most 2.
+
+Therefore the exact criterion for d=3 consists of the following two finite families.
+
+FAMILY A: k=1.
+
+For every tuple i_1,...,i_q in {1,2,3} satisfying:
+SUM_j (3-i_j)<=2,
+
+one must have:
+SUM_j c_(j,i_j)<=1/3.                         (K3-A)
+
+FAMILY B: k=2.
+
+For every tuple of pairs I_j={i_j,l_j}, with 1<=i_j<l_j<=3, satisfying:
+SUM_j [(2-i_j)+(3-l_j)]<=2,
+
+one must have:
+SUM_j [c_(j,i_j)+c_(j,l_j)]<=2/3.             (K3-B)
+
+Because the relevant Grassmannians are P^2, the codimension test is both necessary and sufficient for nonvanishing of the Schubert product. Thus (K3-A) and (K3-B) are an explicit scalar necessary-and-sufficient criterion for d=3.
+
+No claim is made here that this d=3 list is minimal after removing redundant inequalities.
+
+============================================================
+6. CONSEQUENCE FOR S8.13
+============================================================
+
+The previous equality checkpoint established:
+M_d(beta_B)=ln(d)+S(beta_B)-H(p)
+
+if and only if:
+SUM_j U_j C_j U_j*=I_d/d.
+
+Theorem 2.1 now replaces the unitary variables by a finite family of exact spectral inequalities.
+
+Consequently, within the previous checkpoint's domain:
+The block-majorization entropy upper bound is attained if and only if all Klyachko-Schubert inequalities (K) hold.
+
+This gives a necessary and sufficient spectral test for saturation for every finite d, including d>=3.
+
+============================================================
+7. STATUS AND LIMITATIONS
+============================================================
+
+KLYACHKO-SCHUBERT SPECTRAL CRITERION FOR THE MATRIX-ORBIT EQUATION:
+ESTABLISHED BY APPLICATION OF KLYACHKO'S THEOREM.
+
+FINITE NECESSARY AND SUFFICIENT INEQUALITY SYSTEM FOR EVERY FIXED d AND q:
+ESTABLISHED.
+
+EXPLICIT d=2 REDUCTION:
+ESTABLISHED; RECOVERS THE POLYGON CRITERION.
+
+EXPLICIT d=3 REDUCTION:
+ESTABLISHED; GIVEN BY (K3-A) AND (K3-B).
+
+GENERAL EXACT VALUE OF M_d(beta_B):
+UNRESOLVED.
+
+If any inequality (K) fails, the entropy upper bound is not attainable. This does not determine the exact smaller value of M_d(beta_B).
+
+The criterion decides equality feasibility. It does not characterize all optimizers when equality fails, and it does not supply a quantitative value for the entropy deficit.
+
+The number of inequalities can grow rapidly with d and q. The Schubert/Littlewood-Richardson test makes the criterion finite and combinatorial, but does not imply a small closed-form list for arbitrary parameters.
+
+============================================================
+8. ARCHITECTURAL BOUNDARY
+============================================================
+
+This is a finite-dimensional quantum-information result in the RL-027 / S8.13 research domain.
+
+It does not establish an OMEGA-ISOP-specific realization map.
+It does not identify quantum correlation with the OMEGA-ISOP relational object R.
+It does not modify Frozen Core or canonical Volumes.
+It does not promote CE-V.
+It does not change the original consolidated RL-027 result.
+It does not reopen S3-C3.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+VOLUMES II-V: UNCHANGED.
+CE-V: NOT PROMOTED.
+RL-027 GENERAL EXACT MUTUAL-INFORMATION OPTIMIZATION: UNRESOLVED.
+
+============================================================
+9. REFERENCES
+============================================================
+
+William Fulton, "Eigenvalues of sums of Hermitian matrices" [after A. Klyachko], Séminaire Bourbaki, Exp. 845 (1997-1998), pp. 255-269.
+DOI: 10.24033/ast.426
+Theorem 1 gives the scalar-sum criterion for any number of Hermitian matrices; the equivalent eigenvalue formulation is stated in the same exposition.
+
+A. Klyachko, "Stable bundles, representation theory and Hermitian operators", Selecta Mathematica (New Series) 4 (1998), 419-445.
+The additive eigenvalue inequalities are the underlying theorem.
+
+P. Belkale, refinement of the scalar-sum inequalities, as summarized in Fulton, Theorem 3: it suffices to retain the inequalities for which the Schubert product is the point class.
+
+============================================================
+10. END-OF-SESSION REPORT
+============================================================
+
+WORK_COMPLETED:
+Derived an exact finite necessary-and-sufficient spectral inequality criterion for the S8.13 matrix-orbit equality equation, by specializing Klyachko's theorem for scalar sums of Hermitian matrices.
+
+RESULT:
+SUM_j U_j C_j U_j*=I_d/d is feasible if and only if all inequalities (K) indexed by nonzero Schubert products hold.
+
+EVIDENCE:
+Analytical reduction to Klyachko's scalar-sum theorem.
+Explicit d=2 reduction to the polygon criterion.
+Explicit d=3 reduction to two codimension-indexed scalar inequality families.
+
+FILES:
+This checkpoint.
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+
+COMMIT:
+PENDING.
+
+READBACK:
+PENDING.
+
+LIMITATIONS:
+The exact general M_d(beta_B) remains UNRESOLVED when the equality criterion fails. No quantitative residual entropy bound is derived here.
+
+NEXT STEP:
+Use the exact spectral criterion to build a verifiable d>=3 test procedure for the existing S8.13 examples and derive a quantitative obstruction measure when one or more Klyachko inequalities fail. Keep the residual exact optimization separate.
+
+END OF CHECKPOINT
