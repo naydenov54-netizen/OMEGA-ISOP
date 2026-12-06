@@ -1,0 +1,403 @@
+OMEGA-ISOP
+RL-027 / S8.13
+KY FAN BLOCK-MAJORIZATION AND ENTROPY BOUND
+
+DOCUMENT_ID: OI-RL-027-S8.13-KY-FAN-BLOCK-MAJORIZATION-AND-ENTROPY-BOUND
+VERSION: 0.1
+DATE: 2026-12-06
+STATUS: RESEARCH RESULTS ONLY
+EVIDENCE_CLASS: ANALYTICAL BOUND WITH NON-SATURATION COUNTEREXAMPLE
+PARENT: OI-RL-027-S8.13-FIXED-MARGINAL-MUTUAL-INFORMATION
+BRANCH: main
+BASE HEAD BEFORE WRITE: 926f0bf2c160c98bb45cb47ec5a4c1f4dbbcbb69
+
+============================================================
+1. EXACT TARGET
+============================================================
+
+Let H_A and H_B be finite-dimensional Hilbert spaces with:
+
+dim(H_A)=d
+dim(H_B)=n.
+
+Fix a density operator beta_B on H_B.
+
+Define:
+
+E_d(beta_B) = {rho_AB >= 0 :
+               Tr(rho_AB)=1,
+               Tr_A(rho_AB)=beta_B}.
+
+Define the fixed-marginal mutual-information maximum:
+
+M_d(beta_B)=max{I(A:B)_rho : rho_AB in E_d(beta_B)}.
+
+Let the eigenvalues of beta_B be ordered:
+
+b_1>=b_2>=...>=b_n>=0,
+sum_i b_i=1.
+
+Let the eigenvalues of rho_AB be ordered:
+
+lambda_1>=lambda_2>=...>=lambda_(dn)>=0,
+sum_j lambda_j=1.
+
+All entropies use the natural logarithm.
+
+============================================================
+2. KY FAN BLOCK-SUM INEQUALITY
+============================================================
+
+THEOREM 2.1:
+
+For every rho_AB in E_d(beta_B) and every integer k>=1:
+
+sum_(j=1)^k lambda_j
+<=
+sum_(i=1)^min(k*d,n) b_i.
+
+PROOF:
+
+Let |u_1>,...,|u_k> be orthonormal eigenvectors of rho_AB corresponding to its k largest eigenvalues.
+
+Since rho_AB is positive:
+
+rho_AB >= sum_(j=1)^k lambda_j |u_j><u_j|.
+
+Taking the partial trace over A preserves positivity:
+
+beta_B >= sum_(j=1)^k lambda_j sigma_j,
+
+where:
+
+sigma_j=Tr_A(|u_j><u_j|).
+
+Each |u_j> has Schmidt rank at most d across A:B. Therefore:
+
+rank(sigma_j)<=d.
+
+Let P be the orthogonal projector onto the span of the supports of sigma_1,...,sigma_k.
+
+Then:
+
+rank(P)<=min(k*d,n),
+
+and:
+
+Tr(P sigma_j)=1 for every j.
+
+Consequently:
+
+Tr(P beta_B)
+>= sum_(j=1)^k lambda_j.
+
+By the Ky Fan variational principle, every projector of rank at most min(kd,n) satisfies:
+
+Tr(P beta_B)
+<= sum_(i=1)^min(k*d,n) b_i.
+
+Combining the two inequalities proves Theorem 2.1. QED.
+
+============================================================
+3. MAJORIZATION FORM
+============================================================
+
+Let q=ceil(n/d). Define the block-sum vector p:
+
+p_j = sum_(i=(j-1)d+1)^min(j*d,n) b_i,
+j=1,...,q.
+
+Because b_1>=...>=b_n, the vector p is nonincreasing, nonnegative, and has unit sum.
+
+Pad p with zeros to length d*n.
+
+For every k<=q, its first k partial sum is:
+
+sum_(j=1)^k p_j
+= sum_(i=1)^min(k*d,n) b_i.
+
+For k>q, its partial sum is one.
+
+Theorem 2.1 therefore gives:
+
+lambda(rho_AB) is majorized by p.
+
+In standard notation:
+
+spec(rho_AB) prec p.
+
+This is a full-spectrum constraint, not merely a bound on lambda_max.
+
+============================================================
+4. ENTROPY LOWER BOUND AND MUTUAL-INFORMATION UPPER BOUND
+============================================================
+
+Von Neumann entropy is Schur-concave. The majorization result implies:
+
+S(rho_AB)>=H(p),
+
+where:
+
+H(p)=-sum_(j=1)^q p_j ln(p_j),
+
+with 0 ln(0)=0.
+
+Also:
+
+S(rho_A)<=ln(d).
+
+Therefore every admissible extension satisfies:
+
+I(A:B)
+=S(rho_A)+S(beta_B)-S(rho_AB)
+<=ln(d)+S(beta_B)-H(p).
+
+Taking the maximum:
+
+THEOREM 4.1:
+
+M_d(beta_B)
+<= ln(d)+S(beta_B)-H(p).
+
+This bound must be combined with the already established Araki-Lieb bound:
+
+M_d(beta_B)<=2 min(ln(d),S(beta_B)).
+
+Thus the justified combined estimate is:
+
+M_d(beta_B)
+<= min(
+  2 min(ln(d),S(beta_B)),
+  ln(d)+S(beta_B)-H(p)
+).
+
+No equality is asserted in the general case.
+
+============================================================
+5. CONSISTENCY WITH THE EXISTING EXACT EXAMPLE
+============================================================
+
+Take:
+
+d=2
+spec(beta_B)=(1/2,1/4,1/4).
+
+The block-sum vector is:
+
+p=(3/4,1/4).
+
+Hence:
+
+H(p)=h(1/4),
+
+where:
+
+h(x)=-x ln(x)-(1-x)ln(1-x).
+
+The new upper bound becomes:
+
+M_2(beta_B)
+<= ln(2)+(3/2)ln(2)-h(1/4)
+= (5/2)ln(2)-h(1/4).
+
+This is exactly the value established in S8.13 section 7.3 by an explicit admissible state.
+
+Therefore the new bound is sharp for that existing example and independently recovers its exact optimum.
+
+============================================================
+6. NON-SATURATION COUNTEREXAMPLE FOR THE NEW BOUND
+============================================================
+
+The new entropy bound is not generally an equality.
+
+Choose:
+
+d=2
+H_B=C^4
+beta_B=diag(1/2,1/4,3/20,1/10).
+
+The block-sum vector is:
+
+p=(3/4,1/4).
+
+The new upper bound is:
+
+M_2(beta_B)
+<= ln(2)+S(beta_B)-h(1/4).
+
+We prove that equality is impossible.
+
+Assume equality.
+
+Then both inequalities used in Theorem 4.1 must be equalities:
+
+rho_A=I_2/2,
+
+and:
+
+S(rho_AB)=h(1/4).
+
+Since spec(rho_AB) is majorized by (3/4,1/4,0,...), strict Schur concavity implies:
+
+spec(rho_AB)=(3/4,1/4,0,...).
+
+Let |u_1>,|u_2> be orthonormal eigenvectors corresponding to eigenvalues 3/4 and 1/4.
+
+Define:
+
+sigma_j=Tr_A(|u_j><u_j|).
+
+Then:
+
+beta_B=(3/4)sigma_1+(1/4)sigma_2.
+
+Let P be the support projector of sigma_1. Its rank is at most two.
+
+The Ky Fan inequality and the displayed decomposition imply:
+
+3/4
+<=Tr(P beta_B)
+<=b_1+b_2
+=3/4.
+
+Thus equality holds. Since b_2>b_3, the top-two spectral subspace is unique, so P is the span of the first two eigenvectors of beta_B.
+
+Positivity and equality of traces then force:
+
+sigma_1=diag(2/3,1/3) on P,
+
+sigma_2=diag(3/5,2/5) on P-perp.
+
+The reduced A states:
+
+tau_j=Tr_B(|u_j><u_j|)
+
+have the same nonzero spectra as sigma_j.
+
+For a qubit state tau=(I+r.sigma)/2, the magnitude of its Bloch vector is the difference of its two eigenvalues.
+
+Therefore:
+
+|r_1|=1/3,
+|r_2|=1/5.
+
+But:
+
+rho_A=(3/4)tau_1+(1/4)tau_2.
+
+The magnitude of its Bloch vector is at least:
+
+|(3/4)(1/3)-(1/4)(1/5)|
+=|1/4-1/20|
+=1/5>0.
+
+Hence rho_A cannot equal I_2/2.
+
+This contradicts the equality condition.
+
+Therefore:
+
+M_2(beta_B)
+< ln(2)+S(beta_B)-h(1/4).
+
+The block-majorization entropy bound is valid but not universally sharp.
+
+This counterexample does not determine the exact value of M_2(beta_B).
+
+============================================================
+7. COMPUTATIONAL CONSISTENCY TEST
+============================================================
+
+Random finite-dimensional density operators were generated and their B-marginals computed by partial trace.
+
+For each sample, the following inequalities were checked:
+
+sum_(j=1)^k lambda_j
+<=
+sum_(i=1)^min(k*d,n) b_i
+
+for all relevant k.
+
+Dimension pairs tested:
+(d,n)=(1,4),(2,3),(2,5),(3,5),(4,7),(3,2).
+
+Samples per pair: 200.
+Total random samples: 1200.
+Observed violations: 0.
+
+The entropy consequence S(rho_AB)>=H(p) was also checked for the same 1200 samples.
+Observed violations: 0.
+
+This is a numerical consistency check only. The proof is analytical and is given in Sections 2-4.
+
+============================================================
+8. CLASSIFICATION AND LIMITATIONS
+============================================================
+
+KY FAN BLOCK-SUM INEQUALITY: ESTABLISHED.
+FULL-SPECTRUM MAJORIZATION: ESTABLISHED.
+ENTROPY LOWER BOUND: ESTABLISHED.
+FIXED-MARGINAL MUTUAL-INFORMATION UPPER BOUND: ESTABLISHED.
+SHARPNESS FOR SPEC(beta)=(1/2,1/4,1/4), d=2: ESTABLISHED BY EXISTING S8.13 RESULT.
+UNIVERSAL SHARPNESS OF THE NEW BOUND: REFUTED.
+EXACT GENERAL VALUE OF M_d(beta_B): UNRESOLVED.
+
+The new theorem does not prove a general exact formula for M_d(beta_B).
+
+No optimal channel structure is assumed.
+No unitary, isometric, classical, or fixed-Kraus-rank optimizer is presumed.
+The equality conditions for arbitrary beta_B remain a separate problem.
+
+============================================================
+9. ARCHITECTURAL BOUNDARY
+============================================================
+
+This is a finite-dimensional quantum-information result within the RL-027 mathematical domain.
+
+It does not establish an OMEGA-ISOP-specific realization map.
+It does not identify quantum correlation with the OMEGA-ISOP relational object R.
+It does not modify Frozen Core or canonical Volumes.
+It does not promote CE-V.
+It does not change the original consolidated RL-027 result.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+VOLUMES II-V: UNCHANGED.
+CE-V: NOT PROMOTED.
+RL REGISTRY: NO STATUS CHANGE.
+
+============================================================
+10. END-OF-SESSION REPORT
+============================================================
+
+WORK_COMPLETED:
+Derived a Ky Fan block-sum inequality for the complete spectrum of rho_AB under a fixed B-marginal. Derived the associated majorization and entropy lower bound. Obtained a new general upper bound for M_d(beta_B). Verified consistency with the existing exact S8.13 example and proved a separate non-saturation counterexample.
+
+RESULT:
+The full-spectrum majorization and entropy bound are established. The new bound is sharp in the existing d=2, beta=(1/2,1/4,1/4) example, but it is not universally sharp.
+
+EVIDENCE:
+Analytical proof in Sections 2-4.
+Exact consistency check in Section 5.
+Analytical non-saturation counterexample in Section 6.
+Numerical consistency test: 1200 random samples, zero violations.
+
+FILES:
+This S8.13 research checkpoint.
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+
+COMMIT:
+PENDING.
+
+READBACK:
+PENDING.
+
+LIMITATIONS:
+No exact formula for general M_d(beta_B) has been obtained. Equality conditions for the new bound are not characterized in full generality. Numerical checks do not replace proof.
+
+NEXT STEP:
+Derive necessary and sufficient equality conditions for the block-majorization entropy bound, or obtain a strictly stronger bound that captures the incompatibility between the fixed B-marginal block spectra and the requirement rho_A=I_d/d. Do not claim a general exact optimum until the remaining optimization is solved.
+
+END OF CHECKPOINT
