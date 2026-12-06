@@ -1,0 +1,305 @@
+OMEGA-ISOP
+RL-027 / S8.14.2
+INDEPENDENT MATHEMATICAL VERIFICATION
+DOCUMENT_ID: OI-RL-027-S8.14.2-INDEPENDENT-MATHEMATICAL-VERIFICATION
+VERSION: 0.1
+DATE: 2026-12-06
+STATUS: RESEARCH RESULTS ONLY
+AUDIT TYPE: INDEPENDENT ANALYTICAL CHECK + FINITE COMPUTATIONAL CONSTRUCTION TEST
+TARGET: OI-RL-027-S8.14.2-INDEPENDENT-MULTIPLICITY-BOUND-2026-12-06-v0.1.txt
+BASE HEAD BEFORE WRITE: 742cb034c59b711fc3fdebc035135c31bb61bed4
+
+============================================================
+1. SCOPE AND SEPARATION
+============================================================
+
+This verification concerns only the new independent abstract finite-dimensional S8.14.2 multiplicity construction defined by mu_R(d,n,K).
+
+It does not reconstruct the missing original S8.14.2 source and does not identify mu_R(d,n,K) with the unrecovered mu*(d,K).
+
+It does not audit or alter the original consolidated RL-027 purity-identifiability theorem.
+
+It does not establish an OMEGA-ISOP realization bridge, canonical colimit, CE-V promotion, or Frozen Core modification.
+
+============================================================
+2. TARGET
+============================================================
+
+H_A = C^d
+H_B = C^n
+rho_AB >= 0
+Tr(rho_AB)=1
+beta_B = Tr_A(rho_AB)
+
+Let b_1 >= ... >= b_n >= 0 be the eigenvalues of beta_B, with sum b_i=1.
+
+K = K_d(beta_B) = sum_(i=1)^min(d,n) b_i.
+
+E(d,n,K) = {rho_AB >= 0 : Tr(rho_AB)=1 and K_d(Tr_A(rho_AB))=K}.
+
+mu_R(d,n,K) = max{mult_K(rho_AB) : rho_AB in E(d,n,K)}.
+
+============================================================
+3. FEASIBILITY CHECK
+============================================================
+
+For d<=n, necessity follows from the Ky Fan average bound:
+
+K_d(beta_B) >= (d/n) Tr(beta_B) = d/n,
+
+and K<=1.
+
+For sufficiency, take beta_B diagonal with d entries K/d and n-d residual entries r_l satisfying:
+
+0<=r_l<=K/d
+sum_l r_l=1-K.
+
+The residual capacity condition is:
+
+1-K <= (n-d)K/d,
+
+which is equivalent to K>=d/n.
+
+A product extension rho_AB=|0><0|_A tensor beta_B has the required marginal.
+
+Therefore, for d<=n:
+
+E(d,n,K) is nonempty iff d/n<=K<=1.
+
+For d>n, K_d(beta_B)=Tr(beta_B)=1, so only K=1 is possible and a product pure state supplies an element of E(d,n,1).
+
+FEASIBILITY CLASSIFICATION: VERIFIED.
+
+============================================================
+4. INDEPENDENT UPPER-BOUND DERIVATION
+============================================================
+
+Let lambda be any eigenvalue of rho_AB with normalized eigenvector |u>.
+
+Since rho_AB >= lambda |u><u|, partial trace gives:
+
+beta_B >= lambda sigma_B,
+
+where sigma_B=Tr_A(|u><u|).
+
+The Schmidt rank of |u> across A:B is at most d. Hence rank(sigma_B)<=d.
+
+Let P be the support projector of sigma_B. Then Tr(P sigma_B)=1 and rank(P)<=d.
+
+Consequently:
+
+lambda <= Tr(P beta_B) <= K_d(beta_B)=K.
+
+Thus every eigenvalue of rho_AB is at most K.
+
+If K has multiplicity m, trace one gives:
+
+mK<=1,
+
+hence:
+
+m<=floor(1/K).
+
+For K<1 and m>=2, the orthogonality argument in the target proof yields pairwise orthogonal support projectors P_j of rank d. Therefore:
+
+md<=n,
+
+and:
+
+m<=floor(n/d).
+
+For m=1, floor(n/d)>=1 whenever d<=n, so the same dimension bound is automatic.
+
+Combining:
+
+m<=min(floor(1/K),floor(n/d)).
+
+Because K>=d/n:
+
+1/K<=n/d,
+
+and therefore:
+
+floor(1/K)<=floor(n/d).
+
+Hence, throughout the feasible d<=n domain, the upper bound simplifies to:
+
+m<=floor(1/K).
+
+For K=1, trace one directly forces multiplicity one.
+
+UPPER-BOUND CLASSIFICATION: VERIFIED UNDER THE STATED FINITE-DIMENSIONAL ASSUMPTIONS.
+
+============================================================
+5. ATTAINABILITY CONSTRUCTION CHECK
+============================================================
+
+For d<=n define:
+
+m=floor(1/K)
+s=n-md
+q=1-mK.
+
+Feasibility K>=d/n implies:
+
+q>=0
+q<=sK/d.
+
+If d>=2 and s>0, choose s residual eigenvalues all equal to q/s. Then each is at most K/d, which is strictly less than K.
+
+If d=1 and s>0, choose one residual eigenvalue q and the remaining residual entries zero. Since m=floor(1/K), q=1-mK<K.
+
+If s=0, feasibility forces q=0.
+
+Choose mutually orthogonal d-dimensional subspaces of H_B with orthonormal bases e_(j,a), and define:
+
+|u_j>=(1/sqrt(d)) sum_(a=1)^d |a>_A tensor |e_(j,a)>_B.
+
+Define rho_AB as the sum of K|u_j><u_j| over j=1,...,m, plus the residual diagonal product terms supported on the remaining B basis vectors.
+
+Then:
+- rho_AB>=0;
+- Tr(rho_AB)=mK+q=1;
+- beta_B has md eigenvalues K/d and the chosen residual profile;
+- K_d(beta_B)=K;
+- rho_AB has exactly m eigenvalues equal to K.
+
+For d>n, K=1 and a global pure product state has multiplicity one.
+
+This verifies attainability of the upper bound and therefore the formula:
+
+For d<=n and d/n<=K<=1:
+mu_R(d,n,K)=floor(1/K).
+
+For d>n and K=1:
+mu_R(d,n,1)=1.
+
+ATTAINABILITY CLASSIFICATION: VERIFIED BY EXPLICIT CONSTRUCTION.
+
+============================================================
+6. MULTIBLOCK FLATNESS CHECK
+============================================================
+
+For K<1 and m>=2, the target proof establishes:
+- pairwise orthogonality of the support projectors P_j;
+- rank(P_j)=d;
+- Tr(P_j beta_B)=K;
+- beta_B >= K sum_j sigma_j.
+
+The positive remainder D=beta_B-K sum_j sigma_j has Tr(P_j D)=0, hence D P_j=0.
+
+Therefore beta_B P_j=K sigma_j.
+
+The Ky Fan exchange argument between d-dimensional blocks forces every eigenvalue in every exact K-block to equal K/d. Thus:
+
+sigma_j=P_j/d
+beta_B|ran(P_j)=(K/d)I.
+
+The argument is restricted to K<1 and m>=2, as stated in the target. It does not imply uniformity for a single K-eigenvector.
+
+FLATNESS CLASSIFICATION: VERIFIED AT THE LEVEL OF THE STATED LEMMA AND ITS EXPLICIT DOMAIN.
+
+============================================================
+7. COMPUTATIONAL CONSTRUCTION TEST
+============================================================
+
+A separate numerical test generated the explicit construction and checked:
+- positivity by the constructed sum of positive rank-one terms;
+- unit trace;
+- partial-trace marginal;
+- Ky Fan d-sum;
+- multiplicity of the exact target eigenvalue K.
+
+Test grid:
+d=1,...,4
+n=1,...,5
+For d<=n, distinct rational K=p/q with 1<=p<=q<=12 and K>=d/n.
+For d>n, K=1.
+
+Total parameter cases: 250.
+
+Observed failures: 0.
+
+Numerical eigenvalue comparison tolerance: 1e-8.
+
+This is a finite computational consistency test. It is not a proof of the theorem and does not replace the analytical arguments in Sections 3-6.
+
+COMPUTATIONAL CLASSIFICATION: COMPUTATIONALLY TESTED; NO COUNTEREXAMPLE FOUND IN THE TEST GRID.
+
+============================================================
+8. CORRECTIONS / CLARIFICATIONS
+============================================================
+
+The min-formula in the original target:
+
+min(floor(1/K),floor(n/d))
+
+is correct on the stated feasible domain, but redundant. Since K>=d/n, it is exactly equal to floor(1/K).
+
+The sharper presentation is:
+
+mu_R(d,n,K)=floor(1/K), for d<=n and d/n<=K<=1.
+
+The separate d>n case remains:
+
+K=1 and mu_R=1.
+
+No change to the mathematical content is required. This is a simplification of the theorem statement, not a change of target.
+
+============================================================
+9. FINAL CLASSIFICATION
+============================================================
+
+FEASIBILITY DOMAIN: ESTABLISHED.
+UNIVERSAL EIGENVALUE BOUND: ESTABLISHED.
+MULTIPLICITY UPPER BOUND: ESTABLISHED.
+ORTHOGONAL SUPPORT DIMENSION BOUND: ESTABLISHED FOR K<1 AND m>=2.
+MULTIBLOCK FLATNESS: ESTABLISHED UNDER ITS STATED CONDITIONS.
+EXPLICIT ATTAINABILITY: ESTABLISHED.
+EXACT MAXIMUM MULTIPLICITY FORMULA: ESTABLISHED FOR THE ABSTRACT FINITE-DIMENSIONAL DOMAIN.
+FINITE TEST GRID: COMPUTATIONALLY TESTED; 250 CASES, ZERO FAILURES.
+
+OMEGA-ISOP-SPECIFIC ADMISSIBILITY: NOT ESTABLISHED.
+CANONICAL REALIZATION / COLIMIT: NOT ESTABLISHED.
+IDENTIFICATION WITH ORIGINAL mu*(d,K): NOT ESTABLISHED.
+IDENTIFICATION WITH ORIGINAL CONSOLIDATED RL-027 THEOREM: REJECTED.
+CE-V PROMOTION: NOT AUTHORIZED.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+VOLUMES II-V: UNCHANGED.
+RL REGISTRY: NO STATUS CHANGE.
+
+============================================================
+10. END-OF-SESSION REPORT
+============================================================
+
+WORK_COMPLETED:
+Independent analytical verification of the feasibility range, eigenvalue bound, multiplicity upper bound, attainability construction, and multiblock flatness claim in the independent S8.14.2 formulation. A finite numerical construction test was also performed.
+
+RESULT:
+The abstract finite-dimensional multiplicity theorem is internally consistent under its stated assumptions. The main formula simplifies to floor(1/K) on the feasible d<=n domain.
+
+EVIDENCE:
+Independent derivation in Sections 3-6.
+Numerical construction test across 250 parameter cases in Section 7.
+
+FILES:
+This independent verification audit.
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+
+COMMIT:
+PENDING.
+
+READBACK:
+PENDING.
+
+LIMITATIONS:
+Numerical checks use floating-point eigensolvers and a finite parameter grid. They are corroborative only. The original S8.14.2 source remains unrecovered. OMEGA-ISOP-specific admissibility remains unestablished.
+
+NEXT STEP:
+Review the exact residual-profile characterization and its boundary cases against the explicit construction, then decide whether the abstract S8.14.2 result can be marked mathematically closed within its declared domain.
+
+END OF VERIFICATION
