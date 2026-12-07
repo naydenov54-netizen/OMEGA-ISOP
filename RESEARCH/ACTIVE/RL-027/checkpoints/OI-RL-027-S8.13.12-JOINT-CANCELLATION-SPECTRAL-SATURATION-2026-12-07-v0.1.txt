@@ -1,0 +1,298 @@
+OMEGA-ISOP
+RL-027 / JOINT CANCELLATION AND SPECTRAL SATURATION AUDIT
+
+DOCUMENT_ID: OI-RL-027-S8.13.12-JOINT-CANCELLATION-SPECTRAL-SATURATION
+VERSION: 0.1
+DATE: 2026-12-07
+STATUS: ANALYTICAL RESEARCH RESULT
+EVIDENCE_CLASS: EXACT OPERATOR FAMILY AND SHARPNESS WITNESS
+PARENT:
+- OI-RL-027-S8.13.8-RANK2-SCHUR-FACTOR-SPECTRAL-BOUND
+- OI-RL-027-S8.13.9-OFF-DIAGONAL-CANCELLATION-BLOCK-BOUND
+- OI-RL-027-S8.13.11-OPERATOR-REALIZATION-GAMMA-TOP-ZERO
+BRANCH: main
+CHANGE_CLASS: RESEARCH CHECKPOINT ONLY
+
+======================================================================
+1. TARGET
+======================================================================
+
+Determine whether the already established conditions
+
+lambda_1*C_1 + lambda_2*C_2 + C_G = 0,
+Gamma_B >= 0,
+beta_B = lambda_1*sigma_1 + lambda_2*sigma_2 + Gamma_B
+
+force a stronger universal upper bound on epsilon or on the
+largest eigenvalue of sigma_2 than the existing S8.13.7-S8.13.8
+bounds.
+
+This audit uses the exact admissible operator family from S8.13.11.
+No new object, assumption, or architectural definition is introduced.
+
+======================================================================
+2. EXACT FAMILY
+======================================================================
+
+Fix
+
+beta_B = diag(1/2,1/4,3/20,1/10),
+P0 = diag(1,1,0,0),
+Q0 = I-P0.
+
+For 0 < delta < 1/10, set
+
+lambda_1 = 3/4,
+lambda_2 = 1/4-delta,
+lambda_3 = delta.
+
+Use the orthonormal vectors
+
+u_1 = sqrt(2/3)|0>|1> + sqrt(1/3)|1>|2>,
+
+u_2 = sqrt(3/(20*lambda_2))|0>|3>
+    + sqrt(1-3/(20*lambda_2))|1>|4>,
+
+u_3 = |0>|4>.
+
+Define
+
+rho_AB = sum_(j=1)^3 lambda_j*|u_j><u_j|,
+
+and sigma_j = Tr_A(|u_j><u_j|).
+
+The reduced states are
+
+sigma_1 = diag(2/3,1/3,0,0),
+
+sigma_2 = diag(0,0,3/(20*lambda_2),
+                  1-3/(20*lambda_2)),
+
+sigma_3 = diag(0,0,0,1).
+
+The exact marginal identity is
+
+lambda_1*sigma_1 + lambda_2*sigma_2 + lambda_3*sigma_3
+= beta_B.
+
+Consequently,
+
+Gamma_B = beta_B-lambda_1*sigma_1-lambda_2*sigma_2
+        = lambda_3*sigma_3
+        = diag(0,0,0,delta) >= 0.
+
+======================================================================
+3. OFF-DIAGONAL CANCELLATION IS SATURATED TRIVIALLY
+======================================================================
+
+All sigma_j and Gamma_B are block diagonal relative to
+ran(P0) direct-sum ran(Q0).
+
+Therefore
+
+C_1 = C_2 = C_G = 0,
+
+and hence
+
+lambda_1*C_1 + lambda_2*C_2 + C_G = 0.
+
+Thus the exact off-diagonal cancellation identity is satisfied,
+but contributes no nonzero off-diagonal restriction on this family.
+
+The residual traces are
+
+gamma_top = Tr(P0*Gamma_B) = 0,
+gamma_bottom = Tr(Q0*Gamma_B) = delta.
+
+Also
+
+g_1 = 3/4-lambda_1 = 0,
+g_2 = 1-lambda_1-lambda_2 = delta.
+
+Since sigma_2 is supported entirely on ran(Q0),
+
+epsilon = Tr(P0*sigma_2) = 0.
+
+This proves that the displayed joint conditions permit
+epsilon=0 and gamma_top=0 for every 0<delta<1/10.
+
+======================================================================
+4. EXACT SATURATION OF THE S8.13.8 SPECTRAL BOUND
+======================================================================
+
+Because
+
+3/20 < lambda_2 < 1/4,
+
+we have
+
+3/5 < 3/(20*lambda_2) < 1.
+
+The two nonzero eigenvalues of sigma_2 are
+
+3/(20*lambda_2)
+and
+1-3/(20*lambda_2).
+
+The first is strictly larger than the second. Therefore
+
+lambda_max(sigma_2) = 3/(20*lambda_2).
+
+The S8.13.8 estimate is
+
+lambda_max(sigma_2)
+<= 3/(20*lambda_2) + epsilon.
+
+On the present family epsilon=0, so equality holds:
+
+lambda_max(sigma_2)
+= 3/(20*lambda_2) + epsilon.
+
+The Schur positivity condition is also strict:
+
+1-epsilon-3/(20*lambda_2)
+= 1-3/(20*lambda_2) > 0.
+
+Hence this is a sharpness witness inside the actual domain
+of the rank-two Schur estimate, not merely a boundary case
+outside its hypotheses.
+
+Consequences:
+
+1. The coefficient 3/20 in the S8.13.8 bound cannot be
+   uniformly decreased while retaining the same functional
+   form over the present admissible class.
+
+2. No universal strict lower bound epsilon>0 follows from
+   the three joint conditions.
+
+3. No universal upper bound lambda_max(sigma_2)<=3/5 can
+   hold throughout any positive-delta neighbourhood of
+   the equality point, because
+
+   lambda_max(sigma_2)=3/(20*(1/4-delta)) > 3/5.
+
+4. As delta -> 0+,
+
+   lambda_max(sigma_2) -> 3/5 from above,
+   epsilon = 0,
+   gamma_top = 0.
+
+These statements do not rule out sharper bounds that depend
+on additional already established state variables or on a
+more detailed joint feasible region.
+
+======================================================================
+5. ENTROPY-SCALE CHECK
+======================================================================
+
+The nonzero spectrum of rho_AB is
+
+(3/4, 1/4-delta, delta).
+
+Relative to the reference spectrum (3/4,1/4,0), the entropy
+excess is
+
+T(delta)
+= -(1/4-delta)*ln(1/4-delta)
+  - delta*ln(delta)
+  + (1/4)*ln(1/4).
+
+For every 0<delta<1/10,
+
+T(delta)>0,
+
+and
+
+lim_(delta->0+) T(delta)=0.
+
+Therefore the exact spectral saturation and epsilon=0
+persist at arbitrarily small positive entropy excess.
+
+In particular, a proposed strictly positive lower bound
+for epsilon at every positive T is incompatible with this
+family. A proposed upper bound for lambda_max(sigma_2)
+that is uniformly at most 3/5 for all sufficiently small
+positive T is also incompatible with it.
+
+======================================================================
+6. MATHEMATICAL CLASSIFICATION
+======================================================================
+
+ESTABLISHED:
+
+- The three stated joint conditions admit a full operator
+  realization with C_1=C_2=C_G=0.
+- epsilon=0 and gamma_top=0 are simultaneously realizable.
+- The S8.13.8 estimate
+  lambda_max(sigma_2)<=3/(20*lambda_2)+epsilon
+  is attained with equality on this family.
+- The coefficient 3/20 is sharp for that bound's functional form.
+- lambda_max(sigma_2) approaches 3/5 from above as T->0+.
+
+NOT ESTABLISHED:
+
+- That no other, differently structured upper bound on
+  lambda_max(sigma_2) can improve the existing estimate.
+- A sharper epsilon upper bound for states with g_1>0.
+- The target entropy inequality.
+- Global optimality of the candidate state.
+
+NON-IMPLICATIONS:
+
+The cancellation identity is not an orthogonality condition.
+Its satisfaction does not by itself improve the epsilon bound.
+The sharpness family does not prove that S8.13.8 is globally
+optimal among all possible functional forms of spectral bounds.
+No Frozen Core or canonical architecture change follows.
+
+======================================================================
+7. END-OF-SESSION REPORT
+======================================================================
+
+WORK_COMPLETED:
+Audited the exact off-diagonal cancellation condition against
+the S8.13.11 full operator family and derived exact saturation
+of the S8.13.8 rank-two spectral estimate.
+
+RESULT:
+The proposed joint conditions do not force epsilon>0.
+The existing S8.13.8 spectral bound is attained exactly on
+an admissible family with arbitrarily small positive T.
+Its coefficient 3/20 cannot be decreased uniformly in the
+same bound form.
+
+EVIDENCE:
+Exact normalized orthonormal operator construction;
+exact marginal reconstruction; exact residual positivity;
+zero off-diagonal blocks; exact spectrum of sigma_2;
+strict Schur-domain verification; exact entropy limit.
+
+FILES:
+- S8.13.8 read.
+- S8.13.9 read.
+- S8.13.11 read.
+- This checkpoint created as a research result only.
+
+CHECKPOINT: RESEARCH RESULTS ONLY.
+COMMIT: PENDING.
+READBACK: PENDING.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+VOLUMES II-V: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+S3-C3: DISCONTINUED; NOT REOPENED.
+RL-027: ACTIVE.
+
+LIMITATIONS:
+No new upper bound on epsilon for g_1>0 is obtained.
+No global entropy closure is claimed.
+
+NEXT_STEP:
+Search for a genuinely stronger joint upper bound on epsilon
+for g_1>0 using the existing diagonal block inequalities,
+without attempting to strengthen the already sharp coefficient
+3/20 in the S8.13.8 spectral estimate.
+
+END OF CHECKPOINT
