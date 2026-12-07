@@ -1,0 +1,304 @@
+OMEGA-ISOP
+RL-027 / M2 FIXED-MARGINAL GLOBAL LOWER BOUND
+
+DOCUMENT_ID: OI-RL-027-M2-GLOBAL-LOWER-BOUND-2026-12-07
+VERSION: 0.1
+DATE: 2026-12-07
+WORKSTREAM: RL-027
+STATUS: ANALYTIC GLOBAL BOUND ESTABLISHED
+EVIDENCE_CLASS: ANALYTICAL PROOF
+BRANCH: main
+CHANGE_CLASS: RESEARCH CHECKPOINT ONLY
+
+======================================================================
+1. EXACT PROBLEM
+======================================================================
+
+Let H_A=C^2 and H_B=C^4. Fix
+
+beta_B = diag(1/2, 1/4, 3/20, 1/10).
+
+The admissible set is
+
+E_2(beta_B)
+= {rho_AB >= 0 : Tr(rho_AB)=1, Tr_A(rho_AB)=beta_B}.
+
+Define
+
+M_2(beta_B) = max_{rho_AB in E_2(beta_B)} I(A:B)_rho,
+
+I(A:B)_rho = S(rho_A)+S(beta_B)-S(rho_AB),
+
+S(rho)=-Tr(rho ln rho).
+
+Equivalently, minimizing conditional entropy,
+
+C_min = min_{rho_AB in E_2(beta_B)}
+        [S(rho_AB)-S(rho_A)],
+
+and
+
+M_2(beta_B)=S(beta_B)-C_min.
+
+All logarithms are natural. Entropies and information are in nats.
+
+======================================================================
+2. MAIN THEOREM: GLOBAL CONDITIONAL-ENTROPY LOWER BOUND
+======================================================================
+
+THEOREM 2.1
+
+For every rho_AB in E_2(beta_B),
+
+S(rho_AB)-S(rho_A)
+>= h(1/4)-ln(2),
+
+where
+
+h(x)=-x ln(x)-(1-x)ln(1-x).
+
+Numerically,
+
+h(1/4)-ln(2)
+= -0.130812035941137 nats.
+
+Moreover, equality is impossible. Since E_2(beta_B) is compact and
+conditional entropy is continuous in finite dimensions, the attained
+minimum satisfies the strict inequality
+
+C_min > h(1/4)-ln(2).
+
+This is a rigorous global lower bound. It is not claimed to be sharp.
+
+PROOF
+
+Step 1. Bound the largest eigenvalue of rho_AB.
+
+Let lambda=lambda_max(rho_AB), and let |v> be a normalized eigenvector
+with eigenvalue lambda:
+
+rho_AB >= lambda |v><v|.
+
+Taking the partial trace over A gives
+
+beta_B >= lambda sigma_B,
+
+where
+
+sigma_B=Tr_A(|v><v|).
+
+Since dim(H_A)=2, the Schmidt rank of |v> across A:B is at most 2.
+Therefore rank(sigma_B)<=2.
+
+Let P be the support projection of sigma_B. Then
+
+lambda
+= lambda Tr(P sigma_B)
+<= Tr(P beta_B).
+
+By the Ky Fan variational principle, for every projection P of rank
+at most 2,
+
+Tr(P beta_B)
+<= (1/2)+(1/4)=3/4.
+
+Consequently,
+
+lambda_max(rho_AB)<=3/4.
+
+Step 2. Convert the eigenvalue bound into an entropy bound.
+
+Let p=(p_1,p_2,... ) be the eigenvalue vector of rho_AB, arranged in
+nonincreasing order. Step 1 gives p_1<=3/4.
+
+Hence p is majorized by
+
+q=(3/4,1/4,0,...,0).
+
+Indeed, the first partial sum obeys p_1<=3/4, and every partial sum
+from the second onward is at most 1, equal to the corresponding
+partial sum of q.
+
+Von Neumann entropy is Schur-concave. Therefore
+
+S(rho_AB)=H(p)>=H(q)=h(1/4).
+
+Step 3. Use the dimension of A.
+
+Since dim(H_A)=2,
+
+S(rho_A)<=ln(2).
+
+Combining Steps 2 and 3:
+
+S(rho_AB)-S(rho_A)
+>= h(1/4)-ln(2).
+
+This proves the non-strict inequality.
+
+Step 4. Equality cannot occur.
+
+Equality in the combined bound would require both
+
+S(rho_AB)=h(1/4)
+and
+S(rho_A)=ln(2).
+
+Equality in the majorization entropy bound forces
+
+spec(rho_AB)=(3/4,1/4,0,...,0).
+
+Let |u> and |v> be orthonormal eigenvectors for eigenvalues 3/4 and
+1/4, respectively. Define
+
+sigma_u=Tr_A(|u><u|),
+sigma_v=Tr_A(|v><v|).
+
+Then
+
+beta_B=(3/4)sigma_u+(1/4)sigma_v.
+
+The Ky Fan equality in Step 1 forces supp(sigma_u) to be the unique
+top-two eigenspace of beta_B, namely span{|1>,|2>}. Restricting the
+last identity to this eigenspace gives
+
+sigma_u=diag(2/3,1/3,0,0).
+
+The residual gives
+
+sigma_v=diag(0,0,3/5,2/5).
+
+Let tau_u=Tr_B(|u><u|) and tau_v=Tr_B(|v><v|). Since |u> and |v> are
+pure bipartite states, tau_u has nonzero spectrum (2/3,1/3), and
+tau_v has nonzero spectrum (3/5,2/5).
+
+For a qubit density matrix, the length of its Bloch vector is the
+difference between its two eigenvalues. Thus the Bloch-vector lengths
+of tau_u and tau_v are respectively
+
+|r_u|=1/3,
+|r_v|=1/5.
+
+But
+
+rho_A=(3/4)tau_u+(1/4)tau_v.
+
+If rho_A=I_2/2, its Bloch vector must vanish, requiring
+
+(3/4)r_u+(1/4)r_v=0,
+
+and hence
+
+|r_v|=3|r_u|=1.
+
+This contradicts |r_v|=1/5.
+
+Therefore the two equality conditions cannot hold simultaneously.
+The non-strict lower bound is not attained.
+
+Finally, E_2(beta_B) is nonempty, compact, and finite-dimensional,
+and conditional entropy is continuous. Its minimum is attained.
+Since equality is impossible, the minimum is strictly greater than
+h(1/4)-ln(2). QED.
+
+======================================================================
+3. NUMERICAL CONSEQUENCES
+======================================================================
+
+h(1/4) = 0.5623351446188083
+ln(2)  = 0.6931471805599453
+
+GLOBAL LOWER BOUND:
+
+C_min > -0.130812035941137 nats.
+
+The explicit admissible construction already recorded for this target
+has
+
+spec(rho_A)=(3/5,2/5),
+spec(rho_AB)=(3/4,1/4,0,...),
+
+and therefore
+
+C_candidate=h(1/4)-h(3/5)
+           = -0.11067652239044823 nats.
+
+Combining the proved global bound with the construction:
+
+-0.130812035941137 < C_min
+<= -0.11067652239044823.
+
+Equivalently,
+
+1.3186502099826802
+<= M_2(beta_B)
+< 1.338785723533369 nats,
+
+where
+
+S(beta_B)=1.207973687592232 nats.
+
+The width between the non-strict analytic lower-bound value and the
+candidate conditional entropy is
+
+ln(2)-h(3/5)
+= 0.020135513550688766 nats.
+
+The strict inequality at the left endpoint is established by
+non-attainment. No explicit positive numerical gap beyond that
+non-attainment has been derived.
+
+======================================================================
+4. RELATION TO THE PURIFICATION REFORMULATION
+======================================================================
+
+For a purification |Psi>_ABE,
+
+S(rho_AB)=S(rho_E),
+S(rho_A)=S(rho_BE),
+rho_BE=Tr_A(|Psi><Psi|).
+
+The present proof bounds lambda_max(rho_AB), not lambda_max(rho_BE).
+
+No transfer of the bound
+
+lambda_max(rho_AB)<=3/4
+
+to rho_BE is valid. In general spec(rho_BE)=spec(rho_A), so the two
+spectral bounds concern different operators.
+
+The purification reformulation remains an equivalent representation,
+but it is not needed for Theorem 2.1.
+
+======================================================================
+5. STATUS AND LIMITATIONS
+======================================================================
+
+ESTABLISHED:
+- lambda_max(rho_AB)<=3/4 for every admissible state;
+- S(rho_AB)>=h(1/4);
+- S(rho_AB)-S(rho_A)>=h(1/4)-ln(2);
+- equality in the last bound is impossible;
+- the conditional-entropy minimum is strictly greater than this
+  explicit lower-bound value;
+- the resulting strict upper bound on M_2(beta_B).
+
+NOT ESTABLISHED:
+- C_min=h(1/4)-h(3/5);
+- global optimality of the explicit candidate;
+- an explicit positive numerical gap above h(1/4)-ln(2);
+- a sharper global lower bound matching the candidate.
+
+The candidate remains a lower-bound construction for M_2 and a
+hypothesis for the exact optimum, not a proved global maximizer.
+
+No Frozen Core, canonical architecture, Volume, CE-V, or RL registry
+change is made by this checkpoint.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+CE-V: NO PROMOTION.
+S3-C3: DISCONTINUED FROM ACTIVE RESEARCH.
+RL-027: ACTIVE; THIS CHECKPOINT DOES NOT CLOSE RL-027.
+
+END OF CHECKPOINT
