@@ -1,0 +1,267 @@
+OMEGA-ISOP
+RL-027 / SPECIALIZED SPECTRAL DEFICIT BOUND FOR THE FIXED 2x4 MARGINAL
+
+DOCUMENT_ID: OI-RL-027-S8.13.2-SPECIALIZED-RANK2-SPECTRAL-DEFICIT-BOUND
+VERSION: 0.1
+DATE: 2026-12-07
+STATUS: RESEARCH RESULTS ONLY
+EVIDENCE_CLASS: ANALYTICAL DERIVATION
+PARENT:
+- OI-RL-027-M2-GLOBAL-LOWER-BOUND-2026-12-07-v0.1
+- OI-RL-027-S8.13.1-ENTROPY-EXCESS-KY-FAN-DEFICIT-STABILITY-2026-12-06-v0.1
+BRANCH: main
+BASE HEAD: 75c621c7484421850811dc4a5b8b1fa212674334
+CHANGE_CLASS: RESEARCH CHECKPOINT ONLY
+
+======================================================================
+1. TARGET
+======================================================================
+
+Let H_A=C^2, H_B=C^4, and
+
+beta_B=diag(1/2,1/4,3/20,1/10).
+
+For an admissible state rho_AB with Tr_A(rho_AB)=beta_B, let
+
+lambda_1>=...>=lambda_8>=0
+
+be its eigenvalues, padded to length eight.
+
+The Ky Fan block-sum majorization vector is
+
+p=(3/4,1/4,0,0,0,0,0,0).
+
+Define the entropy excess
+
+T=S(rho_AB)-h(1/4).
+
+The parent results establish T>=0 and the exact deficit-integral identity.
+
+This checkpoint derives a sharper specialization of the parent stability estimate for this particular p.
+
+======================================================================
+2. EXACT DEFICITS
+======================================================================
+
+Define
+
+g_1=3/4-lambda_1,
+
+g_2=1-lambda_1-lambda_2
+   =SUM_(i=3)^8 lambda_i.
+
+Majorization gives g_1>=0 and g_2>=0.
+
+For k>=2, the Ky Fan deficit is
+
+g_k=1-SUM_(i=1)^k lambda_i.
+
+In particular, g_k is nonincreasing for k>=2, and
+0<=g_k<=g_2.
+
+======================================================================
+3. SPECIALIZED ENTROPY-EXCESS IDENTITY
+======================================================================
+
+The parent integral identity gives
+
+T=SUM_(k=1)^7 g_k A_k,
+
+where
+
+A_k=INTEGRAL_0^1 ln(x_k(t)/x_(k+1)(t)) dt,
+
+x_i(t)=(1-t)p_i+t*lambda_i.
+
+Every term is nonnegative.
+
+For k=1, p_1-p_2=1/2. The strict-cut estimate from the parent theorem yields
+
+A_1>=c(1/2),
+
+where
+
+c(z)=((1+z)*ln(1+z)-z)/z.
+
+For k=2, p_2-p_3=1/4, hence
+
+A_2>=c(1/4).
+
+Therefore
+
+T>=c(1/2)*g_1+c(1/4)*g_2.                 (1)
+
+This is the principal specialized estimate.
+
+======================================================================
+4. CONSEQUENCES
+======================================================================
+
+Since c is positive and increasing,
+
+g_1<=T/c(1/2),
+
+g_2<=T/c(1/4).
+
+The tail mass outside the two largest eigenvalues is exactly g_2, so
+
+SUM_(i=3)^8 lambda_i <= T/c(1/4).          (2)
+
+The leading eigenvalue satisfies
+
+3/4-T/c(1/2) <= lambda_1 <= 3/4.           (3)
+
+The full spectral l1 distance has an exact expression.
+
+Since
+
+lambda_1=3/4-g_1,
+lambda_2=1/4+g_1-g_2,
+SUM_(i=3)^8 lambda_i=g_2,
+
+we obtain
+
+SUM_(i=1)^8 |lambda_i-p_i|
+ =g_1+|g_1-g_2|+g_2
+ =2*max(g_1,g_2).
+
+Consequently,
+
+SUM_(i=1)^8 |lambda_i-p_i|
+ <=2*T/c(1/4).                              (4)
+
+This improves the dimension-generic coefficient 2(N-1)/c(gamma) from the parent theorem to the exact two-block coefficient 2/c(1/4) for this target.
+
+======================================================================
+5. NUMERICAL COEFFICIENTS
+======================================================================
+
+c(1/2)=0.21639532432449315
+c(1/4)=0.11571775657104877
+
+Thus
+
+g_1 <= 4.621171936693333*T,
+
+g_2 <= 8.641716099862485*T,
+
+||lambda-p||_1 <= 17.28343219972497*T.
+
+The automatic-entropy threshold from the target candidate is
+
+T_0=ln(2)-h(3/5)
+  =0.020135513550688766.
+
+At T=T_0, the estimates give
+
+g_1 <= 0.09304967015135127,
+
+g_2 <= 0.17400539162998635,
+
+||lambda-p||_1 <= 0.3480107832599727.
+
+These are rigorous consequences of the analytic coefficients; the displayed decimals are rounded.
+
+======================================================================
+6. PROOF AUDIT
+======================================================================
+
+The derivation uses:
+- the fixed marginal beta_B;
+- the established Ky Fan block-sum majorization lambda prec p;
+- the exact entropy-excess integral identity;
+- the strict-cut coefficient inequality.
+
+No numerical optimization is used.
+
+No assumption is made about rank two, three, or four.
+The estimate applies to every admissible state.
+
+The l1 identity in Section 4 is specific to p=(3/4,1/4,0,...,0) and follows directly from the definitions of g_1 and g_2.
+
+======================================================================
+7. WHAT THIS DOES NOT ESTABLISH
+======================================================================
+
+This result controls only the eigenvalues of rho_AB.
+
+It does NOT control:
+- the eigenvectors associated with lambda_1 and lambda_2;
+- the reduced states on A of those eigenvectors;
+- the relative Bloch-vector orientations;
+- the distance of rho_A from the equality-orbit set;
+- the required inequality S(rho_A)<=h(3/5)+T.
+
+Therefore it does not prove the candidate globally optimal and does not exclude rank-three or rank-four extreme minimizers.
+
+The next missing theorem remains a quantitative stability estimate for the equality geometry of the partial-trace/Ky Fan argument.
+
+======================================================================
+8. CLASSIFICATION
+======================================================================
+
+ESTABLISHED:
+- T>=c(1/2)g_1+c(1/4)g_2;
+- explicit control of the tail mass;
+- explicit lower bound on lambda_1;
+- exact specialized l1 spectral stability bound (4).
+
+UNRESOLVED:
+- quantitative eigenvector/reduced-state stability;
+- global conditional-entropy lower bound matching the rank-two candidate;
+- global optimality of the candidate.
+
+This checkpoint is a research result only.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+VOLUMES II-V: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+S3-C3: DISCONTINUED; NOT REOPENED.
+RL-027: ACTIVE.
+
+======================================================================
+9. END-OF-SESSION REPORT
+======================================================================
+
+WORK_COMPLETED:
+Specialized the entropy-excess/Ky Fan deficit identity to the exact
+block vector (3/4,1/4,0,...,0).
+Derived a two-deficit weighted inequality and an exact l1 formula.
+Obtained explicit tail-mass and leading-eigenvalue bounds.
+
+RESULT:
+For every admissible rho_AB,
+
+T>=c(1/2)g_1+c(1/4)g_2,
+
+and
+
+||lambda-p||_1<=2*T/c(1/4).
+
+EVIDENCE:
+Analytical derivation in Sections 3-4.
+
+FILES:
+OI-RL-027-S8.13.2-SPECIALIZED-RANK2-SPECTRAL-DEFICIT-BOUND-2026-12-07-v0.1.txt
+
+CHECKPOINT:
+CREATED.
+
+COMMIT:
+PENDING.
+
+READBACK:
+PENDING.
+
+LIMITATIONS:
+Only global spectral data are controlled. No reduced-state
+eigenvector stability theorem is proved.
+
+NEXT_STEP:
+Use the weighted deficit bounds together with beta_B-lambda_1*sigma_1>=0
+to derive quantitative constraints on the leading eigenvector's
+B-reduction, then combine with orthogonality and the residual state
+to control the A-side Bloch vector.
+
+END OF CHECKPOINT
