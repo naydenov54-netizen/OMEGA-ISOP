@@ -1,0 +1,421 @@
+OMEGA-ISOP
+RL-027 / EXTREME-POINT REDUCTION AND RANK BOUND FOR GLOBAL MINIMIZERS
+
+DOCUMENT_ID: OI-RL-027-EXTREME-POINT-RANK-REDUCTION-2026-12-07
+VERSION: 0.1
+DATE: 2026-12-07
+WORKSTREAM: RL-027
+STATUS: RESEARCH RESULTS ONLY
+CLASSIFICATION: ESTABLISHED
+EVIDENCE_CLASS: ANALYTICAL PROOF
+BRANCH: main
+CHANGE_CLASS: RESEARCH CHECKPOINT ONLY
+
+======================================================================
+1. PURPOSE
+======================================================================
+
+The current RL-027 target is
+
+    C_min = min_{rho_AB in E_2(beta_B)}
+            [S(rho_AB)-S(rho_A)],
+
+where
+
+    H_A = C^2,
+    H_B = C^4,
+    beta_B = diag(1/2,1/4,3/20,1/10),
+
+and
+
+    E_2(beta_B)
+    = {rho_AB >= 0 : Tr_A(rho_AB)=beta_B}.
+
+The recorded candidate has rank two, but its global optimality has not
+been established. In particular, the existing positive stability gap
+does not exclude a better rank-three or rank-four state.
+
+This checkpoint establishes a rigorous reduction: at least one global
+minimizer is an extreme point of E_2(beta_B), and every extreme point
+has rank at most four.
+
+This is a search-space reduction, not a rank-two theorem.
+
+======================================================================
+2. EXACT TARGET
+======================================================================
+
+Define
+
+    f(rho_AB)=S(rho_AB)-S(rho_A).
+
+Since S(beta_B) is fixed,
+
+    M_2(beta_B)=S(beta_B)-C_min.
+
+The target is to characterize a class containing at least one global
+minimizer of f on E_2(beta_B), without assuming uniqueness or assuming
+that every minimizer has the same rank.
+
+======================================================================
+3. COMPACTNESS AND EXISTENCE
+======================================================================
+
+The set E_2(beta_B) is nonempty because an admissible construction is
+already recorded in the RL-027 candidate checkpoint.
+
+It is closed: positivity is closed and the partial-trace constraint
+Tr_A(rho_AB)=beta_B is a continuous affine constraint.
+
+It is bounded: every element is positive with trace
+
+    Tr(rho_AB)=Tr(beta_B)=1.
+
+In finite dimension, E_2(beta_B) is therefore compact.
+
+The function f is continuous in finite dimension. Consequently C_min
+is attained.
+
+======================================================================
+4. CONCAVITY OF THE OBJECTIVE
+======================================================================
+
+The function
+
+    f(rho_AB)=S(B|A)_rho
+             =S(rho_AB)-S(rho_A)
+
+is the conditional entropy of B given A.
+
+By strong subadditivity, conditional entropy is concave in the
+bipartite state. Explicitly, for states rho_1, rho_2 and
+0<=t<=1,
+
+    f(t*rho_1+(1-t)*rho_2)
+    >= t*f(rho_1)+(1-t)*f(rho_2).
+
+The feasible set E_2(beta_B) is convex because positivity is convex
+and the partial-trace constraint is affine.
+
+======================================================================
+5. EXTREME-MINIMIZER THEOREM
+======================================================================
+
+THEOREM 5.1
+
+There exists at least one global minimizer of f on E_2(beta_B) that
+is an extreme point of E_2(beta_B).
+
+PROOF
+
+By finite-dimensional compact convexity, every point of E_2(beta_B)
+is a finite convex combination of extreme points. In particular,
+a global minimizer rho_* can be written as
+
+    rho_* = SUM_{j=1}^m p_j omega_j,
+
+where
+
+    p_j>0,
+    SUM_j p_j=1,
+
+and each omega_j is an extreme point of E_2(beta_B).
+
+Let
+
+    C_min=f(rho_*).
+
+Concavity gives
+
+    C_min
+    =f(SUM_j p_j omega_j)
+    >=SUM_j p_j f(omega_j).
+
+By global minimality, every feasible omega_j satisfies
+
+    f(omega_j)>=C_min.
+
+Therefore
+
+    C_min
+    >=SUM_j p_j f(omega_j)
+    >=SUM_j p_j C_min
+    =C_min.
+
+Both inequalities are equalities. Since every p_j is positive and
+each f(omega_j)>=C_min, it follows that
+
+    f(omega_j)=C_min
+
+for every term in this representation.
+
+Thus at least one, in fact every extreme point appearing with
+positive weight in this representation, is a global minimizer.
+
+QED.
+
+IMPORTANT LIMITATION:
+
+This proves existence of an extreme global minimizer. It does not
+prove that every global minimizer is extreme.
+
+======================================================================
+6. RANK BOUND FOR EXTREME POINTS
+======================================================================
+
+THEOREM 6.1
+
+Every extreme point rho of E_2(beta_B) satisfies
+
+    rank(rho)<=4.
+
+PROOF
+
+Let
+
+    r=rank(rho),
+
+and let P be the support projection of rho on H_A tensor H_B.
+
+The real vector space Herm(P) of Hermitian operators supported on P
+has dimension
+
+    dim_R Herm(P)=r^2.
+
+Consider the real-linear map
+
+    L:Herm(P)->Herm(H_B),
+
+    L(H)=Tr_A(H).
+
+Since dim(H_B)=4,
+
+    dim_R Herm(H_B)=4^2=16.
+
+If r^2>16, rank-nullity implies that L has a nonzero kernel element:
+there exists H!=0 such that
+
+    H=P H P,
+    H=H^dagger,
+    Tr_A(H)=0.
+
+Because rho is strictly positive on its support P, there exists
+epsilon>0 sufficiently small such that
+
+    rho+epsilon H >=0,
+    rho-epsilon H >=0.
+
+The partial traces satisfy
+
+    Tr_A(rho+epsilon H)=beta_B,
+    Tr_A(rho-epsilon H)=beta_B.
+
+Also
+
+    Tr(H)=Tr(Tr_A H)=0,
+
+so both perturbed operators have trace one.
+
+They are distinct feasible states and
+
+    rho=(1/2)(rho+epsilon H)+(1/2)(rho-epsilon H).
+
+This contradicts extremality of rho.
+
+Therefore
+
+    r^2<=16,
+
+hence
+
+    rank(rho)<=4.
+
+QED.
+
+======================================================================
+7. EXACT EXTREMALITY CRITERION
+======================================================================
+
+Let V:C^r -> H_A tensor H_B be an isometry whose range is supp(rho).
+
+Then rho is an extreme point of E_2(beta_B) if and only if the only
+Hermitian r-by-r matrix K satisfying
+
+    Tr_A(V K V^dagger)=0
+
+is
+
+    K=0.
+
+PROOF
+
+If a nonzero such K exists, V K V^dagger is a nonzero Hermitian
+operator supported on supp(rho) with zero partial trace. Small
+positive and negative perturbations preserve positivity and the
+marginal, so rho is not extreme.
+
+Conversely, if rho is not extreme, it can be written as a nontrivial
+convex combination of two distinct feasible states. Positivity
+implies that the supports of both states lie in supp(rho).
+Their nonzero difference is a Hermitian operator supported there
+with zero partial trace. Pulling it back through V gives a nonzero
+Hermitian K in the kernel.
+
+Thus the criterion is necessary and sufficient.
+
+======================================================================
+8. CONSEQUENCES FOR RL-027
+======================================================================
+
+The global optimization problem has at least one minimizer among
+extreme feasible states.
+
+Every such extreme minimizer has rank in
+
+    {1,2,3,4}.
+
+Rank one is impossible for this marginal. Indeed,
+
+    rank(Tr_A rho)<=dim(H_A)*rank(rho),
+
+so rank(rho)=1 would imply rank(beta_B)<=2, whereas
+
+    rank(beta_B)=4.
+
+Therefore at least one global minimizer has rank
+
+    2, 3, or 4.
+
+The known rank-two candidate remains admissible, but this theorem
+does not show that a global minimizer has rank two.
+
+In particular, rank-three and rank-four extreme points remain
+mathematically relevant and must not be discarded.
+
+======================================================================
+9. COUNTERMODEL AND PREMISE AUDIT
+======================================================================
+
+The theorem does not use:
+- uniqueness of the minimizer;
+- nondegeneracy of the spectrum of rho;
+- a rank-two ansatz;
+- the explicit epsilon bound from the independent referee audit;
+- numerical optimization.
+
+The rank bound uses only:
+- finite dimensions;
+- positivity;
+- the fixed partial-trace constraint;
+- extremality.
+
+If the dimension of B were n instead of four, the same argument
+would give
+
+    rank(rho)<=n
+
+for every extreme point, because dim_R Herm(H_B)=n^2.
+
+The bound is a necessary rank bound, not a sufficient extremality
+criterion by itself. For rank r<=4, injectivity of the map L in
+Section 7 must still be checked.
+
+No counterexample to the theorem is possible under its stated
+finite-dimensional assumptions; the proof is direct.
+
+======================================================================
+10. CLASSIFICATION AND NON-IMPLICATIONS
+======================================================================
+
+RESULT:
+ESTABLISHED.
+
+The reduction to at least one extreme global minimizer is proved.
+The rank bound rank(rho)<=4 for extreme points is proved.
+Rank one is excluded for the fixed marginal.
+
+NOT ESTABLISHED:
+- that every minimizer is extreme;
+- that every minimizer has rank at most four;
+- that a rank-two minimizer exists;
+- that rank-three or rank-four extreme states cannot improve the
+  current candidate;
+- the exact value of C_min;
+- global optimality of the recorded candidate.
+
+The statement "there exists an extreme minimizer of rank at most four"
+must not be strengthened to "all minimizers have rank at most four".
+
+======================================================================
+11. NEXT MATHEMATICAL TASK
+======================================================================
+
+Construct and analyze the extremality map
+
+    L_V(K)=Tr_A(V K V^dagger)
+
+for feasible supports of ranks three and four.
+
+Priority:
+1. Determine whether rank-three and rank-four extreme feasible states
+   exist for the exact beta_B.
+2. Derive a usable parameterization or invariant constraints for
+   those supports.
+3. Test whether their conditional entropy can beat the known
+   rank-two candidate.
+4. Seek an analytical exclusion or a rigorously certified
+   counterexample.
+
+Do not infer rank-two optimality from the current reduction.
+
+======================================================================
+12. ARCHITECTURAL BOUNDARY
+======================================================================
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+VOLUMES II-V: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+RL REGISTRY: UNCHANGED.
+S3-C3: DISCONTINUED; NOT REOPENED.
+RL-027: ACTIVE.
+
+This is a mathematical research checkpoint only.
+
+======================================================================
+13. END-OF-SESSION REPORT
+======================================================================
+
+WORK_COMPLETED:
+Proved existence of an extreme global minimizer using concavity of
+conditional entropy and compact convexity of the feasible set.
+Proved rank at most four for every extreme feasible state.
+Established the exact kernel criterion for extremality.
+
+RESULT:
+At least one global minimizer exists with rank 2, 3, or 4.
+No rank-two optimality claim is made.
+
+EVIDENCE:
+Analytical proofs in Sections 3-7.
+
+FILES:
+OI-RL-027-EXTREME-POINT-RANK-REDUCTION-2026-12-07-v0.1.txt
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+
+COMMIT:
+PENDING.
+
+READBACK:
+PENDING.
+
+LIMITATIONS:
+Ranks three and four remain open and may contain a better minimizer.
+
+NEXT_STEP:
+Analyze rank-three and rank-four feasible extreme points for the
+fixed marginal beta_B.
+
+END OF CHECKPOINT
