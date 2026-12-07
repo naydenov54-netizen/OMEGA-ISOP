@@ -1,0 +1,726 @@
+OMEGA-ISOP
+RL-027 / INDEPENDENT REFEREE AUDIT OF THE EXPLICIT GLOBAL STABILITY GAP
+
+DOCUMENT_ID: OI-RL-027-INDEPENDENT-REFEREE-AUDIT-2026-12-07
+VERSION: 0.1
+DATE: 2026-12-07
+WORKSTREAM: RL-027
+STATUS: RESEARCH RESULTS ONLY
+VERDICT: ESTABLISHED WITH CORRECTIONS
+EVIDENCE_CLASS: INDEPENDENT MATHEMATICAL REFEREE AUDIT + CORRECTED ANALYTICAL PROOF
+BRANCH: main
+CHANGE_CLASS: RESEARCH CHECKPOINT ONLY
+
+======================================================================
+1. PURPOSE AND SCOPE
+======================================================================
+
+This checkpoint records the independent referee audit of the proposed
+explicit positive stability gap for the RL-027 fixed-marginal
+optimization problem.
+
+The audited claim is
+
+    Delta_AB + Delta_A >= epsilon
+
+for every admissible state, with
+
+    epsilon = 0.000044 nats.
+
+The referee verdict is VALID after one arithmetic correction in an
+intermediate coefficient. The safe corrected coefficient is 211.408
+instead of 211.372.
+
+This checkpoint establishes an explicit positive global gap within
+the exact finite-dimensional domain stated below. It does NOT establish
+global optimality of the previously recorded candidate construction.
+
+The independent referee report was supplied by Claude on 2026-12-07.
+The source files were also checked against the repository materials
+listed in Section 3. The referee's random numerical tests are recorded
+only as supplementary evidence and are not used as proof.
+
+======================================================================
+2. EXACT MATHEMATICAL PROBLEM
+======================================================================
+
+Let
+
+    H_A = C^2
+    H_B = C^4
+
+and fix
+
+    beta_B = diag(1/2, 1/4, 3/20, 1/10).
+
+The admissible set is
+
+    E_2(beta_B)
+    = {rho_AB >= 0 :
+       Tr(rho_AB)=1,
+       Tr_A(rho_AB)=beta_B}.
+
+Define
+
+    I(A:B)_rho
+    = S(rho_A) + S(beta_B) - S(rho_AB),
+
+    C_min
+    = min_{rho_AB in E_2(beta_B)}
+      [S(rho_AB)-S(rho_A)],
+
+    M_2(beta_B)
+    = S(beta_B)-C_min.
+
+All logarithms are natural. Entropies are in nats.
+
+Let
+
+    h(x) = -x ln(x) - (1-x)ln(1-x),
+
+    Delta_AB = S(rho_AB)-h(1/4),
+
+    Delta_A = ln(2)-S(rho_A).
+
+The theorem established in this checkpoint is
+
+    Delta_AB + Delta_A >= 0.000044
+
+for every rho_AB in E_2(beta_B).
+
+Equivalently,
+
+    S(rho_AB)-S(rho_A)
+    >= h(1/4)-ln(2)+0.000044.
+
+======================================================================
+3. SOURCE MATERIAL AND TRACEABILITY
+======================================================================
+
+Repository:
+https://github.com/naydenov54-netizen/OMEGA-ISOP
+
+Branch:
+main
+
+HEAD inspected before this write:
+5dc180d7edde5b93d535f57a8a0ba059e0189666
+
+Primary problem checkpoint:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-M2-GLOBAL-LOWER-BOUND-2026-12-07-v0.1.txt
+
+Source for entropy-excess / Ky-Fan-deficit estimates:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-S8.13.1-ENTROPY-EXCESS-KY-FAN-DEFICIT-STABILITY-2026-12-06-v0.1.txt
+
+Additional source inspected:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-S8.13-D3-KLYACHKO-OBSTRUCTION-QUANTIFICATION-2026-12-06-v0.1.txt
+
+Traceability findings:
+
+1. The primary checkpoint establishes the fixed-marginal setup,
+   lambda_max(rho_AB)<=3/4, S(rho_AB)>=h(1/4), and the previous
+   non-quantitative strict lower bound. It explicitly states that no
+   explicit positive numerical gap had yet been derived.
+
+2. S8.13.1, Sections 3-4, contains the exact entropy-excess integral
+   identity and the strict-cut coefficient estimate needed here.
+   For the present block-sum vector p=(3/4,1/4,0,...), the strict
+   spectral cuts k=1 and k=2 have gaps 1/2 and 1/4 respectively.
+   The individual estimates at these cuts are both available.
+
+3. The general Theorem 6.1 of S8.13.1 states a weaker estimate using
+   the minimum strict gap gamma=1/4. It is not, by itself, the source
+   of the stronger individual coefficients c(1/2) and c(1/4).
+   Those individual coefficients follow from Section 4 applied
+   separately at the two strict cuts.
+
+4. The S8.13 D=3 Klyachko checkpoint is not used in this proof.
+   It concerns a different dimension and does not imply any of the
+   stability estimates below.
+
+5. The new estimates connecting the global spectrum to the A-side
+   Bloch vector, and the final explicit epsilon, are new in this
+   checkpoint. They are not claimed to have been present in the
+   earlier source files.
+
+======================================================================
+4. PREVIOUSLY ESTABLISHED SPECTRAL INPUTS
+======================================================================
+
+Let
+
+    lambda_1 >= lambda_2 >= ... >= lambda_8 >= 0
+
+be the eigenvalues of rho_AB.
+
+The fixed-marginal rank argument gives
+
+    lambda_1 <= 3/4.
+
+The corresponding full-spectrum majorization gives
+
+    S(rho_AB) >= h(1/4).
+
+Set
+
+    T = S(rho_AB)-h(1/4) >= 0,
+
+    g_1 = 3/4-lambda_1,
+
+    g_2 = 1-lambda_1-lambda_2.
+
+For z>0 define
+
+    c(z) = [(1+z)ln(1+z)-z]/z.
+
+The S8.13.1 exact integral identity is
+
+    T = SUM_{k=1}^{7} g_k A_k,
+
+where
+
+    A_k = INTEGRAL_0^1 ln(x_k(t)/x_{k+1}(t)) dt,
+
+    x_i(t)=(1-t)p_i+t*lambda_i,
+
+    p=(3/4,1/4,0,...,0).
+
+All terms are nonnegative.
+
+At the strict cut k=1, p_1-p_2=1/2, and Section 4 gives
+
+    A_1 >= c(1/2).
+
+At the strict cut k=2, p_2-p_3=1/4, and Section 4 gives
+
+    A_2 >= c(1/4).
+
+Therefore, simultaneously for every admissible state,
+
+    T >= g_1 c(1/2),
+
+    T >= g_2 c(1/4).
+
+The numerical values are
+
+    c(1/2) = 0.216395324324493146...
+    c(1/4) = 0.115717756571048779...
+
+and
+
+    1/c(1/2) = 4.621171936693333...
+    1/c(1/4) = 8.641716099862484...
+
+Using safe upward-rounded constants,
+
+    g_1 <= 4.622 T,
+
+    g_2 <= 8.642 T.
+
+These two bounds are both valid for the same state. They arise from
+different nonnegative terms in the same entropy-excess identity.
+
+======================================================================
+5. NEW MATRIX STABILITY ARGUMENT
+======================================================================
+
+Let |u_i> be an orthonormal eigenbasis of rho_AB and define
+
+    sigma_i = Tr_A(|u_i><u_i|),
+
+    tau_i = Tr_B(|u_i><u_i|).
+
+On H_B define
+
+    Q = diag(1,1,0,0),
+
+    beta_+ = Q beta_B Q
+           = diag(0.50,0.25,0,0),
+
+    beta_- = (I-Q) beta_B (I-Q)
+           = diag(0,0,0.15,0.10).
+
+Let P be the support projection of sigma_1. Since |u_1> has Schmidt
+rank at most 2, rank(P)<=2. Extend P to any rank-2 projection P'.
+
+Define
+
+    t = Tr(P'(I-Q)).
+
+Because beta_B >= lambda_1 sigma_1 and P' contains supp(sigma_1),
+
+    Tr(P' beta_B) >= lambda_1.
+
+The spectral gap between the second and third eigenvalues of beta_B
+is 0.25-0.15=0.10. For every rank-2 projection P',
+
+    Tr(Q beta_B)-Tr(P' beta_B) >= 0.10 t.
+
+Since Tr(Q beta_B)=0.75 and Tr(P' beta_B)>=lambda_1,
+
+    0.10 t <= 0.75-lambda_1 = g_1.
+
+Thus
+
+    t <= 10 g_1.
+
+Now put
+
+    X = lambda_1 sigma_1,
+
+    ell = Tr((I-Q)X).
+
+Since supp(sigma_1) is contained in P',
+
+    ell <= lambda_1 t <= t <= 10g_1.
+
+Also beta_B-X >= 0. Hence
+
+    ||Q(beta_B-X)Q||_1
+    = Tr(Q(beta_B-X)Q)
+    = 3/4 - Tr(QXQ)
+    = g_1+ell.
+
+For any positive X with Tr(X)=lambda_1, block decomposition relative
+to Q and I-Q gives
+
+    ||X-QXQ||_1
+    <= ell + 2 sqrt(lambda_1 ell).
+
+Indeed, the lower-right positive block has trace ell, while the
+off-diagonal block satisfies
+
+    ||QX(I-Q)||_1
+    <= sqrt(Tr(QX) Tr((I-Q)X))
+    = sqrt((lambda_1-ell)ell)
+    <= sqrt(lambda_1 ell).
+
+There are two adjoint off-diagonal blocks.
+
+By the triangle inequality,
+
+    ||X-beta_+||_1
+    <= g_1+2ell+2sqrt(lambda_1 ell)
+    <= 21g_1+2sqrt(10g_1).
+
+Define
+
+    E = 21g_1+2sqrt(10g_1).
+
+Therefore
+
+    ||lambda_1 sigma_1-beta_+||_1 <= E.             (5.1)
+
+======================================================================
+6. SCHMIDT SPECTRA AND BLOCH-VECTOR ESTIMATES
+======================================================================
+
+For a positive 2x2 matrix M, write its Pauli decomposition as
+
+    M = (Tr(M) I + r dot sigma)/2.
+
+The magnitude |r| is the difference between the two eigenvalues
+of M. This remains true when M is subnormalized.
+
+For a pure bipartite vector |u_i>, the nonzero spectra of sigma_i
+and tau_i coincide by the Schmidt decomposition.
+
+Apply Mirsky's eigenvalue perturbation inequality to the 4x4
+positive matrices X=lambda_1 sigma_1 and beta_+.
+
+The eigenvalues of beta_+ are
+
+    (0.50,0.25,0,0).
+
+The nonzero eigenvalues of X are exactly the eigenvalues of
+lambda_1 tau_1, with zero padding to dimension four.
+
+By (5.1), the sum of absolute eigenvalue differences is at most E.
+Consequently, if v_1 is the Bloch-vector magnitude of lambda_1 tau_1,
+
+    v_1 >= 0.25-E.                                   (6.1)
+
+For the second eigenvector, set
+
+    R = beta_B-X
+      = lambda_2 sigma_2 + SUM_{i>=3} lambda_i sigma_i.
+
+By definition,
+
+    SUM_{i>=3} lambda_i = g_2.
+
+The residual sum is positive and has trace g_2. Also
+
+    R-beta_- = beta_+-X.
+
+Therefore
+
+    ||lambda_2 sigma_2-beta_-||_1
+    <= E+g_2.
+
+The eigenvalues of beta_- are
+
+    (0.15,0.10,0,0).
+
+Using Mirsky and Schmidt again, the Bloch-vector magnitude v_2
+of lambda_2 tau_2 satisfies
+
+    v_2 <= 0.05+E+g_2.                               (6.2)
+
+Define the remaining A-side contribution
+
+    A_rest = SUM_{i>=3} lambda_i tau_i.
+
+It is positive with trace g_2. For a positive 2x2 matrix, the Bloch
+magnitude is at most its trace. Hence
+
+    |Bloch(A_rest)| <= g_2.                          (6.3)
+
+Since
+
+    rho_A = lambda_1 tau_1 + lambda_2 tau_2 + A_rest,
+
+linearity of the Bloch representation and the reverse triangle
+inequality give
+
+    |r_A| >= v_1-v_2-g_2.
+
+Using (6.1)-(6.3),
+
+    |r_A| >= 0.20-2E-2g_2
+
+           = 0.20-42g_1-4sqrt(10g_1)-2g_2.
+
+Substitute the safe estimates
+
+    g_1 <= 4.622T,
+
+    g_2 <= 8.642T.
+
+Then
+
+    42g_1+2g_2
+    <= (42*4.622+2*8.642)T
+    = 211.408T,
+
+and
+
+    4sqrt(10g_1) <= 4sqrt(46.22T).
+
+Thus the corrected global estimate is
+
+    |r_A| >= 0.20-211.408T-4sqrt(46.22T).            (6.4)
+
+IMPORTANT ARITHMETIC CORRECTION:
+
+The coefficient 211.372 appearing in the initial draft is not
+justified by the displayed rounded inputs 4.622 and 8.642.
+
+The correct multiplication is
+
+    42*4.622+2*8.642 = 211.408.
+
+This checkpoint uses 211.408 throughout. No theorem conclusion
+depends on the incorrect coefficient.
+
+======================================================================
+7. FINAL GLOBAL EPSILON
+======================================================================
+
+Set
+
+    T_0 = 0.000044.
+
+The right-hand side of (6.4) is decreasing in T. At T=T_0,
+
+    |r_A|
+    >= 0.20-211.408(0.000044)
+       -4sqrt(46.22*0.000044)
+
+    >= 0.010312682739954587.
+
+In particular,
+
+    |r_A| > 0.0103.
+
+For a qubit,
+
+    Delta_A
+    = ln(2)-S(rho_A)
+    = D(rho_A || I_2/2).
+
+Quantum Pinsker inequality with natural logarithms gives
+
+    D(rho_A || I_2/2)
+    >= (1/2)||rho_A-I_2/2||_1^2.
+
+For a qubit,
+
+    ||rho_A-I_2/2||_1 = |r_A|.
+
+Therefore, when 0<=T<=T_0,
+
+    Delta_A
+    >= |r_A|^2/2
+    > (0.0103)^2/2
+    = 0.000053045
+    > 0.000044.
+
+Since Delta_AB=T>=0,
+
+    Delta_AB+Delta_A > 0.000044
+
+in this case.
+
+When T>=T_0, simply
+
+    Delta_AB+Delta_A
+    = T+Delta_A
+    >= T
+    >= 0.000044,
+
+because Delta_A>=0.
+
+The two cases cover every admissible state. Therefore
+
+    THEOREM:
+    Delta_AB+Delta_A >= 0.000044 nats
+
+for every rho_AB in E_2(beta_B). QED.
+
+======================================================================
+8. EDGE CASES
+======================================================================
+
+The referee audit checked the following cases.
+
+1. Rank-deficient sigma_1:
+   The support projection has rank at most two and can always be
+   extended to rank two. The argument uses only containment of the
+   support, so rank one causes no failure.
+
+2. Non-unique extension P':
+   The estimate is valid for every rank-2 extension containing
+   supp(sigma_1). The resulting bounds are uniform in the choice.
+
+3. Degeneracy lambda_1=lambda_2:
+   Any orthonormal eigenbasis in the degenerate eigenspace can be
+   used. The decomposition remains valid, and the estimates do not
+   require a unique eigenvector.
+
+4. Other eigenvalue degeneracies:
+   No simplicity assumption is used.
+
+5. Zero eigenvalues:
+   The entropy-excess identity is interpreted with the improper
+   integrals specified in S8.13.1. The logarithmic endpoint
+   singularities are integrable; zero coordinates with zero deficit
+   contribute zero.
+
+6. Rank-one rho_AB:
+   Impossible because rank(beta_B)=4 while the partial trace over a
+   two-dimensional A system obeys rank(beta_B)<=2 rank(rho_AB).
+
+7. Rank-two rho_AB:
+   The proof remains valid; in this case g_2=0.
+
+8. Boundary states:
+   All inequalities are non-strict except where the final Pinsker
+   comparison gives a strict margin. No genericity assumption is
+   needed.
+
+9. Uniformity:
+   Every constant depends only on the fixed beta_B and dimensions,
+   not on the individual admissible state.
+
+======================================================================
+9. VERIFIED NUMERICAL CONSEQUENCES
+======================================================================
+
+Numerical constants:
+
+    c(1/2) = 0.216395324324493146...
+    c(1/4) = 0.115717756571048779...
+
+    1/c(1/2) = 4.621171936693333...
+    1/c(1/4) = 8.641716099862484...
+
+    10/c(1/2) = 46.211719366933334...
+
+    42*4.622+2*8.642 = 211.408.
+
+    h(1/4) = 0.562335144618808350...
+    ln(2)  = 0.693147180559945309...
+    S(beta_B) = 1.207973687592232073...
+
+    h(1/4)-ln(2)+0.000044
+    = -0.130768035941136959...
+
+    S(beta_B)-[h(1/4)-ln(2)+0.000044]
+    = 1.338741723533369032...
+
+Safe displayed consequences:
+
+    C_min >= -0.130768035941137 nats,
+
+    M_2(beta_B) <= 1.338741723533370 nats.
+
+The exact expression is the authoritative bound; the decimal upper
+bound for M_2 is rounded upward.
+
+The previously recorded admissible candidate gives
+
+    M_2(beta_B) >= 1.3186502099826802 nats.
+
+Therefore a safe displayed interval is
+
+    1.3186502099826802
+    <= M_2(beta_B)
+    <= 1.338741723533370 nats.
+
+The referee also reports a random numerical sanity check over 60000
+admissible states, with no detected violation. This is supplementary
+numerical evidence only and is not part of the proof.
+
+======================================================================
+10. REFEREE VERDICT AND CORRECTION LOG
+======================================================================
+
+Independent referee verdict:
+
+    VALID
+
+Final classification:
+
+    ESTABLISHED WITH CORRECTIONS
+
+Correction:
+
+    211.372 -> 211.408.
+
+The original displayed inequality with 211.372 was not justified
+by the stated rounded coefficient bounds. The corrected coefficient
+211.408 follows directly and makes the proof transparent.
+
+The referee's report also checked:
+- the entropy-excess integral identity;
+- simultaneous use of the two strict-cut bounds;
+- the Ky-Fan projection estimate;
+- the block trace-norm estimate;
+- Mirsky perturbation estimates and zero padding;
+- Schmidt spectral correspondence;
+- subnormalized Bloch-vector estimates;
+- quantum Pinsker normalization;
+- degeneracies, rank-deficient cases, and boundary cases.
+
+======================================================================
+11. EXACT SCOPE AND NON-CLAIMS
+======================================================================
+
+ESTABLISHED:
+
+For the exact fixed marginal
+
+    beta_B=diag(1/2,1/4,3/20,1/10)
+
+and dimensions
+
+    dim(H_A)=2,
+    dim(H_B)=4,
+
+every admissible state satisfies
+
+    Delta_AB+Delta_A >= 0.000044 nats.
+
+Consequently,
+
+    C_min >= h(1/4)-ln(2)+0.000044,
+
+and
+
+    M_2(beta_B)
+    <= S(beta_B)-h(1/4)+ln(2)-0.000044.
+
+NOT ESTABLISHED:
+
+1. The exact value of C_min.
+2. Global optimality of the candidate construction.
+3. The equality C_min=h(1/4)-h(3/5).
+4. Optimality of epsilon=0.000044.
+5. The stronger conjectural gap
+   ln(2)-h(3/5)=0.020135513550688766...
+6. A rank-two characterization of every optimizer.
+7. Exclusion of a better rank-greater-than-two construction.
+8. Any extension of this theorem to other marginal spectra or
+   dimensions.
+
+The candidate remains an admissible construction giving a lower
+bound on M_2 and an upper bound on C_min. It is not a proved global
+optimizer.
+
+======================================================================
+12. ARCHITECTURAL BOUNDARY
+======================================================================
+
+This checkpoint records a mathematical result within RL-027 only.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+VOLUMES II-V: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+S3-C3: DISCONTINUED FROM ACTIVE RESEARCH; NOT REOPENED.
+RL-027: ACTIVE.
+RESEARCH CLASSIFICATION: POSITIVE EXPLICIT GLOBAL STABILITY GAP ESTABLISHED.
+
+No existing checkpoint is modified by this file.
+
+======================================================================
+13. END-OF-SESSION REPORT
+======================================================================
+
+WORK_COMPLETED:
+Read the primary RL-027 checkpoint and the S8.13.1 entropy-excess
+source. Inspected the additional S8.13 D=3 source and confirmed it
+is not used in this proof. Recorded the independent referee audit,
+corrected the arithmetic coefficient, and stated the complete
+scope of the theorem.
+
+RESULT:
+For every admissible state in the exact RL-027 domain,
+
+    Delta_AB+Delta_A >= 0.000044 nats.
+
+EVIDENCE:
+Analytical proof in Sections 4-7.
+Independent referee report.
+Source traceability in Section 3.
+Numerical values are supplementary and not substituted for proof.
+
+FILES:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-INDEPENDENT-REFEREE-AUDIT-2026-12-07-v0.1.txt
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+
+COMMIT:
+PENDING.
+
+READBACK:
+PENDING.
+
+LIMITATIONS:
+Global optimality of the candidate remains unproved.
+The exact value of M_2(beta_B) remains unresolved.
+The explicit epsilon is a proven positive lower bound, not claimed
+to be optimal.
+
+NEXT_STEP:
+Continue RL-027 by investigating whether the positive gap can be
+strengthened, while testing rank-greater-than-two states and possible
+countermodels. Do not assume the candidate is globally optimal.
+
+END OF CHECKPOINT
