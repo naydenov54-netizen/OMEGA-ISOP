@@ -1,0 +1,299 @@
+OMEGA-ISOP
+RL-027 / RANK-TWO SCHUR-FACTOR SPECTRAL BOUND
+
+DOCUMENT_ID: OI-RL-027-S8.13.8-RANK2-SCHUR-FACTOR-SPECTRAL-BOUND
+VERSION: 0.1
+DATE: 2026-12-07
+STATUS: ANALYTICAL RESEARCH RESULT
+EVIDENCE_CLASS: EXACT RANK-FACTORISATION AND SPECTRAL BOUND
+PARENT:
+- OI-RL-027-S8.13.6-RANK2-BLOCK-SCHUR-SPECTRAL-BOUND
+- OI-RL-027-S8.13.7-COUPLED-LEADING-SUPPORT-LEAKAGE-INEQUALITY
+BRANCH: main
+BASE HEAD: 101911b2a9dd2270922d635a4790a875d25709e0
+CHANGE_CLASS: RESEARCH CHECKPOINT ONLY
+
+======================================================================
+1. OBJECTIVE
+======================================================================
+
+The S8.13.6 Schur estimate used a generic eigenvalue perturbation
+bound for the block off-diagonal operator. The rank constraint
+rank(sigma_2)<=2 permits an exact factorisation that improves
+the coefficient of the correction from a gap-dependent term
+to the exact trace epsilon.
+
+Set
+
+P0=diag(1,1,0,0),
+Q0=I-P0,
+sigma_2=Tr_A(|u_2><u_2|),
+
+where |u_2> is a normalized eigenvector of rho_AB for lambda_2.
+Then rank(sigma_2)<=2.
+
+Write the block matrix
+
+sigma_2=[A C; C* D]
+
+relative to ran(P0) direct-sum ran(Q0), with
+
+epsilon=Tr(A),
+Tr(D)=1-epsilon.
+
+======================================================================
+2. BOTTOM-BLOCK DOMINATION
+======================================================================
+
+The two-eigenvector marginal inequality gives
+
+beta_B-lambda_1*sigma_1-lambda_2*sigma_2>=0.
+
+Compress by Q0 and discard the positive lambda_1 term:
+
+lambda_2*D<=Q0*beta_B*Q0
+           =diag(3/20,1/10).
+
+Therefore
+
+lambda_max(D)<=3/(20*lambda_2).                    (1)
+
+Also,
+
+lambda_min(D)
+ >=Tr(D)-lambda_max(D)
+ >=1-epsilon-3/(20*lambda_2).                      (2)
+
+Thus D is positive definite whenever
+
+1-epsilon>3/(20*lambda_2).                         (3)
+
+======================================================================
+3. EXACT SCHUR FACTORISATION
+======================================================================
+
+Assume (3). Since D is a positive definite 2x2 compression,
+rank(sigma_2)>=2. Together with rank(sigma_2)<=2, this gives
+
+rank(sigma_2)=2.
+
+The rank-two Schur complement identity is therefore exact:
+
+A=C*D^(-1)*C.
+
+Define the 4x2 matrix
+
+X=[ C*D^(-1/2) ]
+  [ D^(1/2)    ].
+
+Then
+
+sigma_2=X*X†,
+
+while
+
+X†*X=D+D^(-1/2)*C†*C*D^(-1/2).
+
+The nonzero eigenvalues of X*X† and X†*X coincide.
+Since sigma_2 has rank two,
+
+lambda_max(sigma_2)
+ =lambda_max(D+D^(-1/2)*C†*C*D^(-1/2)).
+
+The correction is positive semidefinite and its trace is
+
+Tr(D^(-1/2)*C†*C*D^(-1/2))
+ =Tr(C*D^(-1)*C†)
+ =Tr(A)
+ =epsilon.
+
+For a positive semidefinite correction R,
+
+lambda_max(D+R)<=lambda_max(D)+Tr(R).
+
+Consequently,
+
+lambda_max(sigma_2)
+ <=lambda_max(D)+epsilon
+ <=3/(20*lambda_2)+epsilon.                        (4)
+
+This is the exact rank-two improvement. It does not use a
+generic perturbation denominator.
+
+======================================================================
+4. INSERTION OF THE COUPLED LEAKAGE BOUND
+======================================================================
+
+The S8.13.7 result gives
+
+epsilon=Tr(P0*sigma_2)
+ <=(7/2)*g_1/lambda_2,
+
+where
+
+g_1=3/4-lambda_1.
+
+Substituting into (4),
+
+lambda_max(sigma_2)
+ <=(3/20+(7/2)*g_1)/lambda_2.                      (5)
+
+This estimate is valid whenever the positive-definiteness
+condition (3) is established.
+
+A sufficient condition follows from
+
+g_1<=T/c(1/2),
+g_2<=T/c(1/4),
+lambda_2=1/4+g_1-g_2
+        >=1/4-T/c(1/4),
+
+and
+
+epsilon<=(7/2)*g_1/lambda_2.
+
+It is sufficient that
+
+1 - [(7/2)*T/c(1/2)+3/20] /
+      [1/4-T/c(1/4)] > 0.
+
+Equivalently,
+
+1/10 > (5/2)*T/c(1/2)+T/c(1/4).
+
+Numerically, this holds for
+
+0<=T<0.004951807537958639.
+
+The decimal only describes the sufficient domain; the exact
+condition is the preceding rational-logarithmic inequality.
+
+At T=0, (5) gives
+
+lambda_max(sigma_2)<=3/5.
+
+Since sigma_2 has trace one and rank two, its nonzero spectrum
+is then exactly (3/5,2/5).
+
+======================================================================
+5. A-SIDE BLOCH-VECTOR CONSEQUENCE
+======================================================================
+
+Let
+
+tau_2=Tr_B(|u_2><u_2|),
+
+and let r_2 be its Bloch vector.
+
+The nonzero spectra of tau_2 and sigma_2 coincide. Hence, if
+the right side of (5) is at least 1/2,
+
+||r_2||
+ =2*lambda_max(sigma_2)-1
+ <=2*(3/20+(7/2)*g_1)/lambda_2-1.                  (6)
+
+If the right side is below zero, replace it by zero; if it
+exceeds one, only the trivial bound ||r_2||<=1 is asserted.
+
+This controls the length, not the direction, of r_2.
+
+======================================================================
+6. FIRST-ORDER JOINT ENVELOPE AND LIMITATION
+======================================================================
+
+Using
+
+lambda_1=3/4-g_1,
+lambda_2=1/4+g_1-g_2,
+
+the right side of (5) has the expansion
+
+lambda_max(sigma_2)
+ <=3/5 +(58/5)*g_1 +(12/5)*g_2
+    + terms of second and higher order,
+
+for small g_1,g_2.
+
+Thus
+
+||r_2||<=1/5 +(116/5)*g_1 +(24/5)*g_2
+          + higher-order terms.
+
+Combining this with the existing lower bound on ||r_1|| and
+the reverse-triangle estimate still does not establish
+
+S(rho_A)<=h(3/5)+T.
+
+The remaining first-order envelope is too weak. This is a
+limitation of the present chain of inequalities, not a
+counterexample to the target.
+
+The exact rank-two factorisation is nevertheless stronger
+than the generic S8.13.6 Schur perturbation estimate and
+should replace it whenever condition (3) is available.
+
+======================================================================
+7. CLASSIFICATION
+======================================================================
+
+ESTABLISHED:
+- Positive definiteness of D under condition (3);
+- exact rank-two Schur complement A=C*D^(-1)*C;
+- exact factorisation of sigma_2;
+- lambda_max(sigma_2)<=3/(20*lambda_2)+epsilon;
+- the coupled explicit bound (5).
+
+NOT ESTABLISHED:
+- the target entropy inequality for positive T;
+- relative orientation of r_1 and r_2;
+- global optimality;
+- exclusion of rank-three/rank-four extreme minimizers.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+VOLUMES II-V: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+S3-C3: DISCONTINUED; NOT REOPENED.
+RL-027: ACTIVE.
+
+======================================================================
+8. END-OF-SESSION REPORT
+======================================================================
+
+WORK_COMPLETED:
+Used rank(sigma_2)<=2 and a positive definite bottom block to
+replace the generic Schur perturbation estimate with an exact
+rank-two factorisation.
+
+MAIN RESULT:
+
+lambda_max(sigma_2)
+ <=3/(20*lambda_2)+epsilon
+ <=(3/20+(7/2)*g_1)/lambda_2.
+
+DOMAIN:
+1-epsilon>3/(20*lambda_2), with the explicit sufficient
+T-domain recorded in Section 4.
+
+NEXT STEP:
+Investigate whether the exact residual Gamma_B and the
+off-diagonal cancellation identity
+
+lambda_1*(sigma_1)_top,bottom
++lambda_2*(sigma_2)_top,bottom
++(Gamma_B)_top,bottom=0
+
+yield a sharper joint bound on epsilon or the second reduced
+spectrum. Do not infer orthogonality of reduced states from
+orthogonality of the global eigenvectors.
+
+FILE:
+OI-RL-027-S8.13.8-RANK2-SCHUR-FACTOR-SPECTRAL-BOUND-2026-12-07-v0.1.txt
+
+COMMIT:
+PENDING.
+
+READBACK:
+PENDING.
+
+END OF CHECKPOINT
