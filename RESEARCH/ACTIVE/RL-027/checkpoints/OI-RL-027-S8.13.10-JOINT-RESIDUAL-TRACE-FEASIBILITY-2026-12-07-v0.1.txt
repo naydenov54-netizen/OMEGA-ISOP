@@ -1,0 +1,456 @@
+OMEGA-ISOP
+RL-027 / JOINT RESIDUAL-TRACE FEASIBILITY REGION
+
+DOCUMENT_ID: OI-RL-027-S8.13.10-JOINT-RESIDUAL-TRACE-FEASIBILITY
+VERSION: 0.1
+DATE: 2026-12-07
+STATUS: ANALYTICAL RESEARCH RESULT
+EVIDENCE_CLASS: EXACT TRACE FEASIBILITY + CONDITIONAL COUPLED SCHUR ENVELOPE
+PARENT:
+- OI-RL-027-S8.13.7-COUPLED-LEADING-SUPPORT-LEAKAGE-INEQUALITY
+- OI-RL-027-S8.13.8-RANK2-SCHUR-FACTOR-SPECTRAL-BOUND
+- OI-RL-027-S8.13.9-OFF-DIAGONAL-CANCELLATION-BLOCK-BOUND
+- OI-RL-027-S8.13.1-ENTROPY-EXCESS-KY-FAN-DEFICIT-STABILITY
+BRANCH: main
+BASE HEAD: 4ed618946a31fa1ead5d41109d3f609234cc1f01
+CHANGE_CLASS: RESEARCH CHECKPOINT ONLY
+
+======================================================================
+1. OBJECTIVE
+======================================================================
+
+Derive the joint feasible interval for the residual top-block trace
+gamma_top and the product gamma_top*gamma_bottom, retaining the exact
+trace identity
+
+gamma_top=g_1+lambda_1*a-lambda_2*epsilon,
+gamma_bottom=g_2-gamma_top.
+
+The purpose is not to assign independent worst-case values to the two
+residual traces. The purpose is to retain their common dependence on
+a, epsilon, D(P), g_1, and g_2.
+
+======================================================================
+2. FIXED DEFINITIONS AND INPUTS
+======================================================================
+
+Use
+
+beta_B=diag(1/2,1/4,3/20,1/10),
+P0=diag(1,1,0,0),
+Q0=I-P0,
+
+g_1=3/4-lambda_1,
+g_2=1-lambda_1-lambda_2,
+
+a=Tr(Q0*sigma_1),
+epsilon=Tr(P0*sigma_2),
+
+gamma_top=Tr(P0*Gamma_B),
+gamma_bottom=Tr(Q0*Gamma_B),
+
+Gamma_B=beta_B-lambda_1*sigma_1-lambda_2*sigma_2>=0.
+
+The S8.13.7 exact trace identity is
+
+lambda_2*epsilon=g_1+lambda_1*a-gamma_top.
+
+Equivalently,
+
+gamma_top=g_1+lambda_1*a-lambda_2*epsilon.       (1)
+
+The residual trace identity is
+
+gamma_top+gamma_bottom=g_2.                       (2)
+
+The S8.13.7 coupled support estimate is
+
+lambda_1*a<=(5/2)*D(P),
+0<=D(P)<=g_1.                                     (3)
+
+Assume lambda_1>0 and lambda_2>0 whenever division is used.
+
+======================================================================
+3. EXACT JOINT FEASIBILITY INTERVAL
+======================================================================
+
+Positivity of Gamma_B gives
+
+0<=gamma_top<=g_2.                                (4)
+
+From (1) and a>=0,
+
+gamma_top>=g_1-lambda_2*epsilon.                   (5)
+
+From (1) and (3),
+
+gamma_top<=g_1+(5/2)*D(P)-lambda_2*epsilon.        (6)
+
+Define
+
+L=max(0,g_1-lambda_2*epsilon),
+
+U=min(g_2,g_1+(5/2)*D(P)-lambda_2*epsilon).
+
+Then every admissible decomposition satisfies
+
+L<=gamma_top<=U.                                  (7)
+
+If L>U, the proposed scalar data are infeasible.
+
+Using only D(P)<=g_1 gives the weaker but explicit interval
+
+max(0,g_1-lambda_2*epsilon)
+<=gamma_top
+<=min(g_2,(7/2)*g_1-lambda_2*epsilon).            (8)
+
+Equation (7) is preferable whenever D(P) is retained.
+
+This is a joint feasibility statement. It is not obtained by
+independently maximizing gamma_top and gamma_bottom.
+
+======================================================================
+4. OPTIMAL PRODUCT ENVELOPE ON THE FEASIBLE INTERVAL
+======================================================================
+
+For fixed g_2>=0, define f(x)=x*(g_2-x).
+
+The function is concave on [0,g_2], with its unique unconstrained
+maximum at x=g_2/2.
+
+Therefore, on the interval [L,U], the exact maximum is
+
+M(L,U;g_2)=
+
+L*(g_2-L), if g_2/2<L,
+
+U*(g_2-U), if g_2/2>U,
+
+g_2^2/4, if L<=g_2/2<=U.
+
+Consequently,
+
+gamma_top*gamma_bottom
+=gamma_top*(g_2-gamma_top)
+<=M(L,U;g_2).                                     (9)
+
+This is the sharp scalar product bound implied by (7) alone.
+
+It can be strictly smaller than g_2^2/4 when the feasible interval
+excludes its midpoint. It equals g_2^2/4 when the midpoint remains
+feasible.
+
+No claim is made that every point of the scalar interval is realized
+by a full admissible operator decomposition. Thus (9) is an optimal
+bound for the scalar relaxation, not a sufficiency theorem for
+operator realizability.
+
+======================================================================
+5. JOINT BOUND FOR THE LEADING OFF-DIAGONAL CONTRIBUTION
+======================================================================
+
+The trace identity also gives
+
+lambda_1*a=gamma_top-g_1+lambda_2*epsilon.
+
+Since gamma_top<=g_2,
+
+lambda_1*a<=g_2-g_1+lambda_2*epsilon.             (10)
+
+Combining (3) and (10), define
+
+A_max=min(
+  1,
+  (5/2)*D(P)/lambda_1,
+  (g_2-g_1+lambda_2*epsilon)/lambda_1
+).
+
+For feasible data A_max>=0 and 0<=a<=A_max.
+
+Set
+
+A_star=min(A_max,1/2).
+
+The function sqrt(a*(1-a)) is increasing on [0,1/2] and has its
+maximum 1/2 at a=1/2. Hence, for all 0<=a<=A_max,
+
+sqrt(a*(1-a))<=sqrt(A_star*(1-A_star)).            (11)
+
+The S8.13.9 off-diagonal cancellation estimate is
+
+||C_2||_F
+<=[lambda_1*sqrt(a*(1-a))
+   +sqrt(gamma_top*gamma_bottom)]/lambda_2.
+
+Using (9) and (11),
+
+||C_2||_F
+<=[lambda_1*sqrt(A_star*(1-A_star))
+   +sqrt(M(L,U;g_2))]/lambda_2.                    (12)
+
+This is a joint conditional off-diagonal bound. It retains D(P),
+epsilon, g_1, and g_2.
+
+Under the S8.13.8 Schur condition
+
+1-epsilon-3/(20*lambda_2)>0,
+
+the rank-two factorization gives
+
+epsilon
+<= [lambda_1*sqrt(A_star*(1-A_star))
+    +sqrt(M(L,U;g_2))]^2
+   /[lambda_2^2*(1-epsilon-3/(20*lambda_2))].      (13)
+
+All quantities in (13) are coupled. The inequality is implicit
+because L, U, and A_star depend on epsilon.
+
+======================================================================
+6. FIRST-ORDER AUDIT NEAR THE EQUALITY POINT
+======================================================================
+
+At the equality point,
+
+lambda_1=3/4,
+lambda_2=1/4,
+g_1=g_2=D(P)=epsilon=0.
+
+For small deficits, (3) gives
+
+a<=(5/2)*D(P)/lambda_1=O(g_1).
+
+Also gamma_top and gamma_bottom are both O(g_1+g_2) by (7) and (2).
+Thus
+
+sqrt(gamma_top*gamma_bottom)=O(g_1+g_2),
+
+whereas
+
+lambda_1*sqrt(a*(1-a))=O(sqrt(D(P))).
+
+After squaring, the leading term in the numerator of (13) is
+lambda_1^2*a. The residual-product contribution enters only at
+order O(D(P)^(3/2)) and O((g_1+g_2)^2), under a common small-deficit
+scaling.
+
+Using only D(P)<=g_1, the leading coefficient of the resulting
+epsilon envelope is
+
+lambda_1^2*(5/2)*g_1/lambda_2^2
+at the equality point, namely
+
+[(3/4)^2*(5/2)]/(1/4)^2 * g_1
+=30*g_1.                                           (14)
+
+By comparison, the already established S8.13.7 estimate is
+
+epsilon<=(7/2)*g_1/lambda_2,
+
+whose coefficient at lambda_2=1/4 is
+
+14*g_1.                                             (15)
+
+Therefore the joint residual-product refinement (13), when reduced
+using only the currently available leading leakage estimate (3),
+does not improve the first-order coefficient of the existing
+epsilon bound. It can improve higher-order or state-dependent
+bounds when D(P), epsilon, and the residual split are retained, but
+that improvement has not been established uniformly.
+
+This is a limitation of the current reduction, not a counterexample
+to the target entropy inequality.
+
+======================================================================
+7. ARITHMETIC CORRECTION TO S8.13.9
+======================================================================
+
+S8.13.9 equation (12) contains the coarse numerator
+
+[sqrt((5/2)*lambda_1*g_1)+g_2/2]^2.
+
+At the equality point lambda_1=3/4 and lambda_2=1/4, and when
+g_2 is of the same or smaller first-order scale than g_1, its
+first-order contribution after division by lambda_2^2 is
+
+[(5/2)*(3/4)]/(1/4)^2 * g_1
+=30*g_1,
+
+not 75*g_1.
+
+The cross term involving g_2 is of order O(g_1^(3/2)) when
+g_2=O(g_1), and g_2^2 is of order O(g_1^2). The denominator in
+S8.13.9 equation (12) tends to 1 after its lambda_2^2 factor is
+separated, so it does not change this first-order coefficient.
+
+The qualitative conclusion of S8.13.9 remains correct:
+30*g_1 is weaker than the established 14*g_1 coefficient.
+The displayed coefficient 75 is an arithmetic error and should
+not be reused.
+
+This checkpoint records the correction without modifying the
+previous file.
+
+======================================================================
+8. ENTROPY-EXCESS JOINT DEFICIT BUDGET
+======================================================================
+
+The exact S8.13.1 identity is
+
+T=SUM_(k=1)^7 g_k*A_k,
+
+with all terms nonnegative.
+
+At the two strict cuts,
+
+A_1>=c(1/2),
+A_2>=c(1/4),
+
+where
+
+c(z)=[(1+z)*ln(1+z)-z]/z.
+
+Therefore the two deficit contributions can be retained together:
+
+T>=c(1/2)*g_1+c(1/4)*g_2.                         (16)
+
+This is stronger than using only the two separate consequences
+g_1<=T/c(1/2) and g_2<=T/c(1/4).
+
+Equation (16) supplies a joint budget for g_1 and g_2. It may be
+inserted into (7)-(13) in future optimizations. No numerical
+optimization of the resulting full coupled envelope is claimed
+here.
+
+======================================================================
+9. COUNTERMODEL AND PREMISE AUDIT
+======================================================================
+
+The scalar trace constraints alone do not imply a strictly positive
+lower bound on gamma_top.
+
+Indeed, at the scalar level the choice
+
+gamma_top=0,
+gamma_bottom=g_2,
+g_1+lambda_1*a=lambda_2*epsilon
+
+satisfies (1)-(2) whenever the remaining scalar inequalities permit
+it. This shows that a positive lower bound cannot be deduced from
+the two trace identities and nonnegativity alone.
+
+This is a countermodel to that scalar implication only. It is not
+claimed to be a full admissible rho_AB or a counterexample to any
+operator-level statement.
+
+The off-diagonal cancellation identity
+
+lambda_1*C_1+lambda_2*C_2+C_G=0
+
+and the PSD constraints may impose further restrictions. Whether
+they exclude the scalar boundary gamma_top=0 for the full admissible
+operator class remains unresolved.
+
+Premise removal:
+- Removing Gamma_B>=0 removes 0<=gamma_top<=g_2.
+- Removing lambda_1*a<=(5/2)*D(P) removes the upper endpoint in (7).
+- Removing a>=0 removes the lower endpoint in (7).
+- Removing the exact trace identity removes the coupling entirely.
+
+No orthogonality of sigma_1 and sigma_2 is used or inferred.
+
+======================================================================
+10. CLASSIFICATION
+======================================================================
+
+ESTABLISHED:
+- The joint feasible interval (7).
+- The optimal scalar product envelope (9).
+- The joint off-diagonal estimate (12).
+- The conditional coupled Schur inequality (13).
+- The arithmetic correction 75 -> 30 in the first-order coefficient
+  of S8.13.9 equation (12).
+- The combined entropy-deficit budget (16).
+
+PROVED UNDER CONDITIONS:
+- The Schur consequence (13), under
+  1-epsilon-3/(20*lambda_2)>0.
+
+NOT ESTABLISHED:
+- A positive lower bound for gamma_top on the full operator class.
+- A uniform first-order improvement over epsilon<=(7/2)*g_1/lambda_2.
+- A sharper universal entropy bound from the new implicit envelope.
+- The target entropy inequality S(rho_A)<=h(3/5)+T.
+- Global optimality or exclusion of rank-three/rank-four extreme
+  minimizers.
+
+======================================================================
+11. ARCHITECTURAL BOUNDARY
+======================================================================
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+VOLUMES II-V: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+S3-C3: DISCONTINUED; NOT REOPENED.
+RL-027: ACTIVE.
+
+This is a research result only. No canonical definition,
+architecture, registry, or Frozen Core item is modified.
+
+======================================================================
+12. END-OF-SESSION REPORT
+======================================================================
+
+WORK_COMPLETED:
+Derived the joint scalar feasibility interval for the residual
+top trace, optimized the residual trace product on that interval,
+inserted the result into the off-diagonal and Schur estimates,
+combined the two strict-cut entropy budgets, and audited the
+first-order coefficient in S8.13.9.
+
+RESULT:
+The residual traces admit the joint interval (7), and their product
+obeys the sharp scalar envelope (9). The resulting conditional
+Schur bound is (13). The current estimates do not improve the
+first-order epsilon coefficient. The S8.13.9 coefficient 75 is
+corrected to 30.
+
+EVIDENCE:
+Analytical derivations in Sections 3-10.
+Primary dependencies: S8.13.1, S8.13.7, S8.13.8, S8.13.9.
+No numerical search is used as proof.
+
+FILES:
+Read:
+- OI-RL-027-S8.13.1-ENTROPY-EXCESS-KY-FAN-DEFICIT-STABILITY
+- OI-RL-027-S8.13.6-RANK2-BLOCK-SCHUR-SPECTRAL-BOUND
+- OI-RL-027-S8.13.7-COUPLED-LEADING-SUPPORT-LEAKAGE-INEQUALITY
+- OI-RL-027-S8.13.8-RANK2-SCHUR-FACTOR-SPECTRAL-BOUND
+- OI-RL-027-S8.13.9-OFF-DIAGONAL-CANCELLATION-BLOCK-BOUND
+- OI-RL-027-INDEPENDENT-REFEREE-AUDIT
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+
+COMMIT:
+PENDING.
+
+READBACK:
+PENDING.
+
+LIMITATIONS:
+The scalar interval is necessary, not sufficient, for full operator
+realizability. The positive lower bound for gamma_top remains open.
+The new implicit estimate has not been shown to improve the
+first-order leakage coefficient or close the target entropy bound.
+
+NEXT_STEP:
+Exploit the exact off-diagonal operator identity together with
+Gamma_B>=0 to determine whether the scalar boundary
+gamma_top=0 is operator-realizable or whether the off-diagonal
+constraints force a quantitative positive residual top trace.
+If no such positive lower bound follows, seek a sharper joint
+constraint involving C_1, C_2, C_G rather than separate Frobenius
+bounds.
+
+END OF CHECKPOINT
