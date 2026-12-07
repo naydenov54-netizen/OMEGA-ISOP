@@ -1,0 +1,211 @@
+OMEGA-ISOP
+RL-027 / STABILITY OF THE LEADING EIGENVECTOR'S B-SCHMIDT SUPPORT
+
+DOCUMENT_ID: OI-RL-027-S8.13.3-LEADING-SCHMIDT-SUPPORT-STABILITY
+VERSION: 0.1
+DATE: 2026-12-07
+STATUS: RESEARCH RESULTS ONLY
+EVIDENCE_CLASS: ANALYTICAL GEOMETRIC ESTIMATE
+PARENT:
+- OI-RL-027-M2-GLOBAL-LOWER-BOUND-2026-12-07-v0.1
+- OI-RL-027-S8.13.2-SPECIALIZED-RANK2-SPECTRAL-DEFICIT-BOUND-2026-12-07-v0.1
+BRANCH: main
+BASE HEAD: b9ed2510df8906ff86a3890bbd94328df271d587
+CHANGE_CLASS: RESEARCH CHECKPOINT ONLY
+
+======================================================================
+1. SETUP
+======================================================================
+
+Let rho_AB be admissible with B-marginal
+
+beta_B=diag(1/2,1/4,3/20,1/10).
+
+Let lambda=lambda_1 be the largest eigenvalue of rho_AB and let
+|u> be a normalized corresponding eigenvector.
+
+Define
+
+sigma_B=Tr_A(|u><u|).
+
+The Schmidt rank of |u> is at most two, so rank(sigma_B)<=2.
+
+The operator inequality from the global lower-bound proof is
+
+beta_B >= lambda*sigma_B.                    (1)
+
+Let P be any rank-two projection whose range contains supp(sigma_B).
+Such a projection exists, including when sigma_B has rank one.
+
+Let P0 be the spectral projection onto the first two eigenvectors of beta_B:
+
+P0=diag(1,1,0,0).
+
+======================================================================
+2. KY FAN DEFICIT CONTROLS THE SUPPORT SUBSPACE
+======================================================================
+
+Because P contains supp(sigma_B),
+
+Tr(P sigma_B)=1.
+
+Taking the trace of (1) against P gives
+
+Tr(P beta_B)>=lambda.
+
+Define the Ky Fan projection deficit
+
+D(P)=Tr(P0 beta_B)-Tr(P beta_B).
+
+Since Tr(P0 beta_B)=3/4,
+
+0<=D(P)<=3/4-lambda=g_1.                    (2)
+
+The nonnegativity follows from the Ky Fan variational principle.
+
+Write p_i=<i|P|i>. Since P is a rank-two projection,
+
+L= (1-p_1)+(1-p_2)=p_3+p_4.
+
+Then
+
+D(P)
+= (1/2)(1-p_1)+(1/4)(1-p_2)
+  -(3/20)p_3-(1/10)p_4.
+
+Using
+
+(1/2)(1-p_1)+(1/4)(1-p_2)
+>= (1/4)*L
+
+and
+
+(3/20)p_3+(1/10)p_4
+<= (3/20)*L,
+
+we obtain
+
+D(P)>=(1/10)*L.                              (3)
+
+Combining (2) and (3):
+
+L<=10*g_1.                                   (4)
+
+For equal-rank projections,
+
+||P-P0||_F^2=2*Tr(P0(I-P))=2L.
+
+Therefore
+
+||P-P0||_F^2<=20*g_1.                       (5)
+
+By the specialized entropy-deficit estimate,
+
+g_1<=T/c(1/2),
+
+where
+
+T=S(rho_AB)-h(1/4),
+c(1/2)=0.21639532432449315.
+
+Consequently,
+
+||P-P0||_F^2
+<= (20/c(1/2))*T
+<=92.42343873386666*T.                       (6)
+
+This holds for every rank-two projection P containing supp(sigma_B).
+
+======================================================================
+3. INTERPRETATION
+======================================================================
+
+The estimate proves a quantitative statement about the B-side Schmidt
+support of the leading eigenvector:
+
+as T tends to zero, every rank-two subspace containing the support
+of sigma_B converges to the top-two spectral subspace of beta_B.
+
+At T=0, equation (6) forces P=P0.
+
+This recovers the support-subspace part of the equality structure
+without assuming a unique eigenvector or a unique minimizer.
+
+======================================================================
+4. LIMITATIONS
+======================================================================
+
+The result controls the support subspace, not the eigenvalues or
+orientation of sigma_B inside that subspace.
+
+It does NOT yet establish:
+- a sharp trace-norm estimate for sigma_B-diag(2/3,1/3,0,0);
+- stability of the A-side reduction tau_A=Tr_B(|u><u|);
+- control of the A-side Bloch-vector orientation;
+- control of the residual state rho_AB-lambda|u><u|;
+- the target inequality S(rho_A)<=h(3/5)+T.
+
+The numerical coefficient is useful only in the sufficiently small-T
+regime. At the full automatic-entropy threshold
+T_0=0.020135513550688766, the right side of (6) exceeds one, so this
+estimate alone is not strong enough to close the target inequality.
+
+======================================================================
+5. CLASSIFICATION
+======================================================================
+
+ESTABLISHED:
+The B-side Schmidt support of a leading eigenvector is quantitatively
+close to the top-two eigenspace of beta_B, with the explicit
+Frobenius projection estimate (6).
+
+UNRESOLVED:
+Quantitative control of sigma_B within that support and the induced
+A-side reduced state.
+
+No global optimality claim is made.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+S3-C3: DISCONTINUED; NOT REOPENED.
+RL-027: ACTIVE.
+
+======================================================================
+6. END-OF-SESSION REPORT
+======================================================================
+
+WORK_COMPLETED:
+Derived a projection-deficit estimate from beta_B>=lambda*sigma_B.
+Used the spectral gap beta_2-beta_3=1/10 to control the distance
+between the leading eigenvector's B-Schmidt support and the top-two
+eigenspace of beta_B.
+Combined it with the specialized entropy-excess estimate.
+
+RESULT:
+||P-P0||_F^2<=20*T/c(1/2).
+
+EVIDENCE:
+Analytical derivation in Sections 2-3.
+
+FILES:
+OI-RL-027-S8.13.3-LEADING-SCHMIDT-SUPPORT-STABILITY-2026-12-07-v0.1.txt
+
+CHECKPOINT:
+CREATED.
+
+COMMIT:
+PENDING.
+
+READBACK:
+PENDING.
+
+LIMITATIONS:
+No A-side Bloch-vector bound or global optimality theorem follows yet.
+
+NEXT_STEP:
+Derive quantitative eigenvalue and trace-norm control of sigma_B
+inside its moving two-dimensional support, then exploit the residual
+operator and orthogonality to constrain rho_A.
+
+END OF CHECKPOINT
