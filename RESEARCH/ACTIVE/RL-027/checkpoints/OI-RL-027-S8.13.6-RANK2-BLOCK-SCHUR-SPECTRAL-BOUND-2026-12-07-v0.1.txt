@@ -1,0 +1,363 @@
+OMEGA-ISOP
+RL-027 / RANK-TWO BLOCK SCHUR SPECTRAL BOUND
+
+DOCUMENT_ID: OI-RL-027-S8.13.6-RANK2-BLOCK-SCHUR-SPECTRAL-BOUND
+VERSION: 0.1
+DATE: 2026-12-07
+STATUS: RESEARCH RESULT WITH EXPLICIT NON-CLOSURE VERDICT
+EVIDENCE_CLASS: ANALYTICAL BLOCK-OPERATOR ESTIMATE
+PARENT:
+- OI-RL-027-S8.13.2-SPECIALIZED-RANK2-SPECTRAL-DEFICIT-BOUND
+- OI-RL-027-S8.13.3-LEADING-SCHMIDT-SUPPORT-STABILITY
+- OI-RL-027-S8.13.5-LINEAR-REDUCED-SPECTRAL-STABILITY
+BRANCH: main
+BASE HEAD: e28b7142e6ae8150e6b72a7eda7d1573eed14e20
+CHANGE_CLASS: RESEARCH CHECKPOINT ONLY
+
+======================================================================
+1. OBJECTIVE
+======================================================================
+
+Let
+
+beta_B=diag(1/2,1/4,3/20,1/10),
+
+rho_AB be admissible, and let lambda_1>=lambda_2>=... be its
+eigenvalues. Let |u_2> be a normalized eigenvector for lambda_2
+and
+
+sigma_2=Tr_A(|u_2><u_2|).
+
+Since dim(H_A)=2,
+
+rank(sigma_2)<=2.
+
+Set
+
+P0=diag(1,1,0,0),
+Q0=I-P0,
+epsilon=Tr(P0*sigma_2).
+
+The purpose is to control the largest eigenvalue of sigma_2 from
+its small top-block mass and the compressed marginal inequality.
+
+======================================================================
+2. BLOCK DECOMPOSITION AND POSITIVITY
+======================================================================
+
+Relative to H_B=ran(P0) direct-sum ran(Q0), write
+
+sigma_2 = [ A  C ]
+         [ C* D ].
+
+Here A=P0*sigma_2*P0, D=Q0*sigma_2*Q0, and
+
+Tr(A)=epsilon,
+Tr(D)=1-epsilon.
+
+The two-eigenvector marginal inequality is
+
+beta_B-lambda_1*sigma_1-lambda_2*sigma_2>=0.
+
+Compressing by Q0 and dropping the positive term
+lambda_1*Q0*sigma_1*Q0 gives
+
+lambda_2*D <= Q0*beta_B*Q0
+            = diag(3/20,1/10).
+
+Thus
+
+||D||_op<=d, where d=(3/20)/lambda_2.             (1)
+
+Since sigma_2 is positive, its block factorization implies
+
+C=A^(1/2)*K*D^(1/2)
+
+for a contraction K on the appropriate supports. Therefore
+
+||C||_op^2<=||A||_op*||D||_op
+           <=epsilon*d.                           (2)
+
+Also
+
+||A||_op<=Tr(A)=epsilon.                           (3)
+
+======================================================================
+3. SCHUR-COMPLEMENT EIGENVALUE ESTIMATE
+======================================================================
+
+Let s=lambda_max(sigma_2).
+
+By compression monotonicity,
+
+s>=lambda_max(D)>=Tr(D)/2=(1-epsilon)/2.          (4)
+
+Assume epsilon<1/3. Then
+
+(1-epsilon)/2 > epsilon,
+
+so s>||A||_op and the Schur complement at s is valid.
+
+The eigenvalue equation for the largest eigenvalue gives
+
+s <= lambda_max(D)
+   + ||C||_op^2/(s-||A||_op).
+
+Using (1)-(4),
+
+s <= d + epsilon*d/((1-epsilon)/2-epsilon).
+
+Hence
+
+lambda_max(sigma_2)
+ <= d + epsilon*d/((1-3*epsilon)/2)
+
+ = d*(1+2*epsilon/(1-3*epsilon)).                  (5)
+
+This is a linear-in-epsilon perturbation above d for epsilon
+near zero. It improves the generic square-root block estimate.
+
+The proof uses rank only through the fact that D acts on a
+two-dimensional space, so lambda_max(D)>=Tr(D)/2. Positivity
+supplies the off-diagonal factorization.
+
+======================================================================
+4. LINEAR BOUND FOR epsilon FROM THE LEADING SUPPORT
+======================================================================
+
+Let P be a rank-two projection containing supp(sigma_1), and let
+
+g_1=3/4-lambda_1.
+
+The leading-support estimate gives
+
+Tr(Q0*P)<=10*g_1.
+
+Because sigma_1 is supported on ran(P),
+
+Tr(Q0*sigma_1)<=||Q0*P||_op^2
+               <=||Q0*P||_F^2
+               =Tr(Q0*P)
+               <=10*g_1.
+
+Consequently,
+
+Tr(P0*sigma_1)>=1-10*g_1.
+
+Compress the two-eigenvector marginal inequality by P0 and take
+the trace. The remaining positive operator contributes a
+nonnegative trace, so
+
+lambda_2*epsilon
+ <=Tr(P0*beta_B)-lambda_1*Tr(P0*sigma_1).
+
+Since Tr(P0*beta_B)=3/4 and lambda_1=3/4-g_1,
+
+lambda_2*epsilon
+ <=3/4-(3/4-g_1)*(1-10*g_1)
+ =8.5*g_1-10*g_1^2.
+
+Therefore, whenever lambda_2>0,
+
+epsilon <=(8.5*g_1-10*g_1^2)/lambda_2.            (6)
+
+The right side is nonnegative on the admissible range where
+the preceding inequalities apply. It may be replaced by 1
+if it exceeds 1.
+
+Combining (5) and (6) gives an explicit upper bound on the
+largest eigenvalue of sigma_2.
+
+======================================================================
+5. ENTROPY-EXCESS VERSION
+======================================================================
+
+The established spectral-deficit estimates give
+
+g_1<=T/c(1/2),
+
+lambda_2>=1/4-T/c(1/4),
+
+where
+
+T=S(rho_AB)-h(1/4),
+
+c(z)=((1+z)*ln(1+z)-z)/z.
+
+Define, on the domain where the denominator is positive,
+
+G(T)=T/c(1/2),
+L(T)=1/4-T/c(1/4),
+
+E(T)=(8.5*G(T)-10*G(T)^2)/L(T).
+
+For sufficiently small T, with
+
+L(T)>0 and E(T)<1/3,
+
+we obtain
+
+epsilon<=E(T),
+
+d<=3/(20*L(T)),
+
+and hence
+
+lambda_max(sigma_2)
+ <=[3/(20*L(T))]*
+   [1+2*E(T)/(1-3*E(T))].                          (7)
+
+This is a rigorous local-in-T spectral estimate. The restriction
+E(T)<1/3 is essential for the Schur-complement denominator.
+
+At T=0, E(0)=0, L(0)=1/4, and (7) gives
+
+lambda_max(sigma_2)<=3/5.
+
+Since sigma_2 has trace one and rank at most two, the equality
+case forces its nonzero spectrum to be (3/5,2/5).
+
+======================================================================
+6. A-SIDE BLOCH-VECTOR CONSEQUENCE
+======================================================================
+
+Let
+
+tau_2=Tr_B(|u_2><u_2|),
+
+and let r_2 be its Bloch vector.
+
+The nonzero spectra of tau_2 and sigma_2 coincide. Therefore
+
+||r_2||=2*lambda_max(sigma_2)-1
+
+whenever lambda_max(sigma_2)>=1/2.
+
+If the right side of (7) is below one and above one-half, it
+provides the corresponding explicit upper bound on ||r_2||.
+Otherwise only the trivial bound ||r_2||<=1 is asserted.
+
+This does not by itself control the direction of r_2 relative
+to r_1.
+
+======================================================================
+7. NON-CLOSURE AUDIT
+======================================================================
+
+The estimates can be inserted into the reverse-triangle bound
+
+||r_A|| >= lambda_1*||r_1||
+           -lambda_2*||r_2||
+           -g_2,
+
+where r_A is the Bloch vector of rho_A and
+g_2=1-lambda_1-lambda_2 is the residual spectral weight.
+
+However, using only the currently established worst-case
+bounds for g_1, g_2, epsilon, lambda_1, lambda_2, and r_1,
+the resulting lower bound is not strong enough to imply
+
+S(rho_A)<=h(3/5)+T
+
+even in an infinitesimal neighborhood of T=0.
+
+A first-order audit of the explicit envelope obtained by
+substituting
+
+g_1=T/c(1/2),
+g_2=T/c(1/4),
+lambda_2>=1/4-T/c(1/4),
+epsilon<=(8.5*g_1-10*g_1^2)/lambda_2
+
+gives a reverse-triangle lower-bound slope of approximately
+
+-128.0714
+
+at T=0, whereas the required Bloch-radius threshold
+r_req(T), defined by
+
+h((1+r_req(T))/2)=h(3/5)+T,
+
+has derivative
+
+r_req'(0)=1/[0.5*ln(0.4/0.6)]
+         =-4.9326069...
+
+Thus this chain of estimates is quantitatively too weak. This
+is a failure of the current bound chain, not a counterexample
+to the target inequality.
+
+The numerical derivative audit only diagnoses the explicit
+analytic envelope. It is not used as proof of the underlying
+operator inequalities.
+
+======================================================================
+8. CLASSIFICATION
+======================================================================
+
+ESTABLISHED:
+- A rank-two block Schur estimate for lambda_max(sigma_2);
+- a direct O(g_1) bound on the top-block mass epsilon;
+- equality-case recovery lambda_max(sigma_2)<=3/5 at T=0.
+
+NOT ESTABLISHED:
+- a sufficiently sharp positive-T bound on ||r_2||;
+- a useful relative-orientation constraint between r_1 and r_2;
+- the target inequality S(rho_A)<=h(3/5)+T;
+- global optimality or exclusion of rank-three/rank-four minimizers.
+
+RESEARCH VERDICT:
+The rank-two block Schur route is analytically valid but, with
+the present leading-support constant and deficit bounds, does
+not close RL-027. Do not iterate the same envelope as though
+it were approaching a proof. A sharper joint constraint is
+required, likely retaining the exact coupling between g_1,
+g_2, the support projection deficit D(P), and the block
+entries of the marginal residual.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+VOLUMES II-V: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+S3-C3: DISCONTINUED; NOT REOPENED.
+RL-027: ACTIVE.
+
+======================================================================
+9. END-OF-SESSION REPORT
+======================================================================
+
+WORK_COMPLETED:
+Derived a rank-two block Schur-complement estimate for the
+largest eigenvalue of sigma_2, together with a direct
+top-block mass estimate from the leading Schmidt support.
+
+MAIN ESTIMATE:
+lambda_max(sigma_2)
+ <=d*(1+2*epsilon/(1-3*epsilon)),
+d=3/(20*lambda_2),
+epsilon<=(8.5*g_1-10*g_1^2)/lambda_2,
+valid when epsilon<1/3.
+
+LIMITATION:
+The explicit reverse-triangle envelope has insufficient
+first-order strength to prove the target entropy inequality.
+
+NEXT RESEARCH DIRECTION:
+Do not merely sharpen constants in the same independent-bound
+chain. Preserve the joint variables D(P), Tr(Q0*sigma_1),
+the positive marginal residual, and the block off-diagonal
+operator C. Seek a coupled inequality that captures the
+trade-off between leading-vector leakage and second-vector
+spectral imbalance. Any proposed coupling must be proved
+from the actual operator constraints.
+
+FILE:
+OI-RL-027-S8.13.6-RANK2-BLOCK-SCHUR-SPECTRAL-BOUND-2026-12-07-v0.1.txt
+
+COMMIT:
+PENDING.
+
+READBACK:
+PENDING.
+
+END OF CHECKPOINT
