@@ -1,0 +1,289 @@
+OMEGA-ISOP
+RL-027 / SECOND EIGENVECTOR B-SUPPORT LEAKAGE BOUND
+
+DOCUMENT_ID: OI-RL-027-S8.13.4-SECOND-EIGENVECTOR-B-SUPPORT-LEAKAGE-BOUND
+VERSION: 0.1
+DATE: 2026-12-07
+STATUS: RESEARCH RESULTS ONLY
+EVIDENCE_CLASS: ANALYTICAL OPERATOR INEQUALITY
+PARENT:
+- OI-RL-027-M2-GLOBAL-LOWER-BOUND-2026-12-07-v0.1
+- OI-RL-027-S8.13.2-SPECIALIZED-RANK2-SPECTRAL-DEFICIT-BOUND-2026-12-07-v0.1
+- OI-RL-027-S8.13.3-LEADING-SCHMIDT-SUPPORT-STABILITY-2026-12-07-v0.1
+BRANCH: main
+BASE HEAD: dd85b9dbd877569841bfc4fe84f48cc7977975e7
+CHANGE_CLASS: RESEARCH CHECKPOINT ONLY
+
+======================================================================
+1. SETUP
+======================================================================
+
+Let rho_AB be admissible, with
+
+beta_B=diag(1/2,1/4,3/20,1/10).
+
+Write its eigenvalues in nonincreasing order as
+
+lambda_1>=lambda_2>=...>=0.
+
+Choose orthonormal eigenvectors |u_1>, |u_2> for lambda_1, lambda_2.
+If eigenvalues are degenerate, choose any orthonormal pair in the
+corresponding eigenspaces.
+
+Define
+
+sigma_1=Tr_A(|u_1><u_1|),
+sigma_2=Tr_A(|u_2><u_2|).
+
+Both are density operators on B and have rank at most two.
+
+Let P be any rank-two projection whose range contains supp(sigma_1).
+Let
+
+P0=diag(1,1,0,0).
+
+Use the established deficits
+
+g_1=3/4-lambda_1,
+g_2=1-lambda_1-lambda_2,
+
+and
+
+T=S(rho_AB)-h(1/4).
+
+The previous checkpoints establish
+
+g_1<=T/c(1/2),
+g_2<=T/c(1/4),
+
+where
+
+c(z)=((1+z)*ln(1+z)-z)/z.
+
+======================================================================
+2. TWO-EIGENVECTOR PARTIAL-TRACE DOMINATION
+======================================================================
+
+Since |u_1>, |u_2> are orthonormal eigenvectors of rho_AB,
+
+rho_AB-lambda_1|u_1><u_1|-lambda_2|u_2><u_2| >=0.
+
+Taking the partial trace over A gives
+
+beta_B-lambda_1*sigma_1-lambda_2*sigma_2 >=0.       (1)
+
+Because supp(sigma_1) is contained in ran(P),
+
+P*sigma_1*P=sigma_1.
+
+Compressing (1) by P gives
+
+P*beta_B*P-lambda_1*sigma_1
+    >= lambda_2*P*sigma_2*P >=0.
+
+Define the positive operator on ran(P)
+
+Q_1=P*beta_B*P-lambda_1*sigma_1.
+
+Then
+
+lambda_2*P*sigma_2*P <= Q_1.                         (2)
+
+This is the key two-eigenvector inequality.
+
+======================================================================
+3. TRACE OF THE SLACK OPERATOR
+======================================================================
+
+Let
+
+D(P)=Tr(P0*beta_B)-Tr(P*beta_B).
+
+Since Tr(P0*beta_B)=3/4 and the Ky Fan variational principle gives
+D(P)>=0,
+
+Tr(Q_1)
+ =Tr(P*beta_B)-lambda_1
+ =3/4-D(P)-lambda_1
+ =g_1-D(P).
+
+Therefore
+
+0<=Tr(Q_1)<=g_1.                                    (3)
+
+Taking the trace in (2) and using (3) yields
+
+lambda_2*Tr(P*sigma_2)<=g_1.                        (4)
+
+Thus the B-reduction of the second eigenvector has at most
+g_1/lambda_2 probability mass inside any rank-two support subspace
+P containing supp(sigma_1), whenever lambda_2>0.
+
+This conclusion does not assume that the reduced states sigma_1
+and sigma_2 have orthogonal supports.
+
+======================================================================
+4. EXPLICIT ENTROPY-EXCESS FORM
+======================================================================
+
+From the definitions,
+
+lambda_2=1/4+g_1-g_2.
+
+Hence
+
+lambda_2>=1/4-g_2
+        >=1/4-T/c(1/4).
+
+For
+
+0<=T<(1/4)*c(1/4),
+
+the denominator below is positive, and (4) gives
+
+Tr(P*sigma_2)
+ <= [T/c(1/2)]/[1/4-T/c(1/4)].                       (5)
+
+Numerically,
+
+c(1/2)=0.21639532432449315,
+c(1/4)=0.11571775657104877,
+
+so the explicit domain for (5) is
+
+0<=T<0.02892943914276219.
+
+The bound is to be replaced by the trivial upper bound 1 whenever
+its displayed right-hand side exceeds 1.
+
+======================================================================
+5. TRANSFER TO THE FIXED TOP-TWO B SUBSPACE
+======================================================================
+
+The S8.13.3 support estimate gives
+
+||P-P0||_F^2<=20*g_1.
+
+For any density operator sigma_2,
+
+|Tr((P0-P)*sigma_2)|
+ <=||P0-P||_op
+ <=||P0-P||_F.
+
+Combining this with (4) gives
+
+Tr(P0*sigma_2)
+ <=g_1/lambda_2+sqrt(20*g_1).
+
+Consequently, for 0<=T<(1/4)*c(1/4),
+
+Tr(P0*sigma_2)
+ <= [T/c(1/2)]/[1/4-T/c(1/4)]
+   +sqrt(20*T/c(1/2)).                               (6)
+
+The left side is precisely the probability mass of sigma_2 in the
+top-two eigenspace of beta_B. Thus (6) quantitatively constrains
+the second eigenvector's B-reduction relative to the fixed spectral
+decomposition of beta_B.
+
+At T=0, the right side is zero, so
+
+Tr(P0*sigma_2)=0.
+
+This recovers the exact bottom-two support of sigma_2 in the
+zero-excess equality case.
+
+======================================================================
+6. NUMERICAL SCOPE AND LIMITATIONS
+======================================================================
+
+The automatic-entropy threshold associated with the candidate is
+
+T_0=ln(2)-h(3/5)=0.020135513550688766.
+
+It lies inside the positivity domain of the denominator in (5).
+However, the explicit right side of (6) is not guaranteed to be
+less than one throughout [0,T_0]. The estimate is informative
+primarily in the sufficiently small-T regime.
+
+The result controls a support probability, not the full trace norm
+distance of sigma_2 from diag(0,0,3/5,2/5).
+
+It does NOT yet control:
+- the eigenvalue imbalance of sigma_1 or sigma_2;
+- the A-side reductions tau_i=Tr_B(|u_i><u_i|);
+- the relative orientation of their Bloch vectors;
+- the A-marginal contribution of the residual positive operator;
+- the target inequality S(rho_A)<=h(3/5)+T.
+
+In particular, orthogonality of |u_1> and |u_2> has not been used
+to infer orthogonality of sigma_1 and sigma_2; no such inference is
+valid in general.
+
+======================================================================
+7. CLASSIFICATION
+======================================================================
+
+ESTABLISHED:
+- beta_B-lambda_1*sigma_1-lambda_2*sigma_2 >=0;
+- the positive slack Q_1 has trace g_1-D(P)<=g_1;
+- lambda_2*Tr(P*sigma_2)<=g_1;
+- the explicit fixed-subspace leakage estimate (6).
+
+UNRESOLVED:
+- quantitative eigenvalue control inside the two B-support blocks;
+- A-side Bloch-vector control;
+- the global conditional-entropy inequality matching the candidate;
+- global optimality and exclusion of rank-three/rank-four minimizers.
+
+This is an analytical intermediate result, not a closure theorem.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+VOLUMES II-V: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+S3-C3: DISCONTINUED; NOT REOPENED.
+RL-027: ACTIVE.
+
+======================================================================
+8. END-OF-SESSION REPORT
+======================================================================
+
+WORK_COMPLETED:
+Used the positive residual after removing the first two spectral
+eigenprojectors. Compressed its B-marginal inequality to the leading
+eigenvector's Schmidt-support plane. The trace of the resulting
+positive slack is bounded by the first Ky Fan deficit.
+
+RESULT:
+For every rank-two P containing supp(sigma_1),
+
+lambda_2*Tr(P*sigma_2)<=g_1.
+
+Together with the previous support-plane estimate, this gives (6).
+
+EVIDENCE:
+Exact operator-order and trace inequalities. No numerical
+optimization is used.
+
+FILE:
+OI-RL-027-S8.13.4-SECOND-EIGENVECTOR-B-SUPPORT-LEAKAGE-BOUND-2026-12-07-v0.1.txt
+
+CHECKPOINT:
+CREATED.
+
+COMMIT:
+PENDING.
+
+READBACK:
+PENDING.
+
+NEXT_STEP:
+Exploit the two-sided decomposition
+beta_B=lambda_1*sigma_1+lambda_2*sigma_2+gamma_B,
+gamma_B>=0, Tr(gamma_B)=g_2,
+to obtain eigenvalue control within the top and bottom two-dimensional
+blocks, then translate that control to the lengths of the two A-side
+Bloch vectors. Do not assume their orthogonality.
+
+END OF CHECKPOINT
