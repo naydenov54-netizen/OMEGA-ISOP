@@ -1,0 +1,288 @@
+OMEGA-ISOP
+RL-027 / NUMERICAL OPTIMIZATION AUDIT FOR KRAUS RANKS 3 AND 4
+
+DOCUMENT_ID: OI-RL-027-RANK3-RANK4-NUMERICAL-OPTIMIZATION-AUDIT-2026-12-07
+VERSION: 0.1
+DATE: 2026-12-07
+WORKSTREAM: RL-027
+STATUS: COMPUTATIONALLY TESTED
+EVIDENCE_CLASS: NUMERICAL EXPLORATION; NOT A MATHEMATICAL PROOF
+BRANCH: main
+CHANGE_CLASS: RESEARCH CHECKPOINT ONLY
+
+======================================================================
+1. PURPOSE
+======================================================================
+
+The preceding exact checkpoint proves that rank-three and rank-four
+extreme feasible states exist for
+
+    beta_B=diag(1/2,1/4,3/20,1/10).
+
+The present task is to investigate whether these ranks produce a
+conditional entropy below the known rank-two candidate
+
+    C_candidate=-0.11067652239044823 nats.
+
+This checkpoint records:
+- objective values of the two explicit exact extreme constructions;
+- local numerical optimization in real and complex Kraus
+  parameterizations;
+- the limitations of that search.
+
+No global optimality theorem is claimed.
+
+======================================================================
+2. PARAMETERIZATION
+======================================================================
+
+For r Kraus matrices A_i in C^(2x4), define
+
+    S=sum_i A_i^dagger A_i.
+
+For positive definite S, put
+
+    K_i=A_i S^(-1/2).
+
+Then
+
+    sum_i K_i^dagger K_i=I_4.
+
+With vectorization |K_i> in C^2 tensor C^4, define
+
+    J=sum_i |K_i><K_i|,
+
+and
+
+    rho=(I_2 tensor beta_B^(1/2)) J
+        (I_2 tensor beta_B^(1/2)).
+
+This gives exactly
+
+    rho>=0,
+    Tr_A(rho)=beta_B.
+
+The state rank is at most r. It is exactly r only if the Kraus
+vectors |K_i> are linearly independent.
+
+The real search used A_i in R^(2x4).
+The complex search used A_i in C^(2x4), represented by independent
+real and imaginary coordinates.
+
+The objective evaluated was
+
+    f(rho)=S(rho)-S(rho_A).
+
+Eigenvalues were computed from Hermitian eigensolvers. Entropy was
+evaluated as -sum_j x_j ln(x_j), with numerical zero clipping.
+
+======================================================================
+3. EXACT EXPLICIT EXTREME CONSTRUCTIONS
+======================================================================
+
+The exact integer A_i matrices and exact extremality certificates
+are recorded in:
+
+OI-RL-027-RANK3-RANK4-EXTREME-FEASIBLE-STATES-2026-12-07-v0.1.txt
+
+For the rank-three construction, numerical evaluation gives
+
+    f(rho_3)=0.19431397279173535 nats.
+
+Checks:
+    Tr(rho_3)=1 to floating-point precision;
+    ||Tr_A(rho_3)-beta_B||_F = 6.36e-16;
+    positive support eigenvalues approximately
+       0.049284? ,
+       0.333965? ,
+       0.616745? .
+
+For the rank-four construction,
+
+    f(rho_4)=0.5559336283422036 nats.
+
+Checks:
+    Tr(rho_4)=1 to floating-point precision;
+    ||Tr_A(rho_4)-beta_B||_F = 1.25e-15;
+    four positive support eigenvalues approximately
+       0.104373? ,
+       0.142373? ,
+       0.322598? ,
+       0.431026? .
+
+Both objective values are strictly above the rank-two candidate.
+These two explicit extreme points therefore do not improve the
+candidate.
+
+The rounded eigenvalue displays above are diagnostic only. The exact
+matrices and determinant certificates in the cited construction file
+are authoritative for feasibility and extremality.
+
+======================================================================
+4. LOCAL OPTIMIZATION EXPERIMENT
+======================================================================
+
+The parameterization in Section 2 was optimized using L-BFGS-B with
+automatic differentiation of the entropy objective.
+
+Fixed reproducibility settings for the recorded seeded batch:
+- NumPy random generator seed: 20261207;
+- 8 random initializations per rank and field;
+- real parameterization: 24 real variables for r=3, 32 for r=4;
+- complex parameterization: 48 real variables for r=3, 64 for r=4;
+- maximum iterations: 600 real, 800 complex;
+- ftol=1e-12;
+- gtol=1e-8.
+
+Best objective values in the seeded batch:
+
+REAL:
+    r=3: -0.11067652239033854
+    r=4: -0.11067652238970027
+
+COMPLEX:
+    r=3: -0.11067652238708436
+    r=4: -0.11067652239017778
+
+All recorded seeded runs reported optimizer success.
+
+Additional unseeded exploratory restarts (12 real and 20 complex
+starts per rank) gave the same numerical pattern: convergence to
+values around the rank-two candidate, with no value below it at the
+reported precision.
+
+The deviations of these minima from the recorded candidate are at
+the level of optimizer tolerance and floating-point error.
+
+======================================================================
+5. CRITICAL INTERPRETATION
+======================================================================
+
+The optimization above is over Kraus parameterizations with r
+available Kraus matrices. It covers states of rank AT MOST r.
+
+It does NOT impose:
+- exact state rank r;
+- linear independence of all Kraus vectors throughout optimization;
+- the extremality kernel criterion throughout optimization;
+- a lower bound on the smallest nonzero eigenvalue;
+- a certified global search over the parameter space.
+
+The optimizer can approach a rank-two boundary point while using
+three or four Kraus slots. This is consistent with the observed
+convergence to the rank-two candidate.
+
+Therefore the experiment does NOT establish that rank-three or
+rank-four extreme states cannot beat the candidate.
+
+The exact rank-three and rank-four examples in Section 3 are
+extreme, but their objective values are substantially worse than
+the candidate. They are only two points in their respective
+nonconvex feasible classes.
+
+No conclusion about global optimality follows from local
+optimization or from failure to find a counterexample.
+
+======================================================================
+6. CLASSIFICATION
+======================================================================
+
+EXACT:
+- Rank-three and rank-four extreme feasible constructions exist.
+- The two displayed constructions have objective values above the
+  rank-two candidate.
+
+COMPUTATIONALLY TESTED:
+- Seeded real and complex local searches repeatedly converged to
+  the rank-two candidate value.
+- No better value was found in the recorded runs.
+
+UNRESOLVED:
+- Whether a rank-three extreme state can beat the candidate.
+- Whether a rank-four extreme state can beat the candidate.
+- Whether every global minimizer can be chosen rank two.
+- The exact value of C_min.
+- A global analytical exclusion of rank-three and rank-four
+  minimizers.
+
+======================================================================
+7. NEXT MATHEMATICAL STEP
+======================================================================
+
+Do not repeat unconstrained local searches as a substitute for proof.
+
+The next useful direction is to enforce and exploit the exact
+extremality condition:
+
+    K -> [K_i^dagger K_j]_(i,j)
+
+must be linearly independent.
+
+Investigate whether the fixed marginal and extremality imply
+additional analytic inequalities for rank three and rank four.
+
+In parallel, construct a constrained numerical search that:
+- maintains exact rank r;
+- monitors the smallest nonzero eigenvalue;
+- monitors the smallest singular value of the extremality map;
+- reports residuals for Tr_A(rho)=beta_B;
+- distinguishes a genuine rank-r extreme point from a
+  near-rank-deficient boundary approximation.
+
+Any numerical candidate that beats the known rank-two value must
+then be independently certified before being treated as a
+counterexample to rank-two optimality.
+
+======================================================================
+8. ARCHITECTURAL BOUNDARY
+======================================================================
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+VOLUMES II-V: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+S3-C3: DISCONTINUED; NOT REOPENED.
+RL-027: ACTIVE.
+
+This is a research checkpoint only.
+
+======================================================================
+9. END-OF-SESSION REPORT
+======================================================================
+
+WORK_COMPLETED:
+Evaluated two exact extreme constructions and ran seeded real and
+complex local optimization experiments for Kraus ranks three and
+four.
+
+RESULT:
+No numerical value below the rank-two candidate was found.
+The optimization frequently converged to the rank-two boundary.
+No rank-three/rank-four exclusion theorem is established.
+
+EVIDENCE:
+Exact constructions checkpoint.
+Numerical objective evaluations and seeded optimization results
+in Sections 3-4.
+
+FILES:
+OI-RL-027-RANK3-RANK4-NUMERICAL-OPTIMIZATION-AUDIT-2026-12-07-v0.1.txt
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+
+COMMIT:
+PENDING.
+
+READBACK:
+PENDING.
+
+LIMITATIONS:
+Local optimization is not a global proof. The search did not enforce
+exact rank-r extremality throughout the optimization.
+
+NEXT_STEP:
+Derive rank-specific analytic constraints from the extremality
+kernel condition, then use them to bound conditional entropy.
+
+END OF CHECKPOINT
