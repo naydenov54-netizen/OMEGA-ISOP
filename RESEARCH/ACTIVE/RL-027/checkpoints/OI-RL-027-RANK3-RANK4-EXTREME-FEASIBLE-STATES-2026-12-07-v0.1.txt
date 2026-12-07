@@ -1,0 +1,333 @@
+OMEGA-ISOP
+RL-027 / EXPLICIT RANK-THREE AND RANK-FOUR EXTREME FEASIBLE STATES
+
+DOCUMENT_ID: OI-RL-027-RANK3-RANK4-EXTREME-FEASIBLE-STATES-2026-12-07
+VERSION: 0.1
+DATE: 2026-12-07
+WORKSTREAM: RL-027
+STATUS: RESEARCH RESULTS ONLY
+CLASSIFICATION: ESTABLISHED
+EVIDENCE_CLASS: EXACT ALGEBRAIC CONSTRUCTION
+BRANCH: main
+CHANGE_CLASS: RESEARCH CHECKPOINT ONLY
+
+======================================================================
+1. PURPOSE
+======================================================================
+
+The preceding RL-027 checkpoint proves that at least one global
+minimizer is an extreme point and that every extreme feasible state
+has rank at most four.
+
+The remaining possible extreme ranks are two, three, and four.
+Rank one is impossible for the fixed marginal.
+
+This checkpoint establishes by explicit exact constructions that
+rank-three and rank-four extreme feasible states DO exist for
+
+    beta_B=diag(1/2,1/4,3/20,1/10).
+
+Therefore ranks three and four cannot be eliminated by claiming that
+the fixed marginal admits only rank-two extreme states.
+
+This result does not assert that any constructed state is an
+optimizer.
+
+======================================================================
+2. NORMALIZED KRAUS / CHOI CONSTRUCTION
+======================================================================
+
+Let A_1,...,A_r be real 2-by-4 matrices and define
+
+    S=SUM_(i=1)^r A_i^T A_i.
+
+Assume S is positive definite. Define
+
+    K_i=A_i S^(-1/2).
+
+Then
+
+    SUM_i K_i^T K_i=I_4.
+
+For each K_i define the vector
+
+    |K_i> = SUM_(a=1)^2 SUM_(b=1)^4
+            (K_i)_(a,b) |a>_A tensor |b>_B.
+
+Set
+
+    J=SUM_i |K_i><K_i|.
+
+Because the K_i are real,
+
+    Tr_A(|K_i><K_i|)=K_i^T K_i,
+
+and therefore
+
+    Tr_A(J)=I_4.
+
+Now let
+
+    beta_B=diag(1/2,1/4,3/20,1/10),
+
+    T=I_2 tensor beta_B^(1/2),
+
+    rho_AB=T J T.
+
+Then
+
+    rho_AB>=0,
+
+    Tr_A(rho_AB)
+    =beta_B^(1/2) Tr_A(J) beta_B^(1/2)
+    =beta_B.
+
+Thus rho_AB belongs to E_2(beta_B).
+
+Since beta_B is strictly positive, T is invertible. Hence
+
+    rank(rho_AB)=rank(J).
+
+======================================================================
+3. EXTREMALITY CERTIFICATE
+======================================================================
+
+For J=SUM_i |K_i><K_i|, the support map associated with the partial
+trace has zero kernel if and only if the r^2 matrices
+
+    K_i^T K_j,  1<=i,j<=r,
+
+are linearly independent.
+
+This is the exact extremality criterion from the preceding
+rank-reduction checkpoint, written in the present Kraus
+representation.
+
+Because
+
+    K_i^T K_j
+    =S^(-1/2) (A_i^T A_j) S^(-1/2),
+
+simultaneous congruence by the invertible matrix S^(-1/2) preserves
+linear independence.
+
+It is therefore sufficient to certify linear independence of the
+matrices A_i^T A_j.
+
+For real matrices, real-linear independence implies complex-linear
+independence as well.
+
+The transformation J -> T J T is an invertible linear bijection
+between the feasible sets with marginals I_4 and beta_B. It preserves
+extreme points. Thus an extreme J produces an extreme rho_AB.
+
+======================================================================
+4. RANK-THREE CONSTRUCTION
+======================================================================
+
+Take r=3 and
+
+A_1 =
+    [ 2  -1   1   2 ]
+    [ 1   2   0   1 ]
+
+A_2 =
+    [-2  -2  -1   0 ]
+    [-1   0  -2  -1 ]
+
+A_3 =
+    [-2   0  -1   1 ]
+    [-1  -1  -1  -1 ].
+
+The normalization matrix is
+
+S_3=SUM_(i=1)^3 A_i^T A_i
+
+   =
+    [15   5   9   5]
+    [ 5  10   2   1]
+    [ 9   2   8   4]
+    [ 5   1   4   8].
+
+Its leading principal minors are
+
+    15, 125, 310, 1841.
+
+All are strictly positive. By Sylvester's criterion, S_3 is
+positive definite, so S_3^(-1/2) exists.
+
+Form the 16-by-9 matrix M_3 whose columns are the row-major
+vectorizations of A_i^T A_j, ordered lexicographically by (i,j).
+
+The exact Gram determinant is
+
+    det(M_3^T M_3)=308843058371400 > 0.
+
+Therefore rank(M_3)=9, and the nine matrices A_i^T A_j are linearly
+independent.
+
+Consequently the resulting J_3 is extreme and has rank three.
+The congruence-transformed state
+
+    rho_3=(I_2 tensor beta_B^(1/2)) J_3
+          (I_2 tensor beta_B^(1/2))
+
+is an extreme element of E_2(beta_B) with
+
+    rank(rho_3)=3.
+
+======================================================================
+5. RANK-FOUR CONSTRUCTION
+======================================================================
+
+Take r=4 and
+
+A_1 =
+    [-1   1   2   0 ]
+    [ 1   1   1  -1 ]
+
+A_2 =
+    [ 1   0   2   1 ]
+    [-1  -1  -2   1 ]
+
+A_3 =
+    [ 2   1   2  -2 ]
+    [ 2   0   2   0 ]
+
+A_4 =
+    [ 1   0   2  -1 ]
+    [-2   0   0   1 ].
+
+The normalization matrix is
+
+S_4=SUM_(i=1)^4 A_i^T A_i
+
+   =
+    [17   3  13  -8]
+    [ 3   4   7  -4]
+    [13   7  25  -7]
+    [-8  -4  -7   9].
+
+Its leading principal minors are
+
+    17, 59, 512, 1285.
+
+All are strictly positive. Thus S_4 is positive definite.
+
+Form the 16-by-16 matrix M_4 whose columns are the row-major
+vectorizations of A_i^T A_j, ordered lexicographically by (i,j).
+
+Its exact determinant is
+
+    det(M_4)=557380000 != 0.
+
+Therefore all sixteen matrices A_i^T A_j are linearly independent.
+
+Consequently the resulting J_4 is extreme and has rank four.
+The congruence-transformed state
+
+    rho_4=(I_2 tensor beta_B^(1/2)) J_4
+          (I_2 tensor beta_B^(1/2))
+
+is an extreme element of E_2(beta_B) with
+
+    rank(rho_4)=4.
+
+======================================================================
+6. MATHEMATICAL CONCLUSIONS
+======================================================================
+
+ESTABLISHED:
+
+1. E_2(beta_B) contains rank-three extreme points.
+2. E_2(beta_B) contains rank-four extreme points.
+3. The constructions satisfy the exact fixed marginal beta_B.
+4. Their ranks are exactly three and four.
+5. Their extremality is certified by exact nonzero Gram/determinant
+   certificates.
+6. No numerical optimization is needed for these existence claims.
+
+NOT ESTABLISHED:
+
+1. Neither constructed state is claimed to minimize conditional
+   entropy.
+2. The constructions do not show that rank three or four beats the
+   known rank-two candidate.
+3. The constructions do not prove that the candidate is globally
+   optimal.
+4. No classification of all extreme feasible states is obtained.
+
+The only valid conclusion is that rank-three and rank-four extreme
+feasible states exist and must remain in the global optimization
+analysis.
+
+======================================================================
+7. NEXT MATHEMATICAL TASK
+======================================================================
+
+Optimize or bound
+
+    S(rho_r)-S((rho_r)_A)
+
+over rank-three and rank-four extreme feasible states.
+
+Priority:
+- use the exact extremality parameterization;
+- derive analytic constraints from the fixed marginal;
+- search for a rank-three or rank-four state with objective below
+  the known candidate;
+- if numerical optimization finds a candidate, independently
+  certify feasibility, rank, extremality, and the objective bound;
+- do not treat numerical non-discovery as an exclusion theorem.
+
+======================================================================
+8. ARCHITECTURAL BOUNDARY
+======================================================================
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+VOLUMES II-V: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+RL REGISTRY: UNCHANGED.
+S3-C3: DISCONTINUED; NOT REOPENED.
+RL-027: ACTIVE.
+
+This is a mathematical research checkpoint only.
+
+======================================================================
+9. END-OF-SESSION REPORT
+======================================================================
+
+WORK_COMPLETED:
+Constructed exact rank-three and rank-four feasible extreme states
+for the fixed marginal beta_B. Proved positivity of the normalization
+matrices and exact linear independence of all required Kraus-product
+matrices.
+
+RESULT:
+Rank-three and rank-four extreme points exist in E_2(beta_B).
+
+EVIDENCE:
+Exact integer matrices, Sylvester positive-definiteness certificates,
+and nonzero Gram/determinant certificates in Sections 4-5.
+
+FILES:
+OI-RL-027-RANK3-RANK4-EXTREME-FEASIBLE-STATES-2026-12-07-v0.1.txt
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+
+COMMIT:
+PENDING.
+
+READBACK:
+PENDING.
+
+LIMITATIONS:
+No optimization comparison or global optimality result is claimed.
+
+NEXT_STEP:
+Analyze whether rank-three or rank-four extreme states can improve
+the current rank-two candidate.
+
+END OF CHECKPOINT
