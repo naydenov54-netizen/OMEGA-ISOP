@@ -1,0 +1,439 @@
+OMEGA-ISOP
+RL-027 / EXACT RANK-TWO M2 CANDIDATE AND ZERO-EXCESS EQUALITY STRUCTURE
+
+DOCUMENT_ID: OI-RL-027-S8.13.18-EXACT-RANK2-M2-CANDIDATE-EQUALITY-STRUCTURE
+VERSION: 0.1
+DATE: 2026-12-08
+STATUS: EXACT CANDIDATE ESTABLISHED; ZERO-EXCESS EQUALITY CHARACTERIZED
+EVIDENCE_CLASS: EXACT FINITE-DIMENSIONAL OPERATOR CONSTRUCTION + ANALYTICAL EQUALITY PROOF
+PARENT:
+- OI-RL-027-M2-GLOBAL-LOWER-BOUND-2026-12-07
+- OI-RL-027-S8.13.17-RANK2-FAMILY-REDUCED-ENTROPY-AUDIT-2026-12-08
+- OI-RL-027-S8.13.6-RANK2-BLOCK-SCHUR-SPECTRAL-BOUND-2026-12-07
+BRANCH: main
+BASE HEAD: af0c62a7ee9f5be5a6d69c0132868f570d660427
+CHANGE_CLASS: RESEARCH CHECKPOINT ONLY
+
+======================================================================
+1. EXACT TARGET
+======================================================================
+
+Fix
+
+H_A=C^2,
+H_B=C^4,
+
+beta_B=diag(1/2,1/4,3/20,1/10),
+
+E_2(beta_B)
+={rho_AB>=0 : Tr(rho_AB)=1, Tr_A(rho_AB)=beta_B}.
+
+The M2 candidate conditional entropy is
+
+C_candidate=h(1/4)-h(3/5),
+
+where
+
+h(t)=-t*ln(t)-(1-t)*ln(1-t).
+
+The candidate spectra are
+
+spec(rho_AB)=(3/4,1/4,0,...),
+spec(rho_A)=(3/5,2/5).
+
+This checkpoint gives a full exact operator realization, proves
+its extremality in E_2(beta_B), and characterizes equality in
+the zero-entropy-excess class.
+
+======================================================================
+2. EXACT ADMISSIBLE RANK-TWO STATE
+======================================================================
+
+Let {|0>,|1>} be an orthonormal basis of H_A and
+{|1>,|2>,|3>,|4>} an orthonormal basis of H_B.
+
+Define
+
+|u> = sqrt(2/3)|0>|1> + sqrt(1/3)|1>|2>,
+
+|v> = sqrt(3/5)|1>|3> + sqrt(2/5)|0>|4>.
+
+The vectors are normalized.
+
+They are orthogonal because their B supports are orthogonal:
+
+<u|v>=0.
+
+Define
+
+rho_AB=(3/4)|u><u|+(1/4)|v><v|.
+
+Then rho_AB>=0, Tr(rho_AB)=1, and its nonzero spectrum is
+exactly (3/4,1/4). Its rank is exactly two.
+
+The B reductions are
+
+sigma_u=Tr_A(|u><u|)
+       =diag(2/3,1/3,0,0),
+
+sigma_v=Tr_A(|v><v|)
+       =diag(0,0,3/5,2/5).
+
+Therefore
+
+Tr_A(rho_AB)
+=(3/4)*sigma_u+(1/4)*sigma_v
+
+=diag(1/2,1/4,3/20,1/10)
+
+=beta_B.
+
+Thus rho_AB belongs exactly to E_2(beta_B).
+No scalar relaxation or approximate marginal is used.
+
+======================================================================
+3. EXACT A MARGINAL AND OBJECTIVE VALUE
+======================================================================
+
+The A reductions are
+
+tau_u=Tr_B(|u><u|)=diag(2/3,1/3),
+
+tau_v=Tr_B(|v><v|)=diag(2/5,3/5).
+
+Consequently,
+
+rho_A=(3/4)*tau_u+(1/4)*tau_v
+
+=diag(
+  (3/4)*(2/3)+(1/4)*(2/5),
+  (3/4)*(1/3)+(1/4)*(3/5)
+)
+
+=diag(3/5,2/5).
+
+The entropies are exactly
+
+S(rho_AB)=h(1/4),
+
+S(rho_A)=h(3/5).
+
+Therefore
+
+S(rho_AB)-S(rho_A)
+=h(1/4)-h(3/5)
+=C_candidate.
+
+This proves that the recorded M2 candidate value is attained
+by a full admissible rank-two state.
+
+It follows that
+
+C_min<=h(1/4)-h(3/5).
+
+This is the upper bound on C_min supplied by the candidate;
+it is not a proof of global minimality.
+
+======================================================================
+4. EXTREMALITY IN THE FIXED-MARGINAL CONVEX SET
+======================================================================
+
+The candidate is not merely rank two and feasible. It is an
+extreme point of E_2(beta_B).
+
+Use the exact extremality criterion: for an orthonormal support
+basis {|u>,|v>}, rho_AB is extreme if the only Hermitian
+2x2 matrix K satisfying
+
+Tr_A(V K V^dagger)=0
+
+is K=0, where V has columns |u>,|v>.
+
+Write
+
+K=[ a  z ]
+  [ z* b ],
+
+with a,b real.
+
+Then
+
+Tr_A(V K V^dagger)
+=a*sigma_u+b*sigma_v+z*X+z*X^dagger,
+
+where
+
+X=Tr_A(|u><v|).
+
+Direct partial trace gives
+
+X=(2/sqrt(15))|1><4|
+  +(1/sqrt(5))|2><3|.
+
+The diagonal blocks of the equation
+
+a*sigma_u+b*sigma_v+z*X+z*X^dagger=0
+
+are supported on disjoint coordinate subspaces:
+
+sigma_u on span{|1>,|2>},
+sigma_v on span{|3>,|4>}.
+
+Their diagonal entries force
+
+a=0,
+b=0.
+
+The off-diagonal entries |1><4| and |2><3| then force
+
+z=0.
+
+Hence K=0.
+
+The support map is injective, so rho_AB is an extreme point
+of E_2(beta_B).
+
+Thus the M2 candidate is an exact rank-two extreme feasible
+state, not merely a rank-two feasible point.
+
+======================================================================
+5. ZERO-ENTROPY-EXCESS EQUALITY STRUCTURE
+======================================================================
+
+Define
+
+T=S(rho_AB)-h(1/4).
+
+The global spectral bound gives T>=0.
+
+Consider any admissible state with T=0.
+
+Strict Schur concavity and the established majorization bound
+force
+
+spec(rho_AB)=(3/4,1/4,0,...).
+
+Let |u_1>,|u_2> be orthonormal eigenvectors for 3/4 and 1/4,
+and let
+
+sigma_i=Tr_A(|u_i><u_i|),
+tau_i=Tr_B(|u_i><u_i|).
+
+The Ky Fan equality and exact marginal decomposition force
+
+sigma_1=diag(2/3,1/3,0,0),
+
+sigma_2=diag(0,0,3/5,2/5).
+
+By Schmidt decomposition, tau_1 and tau_2 have respective
+nonzero spectra
+
+spec(tau_1)=(2/3,1/3),
+
+spec(tau_2)=(3/5,2/5).
+
+Represent each qubit state by its Bloch vector:
+
+tau_i=(I+r_i dot sigma)/2.
+
+Then
+
+|r_1|=1/3,
+|r_2|=1/5,
+
+and
+
+rho_A=(3/4)*tau_1+(1/4)*tau_2.
+
+Its Bloch vector is
+
+r_A=(3/4)*r_1+(1/4)*r_2.
+
+The reverse triangle inequality gives
+
+|r_A|
+>=|(3/4)*|r_1|-(1/4)*|r_2||
+
+=(3/4)*(1/3)-(1/4)*(1/5)
+
+=1/4-1/20
+
+=1/5.
+
+For a qubit,
+
+S(rho_A)=h((1+|r_A|)/2),
+
+and h is strictly decreasing on [1/2,1].
+
+Therefore
+
+S(rho_A)<=h(3/5).
+
+Consequently, throughout the T=0 equality class,
+
+S(rho_AB)-S(rho_A)
+>=h(1/4)-h(3/5).
+
+Equality holds if and only if
+
+r_2=- (3/5)*r_1,
+
+that is, the two Bloch vectors are antiparallel.
+
+The explicit state in Sections 2-3 realizes precisely this
+orientation and attains equality.
+
+Thus the M2 candidate is exactly optimal within the entire
+zero-entropy-excess class T=0.
+
+======================================================================
+6. RELATION TO THE PREVIOUS RANK-TWO FAMILY
+======================================================================
+
+The S8.13.16 family realizes the sharp first-order leakage
+coefficient 10/ln(3), but its reduced A spectrum approaches
+(13/20,7/20) at its z->0+ boundary.
+
+The present M2 candidate has A spectrum (3/5,2/5).
+
+These are different admissible rank-two structures and serve
+different optimization targets.
+
+The S8.13.17 family-specific exclusion remains valid:
+S8.13.16 does not approach the M2 candidate conditional entropy.
+
+It does not exclude the exact candidate constructed here.
+
+No previous sharpness result is invalidated.
+
+======================================================================
+7. CLASSIFICATION AND NON-IMPLICATIONS
+======================================================================
+
+ESTABLISHED:
+
+1. An exact admissible rank-two state realizes
+   spec(rho_AB)=(3/4,1/4,0,...).
+2. Its A marginal has exact spectrum (3/5,2/5).
+3. Its conditional entropy equals h(1/4)-h(3/5).
+4. It is an extreme point of E_2(beta_B).
+5. Every admissible state with T=0 has conditional entropy
+   at least h(1/4)-h(3/5).
+6. Equality in the T=0 class occurs exactly when the two
+   A-side Bloch vectors are antiparallel.
+
+NOT ESTABLISHED:
+
+1. The global inequality
+   S(rho_AB)-S(rho_A)>=h(1/4)-h(3/5)
+   for T>0.
+2. Global optimality of the candidate over all of E_2(beta_B).
+3. Exclusion of rank-three or rank-four extreme minimizers.
+4. A quantitative positive-T stability estimate sharp enough
+   to extend the T=0 equality result.
+
+The zero-excess equality characterization is not a proof
+of the positive-excess inequality.
+
+======================================================================
+8. NEXT MATHEMATICAL STEP
+======================================================================
+
+The exact equality geometry is now known.
+
+The next task is to prove or refute the positive-excess extension
+
+S(rho_AB)-S(rho_A)
+>=h(1/4)-h(3/5)
+
+for all admissible rho_AB.
+
+Equivalently, with
+
+T=S(rho_AB)-h(1/4),
+
+prove
+
+S(rho_A)<=h(3/5)+T.
+
+Do not repeat the already exhausted independent worst-case
+bounds from S8.13.4-S8.13.10.
+
+The proof must retain the joint dependence between:
+- the spectral excess T;
+- the two Schmidt spectra;
+- the relative orientation of the A-side Bloch vectors;
+- the exact marginal residual Gamma_B.
+
+First priority: determine whether the rank-two restriction alone
+admits a global proof or a certified counterexample.
+
+Second priority: use the extreme-minimizer reduction and the
+rank-three/rank-four extremality constraints only if the
+rank-two case is resolved or a direct obstruction requires them.
+
+No rank-two optimality assumption is permitted.
+
+======================================================================
+9. ARCHITECTURAL BOUNDARY
+======================================================================
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+VOLUMES II-V: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+S3-C3: DISCONTINUED; NOT REOPENED.
+RL-027: ACTIVE.
+
+RESEARCH RESULTS ONLY.
+No canonical definition, registry, architecture, or Frozen Core
+item is modified.
+
+======================================================================
+10. END-OF-SESSION REPORT
+======================================================================
+
+WORK_COMPLETED:
+Constructed the exact M2 candidate state from two orthogonal
+Schmidt-rank-two vectors. Verified the full B marginal, exact
+A marginal, spectra, entropy value, and extremality. Proved
+the exact lower bound on conditional entropy within the T=0
+equality class and characterized its equality orientation.
+
+RESULT:
+The M2 candidate is a full admissible rank-two extreme state.
+It is exactly optimal among states with T=0.
+Global optimality for T>0 remains unresolved.
+
+EVIDENCE:
+- Exact partial-trace identities.
+- Exact normalized orthogonal eigenvectors.
+- Exact marginal reconstruction.
+- Exact extremality-map injectivity.
+- Schmidt-spectrum and Bloch-vector argument.
+- Reverse triangle inequality with equality condition.
+
+FILES:
+Read:
+- OI-RL-027-M2-GLOBAL-LOWER-BOUND-2026-12-07-v0.1.txt
+- OI-RL-027-S8.13.17-RANK2-FAMILY-REDUCED-ENTROPY-AUDIT-2026-12-08-v0.1.txt
+- OI-RL-027-S8.13.6-RANK2-BLOCK-SCHUR-SPECTRAL-BOUND-2026-12-07-v0.1.txt
+- OI-RL-027-S8.13.14-LOCAL-SHARPENING-AND-OPERATOR-WITNESS-2026-12-08-v0.1.txt
+- OI-RL-027-EXTREME-POINT-RANK-REDUCTION-2026-12-07-v0.1.txt
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+
+COMMIT: PENDING.
+READBACK: PENDING.
+
+LIMITATIONS:
+No positive-T global inequality is proved. Rank-three and rank-four
+extreme minimizers remain possible.
+
+NEXT_STEP:
+Prove or refute the positive-excess extension of the exact
+T=0 equality bound, beginning with rank-two admissible states.
+
+END OF CHECKPOINT
