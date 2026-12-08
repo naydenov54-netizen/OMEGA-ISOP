@@ -1,0 +1,205 @@
+OMEGA-ISOP
+RL-027 / M2 GLOBAL OPTIMALITY AND EQUALITY CLOSURE
+
+DOCUMENT_ID: OI-RL-027-S8.13.34-M2-GLOBAL-OPTIMALITY-AND-EQUALITY-CLOSURE
+VERSION: 0.1
+DATE: 2026-12-09
+BRANCH: main
+STATUS: FIXED-MARGINAL GLOBAL OPTIMIZATION TARGET CLOSED
+EVIDENCE_CLASS: DIRECT ALL-RANK ANALYTICAL PROOF + EXACT ATTAINMENT + EQUALITY CLASSIFICATION
+CHANGE_CLASS: RESEARCH CHECKPOINT ONLY
+RESEARCH LINE: RL-027
+
+======================================================================
+1. FINAL THEOREM
+======================================================================
+
+For
+
+H_A=C^2,
+H_B=C^4,
+
+beta_B=diag(1/2,1/4,3/20,1/10),
+
+E_2(beta_B)={rho_AB>=0 : Tr_A(rho_AB)=beta_B},
+
+and
+
+f(rho_AB)=S(rho_AB)-S(rho_A),
+
+the exact global minimum is
+
+min_{rho_AB in E_2(beta_B)} f(rho_AB)
+=h(1/4)-h(3/5)
+=-0.110676522390448... nats.
+
+The minimum is attained.
+
+All global minimizers, and only those, are
+
+rho_AB=(U_A tensor Phi_B)rho*(U_A tensor Phi_B)†,
+
+where U_A is any unitary on C^2, Phi_B is any diagonal unitary
+on C^4, and
+
+rho*=(3/4)|u*><u*|+(1/4)|v*><v*|,
+
+|u*>=sqrt(2/3)|0>|1>+sqrt(1/3)|1>|2>,
+
+|v*>=sqrt(3/5)|1>|3>+sqrt(2/5)|0>|4>.
+
+Every global minimizer has rank exactly 2.
+
+======================================================================
+2. PROOF CHAIN
+======================================================================
+
+A. EXACT ATTAINMENT
+
+Source:
+OI-RL-027-S8.13.18-EXACT-RANK2-M2-CANDIDATE-EQUALITY-STRUCTURE-2026-12-08-v0.1.txt
+
+The explicit state rho* is positive, normalized, has exact
+B marginal beta_B, exact A marginal diag(3/5,2/5), and spectrum
+(3/4,1/4,0,...). Therefore it attains h(1/4)-h(3/5).
+
+B. DIRECT ALL-RANK LOWER BOUND
+
+Source:
+OI-RL-027-S8.13.32-ALL-RANK-PURIFICATION-KY-FAN-LOWER-BOUND-2026-12-09-v0.1.txt
+
+The proof applies to every admissible rho_AB, with no rank
+assumption and no extreme-point reduction. It establishes
+
+S(rho_AB)-S(rho_A)>=h(1/4)-h(3/5).
+
+The geometric estimate is derived from the fixed spectrum of
+omega_AE=W beta_B W† and Ky-Fan/interlacing inequalities.
+The entropy reduction controls the entire residual spectrum
+with up to seven components. The scalar comparison has a
+separate exact-rational logarithmic certificate.
+
+C. MACHINE-REPRODUCIBLE RATIONAL CERTIFICATE
+
+Source:
+OI-RL-027-S8.13.32-LOG-RATIONAL-CERTIFICATE.py
+
+The script uses Fraction arithmetic only for the assertions.
+It certifies:
+- h(7/10)>h(1/4)+delta;
+- 4delta<ln(2);
+- kappa>1.28;
+- 3/(5ln(2))<0.87;
+- the scalar margin is greater than 0.42.
+
+D. EQUALITY CLASSIFICATION
+
+Source:
+OI-RL-027-S8.13.33-GLOBAL-MINIMIZER-EQUALITY-CLASSIFICATION-2026-12-09-v0.1.txt
+
+The all-rank proof is strict for T>0, so every minimizer has T=0.
+The spectrum is forced to (3/4,1/4,0,...). Equality in Ky-Fan
+fixes the two B marginals of the eigenvectors. Equality in the
+Bloch reverse-triangle inequality forces antiparallel A Bloch
+vectors. These conditions give exactly the local-unitary and
+diagonal-phase orbit stated in Section 1.
+
+======================================================================
+3. ROLE OF THE CLAUDE EXTERNAL AUDIT
+======================================================================
+
+External audit record:
+OI-RL-027-CLAUDE-INDEPENDENT-MATHEMATICAL-AUDIT-2026-12-08-v1.0.txt
+
+Audited source commit:
+1b2bfa32a8f13fcde20a585fd5698a6042c4e0a9.
+
+The external audit independently reported Rank 2, Rank 3, Rank 4,
+extreme-point reduction, and global optimality as proved, while
+identifying defects I1-I6 in original v0.1 proof documents.
+
+The direct all-rank proof in S8.13.32 has been separately
+re-derived and recorded. It does not depend on the Rank 2 lower
+bound proof, Rank 3 proof, Rank 4 proof, or extreme-point reduction.
+The external audit is therefore supporting evidence and an
+adversarial review, not the sole logical basis of this closure.
+
+======================================================================
+4. STATUS OF THE OLDER RANK-SPECIFIC MATERIAL
+======================================================================
+
+The Rank 2, Rank 3, Rank 4, and extreme-point documents remain
+preserved as historical and independent proof tracks.
+
+The defects I1-I6 remain attached to the original v0.1 documents
+until corrected through new errata or versioned replacements.
+No original v0.1 document is silently overwritten by this closure.
+
+The direct all-rank theorem makes the rank-specific lower-bound
+chain unnecessary for the global minimum, but does not erase
+their mathematical or audit value.
+
+======================================================================
+5. SCOPE AND NON-IMPLICATIONS
+======================================================================
+
+CLOSED:
+The exact optimization problem for the single fixed marginal
+
+beta_B=diag(1/2,1/4,3/20,1/10)
+
+on H_A=C^2 and H_B=C^4.
+
+NOT ESTABLISHED BY THIS RESULT:
+- any theorem for other B marginals;
+- any theorem for other subsystem dimensions;
+- a universal entropy law beyond the fixed finite-dimensional problem;
+- any modification of OMEGA-ISOP Frozen Core or Canonical Architecture.
+
+The closure is local to this exact RL-027 mathematical target.
+It does not automatically close unrelated RL-027 tasks or
+other OMEGA-ISOP research programs.
+
+======================================================================
+6. PROJECT BOUNDARY
+======================================================================
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+VOLUMES II-V: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+S3-C3: DISCONTINUED; NOT REOPENED.
+RL-027: ACTIVE FOR DOCUMENTATION, ERRATA, AND ANY OTHER OPEN TASKS.
+
+No new canonical object, operator, axiom, or theoretical
+extension is introduced.
+
+======================================================================
+7. END-OF-SESSION REPORT
+======================================================================
+
+MATHEMATICAL RESULT:
+The fixed-marginal global optimization target is closed.
+
+GLOBAL MINIMUM:
+h(1/4)-h(3/5)=-0.110676522390448... nats.
+
+ALL MINIMIZERS:
+Exactly the local-unitary and diagonal-phase orbit of rho*.
+
+EVIDENCE:
+- Exact admissible attaining state.
+- Direct all-rank analytical lower bound.
+- Exact-rational logarithmic certificate.
+- Complete equality-case classification.
+- External adversarial audit recorded separately.
+
+REMAINING WORK:
+1. Issue explicit errata for I1-I6 without overwriting original v0.1 files.
+2. Optionally add a compact independent derivation note for the
+   Ky-Fan equality step if a second referee requests it.
+3. Do not expand the theorem beyond the fixed marginal and dimensions.
+
+======================================================================
+END OF CHECKPOINT
+======================================================================
