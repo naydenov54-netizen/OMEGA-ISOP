@@ -1,0 +1,304 @@
+OMEGA-ISOP
+RL-027 / CHANNEL REFORMULATION OF THE RANK-THREE AND RANK-FOUR PROBLEM
+
+DOCUMENT_ID: OI-RL-027-S8.13.26-EXTREME-CHANNEL-REFORMULATION-RANK3-RANK4
+VERSION: 0.1
+DATE: 2026-12-08
+BRANCH: main
+STATUS: ESTABLISHED EXACT EQUIVALENT REFORMULATION
+EVIDENCE_CLASS: ANALYTICAL IDENTIFICATION
+CHANGE_CLASS: RESEARCH CHECKPOINT ONLY
+RESEARCH LINE: RL-027
+
+======================================================================
+1. PURPOSE
+======================================================================
+
+Express the remaining RL-027 rank-three and rank-four optimization
+as a coherent-information problem for extreme quantum channels.
+
+This is an exact reformulation of the existing fixed-marginal
+problem. It introduces no new OMEGA-ISOP object and does not change
+the Frozen Core or canonical architecture.
+
+======================================================================
+2. FIXED DATA AND KRAUS MATRICES
+======================================================================
+
+Let
+
+H_A=C^2,
+H_B=C^4,
+
+beta_B=diag(1/2,1/4,3/20,1/10),
+
+E_2(beta_B)={rho_AB>=0 : Tr_A(rho_AB)=beta_B}.
+
+For a rank-r admissible state, use the exact matrices C_e from
+checkpoint S8.13.25:
+
+rho_AB=SUM_e |C_e><C_e|,
+
+SUM_e C_e†C_e=beta_B.
+
+Since beta_B>0, define
+
+D_e=C_e beta_B^(-1/2).
+
+Then
+
+SUM_e D_e†D_e
+=beta_B^(-1/2)(SUM_e C_e†C_e)beta_B^(-1/2)
+=I_4.
+
+Thus the map
+
+Phi(X)=SUM_e D_e X D_e†
+
+is a completely positive trace-preserving map from M_4(C) to
+M_2(C).
+
+The D_e are its Kraus operators.
+
+======================================================================
+3. EXACT STATE IDENTITIES
+======================================================================
+
+The weighted Choi operator of Phi is
+
+rho_AB
+=(I_2 tensor beta_B^(1/2))
+ [SUM_e |D_e><D_e|]
+ (I_2 tensor beta_B^(1/2)).
+
+The A marginal is
+
+rho_A
+=SUM_e C_e C_e†
+=SUM_e D_e beta_B D_e†
+=Phi(beta_B).
+
+Define the complementary output sigma_E by
+
+(sigma_E)_(e,f)=Tr(D_f†D_e beta_B).
+
+This is the environment marginal of the Stinespring purification
+built from the Kraus family D_e and the canonical purification of
+beta_B. It has the same nonzero spectrum as rho_AB.
+
+Consequently,
+
+S(rho_AB)=S(sigma_E),
+
+and
+
+S(rho_AB)-S(rho_A)
+=S(sigma_E)-S(Phi(beta_B)).
+
+With the standard complementary-channel convention, sigma_E is
+Phi^c(beta_B), up to a harmless transpose/basis convention that
+does not change its entropy.
+
+Therefore the exact RL-027 objective is
+
+F(Phi)=S(Phi^c(beta_B))-S(Phi(beta_B))
+      =-I_c(beta_B,Phi),
+
+where
+
+I_c(beta_B,Phi)
+=S(Phi(beta_B))-S(Phi^c(beta_B))
+
+is the coherent information.
+
+======================================================================
+4. EXTREMALITY AND KRAUS RANK
+======================================================================
+
+Because beta_B^(-1/2) is invertible,
+
+D_e†D_f
+=beta_B^(-1/2)(C_e†C_f)beta_B^(-1/2).
+
+Simultaneous invertible congruence preserves complex linear
+independence. Hence
+
+{C_e†C_f : 1<=e,f<=r} is linearly independent
+
+if and only if
+
+{D_e†D_f : 1<=e,f<=r} is linearly independent.
+
+By the exact extremality criterion established in S8.13.25,
+rho_AB is an extreme point of E_2(beta_B) if and only if the
+Kraus products D_e†D_f are linearly independent.
+
+Also, rank(rho_AB)=r if and only if the Kraus family D_e is
+linearly independent, equivalently the channel has Choi/Kraus
+rank r.
+
+Thus:
+
+RANK 3:
+Extreme channels Phi:M_4(C)->M_2(C) with three linearly independent
+Kraus operators and nine linearly independent products D_e†D_f.
+
+RANK 4:
+Extreme channels Phi:M_4(C)->M_2(C) with four linearly independent
+Kraus operators and sixteen linearly independent products D_e†D_f.
+
+This is precisely the remaining rank-three/rank-four extreme
+optimization domain, not a relaxation of it.
+
+======================================================================
+5. EXACT TARGET IN CHANNEL LANGUAGE
+======================================================================
+
+The rank-two construction in S8.13.18 and the complete rank-two
+proof in S8.13.23 establish
+
+max I_c(beta_B,Phi)
+=h(3/5)-h(1/4)
+=0.11067652239044823... nats
+
+over the admissible rank-two channel class.
+
+The unresolved rank-three and rank-four target is:
+
+I_c(beta_B,Phi)
+<=h(3/5)-h(1/4)
+
+for every extreme channel of Kraus rank 3 or 4 satisfying the
+conditions in Section 4.
+
+Equivalently,
+
+S(Phi^c(beta_B))-S(Phi(beta_B))
+>=h(1/4)-h(3/5).
+
+A rank-three or rank-four channel violating this inequality is
+an exact counterexample to the proposed global candidate, provided
+its trace-preserving condition and Kraus-product independence are
+certified.
+
+======================================================================
+6. EXISTING GLOBAL BOUND
+======================================================================
+
+The independent referee audit establishes for every admissible
+state, without a rank restriction,
+
+S(rho_AB)-S(rho_A)
+>=h(1/4)-ln(2)+0.000044.
+
+In channel form,
+
+I_c(beta_B,Phi)
+<=ln(2)-h(1/4)-0.000044
+=0.130768035941137... nats.
+
+This is a rigorous universal upper bound on coherent information,
+but it is weaker than the candidate value
+
+0.11067652239044823... nats.
+
+The remaining gap is approximately
+
+0.02009151355068877 nats.
+
+The exact rank-two result does not close this gap for Kraus ranks
+three and four.
+
+======================================================================
+7. MATHEMATICAL ADVANTAGE OF THIS REFORMULATION
+======================================================================
+
+The remaining question can now be stated using established
+quantum-channel objects:
+
+- input dimension: 4;
+- output dimension: 2;
+- fixed input state: beta_B;
+- Kraus rank: 3 or 4;
+- channel extremality: linear independence of D_e†D_f;
+- objective: coherent information at beta_B.
+
+This makes available channel-specific tools while preserving the
+exact fixed-marginal problem.
+
+The main research target is a sharp upper bound on coherent
+information for extreme channels in these two Kraus-rank classes.
+
+Potential tools to audit:
+- extremal-channel structure and Kraus-product independence;
+- complementary-channel entropy bounds;
+- coherent-information inequalities at fixed input spectrum;
+- exact perturbation and boundary analysis near Kraus rank two.
+
+No one of these tools is assumed to prove the target without a
+complete derivation.
+
+======================================================================
+8. CLASSIFICATION AND NON-IMPLICATIONS
+======================================================================
+
+ESTABLISHED:
+- exact conversion from C_e to trace-preserving Kraus operators D_e;
+- exact channel Phi and complementary output sigma_E;
+- exact identity F=-I_c;
+- exact equivalence of the C_e and D_e extremality criteria;
+- exact identification of the remaining rank-three/rank-four
+  extreme channel classes.
+
+NOT ESTABLISHED:
+- the candidate coherent-information upper bound for Kraus rank 3;
+- the candidate coherent-information upper bound for Kraus rank 4;
+- exclusion of a better rank-three or rank-four extreme channel;
+- global optimality of the rank-two candidate over all channel ranks.
+
+The channel reformulation is not itself an entropy inequality.
+
+======================================================================
+9. NEXT STEP
+======================================================================
+
+Begin with Kraus rank 3.
+
+For
+
+Phi(X)=D_1 X D_1†+D_2 X D_2†+D_3 X D_3†,
+
+subject to
+
+SUM_(e=1)^3 D_e†D_e=I_4,
+
+and linear independence of the nine products D_e†D_f,
+
+seek an analytic upper bound
+
+I_c(beta_B,Phi)<=h(3/5)-h(1/4).
+
+First investigate whether the product-independence condition
+forces a useful restriction on the spectrum of Phi^c(beta_B)
+relative to Phi(beta_B).
+
+If no such bound follows, seek an exact extreme-channel
+counterexample. Do not treat random numerical non-discovery as
+proof.
+
+Only after rank 3 is understood, repeat for rank 4.
+
+======================================================================
+10. ARCHITECTURAL BOUNDARY
+======================================================================
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+VOLUMES II-V: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+S3-C3: DISCONTINUED; NOT REOPENED.
+RL-027: ACTIVE.
+
+RESEARCH RESULTS ONLY.
+
+END OF CHECKPOINT
