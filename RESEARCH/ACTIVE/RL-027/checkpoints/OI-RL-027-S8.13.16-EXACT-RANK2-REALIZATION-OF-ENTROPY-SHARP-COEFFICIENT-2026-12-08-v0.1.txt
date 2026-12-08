@@ -1,0 +1,411 @@
+OMEGA-ISOP
+RL-027 / EXACT RANK-TWO OPERATOR REALIZATION OF THE ENTROPY-SHARP COEFFICIENT
+
+DOCUMENT_ID: OI-RL-027-S8.13.16-EXACT-RANK2-REALIZATION-OF-ENTROPY-SHARP-COEFFICIENT
+VERSION: 0.1
+DATE: 2026-12-08
+STATUS: ESTABLISHED EXACT OPERATOR FAMILY; FIRST-ORDER ENTROPY COEFFICIENT SHARP
+EVIDENCE_CLASS: EXACT FINITE-DIMENSIONAL OPERATOR CONSTRUCTION + SYMBOLIC IDENTITIES
+PARENT:
+- OI-RL-027-S8.13.14-LOCAL-SHARPENING-AND-OPERATOR-WITNESS
+- OI-RL-027-S8.13.15-EXACT-TAIL-ENTROPY-LOCAL-LEAKAGE-ENVELOPE
+BRANCH: main
+BASE HEAD: cd7fade290c6fda69c090670b2480671b5db4754
+CHANGE_CLASS: RESEARCH CHECKPOINT ONLY
+
+======================================================================
+1. EXACT TARGET AND RESULT
+======================================================================
+
+The S8.13.15 upper envelope is
+
+epsilon <= [10/ln(3)]*T + o(T),
+
+where
+
+T=S(rho_AB)-h(3/4)-h(1/4).
+
+The remaining question was whether an admissible operator family
+can satisfy simultaneously
+
+g_2=o(g_1),
+lambda_2*epsilon/g_1 -> 5/2.
+
+MAIN RESULT:
+
+An exact admissible rank-two family exists with
+
+g_2=0 identically,
+lambda_2*epsilon/g_1=5/2 identically.
+
+For this family,
+
+epsilon/T -> 10/ln(3).
+
+Therefore the first-order coefficient 10/ln(3) is sharp over
+the full admissible operator class.
+
+The earlier S8.13.14 family was not entropy-sharp because it
+had g_2=g_1. The obstruction was a property of that particular
+witness, not a restriction imposed by the full operator class.
+
+======================================================================
+2. FIXED MARGINAL AND ROTATED BASIS
+======================================================================
+
+Use B=C^4 with orthonormal basis |1>,|2>,|3>,|4>, and
+
+beta_B=diag(1/2,1/4,3/20,1/10),
+P0=diag(1,1,0,0).
+
+Let
+
+z=sin(theta)^2, with 0<z<1,
+s=sqrt(z),
+c=sqrt(1-z),
+
+e2=c|2>+s|3>,
+e3=-s|2>+c|3>.
+
+In the e2,e3 basis, the 2x2 block of beta_B is
+
+[ 1/4-z/10       -s*c/10 ]
+[ -s*c/10         3/20+z/10 ].
+
+Define
+
+alpha^2=4*z*(1-z)/(3*(3+2*z)),
+alpha=-sqrt(alpha^2),
+
+m22=(3/20)*alpha^2,
+m33=3/20+z/10,
+m23=-s*c/10.
+
+The determinant identity is exact:
+
+m22*m33-m23^2=0.
+
+Define
+
+tau=m22+m33
+   =(16*z+9)/(20*(2*z+3)),
+
+p=sqrt(m22/tau),
+q=-sqrt(m33/tau),
+
+|v>=p|e2>+q|e3>.
+
+Since m22*m33=m23^2 and m23<0,
+
+[ m22  m23 ] = tau*[p][p q],
+[ m23  m33 ]       [q]
+
+equivalently,
+
+[ m22  m23; m23  m33 ]=tau*|v><v|.
+
+Also p^2+q^2=1.
+
+======================================================================
+3. EIGENVALUES AND EXACT PURE EIGENVECTORS
+======================================================================
+
+Set
+
+x=z/(2*(2*z+3)),
+lambda_1=3/4-x,
+lambda_2=1/4+x.
+
+Then
+
+lambda_1+lambda_2=1,
+lambda_1-lambda_2=3/(2*(2*z+3))>0.
+
+Define
+
+b22=1/4-z/10,
+
+d=b22-m22=3/(4*(2*z+3))>0.
+
+Let A=C^2 with orthonormal basis |0>,|1>. Define
+
+|u_1>
+ =sqrt((1/2)/lambda_1)*|0>|1>
+  +sqrt(d/lambda_1)*|1>|e2>,
+
+|u_2>
+ =sqrt(tau/lambda_2)*|0>|v>
+  +sqrt((1/10)/lambda_2)*|1>|4>.
+
+Normalization:
+
+1/2+d=lambda_1,
+
+tau+1/10=lambda_2.
+
+Thus ||u_1||=||u_2||=1.
+
+Orthogonality:
+
+<u_1|u_2>=0,
+
+because <1|v>=0 and <e2|4>=0, while the crossed A-basis
+components are orthogonal.
+
+Define the full operator
+
+rho_AB=lambda_1*|u_1><u_1|
+         +lambda_2*|u_2><u_2|.
+
+It is positive, normalized, and has ordered nonzero spectrum
+(lambda_1,lambda_2). Its rank is exactly two.
+
+======================================================================
+4. EXACT MARGINAL RECONSTRUCTION
+======================================================================
+
+Let
+
+sigma_1=Tr_A(|u_1><u_1|),
+sigma_2=Tr_A(|u_2><u_2|).
+
+Then
+
+lambda_1*sigma_1
+ =(1/2)*|1><1|+d*|e2><e2|,
+
+and
+
+lambda_2*sigma_2
+ =tau*|v><v|+(1/10)*|4><4|.
+
+By construction, the e2,e3 block of the second expression is
+
+[ m22  m23 ]
+[ m23  m33 ].
+
+The remaining entries are exactly the |1> and |4> diagonal
+entries of beta_B. Therefore
+
+lambda_1*sigma_1+lambda_2*sigma_2=beta_B.
+
+Consequently,
+
+Gamma_B=beta_B-lambda_1*sigma_1-lambda_2*sigma_2=0.
+
+This verifies the full marginal identity and residual positivity
+exactly. No scalar-only relaxation is used.
+
+======================================================================
+5. EXACT DEFICITS AND LEAKAGE RATIO
+======================================================================
+
+By definition,
+
+g_1=3/4-lambda_1=x=z/(2*(2*z+3)),
+
+g_2=1-lambda_1-lambda_2=0.
+
+The top-block leakage is
+
+epsilon=Tr(P0*sigma_2).
+
+Since lambda_2*sigma_2 has no |1> component,
+
+lambda_2*epsilon=<2|lambda_2*sigma_2|2>.
+
+Using |2>=c|e2>-s|e3>,
+
+lambda_2*epsilon
+ =c^2*m22+s^2*m33-2*s*c*m23.
+
+Substitution of the exact definitions gives
+
+lambda_2*epsilon=5*z/(4*(2*z+3)).
+
+Since
+
+g_1=z/(2*(2*z+3)),
+
+we obtain the exact identity
+
+lambda_2*epsilon/g_1=5/2.
+
+Thus the required simultaneous conditions hold:
+
+g_2/g_1=0,
+lambda_2*epsilon/g_1=5/2.
+
+In particular, the local operator coefficient 5/2 is attained
+while the tail mass vanishes identically.
+
+======================================================================
+6. ENTROPY-SCALE SHARPNESS
+======================================================================
+
+The spectrum of rho_AB is exactly
+
+(3/4-x,1/4+x,0,...).
+
+Hence
+
+T=h(3/4-x)+h(1/4+x)-h(3/4)-h(1/4),
+
+where h(t)=-t*ln(t).
+
+Taylor expansion at x=0 gives
+
+T=ln(3)*x-(8/3)*x^2+(64/27)*x^3+O(x^4).
+
+Therefore
+
+T/x -> ln(3).
+
+Also lambda_2=1/4+x and
+
+lambda_2*epsilon=(5/2)*x,
+
+so
+
+epsilon/x=(5/2)/(1/4+x) -> 10.
+
+Consequently,
+
+epsilon/T -> 10/ln(3).
+
+Thus
+
+lim_(T->0+) epsilon/T=10/ln(3)
+
+along this exact admissible rank-two family.
+
+Combined with the S8.13.15 universal upper envelope,
+
+limsup_(T->0+) epsilon/T<=10/ln(3),
+
+this proves that the first-order coefficient is optimal over
+the full admissible operator class.
+
+Numerically,
+
+10/ln(3)=9.102392266268373...
+
+======================================================================
+7. INDEPENDENT ALGEBRAIC CHECKS
+======================================================================
+
+The following identities were independently checked symbolically:
+
+alpha^2=4*z*(1-z)/(3*(3+2*z)),
+
+m22*m33-m23^2=0,
+
+tau=(16*z+9)/(20*(2*z+3)),
+
+lambda_2=tau+1/10=(4*z+3)/(4*(2*z+3)),
+
+lambda_1=3/4-z/(2*(2*z+3)),
+
+d=3/(4*(2*z+3)),
+
+lambda_2*epsilon=5*z/(4*(2*z+3)),
+
+g_1=z/(2*(2*z+3)),
+
+(lambda_2*epsilon)/g_1=5/2.
+
+All normalization, positivity, ordering, orthogonality, and
+marginal identities are exact for 0<z<1.
+
+The symbolic verification supports the derivation; the proof
+itself is the exact algebraic construction above.
+
+======================================================================
+8. CLASSIFICATION AND NON-IMPLICATIONS
+======================================================================
+
+ESTABLISHED:
+
+1. A full admissible rho_AB of rank two exists for every 0<z<1.
+2. Gamma_B=0 exactly.
+3. g_2=0 exactly.
+4. lambda_2*epsilon/g_1=5/2 exactly.
+5. epsilon/T tends to 10/ln(3).
+6. The S8.13.15 first-order entropy coefficient is sharp.
+
+NOT ESTABLISHED:
+
+- A global finite-T equality or optimality statement.
+- A global finite-deficit inequality with coefficient 5/2.
+- Closure of the separate target entropy inequality beyond
+  the asymptotic leakage coefficient studied here.
+- Any change to Frozen Core or canonical architecture.
+
+The result is local/asymptotic with an exact realizing family.
+It does not claim that the finite-T upper envelope in S8.13.15
+is attained exactly for every positive T.
+
+======================================================================
+9. ARCHITECTURAL BOUNDARY
+======================================================================
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+VOLUMES II-V: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+S3-C3: DISCONTINUED; NOT REOPENED.
+RL-027: ACTIVE.
+
+RESEARCH RESULTS ONLY.
+No canonical definition, registry, architecture, or Frozen Core
+item is modified.
+
+======================================================================
+10. END-OF-SESSION REPORT
+======================================================================
+
+WORK_COMPLETED:
+Constructed and verified an exact rank-two admissible operator
+family with zero residual, zero second spectral tail deficit,
+and exact saturation of the local leakage coefficient.
+
+RESULT:
+The regime g_2=o(g_1) is operator-realizable. More strongly,
+g_2=0 and lambda_2*epsilon/g_1=5/2 hold identically.
+The entropy coefficient 10/ln(3) is asymptotically sharp.
+
+EVIDENCE:
+- Exact rank-one factorization of the residual 2x2 marginal block.
+- Exact normalized orthogonal eigenvectors.
+- Exact marginal reconstruction.
+- Exact Gamma_B=0.
+- Exact deficit and leakage identities.
+- Entropy Taylor expansion.
+- Independent symbolic algebra verification.
+
+FILES:
+Primary dependencies read:
+- S8.13.14
+- S8.13.15
+- S8.13.7
+- S8.13.9
+- S8.13.10
+- S8.13.12
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+
+COMMIT: PENDING.
+READBACK: PENDING.
+
+LIMITATIONS:
+No global finite-T optimality is claimed. The result establishes
+first-order sharpness only.
+
+NEXT_STEP:
+Replace the S8.13.15 open-sharpness status with the established
+exact rank-two realization and audit whether the remaining
+target inequality can use the stronger exact rank-two structure.
+Do not alter Frozen Core or canonical architecture.
+
+END OF CHECKPOINT
