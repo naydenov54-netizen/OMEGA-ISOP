@@ -1,0 +1,121 @@
+OMEGA-ISOP
+RL-027 RESEARCH CHECKPOINT
+ID: OI-RL-027-S8.13.22-CHARACTERISTIC-POLYNOMIAL-SCALAR-ENVELOPE-2026-12-08-v0.1
+Date: 2026-12-08
+Branch: main
+Status: ESTABLISHED EXACT INVARIANT REDUCTION; ONE-DIMENSIONAL ENTROPY BOUND UNRESOLVED
+Scope: Rank-two admissible states
+Research line: RL-027
+
+1. BLOCK NORMAL FORM
+
+From S8.13.21, after independent unitary changes of basis in the two rank-two subspaces, the equal-singular-value condition permits
+[Q R]^* beta_B [Q R] = [[A,cI_2],[cI_2,D]],
+with c>=0.
+
+Write the Hermitian 2x2 blocks in Pauli form:
+A=(p/2)I_2 + a.sigma,
+D=((1-p)/2)I_2 + d.sigma,
+where a,d are real three-vectors, sigma denotes the Pauli vector, and
+x=|a|^2,
+y=|d|^2,
+z=a dot d.
+
+Then
+Tr(A)=p, Tr(D)=1-p,
+gap(A)=2sqrt(x), gap(D)=2sqrt(y).
+
+2. EXACT CHARACTERISTIC POLYNOMIAL
+
+For a 2x2 block matrix with off-diagonal blocks cI_2,
+det([[A-lambda I,cI],[cI,D-lambda I]])
+= det(A-lambda I)det(D-lambda I)
+  - c^2 Tr((A-lambda I)(D-lambda I)) + c^4.
+
+Using Tr(A+D)=1 and Tr(AD)=p(1-p)/2+2z, the characteristic polynomial is
+lambda^4-lambda^3
++[-2c^2-p^2/2+p/2-x-y+1/4]lambda^2
++[c^2+p^2/4-px+py-p/4+x]lambda
++[c^4+c^2(p^2/2-p/2-2z)
+  +p^4/16-p^3/8-p^2x/4-p^2y/4+p^2/16+px/2+xy-x/4].
+
+The prescribed spectrum {1/2,1/4,3/20,1/10} has characteristic polynomial
+lambda^4-lambda^3+(131/400)lambda^2-(17/400)lambda+3/1600.
+
+3. CONSEQUENCES OF THE lambda^2 AND lambda COEFFICIENTS
+
+Matching these two coefficients gives, for p>1/2,
+x-y = 3/[400(2p-1)],
+x+y = -2c^2-p^2/2+p/2-31/400.
+
+Define q=2p-1. Since 1/2<=p<=3/4, 0<=q<=1/2. The case q=0 is impossible because the first identity would have a nonzero right side while x-y is finite. Thus q>0.
+
+Define the relaxed c=0 values
+x_0(q)=(3+19q-50q^3)/(800q),
+y_0(q)=(19q-3-50q^3)/(800q).
+
+The exact identities become
+x=x_0(q)-c^2,
+y=y_0(q)-c^2.
+
+Since D is positive definite, y>0. Hence y_0(q)>0, which requires
+19q-3-50q^3>0.
+On 0<q<=1/2 this implies q>q_0, where q_0 is the unique root in this interval of
+50q^3-19q+3=0
+(numerically q_0 approximately 0.17106915855).
+
+4. ENTROPY ENVELOPE
+
+The relative A-side orientation has already been optimized in S8.13.20. The minimum Bloch length compatible with fixed P is
+R=2(sqrt(x)-sqrt(y)).
+
+Because x-y=3/(400q)>0, R is positive. Substituting x=x_0-c^2 and y=y_0-c^2 gives
+R=2(x-y)/(sqrt(x)+sqrt(y)).
+
+For fixed q, increasing c^2 decreases both x and y while preserving x-y. Therefore sqrt(x)+sqrt(y) decreases and R increases. Since binary entropy h((1+R)/2) decreases for R>0, the conditional entropy
+F=h((1+q)/2)-h((1+R)/2)
+is minimized, at fixed q, by the relaxed value c=0.
+
+Consequently every feasible rank-two state obeys the exact scalar lower envelope
+F >= G(q),
+where
+G(q)=h((1+q)/2)-h((1+R_0(q))/2),
+R_0(q)=2(sqrt(x_0(q))-sqrt(y_0(q))),
+q_0<q<=1/2.
+
+This is a valid lower envelope even when c=0 is not itself feasible at that q; c=0 is used only as a relaxation of the invariant constraints.
+
+5. REMAINING COEFFICIENT AND FEASIBILITY CONDITION
+
+The constant coefficient of the characteristic polynomial must also match 3/1600. It imposes the additional exact equation
+c^4+c^2(p^2/2-p/2-2z)
++p^4/16-p^3/8-p^2x/4-p^2y/4+p^2/16+px/2+xy-x/4
+=3/1600,
+together with
+z^2<=xy.
+
+For c>0 this fixes z after p and c are chosen. For c=0 it becomes an additional scalar restriction on p and does not determine z. These conditions can only shrink the feasible set; they have not been discarded from the full problem.
+
+6. STATUS
+
+Established:
+- exact characteristic polynomial in block variables;
+- exact identities for x-y and x+y;
+- exact c-dependence x=x_0-c^2, y=y_0-c^2;
+- necessary q interval q>q_0;
+- rigorous scalar lower envelope F>=G(q).
+
+Not established:
+- analytic proof that G(q)>=h(1/4)-h(3/5) on (q_0,1/2];
+- use of the constant coefficient to sharpen the feasible q,c region;
+- rank-two global minimum;
+- ranks three and four or global minimum over all admissible states.
+
+No numerical scan is treated as proof.
+
+Frozen Core unchanged.
+Canonical Architecture unchanged.
+Volumes II-V unchanged.
+CE-V unchanged.
+S3-C3 remains discontinued.
+Research Results Only.
