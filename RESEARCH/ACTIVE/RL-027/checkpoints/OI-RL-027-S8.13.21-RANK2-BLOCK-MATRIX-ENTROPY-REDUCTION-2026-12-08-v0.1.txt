@@ -1,0 +1,116 @@
+OMEGA-ISOP
+RL-027 RESEARCH CHECKPOINT
+ID: OI-RL-027-S8.13.21-RANK2-BLOCK-MATRIX-ENTROPY-REDUCTION-2026-12-08-v0.1
+Date: 2026-12-08
+Branch: main
+Status: ESTABLISHED EXACT VARIATIONAL REDUCTION; MINIMUM UNRESOLVED
+Scope: Rank-two admissible states
+Research line: RL-027
+
+1. FIXED MARGINAL AND PROJECTION FORM
+
+beta_B = diag(1/2,1/4,3/20,1/10) > 0.
+
+For every admissible rank-two state, S8.13.19 gives a rank-two orthogonal projection P on C^4 such that
+p=Tr(beta_B P),
+sigma_1=beta_B^(1/2)P beta_B^(1/2)/p,
+sigma_2=beta_B^(1/2)(I-P)beta_B^(1/2)/(1-p).
+
+Choose isometries Q,R from C^2 to C^4 whose ranges are ran(P) and ran(I-P), respectively. Then [Q R] is unitary and in this adapted basis
+[Q R]^* beta_B [Q R] = [[A,C],[C^*,D]],
+where
+A=Q^* beta_B Q,
+C=Q^* beta_B R,
+D=R^* beta_B R.
+
+The matrices A,D are positive definite 2x2 matrices and C is 2x2.
+
+2. SPECTRA OF THE TWO B REDUCTIONS
+
+The nonzero eigenvalues of beta_B^(1/2)P beta_B^(1/2) are the eigenvalues of P beta_B P restricted to ran(P), namely the eigenvalues of A.
+
+Likewise, the nonzero eigenvalues of beta_B^(1/2)(I-P)beta_B^(1/2) are the eigenvalues of D.
+
+Since Tr(sigma_1)=Tr(sigma_2)=1,
+p=Tr(A),
+1-p=Tr(D).
+
+Let
+a = lambda_max(A)-lambda_min(A),
+d = lambda_max(D)-lambda_min(D).
+
+If d_1 and d_2 denote the spectral gaps of sigma_1 and sigma_2, then
+p*d_1=a,
+(1-p)*d_2=d.
+
+3. ORTHOGONAL-PURIFICATION CONDITION IN BLOCK FORM
+
+Use the factors
+F_1=beta_B^(1/2)Q/sqrt(p),
+F_2=beta_B^(1/2)R/sqrt(1-p).
+
+They satisfy
+F_1 F_1^*=sigma_1,
+F_2 F_2^*=sigma_2,
+F_1^*F_2=C/sqrt(p(1-p)).
+
+By polar decomposition, the two nonzero singular values of F_1^*F_2 are exactly the singular values of sqrt(sigma_1)sqrt(sigma_2). By S8.13.20, orthogonal purifications exist if and only if these two singular values are equal.
+
+Therefore the exact block condition is
+C^*C=c^2 I_2
+for some c>=0.
+
+This condition includes C=0.
+
+4. A-SIDE ENTROPY OPTIMIZATION
+
+For fixed sigma_1 and sigma_2, their two nonzero eigenvalues determine the lengths d_1,d_2 of the corresponding qubit Bloch vectors.
+
+When the orthogonal-purification condition holds, S8.13.20 shows that an antiparallel relative Bloch orientation is compatible with orthogonality. Therefore the smallest achievable length of the weighted A-side Bloch vector is
+R=max(0,p*d_1-(1-p)*d_2)
+ = max(0,a-d).
+
+The largest possible entropy of rho_A for fixed P is
+S(rho_A)_max=h((1+R)/2).
+
+Since S(rho_AB)=h(p), the smallest conditional entropy for fixed feasible P is
+F(P)=h(p)-h((1+R)/2),
+where
+p=Tr(A),
+R=max(0,lambda_max(A)-lambda_min(A)-lambda_max(D)+lambda_min(D)).
+
+5. EXACT RANK-TWO OPTIMIZATION PROBLEM
+
+The rank-two infimum is exactly the infimum of F(P) over rank-two projections P satisfying
+C^*C=c^2 I_2,
+where
+[Q R]^* beta_B [Q R]=[[A,C],[C^*,D]].
+
+The full 4x4 matrix in this block basis must retain the fixed spectrum
+{1/2,1/4,3/20,1/10}.
+The scalar p is constrained by
+1/4<=p<=3/4,
+and with the global eigenvalues ordered p>=1/2.
+
+6. STATUS
+
+Established:
+- projection parameterization of every rank-two admissible state;
+- exact block spectra for sigma_1 and sigma_2;
+- necessary and sufficient orthogonal-purification condition C^*C=c^2 I_2;
+- exact minimization over the relative A-side orientation;
+- reduction to F(P) on the feasible projection subset.
+
+Unresolved:
+- analytic minimization of F(P);
+- whether F(P)>=h(1/4)-h(3/5) for every feasible P;
+- global minimization over ranks two, three, and four.
+
+The checkpoint establishes a reduction, not the target entropy inequality.
+
+Frozen Core unchanged.
+Canonical Architecture unchanged.
+Volumes II-V unchanged.
+CE-V unchanged.
+S3-C3 remains discontinued.
+Research Results Only.
