@@ -1,0 +1,104 @@
+OMEGA-ISOP
+RL-027 RESEARCH CHECKPOINT
+ID: OI-RL-027-S8.13.19-RANK2-MARGINAL-PROJECTION-REDUCTION-2026-12-08-v0.1
+Date: 2026-12-08
+Branch: main
+Status: ESTABLISHED STRUCTURAL LEMMA; GLOBAL ENTROPY INEQUALITY UNRESOLVED
+Scope: Rank-two admissible states only
+Research line: RL-027
+
+1. FIXED DATA
+
+H_A = C^2, H_B = C^4.
+beta_B = diag(1/2, 1/4, 3/20, 1/10), hence beta_B > 0 and rank(beta_B)=4.
+
+Consider an admissible rank-two state
+rho_AB = p |u><u| + (1-p) |v><v|,
+where 1/2 <= p < 1, ||u||=||v||=1, and <u|v>=0.
+
+Define
+sigma_1 = Tr_A(|u><u|),
+sigma_2 = Tr_A(|v><v|).
+
+The fixed marginal condition is
+p sigma_1 + (1-p) sigma_2 = beta_B.
+
+2. EXACT RANK ARGUMENT
+
+Since |u> and |v> belong to C^2 tensor C^4,
+rank(sigma_1) <= 2 and rank(sigma_2) <= 2.
+
+For positive semidefinite matrices, the range of a sum is contained in the span of the individual ranges. Since beta_B has rank 4,
+4 = rank(beta_B) <= rank(sigma_1)+rank(sigma_2) <= 4.
+Therefore
+rank(sigma_1)=rank(sigma_2)=2,
+and their supports have zero intersection and span C^4.
+
+3. PROJECTION REDUCTION
+
+Since beta_B is strictly positive, define
+P = p beta_B^(-1/2) sigma_1 beta_B^(-1/2).
+
+The marginal identity gives
+I-P = (1-p) beta_B^(-1/2) sigma_2 beta_B^(-1/2).
+
+Thus
+0 <= P <= I,
+rank(P)=2,
+rank(I-P)=2.
+
+The eigenvalues of P lie in [0,1]. Rank(P)=2 means exactly two eigenvalues are nonzero. Rank(I-P)=2 means exactly two eigenvalues are strictly below 1. In dimension four, these conditions force the spectrum of P to be (1,1,0,0). Hence P is an orthogonal projection of rank two.
+
+Consequently,
+sigma_1 = beta_B^(1/2) P beta_B^(1/2) / p,
+sigma_2 = beta_B^(1/2) (I-P) beta_B^(1/2) / (1-p).
+
+Taking traces and using Tr(sigma_1)=Tr(sigma_2)=1 gives
+p = Tr(beta_B P),
+1-p = Tr(beta_B(I-P)).
+
+This establishes a necessary exact parameterization of the B-side pure-eigenvector reductions by rank-two orthogonal projections P.
+
+4. SPECTRAL WEIGHT INTERVAL
+
+For a rank-two orthogonal projection P, Ky Fan's variational principle gives
+sum(two smallest eigenvalues of beta_B) <= Tr(beta_B P) <= sum(two largest eigenvalues of beta_B).
+
+For the fixed beta_B,
+1/4 <= p <= 3/4.
+
+With the convention p >= 1/2, the admissible rank-two global spectrum is therefore
+(p,1-p), with 1/2 <= p <= 3/4.
+
+5. IMPORTANT FEASIBILITY LIMIT
+
+The projection reduction follows necessarily from every admissible rank-two state. The converse is not asserted: an arbitrary rank-two projection P produces normalized positive matrices sigma_1 and sigma_2 with the required weighted sum, but does not automatically guarantee that purifications |u>, |v> can be chosen orthogonal.
+
+The additional condition <u|v>=0 must remain explicit in any optimization over P. No entropy inequality has been proved by this checkpoint.
+
+6. RESEARCH CONSEQUENCE
+
+The rank-two positive-excess problem is reduced to:
+(a) a rank-two projection P relative to beta_B;
+(b) p=Tr(beta_B P);
+(c) the spectra of beta_B^(1/2)P beta_B^(1/2)/p and beta_B^(1/2)(I-P)beta_B^(1/2)/(1-p);
+(d) compatibility with orthogonal purifications;
+(e) relative orientation of the two A-side Bloch vectors.
+
+The target
+S(rho_AB)-S(rho_A) >= h(1/4)-h(3/5)
+remains UNRESOLVED for positive entropy excess, even within rank two.
+
+7. STATUS AND ARCHITECTURE BOUNDARY
+
+Established: exact projection reduction and interval 1/4 <= p <= 3/4.
+Not established: rank-two positive-excess entropy inequality.
+Not established: global minimum over all admissible states.
+No claim about rank-three or rank-four cases.
+
+Frozen Core: unchanged.
+Canonical Architecture: unchanged.
+Volumes II-V: unchanged.
+CE-V: unchanged.
+S3-C3: remains discontinued.
+Research Results Only.
