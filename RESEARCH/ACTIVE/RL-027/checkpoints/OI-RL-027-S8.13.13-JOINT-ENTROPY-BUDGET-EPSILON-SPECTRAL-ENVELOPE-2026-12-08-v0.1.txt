@@ -1,0 +1,435 @@
+OMEGA-ISOP
+RL-027 / JOINT ENTROPY-BUDGET OPTIMIZATION FOR EPSILON AND THE SECOND REDUCED SPECTRUM
+
+DOCUMENT_ID: OI-RL-027-S8.13.13-JOINT-ENTROPY-BUDGET-EPSILON-SPECTRAL-ENVELOPE
+VERSION: 0.1
+DATE: 2026-12-08
+STATUS: ANALYTICAL RESEARCH RESULT
+EVIDENCE_CLASS: EXACT SCALAR OPTIMIZATION OF ESTABLISHED OPERATOR INEQUALITIES
+PARENT:
+- OI-RL-027-S8.13.1-ENTROPY-EXCESS-KY-FAN-DEFICIT-STABILITY
+- OI-RL-027-S8.13.7-COUPLED-LEADING-SUPPORT-LEAKAGE-INEQUALITY
+- OI-RL-027-S8.13.8-RANK2-SCHUR-FACTOR-SPECTRAL-BOUND
+- OI-RL-027-S8.13.10-JOINT-RESIDUAL-TRACE-FEASIBILITY
+- OI-RL-027-S8.13.12-JOINT-CANCELLATION-SPECTRAL-SATURATION
+BRANCH: main
+BASE HEAD: a19ec4374e85cf9246554813f83eb1a75ce078f8
+CHANGE_CLASS: RESEARCH CHECKPOINT ONLY
+
+======================================================================
+1. TARGET
+======================================================================
+
+Derive a sharper explicit entropy-excess upper bound on
+
+epsilon = Tr(P0*sigma_2)
+
+and on lambda_max(sigma_2), by retaining the common entropy budget
+for g_1 and g_2 instead of combining their independent worst-case
+bounds.
+
+No new object, assumption, or architectural definition is introduced.
+
+======================================================================
+2. ESTABLISHED INPUTS
+======================================================================
+
+Put
+
+T = S(rho_AB)-h(1/4) >= 0,
+
+g_1 = 3/4-lambda_1 >= 0,
+g_2 = 1-lambda_1-lambda_2 >= 0.
+
+Then the exact spectral identity is
+
+lambda_2 = 1/4 + g_1 - g_2.                         (1)
+
+From S8.13.1, the two strict-cut contributions occur in the same
+nonnegative entropy-excess identity. Therefore
+
+T >= c_1*g_1 + c_2*g_2,                             (2)
+
+where
+
+c_1 = c(1/2)
+    = [(3/2)*ln(3/2)-1/2]/(1/2)
+    = 0.216395324324493146...,
+
+c_2 = c(1/4)
+    = [(5/4)*ln(5/4)-1/4]/(1/4)
+    = 0.115717756571048779...,
+
+and c(z)=[(1+z)*ln(1+z)-z]/z.
+
+From S8.13.7,
+
+epsilon <= (7/2)*g_1/lambda_2,                      (3)
+
+for lambda_2>0.
+
+From S8.13.8, under its positive-bottom-block condition,
+
+lambda_max(sigma_2)
+<= 3/(20*lambda_2) + epsilon.                       (4)
+
+The exact sufficient condition used below is
+
+lambda_2 > 3/20 + (7/2)*g_1,
+
+equivalently, by (1),
+
+1/10 > (5/2)*g_1 + g_2.                            (5)
+
+======================================================================
+3. OPTIMIZATION OF THE EPSILON ENVELOPE
+======================================================================
+
+We optimize
+
+g_1/lambda_2 = x/(1/4+x-y)
+
+over
+
+x>=0, y>=0, c_1*x+c_2*y<=T,
+
+where x=g_1 and y=g_2.
+
+Assume
+
+0<=T<c_2/4.                                        (6)
+
+For fixed x>0, the ratio is increasing in y because
+
+d/dy [x/(1/4+x-y)]
+= x/(1/4+x-y)^2 > 0.
+
+Thus its maximum occurs at the largest budget-compatible y:
+
+y=(T-c_1*x)/c_2.
+
+The resulting one-variable function is
+
+f(x)=x/[1/4-T/c_2+x*(1+c_1/c_2)].
+
+Its derivative is
+
+f'(x)=(1/4-T/c_2)/
+      [1/4-T/c_2+x*(1+c_1/c_2)]^2 > 0,
+
+by (6).
+
+Therefore the maximum occurs at
+
+x=T/c_1, y=0.
+
+Consequently,
+
+g_1/lambda_2
+<= (T/c_1)/(1/4+T/c_1).
+
+Combining with (3) gives the improved explicit bound
+
+epsilon <= E_joint(T),
+
+where
+
+E_joint(T)=3.5*T/(c_1/4+T).                         (7)
+
+This is a rigorous consequence of the joint budget, not an
+assumption that g_1 and g_2 attain independent maxima.
+
+======================================================================
+4. STRICT COMPARISON WITH THE PREVIOUS ENVELOPE
+======================================================================
+
+The previous independent substitution gave
+
+E_old(T)=3.5*(T/c_1)/(1/4-T/c_2),
+
+on its positive-denominator domain.
+
+For every T>0 with T<c_2/4,
+
+1/4+T/c_1 > 1/4-T/c_2.
+
+Hence
+
+E_joint(T) < E_old(T).                              (8)
+
+At T=0 both bounds vanish and have the same first-order slope:
+
+E_joint(T)
+= (14/c_1)*T + O(T^2),
+
+with
+
+14/c_1 = 64.696407114... .
+
+Thus the improvement is genuinely nonlinear/higher-order.
+It does not improve the first-order coefficient.
+
+======================================================================
+5. JOINT SPECTRAL ENVELOPE
+======================================================================
+
+Combining (3) and (4),
+
+lambda_max(sigma_2)
+<= [3/20+(7/2)*g_1]/[1/4+g_1-g_2].                  (9)
+
+We optimize the right side over the same joint budget.
+
+Let
+
+F(x,y)=(3/20+3.5*x)/(1/4+x-y).
+
+For fixed x, F is increasing in y. Thus set
+
+y=(T-c_1*x)/c_2.
+
+Then
+
+F_T(x)=
+(3/20+3.5*x)/
+(1/4-T/c_2+x*(1+c_1/c_2)).
+
+Its derivative has the sign of
+
+K(T)=3.5*(1/4-T/c_2)
+     -(3/20)*(1+c_1/c_2).
+
+At T=0,
+
+K(0)=0.4444959562775095... > 0.
+
+Therefore F_T is increasing in x throughout the domain
+
+T < T_deriv,
+
+where
+
+T_deriv =
+(c_2/3.5)*
+[3.5/4-(3/20)*(1+c_1/c_2)]
+= 0.01469602139009611... .
+
+The rank-two Schur condition (5) is guaranteed by the joint
+budget whenever
+
+T < T_schur,
+
+where
+
+T_schur =
+(1/10)/( (5/2)/c_1 + 1/c_2 )
+= 0.004951807537958639... .
+
+Since T_schur<T_deriv, the spectral optimization is valid
+throughout the sufficient Schur domain.
+
+The maximum is again attained in the scalar relaxation at
+
+g_1=T/c_1, g_2=0.
+
+Therefore
+
+lambda_max(sigma_2) <= L_joint(T),                  (10)
+
+where
+
+L_joint(T)=
+(3/20+3.5*T/c_1)/(1/4+T/c_1),
+
+for
+
+0<=T<T_schur.
+
+This strictly improves the previous independent envelope
+
+L_old(T)=
+(3/20+3.5*T/c_1)/(1/4-T/c_2)
+
+for every T>0 in this domain.
+
+At T=0,
+
+L_joint(0)=3/5.
+
+The first-order expansion is
+
+L_joint(T)
+=3/5 + [ (3.5-0.6)/((1/4)*c_1) ]*T + O(T^2)
+
+=3/5 + (11.6/c_1)*T + O(T^2).
+
+The first-order coefficient is approximately 53.607... .
+
+The previous independent envelope has a larger first-order
+coefficient because it combines g_1=T/c_1 with the incompatible
+choice g_2=T/c_2.
+
+======================================================================
+6. NUMERICAL COMPARISON
+======================================================================
+
+The following values are evaluations of the analytic envelopes,
+not numerical proof inputs.
+
+At T=0.0001:
+
+E_joint(T) = 0.006457703847...
+E_old(T)   = 0.006492081802...
+
+L_joint(T) = 0.605350668902...
+L_old(T)   = 0.608573287742...
+
+At T=0.001:
+
+E_joint(T) = 0.063522218735...
+E_old(T)   = 0.067012830540...
+
+L_joint(T) = 0.652632695523...
+L_old(T)   = 0.688495539051...
+
+At T=0.004:
+
+E_joint(T) = 0.240968703491...
+E_old(T)   = 0.300308524653...
+
+L_joint(T) = 0.799659782893...
+L_old(T)   = 0.996580245258...
+
+The improvement becomes material away from the infinitesimal
+limit, while the strict Schur domain remains satisfied.
+
+======================================================================
+7. LOGICAL AND DOMAIN AUDIT
+======================================================================
+
+L1 EXACT TARGET:
+Explicit entropy-excess bounds on epsilon and lambda_max(sigma_2).
+
+L2 PREMISES:
+Only (1)-(4), which are established in S8.13.1, S8.13.7,
+and S8.13.8, are used.
+
+L3 CIRCULARITY:
+The optimization does not assume the desired upper bound.
+It optimizes a necessary scalar envelope derived from established
+operator inequalities.
+
+L4 INDEPENDENT DERIVATION:
+The two-variable optimization is reduced exactly to one variable.
+The derivative signs are explicit.
+
+L5 COUNTERMODEL:
+The argument is an upper-bound derivation. It does not claim
+that the maximizing scalar pair is realized by a full rho_AB.
+The S8.13.11 family has g_1=0 and does not saturate the positive-T
+maximizer used here.
+
+L6 PREMISE REMOVAL:
+Without the joint budget (2), the incompatible independent
+substitution cannot be excluded.
+Without the exact identity (1), the improved denominator
+cannot be obtained.
+Without (3), no epsilon conclusion follows from this optimization.
+
+L7 DOMAIN:
+The epsilon envelope (7) holds for 0<=T<c_2/4.
+The spectral envelope (10) is asserted only on the stricter
+sufficient domain 0<=T<T_schur.
+
+L8 CLASSIFICATION:
+NON-CIRCULAR ANALYTICAL DERIVATION.
+The scalar optimization is exact.
+The resulting bounds are rigorous upper envelopes for all
+admissible states in their stated domains.
+
+L9 NON-IMPLICATIONS:
+- No claim that the scalar maximizing pair is operator-realizable.
+- No improvement in the first-order coefficient for epsilon.
+- No proof of the target entropy inequality from this result alone.
+- No global optimality claim.
+- No change to Frozen Core or canonical architecture.
+
+======================================================================
+8. RESULT
+======================================================================
+
+ESTABLISHED:
+
+epsilon <= 3.5*T/(c_1/4+T),
+
+and, for
+
+0<=T<0.004951807537958639...,
+
+lambda_max(sigma_2)
+<= (3/20+3.5*T/c_1)/(1/4+T/c_1).
+
+Both are strictly stronger than the envelopes obtained by
+independently substituting g_1<=T/c_1 and g_2<=T/c_2.
+
+The gain comes from respecting the shared entropy budget.
+
+NOT ESTABLISHED:
+
+- Optimality of either new envelope over the full operator class.
+- Attainability of the scalar maximizing pair.
+- A sharper first-order coefficient.
+- Closure of the target entropy inequality.
+
+======================================================================
+9. END-OF-SESSION REPORT
+======================================================================
+
+WORK_COMPLETED:
+Optimized the established epsilon and spectral inequalities
+over the joint entropy-deficit budget.
+
+RESULT:
+Derived the improved bounds (7) and (10), with exact domains
+and strict comparison against the previous independent envelopes.
+
+EVIDENCE:
+Exact entropy budget from S8.13.1/S8.13.10.
+Exact relation lambda_2=1/4+g_1-g_2.
+Exact one-variable derivative calculations.
+Schur-domain verification.
+
+FILES:
+Read:
+- S8.13.1
+- S8.13.6
+- S8.13.8
+- S8.13.10
+- S8.13.12
+- INDEPENDENT-REFEREE-AUDIT
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+
+COMMIT: PENDING.
+READBACK: PENDING.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+VOLUMES II-V: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+S3-C3: DISCONTINUED; NOT REOPENED.
+RL-027: ACTIVE.
+
+LIMITATIONS:
+The new bounds improve higher-order behavior but retain the
+same first-order coefficient for epsilon. They are scalar
+envelopes and are not claimed to be sharp over the operator class.
+
+NEXT_STEP:
+Investigate whether the joint entropy budget can be combined
+with the exact D(P)-dependent leakage inequality to improve
+the first-order coefficient, or prove that the coefficient
+7/2 is locally unavoidable under the current assumptions.
+
+END OF CHECKPOINT
