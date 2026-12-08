@@ -1,0 +1,295 @@
+OMEGA-ISOP
+RL-027 / EXACT TAIL-ENTROPY CONTROL OF THE LOCAL LEAKAGE ENVELOPE
+
+DOCUMENT_ID: OI-RL-027-S8.13.15-EXACT-TAIL-ENTROPY-LOCAL-LEAKAGE-ENVELOPE
+VERSION: 0.1
+DATE: 2026-12-08
+STATUS: ANALYTICAL LOCAL UPPER ENVELOPE; OPERATOR SHARPNESS OPEN
+EVIDENCE_CLASS: EXACT SPECTRAL ENTROPY LOWER BOUND + LOCAL OPERATOR LEAKAGE THEOREM
+PARENT:
+- OI-RL-027-S8.13.1-ENTROPY-EXCESS-KY-FAN-DEFICIT-STABILITY
+- OI-RL-027-S8.13.13-JOINT-ENTROPY-BUDGET-EPSILON-SPECTRAL-ENVELOPE
+- OI-RL-027-S8.13.14-LOCAL-SHARPENING-AND-OPERATOR-WITNESS
+BRANCH: main
+BASE HEAD: c99359dcde3844432b1b2e9b4557b26347eb357d
+CHANGE_CLASS: RESEARCH CHECKPOINT ONLY
+
+======================================================================
+1. TARGET AND RESULT
+======================================================================
+
+Combine the locally sharp operator estimate from S8.13.14 with
+the exact entropy of the first two eigenvalues and the total tail
+mass. The purpose is to improve the first-order entropy-excess
+coefficient without pretending that the scalar maximizer is
+operator-realizable.
+
+Let
+
+x=g_1=3/4-lambda_1,
+y=g_2=1-lambda_1-lambda_2,
+
+so that
+
+lambda_1=3/4-x,
+lambda_2=1/4+x-y,
+SUM_(i>=3) lambda_i=y.
+
+The S8.13.14 local theorem gives, for x sufficiently small,
+
+lambda_2*epsilon <= (5/2)*x + C*x^2,                (1)
+
+for some finite local constant C independent of the admissible
+state in the fixed neighborhood.
+
+MAIN RESULT:
+
+For every admissible state with sufficiently small entropy excess T,
+
+epsilon <= [10/ln(3)]*T + o(T).                     (2)
+
+Numerically,
+
+10/ln(3)=9.102392266268373...
+
+This improves the first-order coefficient 14/c_1 from the
+linear strict-cut entropy estimate.
+
+This is an upper envelope only. Its first-order sharpness over
+the full operator class is NOT established.
+
+======================================================================
+2. EXACT SPECTRAL ENTROPY LOWER BOUND
+======================================================================
+
+Let h(t)=-t*ln(t), with h(0)=0.
+
+By the definitions of x and y,
+
+lambda_1=3/4-x,
+lambda_2=1/4+x-y,
+SUM_(i>=3)lambda_i=y.
+
+The entropy of the tail obeys
+
+SUM_(i>=3) h(lambda_i) >= h(y),
+
+because for y>0,
+
+SUM_(i>=3)h(lambda_i)
+ =h(y)+y*H((lambda_i/y)_(i>=3))
+ >=h(y).
+
+Therefore the exact entropy excess satisfies
+
+T=SUM_i h(lambda_i)-h(3/4)-h(1/4)
+
+>= F(x,y),                                            (3)
+
+where
+
+F(x,y)
+ =h(3/4-x)+h(1/4+x-y)+h(y)-h(1/4).
+
+No operator assumptions beyond the already established
+majorization/spectral definitions are used in (3).
+
+For x,y tending to zero, Taylor expansion of the first two
+terms gives
+
+F(x,y)
+ =ln(3)*x
+  +y*ln(1/y)
+  +(1-ln(4))*y
+  +O((x+y)^2).                                       (4)
+
+The remainder is uniform in a sufficiently small neighborhood
+of (0,0), because the first two entropy arguments stay bounded
+away from zero there.
+
+Since y*ln(1/y) dominates every fixed multiple of y as y tends
+to zero, there exist constants delta>0 and K<infinity such that
+
+F(x,y)>=ln(3)*x-K*x^2                               (5)
+
+for 0<=x,y<=delta.
+
+Consequently, as T tends to zero,
+
+x <= T/ln(3)+O(T^2).                                 (6)
+
+More precisely, (5) first implies x=O(T), and substitution back
+into (5) gives (6).
+
+The same exact inequality (3) also implies y=o(T) along any
+sequence with T tending to zero and T bounded above by F(x,y).
+Indeed, for small x,y the positive y*ln(1/y) term cannot be
+bounded by O(T) unless y=O(T/ln(1/T)); hence y=o(T).
+This is the only tail estimate needed for the first-order
+denominator below.
+
+======================================================================
+3. COMBINATION WITH THE LOCAL OPERATOR LEAKAGE THEOREM
+======================================================================
+
+From S8.13.14,
+
+epsilon
+ <=[(5/2)*x+C*x^2]/(1/4+x-y).                        (7)
+
+By (6), x=O(T). By the tail estimate above, y=o(T).
+Therefore
+
+1/(1/4+x-y)=4+O(T),
+
+and (7) yields
+
+epsilon
+ <=10*x+O(T^2).
+
+Using (6),
+
+epsilon
+ <=[10/ln(3)]*T+O(T^2)+o(T^2).                       (8)
+
+In particular,
+
+limsup_(T->0+) epsilon/T <=10/ln(3).
+
+The stated robust asymptotic form is
+
+epsilon <=[10/ln(3)]*T+o(T).
+
+This improves the first-order coefficient obtained from
+T>=c_1*g_1+c_2*g_2, because
+
+10/ln(3) = 9.102392266...
+< 14/c_1 = 64.696407114... .
+
+The improvement comes from retaining the exact entropy cost
+of the tail eigenvalue mass y, rather than replacing it by a
+linear strict-cut estimate.
+
+======================================================================
+4. OPERATOR-REALIZABILITY AND SHARPNESS AUDIT
+======================================================================
+
+The scalar entropy lower bound (3) is valid for every admissible
+operator state. The local leakage estimate (1) is also an
+operator theorem. Their combination is therefore a valid
+operator-class upper bound.
+
+However, equality in (3) requires the tail mass y to be
+concentrated in a single eigenvalue. The formal first-order
+maximizing regime also requires y=o(x), and asymptotic
+saturation of (1) requires the local geometric ratios from
+S8.13.14.
+
+The S8.13.14 exact operator witness has
+
+g_2=g_1=x,
+
+and its spectrum is
+
+(3/4-x, 1/4, x, 0,...).
+
+For this witness,
+
+T=h(3/4-x)+h(1/4)+h(x)-h(3/4)-h(1/4)
+ =x*ln(1/x)+O(x),
+
+while
+
+epsilon=10*x+O(x^2).
+
+Hence
+
+epsilon/T ->0.
+
+This witness proves local sharpness of the coefficient 5/2
+with respect to g_1, but it does NOT prove sharpness of the
+coefficient 10/ln(3) with respect to T.
+
+No admissible family with y=o(x) and simultaneous saturation
+of the S8.13.14 local leakage coefficient has been constructed
+in this checkpoint.
+
+Therefore:
+
+- The upper bound (8) is established.
+- Its first-order optimality over the full operator class is open.
+- The scalar relaxation must not be described as attained.
+- No global finite-T optimality is claimed.
+
+======================================================================
+5. STATUS AND LIMITATIONS
+======================================================================
+
+ESTABLISHED:
+
+1. Exact tail entropy inequality (3).
+2. Local expansion (4).
+3. Consequence x<=T/ln(3)+O(T^2).
+4. Combination with the operator-local inequality gives
+   epsilon<=[10/ln(3)]*T+o(T).
+5. The coefficient is strictly smaller than 14/c_1.
+
+NOT ESTABLISHED:
+
+- Existence of an operator family attaining 10/ln(3).
+- A better coefficient than 10/ln(3).
+- A global finite-excess bound with this coefficient.
+- Closure of the target entropy inequality.
+- Any change to Frozen Core or canonical architecture.
+
+The key remaining obstruction is operator realizability in the
+regime y=o(x), together with simultaneous saturation of the
+local support-deficit estimate.
+
+======================================================================
+6. ARCHITECTURAL BOUNDARY
+======================================================================
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+VOLUMES II-V: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+S3-C3: DISCONTINUED; NOT REOPENED.
+RL-027: ACTIVE.
+
+This is a research checkpoint only.
+
+======================================================================
+7. END-OF-SESSION REPORT
+======================================================================
+
+WORK_COMPLETED:
+Combined the local operator leakage estimate with the exact
+entropy of the first two eigenvalues and the aggregate tail
+mass. Derived a stronger first-order entropy-excess upper
+envelope while keeping the operator-realizability boundary explicit.
+
+MAIN RESULT:
+
+epsilon <=[10/ln(3)]*T+o(T),
+
+where 10/ln(3)=9.102392266268373...
+
+EVIDENCE:
+- Exact entropy decomposition into leading eigenvalues and tail.
+- Concavity/normalization entropy bound for the tail.
+- Uniform local Taylor expansion.
+- S8.13.14 local operator inequality.
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+COMMIT: PENDING.
+READBACK: PENDING.
+
+NEXT STEP:
+Determine whether the regime y=o(x) can coexist with
+asymptotic saturation of lambda_2*epsilon/x ->5/2 under
+the full operator constraints. If not, derive the strongest
+operator-realizable entropy coefficient.
+
+END OF CHECKPOINT
