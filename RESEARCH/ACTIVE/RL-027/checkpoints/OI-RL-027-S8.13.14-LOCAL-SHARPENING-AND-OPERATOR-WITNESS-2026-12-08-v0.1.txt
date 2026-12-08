@@ -1,0 +1,467 @@
+OMEGA-ISOP
+RL-027 / LOCAL SHARPENING OF THE LEADING-SUPPORT LEAKAGE COEFFICIENT
+
+DOCUMENT_ID: OI-RL-027-S8.13.14-LOCAL-SHARPENING-AND-OPERATOR-WITNESS
+VERSION: 0.1
+DATE: 2026-12-08
+STATUS: ANALYTICAL LOCAL RESULT WITH EXACT OPERATOR SHARPNESS WITNESS
+EVIDENCE_CLASS: PSD BLOCK INEQUALITY + LOCAL GRASSMANNIAN EXPANSION + EXACT FINITE-DIMENSIONAL REALIZATION
+PARENT:
+- OI-RL-027-S8.13.3-LEADING-SCHMIDT-SUPPORT-STABILITY
+- OI-RL-027-S8.13.7-COUPLED-LEADING-SUPPORT-LEAKAGE-INEQUALITY
+- OI-RL-027-S8.13.9-OFF-DIAGONAL-CANCELLATION-BLOCK-BOUND
+- OI-RL-027-S8.13.10-JOINT-RESIDUAL-TRACE-FEASIBILITY
+- OI-RL-027-S8.13.13-JOINT-ENTROPY-BUDGET-EPSILON-SPECTRAL-ENVELOPE
+BRANCH: main
+BASE HEAD: 2e18e5de810be40f39ec51615423e6381dd2bc04
+CHANGE_CLASS: RESEARCH CHECKPOINT ONLY
+
+======================================================================
+1. TARGET AND RESULT
+======================================================================
+
+The S8.13.7 estimate is
+
+lambda_2*epsilon <= (7/2)*g_1,
+
+where
+
+epsilon=Tr(P0*sigma_2),
+g_1=3/4-lambda_1.
+
+The coefficient 7/2 was obtained by combining
+
+lambda_2*epsilon
+ =g_1+lambda_1*a-gamma_top,
+
+lambda_1*a <= (5/2)*D(P),
+0<=D(P)<=g_1,
+gamma_top>=0.
+
+This checkpoint retains the full positivity condition
+
+beta_B-lambda_1*sigma_1>=0,
+
+which follows by partial tracing
+rho_AB-lambda_1*|u_1><u_1|>=0.
+
+MAIN LOCAL RESULT:
+
+For all admissible states sufficiently close to the equality
+configuration (equivalently, for sufficiently small g_1),
+
+D(P) <= (3/5)*g_1 + O(g_1^2),
+
+lambda_1*a <= (3/2)*g_1 + O(g_1^2),
+
+and therefore
+
+lambda_2*epsilon <= (5/2)*g_1 + O(g_1^2).          (1)
+
+Thus the first-order coefficient 7/2 improves to 5/2.
+
+An exact admissible operator family constructed below satisfies
+
+lim (lambda_2*epsilon/g_1)=5/2.
+
+Consequently, 5/2 is locally sharp under the current operator
+assumptions. No smaller universal first-order coefficient is
+possible without an additional restriction.
+
+The result is local. It does not assert the finite-deficit
+inequality lambda_2*epsilon <= (5/2)*g_1 globally.
+
+======================================================================
+2. PSD BLOCK CONTROL OF THE SUPPORT DEFICIT
+======================================================================
+
+Use
+
+beta_B=diag(1/2,1/4,3/20,1/10),
+P0=diag(1,1,0,0),
+Q0=I-P0.
+
+Let P be the rank-two support projection of sigma_1, chosen as
+in S8.13.7, and put Q=I-P.
+
+Define
+
+D(P)=Tr(P0*beta_B)-Tr(P*beta_B),
+a=Tr(Q0*sigma_1).
+
+The established support estimate gives
+
+0<=D(P)<=g_1.
+
+Since sigma_1 is supported on ran(P),
+
+P*sigma_1*Q=0.
+
+The full marginal positivity gives
+
+M=beta_B-lambda_1*sigma_1>=0.
+
+Relative to ran(P) direct-sum ran(Q), write
+
+M=[ Q_1       P*beta_B*Q ]
+  [ Q*beta_B*P Q*beta_B*Q ],
+
+where
+
+Q_1=P*beta_B*P-lambda_1*sigma_1>=0.
+
+Its trace is exactly
+
+Tr(Q_1)
+ =Tr(P*beta_B)-lambda_1
+ =3/4-D(P)-lambda_1
+ =g_1-D(P).                                         (2)
+
+For any positive block matrix
+
+[ A C ]
+[ C† D ] >=0,
+
+the PSD block factorization implies
+
+||C||_F^2 <= Tr(A)*||D||_op.
+
+Applying this to M gives the exact inequality
+
+||P*beta_B*Q||_F^2
+ <=(g_1-D(P))*||Q*beta_B*Q||_op.                    (3)
+
+This constraint was not used in the derivation of the coefficient
+7/2. It couples the geometric motion of P to the unused leading
+marginal slack g_1-D(P).
+
+======================================================================
+3. LOCAL GEOMETRY NEAR P0
+======================================================================
+
+Since D(P)<=g_1 and g_1 tends to zero, P tends to P0.
+For sufficiently small g_1, ran(P) is the graph of a unique
+2x2 matrix Z from ran(P0) to ran(Q0).
+
+In the top/bottom basis, let
+
+B_t=diag(1/2,1/4),
+B_b=diag(3/20,1/10),
+
+and let
+
+Delta_ij=(B_t)_ii-(B_b)_jj.
+
+The four gaps are
+
+Delta_11=7/20,
+Delta_12=2/5,
+Delta_21=1/10,
+Delta_22=3/20.
+
+In particular,
+
+min Delta_ij=1/10.
+
+The graph-projection expansion gives
+
+D(P)
+ =SUM_(i=1)^2 SUM_(j=1)^2
+    Delta_ij*|Z_ji|^2
+  +O(||Z||^4).                                      (4)
+
+The off-diagonal block has the expansion
+
+||P*beta_B*Q||_F^2
+ =SUM_(i=1)^2 SUM_(j=1)^2
+    Delta_ij^2*|Z_ji|^2
+  +O(||Z||^4).                                      (5)
+
+Because Delta_ij>=1/10, equations (4)-(5) imply
+
+||P*beta_B*Q||_F^2
+ >=(1/10)*D(P)-O(D(P)^2).                           (6)
+
+The bottom compression also satisfies
+
+||Q*beta_B*Q||_op
+ <=3/20+O(D(P)).                                    (7)
+
+The remainders in (4)-(7) are uniform in a sufficiently small
+neighborhood of P0. This follows from analyticity of the graph
+projection in Z and the equivalence D(P)~||Z||^2 there.
+
+======================================================================
+4. IMPROVED FIRST-ORDER DEFICIT RELATION
+======================================================================
+
+Combining (3), (6), and (7),
+
+(1/10)*D(P)-O(D(P)^2)
+ <=(g_1-D(P))*(3/20+O(D(P))).
+
+Since D(P)<=g_1, all quadratic remainder terms are O(g_1^2).
+Rearranging gives
+
+(1/4)*D(P)
+ <=(3/20)*g_1+O(g_1^2).
+
+Therefore
+
+D(P)<=(3/5)*g_1+O(g_1^2).                           (8)
+
+Insert (8) into the exact S8.13.7 coupled trace estimate
+
+lambda_1*a<=(5/2)*D(P).
+
+It follows that
+
+lambda_1*a<=(3/2)*g_1+O(g_1^2).                     (9)
+
+The exact P0 trace identity is
+
+lambda_2*epsilon
+ =g_1+lambda_1*a-gamma_top.
+
+Since Gamma_B>=0 gives gamma_top>=0, equation (9) yields
+
+lambda_2*epsilon
+ <=(5/2)*g_1+O(g_1^2).                              (10)
+
+This is the claimed local improvement.
+
+The argument uses the full positivity beta_B-lambda_1*sigma_1>=0.
+It does not infer orthogonality of sigma_1 and sigma_2.
+
+======================================================================
+5. EXACT OPERATOR FAMILY ATTAINING THE COEFFICIENT 5/2
+======================================================================
+
+We now construct a full admissible rho_AB, not merely scalar
+deficit data.
+
+Let theta>0 be sufficiently small, and put
+
+s=sin(theta),
+c=cos(theta),
+
+e_2=c|2>+s|3>,
+e_3=-s|2>+c|3>.
+
+Define
+
+alpha<0,
+beta>0,
+alpha^2+beta^2=1,
+alpha*beta=-(2/3)*s*c.
+
+Equivalently,
+
+alpha^2
+ =(1-sqrt(1-(16/9)*s^2*c^2))/2,
+beta=sqrt(1-alpha^2).
+
+Set
+
+b_22=1/4-(1/10)*s^2,
+
+lambda_1=3/4-(1/10)*s^2-(3/20)*alpha^2,
+lambda_2=1/4,
+
+r=(1/10)*s^2+(3/20)*alpha^2.
+
+For sufficiently small theta,
+
+lambda_1>lambda_2>r>0.
+
+Define normalized orthogonal vectors in C^2 tensor C^4:
+
+|u_1>
+ =sqrt((1/2)/lambda_1)*|0>|1>
+  +sqrt((b_22-(3/20)*alpha^2)/lambda_1)*|1>|e_2>,
+
+|u_2>
+ =sqrt(3/5)*|0>*(alpha|e_2>+beta|e_3>)
+  +sqrt(2/5)*|1>|4>,
+
+|u_3>=|1>|e_3>.
+
+The three vectors are orthonormal. Define
+
+rho_AB
+ =lambda_1*|u_1><u_1|
+  +(1/4)*|u_2><u_2|
+  +r*|u_3><u_3|.
+
+This is a normalized positive operator with ordered nonzero
+eigenvalues lambda_1, lambda_2, r.
+
+Its B marginal is exactly beta_B. To verify the only
+nontrivial 2x2 block, note that
+
+(3/20)*alpha*beta=-(1/10)*s*c,
+
+and
+
+(3/20)*beta^2+r=3/20+(1/10)*s^2.
+
+Thus the e_2/e_3 block of the marginal is exactly the rotation
+of diag(1/4,3/20) by theta. The |1> and |4> diagonal entries
+are exactly 1/2 and 1/10.
+
+The reduced states and residual are
+
+sigma_1
+ =[(1/2)/lambda_1]*|1><1|
+  +[(b_22-(3/20)*alpha^2)/lambda_1]*|e_2><e_2|,
+
+sigma_2
+ =(3/5)*|alpha*e_2+beta*e_3>
+          <alpha*e_2+beta*e_3|
+  +(2/5)*|4><4|,
+
+Gamma_B=r*|e_3><e_3|>=0.
+
+Hence every operator positivity and normalization condition
+used in S8.13.7-S8.13.10 is satisfied.
+
+======================================================================
+6. DEFICITS AND SHARPNESS LIMIT
+======================================================================
+
+For this family, the leading support is
+
+P=|1><1|+|e_2><e_2|.
+
+The exact quantities are
+
+D(P)=(1/10)*s^2,
+
+g_1=3/4-lambda_1
+   =(1/10)*s^2+(3/20)*alpha^2
+   =r,
+
+g_2=1-lambda_1-lambda_2=r,
+
+a=Tr(Q0*sigma_1)
+ =(b_22-(3/20)*alpha^2)*s^2/lambda_1,
+
+epsilon=Tr(P0*sigma_2)
+ =(3/5)*(alpha*c-beta*s)^2,
+
+gamma_top=Tr(P0*Gamma_B)=r*s^2.
+
+As theta tends to zero,
+
+alpha=-(2/3)*theta+O(theta^3),
+beta=1+O(theta^2),
+
+g_1=(1/6)*theta^2+O(theta^4),
+
+D(P)=(1/10)*theta^2+O(theta^4),
+
+lambda_1*a=(1/4)*theta^2+O(theta^4),
+
+epsilon=(5/3)*theta^2+O(theta^4),
+
+gamma_top=O(theta^4).
+
+Consequently,
+
+D(P)/g_1 -> 3/5,
+
+lambda_1*a/g_1 -> 3/2,
+
+lambda_2*epsilon/g_1 -> 5/2.
+
+Therefore the coefficient 5/2 in (10) is attained
+asymptotically by full admissible operator states.
+
+The previous coefficient 7/2 is not locally sharp.
+The improved coefficient 5/2 is locally sharp.
+
+======================================================================
+7. CONSEQUENCES AND LIMITATIONS
+======================================================================
+
+ESTABLISHED:
+
+1. The full marginal positivity yields the exact block inequality
+   (3).
+
+2. The local geometry of the fixed beta_B spectrum yields
+   D(P)<=(3/5)*g_1+O(g_1^2).
+
+3. The leading leakage satisfies
+   lambda_1*a<=(3/2)*g_1+O(g_1^2).
+
+4. The second-state top mass satisfies
+   lambda_2*epsilon<=(5/2)*g_1+O(g_1^2).
+
+5. An exact admissible operator family attains the coefficient
+   5/2 in the first-order limit.
+
+NOT ESTABLISHED:
+
+- A global finite-deficit inequality with coefficient 5/2.
+- A sharper first-order coefficient under the current assumptions.
+- A sharp entropy-excess coefficient in T after optimizing all
+  joint spectral deficits.
+- Closure of the target entropy inequality.
+- Global optimality or exclusion of rank-three/rank-four
+  extreme minimizers.
+
+The operator family proves local sharpness in g_1. It does not
+by itself prove sharpness of the entropy-budget envelope in T.
+
+======================================================================
+8. ARCHITECTURAL BOUNDARY
+======================================================================
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+VOLUMES II-V: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+S3-C3: DISCONTINUED; NOT REOPENED.
+RL-027: ACTIVE.
+
+This is a research checkpoint only. No canonical definition,
+architecture, registry, or Frozen Core item is modified.
+
+======================================================================
+9. END-OF-SESSION REPORT
+======================================================================
+
+WORK_COMPLETED:
+Retained the full PSD marginal beta_B-lambda_1*sigma_1>=0.
+Used its off-diagonal block to constrain the support-plane
+deficit D(P). Derived a sharper local first-order leakage
+coefficient and constructed an exact operator family attaining it.
+
+MAIN RESULT:
+
+lambda_2*epsilon <=(5/2)*g_1+O(g_1^2),
+
+with the coefficient 5/2 locally sharp.
+
+EVIDENCE:
+- Exact PSD block inequality.
+- Analytic graph-projection expansions.
+- Exact normalized orthogonal eigenvector construction.
+- Exact recovery of beta_B.
+- Exact residual Gamma_B>=0.
+- First-order asymptotic saturation.
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+
+COMMIT: PENDING.
+READBACK: PENDING.
+
+NEXT STEP:
+Optimize the new local inequality jointly with the common
+entropy budget T>=c_1*g_1+c_2*g_2, while preserving the
+operator-realizability boundary. Do not claim that the scalar
+maximizer is realizable unless a full operator family is supplied.
+
+END OF CHECKPOINT
