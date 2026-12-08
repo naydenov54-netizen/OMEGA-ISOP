@@ -1,0 +1,103 @@
+OMEGA-ISOP
+RL-027 RESEARCH CHECKPOINT
+ID: OI-RL-027-S8.13.20-RANK2-ORTHOGONAL-PURIFICATION-FEASIBILITY-2026-12-08-v0.1
+Date: 2026-12-08
+Branch: main
+Status: ESTABLISHED RANK-TWO FEASIBILITY CRITERION; ENTROPY OPTIMIZATION UNRESOLVED
+Scope: Rank-two admissible states with fixed beta_B
+Research line: RL-027
+
+1. INPUT FROM S8.13.19
+
+beta_B = diag(1/2,1/4,3/20,1/10) > 0.
+
+Every admissible rank-two state has
+rho_AB = p|u><u|+(1-p)|v><v|,
+<u|v>=0,
+and B reductions sigma_1=Tr_A(|u><u|), sigma_2=Tr_A(|v><v|), both of rank exactly two.
+
+They obey
+p sigma_1+(1-p)sigma_2=beta_B.
+
+By S8.13.19, there is a rank-two orthogonal projection P such that
+sigma_1=beta_B^(1/2)P beta_B^(1/2)/p,
+sigma_2=beta_B^(1/2)(I-P)beta_B^(1/2)/(1-p),
+p=Tr(beta_B P).
+
+2. ORTHOGONAL PURIFICATION CRITERION
+
+Fix any two rank-two density operators sigma_1 and sigma_2 on C^4.
+
+Every purification of sigma_i in C^2 tensor C^4 is related to a canonical purification by a unitary on the A factor (up to irrelevant phases and basis conventions).
+
+Let K be the 2x2 overlap matrix between canonical Schmidt frames. Its singular values are precisely the two singular values s_1,s_2 of sqrt(sigma_1)sqrt(sigma_2), equivalently the square roots of the two nonzero eigenvalues of
+sqrt(sigma_1) sigma_2 sqrt(sigma_1)
+on supp(sigma_1).
+
+The overlap of two purifications after a relative A-unitary U has the form Tr(U K), with U ranging over U(2).
+
+By singular-value decomposition and phase choice,
+min_{U in U(2)} |Tr(U K)| = |s_1-s_2|.
+
+Therefore orthogonal purifications exist if and only if
+s_1=s_2.
+
+Equivalently, for some c >= 0,
+sqrt(sigma_1) sigma_2 sqrt(sigma_1) = c^2 Pi_1,
+where Pi_1 is the orthogonal projection onto supp(sigma_1).
+The case c=0 includes orthogonal B supports.
+
+3. CONSEQUENCE FOR THE PROJECTION PARAMETERIZATION
+
+For a rank-two projection P, define
+sigma_1(P)=beta_B^(1/2)P beta_B^(1/2)/p,
+sigma_2(P)=beta_B^(1/2)(I-P)beta_B^(1/2)/(1-p),
+p=Tr(beta_B P).
+
+The projection P corresponds to at least one admissible rank-two state if and only if the two nonzero singular values of
+sqrt(sigma_1(P))sqrt(sigma_2(P))
+are equal.
+
+Thus the exact rank-two feasible set is not the full Grassmannian of rank-two projections. It is the subset satisfying this additional scalar-singular-value condition.
+
+4. RELATIVE A-SIDE ORIENTATION
+
+When s_1=s_2, K is either zero or a positive scalar times a unitary matrix V.
+
+For nonzero K, the orthogonality condition becomes
+Tr(U V)=0.
+A 2x2 traceless unitary is, up to a global phase, i times n dot sigma for a unit Bloch vector n. Its adjoint action on Bloch vectors is a rotation by pi about n.
+
+The axis n can be chosen perpendicular to the first A-side Bloch vector. Therefore an antiparallel relative orientation of the two A-side Bloch vectors is compatible with orthogonal purifications whenever the singular-value criterion holds. The zero-overlap case K=0 also permits arbitrary relative A orientation.
+
+Consequently, for fixed feasible P, the largest possible entropy of rho_A is attained by choosing the two A-side Bloch vectors antiparallel. If d_i is the difference of the two eigenvalues of sigma_i, this gives
+|r_A|_min = max(0, p d_1-(1-p)d_2),
+and
+S(rho_A)_max = h((1+|r_A|_min)/2).
+
+5. EXACT RANK-TWO VARIATIONAL REDUCTION
+
+The minimum conditional entropy over admissible rank-two states is therefore reduced to minimizing
+h(p)-h((1+R(P))/2)
+over rank-two orthogonal projections P satisfying the equal-singular-values feasibility condition, where
+p=Tr(beta_B P),
+d_1 = difference of the two nonzero eigenvalues of sigma_1(P),
+d_2 = difference of the two nonzero eigenvalues of sigma_2(P),
+R(P)=max(0,p d_1-(1-p)d_2).
+
+This is an exact finite-dimensional reduction, not yet an evaluated minimum.
+
+6. LIMITATIONS AND STATUS
+
+Established: rank-two marginal projection reduction; exact orthogonal-purification feasibility criterion; compatibility of antiparallel A-side Bloch orientation under that criterion.
+Unresolved: minimization of the resulting function over feasible P.
+Unresolved: whether the M2 candidate h(1/4)-h(3/5) is a lower bound for all rank-two admissible states.
+Unresolved: global minimization including ranks three and four.
+
+No numerical search is promoted to proof.
+Frozen Core unchanged.
+Canonical Architecture unchanged.
+Volumes II-V unchanged.
+CE-V unchanged.
+S3-C3 remains discontinued.
+Research Results Only.
