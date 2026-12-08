@@ -1,0 +1,259 @@
+OMEGA-ISOP
+RL-027 / REDUCED-STATE ENTROPY AUDIT OF THE EXACT RANK-TWO SHARPNESS FAMILY
+
+DOCUMENT_ID: OI-RL-027-S8.13.17-RANK2-FAMILY-REDUCED-ENTROPY-AUDIT
+VERSION: 0.1
+DATE: 2026-12-08
+STATUS: EXACT FAMILY AUDIT ESTABLISHED; TARGET OPTIMALITY NOT CLOSED
+EVIDENCE_CLASS: EXACT REDUCED-STATE DERIVATION + MONOTONICITY PROOF
+PARENT:
+- OI-RL-027-S8.13.16-EXACT-RANK2-REALIZATION-OF-ENTROPY-SHARP-COEFFICIENT
+- OI-RL-027-M2-GLOBAL-LOWER-BOUND-2026-12-07
+BRANCH: main
+BASE HEAD: cdaca71f72a4cc9317efd9ec419b9059fe473b2f
+CHANGE_CLASS: RESEARCH CHECKPOINT ONLY
+
+======================================================================
+1. EXACT QUESTION
+======================================================================
+
+S8.13.16 constructs an admissible rank-two family which realizes
+the first-order sharp leakage coefficient 10/ln(3).
+
+The present audit asks whether that same family also approaches
+the separate M2 candidate conditional-entropy value
+
+C_candidate = h(1/4)-h(3/5),
+
+where h(t)=-t*ln(t)-(1-t)*ln(1-t).
+
+No new operator family or mathematical object is introduced.
+
+======================================================================
+2. EXACT REDUCED A STATE
+======================================================================
+
+Retain the notation and eigenvectors of S8.13.16:
+
+z in (0,1),
+x=z/(2*(2*z+3)),
+lambda_1=3/4-x,
+lambda_2=1/4+x,
+d=3/(4*(2*z+3)),
+tau=(16*z+9)/(20*(2*z+3)).
+
+The A reductions of the two pure eigenvectors are diagonal in
+the fixed basis |0>,|1>:
+
+Tr_B(|u_1><u_1|)
+ =diag((1/2)/lambda_1,d/lambda_1),
+
+Tr_B(|u_2><u_2|)
+ =diag(tau/lambda_2,(1/10)/lambda_2).
+
+Since rho_AB is the spectral mixture with weights lambda_1,
+lambda_2,
+
+rho_A
+ =diag(1/2+tau,d+1/10).
+
+Therefore
+
+spec(rho_A)=(a(z),1-a(z)),
+
+where
+
+a(z)=(36*z+39)/(20*(2*z+3)),
+1-a(z)=(4*z+21)/(20*(2*z+3)).
+
+The two entries are positive and sum exactly to one.
+
+======================================================================
+3. CONDITIONAL ENTROPY ALONG THIS FAMILY
+======================================================================
+
+The spectrum of rho_AB is (lambda_1,lambda_2), so
+
+S(rho_AB)=h(lambda_2).
+
+Also S(rho_A)=h(a(z))=h(1-a(z)).
+
+Define the conditional entropy along this family by
+
+C(z)=S(rho_AB)-S(rho_A)
+    =h(lambda_2(z))-h(b(z)),
+
+where
+
+lambda_2(z)=(4*z+3)/(4*(2*z+3)),
+b(z)=1-a(z)=(4*z+21)/(20*(2*z+3)).
+
+For every 0<z<1,
+
+1/4<lambda_2(z)<7/20<1/2,
+1/4<b(z)<7/20<1/2.
+
+Their derivatives are
+
+lambda_2'(z)=3/(2*(2*z+3)^2)>0,
+
+b'(z)=-3/(2*(2*z+3)^2)<0.
+
+For 0<t<1/2,
+
+h'(t)=ln((1-t)/t)>0.
+
+Consequently,
+
+C'(z)
+ =h'(lambda_2)*lambda_2'
+  -h'(b)*b'
+ >0.
+
+Thus C(z) is strictly increasing on (0,1).
+
+Its infimum is the z->0+ boundary value:
+
+inf C(z)=h(1/4)-h(7/20)
+        = -0.08511149441582422... nats.
+
+The endpoint z=0 is not part of the parameter interval, so this
+is an infimum, not an attained value within the family.
+
+======================================================================
+4. COMPARISON WITH THE M2 CANDIDATE
+======================================================================
+
+The M2 candidate recorded in the global-bound checkpoint is
+
+C_candidate=h(1/4)-h(3/5)
+           =h(1/4)-h(2/5)
+           =-0.11067652239044823... nats.
+
+Since
+
+7/20<2/5<1/2
+
+and h is strictly increasing on (0,1/2),
+
+h(7/20)<h(2/5).
+
+Therefore
+
+inf C(z)
+ =h(1/4)-h(7/20)
+ >h(1/4)-h(2/5)
+ =C_candidate.
+
+Hence the S8.13.16 family does NOT approach or attain the M2
+candidate conditional-entropy value.
+
+This is a rigorous family-specific exclusion. It does not show
+that the M2 candidate is globally optimal, and it does not exclude
+other admissible rank-two families.
+
+======================================================================
+5. STATUS CORRECTION AND DEPENDENCY REDUCTION
+======================================================================
+
+The S8.13.15 statement that first-order sharpness was open is
+superseded by S8.13.16.
+
+Current correct status:
+
+ESTABLISHED:
+1. The universal asymptotic upper coefficient is 10/ln(3).
+2. S8.13.16 realizes this coefficient with an exact admissible
+   rank-two family satisfying g_2=0 and Gamma_B=0.
+3. Therefore 10/ln(3) is the optimal first-order coefficient
+   for epsilon versus T over the stated admissible operator class.
+4. The reduced A entropy of that exact family is given above.
+5. Its conditional entropy is strictly increasing in z and has
+   infimum h(1/4)-h(7/20).
+
+NOT ESTABLISHED:
+1. A global finite-T optimality statement for the leakage envelope.
+2. The M2 candidate value C_candidate as the global minimum.
+3. Exclusion of other rank-two, rank-three, or rank-four
+   admissible minimizers.
+4. Closure of the unrestricted target entropy inequality.
+
+The unresolved M2 problem is not the same as the entropy-sharp
+leakage-coefficient problem. The latter is now closed at
+first order; the former remains open.
+
+======================================================================
+6. NEXT MATHEMATICAL STEP
+======================================================================
+
+Do not continue optimizing the already-sharp first-order leakage
+coefficient.
+
+Return to the exact M2 conditional-entropy target. The next
+useful task is to test the existing equality-structure constraints
+for rank-two states against the candidate A-spectrum (3/5,2/5),
+without assuming that the S8.13.16 family is extremal.
+
+Any reduction must use the existing admissibility equations and
+must either prove a stronger lower bound or produce a full
+admissible counterexample. Scalar spectral data alone are
+insufficient.
+
+======================================================================
+7. ARCHITECTURAL BOUNDARY
+======================================================================
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+VOLUMES II-V: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+S3-C3: DISCONTINUED; NOT REOPENED.
+RL-027: ACTIVE.
+
+RESEARCH RESULTS ONLY.
+No canonical definition, registry, architecture, or Frozen Core
+item is modified.
+
+======================================================================
+8. END-OF-SESSION REPORT
+======================================================================
+
+WORK_COMPLETED:
+Derived the exact A marginal of the S8.13.16 rank-two family.
+Proved strict monotonicity of its conditional entropy.
+Compared its infimum with the existing M2 candidate value.
+
+RESULT:
+The family realizes the sharp first-order leakage coefficient,
+but cannot attain or approach the M2 candidate conditional entropy.
+This separates two previously adjacent but mathematically distinct
+optimization targets.
+
+EVIDENCE:
+Exact partial traces, rational formulas, derivative signs, and
+strict monotonicity of binary entropy on (0,1/2).
+
+FILES:
+Read:
+- S8.13.16 exact rank-two realization
+- S8.13.15 exact tail-entropy envelope
+- S8.13.14 local operator witness
+- S8.13.13 joint entropy budget
+- S8.13.7 coupled leading-support leakage inequality
+- M2 global lower-bound checkpoint
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+
+COMMIT: PENDING.
+READBACK: PENDING.
+
+LIMITATIONS:
+The result concerns only the S8.13.16 family. It does not establish
+the global M2 optimum or exclude other admissible families.
+
+NEXT_STEP:
+Audit the existing rank-two equality constraints for the M2 target
+against spec(rho_A)=(3/5,2/5), using full operator admissibility.
+
+END OF CHECKPOINT
