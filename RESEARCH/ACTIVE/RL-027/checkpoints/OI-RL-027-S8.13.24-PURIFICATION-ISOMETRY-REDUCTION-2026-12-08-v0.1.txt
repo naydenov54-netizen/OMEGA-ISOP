@@ -1,0 +1,257 @@
+OMEGA-ISOP
+RL-027 RESEARCH CHECKPOINT
+
+ID: OI-RL-027-S8.13.24-PURIFICATION-ISOMETRY-REDUCTION-2026-12-08-v0.1
+Date: 2026-12-08
+Branch: main
+Status: ESTABLISHED EXACT REPARAMETERIZATION
+Classification: STRUCTURAL REDUCTION; TARGET ENTROPY INEQUALITY UNRESOLVED
+Scope: H_A=C^2, H_B=C^4, beta_B=diag(1/2,1/4,3/20,1/10)
+
+1. PURPOSE
+
+Replace the Kraus-matrix parameterization of rank-r states in E_2(beta_B) by an exact isometric parameterization obtained from purification.
+
+The reduction is intended for r=3 and r=4. It does not assert the target entropy inequality and does not alter the Frozen Core or canonical architecture.
+
+2. FIXED DATA
+
+beta_B = diag(1/2,1/4,3/20,1/10) > 0.
+
+E_2(beta_B) = {rho_AB >= 0 : Tr_A(rho_AB)=beta_B}.
+
+f(rho_AB)=S(rho_AB)-S(rho_A).
+
+M2=h(1/4)-h(3/5).
+
+Let rho_AB be any state in E_2(beta_B) with rank exactly r, where r is 2, 3, or 4.
+
+3. PURIFICATION CONSTRUCTION
+
+Choose a minimal purification |Psi>_ABE of rho_AB with dim(E)=r:
+
+rho_AB = Tr_E(|Psi><Psi|).
+
+Since rho_AB has rank r, the E marginal rho_E is positive definite on E and has rank r.
+
+The fixed B marginal is
+
+Tr_AE(|Psi><Psi|)=beta_B.
+
+Because beta_B is positive definite on C^4, the Schmidt decomposition across B | AE has exactly four nonzero Schmidt coefficients. Therefore there are orthonormal vectors |phi_b> in C^2 tensor C^r such that
+
+|Psi> = SUM_(b=1)^4 sqrt(beta_b) |b>_B tensor |phi_b>_AE.
+
+Define W:C^4 -> C^2 tensor C^r by
+
+W|b> = |phi_b>.
+
+The orthonormality of the four |phi_b> is exactly
+
+W^dagger W=I_4.
+
+Thus W is an isometry.
+
+Define
+
+omega_AE = Tr_B(|Psi><Psi|).
+
+The Schmidt representation gives the exact identity
+
+omega_AE = W beta_B W^dagger.
+
+4. MARGINAL IDENTITIES
+
+Tracing omega_AE over E gives
+
+Tr_E(omega_AE)=Tr_E Tr_B(|Psi><Psi|)=rho_A.
+
+Tracing omega_AE over A gives
+
+Tr_A(omega_AE)=Tr_A Tr_B(|Psi><Psi|)=rho_E.
+
+Since |Psi> is a purification of rho_AB,
+
+S(rho_AB)=S(rho_E).
+
+Consequently,
+
+f(rho_AB)
+= S(rho_AB)-S(rho_A)
+= S(Tr_A(omega_AE))-S(Tr_E(omega_AE)).
+
+Using omega_AE=W beta_B W^dagger, the exact objective becomes
+
+F_r(W)
+= S(Tr_A(W beta_B W^dagger))
+  - S(Tr_E(W beta_B W^dagger)),
+
+subject to
+
+W^dagger W=I_4.
+
+5. CONVERSE: NO STATES LOST BY THE PARAMETERIZATION
+
+Take any isometry
+
+W:C^4 -> C^2 tensor C^r.
+
+Write |phi_b>=W|b>, and define
+
+|Psi> = SUM_(b=1)^4 sqrt(beta_b) |b>_B tensor |phi_b>_AE.
+
+Since W is an isometry, the |phi_b> are orthonormal and |Psi> is normalized.
+
+Define
+
+rho_AB=Tr_E(|Psi><Psi|).
+
+Then
+
+Tr_A(rho_AB)=beta_B.
+
+Also,
+
+rho_E=Tr_AB(|Psi><Psi|)=Tr_A(W beta_B W^dagger).
+
+The Schmidt-rank identity for a pure bipartite state across AB | E gives
+
+rank(rho_AB)=rank(rho_E).
+
+Therefore rho_AB has rank exactly r if and only if
+
+Tr_A(W beta_B W^dagger)>0
+
+as an operator on C^r.
+
+Thus the rank-r admissible states are represented exactly by the isometries satisfying
+
+W^dagger W=I_4
+and
+Tr_A(W beta_B W^dagger)>0.
+
+The parameterization is surjective onto the rank-r admissible class, and the converse construction proves that it introduces no additional states outside that class.
+
+6. CONSEQUENCE FOR RANK 3 AND RANK 4
+
+For r=3:
+
+W:C^4 -> C^2 tensor C^3,
+W^dagger W=I_4,
+Tr_A(W beta_B W^dagger)>0_3.
+
+For r=4:
+
+W:C^4 -> C^2 tensor C^4,
+W^dagger W=I_4,
+Tr_A(W beta_B W^dagger)>0_4.
+
+The two target inequalities can therefore be studied as
+
+F_3(W)>=M2
+
+and
+
+F_4(W)>=M2
+
+on the respective isometry domains with full-rank E marginal.
+
+If either inequality is proved for the entire corresponding isometry domain, it proves the inequality for every rank-r admissible state, including all extreme points. This is a stronger target than proving it only for extreme states.
+
+A counterexample W with full-rank E marginal yields an admissible rank-r state. It refutes the rank-r inequality, whether or not that state is extreme. To refute the proposed extreme-point reduction directly, the resulting rho_AB must additionally satisfy the exact extremality criterion.
+
+7. EXTREMALITY STATUS
+
+This checkpoint does not yet translate the injectivity condition
+
+K -> Tr_A(V K V^dagger)
+
+into a necessary and sufficient condition stated solely in terms of W.
+
+No equivalence between the W-isometry constraint and extremality is asserted.
+
+For a proof on the full rank-r class, no separate extremality condition is needed. For a search restricted to extreme states, the exact extremality condition must still be imposed or certified after reconstructing rho_AB.
+
+8. MATHEMATICAL CLASSIFICATION
+
+ESTABLISHED:
+- Every rank-r admissible state has a minimal purification with dim(E)=r.
+- The fixed full-rank B marginal gives an isometry W:C^4 -> C^2 tensor C^r.
+- The A and E marginals are exactly the partial traces of W beta_B W^dagger.
+- The objective f is exactly F_r(W).
+- The converse construction recovers every state in the rank-r admissible class when the E marginal is positive definite.
+
+NOT ESTABLISHED:
+- F_3(W)>=M2 for all admissible W.
+- F_4(W)>=M2 for all admissible W.
+- Any rank-specific entropy lower bound stronger than existing general entropy inequalities.
+- The W-coordinate expression of the extremality criterion.
+- Global optimality of M2.
+
+9. NEXT MATHEMATICAL TASK
+
+First attempt the stronger unrestricted isometry inequalities:
+
+F_3(W)>=M2,
+F_4(W)>=M2.
+
+Use the fixed spectrum of omega_AE, namely
+(1/2,1/4,3/20,1/10),
+and the quantum marginal constraints on
+
+rho_A=Tr_E(omega_AE),
+rho_E=Tr_A(omega_AE).
+
+Seek an analytic spectral reduction for the pair of marginal spectra before imposing extremality.
+
+In parallel, derive the exact extremality condition in W-coordinates. Do not assume that extremality is preserved as a simple linear condition under the purification parameterization without proof.
+
+Any numerical counterexample must be checked for:
+- W^dagger W=I_4;
+- positivity and full rank of rho_E;
+- exact fixed B marginal after reconstruction;
+- exact rank r;
+- the entropy objective with certified error;
+- extremality, if the claim concerns an extreme counterexample.
+
+10. ARCHITECTURAL BOUNDARY
+
+Frozen Core: unchanged.
+Canonical Architecture: unchanged.
+Volumes II-V: unchanged.
+CE-V: unchanged.
+S3-C3: discontinued; not reopened.
+RL-027: active.
+
+Research Results Only.
+
+11. END-OF-SESSION REPORT
+
+WORK_COMPLETED:
+Derived an exact purification-isometry parameterization of every rank-r admissible state for r=2,3,4, including the converse.
+
+RESULT:
+Established exact structural reduction of the rank-three and rank-four entropy problems to isometry domains. The entropy inequalities remain unresolved.
+
+EVIDENCE:
+Schmidt decomposition across B | AE; purity entropy identity across AB | E; explicit converse construction.
+
+FILES:
+OI-RL-027-S8.13.24-PURIFICATION-ISOMETRY-REDUCTION-2026-12-08-v0.1.txt
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+
+COMMIT:
+To be recorded only after successful commit and readback.
+
+READBACK:
+Pending at checkpoint creation.
+
+LIMITATIONS:
+No entropy lower bound or extremality translation is claimed.
+
+NEXT_STEP:
+Derive spectral constraints for the two marginals of omega_AE=W beta_B W^dagger and seek an analytic lower bound for F_r(W).
+
+END OF CHECKPOINT
