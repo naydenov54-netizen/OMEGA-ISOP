@@ -1,0 +1,255 @@
+OMEGA-ISOP
+RL-027 RESEARCH CHECKPOINT
+ID: OI-RL-027-S8.13.23-RANK2-POSITIVE-EXCESS-ENTROPY-BOUND-2026-12-08-v0.1
+Date: 2026-12-08
+Branch: main
+Status: PROVED UNDER CONDITIONS; COMPLETE RANK-TWO LOWER BOUND
+Scope: All admissible states rho_AB of global rank exactly two with fixed rho_B=beta_B
+Research line: RL-027
+
+1. THEOREM
+
+Let H_A=C^2, H_B=C^4, and
+beta_B=diag(1/2,1/4,3/20,1/10).
+
+For every density operator rho_AB of rank exactly two satisfying
+Tr_A(rho_AB)=beta_B,
+the following inequality holds:
+S(rho_AB)-S(rho_A) >= h(1/4)-h(3/5),
+where h(t)=-t ln(t)-(1-t)ln(1-t).
+
+The bound is attained by the exact rank-two construction recorded in S8.13.18. Therefore the minimum over the entire admissible rank-two class is exactly
+h(1/4)-h(3/5).
+
+This theorem does not cover global ranks three or four.
+
+2. EXACT BLOCK REDUCTION
+
+Write
+rho_AB=p|u><u|+(1-p)|v><v|,
+where p>=1/2, |u>,|v> are orthonormal, and define
+sigma_1=Tr_A(|u><u|),
+sigma_2=Tr_A(|v><v|).
+
+Since beta_B is positive definite of rank four and each sigma_i has rank at most two, both sigma_i have rank exactly two and complementary supports.
+
+By the rank-two projection reduction, there are orthogonal isometries Q,R:C^2 -> C^4, with [Q R] unitary, such that
+[Q R]^* beta_B [Q R]=[[A,C],[C^*,D]],
+p=Tr(A),
+sigma_1=beta_B^(1/2)P beta_B^(1/2)/p,
+sigma_2=beta_B^(1/2)(I-P)beta_B^(1/2)/(1-p).
+
+The equal-singular-value orthogonal-purification criterion is equivalent to
+C^*C=c^2 I_2
+for some c>=0.
+After a unitary change of basis in the second block, take C=cI_2.
+
+Write the Hermitian blocks in Pauli form:
+A=(p/2)I+a.sigma,
+D=((1-p)/2)I+d.sigma,
+x=|a|^2,
+y=|d|^2.
+
+Then
+gap(A)=2sqrt(x),
+gap(D)=2sqrt(y).
+
+The relative A-side orientation can be chosen so that the two Bloch vectors are antiparallel while the purifications remain orthogonal. Indeed, after singular-value normalization the overlap matrix is cI_2, and orthogonality requires the relative 2x2 unitary U to satisfy Tr(U)=0. Every traceless 2x2 unitary induces a pi rotation on the Bloch sphere. A pi rotation about a suitable axis maps any given unit Bloch direction to the negative of the other. Thus the minimum possible length of the weighted A-side Bloch vector is
+R=2(sqrt(x)-sqrt(y)).
+The coefficient identities below give x-y>0, so no absolute-value ambiguity remains.
+
+For any other relative orientation the A-side Bloch length is at least R, hence S(rho_A) is no larger than the antiparallel-orientation entropy. It is therefore sufficient to prove the desired lower bound for
+F=h(p)-h((1+R)/2).
+
+3. SPECTRAL COEFFICIENT IDENTITIES
+
+The characteristic polynomial of [[A,cI],[cI,D]] has coefficients
+lambda^2: 1/4+p/2-p^2/2-x-y-2c^2,
+lambda: p^2/4-px+py-p/4+c^2+x.
+
+The prescribed spectrum {1/2,1/4,3/20,1/10} has characteristic polynomial
+lambda^4-lambda^3+(131/400)lambda^2-(17/400)lambda+3/1600.
+
+Matching only the lambda^2 and lambda coefficients gives
+x-y=3/[400(2p-1)],
+x+y=(19-50q^2)/400-2c^2,
+where
+q=2p-1.
+
+By Ky Fan, 1/2<=p<=3/4, hence 0<=q<=1/2. The first identity rules out q=0. Set t=c^2 and define
+x_0(q)=(3+19q-50q^3)/(800q),
+y_0(q)=(19q-3-50q^3)/(800q).
+
+Then exactly
+x=x_0(q)-t,
+y=y_0(q)-t,
+x-y=x_0-y_0=3/(400q)>0.
+
+Since y>0, y_0(q)>0. Thus
+19q-3-50q^3>0,
+so q lies above the lower positive root q_0 approximately 0.17106915855.
+
+The constant characteristic coefficient and the constraint z^2<=xy are additional feasibility conditions. They are not needed for the lower bound below. Omitting them enlarges the parameter domain, so the resulting lower bound remains valid for every feasible state.
+
+4. REDUCTION TO THE c=0 SCALAR ENVELOPE
+
+Define
+R_0(q)=2(sqrt(x_0(q))-sqrt(y_0(q))).
+
+For fixed q, x=x_0-t and y=y_0-t with t>=0 and x>y>0. Since x-y is fixed while sqrt(x)+sqrt(y) decreases as t increases,
+R=2(x-y)/(sqrt(x)+sqrt(y)) >= R_0(q).
+
+Let
+H(s)=h((1+s)/2).
+For 0<=s<1,
+H'(s)=-atanh(s)<0.
+
+Therefore
+F=H(q)-H(R)
+ >= H(q)-H(R_0(q))
+ = G(q).
+
+It remains to prove
+G(q)>=H(1/2)-H(1/5).
+
+The range of R_0 is inside (0,1). For example q_0>1/6, and
+x_0(q)<(18+19)/800=37/800<1/4,
+so R_0<2sqrt(37/800)<1.
+
+5. SCALAR INEQUALITY: CASE q_0<q<=3/10
+
+For brevity put X=x_0(q), Y=y_0(q). Then
+X+Y=(19-50q^2)/400.
+
+Set
+A_1=4(X+Y)-1/25=(3-10q^2)/20.
+
+For q<=3/10, A_1>0, and direct exact factorization gives
+A_1^2-64XY
+=(2q-1)(2q+1)(10q-3)(10q+3)/(10000q^2)
+>=0.
+
+The sign is nonnegative because (2q-1)<0 and (10q-3)<=0, while the other factors are positive.
+
+Thus A_1>=8sqrt(XY), and
+R_0^2-1/25
+=4(X+Y)-1/25-8sqrt(XY)
+=A_1-8sqrt(XY)>=0.
+
+Hence R_0>=1/5.
+
+Since q<=3/10<1/2 and H is decreasing,
+H(q)>=H(1/2),
+H(R_0)<=H(1/5).
+
+Therefore
+G(q)>=H(1/2)-H(1/5).
+
+6. SCALAR INEQUALITY: CASE 3/10<=q<=1/2
+
+If R_0>=1/5, the preceding monotonicity argument applies immediately.
+
+Assume R_0<1/5. We prove the auxiliary bound
+R_0>=3q/2-11/20.
+
+For q<=11/30 the right side is nonpositive, so the claim is immediate.
+
+For 11/30<=q<=1/2, set
+s=3q/2-11/20>=0,
+A_2=4(X+Y)-s^2
+=-(220q^2-132q+9)/80.
+
+Put u=5q-3/2, so 0<=u<=1. Then
+220q^2-132q+9=(44u^2-54)/5<0,
+hence A_2>0.
+
+A second exact factorization gives
+A_2^2-64XY
+=(2q-1)(5q+1)P(q)/(160000q^2),
+where
+P(q)=585000q^5-433500q^4+65750q^3+3175q^2-288q-144.
+
+Under q=3/10+u/5,
+P(q)=(936u^5+3552u^4+2882u^3-2758u^2-3756u-1296)/5.
+
+The derivative of this last polynomial is
+(4680u^4+14208u^3+8646u^2-5516u-3756)/5.
+Its coefficient sequence has exactly one sign change. By Descartes' rule it has at most one positive root. Its values at u=0 and u=1 have opposite signs, so it has exactly one root in (0,1). Consequently P decreases and then increases on [0,1], and its maximum is at an endpoint. The endpoint values are
+P(3/10)=-1296/5,
+P(1/2)=-88.
+Thus P(q)<0 throughout [3/10,1/2].
+
+For q<1/2, (2q-1)<0 and (5q+1)>0, so
+A_2^2-64XY>=0.
+At q=1/2 the expression is zero. Since A_2>0,
+A_2>=8sqrt(XY).
+
+It follows that
+R_0^2-s^2
+=4(X+Y)-s^2-8sqrt(XY)
+=A_2-8sqrt(XY)>=0.
+Since s>=0, this proves
+R_0>=3q/2-11/20.
+
+Now use H'(r)=-atanh(r). Under the standing assumption R_0<1/5,
+G(q)-[H(1/2)-H(1/5)]
+= integral(q to 1/2) atanh(r) dr
+  - integral(R_0 to 1/5) atanh(r) dr.
+
+Because q>=3/10 and atanh is increasing,
+integral(q to 1/2) atanh(r) dr
+>= (1/2-q)atanh(3/10).
+
+Also,
+integral(R_0 to 1/5) atanh(r) dr
+<= (1/5-R_0)atanh(1/5)
+<= (3/2)(1/2-q)atanh(1/5),
+where the last inequality uses R_0>=3q/2-11/20.
+
+Finally,
+atanh(3/10)>(3/2)atanh(1/5),
+because this is equivalent to
+(13/7)^2>(3/2)^3,
+that is, 1352>1323.
+
+Therefore the first integral is at least the second, and
+G(q)>=H(1/2)-H(1/5).
+
+Together with the previous case, this proves the scalar inequality for the full interval q_0<q<=1/2.
+
+7. CONCLUSION FOR GLOBAL RANK TWO
+
+For every admissible rank-two state,
+S(rho_AB)-S(rho_A)
+>= F
+>= G(q)
+>= H(1/2)-H(1/5)
+= h(1/4)-h(3/5).
+
+The exact state in S8.13.18 has
+p=3/4,
+x=1/64,
+y=1/1600,
+c=0,
+and antiparallel A-side Bloch vectors. It attains equality.
+
+Hence
+min_{rho_AB in E_2(beta_B)} [S(rho_AB)-S(rho_A)]
+= h(1/4)-h(3/5).
+
+8. STATUS AND LIMITATIONS
+
+PROVED: the M2 candidate is the exact minimum over the entire admissible global-rank-two class, including positive entropy excess.
+
+The proof uses only necessary coefficient identities from the fixed full spectrum, the exact orthogonal-purification condition, and the scalar inequality above. The unused constant-coefficient feasibility condition can only reduce the feasible set and does not weaken the conclusion.
+
+NOT PROVED: the same lower bound for global ranks three and four.
+NOT PROVED: the unrestricted global minimum over all admissible states.
+No numerical optimization is used as proof.
+
+Frozen Core unchanged.
+Canonical Architecture unchanged.
+Volumes II-V unchanged.
+CE-V unchanged.
+S3-C3 remains discontinued.
+Research Results Only.
