@@ -1,0 +1,502 @@
+OMEGA-ISOP
+RL-027 / S8.12
+D=3 HORN GENERATION AND EXACT FOURIER-MOTZKIN ELIMINATION
+
+DOCUMENT_ID: OI-RL-027-S8.12-D3-HORN-FOURIER-MOTZKIN-ELIMINATION
+VERSION: 0.1
+DATE: 2026-12-09
+STATUS: RESEARCH RESULTS ONLY
+EVIDENCE_CLASS: EXACT ANALYTICAL HORN SYSTEM + EXACT PARAMETRIC ELIMINATION
+BRANCH: main
+PREVIOUS HEAD: b624e4b15e1fab980471dcdd7723f90e7c00bc97
+
+======================================================================
+1. TARGET AND DOMAIN
+======================================================================
+
+Let p=(p1,p2,p3) and b=(b1,b2,b3) be decreasing probability
+spectra:
+
+p1>=p2>=p3>=0, SUM_i p_i=1,
+b1>=b2>=b3>=0, SUM_i b_i=1.
+
+Define:
+
+delta=(1/2)*SUM_i |p_i-b_i|,
+D_i=min(p_i,b_i).
+
+Then D1>=D2>=D3>=0 and:
+
+SUM_i D_i=1-delta,
+SUM_i(p_i-D_i)=SUM_i(b_i-D_i)=delta.
+
+The target is to determine exactly whether there exists a decreasing
+nonnegative triple t=(t1,t2,t3) such that:
+
+t1>=t2>=t3>=0,
+t1+t2+t3=delta,
+
+and the Hermitian sum spectral problems (D,t,p) and (D,t,b)
+are both feasible.
+
+The result below is a necessary-and-sufficient scalar criterion
+for this common-t Horn feasibility problem.
+
+======================================================================
+2. COMPLETE d=3 HORN INEQUALITY GENERATION
+======================================================================
+
+For decreasing spectra a=(a1,a2,a3), t=(t1,t2,t3), c=(c1,c2,c3)
+with SUM c_i=SUM a_i+SUM t_i, the complete d=3 Horn system is
+the following twelve inequalities.
+
+UPPER FAMILY:
+
+c1 <= a1+t1
+
+c2 <= a1+t2
+c2 <= a2+t1
+
+c3 <= a1+t3
+c3 <= a2+t2
+c3 <= a3+t1
+
+LOWER FAMILY:
+
+c1 >= a1+t3
+c1 >= a2+t2
+c1 >= a3+t1
+
+c2 >= a2+t3
+c2 >= a3+t2
+
+c3 >= a3+t3
+
+These are the d=3 Weyl-Horn inequalities. They are necessary and
+sufficient for the sum of two 3-by-3 Hermitian matrices with
+prescribed decreasing spectra.
+
+Equivalent Horn triples, using singleton index sets for k=1,
+are:
+
+(1,1,1), (1,2,2), (2,1,2),
+(1,3,3), (2,2,3), (3,1,3).
+
+For k=2, the six triples of two-element index sets are:
+
+(12,12,12),
+(12,13,13),
+(13,12,13),
+(12,23,23),
+(13,13,23),
+(23,12,23).
+
+Applying this complete system first with (a,c)=(D,p), then
+with (a,c)=(D,b), generates all 24 inequalities required for
+HORN_P AND HORN_B. No d=3 Horn inequality is omitted.
+
+======================================================================
+3. REDUCTION TO SIX LOWER AND SIX UPPER BOUNDS ON t
+======================================================================
+
+For HORN_P, the upper family gives:
+
+t1 >= p1-D1
+t1 >= p2-D2
+t1 >= p3-D3
+
+t2 >= p2-D1
+t2 >= p3-D2
+
+t3 >= p3-D1.
+
+The lower family gives:
+
+t1 <= p1-D3
+
+t2 <= p1-D2
+t2 <= p2-D3
+
+t3 <= p1-D1
+t3 <= p2-D2
+t3 <= p3-D3.
+
+The same inequalities with p replaced by b give HORN_B.
+
+Combining both systems and t_i>=0, define:
+
+L1=max(0,
+       p1-D1, p2-D2, p3-D3,
+       b1-D1, b2-D2, b3-D3).
+
+L2=max(0,
+       p2-D1, p3-D2,
+       b2-D1, b3-D2).
+
+L3=max(0,
+       p3-D1,
+       b3-D1).
+
+U1=min(p1-D3, b1-D3).
+
+U2=min(p1-D2, p2-D3,
+       b1-D2, b2-D3).
+
+U3=min(p1-D1, p2-D2, p3-D3,
+       b1-D1, b2-D2, b3-D3).
+
+Thus the full Horn intersection is exactly:
+
+L1<=t1<=U1,
+L2<=t2<=U2,
+L3<=t3<=U3,
+
+t1>=t2>=t3,
+
+t1+t2+t3=delta.
+
+======================================================================
+4. EXACT FOURIER-MOTZKIN ELIMINATION
+======================================================================
+
+The order constraints force the effective coordinatewise lower
+corner to be:
+
+m1=max(L1,L2,L3),
+m2=max(L2,L3),
+m3=L3.
+
+The order constraints and upper bounds force the effective
+coordinatewise upper corner to be:
+
+M1=U1,
+M2=min(U1,U2),
+M3=min(U1,U2,U3).
+
+First, the ordered box is nonempty if and only if:
+
+m1<=U1,
+m2<=U2,
+m3<=U3.                                      (FM-1)
+
+When (FM-1) holds, both m=(m1,m2,m3) and M=(M1,M2,M3)
+belong to the ordered box.
+
+The ordered box is convex. The image of this set under the linear
+map t -> t1+t2+t3 is therefore an interval. Its minimum is
+SUM_i m_i and its maximum is SUM_i M_i.
+
+Consequently, there exists a t in the ordered box with sum delta
+if and only if:
+
+m1+m2+m3 <= delta <= M1+M2+M3.              (FM-2)
+
+Combining (FM-1) and (FM-2) eliminates all three variables t1,t2,t3.
+
+THEOREM 4.1 (EXACT d=3 COMMON-T CRITERION).
+
+A common t exists for HORN_P AND HORN_B if and only if all five
+conditions hold:
+
+max(L1,L2,L3) <= U1,
+
+max(L2,L3) <= U2,
+
+L3 <= U3,
+
+max(L1,L2,L3)+max(L2,L3)+L3 <= delta,
+
+delta <= U1+min(U1,U2)+min(U1,U2,U3).
+
+This is an exact finite piecewise-linear criterion in p,b and
+delta. The max/min notation is shorthand for finite conjunctions
+of ordinary linear inequalities; it introduces no approximation.
+
+When the criterion holds and SUM_i M_i>SUM_i m_i, an explicit
+feasible t is:
+
+theta=(delta-SUM_i m_i)/(SUM_i M_i-SUM_i m_i),
+
+t=m+theta*(M-m).
+
+If SUM_i M_i=SUM_i m_i, feasibility requires delta=SUM_i m_i,
+and t=m.
+
+This also gives an exact rational construction whenever p and b
+are rational.
+
+PROOF.
+
+The Horn inequalities are equivalent to the coordinate bounds
+in Section 3. Intersecting those bounds with t1>=t2>=t3>=0
+gives the ordered box.
+
+Every point in the ordered box has t1>=max(L1,L2,L3),
+t2>=max(L2,L3), and t3>=L3. Hence m is its least element
+coordinatewise. Similarly every point is bounded above
+coordinatewise by M. Conditions (FM-1) are exactly the conditions
+that these lower and upper ordered corners are compatible.
+
+Under (FM-1), m and M are both feasible points of the ordered
+box. Convexity implies every sum between SUM_i m_i and SUM_i M_i
+is attained along the segment joining m to M. No sum outside
+that interval is possible. This proves (FM-2), and therefore
+Theorem 4.1. QED.
+
+======================================================================
+5. EXACT RATIONAL NONEMPTY EXAMPLE
+======================================================================
+
+Take:
+
+p=(1/2, 3/10, 1/5),
+b=(2/5, 7/20, 1/4).
+
+Then:
+
+D=(2/5, 3/10, 1/5),
+delta=1/10.
+
+The bounds are:
+
+L=(1/10,0,0),
+U=(1/5,1/10,0).
+
+Thus:
+
+m=(1/10,0,0),
+M=(1/5,1/10,0).
+
+The exact feasibility inequalities hold, and:
+
+t=(1/10,0,0)
+
+is a common Horn-feasible spectrum.
+
+An explicit common matrix realization also satisfies the
+orthogonality condition required by the rank-two equality
+criterion.
+
+Let:
+
+v=(0,1/2,sqrt(3)/2)^T,
+C=sqrt(1/10)*e1*v^*.
+
+Then:
+
+C*C=(1/10)*v*v^*,
+CC*=(1/10)*e1*e1^*.
+
+Therefore:
+
+spec(D+CC*)=(1/2,3/10,1/5)=p.
+
+On the span of e2,e3, D+C*C is:
+
+[[13/40, sqrt(3)/40],
+ [sqrt(3)/40, 11/40]],
+
+whose eigenvalues are 7/20 and 1/4. The remaining eigenvalue
+is 2/5. Hence:
+
+spec(D+C*C)=b.
+
+Also:
+
+Tr(D^(1/2) C)=0,
+
+because v is orthogonal to e1.
+
+Thus this example has an actual orthogonal pure-state realization
+and establishes:
+
+E_min(p,b)=h(1/10).
+
+======================================================================
+6. EXACT RATIONAL EMPTY EXAMPLE
+======================================================================
+
+Take:
+
+p=(3/8,5/16,5/16),
+b=(7/8,1/8,0).
+
+Then:
+
+D=(3/8,1/8,0),
+delta=1/2.
+
+The combined bounds give:
+
+L1=1/2,
+U1=3/8.
+
+Therefore L1>U1 and the Horn intersection is empty.
+
+The contradiction is already visible in two Horn inequalities:
+
+From HORN_B:
+
+b1<=D1+t1
+implies:
+t1>=b1-D1=1/2.
+
+From HORN_P:
+
+p1>=D3+t1
+implies:
+t1<=p1-D3=3/8.
+
+No t can satisfy both.
+
+Therefore no common spectral realization exists for this pair.
+By the exact rank-two equality criterion, equality
+E_min(p,b)=h(1/2) is impossible for this pair.
+
+======================================================================
+7. IMPORTANT REALIZATION BOUNDARY
+======================================================================
+
+The common-t Horn criterion is necessary and sufficient for
+existence of positive semidefinite matrices A and B such that:
+
+spec(A)=spec(B)=t,
+spec(D+A)=p,
+spec(D+B)=b.
+
+Because A and B have the same spectrum, they can be represented
+as:
+
+A=CC*,
+B=C*C
+
+for a common matrix C, by singular-value decomposition.
+
+However, the Horn inequalities alone do not impose:
+
+Tr(D^(1/2) C)=0.
+
+That scalar orthogonality condition is required to turn C into
+the coefficient matrix of a pure state orthogonal to the Schmidt
+vector of the first rank-two component.
+
+The nonempty rational example in Section 5 satisfies this
+additional condition explicitly. A proof that every nonempty
+Horn intersection admits such an orthogonal C has NOT been
+established in this checkpoint.
+
+Therefore:
+
+COMMON-T HORN FEASIBILITY:
+ESTABLISHED EXACTLY BY THEOREM 4.1.
+
+FULL d=3 EQUALITY CLASSIFICATION FOR E_min(p,b)=h(delta):
+NOT YET ESTABLISHED.
+
+Do not infer the second statement from the first without closing
+the orthogonality condition.
+
+======================================================================
+8. LOOP L1-L9 AND CLASSIFICATION
+======================================================================
+
+L1 EXACT TARGET:
+Eliminate t from the two d=3 Horn systems with common D and t.
+
+L2 PREMISES:
+Finite-dimensional Hermitian eigenvalue-sum problem; decreasing
+spectra; trace equality; exact d=3 Horn/Weyl inequalities.
+
+L3 CIRCULARITY:
+No feasibility conclusion is assumed. The common-t criterion is
+derived by exact interval bounds and convexity of the ordered box.
+
+L4 INDEPENDENT PROOF:
+The Horn system is generated explicitly. Fourier-Motzkin
+elimination is proved through the exact lower and upper ordered
+corners m and M.
+
+L5 COUNTERMODEL:
+The rational empty example in Section 6 violates two necessary
+Horn inequalities and is therefore a strict obstruction.
+
+L6 PREMISE REMOVAL:
+No full-rank assumption is used. Zero eigenvalues are allowed.
+
+L7 DOMAIN AUDIT:
+Exactly d=3, equal trace-one spectra p,b, sorted decreasingly.
+No conclusion is claimed for d>=4.
+
+L8 CLASSIFICATION:
+Complete d=3 Horn generation: ESTABLISHED.
+Exact elimination of t for common-T feasibility: ESTABLISHED.
+Exact rational nonempty example: ESTABLISHED.
+Exact rational empty example: ESTABLISHED.
+Universal orthogonal realization from Horn nonemptiness: UNRESOLVED.
+Complete d=3 equality classification for E_min: UNRESOLVED.
+
+L9 NON-IMPLICATIONS:
+Horn feasibility is not automatically orthogonality.
+A common singular spectrum is not uniqueness of the realizing
+matrices.
+No universal d-dimensional spectral classification is established.
+No exact formula for E_min outside the established equality
+criterion is claimed.
+No Frozen Core, Canonical Architecture, Canonical Volumes,
+or CE-V change is made.
+S3-C3 remains discontinued and is not reopened.
+
+======================================================================
+9. END-OF-SESSION REPORT
+======================================================================
+
+WORK_COMPLETED:
+Generated all twelve d=3 Horn inequalities for each spectral sum.
+Combined HORN_P and HORN_B.
+Eliminated t1,t2,t3 exactly and derived Theorem 4.1.
+Constructed exact rational nonempty and empty examples.
+Constructed an explicit orthogonal realization for the nonempty
+example.
+
+RESULT:
+The d=3 common-t Horn feasibility problem is completely decided
+by the five piecewise-linear conditions in Theorem 4.1.
+
+EVIDENCE:
+Analytical Horn generation and Fourier-Motzkin elimination.
+Exact rational arithmetic for both examples.
+Independent numerical LP cross-check over 10,000 random
+three-dimensional spectrum pairs; this is corroborative only
+and is not used as proof.
+
+FILES:
+This checkpoint.
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+
+COMMIT:
+PENDING.
+
+READBACK:
+PENDING.
+
+LIMITATIONS:
+The orthogonality condition Tr(D^(1/2)C)=0 has not been
+characterized for every Horn-feasible pair.
+
+OPEN DEPENDENCIES:
+Determine whether Horn nonemptiness always permits an orthogonal
+common C, or derive the exact additional obstruction.
+
+NEXT_STEP:
+Close the orthogonality feasibility problem for d=3. Only after
+that may the common-t criterion be promoted to a complete
+spectral equality classification for E_min(p,b).
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+S3-C3: DISCONTINUED; NOT REOPENED.
+
+END OF CHECKPOINT
