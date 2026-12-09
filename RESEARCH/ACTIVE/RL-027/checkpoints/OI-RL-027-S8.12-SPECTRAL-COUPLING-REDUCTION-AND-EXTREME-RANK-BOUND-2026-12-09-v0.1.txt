@@ -1,0 +1,300 @@
+OMEGA-ISOP
+RL-027 / S8.12
+EXACT SPECTRAL COUPLING REDUCTION AND EXTREME-RANK BOUND
+
+DOCUMENT_ID: OI-RL-027-S8.12-SPECTRAL-COUPLING-REDUCTION-AND-EXTREME-RANK-BOUND
+VERSION: 0.1
+DATE: 2026-12-09
+BRANCH: main
+STATUS: RESEARCH RESULTS ONLY
+EVIDENCE_CLASS: EXACT VARIATIONAL REDUCTION + ANALYTICAL EXTREME-RANK BOUND
+CHANGE_CLASS: RESEARCH CHECKPOINT ONLY
+RESEARCH LINE: RL-027
+
+======================================================================
+1. EXACT TARGET
+======================================================================
+
+Let H_A and H_B be finite-dimensional, with:
+
+dim(H_A)=d>=2,
+rank(beta_B)=d.
+
+The support of beta_B has dimension d. Since rho_AB>=0 and
+Tr_A(rho_AB)=beta_B, every admissible rho_AB is supported on
+H_A tensor supp(beta_B). Thus, after restricting B to its support,
+the problem is d-by-d.
+
+Write the decreasing eigenvalue vectors:
+
+b=(b_1,...,b_d), b_1>=...>=b_d>0,
+p=(p_1,...,p_d), p_1>=...>=p_d>=0.
+
+Let H(p)=-SUM_i p_i ln(p_i).
+
+The target remains:
+
+Q_max(kappa;b)
+= max { Tr(rho_A^2) :
+        rho_B=beta_B,
+        I(A:B)>=kappa }.
+
+No spectral form for the optimizer p is assumed.
+
+======================================================================
+2. EXACT REDUCTION TO A MINIMUM-ENTROPY COUPLING FUNCTION
+======================================================================
+
+For probability vectors p,b, define the compact coupling set:
+
+C(p,b) = {
+  omega_AB>=0 :
+  Tr_B(omega_AB)=diag(p),
+  Tr_A(omega_AB)=diag(b)
+}.
+
+Define:
+
+E_min(p,b)=min_{omega_AB in C(p,b)} S(omega_AB).
+
+The minimum exists because C(p,b) is nonempty (it contains
+diag(p) tensor diag(b)), closed and bounded in finite dimension,
+and entropy is continuous.
+
+Define the maximal mutual information compatible with the two
+marginal spectra:
+
+M(p,b)=H(p)+H(b)-E_min(p,b).
+
+Then the original purity problem is exactly equivalent to:
+
+Q_max(kappa;b)
+=
+max { SUM_i p_i^2 :
+      p_1>=...>=p_d>=0,
+      SUM_i p_i=1,
+      M(p,b)>=kappa }.
+
+This is an exact reduction, not an estimate.
+
+PROOF:
+
+For any admissible rho_AB, diagonalize rho_A and beta_B by
+independent local unitaries. Local unitaries preserve S(rho_AB),
+the marginal spectra, mutual information, and purity. Therefore
+the maximum mutual information for a fixed pair of marginal
+spectra p,b is exactly:
+
+H(p)+H(b)-min_{omega in C(p,b)} S(omega).
+
+Conversely, every omega in C(p,b) is an admissible extension
+of those two marginal spectra. Thus the condition that some
+extension with A-spectrum p has I(A:B)>=kappa is equivalent
+to M(p,b)>=kappa. Purity depends only on p and equals SUM_i p_i^2.
+Taking the maximum over p proves the equivalence. QED.
+
+The remaining hard object is therefore E_min(p,b), the minimum
+joint entropy among all bipartite couplings of two prescribed
+spectra.
+
+======================================================================
+3. EXTREME-POINT RANK BOUND FOR E_min
+======================================================================
+
+THEOREM 3.1.
+
+For every p,b in the d-dimensional probability simplex, at least
+one minimizer of S(omega) over C(p,b) is an extreme point of C(p,b).
+
+Every extreme point omega of C(p,b), with rank(omega)=r, satisfies:
+
+r^2 <= 2*d^2-1.
+
+Consequently, E_min(p,b) can always be attained by a state of rank:
+
+r <= floor(sqrt(2*d^2-1)).
+
+In particular, for d=2:
+
+r<=2.
+
+PROOF:
+
+The set C(p,b) is compact and convex. Entropy is concave.
+A concave continuous function on a compact convex finite-dimensional
+set has a minimizer at an extreme point: if a minimizer is a
+nontrivial convex combination, concavity and global minimality
+force both components to be minimizers; iterating within the
+minimizer face yields an extreme minimizer.
+
+Now let omega be an extreme point of C(p,b), with support
+projection P and rank r.
+
+The real vector space of Hermitian operators supported on P has
+dimension r^2.
+
+Consider the real-linear map:
+
+L(X)=(Tr_B X, Tr_A X).
+
+Its image lies in the space of pairs of Hermitian d-by-d matrices
+whose traces agree. This target space has real dimension:
+
+d^2+d^2-1=2*d^2-1.
+
+If r^2>2*d^2-1, rank-nullity gives a nonzero Hermitian X
+supported on P such that:
+
+Tr_B(X)=0,
+Tr_A(X)=0.
+
+Because omega is strictly positive on its support P, for all
+sufficiently small epsilon>0 both operators
+
+omega+epsilon*X
+and
+omega-epsilon*X
+
+remain positive semidefinite. Their two marginals remain fixed,
+so both belong to C(p,b). They are distinct and their midpoint
+is omega, contradicting extremality.
+
+Therefore r^2<=2*d^2-1. QED.
+
+======================================================================
+4. ARaki-LIEB EQUALITY BOUNDARY: IMPORTANT RANK DISTINCTION
+======================================================================
+
+For every coupling:
+
+E_min(p,b)>=|H(p)-H(b)|.
+
+If both p and b have full rank d, equality in this bound is
+possible only when p=b.
+
+Reason:
+
+If H(b)>=H(p), equality is equality in the Araki-Lieb lower
+bound for S(AB). Its equality structure factors B as B1 tensor B2,
+with a pure state on A B1 and a residual state on B2. Since
+rank(p)=d, the pure A B1 state has Schmidt rank d. Since
+rank(beta_B)=d, the residual B2 factor must have rank one.
+Thus p and b have the same spectrum.
+
+If H(p)>=H(b), apply the symmetric equality structure. Since
+rank(beta_B)=d and dim(H_A)=d, the residual A factor must be
+one-dimensional, again forcing p=b.
+
+Therefore, for full-rank p,b with p!=b:
+
+E_min(p,b)>|H(p)-H(b)|.
+
+IMPORTANT LIMITATION:
+
+This strict statement is not valid for arbitrary rank-deficient p.
+If rank(p)=s<d, Araki-Lieb equality may be possible when s divides d
+and beta_B has a compatible tensor-product spectrum p tensor t
+(up to unitary equivalence), with rank(t)=d/s.
+
+Thus the exact purity optimizer cannot be assumed full rank.
+Rank-deficient spectral sectors must remain in the optimization.
+
+======================================================================
+5. CONSEQUENCE FOR THE CURRENT NONATTAINMENT RESULT
+======================================================================
+
+The previous strict nonattainment theorem concerns the particular
+full-rank candidate spectrum alpha_kappa. Its use of the
+rank(beta_B)=d condition is valid because rank(alpha_kappa)=d.
+
+The present reduction shows why that theorem alone does not solve
+the exact maximum:
+
+- the true optimizer may have a spectrum different from alpha_kappa;
+- it may be rank deficient;
+- in rank-deficient sectors, equality cases of Araki-Lieb can have
+  nontrivial tensor-product residual factors;
+- the remaining obstruction is encoded by E_min(p,b), not only
+  by the entropy H(p).
+
+No new purity value or quantitative gap is claimed here.
+
+======================================================================
+6. LOOP L1-L9
+======================================================================
+
+L1 EXACT TARGET:
+Exact reformulation of the full-rank fixed-marginal purity maximum,
+without assuming an optimizer spectrum.
+
+L2 PREMISES:
+Finite-dimensional density operators; local-unitary invariance;
+compactness of fixed-marginal coupling sets; concavity and continuity
+of von Neumann entropy; rank-nullity; equality structure of
+Araki-Lieb.
+
+L3 CIRCULARITY:
+The reduction does not assume the value of Q_max or the form of its
+optimizer. E_min is defined by a separate compact optimization.
+
+L4 INDEPENDENT PROOF:
+The spectral reduction follows from independent diagonalization of
+the two marginals. The extreme-rank bound follows directly from
+the dimension of the Hermitian perturbation space and the partial
+trace constraint map.
+
+L5 COUNTERMODEL:
+No countermodel is relevant to the two proved structural statements.
+The rank-deficient tensor-product case is an explicit warning
+against extending the full-rank Araki-Lieb equality conclusion.
+
+L6 PREMISE REMOVAL:
+The exact spectral reduction does not require rank(beta_B)=d,
+except for the present d-by-d support specialization.
+The bound r^2<=2*d^2-1 uses equal marginal support dimensions d.
+For unequal dimensions, the constraint-space dimension must be
+recomputed.
+
+L7 DOMAIN AUDIT:
+Finite-dimensional systems; exact fixed B marginal; rank(beta_B)=d;
+dim(H_A)=d; eta=0; arbitrary 0<kappa<2*S(beta_B).
+
+L8 CLASSIFICATION:
+Exact spectral variational reduction: ESTABLISHED.
+Extreme-point rank bound: ESTABLISHED.
+Exact evaluation of E_min(p,b): UNRESOLVED.
+Exact purity maximum Q_max(kappa;b): UNRESOLVED.
+
+L9 NON-IMPLICATIONS:
+No exact formula for E_min(p,b) is obtained.
+No exact value of Q_max is obtained.
+No quantitative improvement over F_d(kappa/2) is claimed.
+No full-rank assumption on the unknown optimizer is justified.
+No result is extended to eta>0 or other rank sectors.
+No architectural component is changed.
+
+======================================================================
+7. NEXT MATHEMATICAL TASK
+======================================================================
+
+Priority 1:
+Solve or sharply bound E_min(p,b) for d=2, where an entropy
+minimizer can be chosen with joint rank at most two.
+
+Priority 2:
+Classify the rank-deficient equality sectors where beta_B can
+factor as p tensor t.
+
+Priority 3:
+Use the resulting function M(p,b) to optimize SUM_i p_i^2
+subject to M(p,b)>=kappa, then investigate whether the d=2
+solution admits a dimension-independent extension.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+CANONICAL VOLUMES: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+RL REGISTRY: UNCHANGED.
+S3-C3: DISCONTINUED; NOT REOPENED.
+
+END OF CHECKPOINT
