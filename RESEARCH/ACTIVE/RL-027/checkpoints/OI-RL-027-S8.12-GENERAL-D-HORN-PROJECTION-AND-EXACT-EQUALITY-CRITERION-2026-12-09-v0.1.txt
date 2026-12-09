@@ -1,0 +1,734 @@
+OMEGA-ISOP
+RL-027 / S8.12
+GENERAL FINITE-DIMENSIONAL HORN PROJECTION AND EXACT SPECTRAL EQUALITY CRITERION
+
+DOCUMENT_ID: OI-RL-027-S8.12-GENERAL-D-HORN-PROJECTION-AND-EXACT-EQUALITY-CRITERION
+VERSION: 0.1
+DATE: 2026-12-09
+STATUS: RESEARCH RESULTS ONLY
+EVIDENCE_CLASS: EXACT FINITE-DIMENSIONAL THEOREM + FINITE ELIMINATION PROCEDURE
+CHANGE_CLASS: RESEARCH CHECKPOINT ONLY
+RESEARCH LINE: RL-027
+BRANCH: main
+BASE_HEAD_VERIFIED: 381b3ded70e3887635a0a7e457e6bf4d371bef60
+
+======================================================================
+1. EXACT TARGET AND OMEGA-ISOP SCOPE
+======================================================================
+
+This checkpoint closes an auxiliary spectral subproblem relevant to
+S8.12, restricted to equal finite local dimensions:
+
+dim(H_A)=dim(H_B)=d<infinity.
+
+Let p=(p_1,...,p_d) and b=(b_1,...,b_d) be decreasing probability
+spectra of the two marginals of a bipartite state.
+
+Define:
+
+delta=(1/2)*SUM_i |p_i-b_i|,
+D_i=min(p_i,b_i),
+h(x)=-x*ln(x)-(1-x)*ln(1-x).
+
+Define the fixed-marginal minimum joint entropy:
+
+E_min(p,b)=min S(rho_AB),
+
+where the minimum is over all finite-dimensional bipartite density
+operators with marginal spectra p and b.
+
+The established lower bound is:
+
+E_min(p,b)>=h(delta).
+
+The target is an exact finite-dimensional, algorithmically
+constructive necessary-and-sufficient criterion for equality in
+this bound, for every fixed finite d.
+
+S8.12 CONNECTION:
+
+For a fixed B marginal with spectrum b, the maximum mutual
+information among states with marginal spectra p and b is:
+
+I_max(p,b)=H(p)+H(b)-E_min(p,b).
+
+Consequently, in the equal-local-dimension, eta=0 slice of S8.12,
+an A-spectrum p is feasible for the threshold kappa exactly when:
+
+H(p)+H(b)-E_min(p,b)>=kappa.
+
+Thus the present result supplies an exact criterion for the
+equality-boundary sector E_min(p,b)=h(delta). It does NOT solve
+the full S8.12 purity extrema for interior kappa, unequal local
+dimensions, or eta>0.
+
+No new OMEGA-ISOP canonical object, axiom, operator, or
+architectural relation is introduced.
+
+======================================================================
+2. DEFINITIONS AND BASIC IDENTITIES
+======================================================================
+
+Because p and b are decreasing probability vectors:
+
+D_1>=...>=D_d>=0.
+
+Also:
+
+SUM_i D_i=1-delta.
+
+For 0<delta<1, put:
+
+lambda=1-delta,
+q_i=D_i/lambda.
+
+Then q is a decreasing probability vector.
+
+Let Delta_d^down be the set of decreasing nonnegative d-vectors
+with sum delta:
+
+Delta_d^down={
+ t in R^d :
+ t_1>=...>=t_d>=0,
+ SUM_i t_i=delta
+}.
+
+A common-T realization means that there exist positive
+semidefinite d-by-d matrices A and B such that:
+
+spec(A)=spec(B)=t,
+spec(D+A)=p,
+spec(D+B)=b,
+
+for one common t in Delta_d^down.
+
+The matrices A and B need not be equal and need not commute with D.
+
+======================================================================
+3. GENERAL d HORN SYSTEM
+======================================================================
+
+For each r=1,...,d-1 and each r-element subset
+I={i_1<...<i_r} of {1,...,d}, define the partition:
+
+lambda(I)=(i_r-r,...,i_2-2,i_1-1),
+
+with zero parts omitted.
+
+Let H_d be the finite set of Horn-admissible triples
+(I,J,K), where |I|=|J|=|K|=r for some r and the corresponding
+Littlewood-Richardson coefficient satisfies:
+
+c_{lambda(I),lambda(J)}^{lambda(K)}>0.
+
+The complete Horn theorem for sums of Hermitian matrices states
+that decreasing real spectra a,t,c with equal total trace are
+realizable as:
+
+spec(X)=a,
+spec(Y)=t,
+spec(X+Y)=c
+
+if and only if, for every (I,J,K) in H_d:
+
+SUM_{k in K} c_k
+<= SUM_{i in I} a_i + SUM_{j in J} t_j.
+
+The trace equality is imposed separately.
+
+For the present problem, apply the complete Horn system twice:
+
+HORN_P:
+SUM_{k in K} p_k
+<= SUM_{i in I} D_i + SUM_{j in J} t_j
+
+for every (I,J,K) in H_d.
+
+HORN_B:
+SUM_{k in K} b_k
+<= SUM_{i in I} D_i + SUM_{j in J} t_j
+
+for every (I,J,K) in H_d.
+
+Equivalently:
+
+SUM_{j in J} t_j
+>= SUM_{k in K} p_k - SUM_{i in I} D_i,
+
+and:
+
+SUM_{j in J} t_j
+>= SUM_{k in K} b_k - SUM_{i in I} D_i.
+
+Together with t in Delta_d^down, these are a finite system of
+linear inequalities in t, with parameters p,b,D,delta.
+
+No Horn inequality is selected heuristically. The full
+Littlewood-Richardson/Horn family is used.
+
+======================================================================
+4. EXACT COMMON-T POLYTOPE
+======================================================================
+
+Define P_d(p,b) as the set of all t satisfying:
+
+(A) t_1>=...>=t_d>=0;
+
+(B) SUM_i t_i=delta;
+
+(C) for every (I,J,K) in H_d:
+
+SUM_{k in K} p_k
+<= SUM_{i in I} D_i + SUM_{j in J} t_j;
+
+(D) for every (I,J,K) in H_d:
+
+SUM_{k in K} b_k
+<= SUM_{i in I} D_i + SUM_{j in J} t_j.
+
+Then:
+
+P_d(p,b) is nonempty
+
+if and only if
+
+there exist PSD matrices A,B with a common spectrum t and:
+
+spec(D+A)=p,
+spec(D+B)=b.
+
+PROOF.
+
+If such A and B exist, the Horn theorem gives all inequalities
+(A)-(D), so t belongs to P_d(p,b).
+
+Conversely, suppose t belongs to P_d(p,b).
+The complete Horn theorem applied to (D,t,p) gives Hermitian
+matrices D_1 and A with spectra D and t and sum spectrum p.
+Fix D as the prescribed diagonal representative by simultaneous
+unitary conjugation. Since t is nonnegative, A is PSD.
+Likewise, the Horn theorem applied to (D,t,b) gives a PSD
+matrix B with spectrum t and D+B spectrum b.
+
+Thus the two PSD matrices exist with the same spectrum t.
+QED.
+
+Because A and B have the same eigenvalues, there are unitaries
+U,V such that:
+
+A=U diag(t) U*,
+B=V diag(t) V*.
+
+Set:
+
+C=U diag(sqrt(t)) V*.
+
+Then:
+
+A=CC*,
+B=C*C.
+
+This is an exact common-factor realization. No uniqueness is
+claimed or required.
+
+======================================================================
+5. AUTOMATIC ORTHOGONALITY IN EVERY FINITE DIMENSION
+======================================================================
+
+The eigenvalue-block argument established in the d=3 checkpoint
+is dimension-independent.
+
+LEMMA 5.1 (PSD BLOCK ANNIHILATION).
+
+Let D be Hermitian, A>=0, and let P_d be the spectral projector
+of D for an eigenvalue d. If the complete multiplicity block
+of d is unchanged in the ordered spectrum of D+A, then:
+
+A P_d=0.
+
+PROOF.
+
+Consider D(s)=D+sA for 0<=s<=1.
+Since A>=0, every ordered eigenvalue of D(s) is nondecreasing.
+If an eigenvalue in the complete d-block equals d at both
+endpoints, it equals d throughout the interval.
+
+First-order Hermitian perturbation theory for the repeated
+eigenvalue cluster identifies the first-order shifts with the
+eigenvalues of P_d A P_d. All shifts vanish, so P_d A P_d=0.
+Positivity gives:
+
+<x,A x>=||A^(1/2)x||^2=0
+
+for every x in ran(P_d), hence A P_d=0. QED.
+
+THEOREM 5.2 (AUTOMATIC ORTHOGONALITY).
+
+Suppose:
+
+A=CC*,
+B=C*C,
+A>=0,
+B>=0,
+spec(D+A)=p,
+spec(D+B)=b,
+
+and D is diagonal with:
+
+D_i=min(p_i,b_i),
+
+where p,b,D are decreasing.
+
+Then:
+
+Tr(D^(1/2) C)=0.
+
+PROOF.
+
+Partition D into complete eigenspace blocks. Fix a block with
+eigenvalue d and indices r,...,s. At its first index:
+
+D_r=min(p_r,b_r)=d.
+
+Therefore p_r=d or b_r=d.
+
+If p_r=d, monotonicity of p and D_j=min(p_j,b_j)=d
+throughout this D-block imply p_j=d for j=r,...,s.
+Thus the complete d-block is unchanged in D+A.
+Lemma 5.1 gives A P_d=0. Since A=CC*:
+
+C*P_d=0,
+P_d C=0,
+Tr(P_d C)=0.
+
+If b_r=d, the same argument applied to B=C*C gives
+B P_d=0 and therefore C P_d=0, again implying:
+
+Tr(P_d C)=0.
+
+This holds for every spectral block of D. Since:
+
+D^(1/2)=SUM_d sqrt(d)*P_d,
+
+we obtain:
+
+Tr(D^(1/2)C)
+=SUM_d sqrt(d)*Tr(P_d C)
+=0.
+
+QED.
+
+The proof includes repeated eigenvalues, zero eigenvalues,
+and arbitrary ranks. It is valid in every finite dimension.
+
+======================================================================
+6. EXACT EQUALITY CRITERION FOR EVERY FINITE d
+======================================================================
+
+THEOREM 6.1.
+
+Let p,b be decreasing probability spectra in the same finite
+dimension d, and let delta and D be as defined above.
+
+For 0<delta<1:
+
+E_min(p,b)=h(delta)
+
+if and only if:
+
+P_d(p,b) is nonempty.
+
+Moreover, if delta>1/2, then P_d(p,b) is necessarily empty
+and:
+
+E_min(p,b)>h(delta).
+
+At delta=0:
+
+p=b,
+E_min(p,b)=0=h(0).
+
+PROOF OF SUFFICIENCY.
+
+Suppose P_d(p,b) is nonempty. By Section 4, choose PSD A,B
+with common spectrum t and:
+
+A=CC*,
+B=C*C,
+spec(D+A)=p,
+spec(D+B)=b.
+
+By Theorem 5.2:
+
+Tr(D^(1/2)C)=0.
+
+Since:
+
+Tr(CC*)=SUM_i t_i=delta,
+
+the coefficient matrix C/sqrt(delta) defines a normalized
+bipartite pure vector |phi>.
+
+Set:
+
+lambda=1-delta,
+q_i=D_i/lambda.
+
+Because SUM_i D_i=lambda, q is a probability vector.
+Define:
+
+|psi>=SUM_i sqrt(q_i)*|i>_A|i>_B.
+
+The trace-zero identity gives:
+
+<psi|phi>=0.
+
+Now define:
+
+rho=lambda*|psi><psi|+delta*|phi><phi|.
+
+Its A marginal has spectrum p because its positive increment
+over D is CC*. Its B marginal has spectrum b because the
+corresponding increment is (C*C)^T, and transposition preserves
+the spectrum of D+C*C.
+
+The nonzero joint spectrum of rho is:
+
+(lambda,delta).
+
+Therefore:
+
+S(rho)=h(delta).
+
+Together with the established lower bound E_min(p,b)>=h(delta),
+this proves equality.
+
+PROOF OF NECESSITY FOR 0<delta<=1/2.
+
+If equality holds, the established equality-necessary theorem
+for the trace-distance entropy bound gives a minimizing state
+with nonzero joint spectrum (lambda,delta), where
+lambda=1-delta, and an orthogonal pure-state decomposition.
+
+The two reductions of the dominant pure component have the
+same Schmidt spectrum q. The equality condition in the
+coordinatewise trace-distance inequality gives disjoint
+positive marginal increments. Consequently:
+
+D_i=lambda*q_i.
+
+In the two Schmidt bases, the residual positive marginal
+operators A and B satisfy:
+
+spec(D+A)=p,
+spec(D+B)=b.
+
+Because they are reductions of the same pure residual vector,
+they have the same spectrum t, with SUM_i t_i=delta.
+Thus t belongs to P_d(p,b).
+
+PROOF THAT P_d IS EMPTY WHEN delta>1/2.
+
+If P_d were nonempty, the sufficiency construction above
+would produce a state attaining h(delta). This contradicts
+the already established strictness result:
+
+E_min(p,b)>h(delta) for delta>1/2.
+
+Hence P_d is empty in this range.
+
+At delta=0, p=b and a pure Schmidt state realizes the
+marginals, so E_min=0=h(0). QED.
+
+======================================================================
+7. FINITE FOURIER-MOTZKIN PROJECTION
+======================================================================
+
+The system defining P_d(p,b) contains finitely many inequalities
+and d real variables t_1,...,t_d.
+
+Convert the trace equality:
+
+SUM_i t_i=delta
+
+into the pair:
+
+SUM_i t_i>=delta,
+-SUM_i t_i>=-delta.
+
+Retain all ordering, nonnegativity, HORN_P, and HORN_B
+inequalities.
+
+Apply exact Fourier-Motzkin elimination successively to:
+
+t_d,t_(d-1),...,t_1.
+
+At each elimination step, write every inequality involving
+the variable x in the form:
+
+a_i*x+f_i(y)>=0.
+
+Keep all inequalities with a_i=0. Each inequality with a_i>0
+gives a lower bound on x; each inequality with a_i<0 gives
+an upper bound on x. Eliminate x by requiring every lower
+bound to be no greater than every upper bound.
+
+This operation is exact: an x satisfying all bounds exists
+if and only if all resulting pairwise lower-versus-upper
+inequalities hold, together with the zero-coefficient
+inequalities.
+
+After d elimination steps, no t-variable remains.
+
+Therefore, for every fixed finite d, the common-T feasibility
+condition is equivalent to a finite conjunction of inequalities
+in p,b,D,delta.
+
+Since:
+
+D_i=min(p_i,b_i),
+
+substitution gives a finite piecewise-linear condition in
+p and b. Equivalently, one may split into at most 2^d
+coordinatewise min-branches, perform linear elimination
+on each branch, and take the finite union of the resulting
+polyhedral regions.
+
+All coefficients are rational when the Horn inequalities
+are written in their standard integer form. Rational input
+spectra therefore admit exact rational feasibility and
+elimination.
+
+The number of inequalities can grow rapidly with d.
+This is a finite exact procedure, not a claim of a compact
+closed formula or polynomial computational complexity.
+
+======================================================================
+8. CONSISTENCY CHECKS
+======================================================================
+
+d=2:
+
+The general Horn projection reduces to the already established
+result that the common added spectrum is:
+
+t=(delta,0).
+
+The equality criterion is therefore satisfied for every
+two-dimensional pair.
+
+d=3:
+
+The complete Horn family reduces to the twelve inequalities
+for each spectral sum in the existing d=3 checkpoint.
+The Fourier-Motzkin projection reduces to its five exact
+conditions in terms of L1,L2,L3,U1,U2,U3.
+
+d=4 MULTI-COORDINATE EXAMPLE:
+
+p=(14/25,1/5,1/5,1/25),
+b=(11/25,8/25,3/25,3/25).
+
+Then:
+
+delta=1/5,
+D=(11/25,5/25,3/25,1/25),
+t=(3/25,2/25,0,0).
+
+The two positive marginal increments have disjoint supports
+and both have spectrum t. The explicit residual vector is:
+
+|phi>=sqrt(3/5)|1,2>+sqrt(2/5)|3,4>.
+
+Its coefficient matrix has zero diagonal, so:
+
+Tr(D^(1/2)C)=0.
+
+This reproduces the existing exact d=4 equality example
+and confirms that the general criterion does not impose
+one-coordinate transfer.
+
+======================================================================
+9. CONNECTION TO S8.12 PURITY EXTREMA
+======================================================================
+
+For eta=0 and equal local dimensions, fix the B marginal
+spectrum b. For each possible A spectrum p:
+
+I_max(p,b)=H(p)+H(b)-E_min(p,b).
+
+Therefore:
+
+There exists a state with marginal spectra p,b and
+I(A:B)>=kappa
+
+if and only if:
+
+H(p)+H(b)-E_min(p,b)>=kappa.
+
+The exact A-purity extrema in this equal-dimension,
+fixed-B-marginal slice can consequently be written as
+optimization of:
+
+SUM_i p_i^2
+
+over decreasing probability spectra p satisfying the
+preceding mutual-information feasibility condition.
+
+The present theorem gives an exact decision procedure for
+the subregion where:
+
+E_min(p,b)=h(delta(p,b)).
+
+It does not determine E_min outside that equality region.
+It therefore does not, by itself, solve the exact purity
+minimum or maximum for all interior thresholds.
+
+The original S8.12 domain also permits unequal local
+dimensions and eta>0. Those sectors are not covered by
+this equal-dimension spectral theorem.
+
+======================================================================
+10. LOOP L1-L9
+======================================================================
+
+L1 EXACT TARGET:
+For every fixed finite equal local dimension d, characterize
+exactly when E_min(p,b)=h(delta(p,b)).
+
+L2 PREMISES:
+The established trace-distance entropy lower bound and its
+equality-necessary theorem; the complete finite-dimensional
+Horn/Klyachko theorem for sums of Hermitian matrices;
+PSD factorization; the dimension-independent orthogonality
+theorem; exact Fourier-Motzkin elimination.
+
+L3 CIRCULARITY:
+Horn feasibility constructs A and B without assuming
+orthogonality. Orthogonality is derived afterward from the
+complete D-eigenvalue blocks and positivity.
+
+L4 INDEPENDENT PROOF:
+Necessity follows from the rank-two equality structure and
+the common Schmidt spectrum. Sufficiency follows from the
+full Horn theorem, common factor C, automatic orthogonality,
+and explicit rank-two state construction.
+
+L5 COUNTERMODEL:
+The d=4 multi-coordinate equality example is reproduced.
+No counterexample to the finite-d algorithmic criterion
+exists under the stated Horn theorem and equality-bound
+premises. No claim is made outside the stated domain.
+
+L6 PREMISE REMOVAL:
+The common-T Horn projection itself is a finite-dimensional
+spectral statement. The equality equivalence additionally
+uses equal local dimensions, the established entropy bound,
+and the rank-two equality necessity theorem.
+
+L7 DOMAIN AUDIT:
+Every finite d>=2; equal local dimensions; decreasing
+probability spectra; finite-dimensional density operators.
+No infinite-dimensional or unequal-dimension extension
+is claimed.
+
+L8 CLASSIFICATION:
+General finite-d common-T spectral feasibility:
+EXACT FINITE POLYHEDRAL CHARACTERIZATION ESTABLISHED.
+
+General finite-d orthogonality from common-T feasibility:
+ESTABLISHED.
+
+General finite-d equality criterion for E_min=h(delta):
+ESTABLISHED AS AN EXACT FINITE ALGORITHM.
+
+Compact dimension-independent closed list of expanded
+p,b-only inequalities:
+NOT CLAIMED.
+
+Exact E_min outside the equality boundary:
+UNRESOLVED.
+
+Exact S8.12 purity extrema for all interior kappa:
+UNRESOLVED.
+
+L9 NON-IMPLICATIONS:
+No formula for E_min away from h(delta) is established.
+No exact purity extrema for all D_I are established.
+No result is claimed for unequal local dimensions or eta>0.
+No polynomial complexity bound for Fourier-Motzkin elimination
+is claimed.
+No uniqueness of A,B,C or the minimizing state is claimed.
+No Frozen Core, Canonical Architecture, Volume, CE-V,
+or RL Registry change is made.
+S3-C3 remains discontinued and is not reopened.
+
+======================================================================
+11. END-OF-SESSION REPORT
+======================================================================
+
+WORK_COMPLETED:
+Derived the general finite-d common-T Horn polytope.
+Connected its nonemptiness to the full Horn/Klyachko system.
+Combined the dimension-independent orthogonality theorem
+with the rank-two equality necessity theorem.
+Obtained an exact finite-d algorithmic criterion for
+E_min(p,b)=h(delta).
+Specified exact Fourier-Motzkin projection to p,b parameters.
+Audited the formal connection to the equal-dimension,
+eta=0 slice of S8.12.
+
+RESULT:
+For every fixed finite equal local dimension d, equality
+E_min(p,b)=h(delta) is equivalent, for delta>0, to
+nonemptiness of the explicitly defined common-T Horn
+polytope P_d(p,b).
+
+For delta>1/2 the polytope is necessarily empty and
+the entropy bound is strict.
+
+EVIDENCE:
+Complete Horn/Klyachko theorem; PSD factorization;
+eigenvalue-block annihilation; exact finite Fourier-Motzkin
+projection; existing d=2, d=3, and d=4 checks.
+
+FILES:
+Primary dependencies:
+- OI-RL-027-S8.12-D3-HORN-FOURIER-MOTZKIN-ELIMINATION
+- OI-RL-027-S8.12-D3-ORTHOGONALITY-LEMMA-AND-COMPLETE-SPECTRAL-EQUALITY-CLASSIFICATION
+- OI-RL-027-S8.12-EXACT-EQUALITY-CHARACTERIZATION-AND-MULTICOORDINATE-COUNTEREXAMPLE
+- OI-RL-027-S8.12-HIGHER-DIMENSIONAL-TRACE-DISTANCE-ENTROPY-BOUND
+- OI-RL-027-S8.12-QUANTITATIVE-CORRELATION-FEASIBILITY
+- OI-RL-027-S8.12-INTERIOR-PURITY-ENTROPY-ENVELOPE
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+
+COMMIT:
+PENDING.
+
+READBACK:
+PENDING.
+
+CONTENT VERIFICATION:
+PENDING.
+
+LIMITATIONS:
+The theorem is algorithmically exact but the expanded
+Fourier-Motzkin output is not enumerated for arbitrary d.
+Exact E_min away from equality and full S8.12 purity extrema
+remain unresolved.
+
+NEXT_STEP:
+Independently audit the Horn index convention and the
+finite-dimensional projection against d=2 and d=3, then
+implement exact rational generation for d=4 as a validation
+case. Do not claim a compact closed formula or close the
+full S8.12 interior purity problem.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+S3-C3: DISCONTINUED; NOT REOPENED.
+
+END OF CHECKPOINT
