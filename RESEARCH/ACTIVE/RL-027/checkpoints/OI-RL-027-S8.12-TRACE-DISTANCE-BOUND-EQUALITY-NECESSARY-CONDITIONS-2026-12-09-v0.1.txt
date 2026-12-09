@@ -1,0 +1,254 @@
+OMEGA-ISOP
+RL-027 / S8.12
+NECESSARY CONDITIONS FOR EQUALITY IN THE TRACE-DISTANCE ENTROPY BOUND
+
+DOCUMENT_ID: OI-RL-027-S8.12-TRACE-DISTANCE-BOUND-EQUALITY-NECESSARY-CONDITIONS
+VERSION: 0.1
+DATE: 2026-12-09
+BRANCH: main
+STATUS: RESEARCH RESULTS ONLY
+EVIDENCE_CLASS: EXACT ANALYTICAL NECESSARY CONDITIONS
+CHANGE_CLASS: RESEARCH CHECKPOINT ONLY
+RESEARCH LINE: RL-027
+
+======================================================================
+1. SETUP
+======================================================================
+
+For equal finite local dimensions d, let p,b be the decreasingly
+ordered marginal spectra and define:
+
+delta=(1/2)*SUM_i |p_i-b_i|.
+
+The established bound is:
+
+E_min(p,b)>=h(delta),
+
+where h is binary entropy.
+
+This checkpoint sharpens the equality analysis. It does not claim
+a complete characterization of equality for 0<delta<=1/2.
+
+======================================================================
+2. THEOREM: EQUALITY IS IMPOSSIBLE WHEN delta>1/2
+======================================================================
+
+THEOREM 2.1.
+
+If:
+
+delta(p,b)>1/2,
+
+then:
+
+E_min(p,b)>h(delta(p,b)).
+
+PROOF.
+
+For any admissible rho_AB, let lambda be its largest eigenvalue.
+
+The trace-distance argument gives:
+
+delta<=1-lambda.
+
+If lambda>=1/2, then:
+
+S(rho_AB)>=h(lambda)>=h(delta).
+
+If lambda<=1/2, then every eigenvalue x_j of rho_AB obeys
+x_j<=lambda<=1/2, and therefore:
+
+S(rho_AB)>=SUM_j x_j*ln(1/lambda)
+         =ln(1/lambda)
+         >=ln(2).
+
+For delta>1/2, binary entropy satisfies:
+
+h(delta)<ln(2).
+
+Thus in the second case S(rho_AB)>h(delta).
+
+In the first case, delta>1/2 and delta<=1-lambda imply
+lambda<=1-delta<1/2, contradicting lambda>=1/2.
+So the first case cannot occur.
+
+Every admissible state therefore has entropy strictly greater
+than h(delta). Compactness of the fixed-marginal state set and
+continuity of entropy imply the minimum is also strictly greater.
+QED.
+
+======================================================================
+3. THEOREM: SPECTRUM OF ANY EQUALITY STATE
+======================================================================
+
+THEOREM 3.1.
+
+Suppose:
+
+0<delta(p,b)<=1/2
+
+and an admissible state rho_AB attains:
+
+S(rho_AB)=h(delta).
+
+Then the nonzero spectrum of rho_AB must be exactly:
+
+spec_nonzero(rho_AB)=(1-delta,delta),
+
+with the two entries equal when delta=1/2.
+
+In particular, every equality state has rank exactly two.
+
+PROOF.
+
+Let lambda be the largest eigenvalue.
+
+The trace-distance estimate gives:
+
+lambda<=1-delta.
+
+If lambda<=1/2, the proof of the universal bound gives:
+
+S(rho_AB)>=ln(2).
+
+For delta<1/2, h(delta)<ln(2), so equality is impossible
+in this branch.
+
+For delta=1/2, equality requires S=ln(2). Since every
+eigenvalue is at most 1/2, entropy equals ln(2) only if exactly
+two eigenvalues are nonzero and both equal 1/2.
+
+Now consider 0<delta<1/2 and lambda>1/2.
+
+The entropy decomposition gives:
+
+S(rho_AB)>=h(lambda).
+
+Since lambda<=1-delta and h is strictly decreasing on
+[1/2,1]:
+
+h(lambda)>=h(1-delta)=h(delta).
+
+If equality S=h(delta) holds, both inequalities must be equalities.
+Strict monotonicity forces:
+
+lambda=1-delta.
+
+Equality in:
+
+S(rho_AB)>=h(lambda)
+
+requires the normalized remainder of the spectrum below lambda
+to have zero entropy, hence exactly one further nonzero eigenvalue,
+of size 1-lambda=delta.
+
+Thus the nonzero spectrum is (1-delta,delta), and rank is two.
+QED.
+
+======================================================================
+4. EXACT EQUALITY CLASS ALREADY ESTABLISHED
+======================================================================
+
+A sufficient equality class is the one-coordinate-transfer case.
+
+There exist distinct indices i,j such that:
+
+p-b=delta*(e_i-e_j),
+
+where e_i are standard coordinate vectors and p,b are
+decreasingly ordered probability vectors.
+
+Then delta<=1/2. Set:
+
+c_k=min(p_k,b_k),
+q_k=c_k/(1-delta).
+
+The vector q is a probability vector. Define:
+
+|psi>=SUM_k sqrt(q_k)|k,k>,
+|phi>=|i,j>,
+
+and:
+
+rho=(1-delta)|psi><psi|+delta|phi><phi|.
+
+Because i!=j, psi and phi are orthogonal. The marginals have
+spectra p and b, and rho has nonzero spectrum
+(1-delta,delta). Therefore:
+
+E_min(p,b)=h(delta).
+
+This is a sufficient equality class, not yet a necessary
+classification of all spectral pairs.
+
+======================================================================
+5. CURRENT EQUALITY CLASSIFICATION
+======================================================================
+
+delta=0:
+E_min=0 is attained exactly when p=b, by a pure Schmidt state.
+
+0<delta<=1/2:
+Equality, if it occurs, requires a rank-two joint state with
+spectrum (1-delta,delta).
+
+The one-coordinate-transfer class is sufficient.
+
+Whether every equality pair p,b must have one-coordinate transfer
+remains UNRESOLVED.
+
+delta>1/2:
+Equality is impossible; the lower bound is strict.
+
+======================================================================
+6. LOOP L1-L9
+======================================================================
+
+L1 TARGET:
+Necessary conditions for equality in E_min(p,b)>=h(delta).
+
+L2 PREMISES:
+The trace-distance entropy lower bound; compactness; continuity;
+strict monotonicity of binary entropy on [1/2,1].
+
+L3 CIRCULARITY:
+No optimizer structure is assumed. The rank-two conclusion is
+deduced from equality in the already established inequalities.
+
+L4 INDEPENDENT PROOF:
+The delta>1/2 strictness and rank-two equality necessity follow
+from the largest-eigenvalue entropy split.
+
+L5 COUNTERMODEL:
+The previously established pure-A / maximally mixed-B example
+remains a strictness example for d>=3.
+
+L6 PREMISE REMOVAL:
+No full-rank assumption on p or b is used.
+
+L7 DOMAIN AUDIT:
+Equal finite local dimensions; arbitrary marginal ranks;
+0<=delta<=1. No eta>0 extension.
+
+L8 CLASSIFICATION:
+Strict inequality for delta>1/2: ESTABLISHED.
+Rank-two spectrum necessity for equality at 0<delta<=1/2:
+ESTABLISHED.
+One-coordinate-transfer equality class: ESTABLISHED.
+Necessity of one-coordinate transfer: UNRESOLVED.
+
+L9 NON-IMPLICATIONS:
+Rank two does not by itself prove equality.
+No complete equality classification is claimed.
+No exact arbitrary-spectrum formula for E_min is claimed.
+No exact d>=3 purity optimum is claimed.
+No architectural component is modified.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+CANONICAL VOLUMES: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+RL REGISTRY: UNCHANGED.
+S3-C3: DISCONTINUED; NOT REOPENED.
+
+END OF CHECKPOINT
