@@ -1,0 +1,245 @@
+OMEGA-ISOP
+RL-027 / S8.12 / d=4
+D6 SIMULTANEOUS REDUNDANCY: EXACT VERIFICATION RESULT
+
+DOCUMENT_ID: OI-RL-027-S8.12-D4-D6-EXACT-VERIFICATION-RESULT
+VERSION: 1.0
+DATE: 2026-12-10
+STATUS: RESEARCH RESULTS ONLY
+MATHEMATICAL CLASSIFICATION: D6 ESTABLISHED ON THE DEFINED REALIZABLE SPECTRAL DOMAIN
+EVIDENCE: 8800 EXACT RATIONAL DUAL CERTIFICATES, INDEPENDENT EXECUTION
+BASE_BRANCH: main
+VERIFIER:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-S8.12-D4-D6-SIMULTANEOUS-REDUNDANCY-EXACT-VERIFIER.py
+
+======================================================================
+1. EXACT TARGET
+======================================================================
+
+Let S={1,2,3,4,5,8,10} be the seven selected Fourier-Motzkin
+rows in the deterministic d=4 output ordering.
+
+Let F be the set of 145 unrestricted-space facet row indices
+recorded in the exact FM redundancy checkpoint.
+
+Let C=F\S. Then |C|=138.
+
+Target statement:
+
+On the realizable d=4 spectral image, the 138 inequalities
+indexed by C imply every inequality indexed by S.
+
+Equivalently, all seven selected rows can be deleted
+simultaneously from the 145-facet unrestricted projection
+description without changing its restriction to the defined
+realizable spectral image.
+
+This is not a claim that the 138 inequalities are minimal.
+
+======================================================================
+2. PREMISE SET AND RECONSTRUCTION
+======================================================================
+
+The verifier reconstructs:
+- the 41 Littlewood-Richardson-admissible triples;
+- the 82 candidate forms in 14 envelope groups;
+- the exact 20-row common-T system, including t4>=0;
+- the exact integer Fourier-Motzkin elimination in order
+  t1,t2,t4,t3;
+- the 1533 distinct nontrivial projected rows;
+- the 50 nonempty disjoint support-cell closures.
+
+The 145 facet indices are taken from the exact FM checkpoint.
+The seven target indices are removed simultaneously.
+The LP premise loop includes exactly the other 138 listed facets.
+No one of the seven target inequalities is included as a premise.
+No other FM rows are included as projected-row premises.
+
+The seven target row coefficient patterns are checked against
+their expected exact formulas before LP construction.
+
+======================================================================
+3. REALIZABLE DOMAIN AND LP REDUCTION
+======================================================================
+
+Variables:
+D_i, x_i, y_i, i=1,...,4.
+
+p_i=D_i+x_i
+b_i=D_i+y_i
+
+D_i>=0, x_i>=0, y_i>=0
+x_i*y_i=0
+sum_i(D_i+x_i)=1
+sum_i(D_i+y_i)=1
+p_1>=p_2>=p_3>=p_4
+b_1>=b_2>=b_3>=b_4
+delta=sum_i x_i=sum_i y_i.
+
+The disjoint supports X=supp(x), Y=supp(y) are nonempty.
+All 50 possible nonempty disjoint support assignments are tested
+on their closed support-cell extensions.
+
+For each target row and every selection of one Horn candidate
+from each participating envelope group, an LP minimizes the
+corresponding affine target expression over the spectral domain,
+subject only to:
+- the two trace equalities;
+- sortedness;
+- support-cell bounds and nonnegativity;
+- all envelope epigraph inequalities;
+- exactly the 138 retained facet inequalities.
+
+The epigraph variables are bounded in [-1,1], consistent with
+the difference of two sums of equal-cardinality subsets of
+normalized nonnegative spectra.
+
+The candidate-selection decomposition is exhaustive because
+each envelope is a finite maximum and all target coefficients
+on the envelope variables are nonpositive.
+
+======================================================================
+4. EXACT DUAL CERTIFICATES
+======================================================================
+
+The numerical LP solver is used only to propose dual multipliers.
+
+For every accepted LP:
+- inequality dual signs are checked exactly;
+- equality multipliers are rationalized;
+- lower-bound and upper-bound multiplier signs are checked;
+- every stationarity equation is checked with Fraction arithmetic;
+- the complete dual objective, including all variable bounds,
+  is checked to be exactly zero.
+
+An exact zero dual objective proves a nonnegative lower bound
+for the minimized target expression over the corresponding LP
+feasible set.
+
+Execution result:
+
+ROW 1: 1200 exact certificates
+ROW 2: 1800 exact certificates
+ROW 3: 2400 exact certificates
+ROW 4: 800 exact certificates
+ROW 5: 800 exact certificates
+ROW 8: 1200 exact certificates
+ROW 10: 600 exact certificates
+
+TOTAL: 8800 exact rational dual certificates verified
+SUPPORT-CELL CLOSURES: 50
+MAXIMUM RATIONAL DENOMINATOR: 264
+MAXIMUM NONZERO DUAL MULTIPLIERS IN ONE CERTIFICATE: 24
+FAILED LP CASES: 0
+FAILED EXACT DUAL CHECKS: 0
+
+The complete execution finished successfully. All 8800 exact
+stationarity and dual-objective checks passed.
+
+======================================================================
+5. MATHEMATICAL VERDICT
+======================================================================
+
+D6: ESTABLISHED on the defined realizable d=4 spectral domain.
+
+The seven target inequalities (rows 1,2,3,4,5,8,10) are all
+implied by exactly the other 138 inequalities in the recorded
+145-facet unrestricted-space set.
+
+Therefore:
+138 retained facets => 7 omitted rows => all 145 listed facets
+on the realizable spectral image.
+
+The proof is simultaneous: none of the seven target rows is
+used as a premise for any of the seven implications.
+
+This result does not establish that 138 is the minimum number
+of inequalities required on the realizable image.
+
+======================================================================
+6. EVIDENCE ARTIFACT STATUS
+======================================================================
+
+The dedicated verifier is committed in the repository and
+reconstructs the LPs and exact rational checks.
+
+The verifier is configured to write the full 8800-certificate
+JSON artifact:
+OI-RL-027-S8.12-D4-D6-EXACT-CERTIFICATES.json
+
+The independent execution in this verification session
+successfully checked all 8800 certificates, but the separate
+JSON export artifact was not persisted in this session.
+Therefore this record reports the completed exact verification
+and identifies the reproducible certificate-export path, while
+not claiming that the JSON artifact is already archived.
+
+======================================================================
+7. SCOPE, LIMITATIONS, NON-IMPLICATIONS
+======================================================================
+
+Established:
+- simultaneous redundancy of the seven specified rows;
+- implication from exactly the other 138 listed facets;
+- validity on all 50 support-cell closures;
+- exact rational dual verification for all candidate selections.
+
+Not established:
+- minimality of the 138-facet premise set;
+- minimum H-representation of the realizable spectral image;
+- a minimal direct description in p,b coordinates;
+- any result outside the stated d=4 domain;
+- the external Horn theorem or the upstream reduction to the
+  common-spectrum variable t beyond the assumptions of the
+  existing RL-027 construction.
+
+D6 is a research result and does not modify canonical theory.
+
+Frozen Core: UNCHANGED.
+Canonical Architecture: UNCHANGED.
+Canonical Volumes: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+RL Registry: UNCHANGED.
+S3-C3: DISCONTINUED; NOT REOPENED.
+
+======================================================================
+8. END-OF-SESSION REPORT
+======================================================================
+
+WORK_COMPLETED:
+Dedicated simultaneous-deletion verifier created.
+Exact 138-facet premise system constructed.
+8800 LP cases executed.
+8800 rational dual certificates checked exactly.
+
+RESULT:
+D6 ESTABLISHED on the defined realizable d=4 spectral domain.
+
+EVIDENCE:
+Exact FM reconstruction.
+145-index facet list from the exact FM checkpoint.
+138 retained premise rows.
+50 support-cell closures.
+8800 exact rational dual verifications.
+Maximum denominator 264.
+Maximum dual support 24.
+
+FILES:
+Verifier:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-S8.12-D4-D6-SIMULTANEOUS-REDUNDANCY-EXACT-VERIFIER.py
+
+Result:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-D4-D6-EXACT-VERIFICATION-RESULT-2026-12-10-v1.0.txt
+
+CHECKPOINT:
+This result record.
+
+LIMITATIONS:
+Full JSON certificate export was not persisted in this session.
+The verifier is configured to generate it on execution.
+
+NEXT_STEP:
+Persist and read back the generated 8800-certificate JSON artifact.
+Then assess whether the 138-facet premise set can be reduced.
+
+END OF RECORD
