@@ -1,0 +1,438 @@
+OMEGA-ISOP
+RL-027 / S8.12 / d=4
+EXACT MAX-ENVELOPE STRICT-MAXIMALITY AND PAIRWISE-CLOSURE AUDIT
+
+DOCUMENT_ID: OI-RL-027-S8.12-D4-EXACT-MAX-ENVELOPE-STRICT-MAXIMALITY
+VERSION: 0.1
+DATE: 2026-12-09
+STATUS: RESEARCH RESULTS ONLY
+MATHEMATICAL_CLASSIFICATION: ESTABLISHED IN THE FINITE d=4 SUPPORT-CELL DOMAIN
+EVIDENCE_CLASS: EXACT RATIONAL PRIMAL-DUAL LP CERTIFICATES + EXACT PAIRWISE TESTS
+CHANGE_CLASS: RESEARCH CHECKPOINT ONLY
+RESEARCH LINE: RL-027
+BRANCH: main
+PARENT_HEAD_VERIFIED: ca1aa9b2c8535f5f5e862f8f973ebc684f683f86
+
+======================================================================
+1. TARGET
+======================================================================
+
+For each of the 50 d=4 support-cells and each max-envelope group L_J,
+determine exactly which distinct affine candidate classes can be
+strictly maximal against every other candidate in the same L_J group.
+
+The target is the minimal max-envelope representation on each
+individual support-cell, not a global H-representation and not
+the redundancy of the 1533 Fourier-Motzkin inequalities.
+
+No comparison is made between candidates belonging to different
+J groups: they enter different envelope functions L_J.
+
+======================================================================
+2. DOMAIN AND SUPPORT-CELL GEOMETRY
+======================================================================
+
+X=supp(x), Y=supp(y) are nonempty disjoint subsets of {1,2,3,4}.
+
+Variables:
+D_i >= 0
+x_i >= 0
+y_i >= 0
+x_i*y_i = 0
+
+p_i = D_i + x_i
+b_i = D_i + y_i
+
+SUM(D_i)+SUM(x_i)=1
+SUM(D_i)+SUM(y_i)=1
+
+p_1>=p_2>=p_3>=p_4
+b_1>=b_2>=b_3>=b_4
+
+delta=SUM(x_i)=SUM(y_i)>0.
+
+The 50 support assignments are exactly:
+3^4 - 2*2^4 + 1 = 50.
+
+An independent exact rational interior-slack LP was performed
+for every cell. It maximized tau subject to:
+D_i >= tau for all i;
+x_i >= tau for i in X;
+y_i >= tau for i in Y;
+p_i-p_(i+1) >= tau;
+b_i-b_(i+1) >= tau.
+
+All 50 cells have an exact rational witness with tau>0.
+The minimum of the 50 optimal tau values is 1/22;
+the maximum is 1/12.
+
+Consequently every cell is full-dimensional relative to the
+two independent trace equalities. Its dimension is:
+4 for 12 cells;
+5 for 24 cells;
+6 for 14 cells.
+
+The earlier 350-vertex enumeration is carried as the prior
+support-cell audit result. This checkpoint does not rely on
+that vertex enumeration; the maximality LPs are solved directly
+over the defining support-cell inequalities.
+
+======================================================================
+3. HORN CANDIDATES AND ENVELOPE GROUPS
+======================================================================
+
+The d=4 Horn triples were independently reconstructed from
+the Littlewood-Richardson tableau condition:
+r=1: 10 triples;
+r=2: 21 triples;
+r=3: 10 triples;
+total: 41 triples.
+
+For each triple (I,J,K), the two candidate forms are:
+f_p(I,J,K)=SUM_(k in K) p_k - SUM_(i in I) D_i
+f_b(I,J,K)=SUM_(k in K) b_k - SUM_(i in I) D_i.
+
+The 82 raw candidates are partitioned into the 14 groups L_J
+according to their common J index. Group sizes agree with the
+previous d=4 max-envelope reconstruction.
+
+Before maximality testing, raw candidates were quotiented by
+exact affine equivalence on the current support-cell.
+The two trace equalities imply SUM(x)=SUM(y). Since each cell
+has relative dimension n-2, two candidate coefficient vectors
+define the same affine function on that cell exactly when their
+difference is a scalar multiple of the coefficient vector of
+SUM(x)-SUM(y).
+
+This quotient is necessary: duplicate raw expressions must not
+artificially force epsilon*=0.
+
+======================================================================
+4. STRICT-MAXIMALITY LP
+======================================================================
+
+Fix a support-cell C, one envelope group G_J, and one distinct
+affine class f in G_J.
+
+If G_J contains only this one class, it is necessary by definition.
+
+Otherwise solve:
+
+maximize epsilon
+
+subject to:
+epsilon <= f(z)-g(z), for every distinct class g in G_J, g != f;
+z belongs to the closed support-cell polytope P_C.
+
+Equivalently:
+epsilon - f(z) + g(z) <= 0
+for every competing class g.
+
+Because P_C is compact and all functions are affine, the optimum
+epsilon* exists and is rational.
+
+Exact criterion:
+
+epsilon*>0:
+f is strictly maximal at some point and is necessary.
+
+epsilon*<=0:
+for every z in P_C, at least one competitor g satisfies
+g(z)>=f(z). Therefore:
+f(z)<=max_(g!=f) g(z)
+throughout P_C, so f is redundant.
+
+The strict-support domain has the same positive-maximality result:
+a positive-margin witness in the closed cell can be mixed with
+a relative-interior point, preserving positive margin while
+making every selected support coordinate strictly positive.
+
+Numerical LP output was used only to identify candidate primal/dual
+bases. Every accepted optimum was reconstructed as rational data
+and verified exactly:
+- all primal inequalities;
+- all primal equalities;
+- all dual sign restrictions;
+- all dual inequalities;
+- exact equality of primal and dual objective values.
+
+No floating-point optimum was accepted without exact rational
+primal-dual verification.
+
+======================================================================
+5. STRICT-MAXIMALITY RESULTS
+======================================================================
+
+Across all 50 cells:
+
+Raw candidate instances: 4100
+Distinct affine restriction classes: 2912
+Non-singleton-class LPs: 2884
+Exact LP certificates verified: 2884
+Positive epsilon* classes: 1350
+Zero epsilon* classes: 1534
+Negative epsilon* classes: 0
+Singleton groups requiring no LP: 28
+
+Therefore:
+Necessary strict-maximal classes: 1350+28 = 1378
+Redundant classes: 1534
+
+For the positive LP optima:
+minimum positive epsilon*: 1/19
+maximum positive epsilon*: 1
+
+Every redundant class has epsilon*=0.
+No class has epsilon*<0.
+Thus every redundant class touches the envelope at some point,
+but is never strictly maximal there.
+
+Per support-cell:
+minimum necessary classes: 26
+maximum necessary classes: 38.
+
+======================================================================
+6. INDEPENDENT PAIRWISE-DOMINANCE COMPARISON
+======================================================================
+
+Pairwise comparisons were performed only within the same L_J group,
+after quotienting exact affine equivalence classes.
+
+For each unordered pair of distinct classes f,g, exact rational
+linear optimization checked whether:
+g(z)-f(z)>=0 for every z in P_C,
+or:
+f(z)-g(z)>=0 for every z in P_C.
+
+If neither inequality holds globally, the pair is incomparable.
+
+Total unordered class-pairs checked: 6102
+Exact pairwise LP failures: 0
+Pairwise dominance relations: 2040
+Pairwise-incomparable pairs: 4062
+
+The number of pairwise-undominated classes equals the number of
+strictly maximal classes in every one of the 50 support-cells.
+
+Proof of set equality:
+A strictly maximal class cannot be pairwise dominated by another
+class. Hence:
+STRICT_MAX(C,J) is a subset of PAIRWISE_UNDOMINATED(C,J).
+
+The exact counts agree cell by cell after summing over the 14 groups.
+Since the subset relation holds groupwise, equality of the total
+cardinalities forces equality in every group:
+
+STRICT_MAX(C,J) = PAIRWISE_UNDOMINATED(C,J)
+for every support-cell C and every envelope group J.
+
+Therefore no additional candidate class is removed by collective
+dominance from the maximum of several competitors.
+
+The pairwise reduction is already complete for the d=4
+support-cell max-envelope problem.
+
+======================================================================
+7. PER-CELL RESULTS
+======================================================================
+
+Format:
+X=... Y=... dimension=...
+pairwise_raw_removed=...
+strict_max_classes=...
+total_restriction_classes=...
+
+X={3} Y={4} dim=4 pairwise_raw_removed=30 strict_max_classes=26 total_restriction_classes=43
+X={4} Y={3} dim=4 pairwise_raw_removed=30 strict_max_classes=26 total_restriction_classes=43
+X={2} Y={4} dim=4 pairwise_raw_removed=31 strict_max_classes=26 total_restriction_classes=44
+X={2,3} Y={4} dim=5 pairwise_raw_removed=43 strict_max_classes=26 total_restriction_classes=59
+X={2} Y={3} dim=4 pairwise_raw_removed=33 strict_max_classes=26 total_restriction_classes=44
+X={2,4} Y={3} dim=5 pairwise_raw_removed=43 strict_max_classes=26 total_restriction_classes=59
+X={2} Y={3,4} dim=5 pairwise_raw_removed=44 strict_max_classes=26 total_restriction_classes=59
+X={4} Y={2} dim=4 pairwise_raw_removed=31 strict_max_classes=26 total_restriction_classes=44
+X={3} Y={2} dim=4 pairwise_raw_removed=33 strict_max_classes=26 total_restriction_classes=44
+X={3,4} Y={2} dim=5 pairwise_raw_removed=44 strict_max_classes=26 total_restriction_classes=59
+X={3} Y={2,4} dim=5 pairwise_raw_removed=43 strict_max_classes=26 total_restriction_classes=59
+X={4} Y={2,3} dim=5 pairwise_raw_removed=43 strict_max_classes=26 total_restriction_classes=59
+X={1} Y={4} dim=4 pairwise_raw_removed=33 strict_max_classes=26 total_restriction_classes=44
+X={1,3} Y={4} dim=5 pairwise_raw_removed=43 strict_max_classes=26 total_restriction_classes=59
+X={1} Y={3} dim=4 pairwise_raw_removed=35 strict_max_classes=26 total_restriction_classes=44
+X={1,4} Y={3} dim=5 pairwise_raw_removed=45 strict_max_classes=26 total_restriction_classes=59
+X={1} Y={3,4} dim=5 pairwise_raw_removed=44 strict_max_classes=27 total_restriction_classes=59
+X={1,2} Y={4} dim=5 pairwise_raw_removed=44 strict_max_classes=26 total_restriction_classes=59
+X={1,2,3} Y={4} dim=6 pairwise_raw_removed=49 strict_max_classes=26 total_restriction_classes=70
+X={1,2} Y={3} dim=5 pairwise_raw_removed=44 strict_max_classes=27 total_restriction_classes=59
+X={1,2,4} Y={3} dim=6 pairwise_raw_removed=49 strict_max_classes=27 total_restriction_classes=70
+X={1,2} Y={3,4} dim=6 pairwise_raw_removed=39 strict_max_classes=37 total_restriction_classes=68
+X={1} Y={2} dim=4 pairwise_raw_removed=34 strict_max_classes=26 total_restriction_classes=43
+X={1,4} Y={2} dim=5 pairwise_raw_removed=43 strict_max_classes=27 total_restriction_classes=59
+X={1} Y={2,4} dim=5 pairwise_raw_removed=45 strict_max_classes=26 total_restriction_classes=59
+X={1,3} Y={2} dim=5 pairwise_raw_removed=45 strict_max_classes=26 total_restriction_classes=59
+X={1,3,4} Y={2} dim=6 pairwise_raw_removed=49 strict_max_classes=27 total_restriction_classes=70
+X={1,3} Y={2,4} dim=6 pairwise_raw_removed=44 strict_max_classes=34 total_restriction_classes=70
+X={1} Y={2,3} dim=5 pairwise_raw_removed=45 strict_max_classes=27 total_restriction_classes=59
+X={1,4} Y={2,3} dim=6 pairwise_raw_removed=38 strict_max_classes=38 total_restriction_classes=68
+X={1} Y={2,3,4} dim=6 pairwise_raw_removed=49 strict_max_classes=28 total_restriction_classes=70
+X={4} Y={1} dim=4 pairwise_raw_removed=33 strict_max_classes=26 total_restriction_classes=44
+X={3} Y={1} dim=4 pairwise_raw_removed=35 strict_max_classes=26 total_restriction_classes=44
+X={3,4} Y={1} dim=5 pairwise_raw_removed=44 strict_max_classes=27 total_restriction_classes=59
+X={3} Y={1,4} dim=5 pairwise_raw_removed=45 strict_max_classes=26 total_restriction_classes=59
+X={4} Y={1,3} dim=5 pairwise_raw_removed=43 strict_max_classes=26 total_restriction_classes=59
+X={2} Y={1} dim=4 pairwise_raw_removed=34 strict_max_classes=26 total_restriction_classes=43
+X={2,4} Y={1} dim=5 pairwise_raw_removed=45 strict_max_classes=26 total_restriction_classes=59
+X={2} Y={1,4} dim=5 pairwise_raw_removed=43 strict_max_classes=27 total_restriction_classes=59
+X={2,3} Y={1} dim=5 pairwise_raw_removed=45 strict_max_classes=27 total_restriction_classes=59
+X={2,3,4} Y={1} dim=6 pairwise_raw_removed=49 strict_max_classes=28 total_restriction_classes=70
+X={2,3} Y={1,4} dim=6 pairwise_raw_removed=38 strict_max_classes=38 total_restriction_classes=68
+X={2} Y={1,3} dim=5 pairwise_raw_removed=45 strict_max_classes=26 total_restriction_classes=59
+X={2,4} Y={1,3} dim=6 pairwise_raw_removed=44 strict_max_classes=34 total_restriction_classes=70
+X={2} Y={1,3,4} dim=6 pairwise_raw_removed=49 strict_max_classes=27 total_restriction_classes=70
+X={4} Y={1,2} dim=5 pairwise_raw_removed=44 strict_max_classes=26 total_restriction_classes=59
+X={3} Y={1,2} dim=5 pairwise_raw_removed=44 strict_max_classes=27 total_restriction_classes=59
+X={3,4} Y={1,2} dim=6 pairwise_raw_removed=39 strict_max_classes=37 total_restriction_classes=68
+X={3} Y={1,2,4} dim=6 pairwise_raw_removed=49 strict_max_classes=27 total_restriction_classes=70
+X={4} Y={1,2,3} dim=6 pairwise_raw_removed=49 strict_max_classes=26 total_restriction_classes=70
+
+======================================================================
+8. L1-L9 CLASSIFICATION
+======================================================================
+
+L1 EXACT TARGET:
+Strict-maximality of every distinct affine candidate class within
+each L_J group on every d=4 support-cell.
+
+L2 PREMISES:
+Complete d=4 Horn/Littlewood-Richardson indexing;
+the 82 candidate forms;
+the 14 max-envelope groups;
+the stated support-cell constraints;
+the two trace equalities;
+exact affine equivalence on each cell.
+
+L3 CIRCULARITY:
+Candidate generation and equivalence quotient are completed before
+the strict-maximality LP. The conclusion is not assumed in the
+candidate construction.
+
+L4 INDEPENDENT PROOF:
+Exact rational primal-dual LP certificates for all 2884
+non-singleton candidate classes; exact rational pairwise
+dominance tests for all 6102 unordered class-pairs.
+
+L5 COUNTERMODEL:
+No counterexample to the equality of strict-maximal and
+pairwise-undominated class sets was found; the equality is
+established by the exact cellwise subset-and-cardinality argument.
+
+L6 PREMISE REMOVAL:
+The result depends on the specified support-cell constraints,
+the d=4 Horn candidate family, and the 14 separate L_J groups.
+No claim is made after removing these domain restrictions.
+
+L7 DOMAIN AUDIT:
+All 50 nonempty disjoint support pairs in dimension four.
+The support cells are full-dimensional relative to the two
+trace equalities. No higher-dimensional extension is claimed.
+
+L8 CLASSIFICATION:
+Exact d=4 support-cell strict-maximality classification:
+ESTABLISHED.
+Pairwise dominance completeness for the d=4 support-cell
+max-envelope representation:
+ESTABLISHED.
+Minimum number of distinct affine candidate classes per cell:
+ESTABLISHED, between 26 and 38.
+
+L9 NON-IMPLICATIONS:
+This result does not prove redundancy or irredundancy of the
+1533 Fourier-Motzkin projected inequalities.
+It does not establish a minimal global H-representation.
+It does not extend to d>4.
+It does not change Frozen Core, Canonical Architecture,
+Canonical Volumes, CE-V, or RL Registry.
+It does not reopen S3-C3.
+
+======================================================================
+9. NEXT MATHEMATICAL TASK
+======================================================================
+
+The proposed strict-maximality task is closed in the stated domain.
+
+The next separate unresolved task remains:
+exact redundancy/facet reduction of the 1533 Fourier-Motzkin
+inequalities, with the domain of redundancy stated precisely.
+In particular, distinguish redundancy in the full (L_J,delta)
+projection space from redundancy only after substituting
+realizable spectral max-envelope values.
+
+No claim about that reduction is made here.
+
+======================================================================
+10. END-OF-SESSION REPORT
+======================================================================
+
+WORK_COMPLETED:
+Reconstructed all 41 d=4 Horn triples.
+Reconstructed all 82 candidates and 14 L_J groups.
+Verified full-dimensional strict-support feasibility in all
+50 cells by exact rational LP certificates.
+Performed 2884 exact rational strict-maximality LP checks.
+Performed 6102 exact rational pairwise class comparisons.
+Compared strict-maximal and pairwise-undominated classes
+cell by cell.
+
+RESULT:
+For every support-cell and every L_J group, the strictly
+maximal classes are exactly the pairwise-undominated classes.
+No additional collective-dominance reduction is possible.
+The irredundant max-envelope representation on each cell
+contains 26 to 38 distinct affine classes.
+
+EVIDENCE:
+Exact rational primal-dual optimality verification.
+Exact rational pairwise LP verification.
+Exact rational full-dimensional interior witnesses.
+Independent agreement with the three supplied control cells
+and with the supplied 30-to-49 raw pairwise removal range.
+
+FILES:
+Primary predecessor:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-D4-EXACT-FOURIER-MOTZKIN-PROJECTION-2026-12-09-v0.1.txt
+
+CHECKPOINT:
+This file.
+Status: RESEARCH RESULTS ONLY.
+
+COMMIT:
+Pending.
+
+READBACK:
+Pending.
+
+CONTENT VERIFICATION:
+Pending.
+
+LIMITATIONS:
+The previous 350-vertex enumeration was not rerun here.
+Individual primal-dual certificate vectors are not expanded
+in this summary file; the exact verification counts and
+per-cell results are recorded.
+The 1533 projected inequalities remain unaudited for
+global redundancy.
+
+OPEN DEPENDENCIES:
+Exact redundancy/facet reduction of the 1533 projected
+Fourier-Motzkin inequalities.
+
+NEXT_STEP:
+Define the exact realizable spectral domain for (L_J,delta),
+then test the 1533 inequalities for redundancy in that domain
+without conflating it with unrestricted projection-space
+redundancy.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+CE-V: UNCHANGED.
+S3-C3: DISCONTINUED; NOT REOPENED.
+
+END OF CHECKPOINT
