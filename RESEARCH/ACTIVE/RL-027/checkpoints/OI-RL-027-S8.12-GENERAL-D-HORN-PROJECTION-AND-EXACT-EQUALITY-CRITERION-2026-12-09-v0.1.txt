@@ -548,6 +548,49 @@ This reproduces the existing exact d=4 equality example
 and confirms that the general criterion does not impose
 one-coordinate transfer.
 
+D=4 EXACT HORN-GENERATION AUDIT:
+
+The Littlewood-Richardson indexing above generates 41 Horn triples
+in dimension four:
+10 triples for r=1,
+21 triples for r=2,
+10 triples for r=3.
+
+For the positive example above, all 41 inequalities hold for p
+and all 41 inequalities hold for b at the displayed t.
+
+An exact rational infeasible example is:
+
+p=(1,0,0,0),
+b=(1/4,1/4,1/4,1/4),
+D=(1/4,0,0,0),
+delta=3/4.
+
+The HORN_P triple I={1}, J={1}, K={1} gives:
+
+p_1<=D_1+t_1,
+therefore t_1>=3/4.
+
+The following HORN_B triples give:
+
+I={2}, J={1}, K={2}: t_1>=1/4,
+I={2}, J={2}, K={3}: t_2>=1/4,
+I={2}, J={3}, K={4}: t_3>=1/4.
+
+Since:
+
+t_1+t_2+t_3+t_4=3/4,
+t_1>=t_2>=t_3>=t_4>=0,
+
+the last three lower bounds force:
+
+t_1=t_2=t_3=1/4,
+t_4=0.
+
+This contradicts t_1>=3/4. Hence P_4(p,b) is empty.
+This is an exact rational Horn obstruction and agrees with
+the strictness conclusion for delta>1/2.
+
 ======================================================================
 9. CONNECTION TO S8.12 PURITY EXTREMA
 ======================================================================
@@ -720,11 +763,11 @@ Exact E_min away from equality and full S8.12 purity extrema
 remain unresolved.
 
 NEXT_STEP:
-Independently audit the Horn index convention and the
-finite-dimensional projection against d=2 and d=3, then
-implement exact rational generation for d=4 as a validation
-case. Do not claim a compact closed formula or close the
-full S8.12 interior purity problem.
+The d=4 Horn index convention has now been checked against
+the 41 generated triples and exact rational feasible and
+infeasible examples. Next, complete and independently audit
+the full d=4 Fourier-Motzkin projection. Do not claim a compact
+closed formula or close the full S8.12 interior purity problem.
 
 FROZEN CORE: UNCHANGED.
 CANONICAL ARCHITECTURE: UNCHANGED.
