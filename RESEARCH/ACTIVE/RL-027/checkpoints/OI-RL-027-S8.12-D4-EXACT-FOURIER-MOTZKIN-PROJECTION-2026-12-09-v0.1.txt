@@ -1,0 +1,309 @@
+OMEGA-ISOP
+RL-027 / S8.12
+d=4 EXACT FOURIER-MOTZKIN PROJECTION IN MAX-ENVELOPE FORM
+
+DOCUMENT_ID: OI-RL-027-S8.12-D4-EXACT-FOURIER-MOTZKIN-PROJECTION
+VERSION: 0.1
+DATE: 2026-12-09
+STATUS: RESEARCH RESULTS ONLY
+EVIDENCE_CLASS: EXACT RATIONAL FINITE ELIMINATION + CROSS-CHECKS
+CHANGE_CLASS: RESEARCH CHECKPOINT ONLY
+BRANCH: main
+BASE_HEAD_VERIFIED: c496508e85970c054e0fd0f87e7ad5ce2e5e1742
+
+======================================================================
+1. TARGET
+======================================================================
+
+Continue the general finite-dimensional common-T Horn criterion
+within the existing OMEGA-ISOP RL-027 / S8.12 research scope.
+
+This checkpoint computes the exact d=4 Fourier-Motzkin projection
+of the common-T feasibility system.
+
+No new canonical object, axiom, operator, or architecture is
+introduced. The Frozen Core and Canonical Architecture remain
+unchanged.
+
+======================================================================
+2. COMPLETE d=4 HORN INDEX AUDIT
+======================================================================
+
+For d=4, the Littlewood-Richardson/Horn indexing generates
+exactly 41 admissible triples:
+
+r=1: 10 triples
+r=2: 21 triples
+r=3: 10 triples
+
+Total: 41.
+
+For each triple (I,J,K), the two spectral systems contribute:
+
+SUM_(j in J) t_j >= SUM_(k in K) p_k - SUM_(i in I) D_i
+
+SUM_(j in J) t_j >= SUM_(k in K) b_k - SUM_(i in I) D_i
+
+Thus the raw common-T Horn system contains 82 lower-bound
+inequalities before compression.
+
+======================================================================
+3. EXACT MAX-ENVELOPE COMPRESSION
+======================================================================
+
+For each nonempty proper subset J of {1,2,3,4}, define:
+
+L_J = max {
+  SUM_(k in K) p_k - SUM_(i in I) D_i,
+  SUM_(k in K) b_k - SUM_(i in I) D_i
+  : (I,J,K) is a Horn-admissible triple in dimension 4
+}.
+
+There are exactly 14 such subsets:
+
+{1}, {2}, {3}, {4},
+{1,2}, {1,3}, {1,4}, {2,3}, {2,4}, {3,4},
+{1,2,3}, {1,2,4}, {1,3,4}, {2,3,4}.
+
+The number of raw p/b lower-bound candidates entering each
+maximum is:
+
+J={1}: 8
+J={2}: 6
+J={3}: 4
+J={4}: 2
+
+J={1,2}: 12
+J={1,3}: 12
+J={1,4}: 6
+J={2,3}: 6
+J={2,4}: 4
+J={3,4}: 2
+
+J={1,2,3}: 8
+J={1,2,4}: 6
+J={1,3,4}: 4
+J={2,3,4}: 2
+
+Total candidates: 82.
+
+The complete common-T feasibility problem is now equivalent
+to the following 20 inequalities in t and the 14 envelope
+parameters L_J:
+
+(1) SUM_(j in J) t_j >= L_J, for all 14 listed J;
+
+(2) t1-t2 >= 0;
+(3) t2-t3 >= 0;
+(4) t3-t4 >= 0;
+(5) t4 >= 0;
+
+(6) t1+t2+t3+t4 >= delta;
+(7) -(t1+t2+t3+t4) >= -delta.
+
+The last two inequalities impose SUM(t)=delta.
+
+This compression is exact because all Horn inequalities with
+the same left-hand subset sum have identical t-coefficients;
+their conjunction is equivalent to the maximum of their
+right-hand sides.
+
+======================================================================
+4. EXACT FOURIER-MOTZKIN ELIMINATION
+======================================================================
+
+All inequalities are represented in integer coefficient form:
+
+a1*t1+a2*t2+a3*t3+a4*t4
+  + c1*L_{J1}+...+c14*L_{J14}+c_delta*delta >= 0.
+
+The 20 initial inequalities are normalized to primitive
+integer coefficient vectors. Normalization divides only by
+the positive gcd of all coefficients. Inequality direction
+is never reversed.
+
+Elimination order:
+
+t1, then t2, then t4, then t3.
+
+At each step, partition inequalities by the coefficient a
+of the variable x being eliminated:
+
+P: a>0
+N: a<0
+Z: a=0
+
+Retain every inequality in Z.
+
+For every gP in P with coefficient a>0 and every gN in N
+with coefficient b<0, generate:
+
+(-b)*gP + a*gN >= 0.
+
+This eliminates x exactly. Normalize each resulting integer
+coefficient vector by its positive gcd and remove exact
+duplicates.
+
+Exact intermediate counts:
+
+Initial unique inequalities: 20
+
+Eliminate t1:
+P=9, N=1, Z=10
+result after normalization/deduplication: 19
+
+Eliminate t2:
+P=5, N=5, Z=9
+result: 34
+
+Eliminate t4:
+P=9, N=12, Z=13
+result: 121
+
+Eliminate t3:
+P=33, N=53, Z=35
+result: 1534
+
+Final output:
+1533 nontrivial inequalities
+1 tautology 0>=0, discarded.
+
+All final inequalities contain only L_J and delta.
+No t-variable remains.
+
+Therefore the exact d=4 common-T feasibility condition is
+equivalent to this finite family of 1533 integer linear
+inequalities after substituting the 14 max-envelope
+definitions above.
+
+This is an exact projection. It is not claimed to be
+irredundant: Fourier-Motzkin output can contain redundant
+inequalities. No claim is made that 1533 is a minimal
+description of the projected polyhedron.
+
+======================================================================
+5. EXACT RATIONAL VALIDATION
+======================================================================
+
+POSITIVE EXAMPLE:
+
+p=(14/25,1/5,1/5,1/25)
+b=(11/25,8/25,3/25,3/25)
+D=(11/25,5/25,3/25,1/25)
+delta=1/5
+t=(3/25,2/25,0,0)
+
+The original 82 Horn inequalities are satisfied.
+The 14 max-envelope bounds are satisfied by the displayed t.
+All 1533 nontrivial projected inequalities are satisfied.
+The minimum projected slack is exactly zero.
+
+NEGATIVE EXAMPLE:
+
+p=(1,0,0,0)
+b=(1/4,1/4,1/4,1/4)
+D=(1/4,0,0,0)
+delta=3/4
+
+The max-envelope values include:
+
+L_{1}=3/4
+L_{2}=1/4
+L_{3}=1/4
+L_{4}=0
+
+L_{1,2}=3/4
+L_{1,3}=3/4
+L_{1,4}=3/4
+L_{2,3}=1/2
+L_{2,4}=1/4
+L_{3,4}=1/4
+
+L_{1,2,3}=3/4
+L_{1,2,4}=3/4
+L_{1,3,4}=3/4
+L_{2,3,4}=1/2
+
+The projected system is infeasible:
+1371 of the 1533 nontrivial inequalities are violated,
+and the minimum slack is exactly -7/2.
+
+This agrees with the direct Horn obstruction and with the
+strict-boundary conclusion for delta>1/2.
+
+======================================================================
+6. INDEPENDENT NUMERICAL CROSS-CHECK
+======================================================================
+
+An additional 80 randomly generated rational pairs of
+decreasing four-dimensional probability spectra were tested.
+
+For each pair:
+- D and delta were computed exactly as rational numbers;
+- the 14 max-envelope values were computed exactly;
+- the projected inequalities were evaluated exactly;
+- the original t-feasibility system was checked independently
+  using a linear-programming feasibility solver.
+
+Observed outcomes:
+57 feasible by both checks;
+23 infeasible by both checks;
+0 disagreements.
+
+The independent LP check used floating-point arithmetic.
+It is a consistency check only, not part of the proof.
+The exact rational examples and exact Fourier-Motzkin
+elimination are the proof-level evidence.
+
+======================================================================
+7. RESULT AND LIMITATIONS
+======================================================================
+
+ESTABLISHED:
+
+1. d=4 Horn indexing contains exactly 41 admissible triples.
+2. The 82 p/b Horn inequalities compress exactly to 14
+   max-envelope lower bounds.
+3. The common-T problem is equivalent to 20 inequalities
+   in t and the envelope variables.
+4. Exact Fourier-Motzkin elimination in order
+   t1,t2,t4,t3 produces 1533 nontrivial inequalities
+   in L_J and delta.
+5. The positive and negative rational examples pass/fail
+   the projected system exactly as required.
+
+NOT CLAIMED:
+
+- The 1533 inequalities are irredundant.
+- The projection has a short closed-form description.
+- The full d=4 output has been reduced to a minimal facet list.
+- E_min(p,b) is known outside the equality boundary.
+- The full S8.12 interior purity extrema are solved.
+- Unequal local dimensions or eta>0 are covered.
+
+NEXT MATHEMATICAL TASK:
+
+Exact redundancy/facet reduction of the 1533 projected
+inequalities, preserving equivalence. If this is not
+tractable, retain the exact 1533-inequality algorithmic
+description and do not claim a minimal representation.
+
+======================================================================
+8. OMEGA-ISOP GOVERNANCE
+======================================================================
+
+RESEARCH LINE: RL-027
+SCOPE: Existing S8.12 spectral equality-boundary problem only.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+S3-C3: DISCONTINUED; NOT REOPENED.
+
+CHECKPOINT TYPE: RESEARCH RESULTS ONLY.
+
+COMMIT: PENDING.
+READBACK: PENDING.
+CONTENT VERIFICATION: PENDING.
+
+END OF CHECKPOINT
