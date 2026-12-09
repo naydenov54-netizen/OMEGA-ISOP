@@ -1,0 +1,506 @@
+OMEGA-ISOP
+RL-027 / S8.12
+D=3 ORTHOGONALITY LEMMA AND COMPLETE SPECTRAL EQUALITY CLASSIFICATION
+
+DOCUMENT_ID: OI-RL-027-S8.12-D3-ORTHOGONALITY-LEMMA-AND-COMPLETE-SPECTRAL-EQUALITY-CLASSIFICATION
+VERSION: 0.1
+DATE: 2026-12-09
+STATUS: RESEARCH RESULTS ONLY
+EVIDENCE_CLASS: EXACT ANALYTICAL PROOF
+BRANCH: main
+PREVIOUS HEAD: 9953c87e60b07fd8f279b19b529b36ad754d0139
+
+======================================================================
+1. TARGET
+======================================================================
+
+Close the remaining orthogonality condition:
+
+Tr(D^(1/2) C)=0,
+
+for every common-T Horn-feasible pair in the d=3 problem, where:
+
+A=CC*,
+B=C*C,
+spec(A)=spec(B)=t,
+spec(D+A)=p,
+spec(D+B)=b,
+
+and:
+
+D_i=min(p_i,b_i).
+
+Then combine this result with the exact d=3 common-T Horn criterion
+from checkpoint:
+
+OI-RL-027-S8.12-D3-HORN-FOURIER-MOTZKIN-ELIMINATION-2026-12-09-v0.1.
+
+The target is the complete d=3 spectral characterization of
+equality in:
+
+E_min(p,b)>=h(delta),
+
+where:
+
+delta=(1/2)*SUM_i |p_i-b_i|.
+
+======================================================================
+2. PREMISES AND EXISTING RESULTS
+======================================================================
+
+Let p,b be decreasing probability spectra in dimension d=3.
+
+Define:
+
+D_i=min(p_i,b_i),
+delta=(1/2)*SUM_i |p_i-b_i|.
+
+Then:
+
+D1>=D2>=D3>=0,
+SUM_i D_i=1-delta.
+
+The exact common-T Horn criterion already established says that
+there exists a decreasing t=(t1,t2,t3), t_i>=0, SUM_i t_i=delta,
+such that both spectral sums (D,t,p) and (D,t,b) are feasible
+if and only if the five inequalities in Theorem 4.1 of the
+referenced d=3 Horn checkpoint hold.
+
+By the Hermitian sum theorem, common-T feasibility is equivalent
+to existence of PSD matrices A,B with:
+
+spec(A)=spec(B)=t,
+spec(D+A)=p,
+spec(D+B)=b.
+
+Since A and B have the same spectrum, singular-value
+decomposition gives a matrix C such that:
+
+A=CC*,
+B=C*C.
+
+No orthogonality condition is assumed at this stage.
+
+======================================================================
+3. EIGENVALUE-BLOCK ANNihILATION LEMMA
+======================================================================
+
+LEMMA 3.1.
+
+Let D be Hermitian and A>=0. Let d be an eigenvalue of D with
+eigenspace E_d and multiplicity m. Suppose the decreasingly
+ordered eigenvalues of D+A satisfy:
+
+lambda_j(D+A)=d
+
+for every index j belonging to the complete multiplicity block
+of d in D.
+
+Then:
+
+A P_d=0,
+
+where P_d is the orthogonal projector onto E_d.
+
+PROOF.
+
+Consider the monotone path:
+
+D(s)=D+sA, 0<=s<=1.
+
+Because A>=0:
+
+D(s2)>=D(s1) whenever s2>=s1.
+
+By eigenvalue monotonicity, every ordered eigenvalue
+lambda_j(D(s)) is nondecreasing in s.
+
+For each index j in the multiplicity block of d:
+
+lambda_j(D(0))=d,
+lambda_j(D(1))=d.
+
+Therefore:
+
+lambda_j(D(s))=d
+
+for every s in [0,1].
+
+In particular, the m eigenvalues issuing from the d-eigenspace
+remain identically equal to d for all sufficiently small s>=0.
+
+First-order Hermitian perturbation theory states that the
+first-order shifts of this eigenvalue cluster are the eigenvalues
+of the compression:
+
+P_d A P_d
+
+acting on E_d.
+
+Since all m shifts are zero, every eigenvalue of P_d A P_d is
+zero. This compression is PSD, hence:
+
+P_d A P_d=0.
+
+For any x in E_d:
+
+0=<x,A x>=||A^(1/2)x||^2.
+
+Thus A^(1/2)x=0 and consequently Ax=0.
+
+Therefore:
+
+A P_d=0. QED.
+
+The proof includes repeated eigenvalues and does not require
+D to have simple spectrum.
+
+======================================================================
+4. AUTOMATIC ORTHOGONALITY THEOREM
+======================================================================
+
+THEOREM 4.1.
+
+Suppose:
+
+A=CC*,
+B=C*C,
+A>=0,
+B>=0,
+
+spec(D+A)=p,
+spec(D+B)=b,
+
+where D is diagonal with decreasing entries:
+
+D_i=min(p_i,b_i).
+
+Then:
+
+Tr(D^(1/2) C)=0.
+
+PROOF.
+
+Partition the indices into complete multiplicity blocks of D.
+Fix one block corresponding to eigenvalue d and projector P_d,
+with indices r,...,s.
+
+At the first index r:
+
+D_r=min(p_r,b_r)=d.
+
+Therefore at least one of the following holds:
+
+p_r=d,
+b_r=d.
+
+Case 1: p_r=d.
+
+Because p is decreasing:
+
+p_j<=p_r=d for every j>=r.
+
+For every j in the selected D-block:
+
+p_j>=D_j=d,
+
+by the definition D_j=min(p_j,b_j).
+
+Hence:
+
+p_j=d
+
+for every j=r,...,s.
+
+Thus the complete eigenvalue block of D remains unchanged
+in D+A:
+
+lambda_j(D+A)=p_j=d, j=r,...,s.
+
+By Lemma 3.1:
+
+A P_d=0.
+
+Since A=CC*:
+
+0=<x,A x>=||C* x||^2
+
+for every x in E_d. Therefore:
+
+C* P_d=0,
+P_d C=0.
+
+Consequently:
+
+Tr(P_d C)=0.
+
+Case 2: b_r=d.
+
+The same argument applied to b and B gives:
+
+B P_d=0.
+
+Since B=C*C:
+
+C P_d=0.
+
+Consequently:
+
+Tr(P_d C)=0.
+
+Thus for every eigenspace block of D:
+
+Tr(P_d C)=0.
+
+Using the spectral decomposition:
+
+D^(1/2)=SUM_d sqrt(d)*P_d,
+
+we obtain:
+
+Tr(D^(1/2) C)
+=SUM_d sqrt(d)*Tr(P_d C)
+=0.
+
+QED.
+
+This proof handles repeated eigenvalues, zero eigenvalues, and
+arbitrary ranks of A and B.
+
+======================================================================
+5. CONSEQUENCE: COMMON-T HORN FEASIBILITY IMPLIES ORTHOGONAL
+REALIZATION
+======================================================================
+
+If the common-T Horn system is feasible, choose A and B as in
+Section 2 and factor them through a common C.
+
+Theorem 4.1 then gives:
+
+Tr(D^(1/2) C)=0.
+
+Since:
+
+Tr(CC*)=SUM_i t_i=delta,
+
+the coefficient matrix C/sqrt(delta) defines a normalized
+bipartite pure vector |phi> whenever delta>0.
+
+Let:
+
+lambda=1-delta,
+q_i=D_i/lambda,
+
+for 0<delta<=1/2. Then q is a probability spectrum because:
+
+SUM_i D_i=1-delta=lambda.
+
+Define the Schmidt vector:
+
+|psi>=SUM_i sqrt(q_i)*|i>_A|i>_B.
+
+The orthogonality relation is:
+
+<psi|phi>
+=conjugate(Tr(D^(1/2) C))/sqrt(lambda*delta)
+=0,
+
+up to the fixed coefficient-matrix convention, which does not
+affect the zero condition.
+
+The reduced spectra of:
+
+rho=lambda*|psi><psi|+delta*|phi><phi|
+
+are p and b, because their positive increments are respectively
+CC* and (C*C)^T, and transposition preserves spectrum.
+
+The nonzero joint spectrum of rho is:
+
+(1-delta,delta).
+
+Therefore:
+
+S(rho)=h(delta).
+
+Combining with the established lower bound:
+
+E_min(p,b)>=h(delta),
+
+gives:
+
+E_min(p,b)=h(delta).
+
+======================================================================
+6. COMPLETE d=3 SPECTRAL EQUALITY CRITERION
+======================================================================
+
+For 0<delta<=1/2, define L1,L2,L3,U1,U2,U3 exactly as in
+Theorem 4.1 of:
+
+OI-RL-027-S8.12-D3-HORN-FOURIER-MOTZKIN-ELIMINATION-2026-12-09-v0.1.
+
+Then:
+
+E_min(p,b)=h(delta)
+
+if and only if all five conditions hold:
+
+max(L1,L2,L3)<=U1,
+
+max(L2,L3)<=U2,
+
+L3<=U3,
+
+max(L1,L2,L3)+max(L2,L3)+L3<=delta,
+
+delta<=U1+min(U1,U2)+min(U1,U2,U3).
+
+Necessity:
+
+An equality state has nonzero joint spectrum
+(1-delta,delta), by the already established equality-necessary
+theorem. Its two pure-state reductions have a common Schmidt
+spectrum t/delta. The positive marginal increments therefore
+have the same spectrum t, and the two Horn systems are feasible.
+The exact d=3 common-T criterion then gives all five conditions.
+
+Sufficiency:
+
+The five conditions give common-T Horn feasibility by the
+previous checkpoint. Theorem 4.1 gives automatic orthogonality.
+Section 5 constructs an admissible rank-two state attaining
+h(delta). The universal lower bound then forces equality.
+
+Boundary cases:
+
+delta=0:
+p=b and E_min(p,b)=0=h(0), attained by a pure Schmidt state.
+
+delta>1/2:
+Equality is impossible by the established strictness theorem.
+Thus E_min(p,b)>h(delta).
+
+This closes the purely spectral equality classification for d=3.
+
+======================================================================
+7. LOOP L1-L9
+======================================================================
+
+L1 EXACT TARGET:
+Determine whether common-T Horn feasibility is sufficient for
+the orthogonal pure-state realization required by the equality
+criterion, and close the d=3 spectral equality classification.
+
+L2 PREMISES:
+Finite-dimensional Hermitian eigenvalue monotonicity;
+first-order perturbation theory for a repeated Hermitian
+eigenvalue; PSD factorization; d=3 Horn theorem; previously
+established trace-distance entropy bound and rank-two equality
+necessity.
+
+L3 CIRCULARITY:
+Orthogonality is derived from the complete D-eigenvalue blocks
+and positivity. It is not assumed in the Horn construction.
+
+L4 INDEPENDENT PROOF:
+The eigenvalue-block annihilation lemma and the automatic
+orthogonality theorem are analytical. No numerical inference
+is used.
+
+L5 COUNTERMODEL:
+No counterexample exists within the stated assumptions because
+Theorem 4.1 proves orthogonality for every common-T realization.
+This is not a claim about constructions outside those assumptions.
+
+L6 PREMISE REMOVAL:
+No full-rank assumption is used. Repeated and zero eigenvalues
+are explicitly included.
+
+L7 DOMAIN AUDIT:
+The orthogonality theorem is valid in arbitrary finite dimension.
+The complete spectral equality criterion obtained here is only
+for d=3, because the explicit common-T Horn elimination used
+here is d=3.
+
+L8 CLASSIFICATION:
+Automatic orthogonality from common-T feasibility:
+ESTABLISHED.
+
+Complete d=3 spectral equality criterion:
+ESTABLISHED for 0<delta<=1/2, with the stated boundary cases.
+
+General d-dimensional purely spectral equality criterion:
+UNRESOLVED.
+
+General E_min(p,b) outside the equality boundary:
+UNRESOLVED.
+
+L9 NON-IMPLICATIONS:
+No formula for E_min away from equality is established.
+No d>=4 Horn elimination is claimed.
+No uniqueness of A, B, C, or the minimizing state is claimed.
+No universal purity-optimization solution is claimed.
+No Frozen Core, Canonical Architecture, Canonical Volumes,
+CE-V, or RL Registry change is made.
+S3-C3 remains discontinued and is not reopened.
+
+======================================================================
+8. END-OF-SESSION REPORT
+======================================================================
+
+WORK_COMPLETED:
+Proved the eigenvalue-block annihilation lemma.
+Proved automatic orthogonality for every common-T realization.
+Closed the remaining orthogonality dependency in d=3.
+Combined the result with exact d=3 Horn elimination.
+Obtained a necessary-and-sufficient spectral criterion for
+E_min(p,b)=h(delta) in d=3.
+
+RESULT:
+The d=3 common-T Horn criterion is also the complete spectral
+equality criterion for E_min(p,b)=h(delta), within the stated
+delta domain and boundary cases.
+
+EVIDENCE:
+Exact analytical proof in Sections 3-6.
+Primary source checkpoints read:
+- OI-RL-027-S8.12-D3-HORN-FOURIER-MOTZKIN-ELIMINATION
+- OI-RL-027-S8.12-EXACT-EQUALITY-CHARACTERIZATION-AND-MULTICOORDINATE-COUNTEREXAMPLE
+- OI-RL-027-S8.12-TRACE-DISTANCE-BOUND-EQUALITY-NECESSARY-CONDITIONS
+- OI-RL-027-S8.12-HIGHER-DIMENSIONAL-TRACE-DISTANCE-ENTROPY-BOUND
+
+FILES:
+This checkpoint.
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+
+COMMIT:
+PENDING.
+
+READBACK:
+PENDING.
+
+CONTENT VERIFICATION:
+PENDING.
+
+LIMITATIONS:
+No exact d>=4 common-T Horn elimination.
+No formula for E_min outside the equality boundary.
+
+OPEN DEPENDENCIES:
+General-d spectral equality classification remains open.
+
+NEXT_STEP:
+Audit the d=3 theorem against exact boundary/degeneracy cases,
+then decide whether the general-d orthogonality lemma can be
+combined with an available higher-dimensional Horn
+characterization without introducing unverified inequalities.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+S3-C3: DISCONTINUED; NOT REOPENED.
+
+END OF CHECKPOINT
