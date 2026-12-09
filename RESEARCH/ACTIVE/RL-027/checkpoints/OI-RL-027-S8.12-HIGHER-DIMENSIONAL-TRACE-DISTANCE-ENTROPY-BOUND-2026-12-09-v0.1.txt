@@ -1,0 +1,349 @@
+OMEGA-ISOP
+RL-027 / S8.12
+HIGHER-DIMENSIONAL TRACE-DISTANCE LOWER BOUND FOR MINIMUM JOINT ENTROPY
+
+DOCUMENT_ID: OI-RL-027-S8.12-HIGHER-DIMENSIONAL-TRACE-DISTANCE-ENTROPY-BOUND
+VERSION: 0.1
+DATE: 2026-12-09
+BRANCH: main
+STATUS: RESEARCH RESULTS ONLY
+EVIDENCE_CLASS: EXACT ANALYTICAL LOWER BOUND + EXACT SPECIAL CASES
+CHANGE_CLASS: RESEARCH CHECKPOINT ONLY
+RESEARCH LINE: RL-027
+
+======================================================================
+1. TARGET AND DEFINITIONS
+======================================================================
+
+Let dim(H_A)=dim(H_B)=d, with finite d.
+
+Let p=(p_1,...,p_d) and b=(b_1,...,b_d) be the decreasingly
+ordered spectra of two density operators.
+
+Define the fixed-spectrum coupling set:
+
+C(p,b) = {
+  rho_AB >= 0 :
+  spec(rho_A)=p,
+  spec(rho_B)=b
+}.
+
+Define:
+
+E_min(p,b)=min_{rho_AB in C(p,b)} S(rho_AB).
+
+The minimum exists by compactness of the fixed-marginal set and
+continuity of von Neumann entropy.
+
+Define the spectral total-variation distance:
+
+delta(p,b) = (1/2)*SUM_i |p_i-b_i|.
+
+The target of this checkpoint is a dimension-independent lower
+bound on E_min(p,b), together with exact equality sectors and
+a strictness example.
+
+======================================================================
+2. THEOREM: UNIVERSAL ENTROPY LOWER BOUND
+======================================================================
+
+THEOREM 2.1.
+
+For every pair of d-dimensional probability spectra p,b:
+
+E_min(p,b) >= h(delta(p,b)),
+
+where:
+
+h(t)=-t*ln(t)-(1-t)*ln(1-t),
+
+with 0*ln(0)=0.
+
+This theorem applies to all ranks of both marginals.
+
+PROOF.
+
+Take an arbitrary rho_AB in C(p,b).
+
+Let lambda be the largest eigenvalue of rho_AB, and choose a
+normalized eigenvector |psi> for lambda. Write:
+
+rho_AB = lambda*|psi><psi| + (1-lambda)*sigma_AB,
+
+where sigma_AB is a density operator when lambda<1. The lambda=1
+case is immediate.
+
+Let sigma_A^psi and sigma_B^psi be the two reductions of
+|psi><psi|. Since |psi> is pure, these reductions have identical
+nonzero spectra. Because both local dimensions are d, their
+eigenvalue lists, padded with zeros and decreasingly ordered,
+are the same vector q.
+
+The marginal decompositions are:
+
+rho_A = lambda*sigma_A^psi + (1-lambda)*sigma_A,
+
+rho_B = lambda*sigma_B^psi + (1-lambda)*sigma_B,
+
+where sigma_A and sigma_B are density operators.
+
+Use the Hermitian eigenvalue perturbation inequality (Mirsky's
+trace-norm inequality): for Hermitian X,Y, with decreasingly
+ordered eigenvalue vectors eig(X), eig(Y),
+
+||eig(X)-eig(Y)||_1 <= ||X-Y||_1.
+
+Apply it to rho_A and lambda*sigma_A^psi. Since the trace norm
+of a density operator is one:
+
+||p-lambda*q||_1
+<= ||rho_A-lambda*sigma_A^psi||_1
+= (1-lambda)*||sigma_A||_1
+= 1-lambda.
+
+Likewise:
+
+||b-lambda*q||_1 <= 1-lambda.
+
+By the triangle inequality:
+
+||p-b||_1 <= 2*(1-lambda).
+
+Therefore:
+
+delta(p,b) <= 1-lambda,
+
+or:
+
+lambda <= 1-delta(p,b).
+
+It remains to lower-bound S(rho_AB) in terms of lambda.
+
+Case 1: lambda >= 1/2.
+
+The entropy of the full spectrum is at least the binary entropy
+of its largest eigenvalue:
+
+S(rho_AB) >= h(lambda).
+
+Since lambda <= 1-delta and 1-delta >= lambda >= 1/2, and h is
+decreasing on [1/2,1]:
+
+h(lambda) >= h(1-delta)=h(delta).
+
+Thus S(rho_AB)>=h(delta).
+
+Case 2: lambda <= 1/2.
+
+Every eigenvalue x_j of rho_AB satisfies x_j<=lambda. Hence:
+
+S(rho_AB)=SUM_j x_j*ln(1/x_j)
+         >= SUM_j x_j*ln(1/lambda)
+         = ln(1/lambda)
+         >= ln(2).
+
+Since h(delta)<=ln(2), again:
+
+S(rho_AB)>=h(delta).
+
+The two cases prove:
+
+S(rho_AB)>=h(delta(p,b)).
+
+Taking the minimum over C(p,b) gives:
+
+E_min(p,b)>=h(delta(p,b)). QED.
+
+======================================================================
+3. EXACT EQUALITY SECTOR: ONE-COORDINATE TRANSFER
+======================================================================
+
+The lower bound is attained for the following nontrivial class.
+
+Assume there are distinct indices i,j such that:
+
+p_k-b_k = 0 for every k other than i,j,
+
+p_i-b_i = delta,
+
+b_j-p_j = delta,
+
+where delta=delta(p,b), with 0<delta<1.
+
+Equivalently, the positive part of p-b is supported on one
+coordinate and the negative part is supported on one different
+coordinate.
+
+Set:
+
+c_k=min(p_k,b_k),
+lambda=1-delta,
+q_k=c_k/lambda.
+
+Then q is a probability vector.
+
+Define:
+
+|psi> = SUM_k sqrt(q_k)*|k>_A|k>_B,
+
+|phi> = |i>_A|j>_B.
+
+Since i!=j, these vectors are orthogonal.
+
+Define:
+
+rho_AB
+= lambda*|psi><psi|
+ +delta*|phi><phi|.
+
+Its marginals are diagonal with spectra p and b, respectively.
+Its nonzero eigenvalues are lambda and delta. Therefore:
+
+S(rho_AB)=h(delta).
+
+Combined with Theorem 2.1:
+
+E_min(p,b)=h(delta(p,b))
+
+throughout this one-coordinate-transfer sector.
+
+The boundary delta=0 is attained by a pure Schmidt state when
+p=b.
+
+======================================================================
+4. STRICTNESS EXAMPLE IN EVERY DIMENSION d>=3
+======================================================================
+
+Take:
+
+p=(1,0,...,0),
+
+b=(1/d,1/d,...,1/d).
+
+The A marginal is pure. Positivity and the pure marginal condition
+force every compatible bipartite state to have product form:
+
+rho_AB = |a><a| tensor beta_B.
+
+Consequently:
+
+E_min(p,b)=S(beta_B)=ln(d).
+
+On the other hand:
+
+delta(p,b)=1-1/d,
+
+and:
+
+h(delta)=h(1/d).
+
+For every d>=3:
+
+h(1/d)<ln(d).
+
+Thus:
+
+E_min(p,b)>h(delta(p,b))
+
+for this example.
+
+This proves that the universal lower bound is not a universal
+equality formula in dimensions d>=3.
+
+======================================================================
+5. IMPLICATIONS FOR THE PURITY OPTIMIZATION
+======================================================================
+
+For fixed B spectrum b, the exact spectral reduction remains:
+
+Q_max(kappa;b)
+= max { SUM_i p_i^2 :
+        p_1>=...>=p_d>=0,
+        SUM_i p_i=1,
+        H(p)+H(b)-E_min(p,b)>=kappa }.
+
+Theorem 2.1 gives the necessary feasibility condition:
+
+H(p)+H(b)-h(delta(p,b)) >= kappa.
+
+This is an outer relaxation of the exact feasible spectral set,
+not an equivalent reformulation unless equality in Theorem 2.1
+is independently established for the relevant spectra.
+
+The one-coordinate-transfer sector is an exact subdomain where
+the entropy term is known.
+
+No exact d>=3 solution of Q_max is claimed in this checkpoint.
+
+======================================================================
+6. LOOP L1-L9
+======================================================================
+
+L1 EXACT TARGET:
+A dimension-independent lower bound on minimum joint entropy
+for fixed equal-dimensional marginal spectra.
+
+L2 PREMISES:
+Finite-dimensional density operators; pure-state Schmidt-spectrum
+equality; trace-norm eigenvalue perturbation inequality; entropy
+of a probability vector.
+
+L3 CIRCULARITY:
+No optimizer spectrum or rank is assumed. The proof applies to
+an arbitrary admissible rho_AB and its largest-eigenvalue
+eigenvector.
+
+L4 INDEPENDENT PROOF:
+The lower bound follows from two trace-norm perturbation estimates,
+the triangle inequality, and a binary-entropy estimate.
+
+L5 COUNTERMODEL:
+The pure-A / maximally mixed-B example proves that equality with
+h(delta) does not hold universally for d>=3.
+
+L6 PREMISE REMOVAL:
+The proof requires equal local dimensions so that the two reductions
+of |psi> have the same eigenvalue vector after zero padding.
+Unequal dimensions require a separately stated padded-spectrum
+formulation and audit.
+
+L7 DOMAIN AUDIT:
+Finite-dimensional equal local dimensions; arbitrary marginal
+ranks; eta=0; fixed marginal spectra. No full-rank assumption.
+
+L8 CLASSIFICATION:
+E_min(p,b)>=h(delta(p,b)): ESTABLISHED.
+Equality for one-coordinate transfer: ESTABLISHED.
+Universal equality for d>=3: REFUTED.
+Exact E_min(p,b) for arbitrary d>=3 spectra: UNRESOLVED.
+Exact Q_max(kappa;b) for arbitrary d>=3: UNRESOLVED.
+
+L9 NON-IMPLICATIONS:
+The lower bound is not an exact formula in general.
+The relaxed purity-feasibility condition is necessary, not
+sufficient, in general.
+No optimizer rank or spectrum is inferred.
+No result is claimed for eta>0 or unequal local dimensions.
+No Frozen Core, Canonical Architecture, Canonical Volumes,
+CE-V, or RL Registry component is modified.
+
+======================================================================
+7. NEXT MATHEMATICAL TASK
+======================================================================
+
+1. Characterize all equality cases in Theorem 2.1.
+2. Determine whether equality can hold when the positive or
+   negative part of p-b has support size greater than one.
+3. Derive stronger lower bounds using more than the largest
+   eigenvalue of rho_AB.
+4. Use the strongest valid bound to constrain the d>=3 purity
+   optimization without assuming full rank of p.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+CANONICAL VOLUMES: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+RL REGISTRY: UNCHANGED.
+S3-C3: DISCONTINUED; NOT REOPENED.
+
+END OF CHECKPOINT
