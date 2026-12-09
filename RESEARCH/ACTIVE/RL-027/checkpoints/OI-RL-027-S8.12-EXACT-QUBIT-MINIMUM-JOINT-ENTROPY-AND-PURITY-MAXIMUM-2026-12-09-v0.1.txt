@@ -1,0 +1,519 @@
+OMEGA-ISOP
+RL-027 / S8.12
+EXACT QUBIT MINIMUM JOINT ENTROPY AND PURITY MAXIMUM
+
+DOCUMENT_ID: OI-RL-027-S8.12-EXACT-QUBIT-MINIMUM-JOINT-ENTROPY-AND-PURITY-MAXIMUM
+VERSION: 0.1
+DATE: 2026-12-09
+BRANCH: main
+STATUS: RESEARCH RESULTS ONLY
+EVIDENCE_CLASS: EXACT ANALYTICAL THEOREM WITH EXPLICIT ATTAINMENT
+CHANGE_CLASS: RESEARCH CHECKPOINT ONLY
+RESEARCH LINE: RL-027
+
+======================================================================
+1. EXACT TARGET AND DOMAIN
+======================================================================
+
+Let dim(H_A)=2 and let beta_B be a fixed finite-dimensional density
+operator with:
+
+rank(beta_B)=2.
+
+Because rho_AB>=0 and Tr_A(rho_AB)=beta_B, every admissible rho_AB
+is supported on H_A tensor supp(beta_B). Hence B can be restricted
+to its two-dimensional support without changing any entropy,
+mutual information, or purity.
+
+Write the two nonzero eigenvalues of beta_B as:
+
+(b,1-b), where 1/2<=b<1.
+
+For a candidate A marginal, write its spectrum as:
+
+(a,1-a), where 1/2<=a<=1.
+
+Define binary entropy, with natural logarithms:
+
+h(t)=-t*ln(t)-(1-t)*ln(1-t),
+
+with 0*ln(0)=0.
+
+The exact target is:
+
+Q_max(kappa;b)
+= max { Tr(rho_A^2) :
+        rho_B=beta_B,
+        I(A:B)>=kappa }.
+
+The parameter domain is:
+
+0<kappa<2*h(b).
+
+No spectral form for the optimizer is assumed.
+
+======================================================================
+2. EXACT MINIMUM JOINT ENTROPY FOR TWO QUBIT MARGINALS
+======================================================================
+
+THEOREM 2.1.
+
+For any two qubit marginal spectra:
+
+spec(rho_A)=(a,1-a),
+spec(rho_B)=(b,1-b),
+
+where 1/2<=a,b<=1, define:
+
+E_min(a,b)
+= min S(omega_AB)
+
+over all two-qubit states with those two marginal spectra.
+
+Then:
+
+E_min(a,b)=h(|a-b|).
+
+This minimum is attained.
+
+PROOF.
+
+Step 1. A minimum can be chosen at an extreme point.
+
+Let C(a,b) be the compact convex set of bipartite states with
+marginals diag(a,1-a) and diag(b,1-b).
+
+The von Neumann entropy is continuous and concave. It therefore
+has a minimizer at an extreme point of C(a,b): if a minimizer is
+a nontrivial convex combination, concavity and global minimality
+force both components to be minimizers; iterating within the
+minimizer face gives an extreme minimizer.
+
+Step 2. Every extreme point has rank at most two.
+
+Let omega be an extreme point of C(a,b), with rank r and support
+projection P.
+
+The real vector space of Hermitian operators supported on P has
+dimension r^2.
+
+The real-linear map:
+
+X -> (Tr_B(X),Tr_A(X))
+
+takes values in pairs of Hermitian 2-by-2 matrices with equal
+traces. This target space has dimension:
+
+2*2^2-1=7.
+
+If r^2>7, rank-nullity gives a nonzero Hermitian X supported on P
+such that:
+
+Tr_B(X)=0,
+Tr_A(X)=0.
+
+Since omega is positive definite on P, both omega+epsilon*X and
+omega-epsilon*X remain positive for sufficiently small epsilon>0.
+They have the same two marginals and are distinct, contradicting
+extremality.
+
+Thus:
+
+r^2<=7,
+so r<=2.
+
+Consequently, a minimum-entropy state exists with rank at most two.
+
+Step 3. Lower bound on its entropy.
+
+If a=b, a pure bipartite state with these marginal spectra exists,
+so E_min(a,b)=0=h(0).
+
+Now suppose a!=b. A pure bipartite state cannot have unequal
+marginal spectra, so the minimizing state has rank exactly two.
+
+Write its spectral decomposition:
+
+omega_AB
+= lambda*|psi><psi|
+ +(1-lambda)*|phi><phi|,
+
+where:
+
+1/2<=lambda<1,
+<psi|phi>=0.
+
+Let r_A and r_B be the Bloch vectors of the target marginals.
+Their lengths are:
+
+x=2*a-1,
+y=2*b-1.
+
+Let u_A and u_B be the Bloch vectors of the two reductions of
+the pure state |psi>. Since |psi> is pure bipartite, its two
+reduced states have identical nonzero spectra. Therefore:
+
+|u_A|=|u_B|=z
+
+for some z in [0,1].
+
+Let v_A and v_B be the Bloch vectors of the reductions of |phi>.
+They satisfy:
+
+|v_A|<=1,
+|v_B|<=1.
+
+The marginal identities are:
+
+r_A=lambda*u_A+(1-lambda)*v_A,
+r_B=lambda*u_B+(1-lambda)*v_B.
+
+By the reverse triangle inequality:
+
+|x-lambda*z|
+= ||r_A|-|lambda*u_A||
+<= |r_A-lambda*u_A|
+<=1-lambda.
+
+Likewise:
+
+|y-lambda*z|<=1-lambda.
+
+Therefore:
+
+|x-y|<=2*(1-lambda).
+
+Since x-y=2*(a-b), this gives:
+
+lambda<=1-|a-b|.
+
+The entropy of omega is h(lambda). Binary entropy is decreasing
+on [1/2,1], hence:
+
+S(omega)=h(lambda)
+>=h(1-|a-b|)
+=h(|a-b|).
+
+Step 4. Explicit attainment.
+
+Assume a>=b. Put:
+
+delta=a-b,
+lambda=1-delta,
+x=2*a-1,
+y=2*b-1,
+z=(x+y)/(2*lambda).
+
+The inequalities 0<=z<=1 follow from 1/2<=b<=a<=1.
+
+Define:
+
+|psi>
+=sqrt((1+z)/2)|00>
+ +sqrt((1-z)/2)|11>,
+
+|phi>=|01>,
+
+and:
+
+omega*=lambda*|psi><psi|
+       +delta*|phi><phi|.
+
+The vectors |psi> and |phi> are orthogonal. Thus omega* is
+positive, normalized, and has spectrum (lambda,delta).
+
+Its A marginal has Bloch coordinate:
+
+lambda*z+delta
+=(x+y)/2+(x-y)/2
+=x.
+
+Its B marginal has Bloch coordinate:
+
+lambda*z-delta
+=(x+y)/2-(x-y)/2
+=y.
+
+Consequently:
+
+spec(omega*_A)=(a,1-a),
+spec(omega*_B)=(b,1-b),
+
+and:
+
+S(omega*)=h(delta)=h(a-b).
+
+For b>=a, the same construction works with |phi>=|10> and
+delta=b-a.
+
+This proves attainment and:
+
+E_min(a,b)=h(|a-b|). QED.
+
+======================================================================
+3. EXACT MAXIMAL MUTUAL INFORMATION AT FIXED QUBIT SPECTRA
+======================================================================
+
+For fixed marginal spectra (a,1-a) and (b,1-b):
+
+I(A:B)=h(a)+h(b)-S(omega_AB).
+
+Therefore Theorem 2.1 gives the exact maximum:
+
+M(a,b)=h(a)+h(b)-h(|a-b|).
+
+This maximum is attained by the explicit rank-two construction
+in Section 2.
+
+No assumption about the rank or form of a general admissible
+state is needed for this conclusion.
+
+======================================================================
+4. EXACT PURITY MAXIMUM FOR THE FULL-RANK FIXED QUBIT MARGINAL
+======================================================================
+
+THEOREM 4.1.
+
+Let:
+
+dim(H_A)=2,
+rank(beta_B)=2,
+spec(beta_B)=(b,1-b),
+1/2<=b<1,
+
+and:
+
+0<kappa<2*h(b).
+
+There is a unique a_kappa in (b,1) satisfying:
+
+h(a_kappa)+h(b)-h(a_kappa-b)=kappa.
+
+Then the exact purity maximum is:
+
+Q_max(kappa;b)
+=a_kappa^2+(1-a_kappa)^2.
+
+The maximum is attained.
+
+PROOF.
+
+For a fixed A spectrum (a,1-a), a state with the prescribed
+B marginal and mutual information at least kappa exists if
+and only if:
+
+M(a,b)>=kappa,
+
+where:
+
+M(a,b)=h(a)+h(b)-h(|a-b|).
+
+We now determine the largest feasible a.
+
+For 1/2<=a<b, differentiation gives:
+
+dM/da=h'(a)+h'(b-a),
+
+where:
+
+h'(t)=ln((1-t)/t).
+
+The derivative is strictly positive because:
+
+((1-a)*(1-b+a))/(a*(b-a))>1
+
+is equivalent to:
+
+1-b>0.
+
+For b<a<1:
+
+dM/da=h'(a)-h'(a-b)<0,
+
+because a>1/2 and 0<a-b<1/2.
+
+Thus M(a,b) is strictly increasing on [1/2,b] and strictly
+decreasing on [b,1].
+
+Moreover:
+
+M(b,b)=2*h(b),
+M(1,b)=0.
+
+Since 0<kappa<2*h(b), there is a unique a_kappa in (b,1)
+such that:
+
+M(a_kappa,b)=kappa.
+
+The feasible A spectra satisfy M(a,b)>=kappa. Their largest
+top eigenvalue is exactly a_kappa.
+
+Purity is:
+
+Q_A=a^2+(1-a)^2.
+
+It is strictly increasing for a in [1/2,1]. Therefore the
+largest feasible a gives the global purity maximum.
+
+The explicit state from Theorem 2.1, with a=a_kappa and the
+fixed B spectrum b, attains mutual information exactly kappa
+and purity a_kappa^2+(1-a_kappa)^2.
+
+Hence the claimed maximum is exact and attained. QED.
+
+======================================================================
+5. CONTROL EXAMPLE: beta_B=diag(0.9,0.1)
+======================================================================
+
+Take:
+
+b=0.9,
+kappa=h(0.1)=h(0.9).
+
+The defining equation is:
+
+h(a)+h(0.9)-h(a-0.9)=h(0.9),
+
+or:
+
+h(a)=h(a-0.9).
+
+The unique solution in (0.9,1) is:
+
+a_kappa=0.95.
+
+Therefore:
+
+spec(rho_A)=(0.95,0.05),
+
+and the exact maximum purity is:
+
+Q_max
+=0.95^2+0.05^2
+=0.905.
+
+The minimum compatible joint entropy is:
+
+E_min(0.95,0.9)=h(0.05)
+=0.19851524334587234... nats.
+
+The maximum mutual information is:
+
+h(0.95)+h(0.9)-h(0.05)
+=h(0.9)
+=0.3250829733914482... nats.
+
+An explicit attaining state is:
+
+delta=0.05,
+lambda=0.95,
+z=0.894736842105263...
+
+|psi>
+=sqrt((1+z)/2)|00>
+ +sqrt((1-z)/2)|11>,
+
+rho_AB
+=0.95*|psi><psi|
+ +0.05*|01><01|.
+
+It has:
+
+rho_A=diag(0.95,0.05),
+rho_B=diag(0.9,0.1),
+I(A:B)=h(0.1),
+Tr(rho_A^2)=0.905.
+
+For comparison, the earlier entropy-purity envelope gives:
+
+F_2(kappa/2)=0.926311902...
+
+Thus the exact maximum is strictly below the candidate envelope,
+as required by the previously established strict nonattainment
+theorem.
+
+The numerical values illustrate the exact analytical result;
+they are not used in its proof.
+
+======================================================================
+6. LOOP L1-L9
+======================================================================
+
+L1 EXACT TARGET:
+Exact minimum joint entropy for two qubit marginal spectra and
+exact purity maximum for rank(beta_B)=dim(H_A)=2, eta=0.
+
+L2 PREMISES:
+Finite-dimensional density operators; compactness of fixed-marginal
+sets; concavity and continuity of von Neumann entropy; rank-nullity;
+pure-state Schmidt-spectrum equality; Bloch representation of
+qubit states; binary entropy monotonicity.
+
+L3 CIRCULARITY:
+No optimizer spectrum is assumed. The rank-two reduction follows
+from extremality. The entropy lower bound and explicit attainment
+are proved independently.
+
+L4 INDEPENDENT PROOF:
+The lower bound follows from the equal Bloch lengths of the two
+reductions of a pure eigenvector and the norm bound on the second
+pure eigenvector's reductions. Attainment is given by an explicit
+orthogonal rank-two state.
+
+L5 COUNTERMODEL:
+No countermodel exists within the stated domain because the lower
+bound is attained by the explicit construction. Rank-one states
+are possible exactly when a=b and are included in the formula.
+
+L6 PREMISE REMOVAL:
+The two-qubit formula uses both marginal support dimensions equal
+to two. It is not established for d>2. The fixed B marginal may
+live in a larger ambient H_B, provided its support rank is exactly
+two; restriction to that support is exact.
+
+L7 DOMAIN AUDIT:
+Finite-dimensional systems; dim(H_A)=2; rank(beta_B)=2;
+eta=0; 0<kappa<2*S(beta_B). The A marginal may be rank deficient
+at boundary values of its spectrum, although the interior
+optimizer a_kappa lies strictly between b and 1.
+
+L8 CLASSIFICATION:
+E_min(a,b)=h(|a-b|): ESTABLISHED.
+M(a,b)=h(a)+h(b)-h(|a-b|): ESTABLISHED.
+Exact qubit purity maximum: ESTABLISHED.
+Explicit attainment: ESTABLISHED.
+
+L9 NON-IMPLICATIONS:
+No exact formula is claimed for d>2.
+No result is claimed for eta>0.
+No result is claimed for rank(beta_B) different from two.
+No universal extension to arbitrary marginal dimensions is implied.
+No Frozen Core, Canonical Architecture, CE-V, or RL Registry
+component is modified.
+
+======================================================================
+7. NEXT MATHEMATICAL TASK
+======================================================================
+
+The next natural task is not to reopen the solved qubit sector.
+
+Investigate whether the two-qubit proof has a higher-dimensional
+analogue:
+
+1. Identify the correct replacement for the equality of the two
+   reduced Bloch-vector lengths of a pure state.
+2. Derive a sharp lower bound for E_min(p,b) in dimension d>=3.
+3. Determine whether the extreme-rank bound
+   r^2<=2*d^2-1 can be strengthened using the fixed spectra.
+4. Keep rank-deficient A spectra in the analysis.
+5. Do not extrapolate the qubit formula h(|a-b|) to d>=3
+   without proof.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+CANONICAL VOLUMES: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+RL REGISTRY: UNCHANGED.
+S3-C3: DISCONTINUED; NOT REOPENED.
+
+END OF CHECKPOINT
