@@ -36,6 +36,11 @@ for k in range(4):
 v[-1] = -1
 rows.append(normalize(v))
 rows.append(normalize([-q for q in v]))
+
+# t4 >= 0 is the fourth ordering/nonnegativity condition.
+v = [0]*N
+v[3] = 1
+rows.append(normalize(v))
 rows = list(dict.fromkeys(rows))
 assert len(rows) == 20
 
