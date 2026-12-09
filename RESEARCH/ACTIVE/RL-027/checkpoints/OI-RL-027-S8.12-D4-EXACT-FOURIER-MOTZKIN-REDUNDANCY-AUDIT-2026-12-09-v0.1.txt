@@ -1,0 +1,338 @@
+OMEGA-ISOP
+RL-027 / S8.12 / d=4
+EXACT FOURIER-MOTZKIN REDUNDANCY AND FACET AUDIT
+
+DOCUMENT_ID: OI-RL-027-S8.12-D4-EXACT-FOURIER-MOTZKIN-REDUNDANCY-AUDIT
+VERSION: 0.1
+DATE: 2026-12-09
+STATUS: RESEARCH RESULTS ONLY
+MATHEMATICAL CLASSIFICATION: ESTABLISHED IN THE FULL 15-DIMENSIONAL PROJECTION SPACE
+EVIDENCE: EXACT INTEGER FOURIER-MOTZKIN RECONSTRUCTION + EXACT RATIONAL REDUNDANCY/IRREDUNDANCY CERTIFICATES
+RESEARCH LINE: RL-027
+BRANCH: main
+PARENT_HEAD: 8d9fa410b928c461964f762afb0fdd877ae0656b
+
+======================================================================
+1. TARGET AND DOMAIN
+======================================================================
+
+Target:
+Determine the exact redundancy of all 1533 nontrivial
+Fourier-Motzkin inequalities obtained by eliminating
+t1,t2,t4,t3 from the d=4 common-T system.
+
+The projected coordinates are:
+(L_J for the 14 nonempty proper subsets J of {1,2,3,4}, delta).
+
+The redundancy domain in this audit is the FULL ambient space:
+R^15, with the 14 L_J coordinates and delta treated as
+independent real variables.
+
+This is not yet the smaller image obtained by substituting
+the actual spectral definitions of L_J(p,b,D).
+
+======================================================================
+2. EXACT RECONSTRUCTION OF THE 1533 ROWS
+======================================================================
+
+The initial 20 inequalities are reconstructed directly from
+the primary d=4 projection checkpoint:
+
+(1) SUM_(j in J) t_j - L_J >= 0, for all 14 nonempty
+    proper subsets J of {1,2,3,4};
+
+(2) t1-t2 >= 0;
+(3) t2-t3 >= 0;
+(4) t3-t4 >= 0;
+(5) t4 >= 0;
+
+(6) t1+t2+t3+t4-delta >= 0;
+(7) -t1-t2-t3-t4+delta >= 0.
+
+Integer coefficient rows are normalized by their positive
+coefficient gcd only. No inequality direction is reversed.
+
+Elimination order:
+t1, t2, t4, t3.
+
+Reproduced exact counts:
+
+Initial: 20
+After t1: 19
+After t2: 34
+After t4: 121
+After t3: 1534
+Final zero row (tautology): 1
+Final distinct nonzero rows: 1533
+
+The exact positive/negative/zero partition counts were:
+
+t1: P=9, N=1, Z=10, output=19
+t2: P=5, N=5, Z=9, output=34
+t4: P=9, N=12, Z=13, output=121
+t3: P=33, N=53, Z=35, output=1534
+
+Every final row has zero coefficients on t1,t2,t3,t4.
+Every final row therefore belongs to the 15-dimensional
+(L_1,...,L_14,delta) coordinate space.
+
+All 1533 nonzero rows are distinct.
+The maximum absolute integer coefficient is 10.
+
+======================================================================
+3. EXACT REDUNDANCY CERTIFICATE
+======================================================================
+
+Write the final inequalities as:
+
+a_i · z >= 0,
+z=(L_1,...,L_14,delta) in R^15.
+
+A row i is redundant if there exist rational coefficients
+lambda_j >= 0, j != i, such that:
+
+a_i = SUM_(j != i) lambda_j * a_j.
+
+This is an exact Farkas/conic certificate. It proves that
+the i-th inequality follows from all the others.
+
+For every row classified redundant, a numerical LP solver
+was used only to propose a candidate sparse conic combination.
+The coefficients were rationalized and then checked exactly:
+- every lambda_j is nonnegative;
+- all 15 coordinates of the conic identity agree exactly.
+
+Verified results:
+
+Redundant rows: 1388
+Exact conic certificates verified: 1388
+
+Certificate support-size distribution:
+2 nonzero coefficients: 771 certificates
+3 nonzero coefficients: 434 certificates
+4 nonzero coefficients: 168 certificates
+5 nonzero coefficients: 15 certificates
+
+Maximum denominator in the rational conic certificates: 129.
+
+No floating-point residual is accepted as proof.
+The final acceptance test is exact rational equality.
+
+======================================================================
+4. EXACT IRREDUNDANCY CERTIFICATE
+======================================================================
+
+A row i is irredundant if there exists a rational point z_i
+such that:
+
+a_i · z_i < 0,
+
+a_j · z_i >= 0 for every j != i.
+
+This point satisfies every other inequality but violates
+the i-th one. It is an exact counterexample to implication
+from the other 1532 rows.
+
+For each of the 145 rows classified irredundant, a rational
+witness was reconstructed and all 1533 dot products were
+checked exactly.
+
+Verified results:
+
+Irredundant rows: 145
+Exact rational witnesses verified: 145
+For every witness:
+a_i · z_i = -1
+a_j · z_i >= 0 for every j != i.
+
+Maximum denominator in witness coordinates: 6.
+The minimum slack among the other inequalities is exactly 0.
+
+The 145 irredundant row indices, in the deterministic
+Fourier-Motzkin output order, are:
+
+1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,
+18,20,21,23,24,25,27,30,31,33,34,35,36,37,38,39,40,41,
+42,43,44,45,46,47,48,49,50,51,52,53,54,55,63,69,70,
+73,77,78,87,88,91,92,100,115,140,142,143,147,151,155,
+181,189,190,191,192,193,194,195,196,197,198,199,242,
+246,250,294,299,301,304,347,348,349,350,351,357,358,
+399,400,401,402,403,410,411,419,434,452,453,503,505,
+512,550,597,604,645,646,647,648,649,653,654,655,656,
+657,658,693,699,703,739,747,749,752,787,789,791,806,
+909,910,912,939,1026,1029,1068,1072,1281,1324,1325,
+1358,1374,1502,1533.
+
+All other 1388 nontrivial rows are redundant.
+
+======================================================================
+5. FULL-DIMENSIONALITY AND FACET CONCLUSION
+======================================================================
+
+The point:
+
+L_1=...=L_14=-100,
+delta=10
+
+satisfies all 1533 inequalities strictly.
+
+Exact slack range at this point:
+minimum slack = 10
+maximum slack = 1900.
+
+Therefore the projected polyhedron is full-dimensional
+in R^15.
+
+Since each of the 145 retained inequalities has an exact
+irredundancy witness, each defines a distinct facet of this
+full-dimensional projection polyhedron.
+
+Consequently, the exact irredundant H-representation in the
+full independent (L_J,delta) projection space has exactly
+145 inequalities.
+
+Summary:
+1533 original nontrivial rows
+1388 redundant rows
+145 irredundant facet inequalities
+
+======================================================================
+6. REPRODUCIBILITY
+======================================================================
+
+The exact reconstruction and rational certificate-generation
+verifier is archived at:
+
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-S8.12-D4-FM-REDUNDANCY-EXACT-VERIFIER.py
+
+The script:
+- reconstructs the 20 initial inequalities;
+- performs integer Fourier-Motzkin elimination;
+- asserts every intermediate partition and output count;
+- checks all 1388 conic redundancy identities exactly;
+- checks all 145 rational irredundancy witnesses exactly;
+- verifies the strict full-dimensionality point;
+- asserts the final counts and certificate denominator bounds.
+
+The floating-point LP stage is used only to find candidate
+certificates. Exact Fraction arithmetic is the acceptance test.
+
+======================================================================
+7. L1-L9 CLASSIFICATION
+======================================================================
+
+L1 EXACT TARGET:
+Redundancy and irredundancy of all 1533 projected inequalities
+in the full ambient R^15 coordinate space.
+
+L2 PREMISES:
+The 20-inequality common-T system and exact FM construction
+in the primary d=4 projection checkpoint.
+
+L3 CIRCULARITY:
+No row is assumed redundant or irredundant in advance.
+Every row is checked against all other rows.
+
+L4 INDEPENDENT PROOF:
+1388 exact conic certificates and 145 exact rational
+counterexample witnesses.
+
+L5 COUNTERMODEL:
+Each irredundant row has a point satisfying every other row
+and violating that row by exactly one unit.
+
+L6 PREMISE REMOVAL:
+The result is for unrestricted independent real coordinates
+(L_1,...,L_14,delta). No spectral realizability constraints
+are imposed in this audit.
+
+L7 DOMAIN AUDIT:
+Full-dimensional polyhedron in R^15.
+All 1533 nonzero rows are distinct.
+All coefficient arithmetic in FM is exact integer arithmetic.
+
+L8 CLASSIFICATION:
+Exact d=4 projection-space H-redundancy:
+ESTABLISHED.
+Minimal projection-space H-representation:
+145 facets, ESTABLISHED.
+
+L9 NON-IMPLICATIONS:
+This does not prove that all 145 inequalities remain necessary
+after restricting (L_J,delta) to the realizable spectral image
+generated by p,b,D and the max-envelope definitions.
+It does not prove a minimal inequality description directly
+in p,b coordinates.
+It does not change Frozen Core, Canonical Architecture,
+Canonical Volumes, CE-V, or RL Registry.
+S3-C3 remains discontinued and is not reopened.
+
+======================================================================
+8. END-OF-SESSION REPORT
+======================================================================
+
+WORK_COMPLETED:
+Reconstructed all 1533 projected inequalities exactly.
+Tested all rows for conic redundancy.
+Produced and exactly verified 1388 rational conic certificates.
+Produced and exactly verified 145 rational irredundancy witnesses.
+Verified full-dimensionality of the projection polyhedron.
+Established the 145-facet irredundant H-representation.
+
+RESULT:
+1533 -> 145.
+1388 redundant.
+145 irredundant facets in the full R^15 projection space.
+
+EVIDENCE:
+Exact integer Fourier-Motzkin counts.
+Exact rational conic identities.
+Exact rational violating witnesses.
+Exact strict interior point.
+Reproducible verifier script.
+
+FILES:
+Primary projection:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-D4-EXACT-FOURIER-MOTZKIN-PROJECTION-2026-12-09-v0.1.txt
+
+Verifier:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-S8.12-D4-FM-REDUNDANCY-EXACT-VERIFIER.py
+
+CHECKPOINT:
+This file.
+Status: RESEARCH RESULTS ONLY.
+
+COMMIT:
+PENDING.
+
+READBACK:
+PENDING.
+
+CONTENT VERIFICATION:
+PENDING.
+
+LIMITATIONS:
+The 145 individual facet inequalities are identified by their
+deterministic output indices; this checkpoint does not print
+all 15 integer coefficients row-by-row.
+The verifier reconstructs them and rechecks every certificate.
+Redundancy after restricting to the realizable spectral
+max-envelope image remains a separate unresolved task.
+
+OPEN DEPENDENCIES:
+Exact redundancy of the 145 facets under the actual spectral
+realizability constraints on L_J and delta.
+
+NEXT_STEP:
+Characterize the realizable image of:
+(p,b,D,delta) -> (L_1,...,L_14,delta)
+under the d=4 sorted-spectrum and support constraints.
+Then test whether any of the 145 projection facets become
+redundant on that restricted image.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+S3-C3: DISCONTINUED; NOT REOPENED.
+
+END OF CHECKPOINT
