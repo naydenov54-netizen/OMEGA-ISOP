@@ -1,0 +1,215 @@
+OMEGA-ISOP
+RL-027 / S8.12
+RESEARCH CHECKPOINT
+
+ID: OI-RL-027-S8.12-EXACT-EQUALITY-CHARACTERIZATION-AND-MULTICOORDINATE-COUNTEREXAMPLE-2026-12-09-v0.1
+Date: 2026-12-09
+Status: PROVED UNDER CONDITIONS
+Type: RESEARCH RESULTS ONLY
+Branch: main
+Previous HEAD verified before write: c0ea32d802ba24e2fb15d4aab15a5867353e29bc
+
+TITLE
+Exact equality criterion for the higher-dimensional trace-distance entropy bound; one-coordinate transfer is not necessary.
+
+1. TARGET
+
+For equal finite local dimensions d, let p and b be the sorted marginal spectra of a bipartite state. Define
+
+delta(p,b) = (1/2) SUM_i |p_i-b_i|
+h(x) = -x ln(x) - (1-x) ln(1-x).
+
+The established lower bound is
+
+E_min(p,b) >= h(delta(p,b)).
+
+The target is to characterize equality in this bound and test whether one-coordinate transfer is necessary.
+
+2. EQUALITY CRITERION
+
+Fix 0 < delta <= 1/2 and put lambda=1-delta.
+
+Equality E_min(p,b)=h(delta) holds if and only if there exist orthogonal unit vectors |psi>, |phi> in H_A tensor H_B such that, for
+
+rho = lambda |psi><psi| + delta |phi><phi|,
+
+the sorted eigenvalue vectors p and b of rho_A and rho_B satisfy the following conditions.
+
+Let q be the common sorted Schmidt spectrum of |psi>, and define
+
+x_i = p_i - lambda*q_i,
+y_i = b_i - lambda*q_i.
+
+Then
+
+(i) x_i >= 0 and y_i >= 0 for every i;
+(ii) SUM_i x_i = SUM_i y_i = delta;
+(iii) x_i*y_i = 0 for every i.
+
+Equivalently, the positive spectral increments of the two marginals, relative to lambda*q, have disjoint coordinate supports.
+
+This is an existence criterion over orthogonal pure vectors |psi>, |phi>; it is not a criterion involving spectra alone unless the existence of such a pair is independently established.
+
+3. PROOF
+
+Necessity:
+
+If E_min(p,b)=h(delta), compactness gives a minimizing state rho. The already established equality-necessary result implies that its nonzero joint spectrum is exactly (lambda,delta), so
+
+rho = lambda |psi><psi| + delta |phi><phi|,
+
+where |psi> and |phi> are orthogonal unit vectors.
+
+Let q be the Schmidt spectrum of |psi>. The two reduced states are
+
+rho_A = lambda*psi_A + delta*phi_A,
+rho_B = lambda*psi_B + delta*phi_B.
+
+The nonzero spectra of psi_A and psi_B coincide and equal q.
+
+Since delta*phi_A and delta*phi_B are positive semidefinite, Weyl eigenvalue monotonicity gives, for eigenvalues in descending order,
+
+p_i >= lambda*q_i,
+b_i >= lambda*q_i.
+
+Thus x_i,y_i >= 0. Taking traces gives
+
+SUM_i x_i = SUM_i y_i = delta.
+
+Moreover,
+
+2*delta = SUM_i |p_i-b_i|
+        = SUM_i |x_i-y_i|
+        <= SUM_i (x_i+y_i)
+        = 2*delta.
+
+Equality in the scalar inequality |x_i-y_i| <= x_i+y_i, with x_i,y_i nonnegative, holds exactly when x_i*y_i=0. Hence (iii).
+
+Sufficiency:
+
+Suppose such orthogonal vectors exist and the increments satisfy (i)-(iii). Construct rho as above. Its nonzero eigenvalues are lambda and delta, so
+
+S(rho)=h(delta).
+
+The reduced spectra are p and b by the criterion, and
+
+(1/2)*SUM_i|p_i-b_i|
+=(1/2)*SUM_i|x_i-y_i|
+=(1/2)*SUM_i(x_i+y_i)
+=delta,
+
+where disjoint support was used. Therefore rho is feasible for the marginal spectra and attains h(delta). The lower bound gives E_min(p,b)>=h(delta), while this construction gives E_min(p,b)<=h(delta). Hence equality.
+
+4. EXACT MULTI-COORDINATE COUNTEREXAMPLE
+
+Take d=4, delta=1/5, lambda=4/5, and
+
+|psi> =
+sqrt(11/20)|1,1>
++ sqrt(1/4)|2,2>
++ sqrt(3/20)|3,3>
++ sqrt(1/20)|4,4>,
+
+|phi> =
+sqrt(3/5)|1,2>
++ sqrt(2/5)|3,4>.
+
+The vectors are normalized and orthogonal, since their computational-basis supports are disjoint.
+
+Set
+
+rho = (4/5)|psi><psi| + (1/5)|phi><phi|.
+
+Its nonzero joint spectrum is exactly (4/5,1/5), hence
+
+S(rho)=h(1/5).
+
+The marginal spectra, in descending order, are
+
+p = (14/25, 1/5, 1/5, 1/25),
+b = (11/25, 8/25, 3/25, 3/25).
+
+Their total variation distance is
+
+delta(p,b)
+= (1/2)*(3/25 + 3/25 + 2/25 + 2/25)
+= 1/5.
+
+Thus
+
+E_min(p,b)=h(delta(p,b))=h(1/5).
+
+All four coordinates differ:
+
+p-b = (3/25, -3/25, 2/25, -2/25).
+
+Therefore equality does not require one-coordinate transfer, nor does it require that only two coordinates of p and b differ.
+
+The common Schmidt spectrum of |psi> is
+
+q=(11/20,1/4,3/20,1/20).
+
+The increments are
+
+x=p-(4/5)q=(3/25,0,2/25,0),
+y=b-(4/5)q=(0,3/25,0,2/25).
+
+They are nonnegative, each sums to 1/5, and have disjoint supports, verifying the criterion exactly.
+
+5. CLASSIFICATION UPDATE
+
+delta=0:
+E_min=0 is attained exactly when p=b, by a pure Schmidt state.
+
+0<delta<=1/2:
+Equality is possible only with a rank-two joint minimizer whose nonzero spectrum is (1-delta,delta).
+The exact equality criterion is the orthogonal-pure-state/disjoint-increment criterion in Section 2.
+One-coordinate transfer is sufficient, but not necessary.
+
+delta>1/2:
+Equality is impossible; E_min(p,b)>h(delta).
+
+A criterion stated only in terms of p and b, without an existence condition over orthogonal pure vectors, is not established here.
+
+6. LOOP L1-L9 AUDIT
+
+L1 Exact target:
+Equality classification for E_min>=h(delta).
+
+L2 Premises:
+Equal finite local dimensions; finite-dimensional density operators; fixed marginal spectra; 0<delta<=1/2 for the nontrivial equality criterion.
+
+L3 Circularity:
+The proof does not assume equality of the bound to derive the rank-two form without justification. Rank two follows from the previously proved equality-necessary theorem. The new criterion then follows from positivity, Weyl monotonicity, and equality in the scalar triangle inequality.
+
+L4 Independent proof:
+Necessity and sufficiency are both proved above.
+
+L5 Countermodel:
+The d=4 construction refutes the claim that one-coordinate transfer is necessary.
+
+L6 Premise removal:
+No claim is made for unequal local dimensions without padding conventions, infinite dimensions, or outside the finite-dimensional setting.
+
+L7 Domain audit:
+The construction is exact and finite-dimensional. No numerical approximation is used.
+
+L8 Classification:
+Equality criterion established under stated conditions. Purely spectral closed-form classification remains unresolved.
+
+L9 Non-implications:
+Equality does not imply one-coordinate transfer.
+Equality does not imply that only two marginal coordinates differ.
+Rank-two joint spectrum is necessary for equality in the nontrivial range, but rank two alone is not sufficient.
+The result does not give a closed-form solution of the general purity optimization problem.
+No CE-V promotion, Frozen Core modification, or canonical integration is claimed.
+
+7. STATUS AND DEPENDENCIES
+
+Result: PROVED UNDER CONDITIONS.
+Exact counterexample: ESTABLISHED.
+General equality criterion in terms of an existing orthogonal pure-state pair: ESTABLISHED.
+Purely spectral characterization of all pairs (p,b): UNRESOLVED.
+General d-dimensional purity optimizer: UNRESOLVED.
+
+END OF CHECKPOINT
