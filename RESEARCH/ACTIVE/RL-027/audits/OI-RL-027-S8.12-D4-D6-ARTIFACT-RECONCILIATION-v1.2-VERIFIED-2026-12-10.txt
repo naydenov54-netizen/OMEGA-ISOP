@@ -1,0 +1,129 @@
+OMEGA-ISOP RL-027 / S8.12 / d=4 / D6
+ARTIFACT RECONCILIATION v1.2 VERIFIED ADDENDUM
+Date: 2026-12-10
+Status: LOCAL VALIDATION VERIFIED; LIBRARY MANIFEST SYNC AND GITHUB ARCHIVAL INCOMPLETE
+
+A. SCOPE AND GOVERNANCE
+This record covers checker hardening and artifact verification only. It does not
+modify the D6 mathematical target, Frozen Core, Canonical Architecture, Canonical
+Volumes, CE-V, or RL Registry. The result remains scoped to the documented d=4
+certificate archive. No claim is made that 138 premise rows are minimal, that the
+result extends beyond d=4, or that a proof assistant has verified the result.
+S3-C3 remains discontinued and is not reopened.
+
+B. SOURCE PROVENANCE
+The v1.1 source was supplied inline by the user on 2026-12-10. No standalone v1.1
+file was available for byte-for-byte comparison. Accordingly, no SHA256 identity
+for a standalone v1.1 artifact is asserted. The v1.2 source is derived from the
+inline v1.1 source with two sparse-dual serialization guards:
+1. Every sparse dual multiplier must be nonzero.
+2. Sparse dual indices must be strictly increasing.
+The inline v1.1 header cites a v1.0 source hash of
+5695dda0a68c061048f76e508b43109e2cca00dcc24e5e2535dc6a1da6daedac.
+The actual Library v1.0 checker hashes to
+80c6f806684e34908484a32cfe8fa3e38bb4799ebed78b7ed72c042a92d066cb.
+This discrepancy is retained as a provenance limitation and is not silently
+resolved.
+
+C. ORIGINAL ARTIFACT IDENTITY
+The original JSON certificate archive was materialized from Library and verified:
+Filename: OI-RL-027-S8.12-D4-D6-EXACT-CERTIFICATES.json
+Size: 3,011,453 bytes
+SHA256: eae456b8bfbdb4b6e5e26847dabe0b4bdcd6b3fd57aff880c30fe63192e5ff2d
+
+The original v1.0 checker was materialized from Library and verified:
+Filename: OI-RL-027-S8.12-D4-D6-CERTIFICATE-CHECKER.py
+Size: 8,823 bytes
+SHA256: 80c6f806684e34908484a32cfe8fa3e38bb4799ebed78b7ed72c042a92d066cb
+
+Neither original was modified.
+
+D. v1.2 ARTIFACT IDENTITY AND SOURCE CHECKS
+Filename: OI-RL-027-S8.12-D4-D6-CERTIFICATE-CHECKER-v1.2.py
+Size: 14,757 bytes
+SHA256: 889fd8a3d4277422f4ae3da53c853df050fa4765afb796c8241141c4b513572e
+AST parse: PASS
+Bytecode compilation: PASS
+AST Assert nodes: 0
+Explicit strictly increasing index check: present
+Explicit nonzero multiplier check: present
+Runtime: Python 3.13.5
+
+E. ORIGINAL ARCHIVE CLI VALIDATION
+The materialized v1.2 checker was run directly against the original JSON in three
+separate CLI executions:
+- python3 checker-v1.2.py archive.json
+- python3 -O checker-v1.2.py archive.json
+- python3 -OO checker-v1.2.py archive.json
+
+All three executions exited 0 and printed RESULT: PASS. Each reported:
+RECORDS: 8800
+EXPECTED_CASES: 8800
+PER_ROW: {1:1200, 2:1800, 3:2400, 4:800, 5:800, 8:1200, 10:600}
+FAILED: 0
+MAX_DENOMINATOR: 264
+MAX_DUAL_SUPPORT: 24
+PREMISE_ROWS: 138
+AMBIENT_FACETS: 145
+SUPPORT_CELLS: 50
+JSON bytes: 3011453
+JSON SHA256: eae456b8bfbdb4b6e5e26847dabe0b4bdcd6b3fd57aff880c30fe63192e5ff2d
+
+F. INDEPENDENT NEGATIVE MATRIX EXECUTED IN THIS AUDIT
+T02-T16 were tested against the v1.2 check_archive implementation in each of
+normal, -O, and -OO interpreter modes. The test runner imported the checker
+source without its CLI wrapper and called the same archive validation function
+for each mutated object. JSON parsing mutations T13 and T14 were tested through
+the checker's JSON hooks. All 15 cases were rejected in each mode:
+normal: 15/15 rejected
+-O: 15/15 rejected
+-OO: 15/15 rejected
+Aggregate: 45/45 rejected.
+
+The two new serialization constraints were additionally tested through separate
+CLI invocations in all three modes:
+- zero dual multiplier: exit 1 in normal, -O, and -OO;
+- unsorted dual indices: exit 1 in normal, -O, and -OO.
+Neither produced RESULT: PASS.
+
+The negative matrix methodology does not claim 45 separate OS-level CLI runs.
+The original archive acceptance test was executed as three separate CLI runs.
+
+G. MATHEMATICAL OUTPUT BOUNDARY
+The software validation confirms that the 8,800 archived exact-rational
+certificates satisfy the checker reconstruction and validation conditions.
+It does not independently prove the upstream Horn theorem or upstream reduction,
+does not establish minimality of the 138 retained inequalities, and does not
+extend the result beyond the documented d=4 domain.
+
+H. LIBRARY MANIFEST SYNCHRONIZATION
+The Library copy of the SHA256 manifest was materialized and found to be stale:
+its recorded hashes for the negative-test report and reconciliation report do
+not match the current materialized files. The Library reconciliation file also
+contains an earlier state. These Library artifacts were not overwritten.
+A corrected local manifest is supplied alongside this record and is the
+controlling manifest for the local verified package. Library synchronization
+remains incomplete.
+
+I. GITHUB STATE
+Repository: naydenov54-netizen/OMEGA-ISOP
+Branch: main
+HEAD independently fetched during this audit:
+b26c2e624e567c79375294475953ea2e6516dcef
+The recursive tree at this HEAD contains the existing D6 verifier and earlier
+audit records, but no v1.2 checker, no v1.2 negative-test report, and no exact
+certificate JSON archive at the intended RL-027 package paths. No GitHub write
+or commit was performed. GitHub archival remains INCOMPLETE.
+
+J. FINAL CLASSIFICATION
+Original JSON identity: PASS
+Original v1.0 identity: PASS
+v1.2 source checks: PASS
+Original JSON CLI validation normal/-O/-OO: PASS
+Negative matrix T02-T16 normal/-O/-OO: PASS, 45/45 rejected
+Targeted CLI tests for zero multiplier and unsorted indices: PASS, 6/6 rejected
+Local corrected manifest: PREPARED
+Library manifest synchronization: INCOMPLETE
+GitHub archival: INCOMPLETE
+Overall archival task: INCOMPLETE until Library synchronization and GitHub
+commit/readback are completed.

@@ -1,0 +1,96 @@
+OMEGA-ISOP RL-027 / S8.12 / d=4 / D6
+NEGATIVE TEST RESULTS v1.2
+Date: 2026-12-10
+
+1. VALIDATION TARGET
+Checker: OI-RL-027-S8.12-D4-D6-CERTIFICATE-CHECKER-v1.2.py
+Archive: OI-RL-027-S8.12-D4-D6-EXACT-CERTIFICATES.json
+Python runtime: Python 3.13.5
+Checker uses Python standard library only.
+
+2. T01 ORIGINAL ARCHIVE (CLI)
+Exact command forms:
+  python3 CHECKER-v1.2.py CERTIFICATES.json
+  python3 -O CHECKER-v1.2.py CERTIFICATES.json
+  python3 -OO CHECKER-v1.2.py CERTIFICATES.json
+
+Results in all three modes:
+  Exit code: 0
+  stdout includes: RESULT: PASS
+  checker-generated stderr: empty (the /usr/bin/time wrapper wrote its elapsed-time and exit diagnostic to the captured stderr file)
+  RECORDS: 8800
+  EXPECTED_CASES: 8800
+  PER_ROW: {1: 1200, 2: 1800, 3: 2400, 4: 800, 5: 800, 8: 1200, 10: 600}
+  FAILED: 0
+  MAX_DENOMINATOR: 264
+  MAX_DUAL_SUPPORT: 24
+  PREMISE_ROWS: 138
+  AMBIENT_FACETS: 145
+  SUPPORT_CELLS: 50
+  BYTES: 3011453
+  JSON SHA256: eae456b8bfbdb4b6e5e26847dabe0b4bdcd6b3fd57aff880c30fe63192e5ff2d
+
+3. NEGATIVE TEST MATRIX
+Method: one test-suite process per interpreter mode. The test runner loads the
+checker source without its CLI entry-point wrapper, then calls the same main()
+function separately for each mutated archive. Each call is evaluated under
+normal Python, python3 -O, or python3 -OO respectively. The runner reproduces
+the checker's outer exception-to-exit-1 behavior. This avoids repeating the
+expensive static combinatorial reconstruction 15 times per interpreter.
+
+All 15 negative cases were rejected in all three interpreter modes:
+  T02 broken stationarity                 FAIL as expected
+  T03 wrong inequality-dual sign          FAIL as expected
+  T04 wrong stored dual objective         FAIL as expected
+  T05 duplicate dual index                FAIL as expected
+  T06 zero dual multiplier                FAIL as expected
+  T07 unsorted dual indices               FAIL as expected
+  T08 corrupted envelope_groups           FAIL as expected
+  T09 corrupted metadata                  FAIL as expected
+  T10 missing required field              FAIL as expected
+  T11 unexpected extra field              FAIL as expected
+  T12 invalid rational string             FAIL as expected
+  T13 invalid JSON                        FAIL as expected
+  T14 duplicate JSON key                  FAIL as expected
+  T15 boolean instead of integer index    FAIL as expected
+  T16 out-of-range index                  FAIL as expected
+
+Per-mode result:
+  normal: 15/15 rejected; no RESULT: PASS; suite exit 0
+  -O:     15/15 rejected; no RESULT: PASS; suite exit 0
+  -OO:    15/15 rejected; no RESULT: PASS; suite exit 0
+
+Aggregate: 45/45 negative checks passed.
+The invalid cases returned nonzero checker outcomes. Representative rejection
+messages included stationarity component mismatch, sign inequality, stored dual
+objective mismatch, duplicate/bad index, zero multiplier, strictly increasing
+index requirement, envelope reconstruction mismatch, metadata mismatch, exact
+field-set mismatch, invalid Fraction literal, JSONDecodeError, and duplicate
+JSON key.
+
+Important execution-scope note: T01 was executed as three separate CLI runs.
+T02-T16 were executed through main() in one runner process per mode, not as 45
+separate OS-level CLI invocations. The checker logic and interpreter optimization
+mode were exercised; process-startup/CLI behavior for every individual negative
+case was not separately repeated.
+
+4. SOURCE-LEVEL CHECKS
+  Python AST parse: PASS
+  Python bytecode compilation: PASS
+  AST Assert nodes in v1.2: 0
+  Explicit sparse-dual checks:
+    - each dual index is an exact int and in range;
+    - indices are strictly increasing;
+    - repeated indices are rejected;
+    - every sparse dual multiplier must be nonzero;
+    - existing dual sign checks remain active.
+
+5. RESULT
+T01: PASS in normal, -O, and -OO.
+T02-T16: PASS as negative tests in normal, -O, and -OO.
+No invalid test archive produced RESULT: PASS.
+
+This report certifies only the listed software validation runs on the stated
+archive and runtime. It does not establish a new mathematical theorem, minimality
+of the 138 premise rows, validity beyond the documented d=4 domain, proof-assistant
+verification, or independent verification of upstream reductions/theorems.
