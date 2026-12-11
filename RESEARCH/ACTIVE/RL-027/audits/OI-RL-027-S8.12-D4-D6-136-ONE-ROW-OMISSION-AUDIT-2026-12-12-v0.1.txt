@@ -1,0 +1,105 @@
+OMEGA-ISOP
+RL-027 / S8.12 / d=4 / D6
+136-PREMISE INDIVIDUAL-REDUNDANCY AUDIT
+
+DOCUMENT_ID: OI-RL-027-S8.12-D4-D6-136-ONE-ROW-OMISSION-AUDIT
+DATE: 2026-12-12
+VERSION: 0.1
+STATUS: EXACT RATIONAL CERTIFICATE AUDIT PASS
+TYPE: RESEARCH RESULT / CERTIFICATE EXTENSION
+REPOSITORY: naydenov54-netizen/OMEGA-ISOP
+BRANCH: main
+
+1. SCOPE
+
+This audit tests the existing D6 implication only:
+the seven target rows (1,2,3,4,5,8,10) on the existing realizable
+d=4 spectral domain, using the existing 50 support-cell closures.
+No mathematical objects, assumptions, domains, or architecture were added.
+
+2. BASELINE RECONSTRUCTION
+
+The original D6 archive contains 138 premise rows and 8800 exact
+rational dual certificates. The premise rows 23 and 658 occur in
+none of the 8800 archived dual supports. Therefore all original
+certificates remain valid after deleting rows 23 and 658.
+
+BASELINE AFTER THESE TWO DELETIONS: 136 PREMISE ROWS.
+
+The 136 row indices are:
+6, 7, 9, 11, 12, 13, 14, 15, 18, 20, 21, 24, 25, 27, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 63, 69, 70, 73, 77, 78, 87, 88, 91, 92, 100, 115, 140, 142, 143, 147, 151, 155, 181, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 242, 246, 250, 294, 299, 301, 304, 347, 348, 349, 350, 351, 357, 358, 399, 400, 401, 402, 403, 410, 411, 419, 434, 452, 453, 503, 505, 512, 550, 597, 604, 645, 646, 647, 648, 649, 653, 654, 655, 656, 657, 693, 699, 703, 739, 747, 749, 752, 787, 789, 791, 806, 909, 910, 912, 939, 1026, 1029, 1068, 1072, 1281, 1324, 1325, 1358, 1374, 1502, 1533
+
+3. INDIVIDUAL NECESSITY TEST
+
+For each of the 136 baseline premises r, the test removes r and retains
+the other 135 premises. The seven D6 target rows remain goals, not premises.
+
+For each original D6 case whose archived certificate used r, the LP was
+rebuilt with r omitted. The replacement dual multipliers were rationalized
+and checked exactly. Original certificates that did not use r remain valid
+without modification.
+
+Across all 136 one-row omission tests:
+- 19,192 replacement exact rational dual certificates were generated.
+- 19,192 / 19,192 replacement cases passed coverage.
+- Every dual sign restriction passed.
+- Every stationarity identity passed exactly.
+- Every dual objective was exactly zero.
+- Maximum denominator: 239.
+- Maximum dual support: 24.
+- No omitted premise produced a counterexample to any of the seven targets.
+
+RESULT:
+ALL 136 PREMISES ARE INDIVIDUALLY REDUNDANT FOR THE SEVEN D6 IMPLICATIONS
+RELATIVE TO THE OTHER 135 PREMISES.
+
+Thus none of the 136 is individually necessary in the one-at-a-time sense.
+The 136-row set is not an irredundant premise set for D6.
+
+4. IMPORTANT LIMITATION
+
+Individual redundancy is not simultaneous redundancy.
+The result does NOT establish that all 136 rows can be deleted together,
+does NOT identify a minimum sufficient premise subset, and does NOT prove
+a minimum H-representation of the realizable spectral image.
+The remaining joint-reduction problem is UNRESOLVED.
+
+No claim is made beyond the fixed d=4 D6 implication and the existing
+support-cell LP formulation. No Frozen Core, Canonical Architecture,
+Canonical Volumes, CE-V, or RL Registry status is changed.
+S3-C3 remains discontinued and is not reopened.
+
+5. ARTIFACT IDENTITIES
+
+Original D6 certificate archive:
+OI-RL-027-S8.12-D4-D6-EXACT-CERTIFICATES.json
+SHA256: eae456b8bfbdb4b6e5e26847dabe0b4bdcd6b3fd57aff880c30fe63192e5ff2d
+
+136 one-row-omission replacement certificates:
+OI-RL-027-D4-D6-136-ONE-ROW-OMISSION-REPLACEMENT-CERTIFICATES.json
+SHA256: 3aa6d6581d3b64027d90e2bc7925ecf8acc4e6c1c0ce479d1d7b23f9323996ef
+Bytes: 7309850
+
+Independent exact checker:
+OI-RL-027-D4-D6-136-ONE-ROW-OMISSION-CHECKER.py
+SHA256: 5e9f 
+
+Checker output:
+COVERAGE: PASS
+EXACT_STATIONARITY: PASS
+EXACT_DUAL_OBJECTIVE_ZERO: PASS
+RESULT: PASS
+
+6. GOVERNANCE
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+CANONICAL VOLUMES: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+RL REGISTRY: UNCHANGED.
+S3-C3: DISCONTINUED; NOT REOPENED.
+
+This is a scoped research result. It does not establish a minimum
+sufficient premise set and is not a canonical integration.
+
+END OF RECORD
