@@ -1,0 +1,320 @@
+OMEGA-ISOP
+RL-027 / S8.12
+STRICT NONATTAINMENT OF THE INTERIOR ENTROPY-PURITY ENVELOPE
+FOR FIXED MARGINAL RANK AT MOST d_A
+
+DOCUMENT_ID: OI-RL-027-S8.12-STRICT-NONATTAINMENT-RANK-AT-MOST-D
+DATE: 2026-12-12
+VERSION: 0.1
+STATUS: RESEARCH RESULTS ONLY
+EVIDENCE_CLASS: ANALYTICAL DERIVATION UNDER EXISTING S8.12 RESULTS
+REPOSITORY: naydenov54-netizen/OMEGA-ISOP
+BRANCH: main
+BASE_HEAD: 743bbb4f1bac4bc10495f0e64ec90975d11b0af2
+
+======================================================================
+1. EXACT TARGET
+======================================================================
+
+Let H_A and H_B be finite-dimensional Hilbert spaces, with
+dim(H_A)=d>=2.
+
+Let beta_B be a density operator on H_B, with
+r=rank(beta_B)<=d.
+
+Assume S(beta_B)>0 and fix
+0<kappa<2*S(beta_B).
+
+Define
+D_I(kappa;beta_B,0)
+= {rho_AB>=0 :
+   Tr(rho_AB)=1,
+   Tr_A(rho_AB)=beta_B,
+   I(A:B)_rho>=kappa}.
+
+Define
+Q_A(rho_AB)=Tr(rho_A^2).
+
+The target is to prove that the entropy-purity upper envelope
+F_d(kappa/2), already established as a necessary bound in S8.12,
+is strictly unattainable throughout the entire rank sector
+rank(beta_B)<=d, not only at rank(beta_B)=d.
+
+======================================================================
+2. PREMISES AND EXISTING RESULTS
+======================================================================
+
+The derivation uses only the following existing S8.12/S8.13 results:
+
+P1. For rank(beta_B)<=d, the domain D_I is nonempty exactly for
+    0<=kappa<=2*S(beta_B). In particular it is nonempty for the
+    strict interior range considered here.
+
+P2. For rank(beta_B)<=d, the block-sum entropy H_blk(beta_B;d)=0.
+
+P3. The S8.12 entropy estimate gives
+    S(rho_A)>=s_*=kappa/2
+    when 0<kappa<2*S(beta_B) and rank(beta_B)<=d.
+
+P4. The entropy-purity lemma gives
+    Q_A<=F_d(kappa/2),
+    with equality only for an A-marginal whose spectrum, up to
+    permutation, is
+    (x,(1-x)/(d-1),...,(1-x)/(d-1)),
+    where x is the unique solution of
+    h(x)+(1-x)*ln(d-1)=kappa/2.
+    Since 0<kappa/2<ln(d), all d components are positive,
+    so rank(rho_A)=d.
+
+P5. Equality in Araki-Lieb in the regime
+    S(rho_B)>S(rho_A), namely
+    S(rho_AB)=S(rho_B)-S(rho_A),
+    implies a factorization, up to an isometric embedding,
+    rho_AB=|psi><psi|_(A1 B) tensor tau_(A2),
+    where |psi> is pure and
+    rank(rho_A)=rank(psi_B)=dim(supp(A1)).
+    Consequently
+    rank(rho_B)=rank(rho_A)*rank(tau).
+
+The equality structure P5 is derived by purification and equality
+in subadditivity in the existing S8.12 Araki-Lieb equality record.
+
+======================================================================
+3. THEOREM
+======================================================================
+
+THEOREM.
+
+Under the assumptions in Section 1,
+
+max { Q_A(rho_AB) : rho_AB in D_I(kappa;beta_B,0) }
+<
+F_d(kappa/2).
+
+Thus the strict nonattainment statement previously recorded for
+rank(beta_B)=d extends to every
+1<=rank(beta_B)<=d, whenever the strict interior range is nonempty.
+
+======================================================================
+4. PROOF
+======================================================================
+
+Step 1. The feasible set is nonempty.
+
+Because rank(beta_B)<=d, beta_B has a purification on H_A tensor H_B.
+For that pure state rho_AB,
+rho_B=beta_B and I(A:B)=2*S(beta_B)>kappa.
+Hence rho_AB belongs to D_I.
+
+Step 2. The entropy-purity upper bound applies.
+
+Since rank(beta_B)<=d, H_blk(beta_B;d)=0.
+The existing S8.12 entropy estimate therefore gives
+S(rho_A)>=kappa/2.
+
+Applying the existing entropy-purity lemma yields
+Q_A<=F_d(kappa/2).
+
+Step 3. Assume equality in the upper bound.
+
+Suppose there exists rho_AB in D_I such that
+Q_A=F_d(kappa/2).
+
+By the equality characterization in the entropy-purity lemma,
+rank(rho_A)=d and
+S(rho_A)=kappa/2.
+
+But
+S(rho_B)=S(beta_B)>kappa/2=S(rho_A).
+
+By Araki-Lieb,
+I(A:B)<=2*min(S(rho_A),S(rho_B))=kappa.
+
+Since rho_AB belongs to D_I, I(A:B)>=kappa.
+Therefore
+I(A:B)=kappa
+and
+S(rho_AB)=S(rho_B)-S(rho_A).
+
+Step 4. Apply the equality structure.
+
+By P5, there is a factorization up to isometry such that
+rho_AB=|psi><psi|_(A1 B) tensor tau_(A2), and
+rank(beta_B)=rank(rho_A)*rank(tau)=d*rank(tau).
+
+In particular,
+rank(beta_B)>=d.
+
+Step 5. Split the two possible rank cases.
+
+Case (i): rank(beta_B)<d.
+
+The identity
+rank(beta_B)=d*rank(tau)
+is impossible, because its right-hand side is at least d.
+This is a contradiction.
+
+Case (ii): rank(beta_B)=d.
+
+The same identity forces rank(tau)=1, so tau is pure.
+The B-marginal beta_B then has the same nonzero spectrum as rho_A.
+Consequently
+S(beta_B)=S(rho_A)=kappa/2,
+contradicting
+kappa<2*S(beta_B).
+
+Both cases are impossible. Hence no state in D_I attains
+F_d(kappa/2).
+
+Step 6. The maximum exists and is strictly smaller.
+
+In finite dimensions, the set of density operators is compact.
+The constraints Tr_A(rho_AB)=beta_B and Tr(rho_AB)=1 are closed.
+The condition I(A:B)>=kappa is closed because von Neumann entropy
+is continuous in finite dimensions.
+Thus D_I is compact.
+
+The function Q_A(rho_AB)=Tr[(Tr_B rho_AB)^2] is continuous.
+Therefore Q_A attains a maximum on D_I.
+
+Since no feasible state attains F_d(kappa/2), the attained maximum
+must satisfy
+max_D_I Q_A < F_d(kappa/2).
+QED.
+
+======================================================================
+5. LOOP L1-L9
+======================================================================
+
+L1 EXACT TARGET:
+Strict nonattainment of F_d(kappa/2) for fixed beta_B with
+rank(beta_B)<=d and 0<kappa<2*S(beta_B).
+
+L2 PREMISES:
+Finite-dimensional density operators; fixed B-marginal;
+S8.12 entropy lower bound; S8.12 entropy-purity equality
+characterization; Araki-Lieb; equality structure from purification
+and equality in subadditivity; compactness and continuity.
+
+L3 CIRCULARITY:
+The target nonattainment is not assumed. Equality with the envelope
+is assumed temporarily and shown to force an impossible rank/entropy
+condition. The equality structure is independently derived in the
+existing S8.12 source.
+
+L4 INDEPENDENT PROOF:
+The rank(beta_B)<d case follows immediately from
+rank(beta_B)=d*rank(tau)>=d.
+The rank(beta_B)=d case reduces to rank(tau)=1 and equality of the
+nonzero spectra of beta_B and rho_A, contradicting the strict
+interior entropy inequality.
+
+L5 COUNTERMODEL:
+No countermodel exists within the stated assumptions, by the proof.
+The argument is a contradiction proof, not a numerical test.
+
+L6 PREMISE REMOVAL:
+If rank(beta_B)>d, the rank contradiction no longer follows:
+rank(beta_B) may be d times a nontrivial auxiliary rank.
+The present proof does not cover that sector.
+At kappa=0 the envelope F_d(0)=1 is attainable by a product state
+with pure A-marginal.
+At kappa=2*S(beta_B), the separate exact boundary classification
+applies; the strict-interior theorem does not include that endpoint.
+For eta>0, the B-marginal is not fixed exactly and this proof does
+not apply without further optimization.
+
+L7 DOMAIN AUDIT:
+Finite-dimensional bipartite systems; exact fixed B-marginal;
+d>=2; 1<=rank(beta_B)<=d; S(beta_B)>0;
+0<kappa<2*S(beta_B).
+
+L8 CLASSIFICATION:
+STRICT NONATTAINMENT:
+PROVED UNDER CONDITIONS.
+
+The exact value of max_D_I Q_A remains UNRESOLVED.
+The exact minimum of Q_A remains UNRESOLVED.
+No quantitative gap below F_d(kappa/2) is established.
+
+L9 NON-IMPLICATIONS:
+This result does not determine the exact purity maximum or minimum.
+It does not cover rank(beta_B)>d or eta>0.
+It does not establish a uniform positive gap.
+It does not alter the S8.12 boundary result at kappa=2*S(beta_B).
+It does not reopen S8.13.2 or the OMEGA realization bridge.
+It does not modify Frozen Core, Canonical Architecture, CE-V,
+Canonical Volumes, or RL Registry.
+
+======================================================================
+6. MATHEMATICAL SIGNIFICANCE
+======================================================================
+
+The previous strict-nonattainment theorem treated rank(beta_B)=d.
+The rank<d case had been left outside that theorem's stated domain.
+
+The existing equality structure makes the rank<d case simpler:
+attaining the entropy-purity envelope would force
+rank(beta_B)>=rank(rho_A)=d, contradicting rank(beta_B)<d.
+
+Combining both cases gives a single strict-nonattainment result
+for all rank(beta_B)<=d.
+
+This is a domain extension of an existing analytical theorem.
+It is not the exact solution of the interior purity optimization.
+
+======================================================================
+7. END-OF-STAGE REPORT
+======================================================================
+
+WORK_COMPLETED:
+Derived strict nonattainment of the S8.12 entropy-purity envelope
+for the previously uncovered rank(beta_B)<d sector and combined it
+with the existing rank(beta_B)=d theorem.
+
+RESULT:
+For rank(beta_B)<=d and 0<kappa<2*S(beta_B),
+max_D_I Q_A < F_d(kappa/2).
+
+EVIDENCE:
+S8.12 fixed-marginal feasibility and entropy-purity envelope;
+S8.12 Araki-Lieb equality classification;
+direct rank and entropy contradiction.
+
+FILES:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-QUANTITATIVE-CORRELATION-FEASIBILITY-2026-12-05-v0.1.txt
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-INTERIOR-PURITY-ENTROPY-ENVELOPE-2026-12-09-v0.1.txt
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-ARAKI-LIEB-EQUALITY-AND-EXACT-PURITY-BOUNDARY-2026-12-09-v0.1.txt
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-STRICT-NONATTAINMENT-ENTROPY-PURITY-ENVELOPE-FULL-RANK-MARGINAL-2026-12-09-v0.1.txt
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+
+COMMIT:
+PENDING.
+
+READBACK:
+PENDING.
+
+CONTENT VERIFICATION:
+PENDING.
+
+LIMITATIONS:
+No exact formula for max_D_I Q_A or min_D_I Q_A.
+No quantitative positive gap below F_d(kappa/2).
+No result for rank(beta_B)>d or eta>0.
+
+NEXT_STEP:
+Audit whether the rank(beta_B)>d sector admits a comparable
+strict-nonattainment criterion, without assuming that the auxiliary
+factor tau is pure or that the marginal spectrum must equal the
+A-spectrum.
+
+FROZEN CORE: PRESERVED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+CE-V: UNCHANGED.
+CANONICAL VOLUMES: UNCHANGED.
+RL REGISTRY: UNCHANGED.
+OMEGA REALIZATION BRIDGE: NOT REOPENED.
+
+END OF CHECKPOINT
