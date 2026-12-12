@@ -1,0 +1,301 @@
+OMEGA-ISOP
+RL-027 / D4-D6
+INDEPENDENT MATHEMATICAL AUDIT CHECKPOINT
+
+DOCUMENT_ID: OI-RL-027-D4-D6-INDEPENDENT-AUDIT-CHECKPOINT
+DATE: 2026-12-12
+VERSION: 0.1
+STATUS: RESEARCH RESULTS ONLY
+CLASSIFICATION: SOURCE-LEVEL AUDIT / FARKAS SIGN-CONVENTION DERIVATION
+BRANCH: main
+BASE_HEAD: 008c4e491f5f60f89f271e48bdf24172af6e06df
+
+======================================================================
+1. PURPOSE AND SCOPE
+======================================================================
+
+This checkpoint preserves the first source-level findings from the
+independent audit of the 136 one-row-omission certificate extension.
+
+No original source, certificate archive, checker, mathematical object,
+Frozen Core component, Canonical Volume, CE-V record, or RL Registry
+entry is modified by this checkpoint.
+
+No computational execution of the 19,192 replacement certificates is
+claimed in this record. The findings below are based on inspection of
+the exact GitHub source files at BASE_HEAD and on the supplied execution
+log.
+
+======================================================================
+2. REPOSITORY STATE AND PRIMARY SOURCES
+======================================================================
+
+Repository: naydenov54-netizen/OMEGA-ISOP
+Branch: main
+HEAD: 008c4e491f5f60f89f271e48bdf24172af6e06df
+Repository default branch: main
+Branch protection: disabled
+Working tree is not applicable to this remote inspection.
+
+Inspected primary files:
+
+1. RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-D4-D6-136-ONE-ROW-OMISSION-CHECKER.py
+   Git blob SHA: d55f6d2b536ec4c315b80972e1c4441c6bc7d0d6
+   Size: 9,157 bytes
+
+2. RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-S8.12-D4-D6-CERTIFICATE-CHECKER-v1.2.py
+   Git blob SHA: efae5f1b3a98cc4f7537ae33b03668f4e96ab25f
+   Size: 14,757 bytes
+
+3. RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-D4-D6-GREEDY-REDUCTION-VERIFIER.py
+   Git blob SHA: e43af6da164c2351ef743633ec294ead91831b5a
+   Size: 5,944 bytes
+
+4. RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-D4-D6-136-ONE-ROW-OMISSION-AUDIT-2026-12-12-v0.1.txt
+   Git blob SHA: e2516397cb700ede12b2a7cd809d6f80f075a5b5
+
+5. RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-D4-D6-SOURCE-SCOPE-AUDIT-2026-12-10-v0.1.txt
+   Git blob SHA: eb8aac6b4ce7a74d9f001604a8b5beb2cecc71d1
+
+6. RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-D4-D6-136-ONE-ROW-OMISSION-REPLACEMENT-CERTIFICATES-CHUNK-MANIFEST.txt
+   Git blob SHA: de78f41b9a7cbe9cd7b40ef074dd182f64f19da7
+
+7. RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-D4-D6-GREEDY-REDUCTION-MANIFEST.txt
+   Git blob SHA: 1b1b77b09862d01e9ec85f37d5a66de8c9a33704
+
+The five replacement-certificate chunk paths and their Git blob SHAs
+are listed in the replacement manifest. The reconstructed archive
+identity recorded there is 7,309,850 bytes and SHA256
+3aa6d6581d3b64027d90e2bc7925ecf8acc4e6c1c0ce479d1d7b23f9323996ef.
+The archive bytes were not downloaded or reconstructed in this audit
+step.
+
+======================================================================
+3. FARKAS / WEAK-DUALITY SIGN CONVENTION
+======================================================================
+
+The inspected checker describes the primal problem as:
+
+minimize c^T z
+subject to A z <= b,
+           E z = d,
+           l <= z <= u.
+
+The certificate identity used by the checker is:
+
+c = A^T y + E^T v + g_l + g_u
+
+with sign restrictions:
+
+y <= 0,
+v unrestricted,
+g_l >= 0,
+g_u <= 0.
+
+For any primal-feasible z, these signs imply:
+
+y^T A z >= y^T b,
+v^T E z = v^T d,
+g_l^T z >= g_l^T l,
+g_u^T z >= g_u^T u.
+
+Adding the four relations and using stationarity gives:
+
+c^T z >= b^T y + d^T v + l^T g_l + u^T g_u.
+
+Therefore, if the exact dual objective is zero:
+
+b^T y + d^T v + l^T g_l + u^T g_u = 0,
+
+then every primal-feasible point satisfies:
+
+c^T z >= 0.
+
+This is the relevant weak-duality certificate for proving the
+non-negativity of the target linear expression over the stated
+feasible region.
+
+IMPORTANT LOGICAL DISTINCTION:
+
+A zero dual objective with the stated stationarity and sign conditions
+does NOT, by itself, prove that the primal feasible set is empty.
+It proves the lower bound c^T z >= 0 for every feasible z.
+
+If a separate feasible point with c^T z = 0 is established, the
+minimum is exactly zero. Feasibility and attainment must not be
+silently inferred from the dual certificate alone.
+
+The sign derivation is algebraically valid for the primal convention
+documented in the checker. The independent audit must still verify
+that the mathematical target implication is correctly represented by
+this objective and that the constructed rows and bounds are the
+intended feasible region.
+
+======================================================================
+4. SOURCE-LEVEL FINDINGS ABOUT THE 136-OMISSION CHECKER
+======================================================================
+
+4.1 LP construction
+
+The inspected build_lp function constructs a 26-variable LP:
+
+z = (D1..D4, x1..x4, y1..y4, L1..L14).
+
+It constructs:
+- six sortedness inequalities;
+- candidate epigraph inequalities f - L_J <= 0;
+- premise inequalities, omitting the row whose identifier equals
+  omit_row;
+- two trace equalities;
+- support-cell-dependent bounds;
+- an objective assembled from the target Fourier-Motzkin row and
+  the selected candidate vectors.
+
+At source level, the omission branch is explicit:
+if rr['row'] == omit_row: continue
+
+The other rows in premise_rows are retained. The seven target rows
+remain the target list [1,2,3,4,5,8,10].
+
+This is a source-code observation, not yet an independent
+reconstruction of the mathematical LP.
+
+4.2 Expected-set provenance
+
+The expected replacement keys are generated from the original source
+archive records. For each original record, the checker extracts
+premise-row positions from dual inequality indices >= 88, maps those
+positions through all_premise_rows, and creates replacement keys for
+each such omitted row.
+
+Consequently, SEEN == EXPECTED establishes exact coverage relative
+to the source-archive-generated expected set. It does not by itself
+establish that the source archive enumerates every mathematically
+required target/support-cell/candidate configuration.
+
+4.3 Source archive dependency
+
+The 136-omission checker reads the original source archive and uses
+its certificate dual supports to determine which replacement cases
+are expected. The one-omission checker does not, in that code path,
+independently prove completeness of the original archive.
+
+The separate v1.2 source certificate checker reconstructs the
+baseline Fourier-Motzkin/facet/support-cell data and checks the
+baseline archive, but it has not been executed as part of this
+checkpoint. Its results must not be reported as newly rerun here.
+
+4.4 Assertion behavior
+
+The 136-omission checker uses Python assert statements for validation.
+Running it with Python optimization enabled (-O or -OO) disables
+those assertions. A controlled Colab execution must therefore use
+ordinary Python execution without -O/-OO, or the checker must be
+hardened so validation does not depend on assert.
+
+======================================================================
+5. PROVENANCE AND METADATA ITEMS REQUIRING RECONCILIATION
+======================================================================
+
+5.1 Checker SHA256 discrepancy
+
+The supplied execution log reports checker SHA256:
+889fd8a3d4277422f4ae3da53c853df050fa4765afb796c8241141c4b513572e
+
+The repository greedy-reduction manifest reports the checker file
+OI-RL-027-D4-D6-136-ONE-ROW-OMISSION-CHECKER.py as:
+1f0a51cb0a9b613f9bbfa674fe37cf75fcec10ad0384e598be2418d52824440f
+with size 9,157 bytes.
+
+These two SHA256 values differ. The current GitHub file has size
+9,157 bytes and Git blob SHA
+d55f6d2b536ec4c315b80972e1c4441c6bc7d0d6.
+A Git blob SHA is not a file SHA256 and must not be compared as if it
+were one.
+
+The exact SHA256 of the current raw GitHub file has not been computed
+in this source-inspection step. Therefore the supplied execution log,
+the manifest, and the current raw file identity remain to be
+reconciled by downloading the current raw file and computing SHA256.
+
+5.2 Dual-support metadata discrepancy
+
+The supplied audit log reports:
+ACTUAL_MAX_DUAL_SUPPORT: 24
+METADATA_MAX_DUAL_SUPPORT: 22
+SUPPORT_METADATA_MATCH: False
+
+This is a metadata inconsistency. It does not alone invalidate the
+individual dual certificates, but the archive metadata must be
+corrected or explicitly classified as stale after byte-level and
+record-level reconciliation. No archive is modified by this checkpoint.
+
+======================================================================
+6. CURRENT CLASSIFICATION
+======================================================================
+
+FARKAS SIGN DERIVATION:
+ESTABLISHED as an algebraic weak-duality implication under the exact
+primal/dual convention written in Section 3.
+
+SOURCE-CODE OMISSION MECHANISM:
+INSPECTED; the code explicitly skips the selected omitted premise row
+and retains the other premise rows.
+
+136-OMISSION CERTIFICATE ARCHIVE:
+COMPUTATIONALLY TESTED according to the supplied execution log.
+Not independently rerun in this checkpoint.
+
+MATHEMATICAL VALIDITY OF ALL 19,192 CERTIFICATES:
+INCOMPLETE pending independent reconstruction of LP coefficients,
+signs, row indexing, and exact certificate identities.
+
+EXPECTED-SET COMPLETENESS:
+INCOMPLETE pending independent reconstruction of the complete
+mathematical case space, independent of source archive dual supports.
+
+SOURCE ARCHIVE VALIDITY:
+INCOMPLETE pending execution and audit of the v1.2 checker plus
+independent validation of its mathematical construction and scope.
+
+D4-D6 OVERALL VERIFICATION:
+INCOMPLETE. No status promotion is made.
+
+======================================================================
+7. NEXT AUDIT STAGES
+======================================================================
+
+Stage A: Reconcile raw-file SHA256 values and replacement metadata.
+Stage B: Reconstruct one complete LP instance independently from the
+         mathematical row definitions, without calling build_lp.
+Stage C: Verify one replacement dual certificate from raw data using
+         exact rational arithmetic and an independently written
+         stationarity/objective calculation.
+Stage D: Check row numbering, support-cell ordering, candidate choice
+         indexing, and omission identity.
+Stage E: Reconstruct the expected case universe independently of the
+         source archive's used-dual-support sets.
+Stage F: Audit source archive generation and all 8,800 baseline
+         certificates.
+Stage G: Expand to chunked, resumable Colab verification only where
+         computation is required; checkpoint completed batches and
+         preserve input/output hashes and logs.
+
+No claim of completion is made for Stages A-G in this checkpoint.
+
+======================================================================
+8. GOVERNANCE
+======================================================================
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+CANONICAL VOLUMES: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+RL REGISTRY: UNCHANGED.
+S3-C3: DISCONTINUED; NOT REOPENED.
+
+This document is RESEARCH RESULTS ONLY.
+It is an audit checkpoint, not an architectural integration and not a
+claim that D4-D6 has been mathematically closed.
+
+END OF CHECKPOINT
