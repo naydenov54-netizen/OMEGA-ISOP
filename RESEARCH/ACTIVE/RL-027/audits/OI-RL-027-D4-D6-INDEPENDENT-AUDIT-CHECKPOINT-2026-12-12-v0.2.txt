@@ -1,0 +1,184 @@
+OMEGA-ISOP
+RL-027 / D4-D6
+INDEPENDENT AUDIT CHECKPOINT ADDENDUM
+
+DOCUMENT_ID: OI-RL-027-D4-D6-INDEPENDENT-AUDIT-CHECKPOINT
+DATE: 2026-12-12
+VERSION: 0.2
+STATUS: RESEARCH RESULTS ONLY
+CLASSIFICATION: SOURCE-LEVEL RECONCILIATION / STRONGER EXISTING RESULT
+BRANCH: main
+BASE_HEAD: 5cb9872de76b986e2510e5de60636062df65202f
+
+======================================================================
+1. PURPOSE
+======================================================================
+
+This addendum records findings from continued inspection of the RL-027
+D4-D6 repository. It does not claim a fresh execution of any Python
+checker, Colab notebook, or certificate archive.
+
+======================================================================
+2. CHECKER HASH ATTRIBUTION
+======================================================================
+
+Two different checker files are present and must not be conflated.
+
+A. 136 one-row-omission checker:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-D4-D6-136-ONE-ROW-OMISSION-CHECKER.py
+Size: 9,157 bytes
+Repository Git blob: d55f6d2b536ec4c315b80972e1c4441c6bc7d0d6
+SHA256 recorded in the matching manifests and audit:
+1f0a51cb0a9b613f9bbfa674fe37cf75fcec10ad0384e598be2418d52824440f
+
+B. Original baseline archive checker v1.2:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-S8.12-D4-D6-CERTIFICATE-CHECKER-v1.2.py
+Size: 14,757 bytes
+Repository Git blob: efae5f1b3a98cc4f7537ae33b03668f4e96ab25f
+SHA256 recorded in the 2026-12-10 artifact reconciliation:
+889fd8a3d4277422f4ae3da53c853df050fa4765afb796c8241141c4b513572e
+
+These hashes identify different files. The earlier checkpoint's
+statement that 889fd... conflicts with the 136 checker manifest is
+therefore not established. The supplied execution-log context must
+be matched to its actual checker filename before alleging a provenance
+mismatch. The 136 checker manifest and its audit agree on 1f0a....
+
+======================================================================
+3. 136 CHECKER HARDENING AND SCOPE
+======================================================================
+
+The 136 checker contains Python assert statements for critical
+validation, including case coverage, dual signs, stationarity, and
+zero dual objective. Python -O and -OO remove these checks. A PASS
+printed after such execution would not be a valid certificate audit.
+
+The 136 checker also derives its expected replacement-case set from
+the original archive's stored dual supports. Its local variable
+'facet' is first assigned a hard-coded list, then overwritten by row
+identifiers read from the source archive. Consequently, that
+hard-coded list is not an active validation of the source row set.
+
+The separate v1.2 checker reconstructs and validates the original
+8,800-case archive, but it has not been rerun in this audit session.
+The 136 checker result remains dependent on validating that source
+archive and its exact row indexing.
+
+======================================================================
+4. STRONGER GREEDY-REDUCTION PACKAGE DISCOVERED
+======================================================================
+
+Existing repository files:
+
+1. RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-D4-D6-GREEDY-REDUCTION-VERIFIER.py
+   Git blob: e43af6da164c2351ef743633ec294ead91831b5a
+   Size: 5,944 bytes
+
+2. RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-D4-D6-GREEDY-REDUCTION-FINAL-CERTIFICATES.json
+   Git blob: 58ab6b02d3f0deca088c39110f5fa6f42e673401
+   Size: 2,585,736 bytes
+
+3. RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-D4-D6-GREEDY-REDUCTION-RESULT.txt
+   Git blob: 802636a668e0d0c051b9120c044980c965ba5703
+
+The result record and archive metadata claim:
+- baseline premise set: 136 rows;
+- final sufficient premise set: {654};
+- 135 rows removed by exact replacement certificates;
+- 8,800 final exact rational certificates;
+- maximum denominator: 4;
+- maximum dual support: 14;
+- an exact no-premise primal witness for target row 1, support cell 21,
+  candidate choices (0,3), with objective -1/15;
+- therefore minimum cardinality 1 for the fixed 136-row premise
+  universe, with no uniqueness claim for the singleton.
+
+The final verifier's source was inspected. It reconstructs the
+support-cell and target/candidate case universe, builds each LP with
+only the row-654 premise inequality, and explicitly checks dual signs,
+exact stationarity, exact dual objective zero, and complete 8,800-case
+coverage. It also checks the stated no-premise witness against the
+domain/envelope constraints and objective -1/15.
+
+This package, if its mathematical reconstruction is validated, is
+strictly stronger than the 136 one-row-omission result. It establishes
+simultaneous sufficiency of {654}; the 136 audit's statement that
+joint reduction remains unresolved is then only a limitation of that
+one-row-omission audit, not the current repository-wide state.
+
+======================================================================
+5. INDEPENDENCE LIMITATIONS OF THE GREEDY VERIFIER
+======================================================================
+
+The greedy verifier obtains its Fourier-Motzkin rows and candidate
+vectors by executing the deterministic prefix of the 136 checker.
+Its exact dual-validation routine is separately implemented, and it
+does not call the LP solver or the greedy runner. However, the
+mathematical reconstruction is not fully independent of the 136
+checker.
+
+The verifier does not itself validate the complete baseline 136-row
+list against the original archive, nor does it explicitly check that
+row 654 belongs to that baseline list. The archive metadata records
+that membership, but metadata alone is not an independent proof.
+The verifier also relies on intermediate assert checks in the
+executed prefix; those are disabled in -O/-OO, although the verifier's
+own dual and witness checks use explicit failure conditions.
+
+Therefore the package is a strong exact-certificate result at source
+level, but this session does not yet promote it to independently
+verified mathematical closure.
+
+======================================================================
+6. CURRENT CLASSIFICATION
+======================================================================
+
+FARKAS / WEAK-DUALITY ALGEBRA:
+ESTABLISHED under the documented primal/dual sign convention.
+
+136 ONE-ROW-OMISSION CHECKER:
+SOURCE-LEVEL VALIDATION LOGIC INSPECTED; NOT SAFE AS A VALIDATOR
+UNDER -O/-OO BECAUSE IT USES ASSERT.
+
+GREEDY SINGLETON RESULT {654}:
+REPOSITORY-RECORDED; FINAL VERIFIER SOURCE INSPECTED;
+INDEPENDENT RERUN AND FULL SOURCE-RECONSTRUCTION AUDIT PENDING.
+
+MINIMUM CARDINALITY 1:
+CONDITIONAL on validation that row 654 is an admissible member of
+the fixed 136-row premise universe and that the reconstructed LP
+exactly represents the stated D4-D6 implication.
+
+D4-D6 OVERALL:
+NOT YET PROMOTED. No external-domain or uniqueness claim.
+
+======================================================================
+7. NEXT AUDIT TASKS
+======================================================================
+
+1. Independently reconstruct the FM rows and candidate vectors, then
+   compare them with both the 136 checker and baseline v1.2 checker.
+2. Verify row 654's exact coefficient vector and membership in the
+   independently reconstructed 136-row premise set.
+3. Independently validate the 8,800 final singleton certificates
+   and the no-premise witness using exact rational arithmetic.
+4. Reconcile the 136 one-row-omission audit with the stronger
+   singleton result; do not repeat the 19,192-case run unless a
+   specific unresolved dependency requires it.
+5. Harden the 136 checker separately; do not modify frozen sources
+   or treat hardening as mathematical proof.
+
+No Colab execution or full archive rerun is claimed in this addendum.
+
+======================================================================
+8. GOVERNANCE
+======================================================================
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+CANONICAL VOLUMES: UNCHANGED.
+CE-V: UNCHANGED; NO PROMOTION.
+RL REGISTRY: UNCHANGED.
+S3-C3: DISCONTINUED; NOT REOPENED.
+
+END OF ADDENDUM
