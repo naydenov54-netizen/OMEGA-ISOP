@@ -1,289 +1,304 @@
 OMEGA-ISOP
 RL-027 / S8.12
-STRICT NONATTAINMENT OF THE INTERIOR ENTROPY-PURITY ENVELOPE
-FOR FIXED MARGINAL RANK AT MOST d_A
+СТРОГО НЕДОСТИГАНЕ НА ВЪТРЕШНАТА ЕНТРОПИЙНО-ПЮРИТИЙНА ОБВИВКА
+ПРИ РАНГ НА ФИКСИРАНИЯ МАРГИНАЛ НЕ ПО-ГОЛЯМ ОТ d_A
 
 DOCUMENT_ID: OI-RL-027-S8.12-STRICT-NONATTAINMENT-RANK-AT-MOST-D
-DATE: 2026-12-12
-VERSION: 0.1
-STATUS: RESEARCH RESULTS ONLY
-EVIDENCE_CLASS: ANALYTICAL DERIVATION UNDER EXISTING S8.12 RESULTS
-REPOSITORY: naydenov54-netizen/OMEGA-ISOP
-BRANCH: main
-BASE_HEAD: 743bbb4f1bac4bc10495f0e64ec90975d11b0af2
+ДАТА: 2026-12-12
+ВЕРСИЯ: 0.1
+СТАТУС: RESEARCH RESULTS ONLY
+КЛАС НА ДОКАЗАТЕЛСТВОТО: АНАЛИТИЧНО ИЗВЕЖДАНЕ ЧРЕЗ СЪЩЕСТВУВАЩИ РЕЗУЛТАТИ ОТ S8.12
+РЕПОЗИТОРИЙ: naydenov54-netizen/OMEGA-ISOP
+КЛОН: main
+БАЗОВ HEAD: 743bbb4f1bac4bc10495f0e64ec90975d11b0af2
 
 ======================================================================
-1. EXACT TARGET
+1. ТОЧНА ЦЕЛ
 ======================================================================
 
-Let H_A and H_B be finite-dimensional Hilbert spaces, with
+Нека H_A и H_B са крайномерни Hilbert пространства, като
 dim(H_A)=d>=2.
 
-Let beta_B be a density operator on H_B, with
+Нека beta_B е density operator върху H_B с
 r=rank(beta_B)<=d.
 
-Assume S(beta_B)>0 and fix
+Приемаме S(beta_B)>0 и фиксираме
 0<kappa<2*S(beta_B).
 
-Define
+Дефинираме
 D_I(kappa;beta_B,0)
 = {rho_AB>=0 :
    Tr(rho_AB)=1,
    Tr_A(rho_AB)=beta_B,
    I(A:B)_rho>=kappa}.
 
-Define
+Дефинираме
 Q_A(rho_AB)=Tr(rho_A^2).
 
-The target is to prove that the entropy-purity upper envelope
-F_d(kappa/2), already established as a necessary bound in S8.12,
-is strictly unattainable throughout the entire rank sector
-rank(beta_B)<=d, not only at rank(beta_B)=d.
+Целта е да се докаже, че ентропийно-пюритийната горна обвивка
+F_d(kappa/2), вече установена като необходима граница в S8.12,
+е строго недостижима за целия сектор
+rank(beta_B)<=d, а не само при rank(beta_B)=d.
 
 ======================================================================
-2. PREMISES AND EXISTING RESULTS
+2. ПРЕДПОСТАВКИ И СЪЩЕСТВУВАЩИ РЕЗУЛТАТИ
 ======================================================================
 
-The derivation uses only the following existing S8.12/S8.13 results:
+Извеждането използва само следните съществуващи резултати
+от S8.12/S8.13:
 
-P1. For rank(beta_B)<=d, the domain D_I is nonempty exactly for
-    0<=kappa<=2*S(beta_B). In particular it is nonempty for the
-    strict interior range considered here.
+P1. При rank(beta_B)<=d домейнът D_I е непразен точно когато
+    0<=kappa<=2*S(beta_B). Следователно той е непразен и
+    във вътрешния интервал, разглеждан тук.
 
-P2. For rank(beta_B)<=d, the block-sum entropy H_blk(beta_B;d)=0.
+P2. При rank(beta_B)<=d блоковата ентропия
+    H_blk(beta_B;d)=0.
 
-P3. The S8.12 entropy estimate gives
+P3. Съществуващата ентропийна оценка от S8.12 дава
     S(rho_A)>=s_*=kappa/2
-    when 0<kappa<2*S(beta_B) and rank(beta_B)<=d.
+    при 0<kappa<2*S(beta_B) и rank(beta_B)<=d.
 
-P4. The entropy-purity lemma gives
+P4. Ентропийно-пюритийната лема дава
     Q_A<=F_d(kappa/2),
-    with equality only for an A-marginal whose spectrum, up to
-    permutation, is
+    като равенство е възможно само ако спектърът на rho_A,
+    с точност до пермутация, е
     (x,(1-x)/(d-1),...,(1-x)/(d-1)),
-    where x is the unique solution of
+    където x е единственото решение на
     h(x)+(1-x)*ln(d-1)=kappa/2.
-    Since 0<kappa/2<ln(d), all d components are positive,
-    so rank(rho_A)=d.
+    Понеже 0<kappa/2<ln(d), всичките d компонента са
+    положителни и rank(rho_A)=d.
 
-P5. Equality in Araki-Lieb in the regime
-    S(rho_B)>S(rho_A), namely
+P5. Равенството в неравенството на Araki-Lieb в случая
+    S(rho_B)>S(rho_A), тоест
     S(rho_AB)=S(rho_B)-S(rho_A),
-    implies a factorization, up to an isometric embedding,
+    налага факторизация, с точност до изометрично вложение,
     rho_AB=|psi><psi|_(A1 B) tensor tau_(A2),
-    where |psi> is pure and
+    където |psi> е чисто състояние и
     rank(rho_A)=rank(psi_B)=dim(supp(A1)).
-    Consequently
+    Следователно
     rank(rho_B)=rank(rho_A)*rank(tau).
 
-The equality structure P5 is the S(B)>S(A) branch. Its derivation
-by purification and equality in subadditivity is recorded explicitly
-in the existing S8.12 strict-nonattainment checkpoint for
-rank(beta_B)=d. The separate maximal-correlation boundary record
-for I(A:B)=2*S(beta_B) treats the opposite entropy ordering and is
-not the source of P5.
+Структурата P5 е именно клонът S(B)>S(A). Извеждането ѝ
+чрез пурификация и равенство в субадитивността е записано
+изрично в съществуващия S8.12 checkpoint за строго недостигане
+при rank(beta_B)=d. Отделният checkpoint за границата
+I(A:B)=2*S(beta_B) разглежда противоположното подреждане
+на ентропиите и не е източникът на P5.
 
 ======================================================================
-3. THEOREM
+3. ТЕОРЕМА
 ======================================================================
 
-THEOREM.
+ТЕОРЕМА.
 
-Under the assumptions in Section 1,
+При предпоставките от раздел 1:
 
 max { Q_A(rho_AB) : rho_AB in D_I(kappa;beta_B,0) }
 <
 F_d(kappa/2).
 
-Thus the strict nonattainment statement previously recorded for
-rank(beta_B)=d extends to every
-1<=rank(beta_B)<=d, whenever the strict interior range is nonempty.
+Следователно предишното твърдение за строго недостигане,
+записано за rank(beta_B)=d, се разширява към всеки случай
+1<=rank(beta_B)<=d, когато вътрешният интервал е непразен.
 
 ======================================================================
-4. PROOF
+4. ДОКАЗАТЕЛСТВО
 ======================================================================
 
-Step 1. The feasible set is nonempty.
+Стъпка 1. Допустимото множество е непразно.
 
-Because rank(beta_B)<=d, beta_B has a purification on H_A tensor H_B.
-For that pure state rho_AB,
-rho_B=beta_B and I(A:B)=2*S(beta_B)>kappa.
-Hence rho_AB belongs to D_I.
+Понеже rank(beta_B)<=d, beta_B има пурификация върху
+H_A tensor H_B.
+За това чисто състояние
+rho_B=beta_B и I(A:B)=2*S(beta_B)>kappa.
+Следователно rho_AB принадлежи на D_I.
 
-Step 2. The entropy-purity upper bound applies.
+Стъпка 2. Прилага се ентропийно-пюритийната горна граница.
 
-Since rank(beta_B)<=d, H_blk(beta_B;d)=0.
-The existing S8.12 entropy estimate therefore gives
+Понеже rank(beta_B)<=d, H_blk(beta_B;d)=0.
+Съществуващата ентропийна оценка от S8.12 следователно дава
 S(rho_A)>=kappa/2.
 
-Applying the existing entropy-purity lemma yields
+Прилагаме съществуващата ентропийно-пюритийна лема и получаваме
 Q_A<=F_d(kappa/2).
 
-Step 3. Assume equality in the upper bound.
+Стъпка 3. Допускаме равенство в горната граница.
 
-Suppose there exists rho_AB in D_I such that
+Да предположим, че съществува rho_AB в D_I, за което
 Q_A=F_d(kappa/2).
 
-By the equality characterization in the entropy-purity lemma,
-rank(rho_A)=d and
+От характеристиката на равенството в ентропийно-пюритийната лема
+следва, че rank(rho_A)=d и
 S(rho_A)=kappa/2.
 
-But
+Но
 S(rho_B)=S(beta_B)>kappa/2=S(rho_A).
 
-By Araki-Lieb,
+От неравенството на Araki-Lieb:
 I(A:B)<=2*min(S(rho_A),S(rho_B))=kappa.
 
-Since rho_AB belongs to D_I, I(A:B)>=kappa.
-Therefore
+Понеже rho_AB принадлежи на D_I, имаме I(A:B)>=kappa.
+Следователно
 I(A:B)=kappa
-and
+и
 S(rho_AB)=S(rho_B)-S(rho_A).
 
-Step 4. Apply the equality structure.
+Стъпка 4. Прилагаме структурата на равенството.
 
-By P5, there is a factorization up to isometry such that
-rho_AB=|psi><psi|_(A1 B) tensor tau_(A2), and
+От P5 съществува факторизация с точност до изометрично
+вложение, така че
+rho_AB=|psi><psi|_(A1 B) tensor tau_(A2), и
 rank(beta_B)=rank(rho_A)*rank(tau)=d*rank(tau).
 
-In particular,
+В частност:
 rank(beta_B)>=d.
 
-Step 5. Split the two possible rank cases.
+Стъпка 5. Разглеждаме двата възможни случая за ранга.
 
-Case (i): rank(beta_B)<d.
+Случай (i): rank(beta_B)<d.
 
-The identity
+Равенството
 rank(beta_B)=d*rank(tau)
-is impossible, because its right-hand side is at least d.
-This is a contradiction.
+е невъзможно, защото дясната страна е поне d.
+Получаваме противоречие.
 
-Case (ii): rank(beta_B)=d.
+Случай (ii): rank(beta_B)=d.
 
-The same identity forces rank(tau)=1, so tau is pure.
-The B-marginal beta_B then has the same nonzero spectrum as rho_A.
-Consequently
+Същото равенство налага rank(tau)=1, следователно tau е чисто.
+Тогава beta_B има същия ненулев спектър като rho_A.
+Следователно
 S(beta_B)=S(rho_A)=kappa/2,
-contradicting
+което противоречи на
 kappa<2*S(beta_B).
 
-Both cases are impossible. Hence no state in D_I attains
-F_d(kappa/2).
+И двата случая са невъзможни. Следователно никое състояние
+в D_I не достига F_d(kappa/2).
 
-Step 6. The maximum exists and is strictly smaller.
+Стъпка 6. Максимумът съществува и е строго по-малък.
 
-In finite dimensions, the set of density operators is compact.
-The constraints Tr_A(rho_AB)=beta_B and Tr(rho_AB)=1 are closed.
-The condition I(A:B)>=kappa is closed because von Neumann entropy
-is continuous in finite dimensions.
-Thus D_I is compact.
+В крайни размерности множеството от density operators е компактно.
+Ограниченията Tr_A(rho_AB)=beta_B и Tr(rho_AB)=1 са затворени.
+Условието I(A:B)>=kappa също е затворено, защото ентропията
+на фон Нойман е непрекъсната в крайни размерности.
+Следователно D_I е компактно.
 
-The function Q_A(rho_AB)=Tr[(Tr_B rho_AB)^2] is continuous.
-Therefore Q_A attains a maximum on D_I.
+Функцията Q_A(rho_AB)=Tr[(Tr_B rho_AB)^2] е непрекъсната.
+Затова Q_A достига максимум върху D_I.
 
-Since no feasible state attains F_d(kappa/2), the attained maximum
-must satisfy
+Понеже никое допустимо състояние не достига F_d(kappa/2),
+достигнатият максимум удовлетворява
 max_D_I Q_A < F_d(kappa/2).
 QED.
 
 ======================================================================
-5. LOOP L1-L9
+5. ОДИТ L1-L9
 ======================================================================
 
 L1 EXACT TARGET:
-Strict nonattainment of F_d(kappa/2) for fixed beta_B with
-rank(beta_B)<=d and 0<kappa<2*S(beta_B).
+Строго недостигане на F_d(kappa/2) при фиксиран beta_B с
+rank(beta_B)<=d и 0<kappa<2*S(beta_B).
 
 L2 PREMISES:
-Finite-dimensional density operators; fixed B-marginal;
-S8.12 entropy lower bound; S8.12 entropy-purity equality
-characterization; Araki-Lieb; equality structure from purification
-and equality in subadditivity; compactness and continuity.
+Крайномерни density operators; фиксиран B-маргинал;
+ентропийната долна граница от S8.12; характеристиката на
+равенството в ентропийно-пюритийната лема от S8.12;
+неравенството на Araki-Lieb; структурата на равенството,
+изведена чрез пурификация и равенство в субадитивността;
+компактност и непрекъснатост.
 
 L3 CIRCULARITY:
-The target nonattainment is not assumed. Equality with the envelope
-is assumed temporarily and shown to force an impossible rank/entropy
-condition. The equality structure is independently derived in the
-existing S8.12 source.
+Търсеното недостигане не се приема като предпоставка.
+Временно се допуска равенство с обвивката и се показва,
+че то налага невъзможно условие за ранг/ентропия.
+Структурата на равенството е изведена независимо в
+съществуващия S8.12 източник.
 
 L4 INDEPENDENT PROOF:
-The rank(beta_B)<d case follows immediately from
+При rank(beta_B)<d следва непосредствено противоречие от
 rank(beta_B)=d*rank(tau)>=d.
-The rank(beta_B)=d case reduces to rank(tau)=1 and equality of the
-nonzero spectra of beta_B and rho_A, contradicting the strict
-interior entropy inequality.
+При rank(beta_B)=d равенството налага rank(tau)=1 и
+съвпадение на ненулевите спектри на beta_B и rho_A,
+което противоречи на строгото неравенство за вътрешния праг.
 
 L5 COUNTERMODEL:
-No countermodel exists within the stated assumptions, by the proof.
-The argument is a contradiction proof, not a numerical test.
+В заявения домейн не може да има контрамодел, предвид
+доказателството. Аргументът е доказателство чрез противоречие,
+а не числена проверка.
 
 L6 PREMISE REMOVAL:
-If rank(beta_B)>d, the rank contradiction no longer follows:
-rank(beta_B) may be d times a nontrivial auxiliary rank.
-The present proof does not cover that sector.
-At kappa=0 the envelope F_d(0)=1 is attainable by a product state
-with pure A-marginal.
-At kappa=2*S(beta_B), the separate exact boundary classification
-applies; the strict-interior theorem does not include that endpoint.
-For eta>0, the B-marginal is not fixed exactly and this proof does
-not apply without further optimization.
+Ако rank(beta_B)>d, противоречието по ранг вече не следва:
+rank(beta_B) може да е d, умножено по нетривиален ранг
+на спомагателния фактор tau. Настоящото доказателство
+не покрива този сектор.
+При kappa=0 обвивката F_d(0)=1 е достижима чрез продуктово
+състояние с чист A-маргинал.
+При kappa=2*S(beta_B) се прилага отделната точна
+класификация на граничния сектор; настоящата теорема
+за вътрешния интервал не включва тази крайна точка.
+При eta>0 B-маргиналът не е точно фиксиран и доказателството
+не се прилага без допълнителна оптимизация.
 
 L7 DOMAIN AUDIT:
-Finite-dimensional bipartite systems; exact fixed B-marginal;
+Крайномерни бипартитни системи; точно фиксиран B-маргинал;
 d>=2; 1<=rank(beta_B)<=d; S(beta_B)>0;
 0<kappa<2*S(beta_B).
 
 L8 CLASSIFICATION:
-STRICT NONATTAINMENT:
+СТРОГО НЕДОСТИГАНЕ:
 PROVED UNDER CONDITIONS.
 
-The exact value of max_D_I Q_A remains UNRESOLVED.
-The exact minimum of Q_A remains UNRESOLVED.
-No quantitative gap below F_d(kappa/2) is established.
+Точната стойност на max_D_I Q_A остава UNRESOLVED.
+Точният минимум на Q_A остава UNRESOLVED.
+Не е установена количествена положителна разлика
+под F_d(kappa/2).
 
 L9 NON-IMPLICATIONS:
-This result does not determine the exact purity maximum or minimum.
-It does not cover rank(beta_B)>d or eta>0.
-It does not establish a uniform positive gap.
-It does not alter the S8.12 boundary result at kappa=2*S(beta_B).
-It does not reopen S8.13.2 or the OMEGA realization bridge.
-It does not modify Frozen Core, Canonical Architecture, CE-V,
-Canonical Volumes, or RL Registry.
+Резултатът не определя точния максимум или минимум на purity.
+Не покрива rank(beta_B)>d или eta>0.
+Не установява равномерна положителна разлика.
+Не променя резултата за граничния случай
+kappa=2*S(beta_B).
+Не отваря повторно S8.13.2 или OMEGA realization bridge.
+Не променя Frozen Core, Canonical Architecture, CE-V,
+Canonical Volumes или RL Registry.
 
 ======================================================================
-6. MATHEMATICAL SIGNIFICANCE
+6. МАТЕМАТИЧЕСКО ЗНАЧЕНИЕ
 ======================================================================
 
-The previous strict-nonattainment theorem treated rank(beta_B)=d.
-The rank<d case had been left outside that theorem's stated domain.
+Предишната теорема за строго недостигане разглеждаше
+rank(beta_B)=d. Случаят rank(beta_B)<d оставаше извън
+изрично посочения ѝ домейн.
 
-The existing equality structure makes the rank<d case simpler:
-attaining the entropy-purity envelope would force
-rank(beta_B)>=rank(rho_A)=d, contradicting rank(beta_B)<d.
+Съществуващата структура на равенството прави случая
+rank(beta_B)<d по-прост: достигането на ентропийно-пюритийната
+обвивка би наложило
+rank(beta_B)>=rank(rho_A)=d,
+което противоречи на rank(beta_B)<d.
 
-Combining both cases gives a single strict-nonattainment result
-for all rank(beta_B)<=d.
+Комбинирането на двата случая дава единен резултат за
+строго недостигане при всички rank(beta_B)<=d.
 
-This is a domain extension of an existing analytical theorem.
-It is not the exact solution of the interior purity optimization.
+Това е разширяване на домейна на съществуваща аналитична теорема.
+То не е точно решение на вътрешната purity оптимизация.
 
 ======================================================================
-7. END-OF-STAGE REPORT
+7. ОТЧЕТ ЗА ЕТАПА
 ======================================================================
 
 WORK_COMPLETED:
-Derived strict nonattainment of the S8.12 entropy-purity envelope
-for the previously uncovered rank(beta_B)<d sector and combined it
-with the existing rank(beta_B)=d theorem.
+Изведено е строго недостигане на ентропийно-пюритийната обвивка
+от S8.12 за преди това непокрития сектор rank(beta_B)<d и
+резултатът е обединен със съществуващата теорема за rank(beta_B)=d.
 
 RESULT:
-For rank(beta_B)<=d and 0<kappa<2*S(beta_B),
+При rank(beta_B)<=d и 0<kappa<2*S(beta_B):
 max_D_I Q_A < F_d(kappa/2).
 
 EVIDENCE:
-S8.12 fixed-marginal feasibility and entropy-purity envelope;
-S8.12 Araki-Lieb equality classification;
-direct rank and entropy contradiction.
+Фиксираномаргиналната реализуемост и ентропийно-пюритийната
+обвивка от S8.12; класификацията на равенството в Araki-Lieb
+от S8.12; пряко противоречие по ранг и ентропия.
 
 FILES:
 RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-QUANTITATIVE-CORRELATION-FEASIBILITY-2026-12-05-v0.1.txt
@@ -304,15 +319,15 @@ CONTENT VERIFICATION:
 PENDING.
 
 LIMITATIONS:
-No exact formula for max_D_I Q_A or min_D_I Q_A.
-No quantitative positive gap below F_d(kappa/2).
-No result for rank(beta_B)>d or eta>0.
+Няма точна формула за max_D_I Q_A или min_D_I Q_A.
+Няма количествена положителна разлика под F_d(kappa/2).
+Няма резултат за rank(beta_B)>d или eta>0.
 
 NEXT_STEP:
-Audit whether the rank(beta_B)>d sector admits a comparable
-strict-nonattainment criterion, without assuming that the auxiliary
-factor tau is pure or that the marginal spectrum must equal the
-A-spectrum.
+Да се провери дали секторът rank(beta_B)>d допуска сравним
+критерий за строго недостигане, без да се приема, че
+спомагателният фактор tau е чист или че спектърът на
+маргинала трябва да съвпада със спектъра на A-маргинала.
 
 FROZEN CORE: PRESERVED.
 CANONICAL ARCHITECTURE: UNCHANGED.
