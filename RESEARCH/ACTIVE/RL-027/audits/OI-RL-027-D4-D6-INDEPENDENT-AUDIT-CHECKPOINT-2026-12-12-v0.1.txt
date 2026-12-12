@@ -213,10 +213,14 @@ d55f6d2b536ec4c315b80972e1c4441c6bc7d0d6.
 A Git blob SHA is not a file SHA256 and must not be compared as if it
 were one.
 
-The exact SHA256 of the current raw GitHub file has not been computed
-in this source-inspection step. Therefore the supplied execution log,
-the manifest, and the current raw file identity remain to be
-reconciled by downloading the current raw file and computing SHA256.
+The current raw GitHub file was downloaded and SHA256 was computed
+independently in the tool execution environment:
+1f0a51cb0a9b613f9bbfa674fe37cf75fcec10ad0384e598be2418d52824440f
+The computed value matches the repository manifest exactly and does
+not match the supplied execution log value 889fd8a3.... The supplied
+log therefore identifies a different checker byte sequence or a
+stale/mismatched checker identity. The repository file and manifest
+agree; the execution-log provenance discrepancy remains unresolved.
 
 5.2 Dual-support metadata discrepancy
 
