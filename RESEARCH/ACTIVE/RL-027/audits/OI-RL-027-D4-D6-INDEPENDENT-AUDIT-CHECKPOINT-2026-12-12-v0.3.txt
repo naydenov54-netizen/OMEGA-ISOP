@@ -1,0 +1,335 @@
+OMEGA-ISOP
+RL-027 / D4-D6
+INDEPENDENT MATHEMATICAL AUDIT CHECKPOINT — TASK 1 CLOSURE ADDENDUM
+
+DOCUMENT_ID: OI-RL-027-D4-D6-INDEPENDENT-AUDIT-CHECKPOINT
+DATE: 2026-12-12
+VERSION: 0.3
+STATUS: RESEARCH RESULTS ONLY
+EVIDENCE_CLASS: REPORTED INDEPENDENT EXACT-RATIONAL RECONSTRUCTION AND AUDIT; DOMAIN TRANSFER OPEN
+REPOSITORY: naydenov54-netizen/OMEGA-ISOP
+BRANCH: main
+AUDITED_BASE_HEAD: 998f26ee75ca57b35f06e765a228b723002e61ae
+SUPERSEDES: v0.2 as the latest continuation checkpoint; does not delete or rewrite v0.1/v0.2
+
+======================================================================
+1. PURPOSE AND EVIDENCE BOUNDARY
+======================================================================
+
+This addendum records the follow-up report supplied on 2026-12-12 for
+OMEGA-ISOP / RL-027 / D4-D6 Independent Mathematical Audit, Task 1:
+Row 654 and singleton-premise reconstruction.
+
+The follow-up report states that its author inspected the repository
+sources defining the baseline premise set and Omega, completed an
+independent standard-library Python reconstruction, and executed a
+single audit script with zero scripted failures in approximately
+8 seconds.
+
+IMPORTANT PROVENANCE LIMIT:
+The execution and outputs recorded below are reported by the external
+auditor. This checkpointing session inspected the report and its
+pasted script text, and checked the repository identity, branch, HEAD,
+and prior checkpoint history through GitHub. This session did NOT
+execute the supplied run_audit.py and does NOT independently reproduce
+the auditor's 8-second run. Therefore reported execution is not
+misrepresented as execution by this session.
+
+The report distinguishes source inspection [SRC], independent
+computation [CMP], proof [PRF], and assumptions [ASM]. This checkpoint
+preserves those distinctions.
+
+======================================================================
+2. FINAL CLASSIFICATION A-E
+======================================================================
+
+A. SINGLETON SUFFICIENCY IN THE RECONSTRUCTED OMEGA:
+ESTABLISHED, CONDITIONAL ON THE EXACT RL-027 OMEGA / ENVELOPE / FM
+SPECIFICATION RECORDED IN THE SOURCE CHECKPOINT.
+
+Claim:
+row 654 >= 0 implies rows 1, 2, 3, 4, 5, 8, 10 >= 0.
+
+The reported independent audit validates 8,800 exact rational dual
+certificates, exact stationarity, multiplier signs, dual objective
+zero, and complete one-to-one coverage of the target/cell/candidate
+case universe. No certificate uses an inequality index greater than
+88; index 88 is the row-654 premise in the reconstructed LP.
+
+B. MINIMUM CARDINALITY OF A SUFFICIENT PREMISE SET:
+ESTABLISHED, CONDITIONAL ON THE SAME RECONSTRUCTED DOMAIN.
+
+The exact no-premise witness has objective -1/15 and violates target
+row 1. Thus the empty premise set is insufficient. Since {654} is
+sufficient, the minimum cardinality is exactly 1, including relative
+to the fixed 136-row premise universe because row 654 belongs to it.
+
+This does NOT establish that {654} is the unique sufficient singleton.
+
+C. EXACT RECONSTRUCTION AND HISTORICAL ORIGIN OF THE BASELINE 136:
+INCOMPLETE.
+
+The explicit list in repository artifacts is confirmed by the report
+to be the 138-row pool with rows 23 and 658 removed:
+136 = pool \ {23, 658}.
+The list is ascending, is a subset of the pool, and contains row 654.
+The original 138-premise certificate archive is also reported as
+exactly validated, 8,800/8,800.
+
+However, the mathematical/historical reason for choosing exactly
+rows 23 and 658 is not independently established. The recorded reason
+that these rows were absent from the original dual supports depends
+on solver-selected certificates. The repository recovery log itself
+records that the historical identities and removal procedure were
+not preserved in the available artifacts.
+
+Therefore the explicit baseline list is reconstructed as a data
+object, but its historical derivation is not proved.
+
+D. HISTORICAL GREEDY-REDUCTION PROCESS:
+INCOMPLETE, WITH A NEWLY ESTABLISHED LOCAL NECESSITY RESULT.
+
+The report confirms that the stored history lists the baseline rows
+in ascending order, with 135 REDUNDANT decisions and row 654 marked
+NECESSARY.
+
+New exact check: at the moment row 654 is tested in the claimed
+ascending-order procedure, the remaining premise set is row 654 plus
+the 29 baseline rows greater than 654. The no-premise witness is
+reported to satisfy every one of those 29 later rows, both at the
+actual candidate envelope and at the stored LP L-coordinates, while
+violating target row 1 with objective -1/15. Thus it is a valid
+counterexample to deleting row 654 at that specific step, not merely
+a counterexample for the empty premise set.
+
+Also, because every intermediate set on the claimed path contains
+654, every such set is sufficient by monotonicity from the established
+sufficiency of {654}. Hence the 135 REDUNDANT outcomes are logically
+implied, provided the stored path's sets are the claimed ones.
+
+What remains unverified: the actual historical execution of 74,087 LP
+solves, the 73,892 replacement-certificate generation events, the
+intermediate certificate sets, the affected-case totals, and the
+solver's historical vertex-selection behavior. The final archive does
+not reproduce those missing intermediate records. The process itself
+has not been independently replayed.
+
+E. CORRESPONDENCE TO THE ORIGINAL CANONICAL OMEGA-ISOP DOMAIN:
+NOT ESTABLISHED.
+
+The source checkpoint defines the RL-027 Omega and the spectral
+candidate envelope. The follow-up report reconstructs those definitions
+and matches the repository's envelope groups, target rows, premise
+rows, 1,533 FM rows, and 82 candidates.
+
+But the transfer from this RL-027 spectral domain to the original
+canonical OMEGA-ISOP objects remains unproved. In particular, the
+following dependencies remain open:
+- formal derivation of the Omega domain from canonical OMEGA-ISOP
+  objects;
+- external Horn theorem and reduction to the common spectral variable;
+- whether Horn feasibility is equivalent to orthogonal realizability
+  in the required d=4 setting;
+- the exact relation to ISOP-Lambda-SPINE / Frozen Core;
+- independent derivation of the partition convention lambda(S) and
+  the direction of the Horn inequalities from canonical premises.
+
+No result in A or B is transferred outside the exact reconstructed
+RL-027 Omega domain by this checkpoint.
+
+======================================================================
+3. RECONSTRUCTED MATHEMATICAL DATA
+======================================================================
+
+The follow-up report records the following reconstructed objects:
+
+1. J consists of the 14 nonempty proper subsets of {1,2,3,4}, ordered
+   by cardinality and then lexicographically.
+
+2. The cone C is represented in R^15 by coordinates
+   (L_1,...,L_14,delta), with existence of ordered nonnegative
+   a_1 >= a_2 >= a_3 >= a_4 >= 0, sum(a_i)=delta, and
+   L_J <= sum_{i in J} a_i.
+
+3. Fourier-Motzkin elimination order is (a1,a2,a4,a3), producing
+   1,533 rows. The reported facet reconstruction yields 145 facets.
+
+4. There are 41 admissible LR triples and 82 candidate vectors,
+   split between p-spectrum and b-spectrum candidates.
+
+5. The RL-027 domain Omega consists of D,x,y with nonnegative
+   coordinates, x_i*y_i=0, p=D+x, b=D+y, p and b nonincreasing,
+   sum(p)=sum(b)=1, and nonempty disjoint supports X,Y when delta>0.
+   There are 50 nonempty support cells.
+
+6. The max-envelope is L_J=max(candidate vectors for J).
+
+7. Row 654 has coefficient vector
+   (-1,-1,0,0,0,0,0,0,0,0,0,0,0,0 | 1),
+   i.e. delta - L_{ {1} } - L_{ {2} } >= 0.
+
+8. Correct target-row formulas from the source checkpoint are:
+   row 1:  delta - L_{ {2} } - L_{ {1,3,4} } >= 0
+   row 2:  delta - L_{ {1,4} } - L_{ {2,3} } >= 0
+   row 3:  delta - L_{ {1,3} } - L_{ {2,4} } >= 0
+   row 4:  delta - L_{ {1} } - L_{ {2,3,4} } >= 0
+   row 5:  delta - L_{ {4} } - L_{ {1,2,3} } >= 0
+   row 8:  delta - L_{ {1,2} } - L_{ {3,4} } >= 0
+   row 10: delta - 2*L_{ {2} } - L_{ {3,4} } >= 0
+
+The follow-up report explicitly corrects an inaccurate textual
+formula for row 3 in its earlier report. The coefficient vector and
+code were said to have been correct; this checkpoint preserves the
+correct formula above.
+
+======================================================================
+4. EXACT CERTIFICATE AUDIT — REPORTED RESULTS
+======================================================================
+
+Greedy final singleton archive:
+- 8,800 / 8,800 exact rational certificates pass;
+- exact target/cell/candidate coverage, no duplicates or omissions;
+- exact stationarity in all 26 primal coordinates;
+- correct signs for inequality and bound multipliers;
+- equality multipliers treated as free;
+- exact dual objective = 0;
+- no inequality index greater than 88;
+- row 654 index 88 used in 3,243 certificates;
+- maximum denominator 4;
+- maximum dual support 14.
+
+Original 138-premise archive:
+- 8,800 / 8,800 exact rational certificates pass, as reported.
+
+The report states that the independent script uses Python 3.13.18,
+standard-library modules only (including fractions.Fraction), with no
+NumPy, SciPy, or LP solver. It reports no import of repository code
+for its main reconstruction and validation routines, although some
+specification conventions and ordering choices are shared with the
+repository.
+
+======================================================================
+5. EXACT NECESSITY WITNESS — REPORTED DATA
+======================================================================
+
+D = (4/15, 4/15, 1/5, 0)
+x = (2/15, 2/15, 0, 0)
+y = (0, 0, 1/15, 1/5)
+
+p = D+x = (2/5, 2/5, 1/5, 0)
+b = D+y = (4/15, 4/15, 4/15, 1/5)
+
+delta = sum(x) = sum(y) = 4/15.
+
+The report states that this witness satisfies the domain constraints,
+support disjointness, ordering, normalization, all 88 non-premise LP
+inequalities, and all variable bounds. Its exact objective is -1/15.
+At the true max-envelope, target row 1 equals -1/15 and row 654 also
+equals -1/15. It additionally satisfies all 29 baseline rows greater
+than 654, establishing the local necessity result for the historical
+ascending-order test of row 654.
+
+The witness is an existence counterexample. It does not establish
+uniqueness of a witness or uniqueness of the singleton premise.
+
+======================================================================
+6. REPRODUCIBILITY ARTIFACT AND INPUT HASHES
+======================================================================
+
+The follow-up report supplies a self-contained script named
+run_audit.py, 262 lines, SHA256:
+d38be86c31459189e8007051af6016d80231da83dc59bda8c05ca7d949f73ab8
+
+Reported invocation:
+python3 -I run_audit.py /path/to/omega-isop
+Optional:
+python3 -I run_audit.py /path/to/omega-isop --skip-grid
+
+Reported runtime: approximately 8 seconds.
+Reported result: FAILED_CHECKS 0; ALL SCRIPTED CHECKS PASS.
+
+The script reads certificate archives, witness, and baseline list as
+input data from the repository. These are not generated from scratch
+by the script. Its independence is therefore at code/reconstruction
+level, not at specification or source-data level.
+
+Reported input SHA256 values:
+7304251f4b151545ea08d07bb21f250c02ece73171ece11f684e22dfbb08447d  OI-RL-027-D4-D6-GREEDY-REDUCTION-FINAL-CERTIFICATES.json
+eae456b8bfbdb4b6e5e26847dabe0b4bdcd6b3fd57aff880c30fe63192e5ff2d  OI-RL-027-S8.12-D4-D6-EXACT-CERTIFICATES.json
+9daedbb8fe36263d3dc254e7b95a71daef3938b35a0574965b6bef4d1296e6ae  OI-RL-027-D4-D6-GREEDY-REDUCTION-VERIFIER.py
+1f0a51cb0a9b613f9bbfa674fe37cf75fcec10ad0384e598be2418d52824440f  OI-RL-027-D4-D6-136-ONE-ROW-OMISSION-CHECKER.py
+889fd8a3d4277422f4ae3da53c853df050fa4765afb796c8241141c4b513572e  OI-RL-027-S8.12-D4-D6-CERTIFICATE-CHECKER-v1.2.py
+272a96df8cd1106e280345d6b90b0bf5c787aff4c8dd5ef0989a91ba1e7e0511  OI-RL-027-D4-D6-GREEDY-REDUCTION-RUNNER.py
+f33b0c5c16f4ecef9e74cf1fcc94723bdcb2253bb7d582688c6e3544716b9682  OI-RL-027-D4-D6-GREEDY-REDUCTION-RESULT.txt
+bc804da00f06609e09b9559c2aab075cbc61277fdc85283641755729e97fb94b  OI-RL-027-D4-D6-GREEDY-REDUCTION-EXECUTION-LOG.txt
+275086af0b6c5c0e8eb7dd5151b7105735ed44db1f355d106a857f0312f2e8c7  OI-RL-027-S8.12-D4-SELECTED-FACET-REDUNDANCY-ON-REALIZABLE-SPECTRAL-IMAGE-2026-12-09-v0.1.txt
+
+NOTE: These hashes and environment details are transcribed from the
+external follow-up report; they have not all been independently
+recomputed in this checkpointing session. The report's script itself
+was supplied inline, not as a separately fetched repository file.
+
+======================================================================
+7. LIMITATIONS AND NON-IMPLICATIONS
+======================================================================
+
+The following are NOT established:
+- historical derivation of the exact 136-row baseline, especially
+  the choice to remove rows 23 and 658;
+- full replay of the greedy reduction and its intermediate LP/certificate
+  generation history;
+- validation of the 19,192 replacement certificates in the separate
+  one-row-omission archive (not required for A or B);
+- uniqueness of {654} as a sufficient singleton;
+- universality outside the reconstructed Omega, for dimensions other
+  than d=4, or for targets outside {1,2,3,4,5,8,10};
+- correspondence of Omega to the exact physically/orthogonally
+  realizable spectral image;
+- derivation of the external Horn reduction from canonical OMEGA-ISOP
+  axioms or objects;
+- transfer to Frozen Core, CE-V, Canonical Volumes, or ISOP-Lambda-SPINE.
+
+Preserve the distinctions:
+NOT PROVED != FALSE.
+A local domain proof != a universal theorem.
+A reconstructed RL-027 domain != a canonical OMEGA-ISOP domain.
+A valid final certificate archive != a replay of the historical process.
+Existence of one counterexample != uniqueness.
+A GitHub commit != mathematical validity.
+
+======================================================================
+8. AUDIT SESSION GOVERNANCE
+======================================================================
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+CANONICAL VOLUMES: UNCHANGED.
+CE / CE-V: UNCHANGED; NO PROMOTION.
+RL REGISTRY: UNCHANGED.
+NO NEW AXIOMS.
+NO NEW CANONICAL DEFINITIONS.
+NO AUTOMATIC INTEGRATION.
+NO CLAIM OF GLOBAL OMEGA-ISOP CLOSURE.
+
+This record is a research-only checkpoint. It does not close RL-027
+as a whole. It records A and B as established only within the exact
+reconstructed RL-027 Omega specification, while C and D remain
+INCOMPLETE and E remains NOT ESTABLISHED.
+
+======================================================================
+9. NEXT JUSTIFIED STEP
+======================================================================
+
+Do not repeat the 8,800 certificate validation absent a specific defect.
+Do not repeat the finite grid/random checks as if they were proofs.
+Do not spend effort reconstructing the historical solver path unless
+new intermediate artifacts are recovered or the historical process
+itself becomes a required theorem target.
+
+The next substantive mathematical task is to audit the domain bridge:
+formally derive or refute the correspondence between the RL-027 Omega
+and the exact admissible OMEGA-ISOP spectral/orthogonal objects, including
+the Horn-to-realizability step and the d=4 scope. Preserve the current
+Omega definitions; do not alter them to force a transfer.
+
+END OF CHECKPOINT ADDENDUM v0.3
