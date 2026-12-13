@@ -1,0 +1,426 @@
+OMEGA-ISOP
+RL-027 / S8.12
+THIRD INDEPENDENT AUDIT: ENTROPY-PURITY ENVELOPE AND ARAKI-LIEB EQUALITY
+DATE: 2026-12-13
+VERSION: 0.1
+STATUS: RESEARCH RESULTS ONLY
+EVIDENCE_CLASS: ANALYTICAL DEPENDENCY AUDIT AND SPECTRAL CONSEQUENCES
+REPOSITORY: naydenov54-netizen/OMEGA-ISOP
+BRANCH: main
+BASE_HEAD: 452af5daf32dd57a9e6d57e925f1cbd9bde3a985
+
+======================================================================
+1. EXACT TARGET AND DOMAIN
+======================================================================
+
+Finite-dimensional Hilbert spaces H_A,H_B, dim(H_A)=d>=2.
+beta_B is a fixed density operator on H_B.
+D_I(kappa;beta_B,0) consists of rho_AB>=0 with
+Tr(rho_AB)=1, Tr_A(rho_AB)=beta_B, I(A:B)>=kappa.
+
+Q_A=Tr(rho_A^2).
+All entropies use natural logarithms.
+
+Audit targets:
+(A) the entropy-purity envelope F_d(s);
+(B) the equality structure in Araki-Lieb for S(beta_B)>S(rho_A);
+(C) the S8.13 Ky Fan block-majorization dependency;
+(D) consequences for attainability and the non-factorizable spectrum sector.
+
+======================================================================
+2. AUDIT OF THE ENTROPY-PURITY ENVELOPE F_d(s)
+======================================================================
+
+For 0<=s<=ln(d), define x(s) in [1/d,1] by:
+
+h(x)+(1-x)*ln(d-1)=s,
+h(x)=-x*ln(x)-(1-x)*ln(1-x).
+
+Then:
+F_d(s)=x(s)^2+(1-x(s))^2/(d-1).
+
+Claim:
+For every d-dimensional density operator omega with S(omega)>=s,
+Tr(omega^2)<=F_d(s).
+
+The maximizing spectrum is, up to permutation:
+alpha_s=(x,(1-x)/(d-1),...,(1-x)/(d-1)).
+
+AUDIT:
+
+1. The probability simplex is compact and purity is continuous, so a
+maximum exists.
+
+2. For 0<s<ln(d), a non-uniform maximizer must have entropy exactly s.
+If its entropy were greater than s, transferring a sufficiently small
+amount from a smaller positive component to a larger one would increase
+purity and decrease entropy while preserving normalization.
+
+3. A maximizer cannot have zero components when 0<s<ln(d).
+If the positive components are not all equal, introduce epsilon in a
+zero coordinate, compensating from a positive coordinate. The entropy
+increase has leading order epsilon*ln(1/epsilon), while the direct
+purity change is O(epsilon). A transfer delta from a smaller positive
+component b to a larger positive component a restores the entropy,
+with delta of order epsilon*ln(1/epsilon). Its purity gain is
+2*(a-b)*delta+O(delta^2), which dominates the O(epsilon) loss.
+
+If the positive support is uniform of size m<d, then s=ln(m).
+Introducing epsilon into a zero coordinate raises entropy by
+epsilon*ln(1/epsilon)+O(epsilon). A redistribution between two
+positive coordinates by plus/minus delta lowers entropy by
+m*delta^2+o(delta^2). Choose delta^2 of order
+epsilon*ln(1/epsilon). The resulting purity gain is of order
+epsilon*ln(1/epsilon), while the direct purity change from epsilon
+is only O(epsilon). Thus this boundary point is not a maximizer.
+
+4. At an interior constrained maximum, Lagrange multipliers give:
+2*x_i + lambda*(ln(x_i)+1) - mu = 0.
+
+The left side as a function of x_i has at most two positive roots,
+because its derivative is 2+lambda/x_i and has at most one zero.
+
+If the two roots are a>b, subtraction gives:
+lambda=-2*(a-b)/ln(a/b).
+
+At a:
+2+lambda/a
+=2-2*(a-b)/(a*ln(a/b))>0,
+because ln(a/b)>(a-b)/a.
+
+If a occurred at least twice, the tangent direction e_i-e_j between
+two such coordinates preserves both constraints to first order and
+has positive constrained second variation. This contradicts the
+second-order necessary condition for a maximum.
+
+Therefore a occurs exactly once and all other d-1 coordinates equal b.
+Normalization gives b=(1-a)/(d-1), and the entropy equation gives
+a=x(s).
+
+5. The function g_d(x)=h(x)+(1-x)*ln(d-1) is strictly decreasing
+for x in (1/d,1), since:
+g_d'(x)=ln((d-1)*(1-x)/x)<0.
+Thus x(s) is unique.
+
+6. F_d is strictly decreasing on (0,ln(d)).
+Indeed:
+dF/dx=2*(x-(1-x)/(d-1))>0,
+while dx/ds=1/g_d'(x)<0.
+
+Boundary values:
+F_d(0)=1,
+F_d(ln(d))=1/d.
+
+CLASSIFICATION:
+F_d(s) envelope: ESTABLISHED in the finite-dimensional domain.
+The source checkpoint's zero-component exclusion was too compressed;
+the boundary variation above supplies the missing detail.
+No counterexample found.
+
+======================================================================
+3. EQUALITY STRUCTURE IN ARAKI-LIEB: S(B)>S(A)
+======================================================================
+
+Suppose:
+S(rho_B)>S(rho_A),
+S(rho_AB)=S(rho_B)-S(rho_A).
+
+Let |Omega>_ABE be a purification of rho_AB.
+Purity gives:
+S(B)=S(AE),
+S(AB)=S(E).
+
+The assumed equality becomes:
+S(E)=S(AE)-S(A),
+hence:
+S(AE)=S(A)+S(E).
+
+This is equality in subadditivity for rho_AE. In finite dimensions,
+equality holds exactly when:
+rho_AE=rho_A tensor rho_E.
+
+A purification of a product state is, up to an isometry on the
+purifying support, a tensor product of purifications of its factors.
+Therefore the support of B factors as B1 tensor B2 and:
+|Omega>_ABE=|psi>_(A B1) tensor |phi>_(E B2),
+up to local isometry and factor reordering.
+
+After tracing E:
+rho_AB=|psi><psi|_(A B1) tensor tau_B2.
+
+Consequently:
+rho_A=psi_A,
+beta_B=psi_B1 tensor tau_B2,
+spec_+(beta_B)=spec(rho_A) tensor spec_+(tau_B2),
+rank(beta_B)=rank(rho_A)*rank(tau_B2).
+
+This is the required S(B)>S(A) branch. It is derived here by
+purification and equality in subadditivity. The earlier S8.12
+boundary checkpoint treated the opposite branch S(A)>=S(B);
+that checkpoint alone does not establish this branch.
+
+CLASSIFICATION:
+Reverse Araki-Lieb equality structure: ESTABLISHED under
+finite-dimensionality and the stated equality condition.
+
+======================================================================
+4. INDEPENDENT AUDIT OF S8.13 KY FAN BLOCK-MAJORIZATION
+======================================================================
+
+Let b_1>=...>=b_n>=0 be the spectrum of beta_B and
+lambda_1>=...>=lambda_(dn)>=0 the spectrum of rho_AB.
+
+For every k:
+sum_(j=1)^k lambda_j
+<= sum_(i=1)^min(k*d,n) b_i.
+
+Reason:
+Choose eigenvectors u_j of the k largest eigenvalues of rho_AB.
+Positivity gives:
+rho_AB >= sum_(j=1)^k lambda_j |u_j><u_j|.
+
+Taking Tr_A:
+beta_B >= sum_(j=1)^k lambda_j sigma_j,
+where sigma_j=Tr_A(|u_j><u_j|).
+
+Each u_j has Schmidt rank at most d, so rank(sigma_j)<=d.
+Let P project onto the span of the supports of sigma_1,...,sigma_k.
+Then rank(P)<=min(k*d,n), and:
+Tr(P beta_B)>=sum_(j=1)^k lambda_j.
+
+Ky Fan's variational principle gives:
+Tr(P beta_B)<=sum_(i=1)^min(k*d,n) b_i.
+
+Combining proves the inequality.
+
+Define q=ceil(n/d) and block sums:
+p_j=sum_(i=(j-1)*d+1)^min(j*d,n) b_i.
+
+The partial-sum inequalities imply:
+spec(rho_AB) is majorized by p padded with zeros.
+By Schur-concavity:
+S(rho_AB)>=H_blk(beta_B;d),
+H_blk=-sum_j p_j*ln(p_j).
+
+The proof is valid. The majorization direction and padding are
+consistent. No numerical test is used as proof.
+
+CLASSIFICATION:
+Ky Fan block-sum inequality: ESTABLISHED.
+Full-spectrum majorization: ESTABLISHED.
+Entropy consequence: ESTABLISHED.
+
+======================================================================
+5. CONSEQUENCES FOR S8.12
+======================================================================
+
+For rho_AB in D_I(kappa;beta_B,0):
+I(A:B)<=2*min(S(rho_A),S(beta_B)),
+so:
+S(rho_A)>=kappa/2.
+
+Also:
+S(rho_A)=I(A:B)-S(beta_B)+S(rho_AB)
+>=kappa-S(beta_B)+H_blk.
+
+Set:
+Delta= S(beta_B)-H_blk(beta_B;d)>=0.
+
+Then:
+s_*=max(kappa/2,kappa-Delta,0),
+S(rho_A)>=s_*,
+Q_A<=F_d(s_*).
+
+If D_I is nonempty, necessarily s_*<=ln(d).
+
+QUANTITATIVE GAP REGIME:
+
+If:
+kappa>2*Delta,
+
+then:
+s_*=kappa-Delta>kappa/2,
+
+and strict monotonicity of F_d gives:
+max_D_I Q_A<=F_d(kappa-Delta)<F_d(kappa/2).
+
+Therefore:
+F_d(kappa/2)-max_D_I Q_A
+>=F_d(kappa/2)-F_d(kappa-Delta)>0.
+
+This is an explicit positive lower bound on the purity gap
+in the regime kappa>2*Delta.
+
+If kappa<=2*Delta, this entropy estimate does not by itself
+give a positive numerical gap below F_d(kappa/2).
+
+======================================================================
+6. EXACT SPECTRAL TEST FOR ATTAINABILITY
+======================================================================
+
+For rank(beta_B)=d*m, the factorization criterion:
+spec_+(beta_B)=alpha_kappa tensor t
+is equivalent to the following finite test.
+
+There must exist a permutation pi of the d*m positive eigenvalues
+such that the d-by-m matrix:
+M_ij=b_pi(i,j)
+
+has rank one and row sums:
+sum_j M_ij=alpha_kappa,i.
+
+Equivalently, all 2-by-2 minors vanish:
+M_ij*M_i'j'=M_ij'*M_i'j
+for every i,i',j,j',
+and the row sums equal alpha_kappa.
+
+If such a permutation does not exist, define the spectral defect:
+delta_spec=min_pi min_{t in simplex_m}
+||b_pi-alpha_kappa tensor t||_1.
+
+The minimization is over compact sets and finitely many permutations.
+Thus non-factorizability is equivalent to delta_spec>0.
+
+This defect is an exact diagnostic of spectral non-factorizability.
+No quantitative implication from delta_spec to the purity gap
+is claimed here.
+
+If rank(beta_B) is not divisible by d, factorization is impossible.
+If rank(beta_B)=d*m, divisibility alone is not sufficient.
+
+======================================================================
+7. ATTAINABILITY AND REMAINING OPTIMIZATION
+======================================================================
+
+Assuming the equality structure in Section 3, the exact-attainability
+criterion follows:
+
+F_d(kappa/2) is attained if and only if:
+spec_+(beta_B)=alpha_kappa tensor t
+for a strictly positive probability vector t with rank(t)>=2.
+
+Necessity:
+Equality in F_d forces S(rho_A)=kappa/2 and
+spec(rho_A)=alpha_kappa. The mutual-information threshold and
+Araki-Lieb force equality S(AB)=S(B)-S(A). Section 3 then gives
+the tensor factorization.
+
+Sufficiency:
+Given beta_B=alpha_kappa tensor tau_B2, purify alpha_kappa on
+A tensor B1 and set:
+rho_AB=|psi_alpha><psi_alpha|_(A B1) tensor tau_B2.
+Then rho_B=beta_B, I(A:B)=kappa and Q_A=F_d(kappa/2).
+
+For a non-factorizable beta_B with nonempty D_I:
+the envelope is not attained. Since D_I is compact in finite
+dimensions and Q_A is continuous:
+max_D_I Q_A<F_d(kappa/2).
+
+The exact maximum in this non-factorizable sector remains UNRESOLVED.
+
+======================================================================
+8. LOOP AUDIT L1-L9
+======================================================================
+
+L1 EXACT TARGET:
+Audit F_d(s), reverse Araki-Lieb equality, S8.13 block-majorization,
+and consequences for fixed beta_B with rank(beta_B)>d.
+
+L2 PREMISES:
+Finite-dimensional density operators; Araki-Lieb inequality;
+purification; equality in subadditivity; Ky Fan variational principle;
+Schur-concavity; compactness; continuity of entropy and purity.
+
+L3 CIRCULARITY:
+No attainability conclusion is assumed. The reverse equality
+structure is derived from purification and equality in subadditivity.
+The sufficient construction is explicit.
+
+L4 INDEPENDENT PROOF:
+F_d(s) is audited by constrained spectral optimization.
+The reverse equality structure is derived directly.
+S8.13 block-majorization is checked from positivity and Ky Fan.
+
+L5 COUNTERMODEL:
+No counterexample to these three audited results was found.
+This statement is not used as proof.
+
+L6 PREMISE REMOVAL:
+The equality structure uses finite-dimensionality and exact equality.
+The block-majorization bound uses fixed exact beta_B and dim(H_A)=d.
+The explicit quantitative purity gap uses kappa>2*Delta.
+
+L7 DOMAIN:
+Finite-dimensional bipartite systems; exact fixed B marginal;
+natural logarithms; d>=2; nonempty D_I where a maximum is discussed.
+
+L8 CLASSIFICATION:
+F_d(s) entropy-purity envelope: ESTABLISHED.
+Reverse Araki-Lieb equality structure: ESTABLISHED.
+S8.13 Ky Fan block-majorization: ESTABLISHED.
+Exact attainability criterion: PROVED UNDER CONDITIONS.
+Explicit positive gap for kappa>2*Delta: PROVED UNDER CONDITIONS.
+Exact maximum for non-factorizable beta_B: UNRESOLVED.
+
+L9 NON-IMPLICATIONS:
+No exact formula for max_D_I Q_A in the non-factorizable sector.
+No quantitative purity-gap estimate from delta_spec alone.
+No conclusion for eta>0 or variable B marginals.
+No uniqueness of the global optimizer.
+No change to Frozen Core, Canonical Architecture, CE-V,
+Canonical Volumes or RL Registry.
+
+======================================================================
+9. END-OF-STAGE REPORT
+======================================================================
+
+WORK_COMPLETED:
+Independent audit of F_d(s), reverse Araki-Lieb equality structure,
+and S8.13 Ky Fan block-majorization. Derived an explicit positive
+purity-gap bound for kappa>2*(S(beta_B)-H_blk), and an algebraic
+finite spectral test for the attainability factorization.
+
+RESULT:
+The dependencies supporting the exact attainability criterion
+are mathematically consistent in the stated finite-dimensional
+domain. The exact maximum for a non-factorizable beta_B remains open.
+
+EVIDENCE:
+Analytical arguments in Sections 2-7.
+
+FILES:
+OI-RL-027-S8.12-INTERIOR-PURITY-ENTROPY-ENVELOPE-2026-12-09-v0.1.txt
+OI-RL-027-S8.12-ARAKI-LIEB-EQUALITY-AND-EXACT-PURITY-BOUNDARY-2026-12-09-v0.1.txt
+OI-RL-027-S8.13-KY-FAN-BLOCK-MAJORIZATION-AND-ENTROPY-BOUND-2026-12-06-v0.1.txt
+OI-RL-027-S8.12-EXACT-ATTAINABILITY-RANK-GREATER-THAN-D-2026-12-12-v0.1.txt
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+
+COMMIT:
+PENDING.
+
+READBACK:
+PENDING.
+
+CONTENT VERIFICATION:
+PENDING.
+
+LIMITATIONS:
+No exact maximum in the non-factorizable sector.
+No explicit relation between delta_spec and the purity gap.
+No formal proof assistant or numerical test used.
+
+NEXT_STEP:
+For fixed non-factorizable beta_B, derive additional necessary
+constraints on spec(rho_A) and seek a quantitative stability
+bound connecting the spectral defect to the purity gap.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+CE-V: NOT PROMOTED.
+CANONICAL VOLUMES: UNCHANGED.
+RL REGISTRY: UNCHANGED.
+NO AUTOMATIC INTEGRATION.
+
+END OF CHECKPOINT
