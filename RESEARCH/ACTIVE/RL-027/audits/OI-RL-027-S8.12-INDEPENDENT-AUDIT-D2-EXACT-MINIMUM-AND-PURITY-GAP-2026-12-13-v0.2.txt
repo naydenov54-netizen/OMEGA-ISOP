@@ -1,0 +1,662 @@
+OMEGA-ISOP
+RL-027 / S8.12
+INDEPENDENT SOURCE-BASED AUDIT: D2 EXACT MINIMUM AND PURITY-GAP COMPRESSION
+DATE: 2026-12-13
+VERSION: 0.2
+STATUS: RESEARCH RESULTS ONLY
+MATHEMATICAL CLASSIFICATION: D2 RESULTS ESTABLISHED WITH ONE DEFECTIVE DEPENDENCY PROOF; PURITY-GAP QUANTITATIVE THEOREM INCOMPLETE
+EVIDENCE_CLASS: SOURCE-BASED MATHEMATICAL AUDIT WITH EXPLICIT LIMITATIONS
+REPOSITORY: naydenov54-netizen/OMEGA-ISOP
+BRANCH: main
+AUDIT_BASE_HEAD: 9c5ad90871c1c9fa3d29a346f6544957a72cef04
+READ_COMMIT: 1ba874a133f25201106d401354da7df54aae808b
+READ_COMMIT_MESSAGE: exact D2 minimum entropy and purity-mutual information tradeoff
+READBACK_SOURCE_HEAD: 9c5ad90871c1c9fa3d29a346f6544957a72cef04
+
+======================================================================
+0. SOURCE ACCESS, SCOPE, AND LIMITATIONS
+======================================================================
+
+Източници, прочетени от клонирано копие на main (HEAD
+9c5ad90871c1c9fa3d29a346f6544957a72cef04):
+
+- D2-EXACT-MINIMUM...
+- FIXED-BOTH-MARGINALS-EXTREME-RANK-THREE...
+- RANK2-EXACT-SECTOR...
+- SPECTRAL-STABILITY-COMPRESSION-AND-PURITY-GAP-CANDIDATE...,
+  включително §11 корекцията.
+- audits/...INDEPENDENT-AUDIT-3-PURITY-ENVELOPE-ARAKI-LIE...
+- S8.13.20.
+
+Commit 1ba874a133f25201106d401354da7df54aae808b е прочетен директно
+от GitHub commit record и diff. Съобщение:
+"exact D2 minimum entropy and purity-mutual information tradeoff".
+
+Файловете от текущия HEAD са прочетени. Не е правено diff-сравнение
+на тези файлове спрямо commit 1ba874a.
+
+Не е четен директно:
+S8.13-KY-FAN-BLOCK-MAJORIZATION...
+Твърдението е прието като вход, тъй като е доказано независимо
+в предходния одит (I) и в audit-3 §4.
+
+Не са преизвеждани от този одит F_d(s) и единствеността на
+оптималния спектър. Те са приети като входни резултати от audit-3,
+където са класифицирани ESTABLISHED.
+
+Този документ не претендира за пълна повторна проверка на всички
+зависимости. Нищо в репозитория не е променяно от самия математически
+одит; repository mutations за записването на този документ и
+премахването на заменения access-limited audit се отчитат отделно
+в Git commit history.
+
+======================================================================
+PART I. D2: m(t), J(t), Q_max(kappa)
+======================================================================
+
+EXECUTIVE VERDICT: VALID.
+Крайните формули са верни. Една от цитираните зависимости
+(rank-two класификацията) има дефектно доказателство, но
+заключението ѝ е вярно и не е необходимо за извеждането на m(t).
+
+A. SCHUR REDUCTION — ESTABLISHED
+
+Tr(X)>3/4 и X<=beta, заедно с Weyl/Ky Fan и rank(X)<=2,
+биха дали Tr(X)<=3/4. Следователно X>0.
+Y=Z*X^(-1)Z следва от rank(rho)=3 и Guttman/Schur complement.
+Скритото предположение rank(rho)=3 идва от extreme-rank теоремата.
+
+B. POLAR DECOMPOSITION — ESTABLISHED
+
+W=T X^(1/2) е квадратна и WW*=D. Следователно
+W=D^(1/2)U с U унитарна.
+Частичната изометрия се разширява до унитарна, защото
+dim ker(W)=dim ker(W*). Ориентацията на факторизацията е вярна.
+
+C. SPECTRAL REDUCTION — ESTABLISHED
+
+spec(V X V*)=spec(R) union {0,0,0}, където
+R=X+U*DU.
+
+D. KY FAN AND MAJORIZATION — ESTABLISHED
+
+Двата Ky Fan частични сумарни bound-а са валидни.
+Третата частична сума следва от Tr(rho)=1.
+
+E. ATTAINMENT — ESTABLISHED
+
+Изричните матрици
+X=diag(1/2,1/4-epsilon,1/4),
+D=diag(0,epsilon,0),
+Z=sqrt(epsilon/2)|e1><e2|
+са аналитично проверени и числено проверени за
+t in {0.5001,0.6,0.8,0.95,1}.
+
+Получават се:
+Tr_A(rho)=beta,
+Tr_B(rho)=diag((1+t)/2,(1-t)/2),
+S(rho)=H(1-t/2,1/4,(2t-1)/4).
+
+За t in {0,0.2,0.5} конструкцията със спектър (3/4,1/4)
+дава S=h(1/4) и правилните маргинали.
+Числените проверки са sanity checks, не доказателство.
+
+F. DEPENDENCY AUDIT
+
+1. Extreme-rank theorem (Thm 3.1 и 4.1): ESTABLISHED.
+
+Krein-Milman и вдлъбнатостта дават екстремен минимизатор.
+Реалната размерност на W е 4+9-1=12, следователно
+r^2<=12 и r<=3.
+Пертурбацията rho +/- epsilon H е допустима, защото H е
+поддържан върху supp(rho). Домейнът е приложен точно.
+
+2. Rank-two classification: CONCLUSION TRUE, PROOF DEFECTIVE.
+
+В RANK2-EXACT-SECTOR §3 (и S8.13.20 §2) твърдението
+min_{U in U(2)} |Tr(UK)|=|s1-s2| и следователно
+"ортогонални пурификации iff s1=s2" е невярно.
+
+Контрапример:
+K=diag(s1,s2),
+U=[[0,1],[1,0]].
+Тогава Tr(UK)=0 при произволни s1,s2.
+Минимумът върху цялата U(2) е 0; |s1-s2| е минимумът
+само в ограничен диагонален фазов клас.
+
+Затова §4-5 (z_2=0, клонове A/B, g1+g2=1/2)
+са изведени от невалиден критерий.
+
+Заключението rank 2 => t<=1/2 се възстановява директно:
+при t>1/2 имаме X>0, откъдето rank(rho)>=rank(X)=3
+за главния блок. Следователно rank 1 и rank 2 са изключени
+без нужда от rank-two класификация.
+
+Това е поправимо без нови предположения. Остава валидно:
+m(t)=h(1/4) за t<=1/2 (изрична конструкция и долна граница);
+строгото m(t)>h(1/4) за t>1/2 (равенството изисква rank 2);
+целият Part C.
+
+3. Existence of minimizer: ESTABLISHED.
+
+Компактност и непрекъснатост на S (теоремата в EXTREME-RANK §2).
+
+4. Rank-three minimizer before Schur reduction: ESTABLISHED.
+
+Долната граница H(c) е изведена за rank-three rho.
+Това е достатъчно, защото минимизаторът може да бъде избран
+с rank 3. Предходният одит (III) дава H(c) за всеки ранг
+чрез lambda_1+...+lambda_k <= top_k(beta)+epsilon,
+така че rank-three изборът не е необходим за долната граница.
+
+EXACT MATHEMATICAL ERRORS:
+
+Единственият установен математически дефект в разглеждания D2
+dependency chain е orthogonality criterion в F.2.
+Формулите за m(t), J(t), dJ/depsilon, M и Q_max(kappa)
+не съдържат грешки в заявения домейн.
+
+J(t):
+dJ/depsilon =
+ln[((1-epsilon)(1/2+epsilon))/
+   (epsilon(1/4-epsilon))] > 0
+за 0<epsilon<1/4.
+
+Следователно J е строго намаляваща по t и непрекъсната.
+Краища:
+J(0)=M=(5/2)ln(2)-h(1/4) ~= 1.1705328,
+J(1/2)=S_B=(3/2)ln(2) ~= 1.0397208,
+J(1)=0.
+
+Q_max(kappa)=(1+t_kappa^2)/2 е вярна при дефиницията
+max{Q_A: Tr_A(rho)=beta, I(A:B)>=kappa}.
+За kappa>M допустимото множество е празно.
+
+Числена проверка, не доказателство:
+20 000 случайни допустими състояния (N tensor id)(psi_beta),
+с N случайна CPTP карта C^3 -> C^2.
+Нарушения на S>=m(t): 0.
+Минимумът на S-m е 0.0037>0.
+
+D2 CLASSIFICATION:
+
+m(t): ESTABLISHED.
+rank-three reduction: ESTABLISHED (extreme-rank); не е необходима
+за общата долна граница.
+polar decomposition: ESTABLISHED.
+spectral reduction: ESTABLISHED.
+Ky Fan majorization: ESTABLISHED.
+attaining construction: ESTABLISHED.
+J(t): ESTABLISHED.
+Q_max(kappa): ESTABLISHED в посочения домейн.
+rank-two classification: заключението ESTABLISHED,
+цитираното доказателство INVALID/INCOMPLETE.
+
+REQUIRED CORRECTIONS:
+
+- В RANK2-EXACT-SECTOR и S8.13.20 да се премахне или поправи
+  критерият "s1=s2".
+- В D2 Part B да се цитира X>0 => rank(rho)>=3,
+  вместо дефектната Thm 6.1 класификация.
+
+NON-IMPLICATIONS:
+
+Не следва единственост на минимизатора.
+Не следва обобщение към други размерности или маргинали.
+Не се правят изводи за други части на S8.13.20 извън
+посочения orthogonality criterion.
+
+======================================================================
+PART II. S8.12 PURITY-GAP COMPRESSION
+======================================================================
+
+EXACT TARGET
+
+Кандидат:
+F_d(kappa/2)-max_{D_I} Q_A >= G(delta_spec,kappa,beta_B)>0.
+
+Схема:
+delta_spec^(pad) <= min_pi ||p-pi(alpha)||_1 + 2*tau
+                 <= Omega(epsilon)+4*sqrt(eta(epsilon))
+                 = Phi(epsilon).
+
+PREMISES AND DEFINITIONS
+
+D_I(kappa;beta_B,0)=
+{rho_AB>=0, Tr(rho)=1, Tr_A(rho)=beta_B, I(A:B)>=kappa}
+(audit-3 §1).
+
+delta_spec =
+min_pi min_{t in Delta_m} ||b_pi-alpha_kappa tensor t||_1,
+за r=rank(beta_B) и размерностите от audit-3 §6.
+
+Padded версията е нова диагностична дефиниция
+(checkpoint §5).
+
+Самият checkpoint (§11) вече отменя grouping lemma и свежда
+статуса до INCOMPLETE. Този одит потвърждава §11 и показва
+конкретно къде и как стъпката пропада.
+
+INDEPENDENT PROOF
+
+§2 — ESTABLISHED.
+
+За чисто ABE:
+I(A:E)=S(A)+S(AB)-S(B)=2S(A)-I(A:B).
+
+Следователно:
+I(A:E)<=2(S(A)-s0).
+
+Quantum Pinsker за естествени логаритми:
+tau<=sqrt(2 I(A:E))<=2 sqrt(S(A)-s0).
+
+От purity envelope:
+Q_A<=F_d(S(A)).
+Строгата монотонност на F_d дава:
+S(A)-s0<=eta(epsilon).
+
+Следователно tau<=2 sqrt(eta(epsilon)).
+
+Забележка: формулата в таблицата на задачата
+"I(A:B)=S(A)+I(A:E)" е грешна. В checkpoint-а е записана
+вярната формула.
+
+§3 — ESTABLISHED.
+
+X=Tr_A[(rho_A tensor I)P].
+0<=X<=I_E, защото P<=I и
+Tr_A(rho_A tensor I)=I_E.
+Tr(X)<=r.
+
+Tr(P sigma)=Tr(rho_E X) и Tr(P sigma)>=1-tau/2.
+Ky Fan:
+Tr(rho_E X)<=sum_{j<=r} t_j.
+Следователно T<=tau/2.
+
+r=rank(rho_AE)=rank(beta_B), а
+dim(E)>=rank(rho_AB)>=r.
+
+§4 — ESTABLISHED.
+
+||t-t'||_1=2T:
+загубената опашка е T, а нормализацията на запазените
+координати добавя общо T.
+
+||rho_AE-rho_A tensor diag(t')||_1<=tau+2T<=2tau.
+
+Mirsky/Lidskii:
+||sort(b^0)-sort(p tensor t')||_1<=2tau.
+Нулите са добавени коректно до обща дължина d*dim(E).
+
+§5 — INVALID.
+
+DIMENSIONAL AUDIT
+
+rho_AE: размерност d*dim(E); спектър b^0 с дължина d*dim(E),
+с r ненулеви компоненти.
+
+p tensor t': d*r ненулеви позиции
+(t' е с дължина най-много r).
+
+p tensor u: d*m позиции, u in Delta_m,
+m=ceil(r/d).
+
+Grouping map f:(i,j)->(i,g(j)) пренася d*r входни
+координати в d*m изходни координати.
+
+Равните дължини се осигуряват с допълване с нули.
+Проблемът не е в дължините, а в сблъсъците при pushforward
+на b^0.
+
+GROUPING COMPATIBILITY — КЛЮЧОВ КОНТРПРИМЕР
+
+Вземаме d=2, r=4,
+p=(0.99,0.01),
+t=(0.99,0.004,0.0031,0.0029).
+
+Точното подреждане на осемте произведения е:
+
+0.9801  (1,1)
+0.0099  (2,1)
+0.00396 (1,2)
+0.003069 (1,3)
+0.002871 (1,4)
+0.00004 (2,2)
+0.000031 (2,3)
+0.000029 (2,4)
+
+Всички стойности са различни. Първите r=4 позиции са
+еднозначно (1,1),(2,1),(1,2),(1,3), със сума 0.997029.
+
+Sorted matching, единственият, за който Mirsky дава <=2*tau,
+поставя b_1,...,b_4 точно там.
+
+При J_1={1,2}, J_2={3,4} изходните кошчета са:
+(1,1),(2,1),(1,1),(1,2).
+
+Следователно b_1 и b_3 попадат в едно и също кошче.
+Затова:
+f_*(b^0)=(b_1+b_3,b_2,b_4,0,...)
+и това не е b.
+
+Твърдението "pushforward-ът на b е точно b" е невярно
+за Mirsky-съвместимото етикетиране.
+
+§5 доказва съществуване на безсблъсъчно етикетиране
+(условие B), но не доказва, че то е Mirsky-оптималното
+(условие A). Следователно §11 е точна.
+
+ЯВЕН ЧИСЛЕН КОНТРПРИМЕР НА МЕЖДИННОТО НЕРАВЕНСТВО
+
+Неравенството:
+||b^0-p tensor u||_1
+<= ||b^0-sort(p tensor t')||_1
+е опровергано с точна аритметика на дроби.
+
+Дадени са нормализирани:
+b=(0.98302055,0.00992950,0.00397180,0.00307815),
+u=(t_1+t_2,t_3+t_4)=(0.994,0.006).
+
+Получава се:
+||b-sort(p tensor t)||_1 = 0.005942,
+||b-sort(p tensor u)||_1 = 0.006036 > 0.005942.
+
+Минимумът по всички пермутации на b спрямо p tensor u
+е 0.006036.
+
+Мрежова проверка с точност 10^-4 за u in Delta_2:
+минимумът е 0.006016 > 0.005942.
+Мрежовата проверка сама по себе си не е доказателство за
+непрекъснатия минимум; точният контрапример на заявеното
+междинно неравенство е отделно посочен.
+
+Това е комбинаторно твърдение за вероятностни вектори
+b,p,t', не quantum countermodel.
+
+C1: конкретният маршрут "Mirsky sorted matching + f"
+е опроверган.
+
+C2: твърдението, че няма никакво grouping-compatible L1
+решение, не следва. Класът не е дефиниран и единичен пример
+не го покрива. Статус: UNRESOLVED.
+
+ALTERNATIVE PERMUTATIONS
+
+Лема:
+за x1>=x2 и y1>=y2,
+
+|x1-y2|+|x2-y1|-|x1-y1|-|x2-y2|
+=2*max(0,min(x1,y1)-max(x2,y2)).
+
+Лемата е доказана чрез представяне на |a-b| като интеграл
+на индикатора за интервала между a и b.
+
+Следователно неоптимална пермутация не нарушава автоматично
+оценката. Размяната е безплатна точно когато интервалите
+[x2,x1] и [y2,y1] имат сечение с мярка нула.
+
+За примера безсблъсъчно етикетиране изисква b_3 и b_4
+да попаднат в различни кошчета, например b_3->(1,3),
+b_4->(2,2). Цената зависи от точните стойности и
+съпоставянето; не е доказана пълна независимост от наличието
+на безплатен маршрут.
+
+REALIZABILITY IN D_I
+
+За чисто ABE:
+I(A:B)=2S(A)-I(A:E).
+
+Диагонален корелиран rho_AE е допустим само ако:
+(i) ненулевият му спектър съвпада със спектъра на beta_B,
+понеже rho_B=beta_B и глобалното състояние е чисто;
+(ii) I(A:E)<=2(S(A)-kappa/2).
+
+За числения пример S(0.99,0.01) ~= 0.056, така че допустими
+са само малки стойности на kappa. Членство в D_I без зададени
+beta_B и kappa не е доказано. Статус: UNRESOLVED.
+
+CORRECTED / ALTERNATIVE ARGUMENT WITHOUT GROUPING
+
+Без grouping, само от §2-§4, дефинираме:
+
+delta_full =
+min_pi min_{t'' in Delta_r}
+||b^0_(d* r)-pi(alpha_kappa tensor t'')||_1,
+
+където b^0 е допълнен с нули до d*r.
+
+Тогава:
+delta_full
+<= min_pi ||p-pi(alpha)||_1 + 2*tau
+<= Omega(epsilon)+4*sqrt(eta(epsilon))
+= Phi(epsilon).
+
+Доказателство:
+
+||b^0-sort(p tensor t')||_1<=2*tau (§4).
+sort(p tensor t') е пермутация на p tensor t', а t' in Delta_r.
+Освен това:
+||p tensor t' - pi(alpha) tensor t'||_1
+=||p-pi(alpha)||_1.
+Не се използва grouping.
+
+delta_full=0 тогава и само тогава, когато beta_B е факторизуем
+в разглеждания смисъл. alpha има пълен носител (s0>0);
+следователно alpha tensor t'' има d*|supp(t'')| ненулеви
+компоненти. Оттук r=d*m и b_+=alpha tensor t''_+.
+
+При r=d*m:
+delta_full<=delta_spec
+чрез вграждане на u в Delta_r с нули.
+Обратното неравенство не е установено.
+
+Следователно G(delta_full,kappa,beta_B)>0 за нефакторизуем
+beta_B е валидна условна конструкция, но е слаба и нова:
+delta_full е нова диагностична величина. Тя не се отъждествява
+с delta_spec и не се интегрира.
+
+Статус:
+PROVED UNDER CONDITIONS.
+Условията са входната уникалност на F_d оптимума от audit-3
+и дефиницията на delta_full.
+
+Качественият резултат "gap>0 за нефакторизуем beta_B"
+вече следва от audit-3: компактност на D_I плюс точен критерий
+за достигане. Допълнителното съдържание на G е монотонната,
+неексплицитна зависимост от дефекта.
+
+COUNTERMODEL TEST
+
+Не съществува допустим D_I контрамодел на качествената теорема
+за gap>0 при нефакторизуем beta_B в рамките на audit-3,
+защото audit-3 гарантира max<F_d(kappa/2), когато достигане
+на envelope equality липсва.
+
+Не е намерен контрамодел на §2-§4.
+Контрапримерът по-горе опровергава междинната лема на §5,
+не крайната качествена теорема.
+
+CLASSIFICATION OF PART II
+
+§2 Pinsker / entropy stability: ESTABLISHED.
+§3 support, Ky Fan tail T<=tau/2: ESTABLISHED.
+§4 truncation 2T and Mirsky sorted estimate: ESTABLISHED.
+§5 grouping (pushforward b^0=b and L1 bound <=2tau):
+REFUTED as the submitted proof step.
+delta_spec^(pad)<=Phi(epsilon): INCOMPLETE.
+Omega(epsilon)->0: ESTABLISHED, conditional on audit-3
+uniqueness of the optimum up to permutation.
+G>0: conditional construction, valid only if delta<=Phi.
+Alternative estimate delta_full<=Phi(epsilon):
+PROVED UNDER CONDITIONS.
+Overall quantitative purity-gap theorem in the checkpoint form:
+INCOMPLETE.
+
+======================================================================
+PART III. L1-L9 AUDIT SUMMARY
+======================================================================
+
+L1 EXACT TARGET:
+Точната D2 минимална глобална ентропия m(t), J(t),
+Q_max(kappa), както и количествената purity-gap компресия
+delta_spec^(pad)<=Phi(epsilon).
+
+L2 PREMISES:
+Прочетените източници и входните зависимости са изброени
+в §0. F_d и единствеността на оптималния спектър са входни
+от audit-3, не са преизвеждани. S8.13 Ky Fan файлът не е
+четен директно в този одит.
+
+L3 CIRCULARITY:
+D2 долните граници и достигащите конструкции са отделени.
+Purity-gap §2-§4 са доказани от посочените зависимости.
+Grouping compatibility не е предпоставена; конкретната
+съвместимост е опровергана за предложения маршрут.
+
+L4 INDEPENDENT PROOF:
+Извършена е алгебрична проверка на Schur reduction,
+polar decomposition, spectral reduction, Ky Fan bounds,
+attainment и D2 tradeoff. За purity gap са проверени
+§2-§4, grouping failure и алтернативната delta_full оценка.
+
+L5 COUNTERMODEL:
+Налице е комбинаторен контрапример на междинната grouping
+оценка и на конкретното Mirsky-plus-grouping съпоставяне.
+Това не е quantum countermodel в D_I и не опровергава
+качествената purity-gap теорема.
+
+L6 PREMISE REMOVAL:
+Rank-three reduction не е нужна за общата долна граница,
+ако се използва предходният all-rank Ky Fan bound.
+Rank-two класификацията е излишна за m(t) след директното
+X>0 => rank>=3 заключение при t>1/2.
+delta_full route изисква audit-3 uniqueness premise.
+
+L7 DOMAIN:
+D2 резултатът е за H_A=C^2, H_B=C^3 и
+beta_B=diag(1/2,1/4,1/4), 0<=t<=1.
+Purity-gap анализът е само в D_I домейна и при условията
+на audit-3. Не се прави размерностно обобщение.
+
+L8 CLASSIFICATION:
+D2 m(t), J(t), Q_max(kappa): ESTABLISHED.
+Rank-two conclusion: ESTABLISHED; cited proof INVALID.
+Purity-gap §2-§4: ESTABLISHED.
+Submitted §5 grouping step: REFUTED.
+delta_spec^(pad)<=Phi: INCOMPLETE.
+delta_full<=Phi: PROVED UNDER CONDITIONS.
+Full quantitative purity-gap theorem: INCOMPLETE.
+
+L9 NON-IMPLICATIONS:
+Не следва единственост на минимизатора.
+Не следва универсалност към други размерности или маргинали.
+Не следва, че всяка grouping-compatible оценка е невъзможна.
+Не следва, че delta_spec<=Phi е невярно; доказан е дефект
+на конкретния маршрут, не невярност на крайната оценка.
+Не следва quantum countermodel в D_I.
+Не се прави причинно, физическо или архитектурно разширение.
+
+======================================================================
+FINAL CLASSIFICATION AND REQUIRED CORRECTIONS
+======================================================================
+
+STRONGEST VALID CONCLUSION
+
+1. D2: m(t), J(t), Q_max(kappa) са ESTABLISHED в посочения
+   фиксиран домейн. Rank-two доказателството е дефектно,
+   но класификационното заключение е вярно и не е необходимо
+   за m(t).
+
+2. S8.12 purity-gap: §2-§4 са ESTABLISHED.
+   §5 е опровергана с конкретен числен контрапример на
+   grouping/Mirsky междинното неравенство.
+   Количествената теорема в checkpoint формата остава INCOMPLETE.
+
+3. Валидна е само по-грубата алтернативна оценка
+   delta_full<=Phi(epsilon), PROVED UNDER CONDITIONS.
+   delta_full е нова диагностична величина и не се промотира,
+   не се отъждествява с delta_spec и не се интегрира.
+
+REQUIRED CORRECTIONS
+
+- RANK2-EXACT-SECTOR и S8.13.20: поправка или премахване
+  на критерия "s1=s2" за ортогоналност на пурификациите.
+- D2 Part B: използване на X>0 => rank(rho)>=3 вместо
+  дефектната rank-two класификация.
+- S8.12 purity-gap checkpoint: §5 grouping lemma остава
+  отхвърлена; delta_spec^(pad)<=Phi остава INCOMPLETE.
+- Не се променят Frozen Core, Canonical Architecture,
+  CE/CE-V, Canonical Volumes или RL Registry.
+
+======================================================================
+REPOSITORY AND ARCHITECTURE STATUS
+======================================================================
+
+WORK_COMPLETED:
+Source-based audit на D2 exact minimum и S8.12 purity-gap
+compression, с изрично разграничаване на прочетените източници,
+входните зависимости, дефектното rank-two доказателство,
+опроверганата grouping стъпка и валидната условна delta_full
+алтернатива.
+
+RESULT:
+D2 exact formulas: ESTABLISHED в посочения домейн.
+Purity-gap quantitative theorem in checkpoint form: INCOMPLETE.
+
+EVIDENCE:
+Източниците и ограниченията са описани в §0.
+Commit 1ba874a133f25201106d401354da7df54aae808b е прочетен
+директно; текущият main HEAD при одита е
+9c5ad90871c1c9fa3d29a346f6544957a72cef04.
+
+FILES:
+New audit:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-INDEPENDENT-AUDIT-D2-EXACT-MINIMUM-AND-PURITY-GAP-2026-12-13-v0.2.txt
+
+Primary D2 checkpoint:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-D2-EXACT-MINIMUM-ENTROPY-AND-PURITY-MUTUAL-INFORMATION-TRADEOFF-2026-12-13-v0.1.txt
+
+Purity-gap candidate checkpoint:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-SPECTRAL-STABILITY-COMPRESSION-AND-PURITY-GAP-CANDIDATE-2026-12-13-v0.1.txt
+
+Superseded access-limited audit:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-CLAUDE-INDEPENDENT-AUDIT-ACCESS-LIMITED-2026-12-13-v0.1.txt
+This file is to be deleted after the replacement audit is committed.
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+
+COMMIT:
+PENDING.
+
+READBACK:
+PENDING.
+
+CONTENT VERIFICATION:
+PENDING.
+
+LIMITATIONS:
+F_d and uniqueness of its optimal spectrum were not reproduced;
+they are inputs from audit-3. S8.13 Ky Fan source was not read
+directly. Current HEAD files were not diffed against commit
+1ba874a. Numerical tests are not proofs.
+
+OPEN DEPENDENCIES:
+Repair of the rank-two orthogonality proof in its source files;
+repair of D2 Part B citation;
+a valid route, if one exists, from delta_spec to the purity-gap
+modulus without the refuted grouping step.
+
+NEXT_STEP:
+Preserve this audit as RESEARCH RESULTS ONLY. Do not integrate
+delta_full or promote the incomplete purity-gap theorem.
+Handle source corrections as separate, minimal, justified work.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+CE/CE-V: UNCHANGED.
+CANONICAL VOLUMES: UNCHANGED.
+RL REGISTRY: UNCHANGED.
+ARCHITECTURAL INTEGRATION: NONE.
+
+END OF AUDIT
