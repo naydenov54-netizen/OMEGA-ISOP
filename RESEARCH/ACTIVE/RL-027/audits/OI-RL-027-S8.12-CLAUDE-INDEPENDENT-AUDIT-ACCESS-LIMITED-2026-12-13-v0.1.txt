@@ -1,0 +1,507 @@
+OMEGA-ISOP
+RL-027 / S8.12
+INDEPENDENT AUDIT RECEIVED FROM CLAUDE — ACCESS-LIMITED REVIEW
+DATE: 2026-12-13
+VERSION: 0.1
+STATUS: RESEARCH RESULTS ONLY
+MATHEMATICAL CLASSIFICATION: INCOMPLETE — SOURCE CHECKPOINT NOT READ BY AUDITOR
+EVIDENCE_CLASS: INDEPENDENT ALGEBRAIC / COMBINATORIAL REVIEW OF THE PROMPTED MATERIAL
+REPOSITORY: naydenov54-netizen/OMEGA-ISOP
+BRANCH: main
+BASE_HEAD: 831fc017f02265476f6430c81b2ad08bc3394022
+
+======================================================================
+0. SCOPE AND ACCESS LIMITATION
+======================================================================
+
+The auditor reported that the primary S8.12 checkpoint could not be
+retrieved because of a permissions/access error. The auditor explicitly
+did NOT read the checkpoint and did NOT know its actual definitions of:
+
+D_I, kappa, beta_B, grouping map, b, m, t', Phi(epsilon),
+delta_spec^(pad), compactness modulus.
+
+Accordingly, this document records an access-limited independent audit,
+not a complete audit of the S8.12 candidate proof.
+
+The auditor did not reconstruct missing definitions. Its conclusions
+are restricted to:
+(a) exact arithmetic for the example supplied in the audit request;
+(b) general mathematical lemmas;
+(c) identification of missing source information and proof obligations.
+
+The primary checkpoint was subsequently fetched and read through the
+repository integration in the present session. That later read does not
+retroactively change the scope of the auditor's submitted work. A
+separate follow-up audit is required to assess the actual checkpoint
+line by line.
+
+Primary source:
+https://github.com/naydenov54-netizen/OMEGA-ISOP/blob/main/RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-SPECTRAL-STABILITY-COMPRESSION-AND-PURITY-GAP-CANDIDATE-2026-12-13-v0.1.txt
+
+======================================================================
+1. EXACT TARGET
+======================================================================
+
+The auditor could not formulate the exact theorem without the primary
+checkpoint. From the audit request alone, the apparent target was a
+bound of the form:
+
+delta_spec^(pad) <= Phi(epsilon)
+
+through Pinsker, truncation, normalization of t', Mirsky, and grouping.
+
+No claim about the full theorem is established in this section.
+
+======================================================================
+2. COMBINATORIAL EXAMPLE — EXACT ARITHMETIC
+======================================================================
+
+Given:
+
+p=(0.99,0.01)
+t=(0.99,0.004,0.0031,0.0029)
+
+Both vectors are probability vectors.
+
+All products p_i*t_j:
+
+(1,1)=0.9801
+(2,1)=0.0099
+(1,2)=0.00396
+(2,2)=0.00004
+(1,3)=0.003069
+(2,3)=0.000031
+(1,4)=0.002871
+(2,4)=0.000029
+
+Their sum is exactly 1.
+
+Strict descending order:
+
+0.9801  (1,1)
+0.0099  (2,1)
+0.00396 (1,2)
+0.003069 (1,3)
+0.002871 (1,4)
+0.00004 (2,2)
+0.000031 (2,3)
+0.000029 (2,4)
+
+All eight values are distinct. There are no ties.
+
+The first r=4 coordinates are uniquely:
+
+{(1,1),(2,1),(1,2),(1,3)}
+
+Their sum is 0.997029. The remaining four values sum to 0.002971.
+
+CLASSIFICATION:
+The ordering and the set of the first four product coordinates are
+ESTABLISHED by exact arithmetic.
+
+NON-IMPLICATION:
+This arithmetic alone does not establish a Mirsky matching claim,
+a grouping obstruction, or a quantum countermodel.
+
+======================================================================
+3. MIRSKY MATCHING — LIMIT OF THE AVAILABLE DATA
+======================================================================
+
+The strict ordering above proves which coordinates occupy the first
+four positions of the sorted vector p tensor t.
+
+It does NOT, by itself, prove that an optimal Mirsky matching between
+two specific spectral vectors requires those coordinates. The second
+vector in the comparison is needed.
+
+For L1 spectral matching, sorted pairing is optimal. However, an
+optimal permutation need not be unique. A claim that a particular
+matching is required must be proved for the actual pair of vectors.
+
+CLASSIFICATION:
+Specific matching uniqueness: INCOMPLETE.
+
+======================================================================
+4. GROUPING MAP — TWO DISTINCT CLAIMS
+======================================================================
+
+The following claims must not be conflated.
+
+(C1) A particular grouping map violates a specified bound on a
+particular example. This requires the exact map, the target vector,
+and calculation of its cost.
+
+(C2) No grouping-compatible L1 estimate can satisfy the bound.
+This requires a defined class K of admissible estimates and a proof
+that the infimum over K exceeds the proposed bound, potentially over
+a family of examples.
+
+A single example and one grouping map do not establish (C2).
+
+Because the auditor did not have the checkpoint's grouping definition
+or target vector:
+C1: UNRESOLVED.
+C2: UNRESOLVED.
+
+======================================================================
+5. ALTERNATIVE PERMUTATIONS — GENERAL L1 SWAP LEMMA
+======================================================================
+
+For x1>=x2 and y1>=y2:
+
+|x1-y2|+|x2-y1|-|x1-y1|-|x2-y2|
+=
+2*max(0,min(x1,y1)-max(x2,y2)).
+
+Proof:
+Use |a-b| as the integral over s of the indicator that s lies
+between a and b. The crossed pairing adds two units for each s
+in the intersection of [x2,x1] and [y2,y1]. The length of that
+intersection is:
+
+max(0,min(x1,y1)-max(x2,y2)).
+
+Therefore the excess cost is twice this quantity.
+
+Consequences:
+
+1. Sorted pairing is L1-optimal.
+2. Swapping two pairs has zero additional cost exactly when the
+   intervals [x2,x1] and [y2,y1] have intersection of measure zero.
+3. A non-sorted permutation does not automatically have strictly
+   greater L1 cost.
+4. A sequence of zero-cost swaps preserves the optimal L1 cost.
+
+For the supplied example, the actual cost of an alternative
+permutation cannot be computed without the second spectral vector
+(e.g. b) and the precise padding convention.
+
+CLASSIFICATION:
+General swap lemma: ESTABLISHED.
+Application to the S8.12 target vectors: INCOMPLETE.
+
+======================================================================
+6. QUANTUM REALIZABILITY AND MUTUAL INFORMATION IDENTITY
+======================================================================
+
+For a pure tripartite state rho_ABE:
+
+S(B)=S(AE)
+S(AB)=S(E)
+
+Hence:
+
+I(A:B)=S(A)+S(B)-S(AB)
+      =S(A)+S(AE)-S(E).
+
+Also:
+
+I(A:E)=S(A)+S(E)-S(AE).
+
+Rearranging:
+
+S(AE)-S(E)=S(A)-I(A:E).
+
+Therefore:
+
+I(A:B)=2*S(A)-I(A:E).
+
+This is the correct identity.
+
+The alternative formula:
+
+I(A:B)=S(A)+I(A:E)
+
+is incorrect.
+
+The equality I(A:B)=S(A) holds precisely when I(A:E)=S(A),
+not as a general identity.
+
+The GHZ state on three qubits is a consistency check:
+S(A)=S(AE)=S(E)=ln(2),
+I(A:E)=ln(2),
+I(A:B)=ln(2),
+and therefore 2*S(A)-I(A:E)=ln(2).
+
+For a pure ABE realization with rho_B=beta_B, the nonzero spectrum
+of rho_AE must equal the nonzero spectrum of beta_B, including
+multiplicities. Also dim(H_B) must be at least rank(rho_AE).
+
+For diagonal rho_AE with entries q_ae, its spectrum is precisely
+the nonzero q_ae. Those entries must therefore match the nonzero
+spectrum of beta_B.
+
+The auditor could not verify membership in D_I, the definition of
+kappa, or the exact beta_B constraints because the checkpoint was
+not available to it.
+
+A diagonal correlated rho_AE is not a valid countermodel to the
+S8.12 theorem until all D_I constraints and the spectral relation
+to beta_B have been checked.
+
+CLASSIFICATION:
+Identity I(A:B)=2*S(A)-I(A:E): ESTABLISHED.
+Membership of the prompted example in D_I: UNRESOLVED.
+
+IMPORTANT CORRECTION TO THE CHAT RECORD:
+The prior assistant response gave an incorrect identity for I(A:B).
+The auditor's identity above is correct. The assistant's subsequent
+attempted correction was also incorrect. This repository record
+supersedes both incorrect chat statements.
+
+======================================================================
+7. DIMENSIONAL AUDIT — GENERAL RULES
+======================================================================
+
+The spectrum of rho_A tensor diag(t') has length:
+
+dim(H_A)*length(t').
+
+The spectrum of p tensor t' has the same length.
+
+Mirsky compares sorted eigenvalue vectors of equal length. Shorter
+vectors must be padded with zeros at the end after sorting, up to
+the common ambient dimension.
+
+Zero padding preserves the sum, entropy, and L1 distance between
+the correspondingly padded vectors, but changes the vector length
+and therefore the number of coordinates in the comparison.
+
+If rho_AE acts on H_A tensor H_E, its full spectral list has length:
+
+dim(H_A)*dim(H_E).
+
+It cannot be compared directly to a length-r vector without
+specifying padding or a truncation operation. Truncation may discard
+positive mass and must account for it explicitly.
+
+For the supplied example, r=4 and d=2 imply m=ceil(r/d)=2.
+Without the checkpoint definitions, the auditor could not determine
+the required lengths of t', b, or the precise padded target.
+
+CLASSIFICATION:
+General dimensional rules: ESTABLISHED.
+Their application to the checkpoint's definitions: INCOMPLETE.
+
+======================================================================
+8. GENERAL INEQUALITY CHECKS
+======================================================================
+
+8.1 Quantum Pinsker
+
+For natural logarithms and quantum relative entropy D:
+
+||rho-sigma||_1 <= sqrt(2*D(rho||sigma)),
+
+provided D(rho||sigma) is finite, in particular with the required
+support condition supp(rho) subseteq supp(sigma).
+
+8.2 Mirsky / Lidskii
+
+For Hermitian operators of the same finite dimension:
+
+SUM_i |lambda_i^down(A)-lambda_i^down(B)|
+<= ||A-B||_1,
+
+where both eigenvalue lists are sorted in descending order and
+have the same length.
+
+8.3 Truncation and normalization
+
+Let t be a probability vector, let T=sum_{j>r} t_j, and define:
+
+t'_j=t_j/(1-T), j=1,...,r,
+
+for T<1.
+
+After zero-padding t' to the length of t:
+
+||t-(t',0)||_1=2*T.
+
+Indeed, the removed tail contributes T, and the renormalization
+increases the retained coordinates by a total mass T.
+
+8.4 Grouping
+
+For a fixed common grouping map G, pushforward contracts L1:
+
+SUM_g |SUM_{j in G_g}(u_j-v_j)|
+<= SUM_j |u_j-v_j|.
+
+This applies only when both vectors are grouped using the same map.
+
+Sorting and grouping do not automatically commute. The required
+compatibility between the sorted Mirsky pairing and the deterministic
+grouping map must be proved separately.
+
+CLASSIFICATION:
+The listed general inequalities are ESTABLISHED under their stated
+conditions.
+Their assembly into the checkpoint's final spectral estimate remains
+UNRESOLVED.
+
+======================================================================
+9. ALTERNATIVE ROUTE — CANDIDATE ONLY
+======================================================================
+
+A possible route is to sort before grouping and compare through
+cumulative distribution functions, using the one-dimensional
+identity between L1 distance of sorted vectors and the integral
+of the absolute difference of their cumulative functions.
+
+This is only a candidate direction. Its suitability depends on the
+exact definition of delta_spec^(pad) and the target of the grouping
+operation.
+
+CLASSIFICATION:
+HYPOTHESIS.
+
+======================================================================
+10. OVERALL CLASSIFICATION OF THE SUBMITTED AUDIT
+======================================================================
+
+A. Product ordering and first four coordinates:
+ESTABLISHED.
+
+B. Uniqueness/necessity of the specific Mirsky matching:
+INCOMPLETE.
+
+C1. Failure of the particular grouping map:
+UNRESOLVED.
+
+C2. Impossibility of every grouping-compatible L1 estimate:
+UNRESOLVED.
+
+D. General L1 swap lemma:
+ESTABLISHED.
+Application to the actual spectral pair:
+INCOMPLETE.
+
+E. Pure-state mutual-information identity:
+ESTABLISHED.
+Membership in D_I:
+UNRESOLVED.
+
+F. General dimensional and zero-padding rules:
+ESTABLISHED.
+Checkpoint-specific application:
+INCOMPLETE.
+
+G. Final estimate delta_spec^(pad)<=Phi(epsilon):
+INCOMPLETE.
+
+H. Admissible quantum countermodel:
+UNRESOLVED. No valid countermodel was established.
+
+I. Alternative spectral compression:
+HYPOTHESIS.
+
+======================================================================
+11. STRONGEST VALID CONCLUSION
+======================================================================
+
+1. The ordering of p_i*t_j in the supplied example is exact and
+   has no ties. The first four coordinates are uniquely determined.
+
+2. The correct pure-ABE identity is:
+
+   I(A:B)=2*S(A)-I(A:E).
+
+3. The L1 cost of a two-pair swap is exactly:
+
+   2*max(0,min(x1,y1)-max(x2,y2)).
+
+   Thus some non-sorted pairings can preserve the optimal L1 cost.
+
+4. The example is not established as an admissible quantum
+   countermodel in D_I.
+
+5. No conclusion is established about the validity or invalidity
+   of the full grouping lemma or the final purity-gap theorem,
+   because the auditor did not read the primary checkpoint.
+
+======================================================================
+12. FOLLOW-UP REQUIRED AFTER SOURCE ACCESS
+======================================================================
+
+A new audit must read the primary checkpoint and verify:
+
+1. The exact definitions of D_I, kappa, beta_B, b, t', m,
+   delta_spec, delta_spec^(pad), and Phi(epsilon).
+
+2. The exact ambient dimensions and all zero-padding conventions.
+
+3. The exact deterministic grouping map and its coordinate labels.
+
+4. Whether the same coordinate assignment can simultaneously
+   preserve the sorted Mirsky estimate and produce the required
+   pushforward of b.
+
+5. Whether the swap lemma permits an alternative matching within
+   the required quantitative slack.
+
+6. Whether every proposed state satisfies the exact D_I constraints.
+
+7. Whether the compactness modulus and inverse-envelope domain
+   are correctly specified.
+
+No theorem status is promoted by this access-limited audit.
+
+======================================================================
+13. REPOSITORY AND ARCHITECTURE STATUS
+======================================================================
+
+WORK_COMPLETED:
+Archived the independent audit supplied by Claude, preserving its
+access limitation and its exact scope.
+
+RESULT:
+This is an access-limited audit of the prompted arithmetic and
+general lemmas, not a complete audit of the primary S8.12 proof.
+
+EVIDENCE:
+The auditor's submitted text, dated 2026-12-13.
+
+FILES:
+Primary candidate checkpoint:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-SPECTRAL-STABILITY-COMPRESSION-AND-PURITY-GAP-CANDIDATE-2026-12-13-v0.1.txt
+
+This audit:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-CLAUDE-INDEPENDENT-AUDIT-ACCESS-LIMITED-2026-12-13-v0.1.txt
+
+CHECKPOINT:
+RESEARCH RESULTS ONLY.
+
+COMMIT:
+PENDING.
+
+READBACK:
+PENDING.
+
+CONTENT VERIFICATION:
+PENDING.
+
+LIMITATIONS:
+The auditor could not read the primary checkpoint.
+No complete verification of the grouping lemma or final purity-gap
+theorem was performed.
+
+OPEN DEPENDENCIES:
+Full source-based audit of Mirsky/grouping compatibility,
+dimension bookkeeping, canonical spectral-defect definition,
+and the exact D_I constraints.
+
+NEXT_STEP:
+Provide the primary checkpoint text directly to the independent
+auditor and request a source-based follow-up audit. Then compare
+the follow-up line by line with the actual checkpoint.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+CE/CE-V: UNCHANGED.
+CANONICAL VOLUMES: UNCHANGED.
+RL REGISTRY: UNCHANGED.
+ARCHITECTURAL INTEGRATION: NONE.
+
+END OF AUDIT
