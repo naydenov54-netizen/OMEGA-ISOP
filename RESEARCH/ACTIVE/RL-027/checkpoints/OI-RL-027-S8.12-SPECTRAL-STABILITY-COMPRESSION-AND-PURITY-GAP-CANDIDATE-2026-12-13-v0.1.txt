@@ -1,0 +1,552 @@
+OMEGA-ISOP
+RL-027 / S8.12
+СПЕКТРАЛНА КОМПРЕСИЯ И КОЛИЧЕСТВЕНА PURITY GAP: КАНДИДАТ-ДОКАЗАТЕЛСТВО
+
+DOCUMENT_ID: OI-RL-027-S8.12-SPECTRAL-STABILITY-COMPRESSION-AND-PURITY-GAP-CANDIDATE
+DATE: 2026-12-13
+VERSION: 0.1
+STATUS: RESEARCH RESULTS ONLY
+MATHEMATICAL CLASSIFICATION: INCOMPLETE / CANDIDATE PROOF
+EVIDENCE_CLASS: ANALYTICAL REDUCTION WITH EXPLICIT REMAINING AUDIT CONDITIONS
+REPOSITORY: naydenov54-netizen/OMEGA-ISOP
+BRANCH: main
+BASE_HEAD: c0c89c6395bffc865723a884e803b82302358412
+
+======================================================================
+1. ЦЕЛ И ДОМЕЙН
+======================================================================
+
+Целта е да се изведе количествена долна граница за purity gap чрез
+спектралния дефект на фиксирания маргинал beta_B:
+
+F_d(kappa/2) - max_{rho_AB in D_I} Q_A
+>= G(delta_spec,kappa,beta_B).
+
+Работният домейн е крайномерният модел от S8.12:
+
+d=dim(H_A)>=2,
+0<kappa<2*ln(d),
+D_I(kappa;beta_B,0) != empty.
+
+Всички ентропии са с натурален логаритъм.
+
+Определения:
+
+Q_A=Tr(rho_A^2),
+s0=kappa/2,
+F0=F_d(s0),
+epsilon=F0-Q_A>=0.
+
+Нека alpha=alpha_kappa е оптималният спектър от установената
+entropy-purity envelope theorem:
+
+alpha=(x,(1-x)/(d-1),...,(1-x)/(d-1)),
+h(x)+(1-x)*ln(d-1)=s0.
+
+Предходният независим одит установява F_d и единствеността на
+оптималния спектър до пермутация в разглеждания вътрешен домейн.
+Тук това се използва като входна предпоставка, а не се интегрира
+повторно в архитектурата.
+
+======================================================================
+2. ЕНТРОПИЙНА СТАБИЛНОСТ НА МАРГИНАЛА A
+======================================================================
+
+За всяко rho_AB in D_I и всяка пурификация |Omega>_ABE:
+
+I(A:E)=S(rho_A)+S(rho_AB)-S(beta_B)
+      =2*S(rho_A)-I(A:B).
+
+От I(A:B)>=kappa:
+
+I(A:E)<=2*(S(rho_A)-s0).
+
+Quantum Pinsker за естествени логаритми:
+
+||rho_AE-rho_A tensor rho_E||_1
+<=sqrt(2*I(A:E))
+<=2*sqrt(S(rho_A)-s0).
+
+Нека:
+
+eta(epsilon)=F_d^(-1)(F0-epsilon)-s0.
+
+От purity envelope:
+
+Q_A<=F_d(S(rho_A)).
+
+Тъй като Q_A=F0-epsilon и F_d е строго намаляваща:
+
+S(rho_A)<=F_d^(-1)(F0-epsilon),
+S(rho_A)-s0<=eta(epsilon).
+
+Следователно:
+
+tau:=||rho_AE-rho_A tensor rho_E||_1
+<=2*sqrt(eta(epsilon)).
+
+Това заключение се използва само там, където обратната функция
+F_d^(-1) е дефинирана върху съответния интервал.
+
+======================================================================
+3. СПЕКТРАЛНА КОМПРЕСИЯ: НОСИТЕЛ И KY FAN ОПАШКА
+======================================================================
+
+Нека r=rank(beta_B).
+
+Поради чистотата на |Omega>_ABE, rho_AE и beta_B имат един и същ
+ненулев спектър. Нека P=supp(rho_AE), rank(P)=r.
+
+Поставяме:
+
+sigma=rho_A tensor rho_E,
+tau=||rho_AE-sigma||_1.
+
+Определяме оператор върху H_E:
+
+X=Tr_A[(rho_A tensor I_E)P].
+
+Проверка на операторните граници:
+
+X=Tr_A[(sqrt(rho_A) tensor I_E)P(sqrt(rho_A) tensor I_E)].
+
+Равенството е по цикличността на частичната следа спрямо оператори,
+действащи само върху A. Оттук X>=0.
+
+Понеже 0<=P<=I:
+
+0<=X
+<=Tr_A[(rho_A tensor I_E)]
+=I_E.
+
+Освен това:
+
+Tr(X)=Tr[(rho_A tensor I_E)P]
+<=Tr(P)=r,
+
+защото 0<=rho_A<=I_A и P>=0.
+
+Следователно:
+
+0<=X<=I_E,
+Tr(X)<=r.
+
+Понеже Tr(P rho_AE)=1 и P е ефект, а
+Tr(rho_AE-sigma)=0:
+
+Tr(P sigma)>=1-tau/2.
+
+Но:
+
+Tr(P sigma)=Tr(rho_E X).
+
+Нека t_1>=t_2>=... са собствените стойности на rho_E.
+Ky Fan variational principle за положителен contraction X с
+Tr(X)<=r дава:
+
+Tr(rho_E X)<=SUM_{j=1}^r t_j.
+
+Следователно:
+
+SUM_{j=1}^r t_j>=1-tau/2,
+
+а масата на опашката удовлетворява:
+
+T:=SUM_{j>r} t_j<=tau/2.
+
+Тази стъпка е валидна и когато rho_E има по-малко от r
+ненулеви собствени стойности; тогава T=0.
+
+======================================================================
+4. ОТРЯЗВАНЕ И НОРМАЛИЗИРАНЕ
+======================================================================
+
+За T<1 дефинираме нормализирания отрязан спектър:
+
+t'_j=t_j/(1-T), j=1,...,r.
+
+Допълваме t и t' с нули до обща дължина, когато е необходимо.
+
+Тогава:
+
+SUM_j |t_j-t'_j|=2T<=tau.
+
+Следователно:
+
+||rho_E-diag(t')||_1=2T<=tau,
+
+където базисът е избран така, че rho_E е диагонална.
+
+С тензорна мултипликативност на trace norm:
+
+||rho_A tensor rho_E
+  -rho_A tensor diag(t')||_1
+=2T<=tau.
+
+Заедно с първоначалната оценка:
+
+||rho_AE-rho_A tensor diag(t')||_1
+<=tau+2T
+<=2*tau.
+
+Нека b=(b_1,...,b_r) е ненулевият спектър на beta_B,
+допълнен с нули до размерността на H_A tensor H_E.
+По Mirsky eigenvalue perturbation inequality за ермитови оператори:
+
+||b^0-sort(p tensor t')||_1<=2*tau,
+
+където p=spec(rho_A), а sort означава подреждане на спектралните
+компоненти. Тук b^0 означава спектъра на rho_AE с допълнени нули
+до общата размерност.
+
+Това е спектралният L1 контрол, който ще бъде компресиран
+чрез детерминистично групиране.
+
+======================================================================
+5. ДЕТЕРМИНИСТИЧНО ГРУПИРАНЕ И РАЗМЕРНОСТИ
+======================================================================
+
+Поставяме:
+
+m=ceil(r/d).
+
+Разделяме индексите j=1,...,r на m последователни блока
+J_1,...,J_m, всеки с размер най-много d.
+
+Дефинираме:
+
+u_g=SUM_{j in J_g} t'_j, g=1,...,m.
+
+Тогава u е вероятностен вектор с m компонента.
+
+Входните координати на p tensor t' са двойките (i,j),
+1<=i<=d, 1<=j<=r.
+
+Дефинираме детерминистично групиране:
+
+f(i,j)=(i,g), когато j in J_g.
+
+Pushforward-ът на p tensor t' е точно p tensor u, защото:
+
+SUM_{j in J_g} p_i*t'_j=p_i*u_g.
+
+Сега разглеждаме b^0. Във всеки блок J_g има най-много d индекса.
+Можем да разположим най-много един от r ненулеви компонента на b
+във всяка изходна координата (i,g), като за компонентите в даден
+блок изберем различни i. Това е възможно, понеже |J_g|<=d.
+
+Следователно съществува разполагане на b по входните координати
+(i,j), за което pushforward-ът чрез същото f е точно b,
+допълнен с нули до d*m компонента, с точност до пермутация.
+
+Детерминистичното групиране е stochastic map и свива L1
+разстоянието. Следователно:
+
+||b^0-p tensor u||_1
+<=||b^0-sort(p tensor t')||_1
+<=2*tau.
+
+Избираме пермутация на p, която минимизира разстоянието до alpha.
+Пермутацията на A-компонентите индуцира пермутация на координатите
+на p tensor u. От:
+
+||p tensor u-alpha tensor u||_1=||p-alpha||_1
+
+получаваме:
+
+delta_spec^(pad)
+<=min_pi ||p-pi(alpha)||_1+2*tau.
+
+Тъй като tau<=2*sqrt(eta(epsilon)):
+
+delta_spec^(pad)
+<=min_pi ||p-pi(alpha)||_1+4*sqrt(eta(epsilon)).
+
+ВАЖНО ЗА ДЕФИНИЦИЯТА:
+
+Ако r=d*m, това е съвместимо с първоначалния спектрален дефект:
+
+delta_spec=min_pi min_{u in simplex_m}
+||b-pi(alpha tensor u)||_1.
+
+Ако r не се дели на d, използваната величина е отделна
+допълнена дефиниция:
+
+b^0=(b_1,...,b_r,0,...,0), дължина d*ceil(r/d),
+
+delta_spec^(pad)=
+min_pi min_{u in simplex_m}
+||b^0-pi(alpha tensor u)||_1.
+
+Тази padded величина НЕ се идентифицира автоматично със стария
+delta_spec. Тя е нова диагностична дефиниция за този checkpoint
+и не се интегрира в каноничните определения без отделно решение.
+
+======================================================================
+6. МОДУЛ НА СПЕКТРАЛНА СТАБИЛНОСТ
+======================================================================
+
+Дефинираме:
+
+Omega_d,kappa(epsilon)=
+
+max {
+ min_pi ||p-pi(alpha)||_1 :
+
+ p in probability_simplex_d,
+ H(p)>=s0,
+ SUM_i p_i^2>=F0-epsilon
+}.
+
+При epsilon=0 множеството от допустими p съдържа само
+пермутациите на alpha, ако entropy-purity envelope optimizer
+е единствен до пермутация. Следователно:
+
+Omega_d,kappa(0)=0.
+
+Компактността на вероятностния симплекс и непрекъснатостта на
+ентропията, purity и L1-разстоянието дават:
+
+lim_{epsilon->0+} Omega_d,kappa(epsilon)=0.
+
+Това е компактностен аргумент, не числена апроксимация.
+
+От предходните раздели следва:
+
+delta_spec^(pad)
+<=Phi(epsilon),
+
+където:
+
+Phi(epsilon)=Omega_d,kappa(epsilon)
+             +4*sqrt(eta(epsilon)).
+
+При epsilon=0:
+
+Phi(0)=0,
+
+и:
+
+lim_{epsilon->0+} Phi(epsilon)=0.
+
+За r делимо на d, delta_spec^(pad) се заменя с първоначалния
+delta_spec.
+
+======================================================================
+7. КОНСТРУКЦИЯ НА ПОЛОЖИТЕЛНА ВАРИАЦИОННА G
+======================================================================
+
+Избираме:
+
+h=min(1/2,(ln(d)-s0)/2).
+
+Тогава 0<h и s0+h<ln(d).
+
+Дефинираме:
+
+epsilon_cap=F_d(s0)-F_d(s0+h)>0.
+
+За 0<=epsilon<=epsilon_cap:
+
+eta(epsilon)<=h<1/2.
+
+Следователно tau<=2*sqrt(h)<2, което гарантира T<1 и
+валидността на отрязването и нормализирането.
+
+За delta_spec>0 дефинираме:
+
+G(delta_spec,kappa,beta_B)=
+
+min(
+ epsilon_cap,
+ inf{epsilon in (0,epsilon_cap] :
+     Phi(epsilon)>=delta_spec}
+).
+
+Ако множеството е празно, задаваме G=epsilon_cap.
+
+Понеже Phi(epsilon)->0 при epsilon->0+ и delta_spec>0,
+съществува околност на нулата, в която Phi(epsilon)<delta_spec.
+Следователно G>0.
+
+За всяко допустимо състояние:
+
+- ако epsilon>epsilon_cap, тогава epsilon>=G;
+- ако epsilon<=epsilon_cap, от delta_spec<=Phi(epsilon)
+  следва, че epsilon принадлежи на множеството в inf-дефиницията,
+  следователно epsilon>=G.
+
+Така, при валидност на съответната дефиниция на delta_spec:
+
+F_d(kappa/2)-Q_A>=G(delta_spec,kappa,beta_B)>0.
+
+Тъй като D_I е затворено и ограничено в крайномерното
+пространство, а Q_A е непрекъсната, максимумът се достига,
+когато D_I е непразно. Следователно същата граница важи за:
+
+F_d(kappa/2)-max_{rho_AB in D_I} Q_A
+>=G(delta_spec,kappa,beta_B)>0.
+
+Това е вариационна дефиниция на G. Не е затворена елементарна
+формула и не дава точния максимум.
+
+======================================================================
+8. LOOP AUDIT L1-L9
+======================================================================
+
+L1 EXACT TARGET:
+Количествена purity-gap граница чрез спектрален дефект на beta_B.
+
+L2 PREMISES:
+Крайномерност; фиксиран beta_B; d>=2; непразно D_I;
+entropy-purity envelope F_d; Araki-Lieb/Pinsker;
+пурификация; Ky Fan; Mirsky; компактност.
+
+L3 CIRCULARITY:
+G е дефинирана чрез Omega и Phi, но това не е доказателство
+за точен максимум. Изводът използва само доказаната импликация
+delta_spec<=Phi(epsilon). Няма предположение, че търсената
+положителна gap граница вече е вярна.
+
+L4 INDEPENDENT PROOF:
+Дадена е отделна операторна оценка за X, Ky Fan контрол на
+опашката, truncation bound, trace-norm спектрална оценка и
+детерминистично групиране. Пълната независима проверка на
+всички размерностни и дефиниционни детайли остава задължителна.
+
+L5 COUNTERMODEL:
+Не е представен контрапример на компресионната схема.
+Липсата на контрапример не се използва като доказателство.
+
+L6 PREMISE REMOVAL:
+Положителността на G изисква delta_spec>0.
+За стария delta_spec това се отнася до r, делимо на d и
+нефакторизируем спектър. За r неделимо на d се използва
+само отделно означената padded дефиниция.
+
+L7 DOMAIN:
+Крайномерни пространства; 0<kappa<2*ln(d);
+непразно D_I; естествени логаритми; фиксиран маргинал beta_B.
+Граничният случай kappa=2*ln(d) не е включен.
+
+L8 CLASSIFICATION:
+Носителна оценка 0<=X<=I и Tr(X)<=r:
+PROVED UNDER CONDITIONS.
+
+Ky Fan контрол на спектралната опашка:
+PROVED UNDER CONDITIONS.
+
+Truncation/renormalization L1 bound:
+PROVED UNDER CONDITIONS.
+
+Детерминистично групиране при m=ceil(r/d):
+PROVED UNDER CONDITIONS, subject to the stated coordinate assignment.
+
+Спектрална стабилност Omega:
+PROVED UNDER CONDITIONS, using uniqueness of the envelope optimizer
+up to permutation and compactness.
+
+Общата количествена purity-gap теорема:
+INCOMPLETE / CANDIDATE PROOF pending independent audit of the
+full spectral comparison, compatibility with the canonical
+delta_spec definition, and all endpoint/domain dependencies.
+
+L9 NON-IMPLICATIONS:
+Не се доказва точен максимум за нефакторизируем beta_B.
+Не се получава затворена аналитична формула за Omega или G.
+Не се доказва уникалност на глобалния оптимизатор.
+Не се променя Frozen Core.
+Не се променя Canonical Architecture, CE/CE-V или Canonical Volumes.
+Не се променя RL Registry.
+Не се прави архитектурна интеграция.
+Padded delta_spec не се отъждествява със старото delta_spec.
+Локалният резултат не се разширява извън крайномерния домейн.
+
+======================================================================
+9. ОСТАВАЩИ ПРОВЕРКИ
+======================================================================
+
+1. Независима проверка на приложението на Mirsky inequality към
+   rho_AE и rho_A tensor diag(t'), включително нулевите компоненти
+   и общата размерност.
+
+2. Независима проверка на coordinate assignment в grouping map,
+   особено за r неделимо на d, и изрично съпоставяне на входните
+   и изходните индекси.
+
+3. Проверка дали предходната канонична дефиниция на delta_spec
+   допуска само r=d*m. Ако да, padded дефиницията остава отделна.
+
+4. Проверка на компактностния аргумент за Omega и на точното
+   множество, върху което се взема максимумът.
+
+5. Проверка на монотонността и образа на F_d за F_d^(-1),
+   както и на epsilon_cap при всички допустими параметри.
+
+6. Проверка, че всички зависимости от S8.12/S8.13 са точно
+   тези, посочени в настоящия checkpoint.
+
+7. Отделна проверка на случая delta_spec=0. Настоящата положителна
+   G е формулирана само за delta_spec>0.
+
+======================================================================
+10. END-OF-STAGE REPORT
+======================================================================
+
+WORK_COMPLETED:
+Компресирана е кандидат-доказателствената схема за количествена
+purity gap. Изведени са операторната оценка за носителя,
+Ky Fan опашковата граница, truncation bound, spectral L1 control,
+детерминистичното групиране и вариационната функция G.
+
+RESULT:
+Схемата дава условна количествена редукция:
+delta_spec <= Omega(epsilon)+4*sqrt(eta(epsilon)).
+При delta_spec>0 това води до положителна вариационна G, ако
+посочените спектрални и размерностни стъпки бъдат потвърдени
+в независим одит.
+
+EVIDENCE:
+Аналитичните извеждания в Sections 2-7 на този файл.
+
+FILES:
+- RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-INDEPENDENT-AUDIT-3-PURITY-ENVELOPE-ARAKI-LIE-2026-12-13-v0.1.txt
+- RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-EXACT-ATTAINABILITY-RANK-GREATER-THAN-D-2026-12-12-v0.1.txt
+- RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-SPECTRAL-STABILITY-COMPRESSION-AND-PURITY-GAP-CANDIDATE-2026-12-13-v0.1.txt
+
+CHECKPOINT:
+CREATED AS RESEARCH RESULTS ONLY.
+MATHEMATICAL STATUS: INCOMPLETE / CANDIDATE PROOF.
+
+COMMIT:
+PENDING.
+
+READBACK:
+PENDING.
+
+CONTENT VERIFICATION:
+PENDING.
+
+LIMITATIONS:
+No closed-form Omega or G.
+No exact maximum in the non-factorizable sector.
+Padded spectral defect is a separate, non-canonical definition.
+Independent audit of the compression and dimension bookkeeping remains.
+
+OPEN DEPENDENCIES:
+Mirsky spectral comparison; exact grouping-coordinate map;
+canonical delta_spec domain; compactness and inverse-envelope audit.
+
+NEXT_STEP:
+Perform an independent adversarial audit of Sections 3-7, beginning
+with the Mirsky comparison and the grouping-coordinate assignment.
+Do not promote the theorem status before all checks pass.
+
+FROZEN CORE: UNCHANGED.
+CANONICAL ARCHITECTURE: UNCHANGED.
+CE/CE-V: UNCHANGED.
+CANONICAL VOLUMES: UNCHANGED.
+RL REGISTRY: UNCHANGED.
+ARCHITECTURAL INTEGRATION: NONE.
+
+END OF CHECKPOINT
