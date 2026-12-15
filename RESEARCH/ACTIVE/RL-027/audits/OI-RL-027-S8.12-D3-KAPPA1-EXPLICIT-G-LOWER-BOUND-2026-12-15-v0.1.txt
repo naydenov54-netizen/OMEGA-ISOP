@@ -1,0 +1,199 @@
+OMEGA-ISOP
+RL-027 / S8.12
+EXPLICIT LOWER-BOUND REDUCTION FOR g
+CASE: D=3, KAPPA=1
+
+DOCUMENT_ID: OI-RL-027-S8.12-D3-KAPPA1-EXPLICIT-G-LOWER-BOUND
+DATE: 2026-12-15
+VERSION: 0.1
+STATUS: CONDITIONAL ANALYTIC LOWER-BOUND LEMMA
+SCOPE: D=3, KAPPA=1 ONLY
+PARENT_HEAD_BEFORE_RECORD: cd6dddde928e69cd67dcba37cfb25d2d2b6e24d8
+
+======================================================================
+1. PURPOSE
+======================================================================
+
+This record extracts a quantitative lower bound from the previously
+proved analytic positivity result for g on [a,x0).
+
+It does not claim that the numerical root and rho enclosures have
+already been rigorously certified. The lower-bound formula is proved
+conditionally on two explicit inequalities, which are isolated below
+for the next certification step.
+
+======================================================================
+2. INHERITED DEFINITIONS AND PROVED FACTS
+======================================================================
+
+s0 = 1/2
+a = 1/3
+b = x0-rho
+
+h(z) = -z*ln(z)-(1-z)*ln(1-z)
+
+h(zc) = 1/2
+
+h(x0)+(1-x0)*ln(2) = 1/2
+
+t(z) = max(0,(s0-h(z))/(1-z))
+
+U(z) = z^2+(1-z)^2*F_2(t(z))
+
+g(z) = F_3(s0)-U(z)
+
+The preceding analytic record proves:
+
+(i) U'(z) >= c on [zc,x0], where
+
+c = (1-ln(2))/2 > 0.
+
+(ii) g(x0)=0.
+
+Consequently:
+
+g(z) >= c*(x0-z), for z in [zc,x0].
+
+(iii) On [a,zc], t(z)=0 and
+
+U(z)=z^2+(1-z)^2,
+
+which is convex. Hence:
+
+g(z) >= min(g(a),g(zc)), for z in [a,zc].
+
+(iv) The endpoint estimates are:
+
+g(a) >= exp(-1/2)-5/9,
+
+g(zc) >= c*(x0-zc).
+
+======================================================================
+3. EXPLICIT GLOBAL LOWER-BOUND FORMULA
+======================================================================
+
+Assume:
+
+rho > 0,
+b=x0-rho >= zc,
+
+c*rho <= exp(-1/2)-5/9.
+
+For z in [zc,b]:
+
+x0-z >= x0-b = rho,
+
+so:
+
+g(z) >= c*rho.
+
+For z in [a,zc], convexity and the endpoint estimates give:
+
+g(z) >= min(exp(-1/2)-5/9, c*(x0-zc)).
+
+Since b>=zc is equivalent to rho<=x0-zc, we have:
+
+c*rho <= c*(x0-zc).
+
+Together with the third assumption:
+
+g(z) >= c*rho on [a,zc].
+
+Therefore:
+
+MIN_[a,b] g(z) >= c*rho
+
+with
+
+c = (1-ln(2))/2.
+
+Equivalently:
+
+MIN_[a,b] g(z) >= ((1-ln(2))/2)*rho.
+
+This is the desired explicit lower-bound formula, conditional only
+on the three displayed scalar inequalities.
+
+======================================================================
+4. RECOVERED NUMERICAL INPUT
+======================================================================
+
+The recovered Colab live state reported:
+
+rho =
+0.000036912651280221425469040548651924765078481675583212065566781887927430705771302074
+
+c =
+(1-ln(2))/2
+approximately 0.15342640972002734529
+
+c*rho is approximately 0.000005663.
+
+These decimal values are diagnostic approximations only. They are
+not outward-rounded interval certificates.
+
+The root values x0 and zc, and the comparisons
+rho < x0-zc and c*rho < exp(-1/2)-5/9, still require certified
+enclosures before the conditional result can be promoted to an
+unconditional numerical certificate.
+
+======================================================================
+5. CONSEQUENCE IF THE SCALAR CHECKS ARE CERTIFIED
+======================================================================
+
+If the three scalar inequalities in Section 3 are established with
+outward-rounded interval arithmetic or exact rational inequalities,
+then a valid local choice is:
+
+epsilon_loc = (c*rho)/2.
+
+This removes the finite-grid minimum search from this fixed
+D=3, KAPPA=1 positivity subproblem.
+
+It does not establish epsilon_M, epsilon_h, epsilon_cap, eta,
+Omega, or the complete quantitative modulus Psi. Those remain
+separate obligations and must not be inferred from this lemma.
+
+======================================================================
+6. NEXT CERTIFICATION TASK
+======================================================================
+
+Produce rigorous rational/interval enclosures for:
+
+(A) zc, the unique root of h(z)=1/2 in (1/2,1);
+
+(B) x0, the unique relevant root of
+    h(x)+(1-x)*ln(2)=1/2;
+
+(C) rho, using its original defining minimum and the exact
+    definitions of gamma0, t0, T1, T2, C_lin, C_sqrt.
+
+Then certify:
+
+rho > 0,
+rho < x0-zc,
+((1-ln(2))/2)*rho < exp(-1/2)-5/9.
+
+Use outward rounding. High-precision point evaluation alone is
+not a proof of these inequalities.
+
+Do not infer a rigorous rho enclosure merely by copying the
+80-digit Colab decimal output. Reconstruct the defining constants
+and certify the minimum operation.
+
+======================================================================
+7. SCOPE AND GOVERNANCE
+======================================================================
+
+This record concerns only the fixed D=3, KAPPA=1 local g-bound.
+
+No general d>2 extension is claimed.
+
+No change is made to Frozen Core, Frozen Architecture,
+grouping/Mirsky status, delta_spec, delta_spec^(pad),
+rank(beta_B)>d attainability, D2, D4-D6, or any other line.
+
+ARCHITECTURE INTEGRATION: NONE
+STATUS UPGRADE OUTSIDE THIS LEMMA: NOT AUTHORIZED
+
+END OF RECORD
