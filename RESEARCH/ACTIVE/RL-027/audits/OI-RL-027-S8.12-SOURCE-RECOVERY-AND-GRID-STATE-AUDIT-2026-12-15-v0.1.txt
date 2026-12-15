@@ -1,0 +1,466 @@
+OMEGA-ISOP
+RL-027 / S8.12
+SOURCE RECOVERY AND FINITE-GRID STATE AUDIT
+
+DOCUMENT_ID: OI-RL-027-S8.12-SOURCE-RECOVERY-AND-GRID-STATE-AUDIT
+DATE: 2026-12-15
+VERSION: 0.1
+STATUS: SOURCE RECOVERED / CERTIFICATE NOT ESTABLISHED
+EVIDENCE_CLASS: USER-SUPPLIED COLAB HISTORY AND LIVE-STATE OUTPUT
+REPOSITORY: naydenov54-netizen/OMEGA-ISOP
+BRANCH: main
+PARENT_HEAD_BEFORE_THIS_RECORD: 64f01ffaadf5dec8aec357a05e04d5eeefd05964
+
+======================================================================
+0. PURPOSE AND STATUS
+======================================================================
+
+Този запис продължава предходния finite-grid audit от 2026-12-15.
+Предходният статус BLOCKED BY MISSING SOURCE DEFINITIONS се
+актуализира само в тесния смисъл, че оригиналната Colab клетка
+и програмните дефиниции вече са възстановени от notebook history.
+
+Нов статус:
+SOURCE RECOVERED / CERTIFICATE NOT ESTABLISHED.
+
+Това НЕ е доказателство за положителен C_N.
+Не е доказателство за валидността на L_t или L_g.
+Не е интервален сертификат.
+Не е архитектурна интеграция и не променя Frozen Core,
+Frozen Architecture или други замразени елементи.
+
+Източникът на recovery е кодът и изходът, поставени от оператора
+в разговора след изпълнение на READ ONLY Colab extraction cell.
+Настоящият запис не твърди, че самостоятелно е изпълнил notebook-а.
+
+======================================================================
+1. COLAB ENVIRONMENT AND RECOVERY SCOPE
+======================================================================
+
+Предоставена среда:
+Python: 3.13.18
+Platform: Linux-6.6.159+-x86_64-with-glibc2.39
+mpmath: 1.3.0
+NumPy: 2.4.6
+SciPy: 1.16.3
+SymPy: 1.14.0
+mp.dps reported by live diagnostic: 80
+
+Notebook history възстановява основна клетка, озаглавена:
+"OMEGA-ISOP | RL-027 | S8.12
+ d>2 QUANTITATIVE PURITY-GAP NUMERICAL LAB".
+
+Тя съдържа последователно:
+- параметри D=3 и KAPPA=mp.mpf("1.0");
+- entropy/purity функции и bisection;
+- inverse entropy envelope и inverse F;
+- base point x0, y0, R, gamma0, t0;
+- константи H, T1, T2, C_lin, C_sqrt, rho;
+- интервал [a,b];
+- t_of_z, U_of_z, g_of_z;
+- L_t, L_g;
+- endpoint-grid compute_C_N;
+- търсене на положителен C_N;
+- epsilon_cap, eta, Omega, Psi;
+- числени consistency checks и JSON report.
+
+Възстановената втора клетка е самият READ ONLY SOURCE RECOVERY
+код, а не част от оригиналния числен лабораторен алгоритъм.
+
+В извлечения notebook history не са показани отделни оригинални
+дефиниции на run_certificate, profile или precision_check.
+Те не трябва да се приемат за налични в този възстановен блок.
+
+======================================================================
+2. RECOVERED MATHEMATICAL AND PROGRAMMING DEFINITIONS
+======================================================================
+
+Параметри:
+D = 3
+n = D - 1 = 2
+KAPPA = mp.mpf("1.0")
+s0 = kappa/2
+ln_d = ln(3)
+ln_n = ln(2)
+
+Binary entropy:
+h(x) = -x*ln(x) - (1-x)*ln(1-x),
+с h(0)=h(1)=0.
+
+Entropy of alpha:
+entropy_alpha(x,dim) =
+ -x*ln(x) - (dim-1)*y*ln(y),
+където y=(1-x)/(dim-1), като нулевите гранични членове
+се третират като нула.
+
+x_from_entropy(s,dim) решава чрез bisection:
+h(x)+(1-x)*ln(dim-1)=s,
+x in [1/dim,1].
+
+F(dim,s) = x^2 + (dim-1)*y^2,
+където x=x_from_entropy(s,dim) и y=(1-x)/(dim-1).
+
+inverse_F(dim,target) решава F(dim,s)=target чрез bisection.
+
+Base point:
+x0 = x_from_entropy(s0,D)
+q0 = 1-x0
+y0 = q0/n
+R = x0/y0
+F0 = F(D,s0)
+
+gamma0 = 2*y0*(R-1-ln(R))
+t0 = ln(R)/q0
+
+Local constants:
+H = max(
+ abs(ln((1-x0/2)/(x0/2))),
+ abs(ln(q0/x0))
+)
+
+T1 = (ln_d+H)/(q0^2)
+
+T2 = 2/(x0*q0^2) + 2*(ln_d+H)/(q0^3)
+
+C_lin = 4 + 8*T1 + 2*(q0^2)*T2/n
+
+C_sqrt = (q0^2)*T1*sqrt(2*T1)
+
+rho is the minimum of:
+(x0-1/d)/2
+x0/2
+t0/(2*T2)
+ln_n/(2*T1)
+gamma0/(4*C_lin)
+(gamma0/(4*C_sqrt))^2
+
+Interval:
+a = 1/d
+b = x0-rho
+q_min = 1-b
+
+Reduction:
+t_of_z(z) = 0 if z>=1, otherwise
+max(0,(s0-h(z))/(1-z)).
+
+U_of_z(z) = z^2 + (1-z)^2*F(n,t_of_z(z)).
+
+g_of_z(z) = F0-U_of_z(z).
+
+Candidate Lipschitz constants:
+H0 = max(ln_n, ln(1/q_min))
+L_t = ln_d/(q_min^2) + H0/q_min
+L_g = 4 + 2*L_t
+
+Grid:
+Delta_z=(b-a)/N
+z_j=a+j*Delta_z, j=0,...,N
+C_N=min_j g_of_z(z_j)-L_g*Delta_z/2
+
+The grid is endpoint-inclusive. Its covering radius on [a,b]
+is Delta_z/2.
+
+Epsilon and modulus code:
+a0=y0
+h0=min((ln_d-s0)/2,a0^2/16)
+epsilon_h=F0-F(D,s0+h0)
+epsilon_M=min(a0*gamma0/16,a0^2*gamma0/(64*T1))
+epsilon_loc=C_N_star/2
+epsilon_cap=min(epsilon_loc,epsilon_M,epsilon_h)
+
+eta(epsilon)=inverse_F(D,F0-epsilon)-s0
+
+Omega(epsilon)=4*epsilon/gamma0
+ + sqrt(4*T1*epsilon/gamma0)
+
+Psi(epsilon)=Omega(epsilon)
+ + 2*sqrt(eta(epsilon))*(1+2/a0)
+
+The above are recovered code definitions, not an endorsement
+that every constant or inequality used by the code is analytically
+valid. Their proof obligations are listed below.
+
+======================================================================
+3. LIVE-STATE OUTPUT SUPPLIED BY OPERATOR
+======================================================================
+
+Diagnostic output:
+mp.dps = 80
+D = 3
+KAPPA = 1.0
+
+a =
+0.33333333333333333333333333333333333333333333333333333333333333333333333333333333
+
+b =
+0.86076097154523385310415273191876179643206455316729371296462774651958456606342172
+
+rho =
+0.000036912651280221425469040548651924765078481675583212065566781887927430705771302074
+
+L_t =
+70.825549106756782340358171620978553322375243711895265008680485654785958785380643
+
+L_g =
+145.65109821351356468071634324195710664475048742379053001736097130957191757076129
+
+The following were NOT DEFINED in the live namespace at the
+time of the diagnostic:
+N_star
+C_N_star
+epsilon_cap
+
+certificate = None
+
+Therefore no successful certificate object was present.
+The main notebook cell's search did not leave a successful
+certificate in the inspected namespace, or the relevant search
+cell did not complete successfully in that live runtime.
+The supplied output alone does not distinguish these possibilities.
+
+The diagnostic also displayed a global object named C_N:
+-2.777640123069493108516068020889064128681372065395763182881213896108904823267378598e-5
+
+CAUTION:
+In the recovered source, C_N is a local variable inside
+compute_C_N(N), while the successful result is stored in
+certificate and later C_N_star. A global C_N object may be stale
+or originate from another execution. It is not accepted as the
+result of the current search. It must not be identified with
+C_N_star without a traceable execution record.
+
+The 11-point domain diagnostic reported:
+
+i=0:
+z=0.33333333333333333333
+t(z)=0
+g(z)=0.19510605640372325257
+
+i=1:
+z=0.38607609715452338531
+t(z)=0
+g(z)=0.22470430068018761871
+
+i=2:
+z=0.43881886097571343729
+t(z)=0
+g(z)=0.24317534841466064784
+
+i=3:
+z=0.49156162479690348926
+t(z)=0
+g(z)=0.25051919960714233996
+
+i=4:
+z=0.54430438861809354124
+t(z)=0
+g(z)=0.24673585425763269507
+
+i=5:
+z=0.59704715243928359322
+t(z)=0
+g(z)=0.23182531236613171317
+
+i=6:
+z=0.6497899162604736452
+t(z)=0
+g(z)=0.20578757393263939425
+
+i=7:
+z=0.70253268008166369717
+t(z)=0
+g(z)=0.16862263895715573832
+
+i=8:
+z=0.75527544390285374915
+t(z)=0
+g(z)=0.12033050743968074538
+
+i=9:
+z=0.80801820772404380113
+t(z)=0.056860301099402402952
+g(z)=0.06165447388472547987
+
+i=10:
+z=0.8607609715452338531
+t(z)=0.69248046674012147229
+g(z)=0.000045485255276532988033
+
+These are point evaluations at 11 diagnostic locations only.
+They are not a full-grid minimum, not a proof of positivity
+between sample points, and not a certified lower bound.
+
+======================================================================
+4. GRID SEARCH CONTROL AND EXECUTION STATE
+======================================================================
+
+Recovered search controls:
+INITIAL_GRID_POWER = 4
+MAX_GRID_POWER = 22
+
+The source attempts N=2^power for power=4,...,22 and stops
+at the first computed C_N>0.
+
+If no positive value is found, it raises RuntimeError:
+"No positive C_N found within MAX_GRID_POWER..."
+
+However, the supplied live-state diagnostic has:
+certificate=None
+N_star undefined
+C_N_star undefined.
+
+This is evidence that no successful certificate is available
+from the inspected live state. It is not enough to conclude
+whether all grid powers were actually exhausted, because the
+full original cell execution log and terminal traceback were
+not supplied.
+
+The old/global C_N value is negative, but because its provenance
+is unknown it is not a valid substitute for the missing
+N-specific compute_C_N return tuple.
+
+No claim is made that a positive C_N exists or does not exist.
+
+======================================================================
+5. MATHEMATICAL PROOF OBLIGATIONS
+======================================================================
+
+A. L_t:
+The formula
+L_t=ln(d)/q_min^2 + H0/q_min
+is present in the recovered code.
+Its derivation and the exact derivative bound for t(z) have
+not yet been independently established in this audit.
+The max(0,...) definition is piecewise; the kink where
+s0-h(z)=0 must be handled in the Lipschitz argument.
+The domain must be shown to remain within the required entropy
+domain for F(n,t(z)).
+
+B. L_g:
+The code uses L_g=4+2*L_t.
+This is a candidate bound only.
+A complete derivation must establish the required Lipschitz
+bound for z^2+(1-z)^2 F(n,t(z)) on the entire [a,b].
+In particular, the factor 2 requires a valid bound on the
+relevant derivative of F(n,s), on the actual range of t(z).
+That derivative bound has not been proved in this record.
+
+C. Grid lower bound:
+If g is L_g-Lipschitz on all of [a,b], the endpoint grid has
+covering radius Delta_z/2, and all node values are rigorously
+bounded below, then:
+inf_[a,b] g >= min_j g(z_j)-L_g*Delta_z/2.
+
+The recovered implementation evaluates nodes using mpmath
+80-digit point arithmetic. It does not use interval arithmetic.
+Therefore the computed C_N is not a rigorous interval lower
+bound, even if a future run returns a positive decimal value.
+
+D. Numerical bisection:
+The source uses 400 bisection iterations and mpmath point
+arithmetic. The code does not propagate certified intervals
+for x_from_entropy, inverse_F, or the derived constants.
+The numerical root values need an independent error analysis
+before they can be used in a strict certificate.
+
+E. epsilon_cap and Psi:
+These are computed only after a successful certificate object
+exists. Since certificate=None and epsilon_cap is undefined
+in the supplied live state, no numerical epsilon_cap or Psi
+output is established by this diagnostic.
+
+======================================================================
+6. RECOVERY LIMITATIONS
+======================================================================
+
+The user-supplied Colab history includes the full principal
+numerical-lab cell and the extraction cell. It does not provide:
+- an independent written analytic derivation for L_t;
+- an independent written analytic derivation for L_g;
+- interval-arithmetic implementation;
+- an execution log proving that all N=2^4,...,2^22 completed;
+- a valid successful certificate object;
+- a traceable provenance for the global C_N object;
+- original profile/run_certificate/precision_check functions
+  as separate definitions.
+
+The source is recovered as executable code, but code recovery
+is not proof recovery.
+
+======================================================================
+7. RELATION TO OTHER S8.12 RESULTS
+======================================================================
+
+This record is confined to the d>2 numerical purity-gap lab
+with D=3 and KAPPA=1.0.
+
+It does not resolve:
+- grouping lemma;
+- Mirsky-optimal matching / grouping-compatible assignment;
+- delta_spec;
+- delta_spec^(pad);
+- rank(beta_B)>d attainability;
+- the independent entropy-gap result;
+- D2 or D4-D6 lines.
+
+No numerical output here is used to upgrade any of those results.
+
+======================================================================
+8. CURRENT ACCEPTANCE STATUS
+======================================================================
+
+SOURCE RECOVERY:
+PASS, for the principal Colab numerical-lab cell supplied
+in notebook history.
+
+PROGRAM DEFINITIONS g(z), t(z):
+RECOVERED.
+
+ENDPOINT GRID CONVENTION:
+RECOVERED.
+
+NUMERICAL PARAMETERS:
+RECOVERED for the supplied run configuration.
+
+LIVE SUCCESSFUL CERTIFICATE:
+NOT PRESENT.
+
+N_star / C_N_star:
+NOT DEFINED in supplied live state.
+
+ANALYTICAL VALIDITY OF L_t:
+NOT ESTABLISHED.
+
+ANALYTICAL VALIDITY OF L_g:
+NOT ESTABLISHED.
+
+RIGOROUS NODE EVALUATIONS:
+NOT ESTABLISHED.
+
+STRICT FINITE-GRID CERTIFICATE:
+NOT ESTABLISHED.
+
+ARCHITECTURE INTEGRATION:
+NONE.
+
+STATUS UPGRADE:
+NOT AUTHORIZED.
+
+======================================================================
+9. NEXT REQUIRED ACTION
+======================================================================
+
+1. Preserve the recovered original cell without edits.
+2. Recover the full original execution output, including the
+   terminal search result or traceback.
+3. Re-run only the exact original grid search with explicit
+   per-power logging, after checking the analytical bounds.
+4. Independently derive or refute L_t on [a,b].
+5. Independently derive or refute L_g on [a,b], including the
+   derivative bound for F(n,s).
+6. If those bounds hold, add rigorous interval enclosures for
+   node evaluations and constants before claiming C_N>0.
+7. Keep this work separate from the unresolved
+   Mirsky/grouping compatibility blocker.
+
+END OF SOURCE RECOVERY AND GRID-STATE AUDIT
