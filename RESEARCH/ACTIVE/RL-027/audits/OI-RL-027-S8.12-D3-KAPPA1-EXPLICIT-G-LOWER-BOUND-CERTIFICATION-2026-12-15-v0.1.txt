@@ -1,0 +1,158 @@
+OMEGA-ISOP
+RL-027 / S8.12
+D=3, KAPPA=1: CERTIFIED EXPLICIT LOWER BOUND FOR THE PURITY-GAP MODULUS
+
+DOCUMENT_ID: OI-RL-027-S8.12-D3-KAPPA1-EXPLICIT-G-LOWER-BOUND-CERTIFICATION
+DATE: 2026-12-15
+VERSION: 0.1
+STATUS: RESEARCH RESULTS ONLY
+MATHEMATICAL CLASSIFICATION: PROVED UNDER THE STATED CONDITIONS
+SCOPE: d=3, kappa=1, finite dimensions, nonempty admissible domain
+BASE_HEAD: b78a0af4958f6d9c39731a8cc6d9278f3f45e9ed
+
+SOURCE RECORDS:
+- OI-RL-027-S8.12-D3-KAPPA1-ANALYTIC-G-POSITIVITY
+  blob bda74fe4f37a076279cace9987060fcd11bab974
+- OI-RL-027-S8.12-D3-KAPPA1-EXPLICIT-G-LOWER-BOUND
+  blob 180d4f24e43fc8c7e96ca8592b008cd7129039ef
+- OI-RL-027-S8.12-D3-KAPPA1-RHO-INTERVAL-CERTIFICATE
+  blob 00fa8c35f1da1196ba6c3558931404b52c574316
+- OI-RL-027-S8.12-D3-KAPPA1-LOCAL-CAP-PSI-CERTIFICATE
+  blob b3bee5730b63ca91c9311a8a0da136b17b11a5f0
+- Rank-capacity proof chain: GitHub Issue #2 comments
+  7708538589, 7718401103, 7718424911, 7718445407, 7718496228
+- Independent consolidated audit: GitHub Issue #2 comment 7723559853
+- Explicit scalar inversion: GitHub Issue #2 comment 7721080305
+
+======================================================================
+1. CERTIFIED FIXED-INSTANCE INPUT
+======================================================================
+
+The analytic g-positivity and exact-rational interval records
+establish, for d=3 and kappa=1:
+
+MIN_[a,b] g(z)>0.0000056304,
+
+and permit:
+epsilon_loc=0.0000028.
+
+The local-cap/PSI certificate establishes:
+
+0.0000006187<epsilon_cap<0.0000006191,
+
+eta(epsilon)<=2*epsilon for 0<=epsilon<=epsilon_cap,
+
+and:
+Psi(epsilon)<0.0836
+for 0<=epsilon<=epsilon_cap.
+
+These are fixed-instance rational-interval results.
+They are not general statements for arbitrary d or kappa.
+
+======================================================================
+2. INDEPENDENT RANK-CAPACITY CONTROL
+======================================================================
+
+The separate rank-capacity proof chain establishes, under its
+finite-dimensional d>2 hypotheses:
+
+D_q(beta_B)<=Psi(epsilon),
+
+where D_q is only shorthand for the two distinct canonical
+defect cases:
+
+- D_q=delta_spec(beta_B), if d divides q;
+- D_q=delta_spec^(pad)(beta_B), if d does not divide q.
+
+The two defects are not identified. No grouping/Mirsky
+compatibility is used.
+
+For d=3, kappa=1, combine this control with the certified
+fixed-instance scalar cap.
+
+On the capped interval:
+Psi(epsilon)
+=4*epsilon/gamma0
+ +sqrt(4*T1*epsilon/gamma0)
+ +2*sqrt(eta(epsilon))*(1+2/a0).
+
+Using:
+gamma0>1.23215,
+T1<151,
+a0>0.0696,
+eta(epsilon)<=2*epsilon,
+
+gives the conservative rational estimate:
+Psi(epsilon)<3.25*epsilon+107*sqrt(epsilon).
+
+======================================================================
+3. EXPLICIT INVERSION
+======================================================================
+
+For delta>0, if:
+Psi(epsilon)>=delta,
+
+then:
+delta<3.25*epsilon+107*sqrt(epsilon).
+
+Put x=sqrt(epsilon). The positive root of:
+3.25*x^2+107*x-delta=0
+
+is:
+x_delta=2*delta/(107+sqrt(11449+13*delta)).
+
+Therefore:
+epsilon>=
+[2*delta/(107+sqrt(11449+13*delta))]^2.
+
+If no epsilon in (0,epsilon_cap] satisfies Psi(epsilon)>=delta,
+the defining infimum is epsilon_cap. Using the certified lower
+cap endpoint yields:
+
+G_3,1(delta)>=
+min(
+  0.0000006187,
+  [2*delta/(107+sqrt(11449+13*delta))]^2
+).
+
+Thus, for every finite-dimensional fixed beta_B with nonempty
+D_I and positive corresponding defect D_q(beta_B)>=delta>0:
+
+F_3(1/2)-max_{rho_AB in D_I(1;beta_B,0)}Tr(rho_A^2)
+>=
+min(
+  0.0000006187,
+  [2*delta/(107+sqrt(11449+13*delta))]^2
+).
+
+The factorisable sector with delta_spec=0 is excluded from
+this positive-gap conclusion, consistently with the exact
+attainability criterion.
+
+======================================================================
+4. SCOPE AND NON-IMPLICATIONS
+======================================================================
+
+PROVED UNDER CONDITIONS:
+- d=3;
+- kappa=1;
+- finite-dimensional systems;
+- nonempty fixed-beta admissible set;
+- positive corresponding canonical defect.
+
+Not proved by this record:
+- a formula for general d or variable kappa;
+- the exact purity maximum in every nonfactorizable sector;
+- uniform positivity as kappa->0+;
+- endpoint kappa=2*ln(3);
+- grouping-compatible Mirsky compression.
+
+This is an explicit fixed-instance strengthening.
+It is not needed for the all-d compactness existence theorem.
+
+FROZEN CORE: UNCHANGED.
+FROZEN ARCHITECTURE: UNCHANGED.
+CANONICAL DEFECTS: UNCHANGED.
+ARCHITECTURE INTEGRATION: NONE.
+
+END OF RECORD
