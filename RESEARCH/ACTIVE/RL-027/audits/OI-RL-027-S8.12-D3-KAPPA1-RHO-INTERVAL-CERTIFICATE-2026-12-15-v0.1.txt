@@ -1,0 +1,322 @@
+OMEGA-ISOP
+RL-027 / S8.12
+RIGOROUS RATIONAL-INTERVAL CERTIFICATE FOR rho AND THE D=3, KAPPA=1 LOCAL g-BOUND
+
+DOCUMENT_ID: OI-RL-027-S8.12-D3-KAPPA1-RHO-INTERVAL-CERTIFICATE
+DATE: 2026-12-15
+VERSION: 0.1
+STATUS: CERTIFIED RATIONAL-INTERVAL ESTIMATES FOR THE FIXED INSTANCE
+SCOPE: D=3, KAPPA=1 ONLY
+PARENT_HEAD_BEFORE_RECORD: 40f92f95673a258debbe61171f8cef8b25f35622
+
+======================================================================
+1. RESULT
+======================================================================
+
+The conditional scalar checks in the preceding explicit lower-bound
+record are now certified.
+
+The resulting conclusions are:
+
+rho is the sixth entry in the defining minimum;
+
+0.00003689 < rho < 0.00003694;
+
+x0-zc > 0.06049;
+
+c*rho < exp(-1/2)-5/9;
+
+MIN_[a,b] g(z) >= c*rho > 0.0000056304,
+
+where c=(1-ln(2))/2 and b=x0-rho.
+
+Consequently, a fixed rational local choice is valid:
+
+epsilon_loc = 0.0000028.
+
+This closes the local quantitative positivity input for the fixed
+D=3, KAPPA=1 instance. It does not close epsilon_M, epsilon_h,
+epsilon_cap, or the complete modulus Psi.
+
+======================================================================
+2. ROOT ENCLOSURES
+======================================================================
+
+Define:
+
+h(z) = -z*ln(z)-(1-z)*ln(1-z)
+
+zc: h(zc)=1/2, zc in (1/2,1).
+
+x0: h(x0)+(1-x0)*ln(2)=1/2, x0 in (1/3,1).
+
+The following rational brackets are certified:
+
+80029/100000 < zc < 80030/100000,
+
+86079/100000 < x0 < 86080/100000.
+
+Endpoint sign enclosures:
+
+h(0.80029)-1/2 is in
+(0.000000135, 0.000000136).
+
+h(0.80030)-1/2 is in
+(-0.00001375, -0.00001374).
+
+h(0.86079)+0.14079*ln(2)-1/2 is in
+(0.00001982, 0.00001984).
+
+h(0.86080)+0.14080*ln(2)-1/2 is in
+(-0.000005322, -0.000005321).
+
+Uniqueness follows from strict monotonicity:
+h is strictly decreasing on (1/2,1), and
+f(x)=h(x)+(1-x)*ln(2) is strictly decreasing for x>1/3.
+
+In particular:
+
+x0-zc > 0.86079-0.80030 = 0.06049 > 0.06.
+
+======================================================================
+3. RIGOROUS LOGARITHM ENCLOSURE METHOD
+======================================================================
+
+All displayed endpoint signs and interval bounds were obtained using
+exact rational arithmetic, not floating-point point evaluations.
+
+For each positive rational x, set:
+
+w=(x-1)/(x+1).
+
+Use the identity:
+
+ln(x)=2*SUM[k=0,...,N-1] w^(2k+1)/(2k+1) + R_N,
+
+with the rigorous remainder bound:
+
+|R_N| <= 2*|w|^(2N+1)/((2N+1)*(1-w^2)).
+
+The computation used N=160. Every partial sum and remainder
+bound is rational. Thus each logarithm at a rational endpoint
+is enclosed by rational endpoints.
+
+Interval addition, subtraction, multiplication and division
+were then performed with exact rational endpoints. Square roots
+were enclosed by integer-square bounds at 30 decimal places.
+
+For a root bracket, monotonicity reduces root certification to
+the two rational endpoint sign checks in Section 2.
+
+======================================================================
+4. RECONSTRUCTION OF rho
+======================================================================
+
+Use the recovered definitions:
+
+q0=1-x0
+y0=q0/2
+R=x0/y0=2*x0/q0
+
+gamma0=2*y0*(R-1-ln(R))
+
+t0=ln(R)/q0
+
+H=max(
+ abs(ln((1-x0/2)/(x0/2))),
+ abs(ln(q0/x0))
+)
+
+Since x0>0.85>2/3, the second absolute logarithm is the larger one.
+Indeed:
+
+x0/q0 > (2-x0)/x0
+
+is equivalent to 3*x0>2. Hence:
+
+H=ln(x0/q0).
+
+Then:
+
+T1=(ln(3)+H)/q0^2
+
+T2=2/(x0*q0^2)+2*(ln(3)+H)/q0^3
+
+C_lin=4+8*T1+q0^2*T2
+
+C_sqrt=q0^2*T1*sqrt(2*T1)
+
+The six entries defining rho are:
+
+r1=(x0-1/3)/2
+
+r2=x0/2
+
+r3=t0/(2*T2)
+
+r4=ln(2)/(2*T1)
+
+r5=gamma0/(4*C_lin)
+
+r6=(gamma0/(4*C_sqrt))^2
+
+rho=min(r1,r2,r3,r4,r5,r6).
+
+Exact rational interval propagation from the root brackets gives:
+
+r1 in (0.2637, 0.2638)
+
+r2 in (0.4303, 0.4305)
+
+r3 in (0.00395, 0.00396)
+
+r4 in (0.00229, 0.00231)
+
+r5 in (0.000245, 0.000246)
+
+r6 in (0.00003689, 0.00003694)
+
+Since the upper endpoint for r6 is strictly below the lower
+endpoint for each of r1,...,r5, the minimum is rigorously r6.
+
+Therefore:
+
+rho=r6
+
+and
+
+0.00003689 < rho < 0.00003694.
+
+All six candidates are strictly positive, so rho>0.
+
+======================================================================
+5. CERTIFICATION OF THE TWO SCALAR CONDITIONS
+======================================================================
+
+First:
+
+rho < 0.00003694 < 0.06 < x0-zc.
+
+Thus:
+
+b=x0-rho > zc.
+
+Second, the rational logarithm enclosure gives:
+
+0.69314 < ln(2) < 0.69315.
+
+Therefore:
+
+0.153 < c=(1-ln(2))/2 < 0.154 < 1/2.
+
+Also:
+
+rho < 0.000037.
+
+Hence:
+
+c*rho < (1/2)*0.000037 = 0.0000185.
+
+For the other side, prove exp(-1/2)>3/5.
+Indeed, from the exponential series, the terms from order 2 onward
+in exp(1/2) have first term 1/8 and successive ratios at most 1/6.
+Thus:
+
+exp(1/2) <= 1+1/2+(1/8)/(1-1/6)
+          = 33/20
+          < 5/3.
+
+Taking reciprocals:
+
+exp(-1/2)>3/5.
+
+Consequently:
+
+exp(-1/2)-5/9 > 3/5-5/9 = 2/45.
+
+Since:
+
+0.0000185 < 2/45,
+
+we obtain:
+
+c*rho < exp(-1/2)-5/9.
+
+Both scalar conditions required by the conditional lower-bound
+lemma are now certified.
+
+======================================================================
+6. CERTIFIED GLOBAL LOWER BOUND FOR g
+======================================================================
+
+The preceding analytic monotonicity/convexity lemma establishes:
+
+MIN_[a,b] g(z) >= c*rho,
+
+provided:
+
+rho>0,
+b=x0-rho>=zc,
+c*rho<=exp(-1/2)-5/9.
+
+Section 5 certifies all three conditions.
+
+Therefore:
+
+MIN_[a,b] g(z) >= c*rho.
+
+Moreover:
+
+rho > 0.00003689 > 0.0000368,
+
+and:
+
+c > 0.153.
+
+Thus:
+
+c*rho > 0.153*0.0000368
+      = 0.0000056304.
+
+The explicit certified result is:
+
+MIN_[a,b] g(z) > 0.0000056304.
+
+A conservative rational choice is therefore:
+
+epsilon_loc = 0.0000028,
+
+which is strictly below (MIN_[a,b] g)/2.
+
+The finite-grid minimum search is unnecessary for this fixed
+D=3, KAPPA=1 local positivity task.
+
+======================================================================
+7. SCOPE, LIMITATIONS, AND GOVERNANCE
+======================================================================
+
+CERTIFIED:
+- rational brackets for zc and x0;
+- exact-rational interval reconstruction of all six rho candidates;
+- identification of the sixth candidate as the minimum;
+- rho positivity and the two scalar comparisons;
+- MIN_[a,b] g > 0.0000056304;
+- valid fixed choice epsilon_loc=0.0000028.
+
+NOT ESTABLISHED BY THIS RECORD:
+- epsilon_M;
+- epsilon_h;
+- epsilon_cap;
+- the full eta/Omega/Psi quantitative closure;
+- any extension beyond D=3, KAPPA=1.
+
+No general d>2 claim is made.
+
+No change is made to Frozen Core, Frozen Architecture,
+grouping/Mirsky status, delta_spec, delta_spec^(pad),
+rank(beta_B)>d attainability, D2, or D4-D6.
+
+ARCHITECTURE INTEGRATION: NONE
+GLOBAL S8.12 STATUS UPGRADE: NOT AUTHORIZED
+
+END OF RECORD
