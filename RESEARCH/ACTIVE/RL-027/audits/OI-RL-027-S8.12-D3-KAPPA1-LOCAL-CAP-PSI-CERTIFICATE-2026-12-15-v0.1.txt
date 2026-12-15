@@ -1,0 +1,372 @@
+OMEGA-ISOP
+RL-027 / S8.12
+D=3, KAPPA=1: CLOSURE OF THE LOCAL SCALAR CAP AND AUXILIARY PSI BOUND
+
+DOCUMENT_ID: OI-RL-027-S8.12-D3-KAPPA1-LOCAL-CAP-PSI-CERTIFICATE
+DATE: 2026-12-15
+VERSION: 0.1
+STATUS: FIXED-INSTANCE RATIONAL-INTERVAL AUDIT
+SCOPE: D=3, KAPPA=1 ONLY
+PARENT_HEAD_BEFORE_RECORD: 3d3fbd56c568f84a24bcfa9f68766b26edfd9c67
+
+======================================================================
+1. PURPOSE AND RESULT
+======================================================================
+
+This record continues the recovered Colab scalar-modulus calculation
+after replacing the finite-grid local positivity input by the
+certified analytic bound from the preceding records.
+
+Recovered definitions:
+
+a0=y0=q0/2
+
+h0=min((ln(3)-s0)/2,a0^2/16)
+
+epsilon_h=F_3(s0)-F_3(s0+h0)
+
+epsilon_M=min(a0*gamma0/16,
+              a0^2*gamma0/(64*T1))
+
+epsilon_cap=min(epsilon_loc,epsilon_M,epsilon_h)
+
+Omega(epsilon)=4*epsilon/gamma0
+               +sqrt(4*T1*epsilon/gamma0)
+
+eta(epsilon)=F_3^(-1)(F_0-epsilon)-s0
+
+Psi(epsilon)=Omega(epsilon)
+              +2*sqrt(eta(epsilon))*(1+2/a0).
+
+The certified local input is:
+
+epsilon_loc=0.0000028.
+
+The exact-rational interval audit establishes:
+
+epsilon_M is its second branch,
+epsilon_cap=epsilon_M,
+
+0.0000006187 < epsilon_cap < 0.0000006191,
+
+epsilon_h > 0.0001540,
+
+and, throughout 0<=epsilon<=epsilon_cap:
+
+0<=Psi(epsilon)<0.0836.
+
+This certifies the scalar cap and the numerical bound on the
+recovered auxiliary expression Psi for this fixed instance.
+
+CRITICAL LIMITATION:
+This record does NOT establish delta_spec<=Psi(epsilon), nor
+does it repair the refuted grouping/Mirsky compatibility step.
+No canonical spectral-defect or purity-gap theorem is inferred
+from the scalar Psi bound alone.
+
+======================================================================
+2. EXACT-RATIONAL ROOT AND BASE-PARAMETER ENCLOSURES
+======================================================================
+
+The verifier uses the rational root brackets already established:
+
+0.80029 < zc < 0.80030,
+
+0.86079 < x0 < 0.86080,
+
+where:
+
+h(zc)=1/2,
+
+h(x0)+(1-x0)*ln(2)=1/2.
+
+The exact-rational logarithm enclosure method is the one in
+the preceding RHO-INTERVAL-CERTIFICATE:
+for rational x>0, with w=(x-1)/(x+1),
+
+ln(x)=2*SUM[k=0,...,159] w^(2k+1)/(2k+1)+R,
+
+|R|<=2*|w|^321/(321*(1-w^2)).
+
+All interval operations use Fraction arithmetic; square roots
+use integer-square enclosures at 30 decimal places.
+
+From q0=1-x0 and a0=q0/2:
+
+0.13920 < q0 < 0.13921,
+
+0.06960 < a0 < 0.069605.
+
+The logarithm interval gives ln(3)>1. Therefore:
+
+(ln(3)-1/2)/2 > 1/4.
+
+Meanwhile:
+
+a0^2/16 < 0.000303.
+
+Hence the active branch is rigorously:
+
+h0=a0^2/16,
+
+with:
+
+0.00030276 < h0 < 0.0003028035015625.
+
+Thus:
+
+0.50030276 < s0+h0 < 0.5003028035015625.
+
+The root x1 defined by:
+
+h(x1)+(1-x1)*ln(2)=s0+h0
+
+is enclosed by:
+
+0.86067 < x1 < 0.86069.
+
+The endpoint signs are certified with exact rational logarithm
+bounds. This bracket is used to evaluate epsilon_h.
+
+======================================================================
+3. INTERVAL RECONSTRUCTION OF epsilon_M AND epsilon_h
+======================================================================
+
+Using the recovered definitions:
+
+q0=1-x0,
+y0=q0/2,
+R=2*x0/q0,
+
+gamma0=q0*(R-1-ln(R)),
+
+H=ln(x0/q0),
+
+T1=(ln(3)+H)/q0^2,
+
+T2=2/(x0*q0^2)+2*(ln(3)+H)/q0^3,
+
+the exact-rational interval propagation gives:
+
+gamma0 in (1.2321547431, 1.2323985558),
+
+T1 in (150.7000033, 150.7259634),
+
+T2 in (2284.9654754, 2285.5126203).
+
+The two epsilon_M candidates satisfy:
+
+a0*gamma0/16
+in (0.00535987, 0.00536132),
+
+a0^2*gamma0/(64*T1)
+in (0.000000618750, 0.000000619069).
+
+The second candidate's upper endpoint is strictly below
+the first candidate's lower endpoint. Therefore:
+
+epsilon_M=a0^2*gamma0/(64*T1),
+
+and:
+
+0.0000006187 < epsilon_M < 0.0000006191.
+
+For epsilon_h, use:
+
+F_3(s)=x(s)^2+(1-x(s))^2/2,
+
+where h(x(s))+(1-x(s))*ln(2)=s.
+
+The root brackets for x0 and x1 give the rigorous interval:
+
+epsilon_h=F_3(s0)-F_3(s0+h0)
+
+in:
+
+(0.00015404355, 0.00020986510).
+
+In particular:
+
+epsilon_h>0.0001540.
+
+Since:
+
+epsilon_loc=0.0000028,
+
+and:
+
+epsilon_M<0.0000006191
+          <epsilon_loc
+          <epsilon_h,
+
+we conclude exactly:
+
+epsilon_cap=epsilon_M.
+
+Therefore:
+
+0.0000006187 < epsilon_cap < 0.0000006191.
+
+======================================================================
+4. INVERSE-ENVELOPE BOUND eta(epsilon)<=2*epsilon
+======================================================================
+
+For d=3, write:
+
+F_3(s)=x^2+(1-x)^2/2,
+
+s=h(x)+(1-x)*ln(2).
+
+Differentiation gives:
+
+F_3'(s)=(3*x-1)/ln((1-x)/(2*x)).
+
+Equivalently:
+
+|F_3'(s)|=(3*x-1)/ln(2*x/(1-x)).
+
+For s in [s0,s0+h0], the root brackets imply:
+
+0.86067 < x(s) < 0.86080.
+
+Hence:
+
+3*x-1 > 1.58201.
+
+Also:
+
+2*x/(1-x) < 16,
+
+so:
+
+ln(2*x/(1-x)) < ln(16)=4*ln(2)<2.8,
+
+using the certified ln(2)<0.7.
+
+It follows that:
+
+|F_3'(s)| > 1.58201/2.8 > 1/2.
+
+For 0<=epsilon<=epsilon_cap<epsilon_h, eta(epsilon) lies
+in [0,h0]. The mean value theorem therefore gives:
+
+epsilon
+=F_3(s0)-F_3(s0+eta(epsilon))
+>eta(epsilon)/2.
+
+Thus:
+
+0<=eta(epsilon)<2*epsilon
+
+throughout the full capped interval.
+
+This is an analytic inverse-envelope estimate, not a pointwise
+numerical approximation.
+
+======================================================================
+5. BOUND FOR Omega AND Psi ON THE CAPPED INTERVAL
+======================================================================
+
+At the cap:
+
+epsilon_cap=a0^2*gamma0/(64*T1).
+
+Therefore the Omega expression simplifies exactly:
+
+Omega(epsilon_cap)
+=4*epsilon_cap/gamma0
+ +sqrt(4*T1*epsilon_cap/gamma0)
+
+=a0^2/(16*T1)+a0/4.
+
+The rational interval verifier gives:
+
+Omega(epsilon_cap)
+in (0.0174020086, 0.0174032594).
+
+For all 0<=epsilon<=epsilon_cap, Omega is nondecreasing.
+The function eta is also nondecreasing, so Psi is nondecreasing.
+
+Using eta(epsilon)<=2*epsilon:
+
+Psi(epsilon)
+<=Omega(epsilon_cap)
+ +2*sqrt(2*epsilon_cap)*(1+2/a0).
+
+Exact-rational interval propagation, including an outward
+integer-square enclosure for the square root, gives the right-hand
+side in:
+
+(0.08355505, 0.08357790).
+
+Consequently, a simple certified bound is:
+
+0<=Psi(epsilon)<0.0836
+
+for every:
+
+0<=epsilon<=epsilon_cap.
+
+======================================================================
+6. REPRODUCIBILITY
+======================================================================
+
+The companion verifier is:
+
+scripts/verify_s8_12_d3_kappa1_local_cap_psi.py
+
+It uses only Python standard-library modules:
+fractions.Fraction and math.isqrt.
+
+All proof assertions are exact rational comparisons.
+Floating-point conversion occurs only in the final display
+function and is not used by any assertion.
+
+The script checks:
+- root endpoint signs;
+- the active h0 branch;
+- the x1 root bracket;
+- all six rho candidates and identification of the minimum;
+- both epsilon_M candidates;
+- epsilon_h;
+- epsilon_cap;
+- the certified Psi upper bound.
+
+Expected terminal conclusion:
+
+ALL EXACT-RATIONAL ASSERTIONS: PASS
+
+======================================================================
+7. SCOPE AND NON-IMPLICATIONS
+======================================================================
+
+CERTIFIED FOR D=3, KAPPA=1:
+- epsilon_loc=0.0000028;
+- epsilon_M is the second branch;
+- epsilon_cap=epsilon_M;
+- 0.0000006187<epsilon_cap<0.0000006191;
+- epsilon_h>0.0001540;
+- eta(epsilon)<=2*epsilon on the capped interval;
+- Psi(epsilon)<0.0836 on the capped interval.
+
+NOT ESTABLISHED:
+- delta_spec<=Psi(epsilon);
+- any replacement for the refuted grouping-compatible Mirsky step;
+- a canonical explicit purity-gap lower bound from this Psi;
+- general d>2 or variable-kappa extension;
+- epsilon_M/epsilon_h formula validity outside the recovered
+  fixed-parameter cell;
+- completion of the independent compactness Gamma route.
+
+The quantum grouping countermodel and its classification remain
+unchanged. This scalar cap audit is not a counterexample to, nor
+a proof of, the direct compactness Gamma theorem.
+
+No change is made to Frozen Core, Frozen Architecture,
+canonical delta_spec, delta_spec^(pad), delta_full, D2, D4-D6,
+or RL Registry.
+
+ARCHITECTURE INTEGRATION: NONE
+GLOBAL S8.12 STATUS UPGRADE: NOT AUTHORIZED
+
+END OF RECORD
