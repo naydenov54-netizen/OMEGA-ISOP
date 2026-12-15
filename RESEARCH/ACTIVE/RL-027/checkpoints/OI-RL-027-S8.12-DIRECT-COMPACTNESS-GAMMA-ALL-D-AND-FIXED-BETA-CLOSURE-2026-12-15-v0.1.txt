@@ -1,0 +1,306 @@
+OMEGA-ISOP
+RL-027 / S8.12
+DIRECT FIXED-AMBIENT COMPACTNESS CLOSURE FOR ALL d>=2
+AND FIXED-BETA PURITY-GAP CONSEQUENCE
+
+DOCUMENT_ID: OI-RL-027-S8.12-DIRECT-COMPACTNESS-GAMMA-ALL-D-AND-FIXED-BETA-CLOSURE
+DATE: 2026-12-15
+VERSION: 0.1
+STATUS: RESEARCH RESULTS ONLY
+MATHEMATICAL CLASSIFICATION: PROVED
+SCOPE: FINITE DIMENSIONS; d>=2; 0<kappa<2*ln(d)
+BASE_HEAD: b78a0af4958f6d9c39731a8cc6d9278f3f45e9ed
+SOURCE_CHECKPOINT_SHA: 92b061e6546c9d63bb343074999b08f8518e5de6
+SOURCE_MASTER_HANDOFF_SHA: 2423ecc6d1e7c0e1f2d7da737acb67f9be974890
+SOURCE_GOVERNANCE_SHA: f855341556eca5845de0f714f923fc86e5107f09
+INDEPENDENT_AUDIT_REFERENCE: GitHub Issue #2, comment 7723559853
+
+======================================================================
+1. EXACT TARGET
+======================================================================
+
+Fix d>=2, an ambient dimension r>=1, and 0<kappa<2*ln(d).
+Let m=ceil(r/d).
+
+For a state beta on C^r, let b_full(beta) be its complete
+r-component spectrum, including zero eigenvalues. Append zeros
+to obtain b_full^0(beta) with exactly d*m components.
+
+Let alpha_kappa be the unique entropy-purity extremal spectrum:
+alpha_kappa=(x,(1-x)/(d-1),...,(1-x)/(d-1)),
+where:
+h(x)+(1-x)*ln(d-1)=kappa/2.
+
+Define the auxiliary fixed-ambient defect:
+delta_bar_(d,r,kappa)(beta)
+= min_pi min_(u in simplex_m)
+  ||b_full^0(beta)-pi(alpha_kappa tensor u)||_1.
+
+For a pair (beta,rho_AB), impose:
+- beta is a state on C^r;
+- rho_AB is a state on C^d tensor C^r;
+- Tr_A(rho_AB)=beta;
+- I(A:B)_rho>=kappa;
+- delta_bar_(d,r,kappa)(beta)>=delta>0.
+
+Set:
+epsilon(rho_AB)=F_d(kappa/2)-Tr(rho_A^2).
+
+Define:
+Gamma_bar(delta;d,r,kappa)
+= inf epsilon(rho_AB)
+over all such admissible pairs.
+
+If the admissible set is empty, set Gamma_bar=+infinity.
+
+THEOREM:
+If the admissible set is nonempty, then:
+Gamma_bar(delta;d,r,kappa)>0.
+
+This holds for every d>=2, every fixed finite r, every
+0<kappa<2*ln(d), and every delta>0.
+
+======================================================================
+2. PROOF
+======================================================================
+
+Step 1. Compactness.
+
+The state spaces in finite dimensions are compact.
+The marginal condition Tr_A(rho_AB)=beta is closed.
+The condition I(A:B)>=kappa is closed because mutual
+information is continuous in finite dimensions.
+The condition delta_bar(beta)>=delta is closed because
+delta_bar is continuous (indeed 1-Lipschitz in the L1
+spectral distance, and hence continuous in trace norm).
+
+Therefore the admissible set of pairs (beta,rho_AB) is compact.
+The function epsilon is continuous and nonnegative on it.
+
+Step 2. Assume Gamma_bar=0.
+
+Compactness implies that the infimum is attained.
+There is an admissible pair (beta_*,rho_*) such that:
+epsilon(rho_*)=0,
+delta_bar(beta_*)>=delta>0.
+
+Write rho_A=Tr_B(rho_*).
+
+Step 3. Purity equality fixes the A-spectrum.
+
+For every bipartite state:
+I(A:B)<=2*S(A).
+
+Since I(A:B)>=kappa:
+S(A)>=kappa/2.
+
+The entropy-purity envelope gives:
+Tr(rho_A^2)<=F_d(S(A))<=F_d(kappa/2),
+because F_d is strictly decreasing on (0,ln(d)).
+
+The equality epsilon=0 means:
+Tr(rho_A^2)=F_d(kappa/2).
+
+Both inequalities must therefore be equalities:
+S(A)=kappa/2,
+spec(rho_A)=alpha_kappa, up to permutation,
+and:
+I(A:B)=2*S(A)=kappa.
+
+For 0<kappa<2*ln(d), every component of alpha_kappa is
+strictly positive. Thus rank(rho_A)=d.
+
+Step 4. Purification forces product structure.
+
+Let |Psi>_ABE be a pure purification of rho_AB.
+
+For pure ABE:
+I(A:B)+I(A:E)=2*S(A).
+
+Since I(A:B)=2*S(A):
+I(A:E)=0.
+
+In finite dimensions, zero mutual information is equivalent
+to product structure:
+rho_AE=rho_A tensor rho_E.
+
+Step 5. Spectral factorization of beta_*.
+
+Across the bipartition B | AE, the nonzero spectra of
+rho_B and rho_AE coincide.
+
+Since:
+rho_AE=rho_A tensor rho_E
+and:
+spec(rho_A)=alpha_kappa,
+
+we obtain:
+spec_+(beta_*)=alpha_kappa tensor t,
+where t=spec_+(rho_E) is a probability vector.
+
+Because alpha_kappa has full rank d:
+rank(beta_*)=d*rank(rho_E).
+
+Since beta_* acts on C^r:
+d*rank(rho_E)<=r.
+
+Therefore:
+rank(t)<=floor(r/d)<=ceil(r/d)=m.
+
+Append zeros to t to obtain u in simplex_m.
+The complete ambient spectrum b_full^0(beta_*) is then,
+up to permutation, exactly alpha_kappa tensor u.
+
+Consequently:
+delta_bar_(d,r,kappa)(beta_*)=0.
+
+This contradicts:
+delta_bar_(d,r,kappa)(beta_*)>=delta>0.
+
+Hence:
+Gamma_bar(delta;d,r,kappa)>0.
+
+The proof uses no reverse Araki-Lieb equality theorem,
+no Pinsker inequality, no Mirsky matching, no grouping map,
+no truncation argument, and no rank-preservation assumption
+along the compactness limit.
+
+======================================================================
+3. FIXED-BETA PURITY-GAP COROLLARY
+======================================================================
+
+Let beta_B be a fixed finite-dimensional state with:
+q=rank(beta_B),
+
+and let:
+D_I(kappa;beta_B,0)
+={rho_AB: Tr_A(rho_AB)=beta_B, I(A:B)>=kappa}
+be nonempty.
+
+Support reduction is valid:
+supp(rho_AB) subseteq H_A tensor supp(beta_B).
+
+Indeed, if P_perp projects onto the orthogonal complement
+of supp(beta_B), then:
+Tr[(I_A tensor P_perp)rho_AB]
+=Tr(P_perp beta_B)=0.
+Positivity of rho_AB implies that its support is contained
+in H_A tensor supp(beta_B).
+
+After reducing B to supp(beta_B), its ambient dimension is q
+and beta_B has full rank q.
+
+Let:
+m_q=ceil(q/d).
+
+Then, and only after this support reduction:
+
+A. If d divides q:
+delta_bar_(d,q,kappa)(beta_B)=delta_spec(beta_B).
+
+B. If d does not divide q:
+delta_bar_(d,q,kappa)(beta_B)=delta_spec^(pad)(beta_B).
+
+These are two separate identities in their respective cases.
+They do not identify delta_spec with delta_spec^(pad).
+
+Let delta_B denote the corresponding canonical defect.
+If delta_B>0, the fixed beta admissible set is a subset
+of the ambient set defining Gamma_bar(delta_B;d,q,kappa).
+
+Therefore:
+F_d(kappa/2)-max_{rho_AB in D_I(kappa;beta_B,0)}
+Tr(rho_A^2)
+>=Gamma_bar(delta_B;d,q,kappa)>0.
+
+The maximum exists because the fixed-beta admissible set
+is compact.
+
+Thus the original fixed-beta quantitative purity-gap target
+is closed for every d>=2 in the finite-dimensional interior
+domain, whenever the corresponding canonical defect is
+positive and D_I is nonempty.
+
+======================================================================
+4. RELATION TO THE OTHER S8.12 ROUTES
+======================================================================
+
+4.1. GROUPING / MIRSKY
+
+The grouping-compatible Mirsky route remains REFUTED in
+the general form recorded in the quantum countermodel.
+This theorem does not repair or use that route.
+
+4.2. RANK-CAPACITY ROUTE
+
+The separate rank-capacity/Omega_d route remains a distinct
+analytic method with its own stated conditions for d>2.
+It is not needed for the all-d compactness theorem.
+
+4.3. SECTION 17
+
+The Section 17 degeneration remains limited to its proved
+d=2, ambient r=4 family. It shows lack of a uniform positive
+lower bound as kappa->0+ in that regime; it does not contradict
+Gamma_bar>0 for each fixed kappa>0.
+
+4.4. D2 AND D4-D6
+
+D2 and D4-D6 remain separate research lines. No transfer or
+integration is made by this result.
+
+======================================================================
+5. NON-IMPLICATIONS AND OPEN ITEMS
+======================================================================
+
+This theorem does NOT provide:
+- an elementary closed-form expression for Gamma_bar;
+- the exact value of max Tr(rho_A^2) in every nonfactorizable
+  fixed-beta sector;
+- a uniform positive lower bound independent of kappa;
+- a theorem at the excluded endpoint kappa=2*ln(d);
+- an extension of Section 17 to arbitrary d,m;
+- any grouping-compatible spectral compression.
+
+The fixed-beta target asks for a positive quantitative modulus,
+not necessarily an elementary formula for that modulus.
+The compactness infimum supplies such a strictly positive
+modulus on each stated fixed-parameter domain.
+
+The exact attainability criterion for q>d and d|q is unchanged.
+In particular, no universal strict nonattainment claim is made:
+if spec_+(beta_B)=alpha_kappa tensor t with rank(t)>=2,
+attainment can occur and delta_spec=0.
+
+======================================================================
+6. FINAL CLASSIFICATION
+======================================================================
+
+FIXED-AMBIENT COMPACTNESS GAMMA:
+PROVED FOR ALL d>=2.
+
+FIXED-BETA PURITY-GAP COROLLARY:
+PROVED FOR ALL d>=2, finite dimensions, 0<kappa<2*ln(d),
+nonempty D_I, and positive corresponding canonical defect.
+
+RANK-CAPACITY ROUTE:
+SEPARATE METHOD; PROVED UNDER ITS STATED CONDITIONS FOR d>2.
+
+GROUPING / MIRSKY COMPRESSION:
+REFUTED IN GENERAL; CLOSED AS A PROOF ROUTE.
+
+SECTION 17:
+PROVED FOR THE ESTABLISHED d=2, r=4 FAMILY;
+NO AUTOMATIC GENERALIZATION.
+
+FINITE-GRID CERTIFICATE:
+NOT REQUIRED FOR THE DIRECT COMPACTNESS THEOREM.
+The original finite-grid record remains source-recovery material;
+its certificate status is separately classified.
+
+ARCHITECTURE INTEGRATION: NONE.
+FROZEN CORE: UNCHANGED.
+CANONICAL DEFECT DEFINITIONS: UNCHANGED.
+RL REGISTRY: NO MATHEMATICAL INTEGRATION.
+
+END OF ADDENDUM
