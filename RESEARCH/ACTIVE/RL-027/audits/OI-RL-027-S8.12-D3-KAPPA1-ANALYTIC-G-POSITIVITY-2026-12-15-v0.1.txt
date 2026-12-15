@@ -1,0 +1,199 @@
+OMEGA-ISOP
+RL-027 / S8.12
+ANALYTIC POSITIVITY OF g ON THE D=3, KAPPA=1 DOMAIN
+
+DOCUMENT_ID: OI-RL-027-S8.12-D3-KAPPA1-ANALYTIC-G-POSITIVITY
+DATE: 2026-12-15
+VERSION: 0.1
+STATUS: ANALYTIC LEMMA / RESEARCH RESULT
+SCOPE: D=3, KAPPA=1 ONLY
+PARENT_HEAD_BEFORE_RECORD: 1aa3b5aa02c26d3151fcc010197b8f1693746855
+
+======================================================================
+1. RESULT
+======================================================================
+
+For the recovered functions
+ t(z)=max(0,(s0-h(z))/(1-z)),
+ U(z)=z^2+(1-z)^2 F_2(t(z)),
+ g(z)=F_3(s0)-U(z),
+
+with s0=1/2, a=1/3, and x0 defined by
+ h(x0)+(1-x0)ln(2)=1/2,
+
+we prove:
+ g(z)>0 for every z in [a,x0).
+
+Consequently, for every rho>0 with b=x0-rho and b>=a,
+ g(z)>0 on [a,b].
+
+This is a direct analytic replacement for the finite-grid
+positivity test for this fixed parameter instance. It does NOT
+supply an explicit numerical lower bound for min_[a,b] g,
+and therefore does NOT by itself assign a rigorous numerical
+value to epsilon_loc or epsilon_cap.
+
+======================================================================
+2. PRELIMINARIES
+======================================================================
+
+Let h(z)=-z ln z-(1-z)ln(1-z).
+
+Let zc be the unique root in (1/2,1) of h(zc)=1/2.
+Since h is strictly decreasing on (1/2,1) and
+h(3/4)=2ln(2)-(3/4)ln(3)>1/2, we have zc>3/4.
+
+For z in [a,zc], h(z)>=1/2:
+on [1/3,1/2], h is increasing and h(1/3)>1/2;
+on [1/2,zc], h is decreasing to 1/2.
+Thus t(z)=0 on [a,zc].
+
+The equation defining x0 is
+ h(x0)+(1-x0)ln(2)=1/2.
+Since 1-x0>0, h(x0)<1/2. Also x0>1/2
+(the defining entropy function is greater than 1/2 at 1/2
+and decreases for x>1/3). Hence x0>zc.
+
+For z in [zc,x0], t(z)>=0 and
+ t'(z)=ln(z/(1-z))/(1-z)
+       +(1/2-h(z))/(1-z)^2 >=0.
+Moreover,
+ t(x0)=ln(2),
+so 0<=t(z)<=ln(2) on [zc,x0].
+
+======================================================================
+3. DERIVATIVE BOUND FOR F_2
+======================================================================
+
+Write s=h(x), x in [1/2,1], and
+ F_2(s)=x^2+(1-x)^2.
+
+With u=2x-1,
+ dF_2/ds
+ = (4x-2)/ln((1-x)/x)
+ = -u/atanh(u).
+
+Since atanh(u)>=u for 0<=u<1, with endpoint values
+understood by continuity:
+ -1 <= F_2'(s) <= 0
+for s in [0,ln(2)].
+
+Also 0<F_2(s)<=1 on this interval.
+
+======================================================================
+4. STRICT MONOTONICITY OF U ON [zc,x0]
+======================================================================
+
+Put q=1-z. On [zc,x0], z>3/4, q<1/4,
+t'(z)>=0, and 0<=t(z)<=ln(2).
+
+Differentiate:
+ U'(z)=2z-2q F_2(t(z))
+       +q^2 F_2'(t(z))*t'(z).
+
+Using F_2<=1 and F_2'>=-1:
+ U'(z)>=2z-2q-q^2*t'(z).
+
+From the definition of t:
+ t'(z)=ln(z/q)/q +(1/2-h(z))/q^2,
+hence
+ q^2*t'(z)=q ln(z/q)+(1/2-h(z)).
+
+Because z<=1 and q<=1/4:
+ q ln(z/q)<=q ln(1/q)<=ln(4)/4.
+The last inequality follows because q ln(1/q) is increasing
+for 0<q<=1/4.
+
+Also 2z-2q=2(2z-1)>=1 and h(z)>=0.
+Therefore:
+ U'(z)>=1-ln(4)/4-1/2
+       =(1-ln(2))/2
+       >0.
+
+Thus U is strictly increasing on [zc,x0].
+
+======================================================================
+5. POSITIVITY ON THE WHOLE DOMAIN
+======================================================================
+
+At x0, the defining equation gives t(x0)=ln(2).
+Since F_2(ln(2))=1/2:
+ U(x0)=x0^2+(1-x0)^2/2=F_3(1/2).
+Therefore g(x0)=0.
+
+Strict increase of U on [zc,x0] implies:
+ g(z)>0 for z in [zc,x0).
+
+On [a,zc], t(z)=0 and F_2(0)=1, so:
+ U(z)=z^2+(1-z)^2.
+This is a convex function. Its maximum on [a,zc]
+is attained at an endpoint.
+
+At a=1/3:
+ U(a)=5/9.
+
+The entropy/purity inequality H_1>=H_2 gives
+ F_3(1/2)>=exp(-1/2)>5/9.
+
+At zc, strict increase on [zc,x0] gives:
+ U(zc)<U(x0)=F_3(1/2).
+
+Hence U(z)<F_3(1/2) throughout [a,zc], so g(z)>0 there.
+
+Combining both intervals:
+ g(z)>0 for all z in [a,x0).
+
+======================================================================
+6. CONSEQUENCES AND LIMITATIONS
+======================================================================
+
+A. For the recovered D=3, KAPPA=1 instance, the proposition
+   "g(z)>0 on [a,b]" follows analytically whenever
+   a<=b<x0. The recovered construction has b=x0-rho;
+   positivity of rho gives b<x0.
+
+B. The finite-grid search is unnecessary for proving strict
+   positivity of g on this fixed interval.
+
+C. This proof does not depend on the proposed constants L_t
+   or L_g. Their independent Lipschitz audit remains useful
+   only if a finite-grid quantitative lower bound is retained
+   for another purpose.
+
+D. Strict positivity on a compact interval implies that the
+   minimum is positive, but this proof has not yet supplied
+   an explicit computable lower bound for min_[a,b] g.
+
+E. Therefore epsilon_loc=C_N/2 and epsilon_cap are not
+   numerically or rigorously established by this lemma alone.
+   A separate explicit lower-bound extraction is required
+   before closing the quantitative modulus Psi.
+
+F. Scope is strictly D=3, KAPPA=1. No general d>2 statement
+   is claimed.
+
+G. No change is made to Frozen Core, Frozen Architecture,
+   grouping/Mirsky status, delta_spec, delta_spec^(pad),
+   rank(beta_B)>d attainability, or any other S8.12 line.
+
+======================================================================
+7. STATUS
+======================================================================
+
+ANALYTIC g-POSITIVITY FOR D=3, KAPPA=1: PROVED IN THIS RECORD
+FINITE-GRID POSITIVITY TEST FOR THIS FIXED INSTANCE: NOT NEEDED
+EXPLICIT NUMERICAL LOWER BOUND FOR min g: OPEN
+epsilon_loc / epsilon_cap: NOT ESTABLISHED
+Psi QUANTITATIVE CLOSURE: NOT ESTABLISHED
+GENERAL d>2 EXTENSION: NOT CLAIMED
+ARCHITECTURE INTEGRATION: NONE
+STATUS UPGRADE OUTSIDE THIS LEMMA: NOT AUTHORIZED
+
+NEXT SHORTEST TASK:
+Derive an explicit lower bound for min_[a,b] g using the
+strict derivative margin (1-ln(2))/2 on [zc,x0] and explicit
+rational enclosures for x0, zc, and rho. This should replace
+the million-point grid with a small certified endpoint/root
+calculation if the required bounds close.
+
+END OF RECORD
