@@ -1,0 +1,380 @@
+OMEGA-ISOP
+RL-027 / S8.12
+ЧАСТИЧЕН НЕЗАВИСИМ ОДИТ НА QUANTITATIVE SPECTRAL STABILITY
+
+DOCUMENT_ID: OI-RL-027-S8.12-QUANTITATIVE-SPECTRAL-STABILITY-PARTIAL-AUDIT
+DATE: 2026-12-17
+VERSION: 0.1
+STATUS: RESEARCH RESULTS ONLY
+AUDIT_CLASS: PARTIAL INDEPENDENT PROOF AUDIT
+BRANCH: main
+
+======================================================================
+0. ИЗТОЧНИК И ОБХВАТ
+======================================================================
+
+Кандидат-доказателство:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-SPECTRAL-STABILITY-COMPRESSION-AND-PURITY-GAP-CANDIDATE-2026-12-13-v0.1.txt
+Git blob SHA: 5129a8f21ffc71d4ffd67da4ac813b697b502172
+
+Зависимост F_d:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-INDEPENDENT-AUDIT-3-PURITY-ENVELOPE-ARAKI-LIE-2026-12-13-v0.1.txt
+Git blob SHA: 7cf97f485393928ed0951a750715ababf5a24e7e
+
+Предходен direct compactness audit:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-DIRECT-COMPACTNESS-INDEPENDENT-VERIFICATION-AND-R-LT-D-REPAIR-2026-12-17-v0.1.txt
+Git blob SHA: 960cf1921f4ae591338d043edc0c75052fc1f4ad
+
+Този audit проверява Sections 2-4, локалните зависимости
+в Sections 6-7 и точната липса в Section 5.
+
+Не се проверява като доказано:
+delta_spec^(pad)<=Phi(epsilon),
+положителната G граница чрез текущия grouping route,
+или точният максимум в нефакторизируемия сектор.
+
+======================================================================
+1. РЕЗУЛТАТ В КРАТЪК ВИД
+======================================================================
+
+ПРОВЕРЕНО С УСЛОВИЯ:
+- entropy-to-marginal stability от Section 2;
+- support projector и операторната оценка X от Section 3;
+- Ky Fan tail estimate T<=tau/2;
+- truncation/normalization и trace-norm estimate от Section 4;
+- Mirsky L1 bound между подредените спектри, при изрично
+  общо допълване с нули до еднаква размерност;
+- компактностният аргумент за Omega(epsilon);
+- непрекъснатостта на eta(epsilon) в използвания интервал;
+- epsilon_cap гарантира T<1.
+
+НЕ Е ДОКАЗАНО:
+- едновременната съвместимост между Mirsky-optimal matching
+  и grouping-compatible assignment;
+- ||b^(d*m)-p tensor u||_1<=2*tau след grouping;
+- delta_spec^(pad)<=Omega(epsilon)+4*sqrt(eta(epsilon));
+- количествената purity-gap граница чрез G за текущия
+  OMEGA-ISOP спектрален дефект.
+
+ДОПЪЛНИТЕЛНА ЛОКАЛНА ПОПРАВКА:
+- G-доказателството трябва изрично да раздели случая,
+  в който множеството в inf-дефиницията е празно.
+
+Обща класификация:
+INCOMPLETE / CANDIDATE PROOF.
+
+======================================================================
+2. SECTION 2 — ENTROPY STABILITY И QUANTUM PINSKER
+======================================================================
+
+Нека:
+s0=kappa/2,
+F0=F_d(s0),
+epsilon=F0-Q_A.
+
+От:
+I(A:B)>=kappa
+и чистата пурификация ABE следва:
+I(A:E)=2*S(A)-I(A:B)
+       <=2*(S(A)-s0).
+
+Quantum Pinsker за естествени логаритми:
+D(rho_AE || rho_A tensor rho_E)
+>=0.5*||rho_AE-rho_A tensor rho_E||_1^2.
+
+Понеже относителната ентропия е I(A:E):
+tau:=||rho_AE-rho_A tensor rho_E||_1
+<=sqrt(2*I(A:E))
+<=2*sqrt(S(A)-s0).
+
+От entropy-purity envelope:
+Q_A<=F_d(S(A)).
+
+С Q_A=F0-epsilon и строго намаляваща F_d:
+F_d(S(A))>=F0-epsilon,
+S(A)<=F_d^(-1)(F0-epsilon).
+
+Следователно:
+S(A)-s0<=eta(epsilon),
+eta(epsilon)=F_d^(-1)(F0-epsilon)-s0,
+и:
+tau<=2*sqrt(eta(epsilon)).
+
+ДОМЕЙН НА ОБРАТНАТА ФУНКЦИЯ:
+За d-измерно състояние:
+1/d<=Q_A<=1.
+Следователно F0-epsilon=Q_A принадлежи на образа
+[1/d,1] на F_d върху [0,ln(d)].
+В локалния режим epsilon<=epsilon_cap:
+F0-epsilon>=F_d(s0+h)>1/d.
+Обратната функция е дефинирана и непрекъсната.
+
+Класификация: VERIFIED WITH CONDITIONS.
+
+======================================================================
+3. SECTION 3 — SUPPORT PROJECTOR, X И KY FAN TAIL
+======================================================================
+
+Нека:
+r=rank(beta_B)=rank(rho_AE),
+P=supp(rho_AE),
+sigma=rho_A tensor rho_E,
+tau=||rho_AE-sigma||_1.
+
+Дефинираме:
+X=Tr_A[(rho_A tensor I_E)P].
+
+Понеже частичната следа е циклична спрямо оператори,
+действащи само върху A:
+X=Tr_A[(sqrt(rho_A) tensor I_E)P(sqrt(rho_A) tensor I_E)].
+
+Оттук:
+X>=0.
+
+От 0<=P<=I:
+0<=X<=Tr_A[rho_A tensor I_E]=I_E.
+
+За trace:
+Tr(X)=Tr[(rho_A tensor I_E)P]
+<=Tr(P)=r,
+защото 0<=rho_A<=I_A.
+
+Следователно:
+0<=X<=I_E,
+Tr(X)<=r.
+
+Тъй като Tr(P*rho_AE)=1 и P е проекторен ефект:
+Tr(P*sigma)>=1-tau/2.
+
+Освен това:
+Tr(P*sigma)=Tr(rho_E X).
+
+Ако t_1>=t_2>=... са собствените стойности на rho_E,
+Ky Fan variational principle за положителен contraction X
+с Tr(X)<=r дава:
+Tr(rho_E X)<=SUM_(j=1)^r t_j.
+
+Следователно:
+SUM_(j=1)^r t_j>=1-tau/2,
+T:=SUM_(j>r)t_j<=tau/2.
+
+Това остава валидно, ако rho_E има по-малко от r
+ненулеви собствени стойности; тогава T=0.
+
+Класификация: VERIFIED WITH CONDITIONS.
+
+======================================================================
+4. SECTION 4 — TRUNCATION, NORMALIZATION И MIRSKY
+======================================================================
+
+За T<1 отрязваме спектъра след първите r компонента:
+t'_j=t_j/(1-T), j<=r,
+t'_j=0, j>r.
+
+Тогава:
+SUM_j |t_j-t'_j|=2*T<=tau.
+
+В собствен базис на rho_E:
+||rho_E-diag(t')||_1=2*T.
+
+Понеже ||rho_A||_1=1:
+||rho_A tensor rho_E-rho_A tensor diag(t')||_1=2*T<=tau.
+
+С триъгълното неравенство:
+||rho_AE-rho_A tensor diag(t')||_1
+<=tau+2*T<=2*tau.
+
+MIRSKY:
+За ермитови оператори на едно и също крайномерно пространство:
+||lambda(X)-lambda(Y)||_1<=||X-Y||_1,
+където спектрите са подредени.
+
+Тук rho_AE и rho_A tensor diag(t') трябва да се разглеждат
+в един и същ H_A tensor H_E. Ако размерностите на спектралните
+списъци се различават след отрязването, нулите се допълват
+до общата размерност. Положителните компоненти на продукта
+са най-много d*r, така че след премахване на излишните нули
+може да се използва общ списък с дължина d*r.
+
+Това дава:
+||b^(d*r)-sort(p tensor t')||_1<=2*tau,
+
+където b^(d*r) означава ненулевия спектър b на beta_B,
+допълнен с нули до d*r, а p=spec(rho_A).
+
+ВАЖНО РАЗГРАНИЧЕНИЕ НА РАЗМЕРНОСТИТЕ:
+- b^(d*r): b, допълнен до d*r; това е размерността
+  за Mirsky comparison с p tensor t'.
+- b^(d*m): b, допълнен до d*m, m=ceil(r/d);
+  това е размерността на delta_spec^(pad).
+Тези два вектора не са един и същ вектор, когато r>m.
+
+Класификация:
+Truncation/normalization: VERIFIED WITH CONDITIONS.
+Mirsky sorted-spectrum bound: VERIFIED WITH CONDITIONS,
+при изрично общо допълване с нули.
+
+======================================================================
+5. SECTION 5 — GROUPING COMPATIBILITY НЕ Е ДОКАЗАНА
+======================================================================
+
+Поставяме:
+m=ceil(r/d).
+
+Разделянето на j=1,...,r на блокове J_g с |J_g|<=d
+и дефиницията:
+u_g=SUM_(j in J_g)t'_j
+са валидни.
+
+Pushforward-ът на p tensor t' чрез:
+f(i,j)=(i,g), когато j in J_g,
+е точно p tensor u, защото:
+SUM_(j in J_g)p_i*t'_j=p_i*u_g.
+
+Това е коректна самостоятелна конструкция.
+
+Отделно, за вектора b може да се избере разполагане,
+при което във всеки блок J_g най-много d ненулеви компонента
+са поставени в различни изходни координати i. Така pushforward-ът
+на b е b, допълнен с нули до d*m компонента.
+
+Това е втора коректна самостоятелна конструкция.
+
+ЛИПСВАЩАТА СТЪПКА:
+Нито една от двете конструкции не доказва, че едно и също
+разполагане на b едновременно:
+(A) реализира Mirsky L1 оценката от Section 4;
+(B) удовлетворява условието за липса на сблъсъци в output bins.
+
+Mirsky контролира оптималното подреждане на спектрите.
+Произволна пермутация, избрана само за grouping, не наследява
+автоматично същата L1 оценка.
+
+Следователно не е установено:
+||b^(d*m)-p tensor u||_1<=2*tau.
+
+Оттук не следва:
+delta_spec^(pad)<=Omega(epsilon)+4*sqrt(eta(epsilon)).
+
+Това е точно липсващата rearrangement/grouping compatibility lemma.
+
+Класификация: INCOMPLETE / NOT ESTABLISHED.
+
+Диагностичният произволен-векторен пример не е квантов
+контрамодел. Той показва само, че съвместимостта не следва
+автоматично за произволни вектори.
+
+======================================================================
+6. SECTION 6 — OMEGA(epsilon) И Phi(epsilon)
+======================================================================
+
+Omega_d,kappa(epsilon) е максимумът на L1-разстоянието
+до пермутациите на alpha върху компактното множество:
+p in probability simplex_d,
+H(p)>=s0,
+SUM_i p_i^2>=F0-epsilon.
+
+При epsilon=0 entropy-purity equality налага p=alpha
+до пермутация, следователно Omega(0)=0.
+
+За epsilon_n->0, ако Omega не клони към нула,
+компактността дава сходяща подредица p_n->p_*.
+Непрекъснатостта на entropy и purity налага p_* да е
+пермутация на alpha, противоречие с положителното L1-разстояние.
+
+Следователно:
+lim_(epsilon->0+)Omega(epsilon)=0.
+
+eta(epsilon)->0 от непрекъснатостта на F_d^(-1).
+Затова формално:
+Phi(epsilon)=Omega(epsilon)+4*sqrt(eta(epsilon))
+клони към нула.
+
+Тази Phi е валидна като функция, но не е доказана като
+горна граница за delta_spec^(pad), защото Section 5 не е доказан.
+
+Класификация:
+Omega compactness modulus: VERIFIED WITH CONDITIONS.
+Phi->0: VERIFIED WITH CONDITIONS.
+delta_spec^(pad)<=Phi: NOT ESTABLISHED.
+
+======================================================================
+7. SECTION 7 — G И ПРАЗНОТО INF-МНОЖЕСТВО
+======================================================================
+
+Изборът:
+h=min(1/2,(ln(d)-s0)/2)
+дава:
+0<h,
+s0+h<ln(d).
+
+epsilon_cap=F_d(s0)-F_d(s0+h)>0.
+
+За epsilon<=epsilon_cap:
+eta(epsilon)<=h<1/2,
+tau<=2*sqrt(h)<2,
+T<=tau/2<1.
+
+Тази част е валидна.
+
+ЛОГИЧЕСКА ПОПРАВКА:
+Нека:
+A={epsilon in (0,epsilon_cap] : Phi(epsilon)>=delta_spec}.
+
+Ако A е непразно, всяко допустимо epsilon<=epsilon_cap,
+за което delta_spec<=Phi(epsilon), принадлежи на A и
+epsilon>=inf(A). Това дава долната граница чрез G.
+
+Ако A е празно, източниковият текст не може да използва
+аргумента "epsilon принадлежи на A". Вместо това трябва
+изрично да се каже:
+ако съществува допустимо състояние с epsilon<=epsilon_cap,
+то доказаната компресионна оценка delta_spec<=Phi(epsilon)
+би означавала epsilon in A, противоречие.
+Следователно при A празно всяко допустимо състояние има
+epsilon>epsilon_cap=G.
+
+Това поправя локалния аргумент за G, но само условно:
+необходимата компресионна оценка от Section 5 остава недоказана.
+
+Класификация:
+epsilon_cap и T<1: VERIFIED WITH CONDITIONS.
+G positivity argument: INCOMPLETE until Section 5 is established
+and the empty-set branch is explicitly incorporated.
+
+======================================================================
+8. ФИНАЛНА КЛАСИФИКАЦИЯ
+======================================================================
+
+VERIFIED WITH CONDITIONS:
+- entropy-to-marginal estimate;
+- Pinsker trace-distance estimate;
+- support projector X bounds;
+- Ky Fan tail T<=tau/2;
+- truncation and normalization;
+- Mirsky comparison of sorted spectra with common dimension;
+- Omega(epsilon)->0;
+- inverse-envelope domain in the local epsilon interval;
+- epsilon_cap ensures T<1.
+
+INCOMPLETE / NOT ESTABLISHED:
+- simultaneous Mirsky-optimal matching and grouping assignment;
+- post-grouping L1 estimate;
+- delta_spec^(pad)<=Phi(epsilon);
+- positive G purity-gap theorem based on that estimate.
+
+Допълнителен локален proof repair:
+G-definition must explicitly handle the empty inf-set case.
+
+Не се променя:
+- direct compactness theorem Gamma_bar;
+- fixed-beta gap consequence;
+- exact gap=0 iff factorization;
+- exact rank(beta_B)>d attainability criterion;
+- delta_spec / delta_spec^(pad) separation;
+- Frozen Core, Frozen Architecture, CE-V, Canonical Volumes,
+  RL Registry или OMEGA Realization Bridge.
+
+======================================================================
+END OF PARTIAL QUANTITATIVE SPECTRAL STABILITY AUDIT
+======================================================================
