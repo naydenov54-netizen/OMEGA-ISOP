@@ -1235,3 +1235,338 @@ S8.13.31 are the highest-priority Phase 3 proof-audit targets.
 ======================================================================
 END OF PHASE 0.2 CONCLUSION READBACK
 ======================================================================
+
+
+======================================================================
+I.6 PHASE 0.3 — SOURCE GAP AUDIT AND STATUS RECONCILIATION
+READBACK: 2026-12-17 / LIVE MAIN
+======================================================================
+
+This section records a source-level reconciliation pass. It does not
+constitute line-by-line reproof of every mathematical derivation.
+Status distinctions are preserved exactly where the repository
+contains conflicting or conditional evidence.
+
+I.6.1 S8.14.2 — ORIGINAL SOURCE, NEW FORMULATION, AND mu*
+
+S142-ORIG
+CLAIM: The original S8.14.2 target and original function mu*(d,K)
+are needed to interpret the historical finite-delta theorem.
+DOMAIN: Original RL-027 S8.14.2 formulation.
+ASSUMPTIONS: Requires the original primary text or an authoritative
+surviving source that defines mu* and its domain.
+EVIDENCE SEARCH: GitHub code search for "mu* S8.14.2 original";
+OI-PH1.2-CLAIM-DEPENDENCY-REGISTER; S8.14.10 source audit;
+S8.14 realization-scope correction.
+STATUS: SOURCE NOT RECOVERED. No repository primary source found.
+The independent new formulation explicitly disclaims reconstruction
+of the original.
+REMAINING CHECK: Search only for an authorized original source
+artifact or recover the exact prior user-supplied original text.
+Do not infer the meaning of mu* from mu_R or mu_exact.
+DEPENDENCIES: Historical S8.14.2/S8.14.7 definitions.
+
+S142-NEW-01
+CLAIM: A new abstract finite-dimensional multiplicity theorem defines
+mu_R(d,n,K) and gives mu_R=floor(1/K) on its stated feasible domain,
+with an exact multiblock residual-profile characterization.
+DOMAIN: Finite-dimensional bipartite quantum states; d<=n and the
+explicit K interval/feasibility hypotheses in the source.
+ASSUMPTIONS: Spectral decomposition, positivity of partial trace,
+Ky Fan inequalities and explicit attainability construction.
+EVIDENCE: checkpoints/OI-RL-027-S8.14.2-INDEPENDENT-MULTIPLICITY-BOUND-2026-12-06-v0.1.txt
+BLOB SHA: 9a9fb89d54e47b13a66de91b13af1c082c2d23bc
+STATUS: SOURCE CLAIMS ANALYTICAL RESULT; separate verification
+checkpoint records independent analytical verification of the
+abstract theorem. No identification with original mu*.
+REMAINING CHECK: Adversarially verify edge cases d=1, s=0,
+boundary K values and necessity of every hypothesis; this is a
+mathematical reproof task, not a missing-source task.
+DEPENDENCIES: Finite-dimensional spectral/partial-trace inequalities.
+
+S142-NEW-02
+CLAIM: Independent mathematical verification of the new mu_R
+formulation, including feasibility, multiplicity bound, construction
+and multiblock flatness.
+DOMAIN: Same abstract finite-dimensional domain as S142-NEW-01.
+ASSUMPTIONS: Verification is scoped only to mu_R, not original mu*.
+The 250-case numerical construction test is corroborative only.
+EVIDENCE: checkpoints/OI-RL-027-S8.14.2-INDEPENDENT-MATHEMATICAL-VERIFICATION-2026-12-06-v0.1.txt
+BLOB SHA: 317c0974e4dfbfa87c903d7c2c5fa9593724cc24
+STATUS: ABSTRACT THEOREM INDEPENDENTLY VERIFIED ACCORDING TO SOURCE;
+OMEGA-ISOP-SPECIFIC ADMISSIBILITY NOT ESTABLISHED.
+REMAINING CHECK: No need to reopen the abstract theorem absent a
+concrete premise gap or counterexample. Keep the 250 numerical cases
+out of the proof basis.
+DEPENDENCIES: S142-NEW-01.
+
+S142-DUPLICATE
+CLAIM: Earlier exact Ky Fan multiplicity draft overlaps the active
+independent multiplicity-bound formulation.
+DOMAIN: Same general abstract problem.
+EVIDENCE: checkpoints/OI-RL-027-S8.14.2-EXACT-KY-FAN-MULTIPLICITY-AND-RESIDUAL-PROFILE-2026-12-06-v0.1.txt
+BLOB SHA: b20d3c66b2af71df6739fdc3770db563bd05a175
+STATUS: SUPERSEDED DUPLICATE / NOT AUTHORITATIVE, explicitly labelled
+inside the source.
+DISPOSITION: Retain for provenance; do not cite as active source and
+do not edit. No deletion is justified.
+
+S142-OMEGA
+CLAIM: The abstract mu_R theorem does not automatically instantiate
+as an OMEGA-ISOP admissible realization.
+DOMAIN: Existing generic realization schema and its possible
+application to RL-027 quantum target.
+EVIDENCE:
+- OMEGA compatibility audit:
+  checkpoints/OI-RL-027-S8.14.2-OMEGA-COMPATIBILITY-AUDIT-2026-12-06-v0.1.txt
+  BLOB SHA: f3f2aa73b6d4dd568a2ec706df3a512601676b1e
+- realization-schema source audit:
+  checkpoints/OI-RL-027-S8.14.2-OMEGA-REALIZATION-SCHEMA-SOURCE-AUDIT-2026-12-06-v0.1.txt
+  BLOB SHA: c2ce32226c28555faf7d99af5995b69004228c44
+- scope correction:
+  checkpoints/OI-RL-027-S8-14-REALIZATION-AUDITS-SCOPE-CORRECTION-2026-12-06-v0.1.txt
+  BLOB SHA: 02cfdc50c4804246bdee0662db2b37eef1ccc0d0
+STATUS: GENERIC SCHEMA EXISTS AT SCHEMATIC LEVEL; target-specific
+Phi_Q and admissible image are NOT ESTABLISHED. This finding applies
+to the new independent S8.14.2 formulation, not to the original
+consolidated RL-027 purity-identifiability theorem.
+REMAINING CHECK: Separate Phase 5 bridge work only if specifically
+authorized; do not invent missing instance-specific definitions.
+DEPENDENCIES: Existing Volume II realization schema; exact RL-027
+quantum object definitions.
+
+S147-01
+CLAIM: S8.14.7 is the parent exact multiblock Ky Fan formulation
+used by S8.14.8 and referenced by S8.14.9.
+DOMAIN: Exact boundary multiblock setting, as described in later
+checkpoints.
+EVIDENCE: S8.14.8 and S8.14.10 source audits; GitHub search for
+S8.14.7.
+STATUS: PRIMARY CHECKPOINT ABSENT FROM LIVE REPOSITORY. Later sources
+say its analytical text was user-supplied in a prior conversation.
+REMAINING CHECK: Recover exact original text from prior user material
+or an authorized archive. Until then, audit downstream uses only
+against the assumptions explicitly restated in S8.14.8/S8.14.9.
+DEPENDENCIES: S8.14.8, S8.14.9.
+
+I.6.2 S8.14.9 — COMPLETE FILE READ, PROOF AUDIT STILL OPEN
+
+S149-01
+CLAIM: Under the S8.14.8 support-overlap estimates and stated
+small-delta conditions, m nearly saturated components force a
+quantitatively near-flat first md spectral sector; at delta=0,
+b_1=...=b_md=K/d. The residual trace is bounded, but the residual
+profile is set-valued and full OMEGA-ISOP residual realizability is
+not established.
+DOMAIN: Finite-dimensional H_A,H_B; dim(H_A)=d; m>=2 selected
+positive eigencomponents; 0<K<1/2; 0<=delta<K; rank(P_j)<=d;
+beta_B>=sum_j lambda_j sigma_j; q=delta/K<1/A_d and
+(m-1)epsilon<1.
+EVIDENCE: checkpoints/OI-RL-027-S8.14.9-MULTIBLOCK-RESIDUAL-SPECTRUM-2026-12-06-v0.1.txt
+BLOB SHA: 43936ddf09e34b0518adee1ecda7af0f32da535c
+READBACK: Entire source (10 sections) fetched; sections 5-10 are
+present. There is no missing post-section-4 file segment.
+STATUS: SOURCE READ AND STRUCTURE INVENTORIED; NOT INDEPENDENTLY
+REPROVED. Its own final classification marks multiblock sector
+PROVED UNDER CONDITIONS, exact delta=0 limit established, residual
+profile non-unique, full OMEGA-ISOP residual realizability unresolved.
+REMAINING CHECK:
+1. Recheck the Gram estimate V*V >= [1-(m-1)epsilon]I.
+2. Confirm rank(V)=md and the operator-order eigenvalue transfer.
+3. Recheck the two-sided bounds L_m<=b_k<=K/d for d<k<=md.
+4. Recheck residual trace endpoints and the l1 estimate.
+5. Check the exact delta=0 argument and nonemptiness condition for
+   the abstract residual set, including s=0.
+6. Verify all uses of S8.14.8 and distinguish abstract spectral
+   feasibility from global quantum and OMEGA-specific realizability.
+DEPENDENCIES: S8.14.8 support geometry; S8.14.7 parent formulation;
+finite-dimensional Ky Fan/eigenvalue monotonicity.
+
+S149-02
+CLAIM: S8.14.10 confirms that S8.14.8-S8.14.9 do not provide full
+finite-delta residual realizability or canonical OMEGA-ISOP acceptance.
+EVIDENCE: checkpoints/OI-RL-027-S8.14.10-OCCAM-AUDIT-AND-EXACT-RESIDUAL-REALIZABILITY-2026-12-06-v0.1.txt
+BLOB SHA: 0f2c92a8b16ab4ddc0777453d4919d3a4f3cb512
+STATUS: SOURCE-LEVEL LIMITATION CONFIRMED; no full realizability claim.
+REMAINING CHECK: Keep finite-delta residual realizability separate
+from the exact delta=0 boundary theorem.
+DEPENDENCIES: S8.14.8, S8.14.9.
+
+I.6.3 D3, KAPPA=1 — FIXED-INSTANCE CERTIFICATE EXISTS; REPLAY PENDING
+
+D3K1-01
+CLAIM: For d=3, kappa=1, finite dimensions, nonempty admissible
+domain and positive corresponding canonical defect, the sources
+claim an explicit positive purity-gap lower bound based on a
+certified scalar cap and rational interval bounds.
+DOMAIN: Fixed d=3, kappa=1 only; positive defect sector. delta_spec
+and delta_spec^(pad) remain distinct.
+EVIDENCE:
+- Analytic g positivity:
+  audits/OI-RL-027-S8.12-D3-KAPPA1-ANALYTIC-G-POSITIVITY-2026-12-15-v0.1.txt
+  BLOB SHA: bda74fe4f37a076279cace9987060fcd11bab974
+- Explicit lower bound:
+  audits/OI-RL-027-S8.12-D3-KAPPA1-EXPLICIT-G-LOWER-BOUND-2026-12-15-v0.1.txt
+  BLOB SHA: 180d4f24e43fc8c7e96ca8592b008cd7129039ef
+- Certification:
+  audits/OI-RL-027-S8.12-D3-KAPPA1-EXPLICIT-G-LOWER-BOUND-CERTIFICATION-2026-12-15-v0.1.txt
+  BLOB SHA: 56d0d98c8ae79451d60aa51bad30178d608dc32a
+- Local cap / Psi interval:
+  audits/OI-RL-027-S8.12-D3-KAPPA1-LOCAL-CAP-PSI-CERTIFICATE-2026-12-15-v0.1.txt
+  BLOB SHA: b3bee5730b63ca91c9311a8a0da136b17b11a5f0
+- Rho interval:
+  audits/OI-RL-027-S8.12-D3-KAPPA1-RHO-INTERVAL-CERTIFICATE-2026-12-15-v0.1.txt
+  BLOB SHA: 00fa8c35f1da1196ba6c3558931404b52c574316
+STATUS: SOURCE CLAIMS PROVED UNDER CONDITIONS; rational interval
+certificates are present. This is stronger than "numerical check only".
+However, the independent verifier/replay requested by the post-audit
+plan has NOT been executed in this pass.
+REMAINING CHECK: Reconstruct the interval arithmetic independently,
+verify every rational enclosure and endpoint, and rerun any available
+certificate code if located. No general d or variable-kappa claim.
+DEPENDENCIES: S8.12 d=3 scalar envelope, rank-capacity estimate,
+Pinsker/purity modulus and canonical defect definition.
+
+I.6.4 D4-D6 — LAYERED EVIDENCE AND DOMAIN TRANSFER LIMIT
+
+D46-01
+CLAIM: D6 simultaneous deletion of seven selected rows from the
+145-facet unrestricted projection, using exactly the other 138
+facets as premises, is claimed by a dedicated exact verifier with
+8,800 rational dual certificates over 50 support-cell closures.
+DOMAIN: Reconstructed RL-027 Omega / spectral candidate domain;
+d=4 and the seven target rows {1,2,3,4,5,8,10}.
+EVIDENCE:
+- Source-scope audit:
+  audits/OI-RL-027-S8.12-D4-D6-SOURCE-SCOPE-AUDIT-2026-12-10-v0.1.txt
+  BLOB SHA: eb8aac6b4ce7a74d9f001604a8b5beb2cecc71d1
+- Exact verification result:
+  audits/OI-RL-027-S8.12-D4-D6-EXACT-VERIFICATION-RESULT-2026-12-10-v1.0.txt
+  BLOB SHA: b86617786dc098adddf8295fbcb194624362fa34
+- 136 one-row omission closure:
+  audits/OI-RL-027-D4-D6-136-ONE-ROW-OMISSION-CLOSURE-ADDENDUM-2026-12-12-v0.1.txt
+  BLOB SHA: e1da66f89e016a14ad0e9c1cc6b904fc9b39ccf1
+- Latest independent audit checkpoint:
+  audits/OI-RL-027-D4-D6-INDEPENDENT-AUDIT-CHECKPOINT-2026-12-12-v0.3.txt
+  BLOB SHA: df3604872f11915ffcf0bc128390434cfb1c4309
+STATUS: A and B in the v0.3 audit are ESTABLISHED CONDITIONAL ON THE
+EXACT RECONSTRUCTED RL-027 OMEGA / ENVELOPE / FM SPECIFICATION.
+C and D are INCOMPLETE (baseline 136 historical derivation and
+historical greedy process). E, correspondence to canonical
+OMEGA-ISOP domain, is NOT ESTABLISHED.
+The v0.3 execution record is externally reported; this session has
+not independently rerun the supplied 8-second audit.
+REMAINING CHECK:
+1. Reconcile source-scope chronology: the earlier source-scope audit
+   examined a predecessor verifier that did not implement simultaneous
+   deletion; the later dedicated D6 verifier is a distinct artifact.
+2. Verify provenance and exact contents of the 145 ambient facets,
+   Fourier-Motzkin output and candidate/support-cell inputs.
+3. Independently reconstruct the 136-row baseline and the removal of
+   rows 23 and 658; historical rationale remains missing.
+4. Verify one-row omission archive and checker against complete
+   input data; retain distinction between exact certificate validation
+   and historical greedy replay.
+5. Keep canonical-domain transfer open; do not generalize beyond
+   reconstructed d=4 domain and seven target rows.
+DEPENDENCIES: D4 Fourier-Motzkin projection, 145 facets, 50 support
+cells, 82 candidates, D6 verifier, exact rational certificate data.
+
+D46-02
+CLAIM: The 136 one-row omission closure addendum reports 8,800/8,800
+dual certificates, full target/cell/candidate coverage, exact
+stationarity in 26 primal coordinates and hardened checker behavior.
+DOMAIN: Same reconstructed d=4 RL-027 Omega / D6 LP.
+EVIDENCE: certificates/OI-RL-027-D4-D6-136-ONE-ROW-OMISSION-CHECKER-v1.1.py
+BLOB SHA: 265b54b7ebd0db5146fe44d14d00c5dd1726c400
+Archive chunk manifest:
+audits/OI-RL-027-D4-D6-136-ONE-ROW-OMISSION-REPLACEMENT-CERTIFICATES-CHUNK-MANIFEST.txt
+BLOB SHA: de78f41b9a7cbe9cd7b40ef074dd182f64f19da7
+STATUS: EXACT FINITE CERTIFICATE CLAIM UNDER THE RECONSTRUCTED
+DOMAIN; independent rerun of the full checker/archive not performed
+in this pass.
+REMAINING CHECK: Verify all five chunks, concatenation order,
+manifest hashes and checker behavior from exact repository inputs.
+DEPENDENCIES: D46-01.
+
+D46-03
+CLAIM: D4/D6 artifact reconciliation v1.2 and first independent
+audit checkpoint preserve unresolved source-hash discrepancies and
+historical input provenance.
+EVIDENCE:
+- audits/OI-RL-027-S8.12-D4-D6-ARTIFACT-RECONCILIATION-v1.2-VERIFIED-2026-12-10.txt
+  BLOB SHA: dc75fa09ba4cc3421f3685a6e20e728c27f357e7
+- audits/OI-RL-027-D4-D6-INDEPENDENT-AUDIT-CHECKPOINT-2026-12-12-v0.1.txt
+  BLOB SHA: ebd3a23083b3a96ddf217221d56dca9392722376
+STATUS: SOURCE PROVENANCE INCOMPLETE. The reconciliation itself
+records Library/GitHub archival gaps at its audit date; later files
+are present on GitHub but this does not retroactively resolve every
+historical source-hash discrepancy.
+REMAINING CHECK: Compare actual Git blob identity, raw-file SHA256,
+archive SHA256 and all checker-input hashes as distinct quantities.
+DEPENDENCIES: Exact certificate JSON, source checkers, source archives.
+
+I.6.5 S7 — ORIGINAL IMPLEMENTATION STILL MISSING
+
+S7-01
+CLAIM: The available S7 Python file is an independent reconstruction/
+audit script, not the original S7 implementation.
+EVIDENCE:
+- checkpoints/OI-RL-027-S7-INDEPENDENT-AUDIT-AND-RECONSTRUCTION-2026-11-26-v0.1.txt
+  BLOB SHA: 1b6482b53a80125c7bb03da2062a0b9afa3f1560
+- checkpoints/OI-RL-027-S7-INDEPENDENT-SPECTRAL-RECONSTRUCTION-2026-11-26-v0.1.txt
+  BLOB SHA: 5cd0cf0f6624c0be091131a7cc80e2c9ba431132
+- checkpoints/rl027_s7_audit.py
+  BLOB SHA: efc73014d31294cea1303f41103a5784a1c70a07
+STATUS: ORIGINAL IMPLEMENTATION SOURCE NOT RECOVERED. The independent
+reconstruction gives conditional analytical formulas and limited
+sanity checks. Original 62 failures remain unresolved.
+REMAINING CHECK: Recover exact original functions and original p/eta
+definitions, version, input cases, execution environment and outputs.
+If unrecoverable, close only the reconstruction audit and keep
+original implementation correctness NOT ESTABLISHED.
+DEPENDENCIES: Original S7 source, 62 failure cases, S7.2 domain.
+
+I.6.6 RL REGISTRY — CONTROLLED-COPY LABEL IS NOT AUTHORITATIVE READBACK
+
+REG-01
+CLAIM: Repository contains no separate authoritative RL Registry file
+in the inspected root/GOVERNANCE structure.
+EVIDENCE:
+- Root tree has CORE, GOVERNANCE, RESEARCH, scripts.
+- GOVERNANCE contains ACTIVE-RESEARCH-REGISTER-v1.0.txt and
+  OMEGA-ISOP-LIBRARY-CORE-REGISTER-v1.2.txt, not a separate RL Registry.
+- RESEARCH/ARCHIVE/OMEGA-ISOP_RL-027_CONSOLIDATED.txt labels RL-027
+  RL_REGISTERED.
+- OI-PH1.2-CLAIM-DEPENDENCY-REGISTER records that controlled-copy
+  RL_REGISTERED is not independent registry confirmation.
+STATUS: AUTHORITATIVE RL REGISTRY CONFIRMATION NOT ESTABLISHED.
+The active research register is an index, not proof of registry state.
+REMAINING CHECK: Locate authoritative external registry or original
+registration artifact and verify its current entry. Until then retain
+the discrepancy and do not claim RL_REGISTERED as independently
+confirmed.
+DEPENDENCIES: Authoritative RL Registry source.
+
+I.6.7 PHASE 0.3 DISPOSITION
+
+SOURCE INVENTORY / GAP CLASSIFICATION:
+- S8.14.2 original and mu*: NOT RECOVERED.
+- S8.14.7 primary checkpoint: NOT PRESENT IN REPOSITORY.
+- S8.14.2 new mu_R abstract theorem: independently verified within
+  its own declared domain; no identity with mu*.
+- S8.14.9: full source read; detailed proof recheck remains.
+- D3, kappa=1: rational interval certificate chain exists; independent
+  verifier/replay remains pending.
+- D4-D6: conditional reconstructed-domain results; historical
+  provenance and canonical-domain transfer remain open.
+- S7 original implementation: NOT RECOVERED; 62 failures unresolved.
+- RL Registry: authoritative confirmation NOT ESTABLISHED.
+
+PHASE 0.3 IS NOT CLOSED. The source gaps are classified, but the
+remaining independent mathematical/computational checks are open.
+No phase-1 mathematical theorem has been promoted by this audit.
+
+======================================================================
+END OF PHASE 0.3 SOURCE GAP AUDIT
+======================================================================
