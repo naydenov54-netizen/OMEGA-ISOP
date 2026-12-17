@@ -536,13 +536,30 @@ Gamma_bar(delta;d,r,kappa)>0.
    следователно I(A:E)=0 и rho_AE=rho_A tensor rho_E.
 6. Чистотата дава:
    spec_+(beta_B)=alpha_kappa tensor spec_+(rho_E).
-7. alpha_kappa има пълен ранг d, така rank(beta_B) е кратен
-   на d и rank(spec_+(rho_E))<=floor(r/d)<=ceil(r/d)=m.
-8. След padding до m компонента:
-   delta_bar(beta_B)=0, противоречие с delta_bar>=delta>0.
+7. alpha_kappa има пълен ранг d и
+   rank(beta_B)=d*rank(rho_E), докато beta_B действа върху C^r
+   и следователно rank(beta_B)<=r.
 
-Това доказателство е валидно за всяко d>=2.
-То не използва reverse Araki-Lieb equality от audit-3.
+8. ЗАДЪЛЖИТЕЛНО РАЗДЕЛЯНЕ НА СЛУЧАИТЕ:
+
+   A. Ако r<d:
+   rho_E е състояние, следователно rank(rho_E)>=1.
+   Значи rank(beta_B)=d*rank(rho_E)>=d>r,
+   което противоречи на rank(beta_B)<=r.
+   Следователно epsilon=0 е невъзможно.
+
+   B. Ако r>=d:
+   rank(rho_E)<=floor(r/d)<=ceil(r/d)=m.
+   Допълваме спектъра на rho_E с нули до m компонента.
+   Тогава пълният ambient спектър b_full^0(beta_B) е,
+   до пермутация, точно alpha_kappa tensor u.
+   Следователно delta_bar(beta_B)=0, противоречие
+   с delta_bar>=delta>0.
+
+В двата случая epsilon=0 е невъзможно; компактният минимум
+е строго положителен.
+Това е поправката, проверена в независимия Phase 1 audit.
+Доказателството не използва reverse Araki-Lieb equality от audit-3.
 
 ПЪЛЕН ДОКАЗАТЕЛСТВЕН ЗАПИС:
 RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-DIRECT-COMPACTNESS-GAMMA-ALL-D-AND-FIXED-BETA-CLOSURE-2026-12-15-v0.1.txt
