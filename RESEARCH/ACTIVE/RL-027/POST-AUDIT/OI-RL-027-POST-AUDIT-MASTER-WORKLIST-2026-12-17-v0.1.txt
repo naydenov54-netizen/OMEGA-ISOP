@@ -301,6 +301,53 @@ STATUS: VERIFIED WITH CONDITIONS (critical audit).
 REMAINING CHECK: Retrieve SHA and record imported theorem dependency.
 DEPENDENCIES: S813-01; Klyachko-Schubert theorem.
 
+S813-10
+CLAIM: S8.13.1 entropy-excess control of Ky Fan block deficits.
+DOMAIN: dim(H_A)=d, dim(H_B)=n, beta_B rank r>d; p is the
+consecutive d-block sum vector; all logarithms natural.
+ASSUMPTIONS: Full-spectrum majorization lambda prec p; source-defined
+entropy excess T=S(rho_AB)-H(p).
+EVIDENCE: OI-RL-027-S8.13.1-ENTROPY-EXCESS-KY-FAN-DEFICIT-STABILITY-2026-12-06-v0.1.txt
+BLOB SHA: 1d3885b70f076118f27ef342bbd91831e1bd5c95
+STATUS: VERIFIED (critical audit section 4.10).
+REMAINING CHECK: Confirm dependency statements and exact constants
+when the line-by-line S8.13 audit reaches this source.
+DEPENDENCIES: S813-01; matrix-orbit equality characterization.
+
+S813-11
+CLAIM: S8.13.2 conditional geometric stability and positive entropy-gap
+bound.
+DOMAIN: dim(H_A)=d, dim(H_B)=n, rank(beta_B)=r>d, with isolated
+block-boundary spectral cuts and source-defined small-excess conditions.
+ASSUMPTIONS: Positive minimum block-boundary gap gamma>0; A1/A2/A3
+and all exact constants as stated in source.
+EVIDENCE: OI-RL-027-S8.13.2-CONDITIONAL-KY-FAN-GEOMETRIC-STABILITY-AND-ENTROPY-GAP-2026-12-06-v0.1.txt
+BLOB SHA: c1f0596a536fa99f8991c689e79ffb92607d7d05
+STATUS: VERIFIED WITH CONDITIONS.
+REMAINING CHECK: Preserve isolated-cut and small-excess hypotheses;
+do not generalize to degenerate cuts.
+DEPENDENCIES: S813-01; S813-02; S813-10; general-d Klyachko obstruction.
+
+S813-12
+CLAIM: S8.13.3-.5 specialized stability chain for the fixed marginal
+beta_B=diag(1/2,1/4,3/20,1/10).
+DOMAIN: d=2; the fixed four-level beta_B above; admissible rho_AB
+and spectral variables exactly as defined in each source.
+ASSUMPTIONS: The chain is specialized to this beta and the stated
+rank-two support geometry; it is not a general-beta theorem.
+EVIDENCE:
+- S8.13.3 leading Schmidt support stability:
+  fb6f66f24c90e289969db131fcea40c7d6e7b86f
+- S8.13.4 second eigenvector B-support leakage:
+  5c535db323346fdf44bab70afe8961cf19c0b0bd
+- S8.13.5 linear reduced-spectral stability:
+  60dad0cba74f1330d130d9bdf804230444a90f6a
+STATUS: VERIFIED (critical audit section 4.12); specialized results
+are superseded in strength for the main fixed-beta closure by S8.13.32-.34.
+REMAINING CHECK: Retain as historical supporting lemmas; do not infer
+a general M_2(beta) formula.
+DEPENDENCIES: S8.13.1; specialized rank-2 lower-bound chain.
+
 S813-03
 CLAIM: S8.13.32 all-rank analytical lower bound for the specific
 fixed marginal beta=(1/2,1/4,3/20,1/10).
@@ -454,7 +501,8 @@ DOMAIN: Historical source definitions.
 ASSUMPTIONS: Do not identify mu_R with mu*.
 EVIDENCE: Critical audit and S8.14.2 source-audit records.
 BLOB SHA: Critical audit 8f5232b776490dcc575d14d8451d60e211ad0dc6;
-source-audit blob to be recorded.
+source-audit OI-RL-027-S8.14.2-OMEGA-REALIZATION-SCHEMA-SOURCE-AUDIT:
+c2ce32226c28555faf7d99af5995b69004228c44.
 STATUS: NOT AUDITED / SOURCE NOT RECOVERED.
 REMAINING CHECK: Search historical sources and user-provided originals;
 preserve exact notation and provenance.
