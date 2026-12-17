@@ -1,0 +1,287 @@
+OMEGA-ISOP
+RL-027 / POST-AUDIT COMPLETION PLAN
+DATE: 2026-12-17
+VERSION: 0.1
+STATUS: ACTIVE EXECUTION PLAN
+SOURCE: USER-SUPPLIED POST-AUDIT COMPLETION PLAN, 2026-12-17
+BASE HEAD AT PLAN ADOPTION: 008d9b0a021e9729676946fe742b04b56e50b6a1
+
+PURPOSE
+Systematically close the documentary, mathematical, computational and
+certification obligations identified by the critical mathematical audit.
+This plan supplements the S8.12-focused MASTER HANDOFF v5.5. It does not
+replace v5.5 as the source for the established S8.12 proof classification,
+and it does not authorize Frozen Core, architecture, CE-V, canonical
+volume or formal RL Registry changes.
+
+GLOBAL STATUS AT ADOPTION
+RL-027 CORE: VERIFIED WITH CONDITIONS.
+S8.12: VERIFIED, WITH OPEN QUANTITATIVE EXTENSIONS.
+S8.13: PARTIALLY VERIFIED.
+S8.14: ABSTRACT RESULTS VERIFIED; REALIZABILITY INCOMPLETE.
+S7: PROVENANCE / IMPLEMENTATION INCOMPLETE.
+REGISTRATION: INCOMPLETE.
+CE-V: NOT UPGRADED.
+ARCHITECTURAL INTEGRATION: NOT AUTHORIZED.
+
+STATUS LABELS
+VERIFIED
+VERIFIED WITH CONDITIONS
+INCOMPLETE
+NUMERICAL EVIDENCE ONLY
+NOT AUDITED
+SUPERSEDED
+
+==================================================
+PHASE 0. DOCUMENT AND MATHEMATICAL INVENTORY
+==================================================
+
+0.1 Create and maintain the RL-027 Master Worklist. Every claim must
+record: identifier; exact mathematical statement; exact domain;
+assumptions; proof/evidence file; current blob SHA; status; remaining
+check; dependencies.
+
+0.2 Keep the six status labels above explicit. No claim may have an
+ambiguous status. Numerical evidence must never be represented as an
+analytical proof. Domains must be exact.
+
+0.3 Explicit audit coverage gaps:
+- D4-D6: computational checkers only; source/facet provenance remains
+  a separate obligation.
+- S8.7-S8.9.
+- S8.13.6-S8.13.31.
+- S8.14.9 after section 4.
+- all remaining variants / historical sources of S8.14.2.
+- D3, kappa=1, interval arithmetic and verifier reproducibility.
+
+CLOSURE: every claim has an unambiguous status, exact domain, source,
+blob SHA, dependencies and remaining check.
+
+==================================================
+PHASE 1. S8.12 PROVED FOUNDATION
+==================================================
+
+1.1 F_d(s): document the established entropy-purity envelope in the
+main S8.12 source or provide an exact proof-file and blob-SHA pointer.
+Do not rederive without cause.
+
+1.2 Gamma_bar(delta;d,r,kappa): preserve the fixed-ambient compactness
+proof through compactness, closed constraints, continuity of I(A:B),
+purity-envelope equality, purification, Araki-Lieb equality and
+spectral factorization. The proof does NOT use grouping,
+Mirsky-grouping compatibility, Pinsker or rank preservation.
+
+1.3 Fixed-beta consequence: preserve separate cases:
+- d divides rank(beta_B): delta_spec.
+- d does not divide rank(beta_B): delta_spec^(pad).
+Never identify the two defects.
+
+1.4 Independently verify the proposed exact criterion:
+gap=0 iff spec_+(beta_B)=alpha_kappa tensor t,
+where t is a probability vector and the fixed-beta admissible set
+is nonempty. Check both directions, rank conditions, boundaries and
+compatibility with strict nonattainment. Do not integrate before review.
+
+1.5 Strict nonattainment:
+For rank(beta_B)<=d, state the full conditions:
+S(beta_B)>0 and 0<kappa<2*S(beta_B).
+Preserve the endpoint warning: at kappa=2*S(beta_B), the envelope
+may be attained.
+For rank(beta_B)>d, preserve the exact iff criterion. Do not claim
+universal strict nonattainment.
+
+CLOSURE: fixed-ambient and fixed-beta proofs are stable, documented
+and carry exact hypotheses.
+
+==================================================
+PHASE 2. S8.12 QUANTITATIVE SPECTRAL STABILITY
+==================================================
+
+This is separate from the proved Gamma_bar theorem.
+
+2.1 Independently verify the explicit estimate in audit section 3.5:
+eta <= 2*sqrt(S(A)-kappa/2)
+and
+delta_bar(beta) <= eta*(1+1/a_min)+||a-alpha_kappa||_1.
+Check Pinsker, purification, Mirsky in a common space, tail mass,
+truncation, normalization and a_min dependence.
+
+2.2 Verify the d=2 modulus Phi: definition of z, epsilon domain,
+monotonicity, invertibility, correct conditions for
+Gamma_bar>=Phi^(-1)(delta), and empty admissible sets.
+The 4000 numerical tests are not proof.
+
+2.3 For d>=3, seek a quantitative modulus without grouping/Mirsky
+compatibility. Resolve control of ||a-alpha_kappa||_1, a_min and
+dimension/kappa dependence. Either prove a module or state the
+precise limitation.
+
+2.4 Preserve the d=2,r=4 degeneration example as a separate result.
+Any use as a quantitative certificate requires interval verification.
+
+CLOSURE: d=2 analytic result checked; d>=3 result or limitation stated.
+
+==================================================
+PHASE 3. S8.13 GENERAL OPTIMIZATION M_d(beta)
+==================================================
+
+3.1 Independently verify the proposed d=2, rank(beta)<=4 theorem on
+1/2<=s=b1+b4<=4/5:
+min[S(AB)-S(A)]=h(P)-h(s),
+M_2(beta)=H(beta)-h(P)+h(s),
+P=b1+b2.
+Check every inequality, Bloch-vector argument, entropy estimate,
+monotonicity, attainment construction, b4=0 and P=1 boundaries,
+and every admissible spectrum in the domain.
+
+3.2 Treat s<1/2, 1/2<=s<=4/5 and s>4/5 as separate regions.
+Do not extend the middle formula automatically.
+
+3.3 Verify the two candidate counterexamples to universal Ky Fan
+block optimality:
+A: d=3, beta=I_5/5.
+B: d=2, beta=(.85,.05,.05,.05).
+Check positivity, partial traces, spectra, exact entropy differences
+and comparison with the best block state.
+
+3.4 Preserve the numerical conjecture for d=2, rank<=4:
+min=min{h(P)-h(b1+b4), H(P,b3,b4)-h(b1)}.
+Its 70 random tests are numerical evidence only. Seek proof,
+counterexample or a proven spectral partition.
+
+3.5 Preserve the exact optimization:
+M_d(beta)=S(beta)-min[S(rho)-S(rho_A)]
+subject to rho>=0 and Tr_A rho=beta.
+The extreme-point rank bound rank(rho)<=rank(beta) is available.
+Stationarity with Hermitian Lambda is necessary, not sufficient.
+
+3.6 Separate the general formula, exact d=2 cases, Ky Fan upper
+bound, saturation conditions and stability under nonsaturation.
+
+CLOSURE: exact proven regions, exact Ky Fan applicability boundary
+and a formally stated residual problem. A universal closed formula
+is not required for this phase.
+
+==================================================
+PHASE 4. S8.14 FINITE-DELTA REALIZABILITY
+==================================================
+
+4.1 Recover original S8.14.2, S8.14.7 and historical mu* definition.
+Do not identify mu_R with mu* without proof.
+
+4.2 Preserve the verified abstract multiplicity theorem, S8.14.8
+and S8.14.9 sections 3-4. Separately audit S8.14.9 after section 4
+and all other S8.14.2 variants.
+
+4.3 Main blocker: finite-delta residual realizability.
+Characterize residual spectra actually realizable for delta>0.
+Necessary inequalities are not a sufficiency proof.
+
+CLOSURE: necessary-and-sufficient characterization or a narrower
+proved theorem with exact domain.
+
+==================================================
+PHASE 5. OMEGA REALIZATION BRIDGE
+==================================================
+
+Keep this line separate from the RL-027 core. It is not required for
+the original RL-027 theorem or fixed-beta S8.12 result.
+
+5.1 Define R0, Real(R0), codomain assignment, Phi_Q and admissible image.
+5.2 Define category D_CC: objects, morphisms, J, functor and universal
+property.
+5.3 Prove colimit existence under exact assumptions.
+5.4 Determine whether Phi:Real(R)->M from Volume II can be instantiated
+for the concrete OMEGA case.
+
+Formal resemblance is not mathematical equivalence.
+CLOSURE: complete definitions and proof. Until then, no OMEGA-specific
+realization claim.
+
+==================================================
+PHASE 6. S7 PROVENANCE AND IMPLEMENTATION
+==================================================
+
+6.1 Recover original code, files, version, input data, algorithms and
+original numerical outputs.
+6.2 Independently reproduce MIN via water-filling/KKT and MAX via
+concentration/majorization.
+6.3 Resolve tolerance mismatch 1e-9 versus 1e-12.
+6.4 Encode rank restriction for the pure domain.
+6.5 Re-run checks in a pinned environment.
+
+CLOSURE: provenance established, results reproduced and implementation
+limitations documented.
+
+==================================================
+PHASE 7. CERTIFICATES AND COMPUTATIONAL AUDIT
+==================================================
+
+7.1 Complete D4 realizable-image verifier.
+7.2 Repair greedy runner so generated files never enter input folders.
+7.3 Audit D4-D6 facet provenance, input completeness, algorithmic
+assumptions and reproducibility. PASS is computational evidence only.
+7.4 Pin library/Python versions, precision, tolerances, seed, inputs
+and artifact SHA.
+7.5 Separate INPUT, OUTPUT, TEMPORARY and LOGS.
+
+CLOSURE: repeatable execution with unchanged inputs and no hidden
+local-environment dependencies.
+
+==================================================
+PHASE 8. REGISTRATION AND CERTIFICATION READINESS
+==================================================
+
+Begin only after the mathematical and computational results to be
+registered are stable.
+
+8.1 Establish or locate the authoritative RL Registry record.
+8.2 Resolve RL_REGISTERED versus authoritative confirmation
+NOT ESTABLISHED.
+8.3 Repair Active Research Register pointers and section ordering.
+8.4 Create a frozen list: THEOREM, DOMAIN, PROOF FILE, BLOB SHA,
+STATUS, CONDITIONS, DEPENDENCIES.
+8.5 Independent human review must include S8.12 sections 3.4 and 3.5,
+the new S8.13 section 5 theorem and section 6 counterexamples.
+8.6 Final certification review.
+
+CLOSURE: no unresolved mathematical conditions, provenance ambiguity
+or unsupported registration claims.
+
+==================================================
+PHASE 9. FROZEN CORE AND ARCHITECTURAL CONTROL
+==================================================
+
+Permanent control rule, not a research task.
+
+Frozen Core may be corrected only if a strict mathematical proof
+shows correction is necessary. Any correction requires full proof
+or countermodel, minimal scope, dependency analysis, necessity
+justification, independent check where possible, preservation of
+the previous version and a documented transition.
+
+This plan does not authorize changes to Frozen/Canonical Architecture,
+CE-V, Canonical Volumes, RL Registry or Realization Bridge.
+
+No destructive rewrite or deletion of historical proof records.
+No force push. No architecture integration.
+
+==================================================
+EXECUTION ORDER
+==================================================
+
+1. Phase 0: inventory.
+2. Phase 1: S8.12 proved foundation.
+3. Phase 2: S8.12 quantitative stability.
+4. Phase 3: S8.13 general optimization.
+5. Phase 4: S8.14 finite-delta realizability.
+6. Phase 5: OMEGA realization bridge.
+7. Phase 6: S7 provenance and implementation.
+8. Phase 7: computational certificates.
+9. Phase 8: registration and certification.
+
+Phases 2, 3 and 4 may proceed as separate mathematical lines after
+Phase 1 is stable. Phase 8 must not precede proof closure of the
+results it registers.
+
+END OF PLAN
