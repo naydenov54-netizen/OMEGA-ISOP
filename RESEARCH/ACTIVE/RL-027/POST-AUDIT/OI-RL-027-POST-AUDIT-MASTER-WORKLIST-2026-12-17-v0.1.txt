@@ -921,3 +921,317 @@ source files until the project resolves naming/provenance.
 ======================================================================
 END OF PHASE 0.2 SOURCE-BOUND EXPANSION
 ======================================================================
+
+
+======================================================================
+I.4 PHASE 0.2 — READBACK OF S8.13.13-S8.13.31 CONCLUSIONS
+======================================================================
+
+The following records are based on reading each source's scope,
+stated result and limitations. "NOT INDEPENDENTLY AUDITED" remains the
+status throughout: source readback is not proof verification.
+
+S813-13
+CLAIM: Optimizes epsilon and lambda_max(sigma_2) over a shared
+entropy-deficit budget, improving higher-order terms.
+DOMAIN: Fixed beta_B rank-two block setting and the exact inequalities
+from S8.13.1, 7, 8, 10 and 12.
+ASSUMPTIONS: Scalar envelope optimization; operator realizability is
+not asserted for every scalar optimizer.
+EVIDENCE: checkpoints/OI-RL-027-S8.13.13-JOINT-ENTROPY-BUDGET-EPSILON-SPECTRAL-ENVELOPE-2026-12-08-v0.1.txt
+BLOB SHA: b705db0b2100bee6348e9bc3df1d5e669fc85a7a
+STATUS: NOT INDEPENDENTLY AUDITED; source says first-order epsilon
+coefficient is unchanged and target entropy inequality is not closed.
+REMAINING CHECK: Verify scalar optimization, derivative signs,
+Schur-domain restrictions and strict comparisons.
+DEPENDENCIES: S8.13.1, 7, 8, 10, 12.
+
+S813-14
+CLAIM: Improves the local leakage coefficient from 7/2 to 5/2 and
+provides an exact operator family attaining that coefficient locally.
+DOMAIN: Fixed beta_B and local support-projection regime.
+ASSUMPTIONS: PSD block inequality and local Grassmannian expansion;
+asymptotic witness is not a global entropy theorem.
+EVIDENCE: checkpoints/OI-RL-027-S8.13.14-LOCAL-SHARPENING-AND-OPERATOR-WITNESS-2026-12-08-v0.1.txt
+BLOB SHA: a7ca276ec0717626e774da07953d2db3a4adfd2a
+STATUS: NOT INDEPENDENTLY AUDITED.
+REMAINING CHECK: Verify PSD block inequality, graph expansion,
+remainder control and exact realization. Confirm coefficient 5/2
+is sharp in the stated local parameter.
+DEPENDENCIES: S8.13.3, 7, 9, 10, 13.
+
+S813-15
+CLAIM: Derives epsilon <= [10/ln(3)]*T+o(T) from local operator
+leakage and exact tail entropy.
+DOMAIN: Local entropy-excess regime for the fixed beta_B problem.
+ASSUMPTIONS: Uniform local Taylor expansion and entropy-tail bound;
+the scalar maximizing regime is not automatically operator-realizable.
+EVIDENCE: checkpoints/OI-RL-027-S8.13.15-EXACT-TAIL-ENTROPY-LOCAL-LEAKAGE-ENVELOPE-2026-12-08-v0.1.txt
+BLOB SHA: 9273898e27d399a291d92214827649fe21edb672
+STATUS: NOT INDEPENDENTLY AUDITED; its stated open sharpness question
+is subsequently addressed by the S8.13.16 source.
+REMAINING CHECK: Verify entropy decomposition, uniform remainder and
+the regime split; cross-check supersession by S8.13.16.
+DEPENDENCIES: S8.13.1, 13, 14.
+
+S813-16
+CLAIM: Constructs an exact admissible rank-two family with g_2=0
+and lambda_2*epsilon/g_1=5/2 identically, claiming first-order
+sharpness of 10/ln(3).
+DOMAIN: Fixed beta_B rank-two family and asymptotic entropy excess.
+ASSUMPTIONS: Exact orthogonal eigenvectors, exact marginal
+reconstruction and residual positivity.
+EVIDENCE: checkpoints/OI-RL-027-S8.13.16-EXACT-RANK2-REALIZATION-OF-ENTROPY-SHARP-COEFFICIENT-2026-12-08-v0.1.txt
+BLOB SHA: 610b3551b8cceea9b0af5c3b5462666f6683fe8e
+STATUS: NOT INDEPENDENTLY AUDITED.
+REMAINING CHECK: Verify the full operator family, all partial traces,
+Gamma_B=0, entropy expansion and sharp coefficient.
+DEPENDENCIES: S8.13.14, 15.
+
+S813-17
+CLAIM: Computes the exact A marginal of the S8.13.16 family and
+shows that this family cannot attain or approach the separate M2
+candidate conditional entropy.
+DOMAIN: The single exact rank-two family of S8.13.16.
+ASSUMPTIONS: Does not exclude other admissible rank-two families.
+EVIDENCE: checkpoints/OI-RL-027-S8.13.17-RANK2-FAMILY-REDUCED-ENTROPY-AUDIT-2026-12-08-v0.1.txt
+BLOB SHA: 096ef5762a81b6fdebbe87b5370b89099085749f
+STATUS: NOT INDEPENDENTLY AUDITED.
+REMAINING CHECK: Verify partial traces and strict derivative/monotonicity
+claims; retain the explicit limitation to this family.
+DEPENDENCIES: S8.13.16; M2 global lower-bound checkpoint.
+
+S813-18
+CLAIM: Gives an exact admissible rank-two M2 candidate, proves its
+extremality and characterizes equality in the zero-excess (T=0) class.
+DOMAIN: H_A=C^2, H_B=C^4, fixed beta_B, rank two and T=0 equality
+class.
+ASSUMPTIONS: Exact partial traces, extremality-map injectivity and
+Bloch-vector equality conditions.
+EVIDENCE: checkpoints/OI-RL-027-S8.13.18-EXACT-RANK2-M2-CANDIDATE-EQUALITY-STRUCTURE-2026-12-08-v0.1.txt
+BLOB SHA: 369cb405bc27f643447df31b56c3e7c8ea0c919e
+STATUS: NOT INDEPENDENTLY AUDITED; source explicitly leaves positive-T
+global optimality unresolved.
+REMAINING CHECK: Verify construction, extremality, exact equality
+conditions and boundary of the T=0 class.
+DEPENDENCIES: M2 global lower-bound checkpoint; S8.13.17; S8.13.6.
+
+S813-19
+CLAIM: Every admissible rank-two state has an exact rank-two projection
+parameterization; p lies in [1/4,3/4].
+DOMAIN: Fixed positive definite beta_B=diag(1/2,1/4,3/20,1/10).
+ASSUMPTIONS: Orthogonal spectral decomposition of a rank-two state.
+EVIDENCE: checkpoints/OI-RL-027-S8.13.19-RANK2-MARGINAL-PROJECTION-REDUCTION-2026-12-08-v0.1.txt
+BLOB SHA: 09aeb887247e198727bace0590b8a57bec1a4387
+STATUS: NOT INDEPENDENTLY AUDITED.
+REMAINING CHECK: Verify rank additivity implications, complementary
+supports, projection identity and Ky Fan interval. Converse is not
+claimed without orthogonal purification compatibility.
+DEPENDENCIES: Fixed beta_B; rank-two spectral decomposition.
+
+S813-20
+CLAIM: Orthogonal purifications of the two rank-two B reductions
+exist iff the two nonzero singular values of sqrt(sigma_1)sqrt(sigma_2)
+are equal; reduces the A-side entropy optimization to antiparallel
+Bloch-vector orientation.
+DOMAIN: Rank-two admissible states on C^2 tensor C^4.
+ASSUMPTIONS: Canonical Schmidt-frame overlap and minimization over
+relative U(2) unitary.
+EVIDENCE: checkpoints/OI-RL-027-S8.13.20-RANK2-ORTHOGONAL-PURIFICATION-FEASIBILITY-2026-12-08-v0.1.txt
+BLOB SHA: 2fcfb71aa06d15c080e2c10685a2d004f51703de
+STATUS: NOT INDEPENDENTLY AUDITED.
+REMAINING CHECK: Verify the minimum |Tr(UK)| equals |s_1-s_2|,
+including zero/singular cases and basis conventions; verify Bloch
+orientation attainment.
+DEPENDENCIES: S8.13.19.
+
+S813-21
+CLAIM: Recasts the rank-two optimization in 2x2 block variables and
+reduces it to F(P) over feasible projections satisfying
+C*C=c^2 I_2.
+DOMAIN: Fixed beta_B rank-two admissible class.
+ASSUMPTIONS: S8.13.20 orthogonal-purification criterion.
+EVIDENCE: checkpoints/OI-RL-027-S8.13.21-RANK2-BLOCK-MATRIX-ENTROPY-REDUCTION-2026-12-08-v0.1.txt
+BLOB SHA: a61297accb9fd9a97790ece42d8c98130e63e2da
+STATUS: NOT INDEPENDENTLY AUDITED.
+REMAINING CHECK: Verify block spectra, gap formula, exact iff
+feasibility condition and equivalence of the reduced objective.
+DEPENDENCIES: S8.13.19; S8.13.20.
+
+S813-22
+CLAIM: Derives an exact characteristic polynomial and scalar lower
+envelope F>=G(q) for the rank-two problem.
+DOMAIN: Fixed beta_B rank-two block normal form.
+ASSUMPTIONS: Pauli-vector invariants and characteristic-coefficient
+constraints; the constant coefficient remains an additional
+feasibility restriction.
+EVIDENCE: checkpoints/OI-RL-027-S8.13.22-CHARACTERISTIC-POLYNOMIAL-SCALAR-ENVELOPE-2026-12-08-v0.1.txt
+BLOB SHA: 1141b334f4b93cd4e996e4a0af1189f948a977b2
+STATUS: NOT INDEPENDENTLY AUDITED; source leaves the scalar inequality
+G(q)>=M2 unresolved, which is addressed in the S8.13.23 source.
+REMAINING CHECK: Recompute determinant polynomial and coefficient
+matching; verify relaxation direction and interval q>q_0.
+DEPENDENCIES: S8.13.21.
+
+S813-23
+CLAIM: Proves S(rho_AB)-S(rho_A)>=h(1/4)-h(3/5) for every admissible
+global-rank-two state with the fixed beta_B, with equality attained
+by S8.13.18.
+DOMAIN: H_A=C^2, H_B=C^4, beta_B fixed, rank(rho_AB)=2.
+ASSUMPTIONS: Exact projection reduction, equal-singular-value
+purification criterion, characteristic-polynomial identities and
+one-dimensional scalar entropy inequality.
+EVIDENCE: checkpoints/OI-RL-027-S8.13.23-RANK2-POSITIVE-EXCESS-ENTROPY-BOUND-2026-12-08-v0.1.txt
+BLOB SHA: 4f8b452b4e3da7030bbc89d6e1b6bc73c2683006
+STATUS: NOT INDEPENDENTLY AUDITED; SOURCE CLAIMS COMPLETE RANK-TWO
+LOWER BOUND INCLUDING POSITIVE ENTROPY EXCESS.
+REMAINING CHECK: Independently verify the scalar integral comparison,
+all endpoint limits, the q interval, and every reduction from
+operator admissibility to the scalar lower bound.
+DEPENDENCIES: S8.13.18-S8.13.22.
+
+S813-24A
+CLAIM: Gives an exact purification-isometry parameterization for
+admissible states of ranks 2, 3 and 4.
+DOMAIN: Fixed beta_B on C^4 and H_A=C^2; minimal purifying dimension
+r=2,3,4.
+ASSUMPTIONS: Schmidt decomposition across B|AE and converse
+construction.
+EVIDENCE: checkpoints/OI-RL-027-S8.13.24-PURIFICATION-ISOMETRY-REDUCTION-2026-12-08-v0.1.txt
+BLOB SHA: 9432098d518566dc9a027b294ef509e79d4f2516
+STATUS: NOT INDEPENDENTLY AUDITED.
+REMAINING CHECK: Verify both directions, rank preservation, marginal
+identities and entropy identity.
+DEPENDENCIES: Fixed beta_B; purification.
+
+S813-24B
+CLAIM: Constructs specific exact extreme feasible states of ranks
+three and four; their objective values are reported above M2.
+DOMAIN: Two explicit test states for the same fixed beta_B problem.
+ASSUMPTIONS: Exact feasibility/extremality certificates; rank-four
+entropy evaluation is numerical.
+EVIDENCE: checkpoints/OI-RL-027-S8.13.24-RANK3-RANK4-EXACT-EXTREME-TEST-STATES-2026-12-08-v0.1.txt
+BLOB SHA: 8978747ad6f162c91a4eca42a214dc77d12d9356
+STATUS: EXACT FEASIBILITY/EXTREMALITY CLAIMS NOT INDEPENDENTLY
+AUDITED; OBJECTIVE EVIDENCE NUMERICAL FOR RANK FOUR.
+REMAINING CHECK: Verify exact Kraus construction, marginal, rank,
+extremality minors and numerical entropy error; these points are
+not counterexamples and do not prove a global lower bound.
+DEPENDENCIES: Extreme-point rank criterion; fixed beta_B.
+
+S813-25
+CLAIM: Gives an exact necessary-and-sufficient extremality criterion
+in isometric coordinates C_e/W.
+DOMAIN: Fixed beta_B problem and the stated isometry/Kraus rank r.
+ASSUMPTIONS: Linear independence condition on products C_e†C_f.
+EVIDENCE: checkpoints/OI-RL-027-S8.13.25-W-COORDINATE-EXTREMALITY-CRITERION-2026-12-08-v0.1.txt
+BLOB SHA: 63129322ef15a545906f32ba8f4270782454faf7
+STATUS: NOT INDEPENDENTLY AUDITED.
+REMAINING CHECK: Verify equivalence to the original extremality
+criterion and all rank/basis conditions.
+DEPENDENCIES: S8.13.24A; extreme-point rank criterion.
+
+S813-26
+CLAIM: Recasts rank-three/rank-four fixed-marginal optimization as
+coherent information of extreme quantum channels.
+DOMAIN: Fixed beta_B, Kraus rank 3 or 4.
+ASSUMPTIONS: Exact channel correspondence and product-independence
+condition; reformulation alone is not an entropy bound.
+EVIDENCE: checkpoints/OI-RL-027-S8.13.26-EXTREME-CHANNEL-REFORMULATION-RANK3-RANK4-2026-12-08-v0.1.txt
+BLOB SHA: 3948b0d10ad28dc3f810fac6e276f928825af989
+STATUS: NOT INDEPENDENTLY AUDITED.
+REMAINING CHECK: Verify the channel/state bijection, extremality
+condition and coherent-information identity.
+DEPENDENCIES: S8.13.24A; S8.13.25.
+
+S813-27
+CLAIM: Localizes the rank-three candidate-violation region by
+analytical entropy and spectral reductions; does not prove the
+rank-three target inequality.
+DOMAIN: Fixed beta_B, global rank exactly three.
+ASSUMPTIONS: Purification/Ky Fan spectral constraints as stated.
+EVIDENCE: checkpoints/OI-RL-027-S8.13.27-RANK3-LOW-ENTROPY-LOCALIZATION-2026-12-08-v0.1.txt
+BLOB SHA: 88976b62199d836f6c75ac568d2fe719ad81eb9e
+STATUS: NOT INDEPENDENTLY AUDITED; SOURCE EXPLICITLY SAYS DOMAIN
+REDUCTION, NOT CLOSURE.
+REMAINING CHECK: Verify entropy cutoff, spectral intervals and
+remaining candidate-violation domain.
+DEPENDENCIES: S8.13.24A; Ky Fan/interlacing.
+
+S813-28
+CLAIM: Proves simultaneous equality of all rank-three Schmidt
+spectra impossible and establishes a nonconstructive positive gap.
+DOMAIN: Fixed beta_B, admissible global rank at most three.
+ASSUMPTIONS: Compactness and equality-case incompatibility.
+EVIDENCE: checkpoints/OI-RL-027-S8.13.28-RANK3-NONZERO-SCHMIDT-GAP-ORTHOGONALITY-2026-12-08-v0.1.txt
+BLOB SHA: fca0a3c8be4440e88aea5e105a73a05760e518f1
+STATUS: NOT INDEPENDENTLY AUDITED; SOURCE SAYS THE GAP IS
+NONCONSTRUCTIVE AND DOES NOT CLOSE RANK THREE.
+REMAINING CHECK: Verify compactness set, equality implications and
+strict positivity of the gap; do not infer a quantitative bound.
+DEPENDENCIES: S8.13.27; rank-three orthogonality constraints.
+
+S813-29
+CLAIM: Derives an exact Schmidt-leakage identity and orthogonality
+constraints for rank-three states.
+DOMAIN: Fixed beta_B, global rank at most three.
+ASSUMPTIONS: Three orthonormal global eigenvectors and rank-two
+reduced supports.
+EVIDENCE: checkpoints/OI-RL-027-S8.13.29-RANK3-EXACT-SCHMIDT-LEAKAGE-IDENTITY-2026-12-08-v0.1.txt
+BLOB SHA: 2de1865718ca9fafa775c7bcf677cc9b442d9ca0
+STATUS: NOT INDEPENDENTLY AUDITED; SOURCE LEAVES THE QUANTITATIVE
+ENTROPY BOUND AND RANK-THREE CLOSURE OPEN.
+REMAINING CHECK: Verify exact identity and all orthogonality equations;
+preserve the distinction between positive leakage and positive
+Bloch length.
+DEPENDENCIES: S8.13.27; S8.13.28.
+
+S813-30
+CLAIM: Claims the exact M2 lower bound for every admissible state of
+global rank exactly three with the fixed beta_B.
+DOMAIN: H_A=C^2, H_B=C^4, fixed beta_B, rank(rho_AB)=3.
+ASSUMPTIONS: Minimal purification, Ky Fan/interlacing bounds,
+entropy localization and scalar logarithmic comparisons.
+EVIDENCE: checkpoints/OI-RL-027-S8.13.30-RANK3-PURIFICATION-KY-FAN-CLOSURE-2026-12-08-v0.1.txt
+BLOB SHA: 64300330fcc67aa3e00c679fb3477cf6ed7b9259
+STATUS: NOT INDEPENDENTLY AUDITED; SOURCE LABELS THE RANK-THREE
+INEQUALITY PROVED AND LISTS CRITICAL CHECKS A-G.
+REMAINING CHECK: Independently verify all compression dimensions,
+Ky Fan sums, tail grouping, entropy localization and strict scalar
+logarithmic inequalities.
+DEPENDENCIES: S8.13.24A; purification; Ky Fan/interlacing.
+
+S813-31
+CLAIM: Claims the exact M2 lower bound for every admissible state of
+global rank exactly four with the fixed beta_B.
+DOMAIN: H_A=C^2, H_B=C^4, fixed beta_B, rank(rho_AB)=4.
+ASSUMPTIONS: Minimal purification, Ky Fan/interlacing, three-component
+residual entropy grouping and condition 4*delta<ln(2).
+EVIDENCE: checkpoints/OI-RL-027-S8.13.31-RANK4-PURIFICATION-KY-FAN-CLOSURE-2026-12-08-v0.1.txt
+BLOB SHA: a9d9424817810c6f1d12accfd6d1356ae17cc565
+STATUS: NOT INDEPENDENTLY AUDITED; SOURCE LABELS THE RANK-FOUR
+INEQUALITY PROVED AND IDENTIFIES critical checks A-G.
+REMAINING CHECK: Independently verify all compression dimensions,
+Ky Fan sums, entropy grouping, q_1 localization and scalar comparisons.
+DEPENDENCIES: S8.13.24A; S8.13.30 scalar comparison.
+
+I.5 CROSS-CLAIM CONSEQUENCE — HIGH PRIORITY, NOT YET VERIFIED
+
+If S8.13.23, S8.13.30 and S8.13.31 are all valid on their stated
+domains, then they cover global ranks 2, 3 and 4 respectively.
+For fixed beta_B of rank four on C^4 and H_A=C^2, rank one is
+impossible because rank(Tr_A rho_AB)<=2 for a pure global state,
+whereas rank(beta_B)=4. Thus the three claimed rank-specific
+inequalities would together establish the fixed-beta M2 minimum
+over the entire admissible set.
+
+This is a conditional logical implication, not a verified theorem
+in this post-audit pass. The critical audit did not line-by-line
+audit S8.13.6-S8.13.31. Do not retain a blanket "general M_d(beta)
+proved" interpretation: these checkpoints concern one fixed beta_B
+and dimensions only. The exact source proofs S8.13.23, S8.13.30 and
+S8.13.31 are the highest-priority Phase 3 proof-audit targets.
+
+======================================================================
+END OF PHASE 0.2 CONCLUSION READBACK
+======================================================================
