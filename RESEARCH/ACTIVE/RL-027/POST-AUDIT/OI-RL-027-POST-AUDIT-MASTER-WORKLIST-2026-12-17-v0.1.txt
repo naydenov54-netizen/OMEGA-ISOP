@@ -1570,3 +1570,157 @@ No phase-1 mathematical theorem has been promoted by this audit.
 ======================================================================
 END OF PHASE 0.3 SOURCE GAP AUDIT
 ======================================================================
+
+
+======================================================================
+I.6.8 S8.14.9 — INDEPENDENT ALGEBRAIC PROOF CHECK OF SECTIONS 3-8
+======================================================================
+
+AUDIT TARGET:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-S8.14.9-MULTIBLOCK-RESIDUAL-SPECTRUM-2026-12-06-v0.1.txt
+BLOB SHA: 43936ddf09e34b0518adee1ecda7af0f32da535c
+
+PARENT ESTIMATES CHECKED:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-S8.14.8-SUPPORT-GEOMETRY-AND-RESIDUAL-SPECTRUM-2026-12-06-v0.1.txt
+BLOB SHA: c8b1bc55f8ec836b868a6b3a95c8358b3cdc4408
+
+RESULT: CONDITIONAL PROOF CHECK PASS for S8.14.9 Sections 3-8,
+assuming the explicit S8.14.8 hypotheses and pairwise support estimate.
+
+A. GRAM OPERATOR
+
+Let E=direct_sum_j ran(P_j) and V(x_1,...,x_m)=sum_j x_j.
+The diagonal blocks of V*V are identities and the off-diagonal
+blocks are P_iP_j. For a=(||x_1||,...,||x_m||),
+
+sum_(i!=j) a_i*a_j
+=(sum_i a_i)^2-sum_i a_i^2
+<= (m-1)sum_i a_i^2
+
+by Cauchy-Schwarz. Hence:
+
+V*V >= [1-(m-1)epsilon] I_E.
+
+If (m-1)epsilon<1, V is injective, rank(V)=md, and md<=n.
+The nonzero spectra of V*V and VV* coincide, with
+VV*=sum_j P_j. Therefore its first md eigenvalues are at least
+c_m=1-(m-1)epsilon.
+
+Finding: PASS.
+
+B. OPERATOR ORDER AND LOWER SPECTRAL BOUND
+
+From S8.14.8:
+sigma_j >= [(1-A_d*q)/d]P_j,
+lambda_j >= K(1-q).
+
+Termwise positivity gives:
+
+beta_B >= sum_j lambda_j sigma_j
+       >= alpha sum_j P_j,
+
+alpha=(K/d)(1-q)(1-A_d*q).
+
+By eigenvalue monotonicity under operator order:
+
+b_k(beta_B) >= alpha*b_k(sum_j P_j) >= alpha*c_m=L_m
+for k=1,...,md.
+
+Finding: PASS, provided q<1/A_d and (m-1)epsilon<1.
+
+C. UPPER BOUND FOR THE MIDDLE BLOCK
+
+Since sum_(k=1)^d b_k=K and b_1>=...>=b_n:
+
+b_d<=K/d and b_k<=K/d for every k>=d.
+
+Thus L_m<=b_k<=K/d for d<k<=md.
+
+Finding: PASS.
+
+D. RESIDUAL TRACE
+
+Write R_m=1-K-sum_(k=d+1)^(md)b_k.
+
+The middle block consists of m-1 consecutive d-blocks. By
+monotonicity, each such block has sum at most the first d-block K.
+It also has each component at least L_m. Therefore:
+
+(m-1)dL_m
+<= sum_(k=d+1)^(md)b_k
+<= (m-1)K.
+
+Consequently:
+
+max(0,1-mK)
+<= R_m
+<= 1-K-(m-1)dL_m
+ = 1-mK+(m-1)(K-dL_m).
+
+Finding: PASS.
+
+E. L1 STABILITY OF THE FIRST md COMPONENTS
+
+S8.14.8 Section 6 supplies:
+
+sum_(k=1)^d |b_k-K/d| <= 2A_d*delta.
+
+For d<k<=md, the interval L_m<=b_k<=K/d gives:
+
+sum_(k=d+1)^(md)|b_k-K/d|
+<= (m-1)d(K/d-L_m)
+ = (m-1)(K-dL_m).
+
+Adding the two disjoint ranges yields exactly the S8.14.9
+bound. For fixed d,m,K, L_m tends to K/d as delta tends to zero,
+so the total l1 deviation tends to zero.
+
+Finding: PASS, conditional on the S8.14.8 top-d estimate.
+
+F. EXACT delta=0 LIMIT
+
+At delta=0, q=epsilon=0, c_m=1, alpha=K/d, L_m=K/d.
+Thus b_k>=K/d for k<=md. The first d eigenvalues sum to K,
+so each of b_1,...,b_d must equal K/d. Ordering gives b_k<=K/d
+for every k>d. Combining both inequalities yields:
+
+b_1=...=b_md=K/d.
+
+The residual trace is 1-mK. The argument also requires md<=n,
+which follows from injectivity of V.
+
+Finding: PASS.
+
+G. ABSTRACT RESIDUAL PROFILE NONEMPTINESS
+
+With s=n-md and R=1-mK, the set of ordered residual vectors
+r_1>=...>=r_s>=0, r_1<=K/d, sum r_i=R is nonempty iff
+0<=R<=sK/d when s>0. Necessity follows by summing the component
+bounds; sufficiency follows from the equal vector r_i=R/s,
+which is ordered and satisfies r_i<=K/d. If s=0, the only
+possible residual vector is empty and requires R=0.
+
+Finding: PASS as an abstract spectral characterization only.
+It does not prove that every such vector is realized by a global
+rho_AB with all constraints, nor that it is OMEGA-ISOP admissible.
+
+H. FINAL AUDIT CLASSIFICATION
+
+- S8.14.9 Sections 3-8: CONDITIONAL PROOF CHECK PASS.
+- S8.14.8 support and top-d estimates used as premises: checked
+  algebraically in the relevant source sections; broader dependency
+  on the missing user-supplied S8.14.7 remains a provenance boundary.
+- Full finite-delta residual realizability: UNRESOLVED.
+- OMEGA-ISOP canonical acceptance / realization: NOT ESTABLISHED.
+- Original mu*(d,K) identification: NOT ESTABLISHED.
+- No Frozen Core, architecture, CE-V, or Registry change.
+
+This is a proof audit of the displayed inequalities, not a proof
+assistant certificate and not an extension beyond the exact stated
+finite-dimensional hypotheses.
+
+======================================================================
+END OF S8.14.9 CONDITIONAL PROOF CHECK
+======================================================================
