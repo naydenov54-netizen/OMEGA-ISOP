@@ -640,3 +640,284 @@ that Phase 0 is closed. It becomes complete only after:
 No theorem is upgraded by this document.
 No canonical or architectural integration is performed.
 No historical proof record is deleted.
+
+
+======================================================================
+I. PHASE 0.2 — SOURCE-BOUND EXPANSION (READBACK 2026-12-17)
+======================================================================
+
+This section records files actually fetched from the live main branch.
+A listed source SHA is the current blob SHA at this readback. The
+summaries for S8.13.6-S8.13.31 are navigation-level descriptions only:
+the proof arguments have NOT yet received the promised line-by-line
+independent audit. A source's self-declared evidence class is not an
+audit verdict.
+
+I.1 S8.7-S8.9: RANK-CONSTRAINED EXTREMA AUDIT CHAIN
+
+S87-01
+CLAIM: S8.7 records preliminary computational cross-checks of the
+S8.5 MIN and S8.6 MAX formulas.
+DOMAIN: Finite sampled rational and floating-point cases as described
+in the checkpoint; dimensions d=1..10 for exact cases and d=2..8 for
+float comparisons.
+ASSUMPTIONS: These are finite checks; the source explicitly states
+that they are not a formal proof. The committed script had not yet
+been replayed at the time of the S8.7 record.
+EVIDENCE: RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.7-PRELIMINARY-NUMERICAL-CROSS-CHECK-2026-11-26-v0.1.txt
+BLOB SHA: a7073cfa8fe2318baa0c19208f6fd81133c874fa
+RELATED SCRIPT: checkpoints/rl027_s8_rank_extrema_audit.py
+SCRIPT BLOB SHA: 7713e827b52d2a086cd38f8aa1402b914d7abaee
+STATUS: NUMERICAL EVIDENCE ONLY.
+REMAINING CHECK: Reconcile the 60,000-case preliminary record with the
+later committed-script replay record; independently execute the exact
+current script and compare its output. Do not treat solver comparison
+as proof.
+DEPENDENCIES: S8.5 analytical MIN proof; S8.6 analytical MAX proof.
+
+S88-01
+CLAIM: The committed S8.5-S8.6 exact-rational audit script was reported
+by the user as successfully replayed in Colab.
+DOMAIN: 20,000 base cases; 60,000 rational eta cases; 191,340 random
+feasible comparisons; seed 20261126.
+ASSUMPTIONS: Execution output was user-supplied. Assistant did not
+independently access the Colab runtime. Finite tests only.
+EVIDENCE: RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.8-COLAB-REPLAY-CONFIRMATION-2026-11-26-v0.1.txt
+BLOB SHA: d9224489e26687f38215bf66b1624557f56258be
+STATUS: NUMERICAL EVIDENCE ONLY (USER-REPORTED REPLAY).
+REMAINING CHECK: Reproduce from the exact committed script in a pinned
+environment; preserve the distinction between script replay and
+independent mathematical verification.
+DEPENDENCIES: S8.5; S8.6; S8.7 audit script.
+
+S89-01
+CLAIM: The original S8.9 adversarial audit records an epigraph-QP
+comparison for MIN, exact rational vertex enumeration for MAX,
+boundary cases, and the spectral-reduction/purification bridge.
+DOMAIN: Reported local execution: 2,000 QP cases; 140 rational MAX
+cases and 50,029 feasible active-set solutions; seven boundary cases.
+ASSUMPTIONS: The checkpoint explicitly says this was executed in the
+assistant's analysis runtime, not an external independent replication.
+Colab replay was initially pending.
+EVIDENCE: RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.9-ADVERSARIAL-AUDIT-2026-11-26-v0.1.txt
+BLOB SHA: e4a194e9d4b333a05960a30929dd0fdd6027b39a
+RELATED SCRIPT: checkpoints/rl027_s8_adversarial_audit.py
+SCRIPT BLOB SHA: 6a53286e6b5e8dfb945f75cf67eab2ce4858f50b
+STATUS: NUMERICAL EVIDENCE ONLY for computational components;
+analytical bridge claims remain NOT AUDITED in this post-audit pass.
+REMAINING CHECK: Inspect the MIN epigraph formulation, MAX vertex
+enumeration completeness, and proof that the commuting spectral
+representative gives exact extrema. Separate local execution from
+user-reported Colab replay.
+DEPENDENCIES: S8.5; S8.6; finite-dimensional spectral trace inequality;
+Schmidt purification.
+
+S89-02
+CLAIM: The original S8.9 script was later replayed in Colab, according
+to a user-supplied execution output.
+DOMAIN: 2,000 MIN epigraph-QP cases; 140 MAX exact-vertex cases;
+50,029 feasible active-set solutions; seven boundary/degeneracy cases.
+ASSUMPTIONS: The checkpoint explicitly records user-supplied output.
+The value 50,029 is not asserted to count unique vertices.
+EVIDENCE: RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.9-COLAB-REPLAY-RECORD-2026-11-26-v0.1.txt
+BLOB SHA: 1417a8b8de681b7adf89c1e8181e43f85e03dc12
+STATUS: NUMERICAL EVIDENCE ONLY (USER-REPORTED REPLAY).
+REMAINING CHECK: Verify replay against the exact script SHA and pinned
+environment; do not infer exhaustive mathematical optimality.
+DEPENDENCIES: S89-01.
+
+S89-03
+CLAIM: The supplemental S8.9-A audit adds exact Fraction assertions
+for MIN/MAX feasibility, rank support, normalization, KKT conditions,
+MAX partial sums, distance boundaries and MIN/MAX purity ordering.
+DOMAIN: The source reports 88,066 random rational cases and 114,232
+exhaustive composition/boundary combinations.
+ASSUMPTIONS: Exact arithmetic for finite cases; test coverage does not
+replace the analytical proofs. Original S8.9 source script is retained
+unchanged.
+EVIDENCE: RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.9-A-ASSERTION-COMPLETENESS-AUDIT-2026-12-05-v0.1.txt
+BLOB SHA: 00bbe5a2e6263af165f9d9a64e98736416fd49c5
+RELATED SCRIPT: checkpoints/rl027_s8_9a_assertion_audit.py
+SCRIPT BLOB SHA: 103b88a2d02caf9bb03e80ae1668e2a2131b90d4
+STATUS: NUMERICAL EVIDENCE ONLY (EXACT FINITE CHECKS).
+REMAINING CHECK: Independently read the full supplemental script and
+confirm every advertised assertion is implemented and every loop
+covers the claimed domain. Check exact replay provenance.
+DEPENDENCIES: S8.5; S8.6; original S8.9 script.
+
+I.2 S8.13.6-S8.13.31: SOURCE INVENTORY, NOT PROOF AUDIT
+
+The following sources exist on the live main branch. All are currently
+classified NOT AUDITED by the 2026-12-17 post-audit pass. The short
+topic labels identify their apparent scope only and do not certify
+their conclusions. The duplicate S8.13.24 records are distinct files.
+
+S813-06
+CLAIM: Rank-two block Schur spectral bound for sigma_2.
+DOMAIN: Fixed beta_B=diag(1/2,1/4,3/20,1/10), dim(H_A)=2,
+rank(sigma_2)<=2, with explicit epsilon<1/3 and local entropy-excess
+conditions in the source.
+ASSUMPTIONS: Positive block Schur complement; stated support and
+spectral hypotheses.
+EVIDENCE: checkpoints/OI-RL-027-S8.13.6-RANK2-BLOCK-SCHUR-SPECTRAL-BOUND-2026-12-07-v0.1.txt
+BLOB SHA: 9a1c6ede5f34b563513e0925fad74b12f6714b55
+STATUS: NOT AUDITED. Source itself records that the derived reverse-
+triangle envelope is too weak to prove the target inequality.
+REMAINING CHECK: Audit each operator inequality and the domain of
+every denominator; preserve the explicit NON-CLOSURE verdict.
+DEPENDENCIES: S8.13.2, S8.13.3, S8.13.5.
+
+S813-07
+CLAIM: Coupled leading-support leakage inequality.
+DOMAIN: Fixed rank-two projection and fixed four-dimensional beta_B
+specified in the source.
+ASSUMPTIONS: Positive marginal slack operator and exact block-trace
+identities.
+EVIDENCE: checkpoints/OI-RL-027-S8.13.7-COUPLED-LEADING-SUPPORT-LEAKAGE-INEQUALITY-2026-12-07-v0.1.txt
+BLOB SHA: 5f148f17767fce7d11ad2e48371a1e58bcaa4fcb
+STATUS: NOT AUDITED.
+REMAINING CHECK: Verify the exact geometric deficit identity, the
+coupled trace inequality, support compression and all constants.
+DEPENDENCIES: S8.13.3; S8.13.4; S8.13.6.
+
+S813-08
+CLAIM: Rank-two Schur-factor spectral bound using exact rank
+factorization.
+DOMAIN: Fixed beta_B and rank(sigma_2)<=2; requires
+1-epsilon>3/(20*lambda_2).
+ASSUMPTIONS: Positive-definite lower block and exact Schur complement.
+EVIDENCE: checkpoints/OI-RL-027-S8.13.8-RANK2-SCHUR-FACTOR-SPECTRAL-BOUND-2026-12-07-v0.1.txt
+BLOB SHA: 9ab3cbda37075b53d160aadb7534120073c9434e
+STATUS: NOT AUDITED.
+REMAINING CHECK: Verify the rank-two Schur identity, the X*X/X X*
+nonzero-spectrum step and trace correction.
+DEPENDENCIES: S8.13.6; S8.13.7.
+
+S813-09
+CLAIM: Off-diagonal cancellation block bound with conditional Schur
+consequence.
+DOMAIN: Fixed four-dimensional block decomposition and
+beta_B=diag(1/2,1/4,3/20,1/10).
+ASSUMPTIONS: Exact off-diagonal marginal identity; positivity of
+sigma_1, sigma_2 and Gamma_B; D_2>0 for Schur consequence.
+EVIDENCE: checkpoints/OI-RL-027-S8.13.9-OFF-DIAGONAL-CANCELLATION-BLOCK-BOUND-2026-12-07-v0.1.txt
+BLOB SHA: 682583c53b55a8dd6eafbc3712972437a086feb5
+STATUS: NOT AUDITED.
+REMAINING CHECK: Verify PSD block Frobenius lemma and the conditional
+implicit epsilon estimate; do not infer orthogonality.
+DEPENDENCIES: S8.13.7; S8.13.8.
+
+S813-10
+CLAIM: Joint residual-trace feasibility interval and scalar product
+envelope.
+DOMAIN: Fixed beta_B and variables g_1,g_2,D(P),epsilon,a.
+ASSUMPTIONS: Exact trace identity and S8.13.7 coupled support estimate.
+The scalar interval is necessary, not asserted sufficient for full
+operator realizability.
+EVIDENCE: checkpoints/OI-RL-027-S8.13.10-JOINT-RESIDUAL-TRACE-FEASIBILITY-2026-12-07-v0.1.txt
+BLOB SHA: fb65a954c44e9c42f0feaf2acfcf50a09a0c8494
+STATUS: NOT AUDITED.
+REMAINING CHECK: Verify interval endpoints, concave product maximizer,
+and the explicit non-sufficiency qualification.
+DEPENDENCIES: S8.13.7; S8.13.8; S8.13.9; S8.13.1.
+
+S813-11
+CLAIM: Exact operator construction realizing gamma_top=0 for positive
+delta in the specified interval.
+DOMAIN: Fixed beta_B, dim(H_A)=2, 0<delta<1/10.
+ASSUMPTIONS: Explicit orthonormal eigenvectors and exact marginal
+decomposition.
+EVIDENCE: checkpoints/OI-RL-027-S8.13.11-OPERATOR-REALIZATION-GAMMA-TOP-ZERO-2026-12-07-v0.1.txt
+BLOB SHA: d61a285430a42311e7a4b9bbd5dd97e0813b8bb7
+STATUS: NOT AUDITED (SOURCE CLAIMS EXACT OPERATOR COUNTERMODEL).
+REMAINING CHECK: Verify normalization, pairwise orthogonality, spectra,
+partial traces, exact beta_B identity and every claimed inherited
+constraint.
+DEPENDENCIES: S8.13.7-S8.13.10.
+
+S813-12
+CLAIM: Exact family saturating the S8.13.8 spectral bound and
+showing no universal positive epsilon lower bound follows from the
+listed joint conditions.
+DOMAIN: Same fixed beta_B family, 0<delta<1/10.
+ASSUMPTIONS: Exact family from S8.13.11.
+EVIDENCE: checkpoints/OI-RL-027-S8.13.12-JOINT-CANCELLATION-SPECTRAL-SATURATION-2026-12-07-v0.1.txt
+BLOB SHA: 9cacf3f8a64d9d25c1be6f5deadbadc08b006d00
+STATUS: NOT AUDITED.
+REMAINING CHECK: Verify exact saturation and the scope of the
+non-implication; do not overgeneralize beyond the displayed family.
+DEPENDENCIES: S8.13.8; S8.13.9; S8.13.11.
+
+S813-13 through S813-31
+STATUS: NOT AUDITED individually in this pass.
+REMAINING CHECK: Fetch each full source, extract exact claim/domain/
+assumptions/parents, inspect every proof step and classify each
+conclusion separately. No aggregate status upgrade is permitted.
+SOURCE FILES AND CURRENT BLOB SHAS:
+- S8.13.13 JOINT ENTROPY-BUDGET EPSILON SPECTRAL ENVELOPE:
+  b705db0b2100bee6348e9bc3df1d5e669fc85a7a
+- S8.13.14 LOCAL SHARPENING AND OPERATOR WITNESS:
+  a7ca276ec0717626e774da07953d2db3a4adfd2a
+- S8.13.15 EXACT TAIL-ENTROPY LOCAL LEAKAGE ENVELOPE:
+  9273898e27d399a291d92214827649fe21edb672
+- S8.13.16 EXACT RANK2 REALIZATION OF ENTROPY-SHARP COEFFICIENT:
+  610b3551b8cceea9b0af5c3b5462666f6683fe8e
+- S8.13.17 RANK2 FAMILY REDUCED ENTROPY AUDIT:
+  096ef5762a81b6fdebbe87b5370b89099085749f
+- S8.13.18 EXACT RANK2 M2 CANDIDATE EQUALITY STRUCTURE:
+  369cb405bc27f643447df31b56c3e7c8ea0c919e
+- S8.13.19 RANK2 MARGINAL PROJECTION REDUCTION:
+  09aeb887247e198727bace0590b8a57bec1a4387
+- S8.13.20 RANK2 ORTHOGONAL PURIFICATION FEASIBILITY:
+  2fcfb71aa06d15c080e2c10685a2d004f51703de
+- S8.13.21 RANK2 BLOCK-MATRIX ENTROPY REDUCTION:
+  a61297accb9fd9a97790ece42d8c98130e63e2da
+- S8.13.22 CHARACTERISTIC-POLYNOMIAL SCALAR ENVELOPE:
+  1141b334f4b93cd4e996e4a0af1189f948a977b2
+- S8.13.23 RANK2 POSITIVE-EXCESS ENTROPY BOUND:
+  4f8b452b4e3da7030bbc89d6e1b6bc73c2683006
+- S8.13.24 PURIFICATION-ISOMETRY REDUCTION:
+  9432098d518566dc9a027b294ef509e79d4f2516
+- S8.13.24 RANK3/RANK4 EXACT EXTREME TEST STATES:
+  8978747ad6f162c91a4eca42a214dc77d12d9356
+- S8.13.25 W-COORDINATE EXTREMALITY CRITERION:
+  63129322ef15a545906f32ba8f4270782454faf7
+- S8.13.26 EXTREME-CHANNEL REFORMULATION RANK3/RANK4:
+  3948b0d10ad28dc3f810fac6e276f928825af989
+- S8.13.27 RANK3 LOW-ENTROPY LOCALIZATION:
+  88976b62199d836f6c75ac568d2fe719ad81eb9e
+- S8.13.28 RANK3 NONZERO SCHMIDT-GAP ORTHOGONALITY:
+  fca0a3c8be4440e88aea5e105a73a05760e518f1
+- S8.13.29 RANK3 EXACT SCHMIDT-LEAKAGE IDENTITY:
+  2de1865718ca9fafa775c7bcf677cc9b442d9ca0
+- S8.13.30 RANK3 PURIFICATION-KY-FAN CLOSURE:
+  64300330fcc67aa3e00c679fb3477cf6ed7b9259
+- S8.13.31 RANK4 PURIFICATION-KY-FAN CLOSURE:
+  a9d9424817810c6f1d12accfd6d1356ae17cc565
+
+NOTE: The directory listing confirms the files and blob SHAs. It
+does not establish that the source proofs have been read or verified.
+
+I.3 AUDIT CONSEQUENCES
+
+1. S8.7-S8.9 evidence is layered: local computational execution,
+user-reported Colab replay, exact finite rational checks, and
+analytical S8.5/S8.6 proofs are distinct evidence classes.
+2. S8.9 original replay has an explicitly documented assertion-
+coverage defect; S8.9-A is a separate supplemental script and must
+not overwrite or retroactively repair the original source.
+3. S8.13.6 is not a closed route to the target entropy inequality:
+its own source explicitly says the current reverse-triangle envelope
+is quantitatively insufficient even infinitesimally near equality.
+4. S8.13.11 and S8.13.12 contain a claimed exact operator family and
+sharpness witness; if verified, they constrain any proposed universal
+strict-positive leakage bound. Their validity and exact scope remain
+to be checked.
+5. The S8.13.13-S8.13.31 source inventory is not a line-by-line audit.
+The duplicate S8.13.24 numbering must be preserved as two distinct
+source files until the project resolves naming/provenance.
+6. No source in this section is promoted to VERIFIED by this inventory.
+
+======================================================================
+END OF PHASE 0.2 SOURCE-BOUND EXPANSION
+======================================================================
