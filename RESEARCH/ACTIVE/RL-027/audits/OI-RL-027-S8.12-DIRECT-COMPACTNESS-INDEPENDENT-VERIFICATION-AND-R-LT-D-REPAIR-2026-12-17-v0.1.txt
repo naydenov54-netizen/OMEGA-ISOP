@@ -1,0 +1,408 @@
+OMEGA-ISOP
+RL-027 / S8.12
+НЕЗАВИСИМА ПРОВЕРКА НА DIRECT COMPACTNESS GAMMA
+И ПОПРАВКА НА СЛУЧАЯ r<d
+
+DOCUMENT_ID: OI-RL-027-S8.12-DIRECT-COMPACTNESS-INDEPENDENT-VERIFICATION
+DATE: 2026-12-17
+VERSION: 0.1
+STATUS: RESEARCH RESULTS ONLY
+AUDIT_CLASS: INDEPENDENT MATHEMATICAL VERIFICATION WITH LOCAL PROOF REPAIR
+BRANCH: main
+
+======================================================================
+0. ИЗТОЧНИЦИ И ТОЧЕН ОБХВАТ
+======================================================================
+
+Основен източник:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-DIRECT-COMPACTNESS-GAMMA-ALL-D-AND-FIXED-BETA-CLOSURE-2026-12-15-v0.1.txt
+Git blob SHA: 52fd4ea863c01a2de39f846ea3c292f9e9541738
+
+Зависимост F_d и Araki-Lieb:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-INDEPENDENT-AUDIT-3-PURITY-ENVELOPE-ARAKI-LIE-2026-12-13-v0.1.txt
+Git blob SHA: 7cf97f485393928ed0951a750715ababf5a24e7e
+
+Спектрални дефиниции:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-SPECTRAL-STABILITY-COMPRESSION-AND-PURITY-GAP-CANDIDATE-2026-12-13-v0.1.txt
+Git blob SHA: 5129a8f21ffc71d4ffd67da4ac813b697b502172
+
+Действащ MASTER HANDOFF:
+RESEARCH/ACTIVE/RL-027/OI-RL-027-MASTER-RESEARCH-AND-OPERATIONAL-HANDOFF-v5.6-2026-12-17.txt
+Git blob SHA: e3e197b3c1e3752421ac94d8d11bdfeb9c0a83b1
+
+Действащ claim-level worklist:
+RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-17-v0.10.txt
+Git blob SHA: 93923e7f765f9aee3cb1fd6f9716b07b159f90a2
+
+Проверявани твърдения:
+S812-03: Gamma_bar(delta;d,r,kappa)>0 за всяко фиксирано
+крайно r, d>=2, 0<kappa<2*ln(d), delta>0, при непразно
+ambient admissible множество.
+
+S812-04: fixed-beta purity-gap следствието след support reduction,
+при непразно D_I и положителен съответен каноничен спектрален дефект.
+
+Извън обхвата:
+- количествената формула от grouping/Mirsky compression кандидата;
+- едновременната съвместимост на Mirsky matching и grouping map;
+- D3, D4-D6, S7 и S8.13;
+- архитектурна интеграция.
+
+======================================================================
+1. РЕЗУЛТАТ ОТ ПРОВЕРКАТА
+======================================================================
+
+Основната compactness аргументация е математически валидна.
+Източниковото доказателство обаче има непокрит граничен случай
+в Step 5 при r<d.
+
+Това е локален пропуск в записаната конструкция на допълнения
+на спектралния вектор t, а не контрапример на теоремата.
+
+След изрично разделяне на случаите r<d и r>=d теоремата следва
+за целия заявен домейн.
+
+Класификация след независимата проверка:
+- S812-03: VERIFIED WITH CONDITIONS.
+- S812-04: VERIFIED WITH CONDITIONS.
+
+Условията остават:
+крайни размерности; d>=2; 0<kappa<2*ln(d);
+непразно ambient/fixed-beta admissible множество;
+delta>0 за ambient theorem; положителен съответен каноничен
+дефект за fixed-beta corollary.
+
+======================================================================
+2. ПРОВЕРКА НА КОМПАКТНОСТТА
+======================================================================
+
+Нека beta е състояние върху C^r, а rho_AB е състояние върху
+C^d tensor C^r, с Tr_A(rho_AB)=beta.
+
+В крайномерно пространство множеството от състояния е компактно:
+положителността, условието Tr(rho)=1 и крайномерността дават
+затворено и ограничено множество.
+
+Условието Tr_A(rho_AB)=beta е затворено, защото частичната следа
+е непрекъснато линейно отображение.
+
+Mutual information I(A:B) е непрекъсната функция в крайни
+размерности. Следователно I(A:B)>=kappa задава затворено
+подмножество.
+
+Остава условието delta_bar(beta)>=delta.
+
+Нека C е множеството от всички пермутации на
+alpha_kappa tensor u, където u принадлежи на simplex_m.
+Simplex_m е компактно, пермутациите са краен брой, следователно
+C е компактно.
+
+Функцията dist_1(b,C)=min_(c in C)||b-c||_1 е 1-Lipschitz:
+|dist_1(b,C)-dist_1(b',C)|<=||b-b'||_1.
+
+За ермитови матрици Mirsky eigenvalue inequality дава:
+||lambda(beta)-lambda(beta')||_1<=||beta-beta'||_1.
+
+Следователно delta_bar е непрекъсната по beta в trace norm.
+Условието delta_bar(beta)>=delta е затворено.
+
+Значи ambient admissible set от двойки (beta,rho_AB) е компактно.
+
+epsilon(rho_AB)=F_d(kappa/2)-Tr(rho_A^2) е непрекъсната.
+От entropy-purity envelope и I(A:B)<=2*S(A) следва epsilon>=0.
+
+Ако ambient множеството е непразно, epsilon достига минимум.
+
+ПРОВЕРКА: PASS.
+
+Забележка:
+Mirsky се използва тук единствено за непрекъснатостта на
+спектралния дефект delta_bar. Това не е нерешената задача
+за едновременно Mirsky-optimal matching и grouping assignment.
+
+======================================================================
+3. ПРОВЕРКА НА РАВЕНСТВОТО epsilon=0
+======================================================================
+
+Да предположим, че минимумът е нула.
+
+Тогава съществува допустима двойка (beta_*,rho_AB), за която:
+epsilon(rho_AB)=0,
+delta_bar(beta_*)>=delta>0.
+
+Поставяме rho_A=Tr_B(rho_AB).
+
+От Araki-Lieb:
+I(A:B)<=2*S(A).
+
+Понеже I(A:B)>=kappa:
+S(A)>=kappa/2.
+
+От entropy-purity envelope:
+Tr(rho_A^2)<=F_d(S(A))<=F_d(kappa/2).
+
+F_d е строго намаляваща на (0,ln(d)).
+Условието epsilon=0 дава:
+Tr(rho_A^2)=F_d(kappa/2).
+
+Следователно двете неравенства са равенства:
+S(A)=kappa/2,
+spec(rho_A)=alpha_kappa до пермутация,
+I(A:B)=2*S(A)=kappa.
+
+За 0<kappa<2*ln(d), alpha_kappa има d строго положителни
+компонента. Значи:
+rank(rho_A)=d.
+
+Зависимостта F_d е проверена в Audit-3, Section 2:
+- граничен спектър с нулеви компоненти е изключен чрез
+  вариация с epsilon*ln(1/epsilon);
+- вътрешният максимум има най-много две различни положителни
+  стойности;
+- голямата стойност се среща точно веднъж;
+- x(s) е единствено и F_d е строго намаляваща.
+
+ПРОВЕРКА: PASS.
+
+======================================================================
+4. ПУРИФИКАЦИЯ И СПЕКТРАЛНА ФАКТОРИЗАЦИЯ
+======================================================================
+
+Нека |Psi>_ABE е чиста пурификация на rho_AB.
+
+За чисто ABE:
+I(A:B)+I(A:E)=2*S(A).
+
+От I(A:B)=2*S(A) следва:
+I(A:E)=0.
+
+В крайни размерности нулевата mutual information е еквивалентна
+на продуктова структура:
+rho_AE=rho_A tensor rho_E.
+
+За чисто състояние ABE ненулевите спектри на rho_B и rho_AE
+съвпадат.
+
+Следователно:
+spec_+(beta_*)=spec(rho_A) tensor spec_+(rho_E)
+              =alpha_kappa tensor t,
+
+където t=spec_+(rho_E) е вероятностен вектор и rank(t)>=1.
+
+Поради пълния ранг на alpha_kappa:
+rank(beta_*)=d*rank(rho_E)=d*rank(t).
+
+Тъй като beta_* действа върху C^r:
+d*rank(t)<=r.
+
+Тези равенства са валидни и когато rho_E е чисто състояние,
+тоест rank(t)=1.
+
+ПРОВЕРКА: PASS.
+
+======================================================================
+5. ЗАДЪЛЖИТЕЛНА ПОПРАВКА НА STEP 5: ДВА СЛУЧАЯ
+======================================================================
+
+В източника е записано:
+rank(t)<=floor(r/d)<=ceil(r/d)=m,
+след което t се допълва до m компонента.
+
+Тази конструкция не е валидна при r<d, защото тогава:
+floor(r/d)=0,
+докато rank(t)>=1.
+
+Правилното доказателство разделя случаите.
+
+СЛУЧАЙ A: r<d.
+
+Ако epsilon=0, Sections 3-4 дават:
+rank(rho_A)=d,
+rho_AE=rho_A tensor rho_E.
+
+Понеже rho_E е състояние:
+rank(rho_E)>=1.
+
+Следователно:
+rank(rho_AE)=rank(rho_A)*rank(rho_E)>=d.
+
+Но B и AE са допълващи редукции на чистото състояние ABE,
+така че:
+rank(beta_*)=rank(rho_AE)>=d.
+
+Това противоречи на beta_* като оператор върху C^r при r<d:
+rank(beta_*)<=r<d.
+
+Следователно epsilon=0 е невъзможно при r<d.
+Компактността тогава директно дава:
+Gamma_bar(delta;d,r,kappa)>0.
+
+В този случай не се конструира u и не се извършва padding.
+
+СЛУЧАЙ B: r>=d.
+
+От спектралната факторизация:
+rank(t)<=floor(r/d).
+
+Понеже:
+floor(r/d)<=ceil(r/d)=m,
+
+t може валидно да се допълни с нули до вероятностен вектор
+u в simplex_m.
+
+Тогава:
+b_full^0(beta_*)=pi(alpha_kappa tensor u)
+за подходяща пермутация pi.
+
+По дефиницията на delta_bar:
+delta_bar(beta_*)=0.
+
+Това противоречи на:
+delta_bar(beta_*)>=delta>0.
+
+Следователно epsilon=0 е невъзможно и при r>=d.
+
+И в двата случая компактният минимум е строго положителен.
+
+ПРОВЕРКА: PASS С ИЗРИЧНО РАЗДЕЛЯНЕ r<d / r>=d.
+
+======================================================================
+6. FIXED-BETA SUPPORT REDUCTION
+======================================================================
+
+Нека beta_B е фиксирано състояние върху H_B и
+q=rank(beta_B).
+
+Нека P_perp е проекторът върху ортогоналното допълнение
+на supp(beta_B).
+
+За всяко rho_AB с Tr_A(rho_AB)=beta_B:
+Tr[(I_A tensor P_perp)rho_AB]
+=Tr(P_perp beta_B)=0.
+
+Понеже rho_AB>=0 и I_A tensor P_perp е проектор,
+нула на тази положителна trace компонента означава:
+(I_A tensor P_perp)rho_AB=0.
+
+Следователно:
+supp(rho_AB) subseteq H_A tensor supp(beta_B).
+
+Редукцията на B до supp(beta_B) е точна и запазва:
+- trace и положителност;
+- фиксирания маргинал;
+- mutual information;
+- rho_A и неговата purity.
+
+След редукцията ambient размерността е q и beta_B е пълен ранг
+върху C^q.
+
+ПРОВЕРКА: PASS.
+
+======================================================================
+7. СЪПОСТАВЯНЕ НА delta_bar С КАНОНИЧНИТЕ ДЕФЕКТИ
+======================================================================
+
+След support reduction нека q=rank(beta_B) и m=ceil(q/d).
+
+Ако d дели q, тогава q=d*m и няма допълнителни нулеви
+координати. По дефиниция:
+delta_bar_(d,q,kappa)(beta_B)=delta_spec(beta_B).
+
+Ако d не дели q, пълният q-компонентен спектър се допълва
+с нули до d*m компонента. По дефиниция:
+delta_bar_(d,q,kappa)(beta_B)=delta_spec^(pad)(beta_B).
+
+Това са две отделни тъждества в два различни случая.
+
+Не следва и не се използва:
+delta_spec=delta_spec^(pad).
+
+Тук не се въвежда нова канонична дефиниция.
+
+ПРОВЕРКА: PASS.
+
+======================================================================
+8. FIXED-BETA PURITY-GAP COROLLARY
+======================================================================
+
+Нека D_I(kappa;beta_B,0) е непразно и нека delta_B е
+съответният положителен дефект:
+- delta_spec, ако d дели q;
+- delta_spec^(pad), ако d не дели q.
+
+Избираме ambient размерност r=q и delta=delta_B.
+
+Всяко rho_AB от fixed-beta множеството е допустима точка
+в ambient множеството за Gamma_bar(delta_B;d,q,kappa).
+
+Следователно:
+inf_(rho in D_I) epsilon(rho)
+>=Gamma_bar(delta_B;d,q,kappa)>0.
+
+Понеже fixed-beta admissible set е затворено подмножество
+на крайномерното компактно пространство от състояния,
+а mutual information е непрекъсната, максимумът на Q_A се достига.
+
+Значи:
+F_d(kappa/2)-max_(rho in D_I) Tr(rho_A^2)
+>=Gamma_bar(delta_B;d,q,kappa)>0.
+
+ПРОВЕРКА: PASS.
+
+======================================================================
+9. НЕРЕЛЕВАНТНИ ИЗВОДИ, КОИТО НЕ СЕ ПРИЕМАТ
+======================================================================
+
+1. Не се използва grouping map.
+2. Не се използва едновременно съвместяване на Mirsky matching
+   и grouping assignment.
+3. Не се извежда delta_spec^(pad)<=Phi(epsilon).
+4. Не се идентифицира delta_spec с delta_spec^(pad).
+5. Не се приема универсално строго недостигане за rank(beta_B)>d.
+6. Не се променя точният attainability criterion за rank>d.
+7. Не се прави архитектурна интеграция.
+
+Източниковите Sections 4.1 и 6 на direct compactness checkpoint
+съдържат старо твърдение, че grouping/Mirsky route е
+"REFUTED IN GENERAL" и "CLOSED AS A PROOF ROUTE".
+
+Тази класификация е superseded от MASTER HANDOFF v5.6 и
+текущия Worklist v0.10:
+съвместимостта е INCOMPLETE / NOT ESTABLISHED;
+арбитрарният векторен диагностичен пример не е квантов
+контрамодел; не е доказана нито универсална съвместимост,
+нито универсална невъзможност.
+
+Това е документална корекция към стария checkpoint.
+Не засяга direct compactness доказателството, което не използва
+grouping/Mirsky compression.
+
+======================================================================
+10. ФИНАЛНА КЛАСИФИКАЦИЯ
+======================================================================
+
+S812-03 — DIRECT FIXED-AMBIENT COMPACTNESS:
+VERIFIED WITH CONDITIONS.
+
+Поправката за r<d е задължителна за пълнотата на записаното
+доказателство. След нея аргументът покрива всяко крайно r>=1.
+
+S812-04 — FIXED-BETA PURITY-GAP COROLLARY:
+VERIFIED WITH CONDITIONS.
+
+Изисква непразно fixed-beta admissible множество и положителен
+съответен каноничен дефект. Използва отделно delta_spec и
+delta_spec^(pad).
+
+Остава извън този audit:
+- точната attainability characterization като отделно твърдение;
+- quantitative spectral compression candidate;
+- grouping/Mirsky compatibility;
+- други S8.12/S8.13/D3/D4-D6 линии.
+
+Няма промяна на Frozen Core, Frozen Architecture, CE-V,
+Canonical Volumes, RL Registry или OMEGA Realization Bridge.
+
+======================================================================
+END OF INDEPENDENT VERIFICATION
+======================================================================
