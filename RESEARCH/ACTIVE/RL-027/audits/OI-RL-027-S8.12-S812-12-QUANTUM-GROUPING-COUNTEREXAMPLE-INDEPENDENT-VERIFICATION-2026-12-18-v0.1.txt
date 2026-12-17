@@ -1,0 +1,447 @@
+OMEGA-ISOP
+RL-027 / S8.12
+INDEPENDENT VERIFICATION OF THE QUANTUM GROUPING COUNTEREXAMPLE
+
+DOCUMENT_ID: OI-RL-027-S8.12-S812-12-QUANTUM-GROUPING-COUNTEREXAMPLE-INDEPENDENT-VERIFICATION
+DATE: 2026-12-18
+VERSION: 0.1
+STATUS: RESEARCH RESULTS ONLY
+AUDIT_CLASS: INDEPENDENT ANALYTIC VERIFICATION
+SCOPE: d=2, dim(B)=4, purification environment dim(E)=3
+NO ARCHITECTURE INTEGRATION
+
+======================================================================
+0. EXACT TARGET AND CLASSIFICATION
+======================================================================
+
+Target:
+Verify whether the historical Section 5 construction in
+OI-RL-027-S8.12-QUANTUM-GROUPING-COUNTERMODEL-AND-COMPACTNESS-MODULUS
+is a genuine finite-dimensional quantum counterexample to the
+universal post-grouping estimate
+
+min_(pi,u in simplex_2) ||b-pi(p tensor u)||_1 <= 2*tau,
+
+where:
+p=spec(rho_A),
+b=spec_+(beta_B),
+tau=||rho_AE-rho_A tensor rho_E||_1,
+
+and the required grouping has two groups, each containing at most
+d=2 column indices.
+
+Also verify whether the same state refutes the candidate inequality
+
+delta_spec(beta_B) <= Phi_candidate(epsilon),
+Phi_candidate(epsilon)=Omega(epsilon)+4*sqrt(eta(epsilon)).
+
+RESULT:
+The construction is a valid quantum-admissible counterexample.
+The universal post-grouping estimate is REFUTED.
+The candidate delta_spec<=Phi_candidate inequality is REFUTED
+in general by the same state.
+
+This does NOT prove that every grouping assignment fails for every
+quantum state. It refutes the universal estimate by one admissible
+quantum state. General state-by-state grouping behavior remains open.
+
+The separate d=2 formula from Critical Audit Section 3.5 is NOT
+the candidate Phi_candidate and is not refuted by this result.
+
+======================================================================
+1. QUANTUM STATE CONSTRUCTION
+======================================================================
+
+Let:
+H_A=C^2,
+H_B=C^4,
+H_E=C^3.
+
+Choose an orthonormal basis e_1,e_2,e_3,e_4 of H_B.
+
+Define the normalized pure state:
+
+|Omega>_ABE =
+sqrt(0.9928)|1>_A|e_1>_B|1>_E
++sqrt(0.0001)|2>_A|e_2>_B|1>_E
++sqrt(0.0040)|1>_A|e_3>_B|2>_E
++sqrt(0.0031)|1>_A|e_4>_B|3>_E.
+
+All four summands are mutually orthogonal and the squared
+coefficients sum to 1. Hence |Omega> is normalized.
+
+Set:
+rho_AB=Tr_E(|Omega><Omega|),
+rho_AE=Tr_B(|Omega><Omega|),
+beta_B=Tr_A(rho_AB).
+
+Since the four B vectors are orthonormal, rho_AE is diagonal
+with joint probabilities:
+
+q_11=0.9928
+q_21=0.0001
+q_12=0.0040
+q_13=0.0031
+
+and all other q_ae=0.
+
+The marginals are exactly:
+
+rho_A=diag(0.9999,0.0001),
+
+rho_E=diag(0.9929,0.0040,0.0031),
+
+beta_B=diag(0.9928,0.0001,0.0040,0.0031)
+
+in the chosen B basis.
+
+Thus:
+
+p=(0.9999,0.0001),
+
+t=(0.9929,0.0040,0.0031),
+
+b=(0.9928,0.0040,0.0031,0.0001),
+
+rank(beta_B)=4,
+
+d=2,
+
+m=ceil(4/2)=2.
+
+The state is a genuine pure ABE purification. Therefore rho_AB
+is a valid bipartite quantum state with the stated marginals.
+
+======================================================================
+2. MUTUAL INFORMATION DOMAIN
+======================================================================
+
+Let h be binary entropy and H Shannon entropy, with natural logs.
+
+Define exactly:
+
+kappa=I(A:B)_rho
+     =S(rho_A)+S(beta_B)-S(rho_E).
+
+Equivalently:
+
+kappa=h(0.0001)+H(0.9928,0.0001,0.0040,0.0031)
+      -H(0.9929,0.0040,0.0031).
+
+The entropy increase from splitting 0.9929 into 0.9928 and
+0.0001 is strictly positive. Hence kappa>0.
+
+By I(A:B)<=2*S(A) and S(A)=h(0.0001)<ln(2):
+
+kappa<2*ln(2).
+
+The state belongs to D_I(kappa;beta_B,0), since its mutual
+information is exactly kappa.
+
+======================================================================
+3. EXACT TRACE-DISTANCE COMPUTATION
+======================================================================
+
+Both rho_AE and rho_A tensor rho_E are diagonal.
+
+The six diagonal differences, in row-major order, are:
+
+-0.00000071
++0.00000071
++0.00000040
+-0.00000040
++0.00000031
+-0.00000031
+
+Therefore:
+
+tau=||rho_AE-rho_A tensor rho_E||_1
+   =0.00000284
+   =71/25000000.
+
+Consequently:
+
+2*tau=0.00000568.
+
+This is an exact rational computation, not a floating-point
+estimate.
+
+======================================================================
+4. UNRESTRICTED MIRSKY MATCHING IS VALID AND SMALL
+======================================================================
+
+The sorted spectrum of rho_AE is:
+
+(0.9928,0.0040,0.0031,0.0001,0,0).
+
+The sorted spectrum of rho_A tensor rho_E is:
+
+(0.99280071,
+ 0.00399960,
+ 0.00309969,
+ 0.00009929,
+ 0.00000040,
+ 0.00000031).
+
+Their L1 distance is exactly:
+
+0.00000284=tau.
+
+Since the nonzero spectrum of rho_AE equals that of beta_B,
+this gives the unrestricted sorted spectral matching with
+common-dimension zero padding.
+
+Thus the unrestricted Mirsky comparison is not the failed step.
+The failure occurs after reducing the four E columns to two
+grouped columns.
+
+======================================================================
+5. GROUPING-COMPATIBLE LOWER BOUND
+======================================================================
+
+Take any u=(u_1,u_2) in simplex_2 and any permutation pi.
+
+The four components of p tensor u consist of:
+
+large pair:
+0.9999*u_1, 0.9999*u_2,
+whose sum is 0.9999;
+
+small pair:
+0.0001*u_1, 0.0001*u_2,
+whose sum is 0.0001.
+
+Under any permutation, the two entries of b assigned to the
+small pair have sum at least the sum of the two smallest
+components of b:
+
+0.0031+0.0001=0.0032.
+
+Therefore the L1 error on the small pair is at least:
+
+0.0032-0.0001=0.0031.
+
+The two entries of b assigned to the large pair have sum at
+most the sum of the two largest components of b:
+
+0.9928+0.0040=0.9968.
+
+The target large-pair sum is 0.9999. Therefore the L1 error
+on the large pair is at least:
+
+0.9999-0.9968=0.0031.
+
+Adding the two disjoint coordinate contributions gives:
+
+||b-pi(p tensor u)||_1 >=0.0062
+
+for every u in simplex_2 and every permutation pi.
+
+Hence:
+
+min_(pi,u) ||b-pi(p tensor u)||_1
+>=0.0062
+>0.00000568
+=2*tau.
+
+This proves that no grouping assignment into two groups can
+satisfy the proposed post-grouping 2*tau estimate for this
+quantum-admissible state.
+
+The conclusion is stronger than failure of one chosen grouping:
+the lower bound holds for every u in the full simplex_2,
+and therefore for every u obtainable from an admissible
+partition of the four padded E-column indices into two groups.
+
+======================================================================
+6. REFUTATION OF THE CANDIDATE delta_spec <= Phi INEQUALITY
+======================================================================
+
+Since rank(beta_B)=4 and d=2 divides 4, the canonical defect
+here is delta_spec, not delta_spec^(pad).
+
+Let alpha_kappa=(x,1-x) and put c=1-x.
+
+By purity of ABE:
+
+I(A:B)+I(A:E)=2*S(A).
+
+Since rho_AE is not a product state:
+
+I(A:E)>0.
+
+Therefore:
+
+kappa/2=S(A)-I(A:E)/2<S(A)=h(0.0001).
+
+As h is strictly increasing on (0,1/2), the defining equation
+h(c)=kappa/2 implies:
+
+0<c<0.0001.
+
+For any u in simplex_2, alpha_kappa tensor u has a large pair
+with total mass 1-c and a small pair with total mass c.
+
+For any permutation, the two b entries assigned to the small
+pair sum to at least 0.0032. Their L1 contribution is therefore
+at least 0.0032-c.
+
+The two b entries assigned to the large pair sum to at most
+0.9968, while the target sum is 1-c. Their L1 contribution
+is at least:
+
+(1-c)-0.9968=0.0032-c.
+
+Thus:
+
+delta_spec(beta_B)
+=min_(pi,u)||b-pi(alpha_kappa tensor u)||_1
+>=0.0064-2*c
+>0.0062.
+
+Now verify the candidate Phi.
+
+6.1. Exact Omega term
+
+For d=2, write a binary probability spectrum as
+(1/2+z',1/2-z') up to permutation.
+
+Let:
+z_0=x-1/2=1/2-c.
+
+For this state:
+z=0.5-0.0001=0.4999.
+
+The constraints in the definition of Omega(epsilon) are
+equivalent to:
+
+z<=|z'|<=z_0.
+
+The distance to alpha_kappa up to permutation is
+2*(z_0-|z'|). Hence:
+
+Omega(epsilon)=2*(z_0-z)
+              =2*(0.0001-c)
+              <0.0002.
+
+6.2. Exact eta identity
+
+Since F_2^{-1}(Tr(rho_A^2))=S(rho_A):
+
+eta(epsilon)
+=F_2^(-1)(F_2(kappa/2)-epsilon)-kappa/2
+=S(rho_A)-kappa/2
+=I(A:E)/2.
+
+6.3. Rational upper bound on I(A:E)
+
+For classical distributions q and s with s strictly positive,
+the inequality ln(y)<=y-1 gives:
+
+D(q||s)<=chi^2(q||s)
+       =SUM_(a,e) (q_ae-s_ae)^2/s_ae.
+
+Here s=p tensor t. Direct exact rational arithmetic gives:
+
+chi^2(q||p tensor t)=71/99280071.
+
+Therefore:
+
+eta(epsilon)<=71/(2*99280071).
+
+Consequently:
+
+4*sqrt(eta(epsilon))
+<=4*sqrt(71/(2*99280071))
+<0.0024.
+
+Combining the two terms:
+
+Phi_candidate(epsilon)
+=Omega(epsilon)+4*sqrt(eta(epsilon))
+<0.0002+0.0024
+=0.0026.
+
+But:
+
+delta_spec(beta_B)>0.0062>0.0026>Phi_candidate(epsilon).
+
+Therefore the candidate inequality
+
+delta_spec(beta_B)<=Omega(epsilon)+4*sqrt(eta(epsilon))
+
+is REFUTED in general by this quantum-admissible state.
+
+No numerical optimization is needed for this contradiction.
+
+======================================================================
+7. EXACT SCOPE OF THE REFUTATION
+======================================================================
+
+ESTABLISHED:
+1. The Section 5 construction is a valid finite-dimensional
+   quantum state and purification.
+2. The state satisfies the required interior mutual-information
+   domain.
+3. The unrestricted sorted Mirsky comparison is valid and small.
+4. Every two-group assignment has post-grouping L1 defect
+   at least 0.0062.
+5. The universal post-grouping estimate with right side 2*tau
+   is false.
+6. The candidate delta_spec<=Phi_candidate inequality is false
+   in general.
+
+NOT ESTABLISHED:
+1. That every grouping construction fails for every quantum state.
+2. That no state-specific grouping assignment can ever work.
+3. Any impossibility theorem beyond the explicit universal
+   inequalities refuted above.
+4. A replacement quantitative modulus for general d.
+5. Any refutation of the separate d=2 formula in Critical Audit
+   Section 3.5.
+
+The d=2 Critical Audit Section 3.5 modulus is a different
+mathematical function and a different proof route. It is not
+identified with Omega(epsilon)+4*sqrt(eta(epsilon)).
+
+The direct compactness Gamma_bar theorem and fixed-beta
+purity-gap consequence are not affected.
+
+No identification is made between:
+delta_spec,
+delta_spec^(pad),
+delta_bar,
+delta_full.
+
+======================================================================
+8. CORRECTED S812-12 CLASSIFICATION
+======================================================================
+
+The earlier statement "no quantum countermodel established"
+is superseded for the universal post-grouping estimate and the
+candidate Phi compression inequality.
+
+Correct claim-level classification:
+
+A. Universal compatibility estimate:
+REFUTED by the explicit quantum-admissible state above.
+
+B. Universal impossibility of all grouping assignments:
+NOT ESTABLISHED.
+
+C. State-specific compatibility for other states:
+UNRESOLVED; no blanket claim is made.
+
+D. Candidate delta_spec<=Phi_candidate:
+REFUTED in general.
+
+E. Separate d=2 Critical Audit Section 3.5 modulus:
+VERIFIED WITH CONDITIONS; unchanged.
+
+This result is an independent mathematical audit record only.
+It authorizes no Frozen Core, Frozen Architecture, CE/CE-V,
+Canonical Volume, RL Registry, or OMEGA Realization Bridge change.
+
+======================================================================
+END OF INDEPENDENT VERIFICATION
+======================================================================
