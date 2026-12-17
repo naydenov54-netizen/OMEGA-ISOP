@@ -1,0 +1,365 @@
+OMEGA-ISOP
+RL-027 / S8.12
+НЕЗАВИСИМА ПРОВЕРКА НА ЯВНИЯ d=2 SPECTRAL MODULUS
+
+DOCUMENT_ID: OI-RL-027-S8.12-D2-EXPLICIT-SPECTRAL-MODULUS-INDEPENDENT-VERIFICATION
+DATE: 2026-12-17
+VERSION: 0.1
+STATUS: RESEARCH RESULTS ONLY
+AUDIT_CLASS: INDEPENDENT MATHEMATICAL VERIFICATION
+BRANCH: main
+
+======================================================================
+0. ИЗТОЧНИЦИ И ОБХВАТ
+======================================================================
+
+Критичен математически одит, Section 3.5:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-CRITICAL-MATHEMATICAL-AUDIT-2026-12-17-v0.1.txt
+Git blob SHA: 8f5232b776490dcc575d14d8451d60e211ad0dc6
+
+Частичен одит на candidate Sections 2-4:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-QUANTITATIVE-SPECTRAL-STABILITY-PARTIAL-AUDIT-2026-12-17-v0.1.txt
+Git blob SHA: 82d4ec54aac5b95f7e225eb02b084d6cb87e3eda
+
+Direct compactness:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-DIRECT-COMPACTNESS-INDEPENDENT-VERIFICATION-AND-R-LT-D-REPAIR-2026-12-17-v0.1.txt
+Git blob SHA: 960cf1921f4ae591338d043edc0c75052fc1f4ad
+
+Тук се проверява отделният d=2 път от Critical Audit §3.5.
+Той НЕ е candidate Section 6 Phi=Omega+4*sqrt(eta) route.
+Не се използва grouping map и не се предполага simultaneous
+Mirsky/grouping compatibility.
+
+======================================================================
+1. ТОЧЕН ДОМЕЙН И ТВЪРДЕНИЕ
+======================================================================
+
+d=2,
+0<kappa<2*ln(2),
+s0=kappa/2.
+
+Нека x0 е единственото число в (1/2,1), за което:
+h(x0)=s0.
+
+Поставяме:
+z0=x0-1/2,
+0<=epsilon<=2*z0^2,
+z=sqrt(z0^2-epsilon/2).
+
+Определяме:
+Phi_kappa(epsilon)
+=2*(z0-z)
+ +2*sqrt(h(1/2+z)-h(x0))*(1+1/(1-x0)).
+
+За всяко допустимо крайномерно rho_AB с I(A:B)>=kappa:
+epsilon=F_2(kappa/2)-Tr(rho_A^2).
+
+Нека beta_B=Tr_A(rho_AB), q=rank(beta_B).
+За support-reduced ambient dimension q:
+delta_bar(beta_B)<=Phi_kappa(epsilon).
+
+За първоначален ambient dimension r>=q същата оценка важи
+за delta_bar_(d,r), защото ceil(q/d)<=ceil(r/d) и векторът u
+може да се допълни с нули.
+
+Следствие:
+Gamma_bar(delta;2,r,kappa)>=Phi_kappa^(-1)(delta)
+за 0<delta<=Phi_kappa(2*z0^2).
+
+Ако delta>Phi_kappa(2*z0^2), ambient admissible set е празно
+и Gamma_bar=+infinity по дефиниция.
+
+======================================================================
+2. TRACE-DISTANCE И KY FAN TAIL
+======================================================================
+
+Нека |Psi>_ABE е чиста пурификация на rho_AB.
+
+Поставяме:
+a=spec(rho_A), a_1>=a_2>0,
+a_min=a_2,
+t=spec(rho_E), t_1>=t_2>=...>=0,
+q=rank(rho_AE)=rank(beta_B),
+P=supp(rho_AE),
+sigma=rho_A tensor rho_E,
+tau=||rho_AE-sigma||_1.
+
+От чистотата на ABE:
+I(A:E)=2*S(A)-I(A:B)
+<=2*(S(A)-kappa/2).
+
+Quantum Pinsker за естествени логаритми:
+tau<=2*sqrt(S(A)-kappa/2).
+
+Понеже Tr(P*rho_AE)=1 и P е проекторен ефект:
+Tr(P*sigma)>=1-tau/2.
+
+Ky Fan:
+сумата на q-те най-големи собствени стойности на sigma
+е поне Tr(P*sigma).
+
+Следователно масата R_q на продукта a tensor t извън q-те
+най-големи произведения удовлетворява:
+R_q<=tau/2.
+
+======================================================================
+3. КОМБИНАТОРНА ЛЕМА ЗА ДОЛНАТА ГРАНИЦА НА PRODUCT TAIL
+======================================================================
+
+Нека:
+q=d*k+s,
+k=floor(q/d),
+0<=s<d.
+
+Нека S е множество от q-те най-големи елемента на
+мултимножеството {a_i*t_j}.
+
+Твърдение:
+R_q>=a_min*(1-T_k),
+T_k=sum_(j=1)^k t_j.
+
+Доказателство:
+
+Разглеждаме колоните j на произведенията a_i*t_j.
+
+За всяка колона j>k, която не е изцяло включена в S,
+поне един елемент е извън S. Масата извън S от тази колона
+е най-малко a_min*t_j.
+
+Нека L е броят на изцяло включените в S колони с j>k.
+Те използват d*L от общо q=d*k+s избрани позиции.
+
+Следователно в първите k колони има поне:
+d*L-s
+неизбрани позиции.
+
+За всяка такава позиция:
+a_i*t_j>=a_min*t_k,
+защото a_i>=a_min и t_j>=t_k при j<=k.
+
+Понеже s<=d-1 и L>=1:
+d*L-s>=L.
+
+Масата на неизбраните позиции в първите k колони е поне:
+L*a_min*t_k.
+
+Всяка от L-те изцяло избрани tail колони има t_j<=t_k,
+следователно:
+sum_(full tail columns) t_j<=L*t_k.
+
+Значи липсващата маса в първите k колони е поне
+a_min пъти общата маса на изцяло избраните tail колони.
+
+Събираме:
+- непълните tail колони дават поне a_min*t_j всяка;
+- липсващите позиции в първите k колони компенсират
+  изцяло избраните tail колони.
+
+Получаваме:
+R_q>=a_min*sum_(j>k)t_j
+   =a_min*(1-T_k).
+
+Ако k=0, тогава q=s<d и нито една tail колона не може
+да бъде изцяло избрана; всички колони са непълни и
+същата оценка следва директно:
+R_q>=a_min*sum_j t_j=a_min.
+
+Лемата е доказана.
+
+Съчетаваме с R_q<=tau/2:
+1-T_k<=tau/(2*a_min).
+
+======================================================================
+4. TRUNCATION ДО m=ceil(q/d) И СЪПОСТАВЯНЕ НА СПЕКТРИТЕ
+======================================================================
+
+Нека m=ceil(q/d). Тогава m>=k.
+
+Поставяме:
+T_m=sum_(j>m)t_j.
+
+Понеже m>=k:
+T_m<=1-T_k<=tau/(2*a_min).
+
+Отрязваме t след m и нормализираме:
+u_j=t_j/(1-T_m), j<=m,
+u_j=0, j>m.
+
+Тогава:
+||t-u||_1=2*T_m<=tau/a_min.
+
+Понеже a е вероятностен вектор:
+||a tensor t-a tensor u||_1
+=||a||_1*||t-u||_1
+=||t-u||_1
+<=tau/a_min.
+
+Mirsky между rho_AE и rho_A tensor rho_E:
+||spec(rho_AE)-sort(a tensor t)||_1<=tau.
+
+При общо допълване с нули до еднаква размерност,
+и чрез сравнение на диагоналните продукти a tensor t
+и a tensor u:
+||sort(a tensor t)-sort(a tensor u)||_1
+<=||a tensor t-a tensor u||_1
+<=tau/a_min.
+
+Следователно:
+||b^(d*m)-sort(a tensor u)||_1
+<=tau*(1+1/a_min),
+
+където b^(d*m) е положителният спектър на beta_B,
+допълнен с нули до d*m.
+
+Сравняваме a tensor u с alpha_kappa tensor u:
+||a tensor u-alpha_kappa tensor u||_1
+=||a-alpha_kappa||_1*||u||_1
+=||a-alpha_kappa||_1.
+
+Оттук:
+delta_bar(beta_B)
+<=tau*(1+1/a_min)+||a-alpha_kappa||_1.
+
+Това използва само Mirsky между две операторни спектрални
+мултимножества и truncation на t. Не използва grouping map.
+
+======================================================================
+5. СПЕЦИАЛИЗАЦИЯ ЗА d=2
+======================================================================
+
+Понеже kappa>0:
+S(A)>=kappa/2>0.
+
+За двуизмерно rho_A това означава rank(rho_A)=2, така че
+a_min>0.
+
+Подреждаме:
+a=(1/2+z,1/2-z), z>=0.
+
+Тогава:
+Q_A=1/2+2*z^2,
+F_2(kappa/2)=1/2+2*z0^2.
+
+Следователно:
+epsilon=F_2(kappa/2)-Q_A
+       =2*(z0^2-z^2),
+z=sqrt(z0^2-epsilon/2).
+
+Ентропията:
+S(A)=h(1/2+z).
+
+Понеже epsilon>=0:
+z<=z0,
+a_min=1/2-z>=1/2-z0=1-x0.
+
+Разстоянието:
+||a-alpha_kappa||_1=2*(z0-z).
+
+Pinsker:
+tau<=2*sqrt(h(1/2+z)-h(x0)).
+
+Замествайки в Section 4:
+delta_bar(beta_B)
+<=2*(z0-z)
+ +2*sqrt(h(1/2+z)-h(x0))*(1+1/(1-x0))
+=Phi_kappa(epsilon).
+
+Точно това е формулата от Critical Audit §3.5.
+
+======================================================================
+6. МОНОТОННОСТ НА Phi И ОБРАТНА ГРАНИЦА ЗА GAMMA_BAR
+======================================================================
+
+Когато epsilon нараства от 0 до 2*z0^2:
+z=sqrt(z0^2-epsilon/2) намалява от z0 до 0.
+
+Следователно:
+z0-z нараства;
+h(1/2+z) нараства, защото 1/2+z намалява към 1/2
+от интервала [1/2,x0];
+sqrt(h(1/2+z)-h(x0)) нараства.
+
+Значи Phi е непрекъсната и строго нарастваща:
+Phi(0)=0,
+Phi(2*z0^2)>0.
+
+Има обратна функция върху
+[0,Phi(2*z0^2)].
+
+Ако delta_bar(beta)>=delta:
+delta<=Phi(epsilon).
+
+Следователно за
+0<delta<=Phi(2*z0^2):
+epsilon>=Phi^(-1)(delta).
+
+Вземаме inf по ambient admissible set:
+Gamma_bar(delta;2,r,kappa)>=Phi^(-1)(delta).
+
+Ако delta>Phi(2*z0^2), няма допустимо състояние,
+защото delta_bar<=Phi(epsilon)<=Phi(2*z0^2).
+Следователно множеството е празно и Gamma_bar=+infinity.
+
+======================================================================
+7. AMBIENT DIMENSION И SUPPORT-REDUCED DIMENSION
+======================================================================
+
+Нека beta действа върху C^r, но q=rank(beta)<=r.
+
+Support reduction дава beta върху C^q.
+
+m_q=ceil(q/d),
+m_r=ceil(r/d),
+m_q<=m_r.
+
+Конструираният u с m_q компонента може да се допълни
+с нули до m_r компонента. Съответният продукт
+alpha tensor u не се променя по ненулев спектър,
+а b се допълва с нули до d*m_r.
+
+Следователно дефектът за ambient dimension r не е по-голям
+от support-reduced дефекта:
+delta_bar_(d,r)(beta)<=delta_bar_(d,q)(beta).
+
+Затова същата Phi оценка важи за Gamma_bar(delta;2,r,kappa)
+за всяко крайно r>=1.
+
+След support reduction:
+- ако 2 дели q, delta_bar=delta_spec;
+- ако 2 не дели q, delta_bar=delta_spec^(pad).
+
+Тези два дефекта остават различни.
+
+======================================================================
+8. КЛАСИФИКАЦИЯ
+======================================================================
+
+Твърдението от Critical Audit §3.5 е независимо проверено.
+
+S812-09:
+VERIFIED WITH CONDITIONS.
+
+Условия:
+- d=2;
+- 0<kappa<2*ln(2);
+- крайни размерности;
+- entropy-purity envelope и quantum Pinsker;
+- точното определение на delta_bar;
+- epsilon в [0,2*z0^2].
+
+Резултатът е аналитичен. Той не разчита на 4000 случайни
+числени проверки.
+
+Не се идентифицира с candidate Section 6:
+Phi_candidate=Omega(epsilon)+4*sqrt(eta(epsilon)).
+
+Не решава d>=3.
+Не доказва grouping/Mirsky compatibility.
+Не доказва общата количествена оценка за всички d.
+
+Няма промяна на Frozen Core, Frozen Architecture, CE-V,
+Canonical Volumes, RL Registry или OMEGA Realization Bridge.
+
+======================================================================
+END OF d=2 EXPLICIT MODULUS VERIFICATION
+======================================================================
