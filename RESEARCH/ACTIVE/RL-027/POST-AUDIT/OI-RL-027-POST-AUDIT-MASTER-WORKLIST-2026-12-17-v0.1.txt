@@ -1,0 +1,592 @@
+OMEGA-ISOP
+RL-027 / POST-AUDIT COMPLETION
+MASTER WORKLIST — INITIAL SOURCE-BOUND INVENTORY
+DATE: 2026-12-17
+VERSION: 0.1
+STATUS: INCOMPLETE — PHASE 0.1 IN PROGRESS
+REPOSITORY: naydenov54-netizen/OMEGA-ISOP
+BRANCH: main
+BASE HEAD: 008d9b0a021e9729676946fe742b04b56e50b6a1
+
+PURPOSE
+This is the claim-level navigation and evidence register for the
+2026-12-17 post-audit plan. It does not itself prove mathematical
+claims and does not upgrade any status. Statuses below preserve the
+critical audit / active master source classification. "Independent
+recheck pending" means this worklist compilation is not a new proof
+audit.
+
+STATUS VOCABULARY
+VERIFIED
+VERIFIED WITH CONDITIONS
+INCOMPLETE
+NUMERICAL EVIDENCE ONLY
+NOT AUDITED
+SUPERSEDED
+
+REPOSITORY SNAPSHOT
+- Repository: naydenov54-netizen/OMEGA-ISOP
+- Default branch: main
+- Verified HEAD: 008d9b0a021e9729676946fe742b04b56e50b6a1
+- HEAD commit: "GOVERNANCE: clarify mathematical authority over Frozen Core"
+- HEAD commit date: 2026-12-17T21:00:02Z
+- Critical audit file blob:
+  8f5232b776490dcc575d14d8451d60e211ad0dc6
+- Active handoff v5.5 blob:
+  e57ccc0f484902a633afab79ebd49079c19c2ed9
+- Active register v1.9 blob at BASE HEAD:
+  498474ec570cdf1bb7cff93eefe1cf68f27cc951
+
+CLAIM RECORD FORMAT
+ID:
+CLAIM:
+DOMAIN:
+ASSUMPTIONS:
+EVIDENCE:
+BLOB SHA:
+STATUS:
+REMAINING CHECK:
+DEPENDENCIES:
+
+======================================================================
+A. RL-027 CORE
+======================================================================
+
+RL27-CORE-01
+CLAIM: For pure finite-dimensional bipartite states, rho_A and rho_B
+have the same nonzero spectrum and therefore equal purity.
+DOMAIN: Finite-dimensional H_A tensor H_B; pure global state.
+ASSUMPTIONS: Schmidt decomposition.
+EVIDENCE: Critical mathematical audit, section 2.1.
+BLOB SHA: 8f5232b776490dcc575d14d8451d60e211ad0dc6
+STATUS: VERIFIED (as reported by the critical audit).
+REMAINING CHECK: Link the exact original theorem/source file and SHA.
+DEPENDENCIES: None beyond finite-dimensional Schmidt decomposition.
+
+RL27-CORE-02
+CLAIM: No function of rho_B alone determines Q_A on the full mixed
+state domain when dim(H_A)>=2.
+DOMAIN: Finite dimensions; dim(H_A)>=2; dim(H_B)>=1.
+ASSUMPTIONS: Full mixed bipartite state domain.
+EVIDENCE: Critical mathematical audit, section 2.2.
+BLOB SHA: 8f5232b776490dcc575d14d8451d60e211ad0dc6
+STATUS: VERIFIED WITH CONDITIONS.
+REMAINING CHECK: Link exact original source file and confirm the
+dim(H_A)=1 exception is explicit in the canonical record.
+DEPENDENCIES: RL27-CORE-01 is not required for the counterexample.
+
+RL27-CORE-03
+CLAIM: For fixed rho_B=sigma, the attainable Q_A interval is
+[1/d_A,1].
+DOMAIN: Finite dimensions; d_A>=1; full mixed domain.
+ASSUMPTIONS: Product states tau_A tensor sigma attain every value.
+EVIDENCE: Critical mathematical audit, section 2.3.
+BLOB SHA: 8f5232b776490dcc575d14d8451d60e211ad0dc6
+STATUS: VERIFIED (as reported by the critical audit).
+REMAINING CHECK: Link exact original proof file and SHA.
+DEPENDENCIES: None.
+
+======================================================================
+B. S8.12 — ENTROPY-PURITY ENVELOPE AND ATTAINABILITY
+======================================================================
+
+S812-01
+CLAIM: F_d(s)=x(s)^2+(1-x(s))^2/(d-1), where
+h(x)+(1-x)ln(d-1)=s and x>=1/d; the optimizer is unique up to
+permutation and F_d is strictly decreasing on (0,ln d).
+DOMAIN: d>=2; 0<=s<=ln d; finite-dimensional d-state spectra.
+ASSUMPTIONS: Fixed von Neumann entropy; probability spectrum.
+EVIDENCE: OI-RL-027-S8.12-STRICT-NONATTAINMENT-ENTROPY-PURITY-ENVELOPE-FULL-RANK-MARGINAL-2026-12-09-v0.1.txt
+BLOB SHA: df50f00eca9d60c94d0c0ef5b0d3d85121f050c5
+Independent dependency audit:
+OI-RL-027-S8.12-INDEPENDENT-AUDIT-3-PURITY-ENVELOPE-ARAKI-LIE-2026-12-13-v0.1.txt
+BLOB SHA: 7cf97f485393928ed0951a750715ababf5a24e7e
+STATUS: VERIFIED (critical audit classification).
+REMAINING CHECK: Ensure direct compactness document contains an exact
+pointer to this proof and SHA; no unnecessary re-derivation.
+DEPENDENCIES: Entropy constrained spectral optimization.
+
+S812-02
+CLAIM: Equality in the Araki-Lieb boundary under the stated
+finite-dimensional entropy conditions yields tensor-product
+factorization and spectral factorization.
+DOMAIN: Finite-dimensional bipartite states; equality regime stated
+in the source checkpoint.
+ASSUMPTIONS: Exact Araki-Lieb equality and its equality conditions.
+EVIDENCE: OI-RL-027-S8.12-INDEPENDENT-AUDIT-3-PURITY-ENVELOPE-ARAKI-LIE-2026-12-13-v0.1.txt
+BLOB SHA: 7cf97f485393928ed0951a750715ababf5a24e7e
+STATUS: VERIFIED (critical audit classification).
+REMAINING CHECK: Cross-link the exact Araki-Lieb equality checkpoint.
+DEPENDENCIES: S812-01.
+
+S812-03
+CLAIM: Fixed-ambient compactness theorem Gamma_bar(delta;d,r,kappa)>0
+for nonempty admissible set.
+DOMAIN: d>=2; fixed finite ambient r>=1; 0<kappa<2 ln(d);
+delta>0; finite dimensions.
+ASSUMPTIONS: Fixed ambient dimension; closed admissibility constraints;
+continuous mutual information and spectral defect.
+EVIDENCE: OI-RL-027-S8.12-DIRECT-COMPACTNESS-GAMMA-ALL-D-AND-FIXED-BETA-CLOSURE-2026-12-15-v0.1.txt
+BLOB SHA: 52fd4ea863c01a2de39f846ea3c292f9e9541738
+STATUS: VERIFIED.
+REMAINING CHECK: Documentation closure only: insert exact S812-01
+proof pointer/SHA in the direct compactness source or confirm it is
+already present. Do not restart the proof.
+DEPENDENCIES: S812-01; S812-02; compactness; purification; product
+structure rho_AE=rho_A tensor rho_E.
+
+S812-04
+CLAIM: Fixed-beta purity-gap consequence follows from fixed-ambient
+compactness after support reduction.
+DOMAIN: d>=2; finite-dimensional beta_B; nonempty D_I; positive
+corresponding canonical defect; exact interior conditions in source.
+ASSUMPTIONS: Support reduction to q=rank(beta_B).
+EVIDENCE: Same direct compactness closure file as S812-03.
+BLOB SHA: 52fd4ea863c01a2de39f846ea3c292f9e9541738
+STATUS: VERIFIED WITH CONDITIONS.
+REMAINING CHECK: Confirm all fixed-beta domain conditions are stated
+in the main source and in the active index.
+DEPENDENCIES: S812-03.
+
+S812-05
+CLAIM: If d divides q=rank(beta_B), the fixed-beta defect is
+delta_spec; if d does not divide q, it is delta_spec^(pad).
+DOMAIN: Finite-dimensional support-reduced fixed-beta setting.
+ASSUMPTIONS: Case split by divisibility of q by d.
+EVIDENCE: Same direct compactness closure file.
+BLOB SHA: 52fd4ea863c01a2de39f846ea3c292f9e9541738
+STATUS: VERIFIED WITH CONDITIONS.
+REMAINING CHECK: Preserve the two definitions as distinct; audit all
+cross-references for accidental identification.
+DEPENDENCIES: S812-04.
+
+S812-06
+CLAIM: gap=0 iff spec_+(beta_B)=alpha_kappa tensor t for a
+probability vector t, when the fixed-beta admissible set is nonempty.
+DOMAIN: Finite-dimensional fixed-beta problem; exact interior
+conditions and nonempty D_I required.
+ASSUMPTIONS: Equality case of fixed-ambient compactness; converse
+construction using a purification/product state.
+EVIDENCE: Critical mathematical audit, section 3.4; source proof
+checkpoint to be independently located or created only after proof
+verification.
+BLOB SHA: 8f5232b776490dcc575d14d8451d60e211ad0dc6
+STATUS: VERIFIED WITH CONDITIONS (audit claim; independent check pending).
+REMAINING CHECK: Independently verify both directions, rank conditions,
+permutation/unitary equivalence, boundary cases, and compatibility
+with strict nonattainment before integration.
+DEPENDENCIES: S812-01 through S812-05; S812-07; S812-08.
+
+S812-07
+CLAIM: Strict nonattainment for rank(beta_B)<=d.
+DOMAIN: Finite-dimensional; S(beta_B)>0 and
+0<kappa<2*S(beta_B).
+ASSUMPTIONS: Full-rank marginal conditions as stated in source;
+strict interior endpoint excluded.
+EVIDENCE: OI-RL-027-S8.12-STRICT-NONATTAINMENT-RANK-AT-MOST-D-2026-12-12-v0.1.txt
+BLOB SHA: 83536b4ee227710868d972920812044410012a6d
+Related envelope proof:
+OI-RL-027-S8.12-STRICT-NONATTAINMENT-ENTROPY-PURITY-ENVELOPE-FULL-RANK-MARGINAL-2026-12-09-v0.1.txt
+BLOB SHA: df50f00eca9d60c94d0c0ef5b0d3d85121f050c5
+STATUS: VERIFIED WITH CONDITIONS.
+REMAINING CHECK: Verify handoff v5.5 repeats both conditions explicitly.
+Preserve endpoint warning: at kappa=2*S(beta_B), attainment may occur.
+DEPENDENCIES: S812-01; Araki-Lieb equality.
+
+S812-08
+CLAIM: For rank(beta_B)>d, exact attainability holds iff
+spec_+(beta_B)=alpha_kappa tensor t with t having at least two
+positive components; universal strict nonattainment is false.
+DOMAIN: Finite-dimensional fixed-beta problem; rank(beta_B)>d;
+exact nonempty interior domain in source.
+ASSUMPTIONS: t is a probability vector; construction in source.
+EVIDENCE: OI-RL-027-S8.12-EXACT-ATTAINABILITY-RANK-GREATER-THAN-D-2026-12-12-v0.1.txt
+BLOB SHA: 6bbcbfee58c9b8a521cfe3d6938e64f79c43b383
+STATUS: VERIFIED WITH CONDITIONS.
+REMAINING CHECK: Confirm all rank and entropy conditions; do not infer
+universal strict nonattainment.
+DEPENDENCIES: S812-01; Araki-Lieb equality; S812-07.
+
+S812-09
+CLAIM: Explicit d=2 quantitative spectral modulus Phi.
+DOMAIN: d=2; exact epsilon interval and kappa-dependent definitions
+in the candidate/audit source.
+ASSUMPTIONS: The inequality route must be independently checked;
+numerical 4000 tests are not proof.
+EVIDENCE: Critical mathematical audit, section 3.5; candidate checkpoint
+OI-RL-027-S8.12-SPECTRAL-STABILITY-COMPRESSION-AND-PURITY-GAP-CANDIDATE-2026-12-13-v0.1.txt
+BLOB SHA: 5129a8f21ffc71d4ffd67da4ac813b697b502172
+STATUS: INCOMPLETE.
+REMAINING CHECK: Verify Pinsker, purification, Mirsky in common space,
+tail estimate, truncation/renormalization, a_min dependence,
+definition/domain/monotonicity/invertibility of Phi and empty-domain
+case. Do not assume grouping/Mirsky compatibility.
+DEPENDENCIES: S812-01; S812-02; candidate inequalities.
+
+S812-10
+CLAIM: General d>=3 explicit quantitative modulus.
+DOMAIN: d>=3; finite-dimensional domains as specified in S8.12.
+ASSUMPTIONS: No unproved control of ||a-alpha_kappa||_1 or a_min.
+EVIDENCE: Critical mathematical audit, section 3.5.
+BLOB SHA: 8f5232b776490dcc575d14d8451d60e211ad0dc6
+STATUS: INCOMPLETE.
+REMAINING CHECK: Prove a quantitative bound or record a precise
+limitation; no grouping/Mirsky compatibility route.
+DEPENDENCIES: S812-09.
+
+S812-11
+CLAIM: d=2, ambient r=4 degeneration family with Gamma_bar tending
+to zero as kappa approaches zero.
+DOMAIN: Specific d=2,r=4 family and exact parameter interval in
+MASTER HANDOFF v5.5 section 9.
+ASSUMPTIONS: Do not generalize to arbitrary d,m.
+EVIDENCE: MASTER HANDOFF v5.5, blob
+e57ccc0f484902a633afab79ebd49079c19c2ed9.
+STATUS: VERIFIED WITH CONDITIONS (per v5.5).
+REMAINING CHECK: Interval verifier if used as quantitative certificate;
+retain separate from general modulus.
+DEPENDENCIES: S812-03.
+
+S812-12
+CLAIM: Grouping-compatible Mirsky compression route is invalid in
+general; the proposed delta_spec<=Phi route is not established.
+DOMAIN: General vector assignment/grouping route; diagnostic counterexample
+is not itself a quantum countermodel.
+ASSUMPTIONS: Keep delta_spec, delta_spec^(pad), delta_bar distinct.
+EVIDENCE: MASTER HANDOFF v5.5, blob
+e57ccc0f484902a633afab79ebd49079c19c2ed9; critical audit section 3.8.
+STATUS: SUPERSEDED / REFUTED ROUTE.
+REMAINING CHECK: None for restarting the route. Preserve the negative
+result and do not reopen without a genuinely new proof.
+DEPENDENCIES: S812-09.
+
+S812-13
+CLAIM: D3, kappa=1 fixed-instance explicit lower-bound certificate.
+DOMAIN: d=3, kappa=1, finite dimensions, nonempty admissible domain.
+ASSUMPTIONS: Exact rational interval certificate and separate
+rank-capacity proof chain.
+EVIDENCE: OI-RL-027-S8.12-D3-KAPPA1-EXPLICIT-G-LOWER-BOUND-CERTIFICATION-2026-12-15-v0.1.txt
+BLOB SHA: 56d0d98c8ae79451d60aa51bad30178d608dc32a
+STATUS: VERIFIED WITH CONDITIONS (v5.5 classification).
+REMAINING CHECK: Independently rerun/read the interval verifier and
+reconcile exactly which D3 interval arithmetic the 2026-12-17 audit
+marked NOT AUDITED. Do not erase this distinction.
+DEPENDENCIES: D3 analytic positivity; rational interval certificates;
+rank-capacity proof chain.
+
+======================================================================
+C. S8.13 — FIXED-MARGINAL OPTIMIZATION
+======================================================================
+
+S813-01
+CLAIM: Ky Fan block majorization and entropy upper bound for M_d(beta).
+DOMAIN: Finite dimensions; d>=2; arbitrary fixed finite beta spectrum.
+ASSUMPTIONS: Block sums and exact majorization formulation in source.
+EVIDENCE: OI-RL-027-S8.13-KY-FAN-BLOCK-MAJORIZATION-AND-ENTROPY-BOUND-2026-12-06-v0.1.txt
+BLOB SHA: NOT YET RECORDED IN THIS WORKLIST.
+STATUS: VERIFIED WITH CONDITIONS (critical audit sections 4.5-4.9).
+REMAINING CHECK: Retrieve exact blob SHA and reconcile equality/saturation
+conditions and counterexamples.
+DEPENDENCIES: Ky Fan variational principle; block spectral decomposition.
+
+S813-02
+CLAIM: Matrix-orbit equality criterion and Klyachko-Schubert
+spectral equality criterion for saturation of the Ky Fan bound.
+DOMAIN: Finite-dimensional Hermitian matrix tuples; fixed d and block
+spectra; exact Schubert admissibility conditions.
+ASSUMPTIONS: Klyachko theorem is imported, not reproved.
+EVIDENCE: OI-RL-027-S8.13-KLYACHKO-SCHUBERT-SPECTRAL-EQUALITY-CRITERION-2026-12-06-v0.1.txt
+BLOB SHA: NOT YET RECORDED IN THIS WORKLIST.
+STATUS: VERIFIED WITH CONDITIONS (critical audit).
+REMAINING CHECK: Retrieve SHA and record imported theorem dependency.
+DEPENDENCIES: S813-01; Klyachko-Schubert theorem.
+
+S813-03
+CLAIM: S8.13.32 all-rank analytical lower bound for the specific
+fixed marginal beta=(1/2,1/4,3/20,1/10).
+DOMAIN: d=2; fixed beta spectrum; all ranks in the stated source.
+ASSUMPTIONS: Purification and Ky Fan inequalities; rational-log certificate
+as specified in source.
+EVIDENCE: OI-RL-027-S8.13.32-ALL-RANK-PURIFICATION-KY-FAN-LOWER-BOUND-2026-12-09-v0.1.txt
+BLOB SHA: 3ce218ca1df8a765604cde27abca93b62cfb7085
+STATUS: VERIFIED (critical audit).
+REMAINING CHECK: Preserve separation from general M_d(beta).
+DEPENDENCIES: Purification; Ky Fan; entropy inequalities.
+
+S813-04
+CLAIM: S8.13.33 minimizer equality classification and S8.13.34
+global closure for the same fixed beta.
+DOMAIN: d=2; beta=(1/2,1/4,3/20,1/10).
+ASSUMPTIONS: Exact lower bound and explicit attainment construction.
+EVIDENCE: OI-RL-027-S8.13.34-M2-GLOBAL-OPTIMALITY-AND-EQUALITY-CLOSURE-2026-12-09-v0.1.txt
+BLOB SHA: a1677e473ac6f957807d6617514985a53e564c9d
+STATUS: VERIFIED (critical audit).
+REMAINING CHECK: No extension to arbitrary beta without proof.
+DEPENDENCIES: S813-03.
+
+S813-05
+CLAIM: New d=2, rank(beta)<=4 theorem for 1/2<=s=b1+b4<=4/5:
+min[S(AB)-S(A)]=h(P)-h(s), P=b1+b2.
+DOMAIN: d=2; rank(beta)<=4; 1/2<=s<=4/5; boundary conditions
+b4=0 and P=1 require explicit handling.
+ASSUMPTIONS: Full proof and construction in critical audit section 5.
+EVIDENCE: Critical mathematical audit, section 5.
+BLOB SHA: 8f5232b776490dcc575d14d8451d60e211ad0dc6
+STATUS: INCOMPLETE (candidate theorem; independent verification required).
+REMAINING CHECK: Verify inequalities (1)-(7), Bloch-vector argument,
+entropy estimate, monotonicity of h(q)-h(q-c), attainment construction,
+all admissible spectra and boundary cases.
+DEPENDENCIES: S813-01; purification; qubit entropy inequalities.
+
+S813-06
+CLAIM: Extensions of S813-05 to s<1/2 and s>4/5.
+DOMAIN: d=2; rank(beta)<=4; outer spectral regions.
+ASSUMPTIONS: No automatic continuation of the middle-region formula.
+EVIDENCE: Critical mathematical audit, sections 5-6.
+BLOB SHA: 8f5232b776490dcc575d14d8451d60e211ad0dc6
+STATUS: INCOMPLETE.
+REMAINING CHECK: Separate proof or counterexample in each outer region.
+DEPENDENCIES: S813-05.
+
+S813-07
+CLAIM: Counterexamples to universal Ky Fan block optimality:
+d=3,beta=I_5/5 and d=2,beta=(.85,.05,.05,.05).
+DOMAIN: Exact finite-dimensional states in critical audit section 6.
+ASSUMPTIONS: Explicit density matrices and exact partial traces.
+EVIDENCE: Critical mathematical audit, section 6.
+BLOB SHA: 8f5232b776490dcc575d14d8451d60e211ad0dc6
+STATUS: INCOMPLETE (candidate counterexamples; independent check required).
+REMAINING CHECK: Verify positivity, trace, both marginals, spectra,
+entropies and exact comparison with best block construction.
+DEPENDENCIES: S813-01.
+
+S813-08
+CLAIM: Numerical conjecture for d=2, rank<=4:
+min = min{h(P)-h(b1+b4), H(P,b3,b4)-h(b1)}.
+DOMAIN: d=2; rank(beta)<=4; numerical search domain in audit.
+ASSUMPTIONS: 70 random spectra and local multistart are not proof.
+EVIDENCE: Critical mathematical audit, section 6.3.
+BLOB SHA: 8f5232b776490dcc575d14d8451d60e211ad0dc6
+STATUS: NUMERICAL EVIDENCE ONLY.
+REMAINING CHECK: Analytic proof, counterexample, or proven spectral
+partition; no promotion from numerical evidence.
+DEPENDENCIES: S813-05; S813-06.
+
+S813-09
+CLAIM: General exact optimization
+M_d(beta)=S(beta)-min_{rho>=0,Tr_A rho=beta}[S(rho)-S(rho_A)].
+DOMAIN: Finite-dimensional fixed marginal; arbitrary d and beta.
+ASSUMPTIONS: Minimum attained at an extreme point with rank(rho)<=rank(beta);
+stationarity with Hermitian Lambda is necessary only.
+EVIDENCE: Critical mathematical audit, section 6.4; exact original
+optimization source must be linked.
+BLOB SHA: 8f5232b776490dcc575d14d8451d60e211ad0dc6
+STATUS: INCOMPLETE.
+REMAINING CHECK: Keep exact formulation; prove new spectral regions;
+do not treat stationarity as sufficient; map precise boundary of
+Ky Fan construction.
+DEPENDENCIES: Compactness; concavity of S(rho)-S(rho_A) as stated
+in source; extreme-point rank bound.
+
+======================================================================
+D. S8.14 — ABSTRACT MULTIPLICITY AND REALIZABILITY
+======================================================================
+
+S814-01
+CLAIM: Independent abstract multiplicity theorem for mu_R(d,n,K).
+DOMAIN: Finite-dimensional C^d tensor C^n; exact K and dimension
+ranges in source.
+ASSUMPTIONS: This is a new independent formulation, not the historical
+mu*(d,K).
+EVIDENCE: OI-RL-027-S8.14.2-INDEPENDENT-MULTIPLICITY-BOUND-2026-12-06-v0.1.txt
+BLOB SHA: 9a9fb89d54e47b13a66de91b13af1c082c2d23bc
+STATUS: VERIFIED (abstract theorem only, per critical audit).
+REMAINING CHECK: Recover original S8.14.2 and S8.14.7 before asserting
+any equivalence to historical definitions.
+DEPENDENCIES: Finite-dimensional spectral and trace constraints.
+
+S814-02
+CLAIM: S8.14.8 support geometry and residual spectral estimates.
+DOMAIN: Exact K, delta, m, d assumptions in checkpoint.
+ASSUMPTIONS: Parent input was a user-supplied S8.14.7 draft.
+EVIDENCE: OI-RL-027-S8.14.8-SUPPORT-GEOMETRY-AND-RESIDUAL-SPECTRUM-2026-12-06-v0.1.txt
+BLOB SHA: c8b1bc55f8ec836b868a6b3a95c8358b3cdc4408
+STATUS: VERIFIED WITH CONDITIONS (critical audit).
+REMAINING CHECK: Independently inspect every premise and source lineage.
+DEPENDENCIES: Original S8.14.7 source is not currently verified.
+
+S814-03
+CLAIM: S8.14.9 multiblock residual spectrum, sections 3-4.
+DOMAIN: Exact assumptions and (m-1)epsilon<1 condition in source.
+ASSUMPTIONS: The status applies only to sections 3-4.
+EVIDENCE: OI-RL-027-S8.14.9-MULTIBLOCK-RESIDUAL-SPECTRUM-2026-12-06-v0.1.txt
+BLOB SHA: 43936ddf09e34b0518adee1ecda7af0f32da535c
+STATUS: VERIFIED WITH CONDITIONS.
+REMAINING CHECK: Sections after section 4 remain NOT AUDITED.
+DEPENDENCIES: S814-02.
+
+S814-04
+CLAIM: S8.14.10 exact residual realizability in its abstract exact
+regime.
+DOMAIN: Exact regime stated in S8.14.10 checkpoint.
+ASSUMPTIONS: Does not imply finite-delta residual realizability.
+EVIDENCE: OI-RL-027-S8.14.10-OCCAM-AUDIT-AND-EXACT-RESIDUAL-REALIZABILITY-2026-12-06-v0.1.txt
+BLOB SHA: 0f2c92a8b16ab4ddc0777453d4919d3a4f3cb512
+STATUS: VERIFIED WITH CONDITIONS (abstract exact regime only).
+REMAINING CHECK: Reconcile with all later S8.14.9 sections and exact
+source assumptions; do not infer finite-delta sufficiency.
+DEPENDENCIES: S814-02; S814-03.
+
+S814-05
+CLAIM: Finite-delta residual realizability: necessary and sufficient
+characterization of residual spectra for delta>0.
+DOMAIN: Finite-dimensional setting intended by S8.14.
+ASSUMPTIONS: Existing necessary conditions are not sufficient proof.
+EVIDENCE: Critical mathematical audit, sections 7.4 and 9.
+BLOB SHA: 8f5232b776490dcc575d14d8451d60e211ad0dc6
+STATUS: INCOMPLETE.
+REMAINING CHECK: Prove sufficiency or a narrower exact theorem.
+DEPENDENCIES: S814-02; S814-03; S814-04.
+
+S814-06
+CLAIM: Historical S8.14.2 / S8.14.7 source and historical mu*(d,K).
+DOMAIN: Historical source definitions.
+ASSUMPTIONS: Do not identify mu_R with mu*.
+EVIDENCE: Critical audit and S8.14.2 source-audit records.
+BLOB SHA: Critical audit 8f5232b776490dcc575d14d8451d60e211ad0dc6;
+source-audit blob to be recorded.
+STATUS: NOT AUDITED / SOURCE NOT RECOVERED.
+REMAINING CHECK: Search historical sources and user-provided originals;
+preserve exact notation and provenance.
+DEPENDENCIES: S814-01.
+
+S814-07
+CLAIM: OMEGA-specific realization bridge (R0, Real(R0), codomain
+assignment, Phi_Q, D_CC, functor and colimit).
+DOMAIN: OMEGA-ISOP-specific instance; not the abstract quantum model.
+ASSUMPTIONS: Formal resemblance to Volume II is insufficient.
+EVIDENCE: Critical audit, section 7.5; OI-PH1.2 dependency register.
+BLOB SHA: Audit 8f5232b776490dcc575d14d8451d60e211ad0dc6;
+dependency register e9f1f5aa2d6a8685dc0947849e8b95ebb7f555bb.
+STATUS: INCOMPLETE.
+REMAINING CHECK: Formalize all objects, morphisms, J, functor,
+universal property, colimit existence and instance-specific map.
+DEPENDENCIES: S814-01; exact OMEGA instance definitions.
+
+======================================================================
+E. S7, COMPUTATIONAL CERTIFICATES, REGISTRATION
+======================================================================
+
+S7-01
+CLAIM: S7 MIN/MAX spectral optimization derivations and original
+implementation provenance.
+DOMAIN: Exact original S7 input domain and implementation.
+ASSUMPTIONS: Reconstructed mathematics does not validate missing
+historical code.
+EVIDENCE: OI-RL-027-S7-INDEPENDENT-SPECTRAL-RECONSTRUCTION-2026-11-26-v0.1.txt
+BLOB SHA: 5cd0cf0f6624c0be091131a7cc80e2c9ba431132
+STATUS: INCOMPLETE.
+REMAINING CHECK: Recover original files/version/input data/algorithms;
+independently reproduce MIN water-filling/KKT and MAX majorization;
+resolve 1e-9 vs 1e-12; encode rank restriction; fix environment.
+DEPENDENCIES: Original source artifacts.
+
+COMP-01
+CLAIM: D4-D6 computational checkers and certificate inputs.
+DOMAIN: Exact finite certificate data and checker versions.
+ASSUMPTIONS: PASS is computational evidence only; facet provenance,
+input completeness and algorithmic assumptions remain separate.
+EVIDENCE: OI-RL-027-D4-D6-INDEPENDENT-AUDIT-CHECKPOINT-2026-12-12-v0.1.txt
+BLOB SHA: ebd3a23083b3a96ddf217221d56dca9392722376
+STATUS: NUMERICAL EVIDENCE ONLY.
+REMAINING CHECK: Complete D4 realizable-image verifier; repair greedy
+runner output isolation; verify facet provenance/completeness;
+pin environment, seed, precision and input SHA; split INPUT/OUTPUT/
+TEMPORARY/LOGS.
+DEPENDENCIES: Source facets; checker source; reproducible environment.
+
+COMP-02
+CLAIM: D3, kappa=1 interval arithmetic and certificate reproducibility.
+DOMAIN: Exact D3 fixed-instance certificate inputs.
+ASSUMPTIONS: Keep distinct from D4-D6 and from the D3 explicit-G
+claim recorded in S812-13.
+EVIDENCE: D3 certification file 56d0d98c8ae79451d60aa51bad30178d608dc32a;
+critical audit 8f5232b776490dcc575d14d8451d60e211ad0dc6.
+STATUS: NOT AUDITED (independent interval verifier in the post-audit
+plan); the master handoff records an existing certificate.
+REMAINING CHECK: Reconcile audit scope, rerun exact rational interval
+verifier, preserve environment and outputs.
+DEPENDENCIES: S812-13; interval verifier source.
+
+REG-01
+CLAIM: Authoritative RL Registry state.
+DOMAIN: Actual registry system/source, not controlled-copy files.
+ASSUMPTIONS: RL_REGISTERED label in a consolidated file is not proof
+of authoritative registry confirmation.
+EVIDENCE: Critical audit section 8.3; dependency register
+e9f1f5aa2d6a8685dc0947849e8b95ebb7f555bb.
+STATUS: INCOMPLETE.
+REMAINING CHECK: Obtain authoritative registry readback; preserve
+distinction between controlled-copy record and registry state.
+DEPENDENCIES: Authoritative registry source.
+
+======================================================================
+F. EXPLICITLY NOT AUDITED / COVERAGE GAPS
+======================================================================
+
+NA-01: D4-D6 analytical provenance of input facets — NOT AUDITED.
+NA-02: S8.7-S8.9 full proof-level source audit — NOT AUDITED.
+NA-03: S8.13.6-S8.13.31 line-by-line audit — NOT AUDITED, except
+       intermediate facts explicitly used in later proofs.
+NA-04: S8.14.9 after section 4 — NOT AUDITED.
+NA-05: all remaining variants of S8.14.2 and original mu* source —
+       NOT AUDITED / SOURCE NOT RECOVERED.
+NA-06: D3, kappa=1 interval verifier independent rerun — NOT AUDITED.
+NA-07: S8.12 iff gap=0 independent proof audit — PENDING.
+NA-08: S8.12 d=2 explicit Phi analytical proof audit — INCOMPLETE.
+NA-09: S8.13 new rank<=4 middle-region theorem — NOT INTEGRATED;
+       independent proof verification pending.
+NA-10: S8.13 candidate counterexamples — independent exact verification
+       pending.
+
+======================================================================
+G. DEPENDENCY RULES AND NON-IMPLICATIONS
+======================================================================
+
+1. Fixed-ambient Gamma_bar proof does not depend on grouping,
+   Mirsky-grouping compatibility, Pinsker, or rank preservation.
+2. delta_spec and delta_spec^(pad) are distinct and never identified.
+3. delta_bar is not identified with either fixed-beta defect.
+4. No universal strict nonattainment for rank(beta_B)>d.
+5. The iff gap=0 criterion is not integrated until both directions
+   and boundary conditions are independently checked.
+6. S8.13.32-.34 are fixed-beta results, not a general formula for M_d.
+7. Ky Fan block optimality is not assumed outside its equality domain.
+8. mu_R is not identified with historical mu*.
+9. Exact-regime residual realizability is not finite-delta realizability.
+10. Abstract quantum realizability is not OMEGA-specific realization.
+11. Computational PASS is not an analytical proof.
+12. Reconstructed S7 mathematics is not validation of original code.
+13. GitHub commit is not mathematical validity.
+14. No Frozen Core, Frozen Architecture, CE-V, Canonical Volumes or
+    formal RL Registry changes are authorized by this worklist.
+
+======================================================================
+H. COMPLETION RULE
+======================================================================
+
+This v0.1 worklist is an initial source-bound inventory, not a claim
+that Phase 0 is closed. It becomes complete only after:
+- every relevant source file has been fetched and its current blob SHA
+  recorded;
+- exact domains and assumptions have been read from the proof source,
+  not inferred from titles or summaries;
+- every un-audited region is explicitly represented;
+- superseded records are linked to their replacement;
+- dependencies are checked against actual source proofs;
+- no numerical result is mislabeled as analytical proof;
+- the active register and post-audit plan pointers are synchronized.
+
+No theorem is upgraded by this document.
+No canonical or architectural integration is performed.
+No historical proof record is deleted.
