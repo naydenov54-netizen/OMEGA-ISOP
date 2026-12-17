@@ -1,0 +1,238 @@
+OMEGA-ISOP
+RL-027 / S8.12
+НЕЗАВИСИМА ПРОВЕРКА НА FIXED-BETA ATTAINABILITY IFF
+
+DOCUMENT_ID: OI-RL-027-S8.12-FIXED-BETA-ATTAINABILITY-IFF-INDEPENDENT-VERIFICATION
+DATE: 2026-12-17
+VERSION: 0.1
+STATUS: RESEARCH RESULTS ONLY
+AUDIT_CLASS: INDEPENDENT EQUIVALENCE CHECK
+BRANCH: main
+
+======================================================================
+0. ИЗТОЧНИЦИ И ОБХВАТ
+======================================================================
+
+Критичен математически одит, Section 3.4:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-CRITICAL-MATHEMATICAL-AUDIT-2026-12-17-v0.1.txt
+Git blob SHA: 8f5232b776490dcc575d14d8451d60e211ad0dc6
+
+Независимо проверено direct compactness доказателство:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-DIRECT-COMPACTNESS-INDEPENDENT-VERIFICATION-AND-R-LT-D-REPAIR-2026-12-17-v0.1.txt
+Git blob SHA: 960cf1921f4ae591338d043edc0c75052fc1f4ad
+
+Точен rank(beta_B)>d критерий:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-EXACT-ATTAINABILITY-RANK-GREATER-THAN-D-2026-12-12-v0.1.txt
+Git blob SHA: 6bbcbfee58c9b8a521cfe3d6938e64f79c43b383
+
+F_d и equality dependencies:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-INDEPENDENT-AUDIT-3-PURITY-ENVELOPE-ARAKI-LIE-2026-12-13-v0.1.txt
+Git blob SHA: 7cf97f485393928ed0951a750715ababf5a24e7e
+
+Обхватът е само еквивалентността за фиксиран beta_B:
+gap=0 iff spec_+(beta_B)=alpha_kappa tensor t.
+
+Това не е повторно доказване на отделния rank(beta_B)>d checkpoint
+и не разширява неговия домейн.
+
+======================================================================
+1. ТОЧЕН ДОМОЙН И ТВЪРДЕНИЕ
+======================================================================
+
+H_A,H_B са крайномерни Hilbert пространства, dim(H_A)=d>=2.
+beta_B е фиксиран density operator върху H_B.
+0<kappa<2*ln(d).
+D_I(kappa;beta_B,0) е непразно.
+
+gap(beta_B,kappa)
+=F_d(kappa/2)-max_(rho_AB in D_I) Tr(rho_A^2).
+
+Нека q=rank(beta_B).
+
+alpha_kappa е строго положителният d-компонентен спектър,
+който достига entropy-purity envelope при entropy kappa/2:
+alpha_kappa=(x,(1-x)/(d-1),...,(1-x)/(d-1)),
+h(x)+(1-x)*ln(d-1)=kappa/2.
+
+Точната спектрална формулировка е:
+
+gap(beta_B,kappa)=0
+iff
+q=d*m за цяло m>=1 и съществува строго положителен
+вероятностен вектор t=(t_1,...,t_m), sum_j t_j=1, такъв че
+spec_+(beta_B)=alpha_kappa tensor t
+до пермутация.
+
+Тук t е вектор върху положителния си носител. Нулеви компоненти
+се премахват от spec_+ и не се броят като допълнителни компоненти.
+
+Следствия:
+- ако d не дели q, gap>0;
+- ако q<d, gap>0;
+- ако q=d, m=1 и t=(1); достижимостта е възможна само при
+  beta_B спектрално равен на alpha_kappa;
+- ако q>d, m>=2 и rank(t)>=2.
+
+======================================================================
+2. НЕОБХОДИМОСТ
+======================================================================
+
+Понеже D_I е крайномерно, затворено и ограничено, то е компактно.
+Q_A е непрекъсната, следователно максимумът се достига.
+
+Да предположим gap=0 и нека rho_AB е максимизатор.
+
+От Araki-Lieb:
+I(A:B)<=2*S(A).
+
+От I(A:B)>=kappa:
+S(A)>=kappa/2.
+
+От entropy-purity envelope:
+Q_A<=F_d(S(A))<=F_d(kappa/2).
+
+Равенството gap=0 налага равенство навсякъде:
+S(A)=kappa/2,
+spec(rho_A)=alpha_kappa,
+rank(rho_A)=d,
+I(A:B)=kappa=2*S(A).
+
+Нека |Psi>_ABE е пурификация на rho_AB.
+
+За чисто ABE:
+I(A:B)+I(A:E)=2*S(A).
+
+Следователно:
+I(A:E)=0,
+rho_AE=rho_A tensor rho_E.
+
+Ненулевите спектри на rho_B и rho_AE съвпадат. Значи:
+spec_+(beta_B)
+=spec(rho_A) tensor spec_+(rho_E)
+=alpha_kappa tensor t,
+където t=spec_+(rho_E) е строго положителен вероятностен
+вектор върху носителя си.
+
+От rank(beta_B)=d*rank(rho_E) следва, че q е кратно на d
+и m=q/d.
+
+Това доказва необходимостта.
+
+Забележка за Araki-Lieb equality:
+При rank(beta_B)>d факторизацията дава rank(t)>=2 и
+S(beta_B)>S(rho_A), така че се попада в строгия обратен
+Araki-Lieb клон от отделния rank>d резултат.
+При q=d, t=(1), а равенството може да е граничният чист
+случай S(beta_B)=kappa/2.
+При q<d спектралната факторизация е невъзможна.
+
+======================================================================
+3. ДОСТАТЪЧНОСТ
+======================================================================
+
+Нека:
+spec_+(beta_B)=alpha_kappa tensor t,
+където t е строго положителен вероятностен вектор с m>=1
+компонента.
+
+Избираме tau_B2 със спектър t и факторизация на носителя:
+B_support=B1 tensor B2,
+dim(B1)=d.
+
+Нека |psi_alpha> е чисто състояние върху A tensor B1,
+с маргинали:
+spec(psi_A)=spec(psi_B1)=alpha_kappa.
+
+Дефинираме:
+rho_AB=|psi_alpha><psi_alpha|_(A B1) tensor tau_B2,
+с подходяща унитарна идентификация на B_support, така че
+rho_B=beta_B.
+
+Тогава:
+S(rho_A)=kappa/2,
+S(rho_B)=kappa/2+S(tau_B2),
+S(rho_AB)=S(tau_B2).
+
+Следователно:
+I(A:B)=kappa,
+Q_A=Tr(rho_A^2)=F_d(kappa/2).
+
+Значи gap=0.
+
+Това доказва достатъчността.
+
+======================================================================
+4. СЪВМЕСТИМОСТ С RANK(beta_B)>d КРИТЕРИЯ
+======================================================================
+
+При q>d и q=d*m:
+m>=2.
+
+Следователно строго положителният t има поне две компоненти.
+Това съвпада с точния rank(beta_B)>d критерий в източниковия
+checkpoint.
+
+Не се променя:
+- условието rank(beta_B)>d;
+- прагът 0<kappa<2*S(beta_B);
+- изискването t да има поне две строго положителни компоненти;
+- refutation на универсалното строго недостигане в целия сектор.
+
+Този одит не повтаря подробното доказателство от rank>d файла.
+Той проверява, че общото gap=0 iff следствие е съвместимо
+с директната compactness проверка и с вече установената
+rank>d класификация.
+
+======================================================================
+5. ГРАНИЧНИ СЛУЧАИ И НЕ-ИМПЛИКАЦИИ
+======================================================================
+
+1. q<d:
+   q не може да е d*m за m>=1; gap=0 е невъзможно.
+
+2. d не дели q:
+   rank factorization е невъзможна; gap>0.
+
+3. q=d:
+   m=1 и t=(1). Ако beta_B има спектър alpha_kappa,
+   чистото състояние AB достига envelope. Това е граничният
+   случай kappa=2*S(beta_B), когато е допустим.
+   Не противоречи на strict nonattainment за
+   0<kappa<2*S(beta_B).
+
+4. q>d:
+   m>=2; S(t)>0 и S(beta_B)>kappa/2.
+   Тук се прилага rank>d критерият.
+
+5. q=d*m, но спектърът не факторизира:
+   gap>0 при непразно D_I по компактност.
+
+6. Няма извод за точната стойност на максимума при gap>0.
+
+7. Не се извежда количествена purity-gap оценка само от
+   delta_spec или delta_spec^(pad).
+
+======================================================================
+6. КЛАСИФИКАЦИЯ
+======================================================================
+
+S812-06 — FIXED-BETA GAP=0 IFF SPECTRAL FACTORIZATION:
+VERIFIED WITH CONDITIONS.
+
+Условия:
+- крайномерни H_A,H_B;
+- d>=2;
+- 0<kappa<2*ln(d);
+- D_I(kappa;beta_B,0) непразно;
+- t е строго положителен върху своя положителен носител;
+- alpha_kappa е entropy-purity optimizer при entropy kappa/2.
+
+Точният rank(beta_B)>d резултат се запазва без повторно
+доказване или разширяване.
+
+Няма промяна на Frozen Core, Frozen Architecture, CE-V,
+Canonical Volumes, RL Registry или OMEGA Realization Bridge.
+
+======================================================================
+END OF INDEPENDENT ATTAINABILITY IFF VERIFICATION
+======================================================================
