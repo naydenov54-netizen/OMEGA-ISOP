@@ -1,0 +1,433 @@
+OMEGA-ISOP
+RL-027 / S8.12
+S812-10 — INDEPENDENT MATHEMATICAL AUDIT OF THE EFFECTIVE LOCALIZATION CANDIDATE
+
+DOCUMENT_ID: OI-RL-027-S8.12-S812-10-INDEPENDENT-AUDIT-GPT6
+DATE: 2026-12-18
+VERSION: 0.1
+AUDITOR: GPT-6
+AUDIT CLASSIFICATION: VERIFIED WITH CONDITIONS
+ACTIVE CLAIM STATUS: S812-10 VERIFIED WITH CONDITIONS FOR THE VARIATIONAL FINITE-EPSILON MODULUS BELOW; ELEMENTARY CLOSED-FORM MODULUS NOT ESTABLISHED.
+ARCHITECTURE INTEGRATION: NONE.
+
+======================================================================
+0. REPOSITORY SNAPSHOT AND SOURCE INVENTORY
+======================================================================
+
+REPOSITORY: naydenov54-netizen/OMEGA-ISOP
+BRANCH: main
+LIVE BASE HEAD READ DURING THIS AUDIT:
+782085636b3d0e4e154de789c1b7eef5381d53f9
+
+The candidate itself records its historical BASE HEAD as:
+12551abf30fb45af06b94fa33293759e25a7b410.
+That historical value is not substituted for the live audit BASE HEAD above.
+
+READ SOURCE FILES AND BLOB SHA:
+
+1. RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-S812-10-EFFECTIVE-LOCALIZATION-CANDIDATE-2026-12-18-v0.1.txt
+   SHA: 39ec1fe6383765f1db824f9b6a417c094cbe9fd7
+
+2. RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-S812-10-LOCAL-ASYMPTOTIC-MODULUS-2026-12-18-v0.1.txt
+   SHA: fe366af801f0d25b3fd6325159d9058ff0f7da35
+
+3. RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-D2-EXPLICIT-SPECTRAL-MODULUS-INDEPENDENT-VERIFICATION-2026-12-17-v0.1.txt
+   SHA: eb703015698d5e2fcfc67199988f3947a4fcd53f
+
+4. RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-DIRECT-COMPACTNESS-GAMMA-ALL-D-AND-FIXED-BETA-CLOSURE-2026-12-15-v0.1.txt
+   SHA: 52fd4ea863c01a2de39f846ea3c292f9e9541738
+
+5. RESEARCH/ACTIVE/RL-027/OI-RL-027-MASTER-RESEARCH-AND-OPERATIONAL-HANDOFF-v5.8-2026-12-18.txt
+   SHA: ef7c22d351de2fac3a7247a5727c871ad0a87d3c
+
+6. RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-18-v0.18.txt
+   SHA: aecf7ace7d3156fad58b20c1c821098c9ceeaedf
+
+All six files were fetched from main. The live main ref was read independently and returned the BASE HEAD above.
+
+======================================================================
+A. VERIFIED
+======================================================================
+
+A1. Scope and initial entropy-purity deficit
+
+Write n=d-1, s0=kappa/2, a=spec(rho_A), s=S(rho_A), Q=sum_i a_i^2 and epsilon=F_d(s0)-Q.
+
+From I(A:B)>=kappa and I(A:B)<=2S(A):
+s>=s0.
+
+From the entropy-purity envelope and monotonicity of F_d:
+Q<=F_d(s)<=F_d(s0).
+
+Thus epsilon>=0 and, with Delta_s=F_d(s)-Q:
+0<=Delta_s<=epsilon.
+
+This part is correct.
+
+A2. One-dimensional reduction
+
+After permutation let t=max_i a_i. Since a has d nonnegative entries summing to one:
+t>=1/d.
+
+For epsilon in the candidate's regime, s>=s0>0, hence t<1. Define
+z_i=a_(i+1)/(1-t), i=1,...,n.
+Then z is a probability vector and
+a=(t,(1-t)z_1,...,(1-t)z_n).
+
+The entropy identity is exact:
+s=h(t)+(1-t)H(z).
+
+Define f(v)=h(v)+(1-v)ln(n). Then
+f'(v)=ln((1-v)/(n*v)),
+f''(v)=-1/[v(1-v)]<0.
+On [1/d,1), f is strictly decreasing (with f'(1/d)=0 and f'(v)<0 for v>1/d).
+
+The envelope parameter x_s satisfies f(x_s)=s. Since H(z)<=ln(n):
+s<=f(t).
+As f is decreasing and t,x_s>=1/d:
+t<=x_s.
+
+With delta_z=ln(n)-H(z):
+delta_z=[f(t)-f(x_s)]/(1-t).
+
+All identities and inequality directions are correct. At s=ln(d), x_s=t=1/d and z=u_n; this endpoint is excluded from the candidate's compact interval because s1<ln(d). At t=x_s, delta_z=0 and z=u_n. No division by zero occurs because s>=s0>0 implies t<1.
+
+A3. Tail-entropy inequality (3.1)
+
+For t<=x_s:
+-f'(v)=ln(n*v/(1-v))
+is increasing in v and is bounded above by
+ln(n*x_s/(1-x_s))=ln(x_s/y_s)=L_s
+on [t,x_s].
+
+Therefore:
+f(t)-f(x_s)=integral_t^x_s [-f'(v)]dv
+<=L_s*(x_s-t).
+
+Dividing by 1-t gives:
+0<=delta_z<=L_s*(x_s-t)/(1-t).
+
+The candidate's (3.1) is correct.
+
+A4. Local chi-square/Taylor estimate
+
+Let e=z-u_n and
+D(z||u_n)=sum_i z_i ln(n*z_i)=delta_z.
+
+The Hessian of phi(z)=sum_i z_i ln(n*z_i) is diagonal with entries 1/z_i. Along the segment u_n+theta*e, the coordinates are at most 1/n+rho0 whenever ||e||_1<=rho0. Hence the Hessian quadratic form is bounded below by
+(1/(1/n+rho0))*sum_i e_i^2.
+
+The integral Taylor remainder, using sum_i e_i=0 to cancel the first-order term, yields:
+delta_z >= [1/(2*(1/n+rho0))]*sum_i e_i^2
+= [n/(2*(1+n*rho0))]*sum_i e_i^2.
+
+Thus:
+sum_i(z_i-1/n)^2 <= C*delta_z,
+C=2*(1+n*rho0)/n.
+
+The coefficient is correct. The segment remains in the probability simplex. If a coordinate reaches zero at the endpoint, the inequality follows by continuity/regularization; no positive lower bound on z_i is needed for this Taylor estimate.
+
+Pinsker with natural logarithms is:
+||z-u_n||_1^2<=2*D(z||u_n).
+Thus delta_z<=rho0^2/2 implies ||z-u_n||_1<=rho0. The candidate uses the correct convention and factor.
+
+A5. Uniform constants rho0, c0, r0
+
+On I=[s0,s1], where s1=(s0+ln(d))/2, one has
+1/d<x_min<=x_s<=x0<1,
+y_s=(1-x_s)/n>0,
+R_s=x_s/y_s>1,
+L_s=ln(R_s)>0,
+M_s=R_s-1-L_s>0.
+
+All are continuous on compact I. Consequently:
+rho0=min_I M_s/(2*n*L_s)>0,
+Lmax=max_I L_s<infinity,
+Lmin=min_I L_s>0,
+c0=min_I y_s*M_s>0.
+
+All members of the r0 minimum are strictly positive:
+(x_min-1/d)/2,
+c0/[2*(2*d/n+C*Lmax)],
+rho0^2*(1-x0)/(2*Lmax).
+
+Therefore r0>0. The first term ensures x_s-r0>1/d uniformly. The second term reserves at least c0/2 in the linear coefficient. The third term ensures the Pinsker radius condition in the local region.
+
+A6. Purity decomposition and linear localization
+
+With B(v)=v^2+(1-v)^2/n:
+Q(a)=t^2+(1-t)^2*sum_i z_i^2
+=B(t)+(1-t)^2*sum_i(z_i-1/n)^2.
+
+Also F_d(s)=B(x_s). Thus:
+Delta_s=B(x_s)-B(t)-(1-t)^2*sum_i(z_i-1/n)^2.
+
+In the local region t>=x_s-r0, (3.1) and the chi-square estimate give:
+(1-t)^2*sum_i(z_i-1/n)^2
+<=C*L_s*(1-t)*(x_s-t)
+<=C*L_s*(1-x_s+r0)*(x_s-t).
+
+Since B'(v)=2*(d*v-1)/n is increasing:
+B(x_s)-B(t)
+>=2*(d*(x_s-r0)-1)/n*(x_s-t).
+
+The resulting coefficient is exactly:
+c_s(r0)=2*(d*(x_s-r0)-1)/n-C*L_s*(1-x_s+r0).
+
+At r=0:
+c_s(0)=2*y_s*[(R_s-1)-(1+n*rho0)*L_s].
+
+The definition of rho0 gives n*rho0<=M_s/(2*L_s). Hence:
+(R_s-1)-(1+n*rho0)*L_s
+>=M_s/2,
+and therefore:
+c_s(0)>=y_s*M_s>=c0.
+
+Furthermore:
+c_s(r0)=c_s(0)-(2*d/n+C*L_s)*r0>=c0/2.
+
+So:
+Delta_s>=(c0/2)*(x_s-t),
+and:
+x_s-t<=2*epsilon/c0.
+
+All factors and inequality directions in Section 5 are correct.
+
+A7. Far-region compactness and strict positivity
+
+The set
+K_far={(s,t): s in I, 1/d<=t<=x_s-r0, h(t)<=s}
+is compact: I is compact, x_s is continuous, and all defining inequalities are closed. It may be empty; the convention epsilon_far=+infinity is harmless.
+
+On K_far, t<1 and:
+v_s(t)=(s-h(t))/(1-t)
+is continuous. The condition h(t)<=s gives v_s(t)>=0. Also t<x_s and f(t)>=s give v_s(t)<ln(n). In particular, v=ln(n) cannot occur on K_far. The endpoint v=0 may occur and is valid because the entropy-purity envelope extends continuously to F_n(0)=1.
+
+The comparison vector
+q_(s,t)=(t,(1-t)*alpha^(n)_(v_s(t)))
+has entropy exactly s. Its purity is
+t^2+(1-t)^2*F_n(v_s(t)).
+
+It cannot be a permutation of alpha_s: since x_s>1/d and y_s=(1-x_s)/n<1/d, the component t>=1/d cannot equal y_s; and t<=x_s-r0 excludes t=x_s. Therefore the equality characterization of the entropy-purity envelope implies:
+G(s,t)>0.
+
+The function G is continuous on K_far, including v=0. If K_far is nonempty, compactness yields:
+epsilon_far=min_K_far G>0.
+If K_far is empty, epsilon_far=+infinity.
+
+For an arbitrary real z with entropy H(z)=v_s(t), the n-dimensional envelope gives Q(z)<=F_n(v_s(t)); hence Delta_s>=G(s,t). Thus epsilon<epsilon_far excludes the far region.
+
+This establishes analytical strict positivity. It does not by itself give an elementary closed-form value.
+
+A8. epsilon_0, lower bound on a_min, and finite-epsilon spectrum modulus
+
+epsilon_I=F_d(s0)-F_d(s1)>0 because F_d is strictly decreasing.
+epsilon_rank=c0*(1-x0)/(16*n^2*Lmax)>0.
+epsilon_0=min(epsilon_I,epsilon_far,epsilon_rank)>0.
+
+If epsilon<epsilon_0:
+- s<s1, since otherwise Q<=F_d(s1) and epsilon>=epsilon_I;
+- s belongs to I;
+- the far region is excluded, so t>x_s-r0;
+- the local linear estimate applies.
+
+Then:
+delta_z<=Lmax*(x_s-t)/(1-x0)
+<=2*Lmax*epsilon/[c0*(1-x0)].
+
+Pinsker gives:
+||z-u_n||_1<=sqrt(4*Lmax*epsilon/[c0*(1-x0)]).
+
+The epsilon_rank definition makes this at most 1/(2*n), so every z_i>=1/(2*n). Since t<=x_s<=x0:
+(1-t)z_i >=(1-x0)/(2*n)=y0/2,
+where y0=(1-x0)/n.
+Also t>=1/d>y0/2. Thus:
+a_min>=y0/2.
+
+The spectrum-distance decomposition gives:
+||a-alpha_s||_1<=2*(x_s-t)+||z-u_n||_1.
+Using dx_s/ds=-1/L_s and L_s>=Lmin:
+||alpha_s-alpha_kappa||_1<=2*(s-s0)/Lmin
+<=2*eta(epsilon)/Lmin,
+where:
+eta(epsilon)=F_d^(-1)(F_d(s0)-epsilon)-s0.
+
+The inverse is defined on the candidate's interval: epsilon<epsilon_I implies
+F_d(s0)-epsilon>F_d(s1), so the inverse value lies in [s0,s1]. Therefore:
+||a-alpha_kappa||_1
+<=4*epsilon/c0
+ +sqrt(4*Lmax*epsilon/[c0*(1-x0)])
+ +2*eta(epsilon)/Lmin.
+
+All constants and factors in Sections 7-8 are correct.
+
+A9. Product-tail / truncation / Mirsky estimate for general d
+
+Assume a has d strictly positive components and let a_min=min_i a_i>0. Let t=(t_j) be the decreasing positive spectrum of rho_E, and let q=rank(rho_AE)=rank(beta_B). Write q=d*k+s with 0<=s<d.
+
+Let S be the q largest products a_i*t_j and R_q the mass outside S. If a column j>k is not fully selected, at least one omitted entry contributes at least a_min*t_j. If L columns j>k are fully selected, they use dL selected positions. Since only q=dk+s positions are selected, at least dL-s positions in the first k columns are omitted. Each such omitted entry contributes at least a_min*t_k. Since dL-s>=L and each fully selected tail column has t_j<=t_k, the omitted mass in the first k columns compensates at least a_min times the mass of the fully selected tail columns. Combining the partial and full tail columns:
+R_q>=a_min*sum_(j>k)t_j=a_min*(1-T_k).
+
+For k=0, q<d and no column can be fully selected; every column has at least one omitted entry, giving R_q>=a_min. Thus the lemma covers all d and q.
+
+Let P=supp(rho_AE). Since Tr(P*rho_AE)=1 and
+|Tr(P*(rho_AE-rho_A tensor rho_E))|<=tau/2,
+Ky Fan gives R_q<=tau/2. Hence:
+1-T_k<=tau/(2*a_min).
+
+For m=ceil(q/d)>=k, T_m<=1-T_k. Truncating t after m and renormalizing gives a probability vector u supported on at most m entries with:
+||t-u||_1=2*T_m<=tau/a_min.
+
+Tensoring with a preserves this L1 bound:
+||a tensor t-a tensor u||_1<=tau/a_min.
+
+Mirsky's trace-norm eigenvalue inequality in a common dimension gives:
+||sort(spec(rho_AE))-sort(a tensor t)||_1<=tau.
+
+The two comparisons must be made after padding both spectra and products with zeros to a common length, for example d*rank(rho_E). This is legitimate because q<=d*rank(rho_E), m=ceil(q/d)<=rank(rho_E), and the truncated product has only zero entries beyond d*m. The resulting comparison is:
+||b^(d*m)-sort(a tensor u)||_1<=tau*(1+1/a_min),
+with the understood common zero padding.
+
+Finally:
+||a tensor u-alpha_kappa tensor u||_1=||a-alpha_kappa||_1.
+
+Since m<=ceil(r/d) for ambient r>=q, u can be padded with zeros to the ambient simplex. Therefore:
+delta_bar_(d,r)(beta)
+<=tau*(1+1/a_min)+||a-alpha_kappa||_1.
+
+No grouping map, simultaneous grouping/Mirsky compatibility, or identification of delta_spec with delta_spec^(pad) is used. The tail lemma is dimension-independent and valid under the full-rank condition on rho_A.
+
+A10. Quantum Pinsker and Psi
+
+For a purification ABE:
+I(A:E)=2*S(A)-I(A:B)<=2*(s-s0).
+Quantum Pinsker with natural logarithms gives:
+tau=||rho_AE-rho_A tensor rho_E||_1<=sqrt(2*I(A:E))<=2*sqrt(s-s0)<=2*sqrt(eta(epsilon)).
+
+Since a_min>=y0/2:
+1+1/a_min<=1+2/y0.
+
+Combining with the finite-epsilon spectrum estimate gives exactly:
+Psi(epsilon)=2*(1+2/y0)*sqrt(eta(epsilon))
+ +4*epsilon/c0
+ +sqrt(4*Lmax*epsilon/[c0*(1-x0)])
+ +2*eta(epsilon)/Lmin.
+
+Each nonconstant term is continuous and nondecreasing; eta is strictly increasing, so Psi is continuous and strictly increasing with Psi(0)=0. Its inverse exists on [0,Psi(epsilon_0)] when extended continuously to epsilon_0.
+
+A11. Gamma_bar consequence and support reduction
+
+If delta_bar>=delta and epsilon<epsilon_0, then delta<=Psi(epsilon), so epsilon>=Psi^(-1)(delta) whenever delta<=Psi(epsilon_0). If epsilon>=epsilon_0, the lower bound epsilon>=epsilon_0 already holds. With the inverse saturated at epsilon_0 for delta>=Psi(epsilon_0):
+Gamma_bar(delta;d,r,kappa)>=min{epsilon_0,Psi_sat^(-1)(delta)}.
+This is the stated positive lower bound, with the understood saturated inverse convention.
+
+For q=rank(beta)<=r, the ambient-r spectrum is the support-q spectrum with additional zeros. Since ceil(q/d)<=ceil(r/d), padding the q-dimensional comparison vector with zeros shows:
+delta_bar_(d,r)(beta)<=delta_bar_(d,q)(beta).
+Thus delta_bar_(d,r)>=delta implies delta_bar_(d,q)>=delta, and the support-reduced modulus applies. The direction in the candidate is correct.
+
+======================================================================
+B. VERIFIED WITH CONDITIONS
+======================================================================
+
+B1. The full finite-epsilon theorem is valid for fixed d>=3 and fixed 0<kappa<2*ln(d), finite dimensions, and admissible rho_AB, provided:
+- the established entropy-purity envelope and its equality characterization are used on the closed entropy interval [0,ln(d)];
+- the common-dimension zero-padding step in the Mirsky comparison is made explicit;
+- a_min in the product-tail lemma denotes the smallest of all d eigenvalues of rho_A, and the localization result is invoked first to prove a_min>=y0/2;
+- epsilon_far is accepted as an exact compact two-variable minimization constant.
+
+B2. Nature of epsilon_far
+
+Three notions must remain distinct:
+
+(i) ANALYTICAL POSITIVITY:
+Proved. Continuity, compactness, and strict pointwise positivity imply epsilon_far>0 when K_far is nonempty.
+
+(ii) EFFECTIVE COMPUTABILITY:
+The candidate gives an exact two-dimensional optimization problem with explicitly defined continuous functions and a compact domain. This is a finite-dimensional variational specification and is substantially stronger than an unspecified compactness existence argument. However, the candidate does not provide an interval-arithmetic/branch-and-bound procedure, certified error bounds, or a numerical lower-bound certificate. Therefore the claim that epsilon_far is operationally computable to certified precision is not fully documented in the candidate.
+
+(iii) ELEMENTARY CLOSED FORM:
+Not established and not implied by compactness. The candidate expressly does not provide an elementary closed expression.
+
+Accordingly, the modulus is explicit in the variational/optimization sense, conditional on accepting epsilon_far as a specified scalar minimization. It is not an elementary closed-form modulus.
+
+B3. Gamma inverse convention
+
+The displayed formula must be read with a saturated inverse:
+Psi_sat^(-1)(delta)=Psi^(-1)(delta) for 0<=delta<Psi(epsilon_0), and epsilon_0 for delta>=Psi(epsilon_0).
+At equality, either continuous endpoint convention gives epsilon_0. The candidate states this correctly in substance.
+
+======================================================================
+C. REFUTED
+======================================================================
+
+No mathematical inequality or central claim in the new candidate was refuted in this audit.
+
+The following stronger interpretation is refuted as an overstatement: that the candidate has supplied an elementary closed-form value for epsilon_far or a certified numerical algorithm for evaluating it. It has supplied neither. This does not refute the analytical positivity or the variational modulus.
+
+No counterexample to the general-d product-tail lemma was found; the column-counting argument is valid.
+
+======================================================================
+D. UNRESOLVED / DOCUMENTATION GAPS
+======================================================================
+
+D1. A reproducible certified evaluation procedure for epsilon_far is not included. If the project standard requires a numerically certified lower bound rather than an exact compact-minimum definition, this must be supplied separately.
+
+D2. The candidate's Mirsky passage should explicitly state the common ambient length used to compare:
+- spec(rho_AE),
+- a tensor t,
+- the zero-padded spectrum of beta,
+- a tensor u.
+The comparison is valid after common zero padding; the abbreviated notation b^(d*m) can otherwise conceal the dimension mismatch when rank(rho_E)>m.
+
+D3. The audit establishes the candidate's finite-epsilon inequalities and variational modulus, but does not independently compute a concrete numerical epsilon_0 for any chosen d,kappa. No numerical test is needed for the analytical proof, and none is used as a substitute.
+
+D4. The term "explicit" must be defined in the project claim: variationally explicit (minimum of a specified continuous function on a specified compact set) is established; elementary closed form is not.
+
+======================================================================
+E. CORRECTED PROOF / REQUIRED PRESENTATION PATCH
+======================================================================
+
+No substantive mathematical repair is required. The following clarification should be inserted into Section 9 of the candidate to remove the only compressed dimension step:
+
+"Let ell=rank(rho_E). Since q=rank(rho_AE)<=d*ell and m=ceil(q/d), we have m<=ell. First pad spec(rho_AE) and spec(beta_B) with zeros to the common length d*ell. Pad u by zeros from m to ell components. Mirsky is applied in this common dimension:
+||sort(spec(rho_AE))-sort(a tensor t)||_1<=tau,
+and
+||sort(a tensor t)-sort(a tensor u)||_1<=tau/a_min.
+The triangle inequality then gives the comparison. Only afterwards may all vectors be shortened/padded to the ambient length d*ceil(r/d), since m<=ceil(r/d)."
+
+For epsilon_far, the document should say:
+"epsilon_far is an exact variational constant defined by a compact two-dimensional global minimization. Its strict positivity is analytic. No elementary closed form or certified numerical evaluation algorithm is asserted here."
+
+These are presentation clarifications, not changes to the frozen definitions or proof architecture.
+
+======================================================================
+F. FINAL CLASSIFICATION
+======================================================================
+
+S812-10 — VERIFIED WITH CONDITIONS.
+
+Verified:
+- one-dimensional reduction;
+- local chi-square estimate and Pinsker constants;
+- uniform positivity of rho0, c0, r0;
+- local linear purity-deficit estimate;
+- compact far-region strict positivity;
+- finite-epsilon bounds for ||a-alpha_kappa||_1 and a_min;
+- general-d product-tail/truncation/Mirsky transfer under a_min>0;
+- finite-epsilon delta_bar modulus Psi;
+- positive Gamma_bar lower bound with saturated inverse;
+- support reduction from ambient r to q=rank(beta).
+
+Conditions:
+1. epsilon_far is accepted as an exact variational compact-minimum constant.
+2. The Mirsky comparison is written with explicit common zero padding.
+3. No elementary closed form or certified numerical evaluation algorithm for epsilon_far is claimed.
+
+No architecture integration is authorized or performed.
+Frozen Core, Frozen Architecture, canonical definitions, RL Registry, CE/CE-V and OMEGA Realization Bridge are unchanged.
+delta_spec, delta_spec^(pad), delta_bar and delta_full remain separate.
+No grouping/Mirsky compatibility assumption is introduced.
+No universal strict nonattainment claim is introduced.
+The d=2 modulus and the d>=3 variational modulus remain separate results.
+
+END OF INDEPENDENT AUDIT
