@@ -446,3 +446,67 @@ NON-IMPLICATIONS:
   follows from this index update.
 
 END OF REGISTER
+
+
+==================================================
+14. S812-10 VARIATIONAL FINITE-EPSILON MODULUS — 2026-12-18
+==================================================
+
+CURRENT CLAIM-LEVEL WORKLIST:
+RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-18-v0.21.txt
+BLOB SHA: afe828a573c313a9d455f5c5bb690e477e910297
+
+STATUS RECONCILIATION CHECKPOINT:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-S812-10-VARIATIONAL-MODULUS-STATUS-RECONCILIATION-2026-12-18-v0.1.txt
+BLOB SHA: 41aaa5c8e5b64bfa17963e648271d1f65febb521
+
+FINITE-EPSILON CANDIDATE:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-S812-10-EFFECTIVE-LOCALIZATION-CANDIDATE-2026-12-18-v0.1.txt
+BLOB SHA: 39ec1fe6383765f1db824f9b6a417c094cbe9fd7
+
+FULL MATHEMATICAL AUDIT:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-S812-10-INDEPENDENT-AUDIT-GPT6-2026-12-18-v0.1.txt
+BLOB SHA: b2851efbfca8967cd4ab69af6a2b857b7d072c63
+
+CLASSIFICATION:
+- S812-10 general-d variational finite-epsilon modulus:
+  VERIFIED WITH CONDITIONS.
+- Scope convention: an exact minimum of an explicitly defined
+  continuous function over an explicitly defined compact set is
+  accepted as a variationally explicit constant.
+- The required constant is epsilon_far=min_K_far G(s,t)>0
+  (or +infinity when K_far is empty).
+- This classification is conditional on retaining the common
+  zero-padding step in the Mirsky comparison and the stated
+  full-rank lower bound a_min>=y0/2.
+- No elementary closed form for epsilon_far is established.
+- No executed, independently verified numerical certificate
+  for epsilon_far is established.
+
+N2 NUMERICAL SUBTASK:
+OPEN.
+N2-B.2 supplies an algorithmic specification for certified
+entropy-purity envelope evaluation and corrects the residual
+inverse equation to:
+phi_n(u)=h(u)+(1-u)*ln(n-1).
+It is NOT implemented or executed and does NOT constitute a
+certified global lower bound for epsilon_far.
+
+NON-IMPLICATIONS:
+- No universal grouping/Mirsky compatibility is asserted.
+- The S812-12 universal post-grouping estimate remains REFUTED.
+- delta_spec, delta_spec^(pad), delta_bar and delta_full remain
+  distinct.
+- No elementary closed-form modulus is claimed.
+- No architecture integration or Frozen Core change follows.
+
+The GPT-6 audit is an internal AI mathematical audit, not an
+external human certification. This section updates the S812-10
+claim-level classification only. It does not upgrade CE/CE-V,
+formal RL registration, or any unrelated research line.
+
+This section supersedes the older Section 13 statement that
+the general d>=3 explicit modulus remains open, but only under
+the variational explicitness convention stated above. The
+numerical N2 subtask remains open.
+
