@@ -1,0 +1,378 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10
+
+N2-B.2 — CERTIFIED ENCLOSURE OF THE ENTROPY-PURITY ENVELOPE
+AND CORRECTION TO N2-B.1
+
+DOCUMENT_ID: OI-RL-027-S8.12-S812-10-N2-B2
+DATE: 2026-12-18
+VERSION: 0.1
+STATUS: ANALYTIC ALGORITHM SPECIFICATION — INDEPENDENT AUDIT PENDING
+EXECUTION STATUS: NOT IMPLEMENTED / NOT EXECUTED
+ARCHITECTURE INTEGRATION: NONE
+
+======================================================================
+0. CRITICAL NOTATION CORRECTION TO N2-B.1
+======================================================================
+
+N2-B.1 used n=d-1 and correctly defined the residual envelope F_n.
+However, its root-isolation paragraph wrote:
+
+h(u)+(1-u)*ln(n)=v.
+
+This is WRONG by one in the logarithmic multiplicity.
+
+For F_n, the correct entropy map is:
+
+phi_n(u)=h(u)+(1-u)*ln(n-1),
+
+with:
+1/n<=u<=1,
+phi_n(1/n)=ln(n),
+phi_n(1)=0.
+
+The inverse root equation is:
+
+h(u)+(1-u)*ln(n-1)=v.
+
+This correction is essential. Any implementation based on ln(n)
+in this residual inverse equation would compute the wrong envelope.
+
+All other N2-B.1 formulas retain their intended meaning, subject
+to this correction and the interval details below.
+
+======================================================================
+1. EXACT ENVELOPE DEFINITION
+======================================================================
+
+For any integer m>=2, define:
+
+phi_m(u)=h(u)+(1-u)*ln(m-1),
+u in [1/m,1].
+
+Here:
+h(u)=-u*ln(u)-(1-u)*ln(1-u),
+with endpoint convention 0*ln(0)=0.
+
+The map phi_m is continuous and strictly decreasing on
+[1/m,1]. Its derivative on the interior is:
+
+phi_m'(u)=ln((1-u)/((m-1)*u)).
+
+Thus:
+phi_m(1/m)=ln(m),
+phi_m(1)=0.
+
+For every s in [0,ln(m)], there is a unique u_m(s) in [1/m,1]
+such that:
+phi_m(u_m(s))=s.
+
+Define:
+P_m(u)=u^2+(1-u)^2/(m-1).
+
+Then:
+F_m(s)=P_m(u_m(s)).
+
+The derivative:
+P_m'(u)=2*(m*u-1)/(m-1)>=0
+on [1/m,1].
+
+Since u_m(s) decreases with s, F_m is continuous and
+nonincreasing on [0,ln(m)]. It is strictly decreasing on
+(0,ln(m)).
+
+Endpoint values:
+F_m(0)=1,
+F_m(ln(m))=1/m.
+
+No derivative of the inverse is needed for endpoint enclosure.
+
+======================================================================
+2. CERTIFIED RANGE OF F_m ON AN INTERVAL
+======================================================================
+
+Let:
+S=[s_lo,s_hi] subset [0,ln(m)].
+
+Because F_m is decreasing:
+
+F_m(S)=[F_m(s_hi),F_m(s_lo)].
+
+It is therefore sufficient to enclose F_m at the two interval
+endpoints.
+
+For exact endpoint cases:
+if s=0, then u_m(s)=1 and F_m(s)=1;
+if s=ln(m), then u_m(s)=1/m and F_m(s)=1/m.
+
+For an interior rational target q in (0,ln(m)), isolate the
+unique root of:
+phi_m(u)=q.
+
+2.1. MONOTONE ROOT ISOLATION WITHOUT DERIVATIVE BOUNDS
+
+Start with the rational interval:
+U0=[1/m,1].
+
+For any rational interval U=[a,b] subset [1/m,1], monotonicity
+gives the exact range identity:
+phi_m(U)=[phi_m(b),phi_m(a)].
+
+Evaluate both endpoint values with outward-rounded interval
+arithmetic. Retain U if the certified interval enclosure of
+phi_m(U) intersects the exact target {q}; discard it otherwise.
+
+Bisect every retained interval at a rational midpoint.
+Repeat until every retained interval has width at most delta_u.
+
+The union of retained intervals encloses the unique root u_m(q).
+
+This method does not require division by phi_m'(u), so it remains
+valid near u=1/m where phi_m'(1/m)=0 and near u=1 where the
+logarithmic derivative is unbounded.
+
+If q happens to equal phi_m at a rational bisection endpoint,
+both adjacent intervals may be retained. This does not invalidate
+the method: their widths continue to decrease and their union
+still encloses the unique root.
+
+2.2. ROOT-TO-ENVELOPE ENCLOSURE
+
+Suppose the root is enclosed by:
+u_m(q) in [u_lo,u_hi].
+
+Since P_m is increasing:
+F_m(q) in [P_m(u_lo),P_m(u_hi)].
+
+The two endpoint values are rational whenever u_lo and u_hi
+are rational. They can therefore be evaluated exactly or with
+outward-rounded rational arithmetic.
+
+For a target interval:
+S=[s_lo,s_hi],
+isolate:
+u_m(s_hi) in [a_lo,a_hi],
+u_m(s_lo) in [b_lo,b_hi].
+
+Then:
+F_m(S) is enclosed by:
+[P_m(a_lo), P_m(b_hi)].
+
+This enclosure is outward and converges to the exact range as
+the root-isolation widths tend to zero.
+
+======================================================================
+3. CERTIFIED EVALUATION OF h AND phi_m
+======================================================================
+
+The binary entropy h is continuous on [0,1], with:
+h(0)=h(1)=0,
+h(1/2)=ln(2).
+
+It is strictly increasing on [0,1/2] and strictly decreasing
+on [1/2,1]. It is concave.
+
+For any interval [a,b] subset [0,1]:
+
+h_min=min(h(a),h(b)).
+
+If 1/2 belongs to [a,b]:
+h_max=ln(2).
+Otherwise:
+h_max=max(h(a),h(b)).
+
+Thus:
+h([a,b])=[h_min,h_max]
+is an exact range enclosure, provided endpoint evaluations
+and ln(2) are outward-rounded.
+
+At a=0 or b=1 use the exact endpoint convention h=0.
+No numerical evaluation of 0*ln(0) is performed.
+
+For phi_m on [a,b] subset [1/m,1], use monotonicity:
+phi_m([a,b])=[phi_m(b),phi_m(a)].
+
+The endpoint evaluations use certified logarithm intervals.
+For rational arguments strictly inside (0,1), logarithms can be
+enclosed by any rigorously outward-rounded arbitrary-precision
+logarithm implementation.
+
+The exact endpoint values 0 and ln(m) should be handled
+symbolically where possible.
+
+======================================================================
+4. APPLYING THE ENVELOPE ENCLOSURE TO N2-B.1
+======================================================================
+
+Recall:
+n=d-1.
+
+The x-parameterized objective is:
+
+f_d(x)=h(x)+(1-x)*ln(d-1),
+
+v(x,t)=[f_d(x)-h(t)]/(1-t),
+
+G_tilde(x,t)=P_d(x)-t^2-(1-t)^2*F_n(v(x,t)),
+
+where:
+P_d(x)=x^2+(1-x)^2/(d-1).
+
+The residual envelope F_n must use:
+
+phi_n(u)=h(u)+(1-u)*ln(n-1),
+
+NOT ln(n).
+
+This is the correction to the N2-B.1 implementation paragraph.
+
+4.1. CERTIFIED ENCLOSURE OF v
+
+For each interval box:
+B=I_x x I_t,
+
+compute outward-rounded enclosures:
+f_d(I_x),
+h(I_t),
+1-I_t.
+
+Since:
+I_t subset [1/d,x0-r0]
+and x0<1,
+we have:
+1-t>=1-x0+r0>0.
+
+Therefore interval division is safe.
+
+Obtain an enclosure:
+V(B)=[v_lo,v_hi].
+
+For feasible points:
+0<=v<=ln(n).
+
+Intersect V(B) with [0,ln(n)] using certified comparisons.
+If the intersection is empty, the box has no feasible point.
+Otherwise use the clipped interval as the target range for F_n.
+
+4.2. CERTIFIED ENVELOPE EVALUATION
+
+If:
+V(B)=[v_lo,v_hi] subset [0,ln(n)],
+
+then:
+F_n(V(B))=[F_n(v_hi),F_n(v_lo)].
+
+Enclose each endpoint by the monotone root-isolation procedure
+in Section 2.
+
+This gives an outward-rounded interval enclosure:
+E_F(B) for every feasible value of F_n(v(x,t)) on B.
+
+4.3. OBJECTIVE ENCLOSURE
+
+Combine:
+- the rational interval enclosure of P_d(I_x);
+- the interval enclosure of t^2;
+- the positive interval enclosure of (1-I_t)^2;
+- the certified interval E_F(B).
+
+This yields:
+G_tilde(B)=[G_lo(B),G_hi(B)]
+with outward rounding.
+
+As the box diameter tends to zero and the arithmetic precision
+is increased as needed, the enclosure width tends to zero.
+
+======================================================================
+5. ENDPOINTS AND NUMERICAL STABILITY
+======================================================================
+
+The procedure explicitly handles:
+
+v=0:
+u_n=1,
+F_n(0)=1.
+
+v=ln(n):
+u_n=1/n,
+F_n(ln(n))=1/n.
+
+No inverse derivative is evaluated at either endpoint.
+
+For interior v, phi_n is strictly decreasing and the root is
+unique. The interval root-isolation procedure is therefore
+well-defined even when the derivative is very small.
+
+The method avoids:
+- Newton iteration without a certified bracket;
+- division by a derivative approaching zero;
+- evaluating 0*ln(0);
+- using floating-point roots as exact values.
+
+The interval method may be computationally slow near endpoints.
+This affects efficiency, not correctness or termination at a
+fixed positive root-bracket tolerance.
+
+======================================================================
+6. TERMINATION OF THE ROOT ISOLATOR
+======================================================================
+
+For fixed q in (0,ln(m)), phi_m is continuous and strictly
+monotone on the compact interval [1/m,1]. The equation
+phi_m(u)=q has a unique solution u*.
+
+For any delta_u>0, continuity and strict monotonicity imply
+that there is a neighborhood of u* outside which q is excluded
+from the exact range phi_m(U).
+
+With outward-rounded endpoint evaluations whose precision is
+increased as needed, all intervals outside that neighborhood
+are eventually discarded. Intervals retained around u* have
+diameter at most delta_u after finite bisection.
+
+If q coincides with a rational subdivision endpoint, the
+adjacent intervals may both survive, but their widths still
+shrink below delta_u after finitely many bisections.
+
+Hence the root isolator terminates for every prescribed
+positive bracket width.
+
+This argument assumes a sound arbitrary-precision interval
+implementation that can refine logarithm enclosures without
+fixed precision caps.
+
+======================================================================
+7. STATUS AND LIMITATIONS
+======================================================================
+
+N2-B.2 provides:
+- the correct residual entropy map for F_n;
+- endpoint-safe monotone root isolation;
+- a certified range construction for F_m on intervals;
+- a direct route to enclose F_n(v(x,t)) in the N2-B.1 objective;
+- a termination argument for each fixed positive root-bracket width.
+
+N2-B.2 does NOT provide:
+- an implemented interval-arithmetic program;
+- a numerical enclosure for any specified d,kappa;
+- a global epsilon_far certificate;
+- an independently audited code artifact.
+
+N2-B.1 must be read with the correction in Section 0.
+The erroneous ln(n) in its residual inverse equation is
+superseded by ln(n-1).
+
+Overall:
+S812-10 remains VERIFIED WITH CONDITIONS under the full
+independent audit.
+N2-A.6 remains an analytic proof pending independent audit.
+N2-B.1/B.2 remain algorithmic specifications, not executed
+certificates.
+The certified numerical evaluation of epsilon_far remains OPEN.
+
+No architecture integration.
+No Frozen Core/Architecture changes.
+No canonical definition changes.
+No grouping/Mirsky compatibility argument.
+
+END OF N2-B.2
