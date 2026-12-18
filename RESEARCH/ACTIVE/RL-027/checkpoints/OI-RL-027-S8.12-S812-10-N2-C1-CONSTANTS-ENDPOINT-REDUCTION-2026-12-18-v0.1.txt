@@ -1,0 +1,242 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10
+
+N2-C.1 — ANALYTIC ENDPOINT REDUCTION OF LOCALIZATION CONSTANTS
+
+DOCUMENT_ID: OI-RL-027-S8.12-S812-10-N2-C1-CONSTANTS-ENDPOINT-REDUCTION
+DATE: 2026-12-18
+VERSION: 0.1
+STATUS: RESEARCH RESULT — ANALYTIC REDUCTION VERIFIED
+ARCHITECTURE INTEGRATION: NONE
+
+======================================================================
+1. PURPOSE
+======================================================================
+
+The N2 numerical route requires certified enclosures of:
+x0, x_min, rho0, C, Lmax, c0 and r0.
+
+This checkpoint proves that the one-dimensional extrema defining
+rho0, Lmax and c0 all reduce to explicit endpoint evaluations.
+No one-dimensional branch-and-bound is required for these
+three constants.
+
+The result is for every integer d>=3 and 0<kappa<2*ln(d).
+
+======================================================================
+2. DEFINITIONS
+======================================================================
+
+n=d-1
+s0=kappa/2
+s1=(s0+ln(d))/2
+I=[s0,s1]
+
+f_d(x)=h(x)+(1-x)*ln(n)
+
+For each s in I, x_s is the unique solution:
+f_d(x_s)=s,
+with:
+1/d<x_s<1.
+
+Define:
+y_s=(1-x_s)/n
+R_s=n*x_s/(1-x_s)
+L_s=ln(R_s)
+M_s=R_s-1-L_s
+
+x0=x_(s0)
+x_min=x_(s1)
+
+rho0=min_(s in I) M_s/(2*n*L_s)
+Lmax=max_(s in I) L_s
+c0=min_(s in I) y_s*M_s
+
+C=2*(1+n*rho0)/n
+
+r0=min{
+ (x_min-1/d)/2,
+ c0/[2*(2*d/n+C*Lmax)],
+ rho0^2*(1-x0)/(2*Lmax)
+}
+
+======================================================================
+3. MONOTONICITY OF x_s, R_s AND L_s
+======================================================================
+
+For x>1/d:
+f_d'(x)=ln((1-x)/(n*x))=-L(x)<0.
+
+Thus f_d is strictly decreasing on (1/d,1), and x_s is
+unique and strictly decreasing in s.
+
+Since R(x)=n*x/(1-x) is strictly increasing in x,
+R_s and L_s are strictly decreasing in s.
+
+Therefore:
+Lmax=L_(s0)=L(x0).
+
+This is an exact endpoint identity.
+
+======================================================================
+4. ENDPOINT FORMULA FOR rho0
+======================================================================
+
+Let:
+q(R)=M/L=(R-1-ln(R))/ln(R)
+    =(R-1)/ln(R)-1,
+for R>1.
+
+Its derivative is:
+q'(R)=[ln(R)-1+1/R]/[ln(R)]^2.
+
+The numerator is strictly positive for R>1 because
+w(R)=ln(R)-1+1/R satisfies:
+w(1)=0,
+w'(R)=(R-1)/R^2>0.
+
+Hence q is strictly increasing in R.
+
+Since R_s strictly decreases with s, q(R_s) strictly
+decreases with s. Therefore its minimum over I is at s1:
+
+rho0=M_(s1)/(2*n*L_(s1))
+    =M(x_min)/(2*n*L(x_min)).
+
+This is an exact endpoint identity.
+
+======================================================================
+5. ENDPOINT FORMULA FOR c0
+======================================================================
+
+Define:
+g(x)=y(x)*M(x)
+    =(1-x)/n * [R(x)-1-ln(R(x))].
+
+Using R(x)=n*x/(1-x), this can be written:
+g(x)=x-(1-x)/n-[(1-x)/n]*ln(R(x)).
+
+Since:
+R'(x)/R(x)=1/[x*(1-x)],
+d=n+1,
+
+differentiation gives:
+g'(x)=[d+ln(R(x))-1/x]/n
+     =[d+L(x)-1/x]/n.
+
+For x>1/d:
+d-1/x>0,
+L(x)>0.
+
+Therefore:
+g'(x)>0.
+
+Thus g is strictly increasing in x. Since x_s decreases
+with s, g(x_s) strictly decreases in s. Its minimum over I
+is attained at s1:
+
+c0=y_(s1)*M_(s1)
+   =(1-x_min)/n * M(x_min).
+
+This is an exact endpoint identity.
+
+This also corrects the older U2 wording that said no
+monotonicity of y_s*M_s was assumed. The product is in fact
+strictly monotone on the full parameter interval.
+
+======================================================================
+6. COMPLETE CONSTANT REDUCTION
+======================================================================
+
+All local constants reduce to the following two roots:
+
+f_d(x0)=s0
+f_d(x_min)=s1
+
+Then:
+Lmax=ln(n*x0/(1-x0))
+
+rho0=M(x_min)/(2*n*L(x_min))
+
+c0=(1-x_min)*M(x_min)/n
+
+C=2*(1+n*rho0)/n
+
+r0=min{
+ (x_min-1/d)/2,
+ c0/[2*(2*d/n+C*Lmax)],
+ rho0^2*(1-x0)/(2*Lmax)
+}
+
+Therefore no independent one-dimensional optimization remains
+for rho0, Lmax or c0.
+
+The remaining certified preprocessing consists of:
+1. outward-rounded isolation of x0 and x_min;
+2. outward-rounded logarithms at x0 and x_min;
+3. interval evaluation of rho0, C, Lmax, c0 and the three
+   terms defining r0;
+4. formation of one jointly conservative rational tuple.
+
+For a proof-conservative tuple, use:
+rho0_r <= rho0,
+C_r=2*(1+n*rho0_r)/n,
+c0_r <= c0,
+Lmax_r >= Lmax,
+x0_r >= x0,
+x_min_r <= x_min,
+r0_r <= each exact term defining r0.
+
+The tuple must be jointly consistent. Do not mix bounds
+from incompatible precision runs or parameter inputs.
+
+======================================================================
+7. RELATION TO EXISTING N2-B.3 AUDIT
+======================================================================
+
+The archived N2-B.3 rational interval audit independently
+verified the endpoint formulas for rho0 and Lmax and the
+derivative identity for c0 in the special case d=3,kappa=1.
+
+This checkpoint supplies the general-d analytic derivation:
+the signs used in the monotonicity proofs depend only on
+x>1/d, d>=3 and R>1.
+
+The N2-B.3 numerical intervals remain restricted to
+d=3,kappa=1. They are not generalized by this checkpoint.
+
+No numerical value of epsilon_far is supplied here.
+
+======================================================================
+8. CLASSIFICATION AND NEXT STEP
+======================================================================
+
+ANALYTIC ENDPOINT REDUCTION:
+VERIFIED.
+
+ONE-DIMENSIONAL OPTIMIZATION FOR rho0, Lmax, c0:
+NOT REQUIRED.
+
+CERTIFIED ROOT ENCLOSURES FOR GENERAL INPUTS:
+OPEN IMPLEMENTATION TASK.
+
+JOINT CONSERVATIVE INTERVAL TUPLE:
+OPEN IMPLEMENTATION / VERIFICATION TASK.
+
+TWO-DIMENSIONAL epsilon_far GLOBAL MINIMUM:
+OPEN.
+
+NEXT TASK:
+Implement a dimension-parameterized arbitrary-precision
+outward-rounded interval core for the two monotone roots
+x0 and x_min, and export the complete jointly conservative
+tuple. Then verify it on the existing d=3,kappa=1 benchmark
+before using it in the two-dimensional branch-and-bound.
+
+No change to Frozen Core, Frozen Architecture, canonical
+definitions, CE/CE-V, formal RL Registry, Canonical Volumes
+or OMEGA Realization Bridge.
+
+No architecture integration.
+
+END OF CHECKPOINT
