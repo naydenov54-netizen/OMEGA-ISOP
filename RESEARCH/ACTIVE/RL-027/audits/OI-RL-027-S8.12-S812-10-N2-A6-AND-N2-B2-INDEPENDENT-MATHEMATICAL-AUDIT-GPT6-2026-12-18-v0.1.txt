@@ -1,0 +1,393 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10
+
+N2-A.6 AND N2-B.2 — INDEPENDENT MATHEMATICAL AUDIT
+
+DOCUMENT_ID: OI-RL-027-S8.12-S812-10-N2-A6-N2-B2-INDEPENDENT-AUDIT
+DATE: 2026-12-18
+VERSION: 0.1
+AUDIT CLASSIFICATION:
+- N2-A.6: CLAIM VERIFIED AFTER A LOCAL PROOF CORRECTION.
+- N2-B.2: ALGORITHMIC SPECIFICATION MATHEMATICALLY SOUND WITH STATED CONDITIONS.
+- N2-B.1/B.2: NOT IMPLEMENTED; NO NUMERICAL CERTIFICATE.
+ARCHITECTURE INTEGRATION: NONE
+
+AUDIT NATURE:
+This is an internal GPT-6 mathematical audit. It is not external
+human certification, and it does not claim that any interval
+software has been implemented or executed.
+
+======================================================================
+1. EXACT SOURCES AUDITED
+======================================================================
+
+A. N2-A.6 / N2-B.1 proposal:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-S812-10-N2-A6-KFAR-NONEMPTINESS-AND-N2-B1-INTERVAL-CERTIFICATION-PROPOSAL-2026-12-18-v0.1.txt
+BLOB SHA:
+f5e34ffaed8493b202259909a8f59203e9abdc69
+
+B. N2-B.2 corrected envelope specification:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-S812-10-N2-B2-CERTIFIED-ENVELOPE-EVALUATION-AND-B1-CORRECTION-2026-12-18-v0.1.txt
+BLOB SHA:
+08dd636399b014815a175c9f330e0f01c8f28ab1
+
+C. S812-10 effective-localization candidate:
+BLOB SHA:
+39ec1fe6383765f1db824f9b6a417c094cbe9fd7
+
+D. Full S812-10 mathematical audit:
+BLOB SHA:
+b2851efbfca8967cd4ab69af6a2b857b7d072c63
+
+The audit is limited to the claims and algorithms in A and B.
+It does not reopen the S812-10 core proof or S812-12 grouping route.
+
+======================================================================
+2. N2-A.6 — UNIVERSAL NONEMPTINESS OF K_far
+======================================================================
+
+CLAIM AUDITED:
+
+For every integer d>=3 and 0<kappa<2*ln(d), the compact
+feasible set K_far is nonempty.
+
+VERDICT:
+The claim is mathematically established by the presented argument
+after correcting one false identity in the d=3 mean-value step
+and making the monotonicity of g explicit.
+
+2.1. d>=4 branch
+
+The argument is valid:
+
+1/d<=1/4<1/2, hence h(1/d)<ln(2).
+For d>=4, ln(2)<=ln(d)/2<s1.
+Thus h(1/d)<s1.
+
+The endpoint criterion for K_far(s1) then gives a feasible
+endpoint t=1/d. The r0 definition also guarantees
+x_min-r0>1/d, so the t interval is nonempty.
+
+No defect found in this branch.
+
+2.2. d=3 branch
+
+The split into h(1/3)<=s1 and s1<h(1/3) is exhaustive.
+
+In the second case, the definitions imply:
+f(x)=s1,
+x=x_min,
+1/2<x<6/7.
+
+The rational-log inequality:
+f(6/7)<ln(3)/2
+is equivalent to:
+7^14<2^10*3^19,
+which is true.
+
+The beta construction is valid:
+h(beta)=s1,
+1/2<beta<x,
+because h is strictly decreasing on (1/2,1) and
+h(x)=s1-(1-x)*ln(2)<s1.
+
+The estimate:
+M/L < (11-ln(12))/ln(12) < 9/2
+is valid since 0<L<ln(12), q(L)=(exp(L)-1-L)/L
+is strictly increasing, and ln(12)>2.
+
+Also:
+sqrt(32*ln(2))>sqrt(64/3)>9/2,
+so:
+M^2<32*L^2*ln(2).
+
+Using:
+rho0<=M/(4*L),
+L0>=L,
+x0>x,
+the bound:
+C_rad=rho0^2*(1-x0)/(2*L0)
+<(1-x)*ln(2)/L
+is valid.
+
+2.3. REQUIRED CORRECTION: FALSE LOGIT IDENTITY
+
+The source currently defines:
+L=ln(2*x/(1-x)).
+
+It then incorrectly states:
+ln(x/(1-x))=L.
+
+The correct identity is:
+ln(x/(1-x))=L-ln(2).
+
+This is a genuine algebraic error in the written proof.
+It does not invalidate the desired estimate. The corrected
+mean-value argument is stronger:
+
+There exists xi in (beta,x) such that:
+D=x-beta=(1-x)*ln(2)/ln(xi/(1-xi)).
+
+Since:
+1/2<beta<xi<x,
+the logit is positive and strictly increasing. Therefore:
+0<ln(xi/(1-xi))
+ <ln(x/(1-x))
+ =L-ln(2)
+ <L.
+
+Consequently:
+D>(1-x)*ln(2)/L.
+
+This is precisely the lower bound needed to combine with:
+C_rad<(1-x)*ln(2)/L.
+
+Hence:
+r0<=C_rad<D,
+so:
+x-r0>beta,
+and therefore:
+h(x-r0)<h(beta)=s1.
+
+The second endpoint condition for emptiness fails, proving
+K_far(s1) nonempty.
+
+This correction requires no new assumption and no change
+to the definitions of L, M, rho0, C_rad or r0.
+
+2.4. EXPLICIT MONOTONICITY OF g
+
+The source invokes g'(s)<0 as an earlier monotonicity result.
+For a self-contained proof, put z=x_s-r0. Then:
+g'(s)=-h'(z)/L_s-1.
+
+If z<=1/2, h'(z)>=0, so g'(s)<=-1<0.
+
+If z>1/2, then:
+-h'(z)=ln(z/(1-z))
+       <ln(x_s/(1-x_s))
+       <ln((d-1)*x_s/(1-x_s))
+       =L_s,
+because z<x_s and d-1>=2.
+
+Thus g'(s)<0 in both cases. This supplies the missing
+one-line justification without changing the result.
+
+2.5. N2-A.6 CONCLUSION
+
+After the explicit correction in §2.3 and the self-contained
+monotonicity note in §2.4:
+
+K_far is nonempty for every d>=3 and 0<kappa<2*ln(d).
+
+Combined with the S812-10 audit's continuity and strict
+positivity of G on K_far, this yields:
+0<epsilon_far=min_(s,t in K_far) G(s,t)<+infinity.
+
+CLASSIFICATION:
+VERIFIED AFTER LOCAL PROOF CORRECTION.
+
+The source file remains an immutable historical candidate.
+This audit records the correction; it does not silently rewrite
+the original source.
+
+======================================================================
+3. N2-B.2 — CERTIFIED ENVELOPE EVALUATION
+======================================================================
+
+VERDICT:
+The mathematical specification is sound under its explicitly
+stated arbitrary-precision outward-rounded interval assumptions.
+
+3.1. Entropy-purity inverse
+
+For m>=2:
+phi_m(u)=h(u)+(1-u)*ln(m-1),
+u in [1/m,1].
+
+Its derivative is:
+phi_m'(u)=ln((1-u)/((m-1)*u)).
+
+It is strictly negative on (1/m,1), with the endpoint
+derivative zero at u=1/m. The map is continuous and strictly
+decreasing over the full interval, with endpoint values:
+phi_m(1/m)=ln(m),
+phi_m(1)=0.
+
+Therefore every s in [0,ln(m)] has a unique inverse u_m(s).
+
+P_m(u)=u^2+(1-u)^2/(m-1)
+is nondecreasing on [1/m,1] and strictly increasing
+away from the left endpoint. Thus F_m(s)=P_m(u_m(s))
+is continuous and decreasing, strictly decreasing in the
+interior, with the stated endpoint values.
+
+3.2. Range enclosure
+
+For S=[s_lo,s_hi], monotonicity gives:
+F_m(S)=[F_m(s_hi),F_m(s_lo)].
+
+The root brackets for these two endpoint targets, followed
+by monotone evaluation of P_m, give an outward enclosure.
+The endpoint cases s=0 and s=ln(m) are correctly handled
+symbolically, without inverse derivatives.
+
+3.3. Entropy interval enclosure
+
+The binary entropy h is concave, has a unique maximum ln(2)
+at 1/2, and is monotone on either side. Its exact interval
+range is therefore determined by endpoint minima and the
+maximum ln(2) if 1/2 belongs to the interval.
+
+This supports the stated outward-rounded evaluation of
+phi_m and the monotone root isolator.
+
+3.4. Root-isolation termination
+
+For a fixed interior target q, phi_m is continuous and
+strictly monotone on a compact interval and has a unique root.
+Any closed interval separated from that root has an exact
+phi_m-range separated from q. With refinable outward-rounded
+endpoint evaluations, such intervals are eventually discarded.
+Bisection therefore reaches any prescribed positive root
+bracket width in finitely many steps.
+
+This conclusion depends on:
+- sound outward rounding;
+- arbitrary precision that can be increased without a fixed cap;
+- correct handling of logarithmic endpoints;
+- retaining every interval whose certified range may contain q.
+
+The specification correctly avoids dividing by phi_m' near
+the endpoints.
+
+3.5. Application to the N2-B.1 objective
+
+The corrected residual equation is:
+phi_n(u)=h(u)+(1-u)*ln(n-1)=v.
+
+The former ln(n) equation in N2-B.1 is wrong and must not
+be used. N2-B.2 correctly supersedes it.
+
+For feasible points, 0<=v<=ln(n), and the denominator
+1-t is bounded below by 1-x0+r0>0. Thus interval division
+is safe. Clipping a sound enclosure of v to [0,ln(n)] is
+valid for feasible points.
+
+The interval extension of G_tilde obtained from outward
+enclosures of P_d(x), t^2, (1-t)^2 and F_n(v) is sound.
+
+3.6. Branch-and-bound lower bound and termination
+
+The proposed pruning rules are safe:
+discard a box only when a certified lower bound for one
+constraint function is strictly positive.
+
+Every feasible point therefore remains covered by retained
+boxes. For shrinking boxes, any limit point of boxes that
+remain potentially feasible satisfies the closed feasibility
+constraints. By continuity, objective interval enclosures
+converge to the objective at such limit points. Compactness
+of D and continuity of G_tilde then support convergence
+of the global lower enclosure to the true minimum, provided
+the implementation replaces subdivided parent boxes by
+their children and all interval operations are sound.
+
+A certified strictly feasible rational point supplies an
+upper bound. N2-A.6 supplies a strict feasible region:
+- for d>=4, perturb the strict endpoint feasibility at
+  (x_min,1/d) into the interior;
+- for d=3, choose t strictly between beta and x_min-r0,
+  then perturb x into the interior while preserving
+  h(t)<f(x) and t<x-r0.
+
+Density of rational pairs and continuity then give a
+rational strictly feasible point whose inequalities can
+be certified.
+
+The stopping interval:
+L_cert<=epsilon_far<=U_cert
+with U_cert-L_cert<=eta is valid once all stated
+implementation conditions are met.
+
+3.7. REQUIRED IMPLEMENTATION SAFEGUARDS
+
+The specification is not executable evidence. A correct
+implementation must additionally ensure:
+
+1. Parent boxes are removed when replaced by children.
+2. All transcendental endpoint evaluations are rigorously
+   outward-rounded, including ln(2), ln(m), and h endpoints.
+3. Feasibility clipping never removes any feasible point.
+4. The initial rational outer rectangle provably covers D,
+   using outward endpoint choices for x_min, x0 and r0.
+5. The constants defining D are themselves enclosed by
+   certified root isolation and one-dimensional extrema.
+6. The feasible upper-bound pair is strictly certified.
+7. The final global lower bound is computed over the complete
+   current partition, not a selected subset.
+
+No code artifact or numerical run was inspected because none
+is claimed by the source documents.
+
+CLASSIFICATION:
+VERIFIED AS AN ALGORITHMIC SPECIFICATION WITH CONDITIONS.
+IMPLEMENTATION AND NUMERICAL CERTIFICATION REMAIN OPEN.
+
+======================================================================
+4. CONSOLIDATED STATUS
+======================================================================
+
+S812-10 GENERAL-D VARIATIONAL FINITE-EPSILON MODULUS:
+VERIFIED WITH CONDITIONS.
+No change.
+
+N2-A.6 UNIVERSAL NONEMPTINESS OF K_far:
+VERIFIED AFTER LOCAL PROOF CORRECTION.
+Required correction: replace the false identity
+logit(x)=L by logit(x)=L-ln(2), and use the strict inequality
+logit(xi)<L-ln(2)<L.
+
+N2-B.2 CERTIFIED ENVELOPE SPECIFICATION:
+VERIFIED AS MATHEMATICALLY SOUND SPECIFICATION WITH CONDITIONS.
+The corrected residual entropy map uses ln(n-1).
+
+N2-B.1/B.2 IMPLEMENTATION:
+OPEN.
+No executable interval implementation inspected.
+
+NUMERICAL epsilon_far CERTIFICATE:
+OPEN.
+No numerical L_cert or U_cert exists in this audit.
+
+S812-12 UNIVERSAL POST-GROUPING ESTIMATE:
+REMAINS REFUTED.
+No grouping/Mirsky compatibility is used.
+
+======================================================================
+5. NEXT CONTROLLED ACTION
+======================================================================
+
+Before coding:
+1. Add a separate erratum or corrected N2-A.6 proof note.
+2. Keep the original N2-A.6 and N2-B.1/B.2 files unchanged.
+3. Audit the certified enclosures for rho0, Lmax, c0, r0
+   and the one-dimensional extrema used to define them.
+4. Only then implement the arbitrary-precision interval engine
+   and the two-dimensional global branch-and-bound.
+
+After implementation:
+- publish source code and exact version;
+- publish arithmetic backend and rounding guarantees;
+- publish root-isolation certificates;
+- publish processed-box log;
+- publish final L_cert and U_cert for exact d,kappa;
+- obtain an independent rerun or certificate verification.
+
+No change to Frozen Core, Frozen Architecture, canonical
+definitions, CE/CE-V, formal RL Registry, Canonical Volumes,
+or OMEGA Realization Bridge.
+
+No architecture integration.
+
+END OF AUDIT
