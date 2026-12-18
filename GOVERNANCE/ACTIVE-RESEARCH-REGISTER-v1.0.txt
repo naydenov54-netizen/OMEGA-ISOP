@@ -566,3 +566,56 @@ OMEGA Realization Bridge. No architecture integration.
 
 This section does not alter any unrelated research line.
 
+
+
+==================================================
+16. S812-10 N2-C.1 — LOCALIZATION CONSTANTS ENDPOINT REDUCTION
+==================================================
+
+CURRENT CLAIM-LEVEL WORKLIST:
+RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-18-v0.23.txt
+
+CHECKPOINT:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-S812-10-N2-C1-CONSTANTS-ENDPOINT-REDUCTION-2026-12-18-v0.1.txt
+BLOB SHA: a80e1d2ace08eba5dad2535cff3534ce240f0eda
+
+CLASSIFICATION:
+ANALYTIC ENDPOINT REDUCTION — VERIFIED.
+
+For every d>=3 and 0<kappa<2*ln(d):
+x0=x_(s0), x_min=x_(s1),
+Lmax=L(x0),
+rho0=M(x_min)/(2*n*L(x_min)),
+c0=(1-x_min)*M(x_min)/n.
+
+The derivative:
+g'(x)=(d+L(x)-1/x)/n>0
+for x>1/d establishes the endpoint formula for c0.
+The monotonicity of (R-1)/ln(R)-1 establishes rho0 at s1.
+Lmax is at s0 because L_s decreases with s.
+
+No one-dimensional branch-and-bound is required for these
+three constants. The remaining certified preprocessing is
+two monotone root enclosures for x0 and x_min, followed by
+outward-rounded interval evaluation and construction of a
+jointly conservative tuple.
+
+OPEN:
+- General-d arbitrary-precision root-isolation implementation.
+- Joint conservative tuple implementation and independent check.
+- Two-dimensional certified global minimum for epsilon_far.
+
+The archived N2-B.3 rational interval audit is limited to
+d=3,kappa=1 and is not a general-d code certificate or an
+epsilon_far certificate.
+
+NEXT TASK:
+Implement and verify the dimension-parameterized interval core
+for x0 and x_min. Test against the d=3,kappa=1 archived
+benchmark. Then proceed to the two-dimensional epsilon_far
+branch-and-bound.
+
+No changes to Frozen Core, Frozen Architecture, canonical
+definitions, CE/CE-V, formal RL Registry, Canonical Volumes
+or OMEGA Realization Bridge. No architecture integration.
+
