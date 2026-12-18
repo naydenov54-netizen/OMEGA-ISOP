@@ -1,0 +1,315 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10 / N2-C.1
+
+N2-C.1 — COLAB EXECUTION AND REPRODUCIBILITY RECORD
+DATE: 2026-12-18
+VERSION: 0.1
+RECORD TYPE: USER-SUPPLIED COLAB OUTPUT / EXECUTION TRACE
+STATUS: EXECUTION REPRODUCED IN COLAB; MATHEMATICAL CERTIFICATION OPEN
+
+DOCUMENT_ID:
+OI-RL-027-N2-C1-COLAB-EXECUTION-AND-READBACK-2026-12-18-v0.1
+
+======================================================================
+1. REPOSITORY AND SOURCE IDENTITY
+======================================================================
+
+REPOSITORY:
+naydenov54-netizen/OMEGA-ISOP
+
+BRANCH:
+main
+
+BASE HEAD BEFORE THIS RECORD:
+f0b9842d63ac12a4bf139149cabdae3392057149
+
+SOURCE:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-C1-RATIONAL-INTERVAL-CORE-v0.1.py
+
+SOURCE BLOB SHA:
+a8498457e3bb6018b222e843abf941c3c059c8d5
+
+SOURCE SHA-256:
+5de17b1595febf93430030e53e4947eb9a76426060c8a369ed2768876189672e
+
+PINNED SOURCE:
+https://raw.githubusercontent.com/naydenov54-netizen/OMEGA-ISOP/f0b9842d63ac12a4bf139149cabdae3392057149/RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-C1-RATIONAL-INTERVAL-CORE-v0.1.py
+
+COLAB REPORTED:
+- bytes: 18213
+- newline count: 481
+- SHA-256 exact match: PASS
+- Python syntax compilation: PASS
+
+The byte count and newline count are compatible with the repository source:
+UTF-8 character count is not the same as byte count.
+
+The execution was performed by the user in Google Colab. This record
+preserves the output supplied in the research conversation. It does
+not claim that this assistant independently executed the program.
+
+======================================================================
+2. TEST A — ARCHIVED N2-B.3 BENCHMARK INPUT
+======================================================================
+
+COMMAND:
+--benchmark-d3-kappa1
+
+INPUT:
+d=3
+kappa=1
+requested root width: 1e-15
+
+PROCESS RESULT:
+PASS
+EXIT CODE:
+0
+
+OUTWARD-PRINTED INTERVALS:
+
+x0:
+lo 0.860797884196514040411329
+hi 0.860797884196514188441067
+
+xmin:
+lo 0.712419831318569822068790
+hi 0.712419831318569970098528
+
+rho0:
+lo 0.367782695912023582381143
+hi 0.367782695912023862695184
+
+C:
+lo 1.735565391824047164762286
+hi 1.735565391824047725390367
+
+Lmax:
+lo 2.515079964491807264589054
+hi 2.515079964491808499972961
+
+c0:
+lo 0.338520620119585041589861
+hi 0.338520620119585278189209
+
+A:
+lo 0.189543248992618244367728
+hi 0.189543248992618318382597
+
+B:
+lo 0.022981444607989133364859
+hi 0.022981444607989160517069
+
+E:
+lo 0.003743230984044949842727
+hi 0.003743230984044961367958
+
+r0:
+lo 0.003743230984044949842727
+hi 0.003743230984044961367958
+
+PRECISION METADATA:
+base_terms=16
+max_root_terms=68
+tuple_terms=76
+
+SCOPE:
+This is the single archived benchmark input d=3,kappa=1.
+It does not establish general-d correctness or certify epsilon_far.
+
+======================================================================
+3. TEST B — NEAR-UPPER-BOUNDARY STRESS INPUT
+======================================================================
+
+COMMAND:
+--near-boundary-stress-test
+
+INPUT:
+d=3
+kappa=1098612288668109691/500000000000000000
+
+PROCESS RESULT:
+PASS
+EXIT CODE:
+0
+
+xmin:
+lo 0.333333333629677023661012
+hi 0.333333333629828606111308
+
+r0:
+lo 0.000000000000000000049398
+hi 0.000000000000000000049450
+
+PRECISION METADATA:
+base_terms=32
+max_root_terms=74
+
+SCOPE:
+One exact rational input close to the upper kappa boundary.
+This is not a uniform complexity proof, nor a general near-boundary
+certification over all d and kappa.
+
+======================================================================
+4. TEST C — ADDITIONAL DIMENSION SMOKE TEST
+======================================================================
+
+COMMAND:
+--d 4 --kappa 1 --width 1/1000000000000
+
+INPUT:
+d=4
+n=3
+kappa=1
+requested width=1/10^12
+
+PROCESS RESULT:
+PASS
+EXIT CODE:
+0
+
+IMPORTANT PROGRAM LABEL:
+"RESEARCH OUTPUT — NOT INDEPENDENTLY VERIFIED"
+
+ln_d:
+lo 1.386294361119890594477376
+hi 1.386294361119890619007356
+
+s1:
+lo 0.943147180559945297238688
+hi 0.943147180559945309503678
+
+x0:
+lo 0.879598097350708485464565
+hi 0.879598097350879015721148
+
+xmin:
+lo 0.698610529578331806987989
+hi 0.698610529578502337244573
+
+rho0:
+lo 0.345020595945999082297735
+hi 0.345020595946269413048462
+
+C:
+lo 1.356707858558664831262137
+hi 1.356707858559205492763590
+
+Lmax:
+lo 3.087242048776850276938323
+hi 3.087242048778460491739289
+
+c0:
+lo 0.403318937358894072093692
+hi 0.403318937359150315951596
+
+A:
+lo 0.224305264789165903493994
+hi 0.224305264789251168622287
+
+B:
+lo 0.029417212388504872985518
+hi 0.029417212388540100260855
+
+E:
+lo 0.002321254268904025226986
+hi 0.002321254268912161115839
+
+r0:
+lo 0.002321254268904025226986
+hi 0.002321254268912161115839
+
+PRECISION METADATA:
+base_terms=16
+max_root_terms=58
+tuple_terms=66
+
+SCOPE:
+This is an additional-dimension execution smoke test only.
+The program itself labels the output as not independently verified.
+No independent interval containment check or analytic d=4 verification
+is claimed by this record.
+
+======================================================================
+5. CONSOLIDATED EXECUTION STATUS
+======================================================================
+
+SOURCE DOWNLOAD / PINNED SHA-256 CHECK:
+PASS
+
+PYTHON SYNTAX CHECK:
+PASS
+
+TEST A — d=3, kappa=1:
+PROCESS PASS
+
+TEST B — one near-boundary rational input:
+PROCESS PASS
+
+TEST C — d=4, kappa=1:
+PROCESS PASS; PROGRAM OUTPUT LABEL REMAINS
+"RESEARCH OUTPUT — NOT INDEPENDENTLY VERIFIED"
+
+These PASS labels refer only to successful Colab process completion
+and the reported integrity/syntax checks. They do not establish the
+mathematical soundness of every interval operation or the correctness
+of every exported enclosure.
+
+======================================================================
+6. MATHEMATICAL AND RESEARCH CLASSIFICATION
+======================================================================
+
+N2-C.1 ANALYTIC ENDPOINT REDUCTION:
+VERIFIED (as recorded in the existing N2-C.1 checkpoint).
+
+N2-C.1 INTERVAL IMPLEMENTATION:
+RESEARCH IMPLEMENTATION CANDIDATE; EXECUTED IN COLAB.
+
+AUTHOR-SIDE EXECUTION:
+PASS FOR THE THREE INPUTS RECORDED ABOVE.
+
+INDEPENDENT SOURCE / INTERVAL-ARITHMETIC AUDIT:
+OPEN.
+
+INDEPENDENT ROOT-ISOLATION AND TERMINATION AUDIT:
+OPEN.
+
+INDEPENDENT JOINT-TUPLE ENCLOSURE AUDIT:
+OPEN.
+
+GENERAL-d NUMERICAL CERTIFICATION:
+NOT ESTABLISHED.
+
+epsilon_far NUMERICAL CERTIFICATE:
+NOT PRODUCED.
+
+ELEMENTARY CLOSED FORM FOR epsilon_far:
+NOT ESTABLISHED.
+
+No mathematical status upgrade follows from these execution results.
+No architecture integration is authorized.
+Frozen Architecture and Frozen Core remain unchanged.
+No new axiom or canonical definition is introduced.
+
+======================================================================
+7. NEXT CONTROLLED ACTION
+======================================================================
+
+1. Independently audit the complete pinned source.
+2. Prove soundness of rational interval operations and logarithm
+   enclosures, including binary scaling and negative exponents.
+3. Audit retained-interval root isolation, uncertain xmin target,
+   exact subdivision-endpoint cases and termination for each fixed
+   admissible input.
+4. Independently verify all monotone directions and the joint
+   conservative bounds for rho0, C, Lmax, c0, A, B, E and r0.
+5. Reproduce the d=3,kappa=1 benchmark from the exact pinned source.
+6. Treat d=4,kappa=1 as a test case requiring independent verification,
+   not as a certified general-d result.
+7. Only after these checks may the two-dimensional epsilon_far
+   branch-and-bound be started.
+
+Do not infer mathematical validity from GitHub commit success,
+Colab process exit code, source hash identity, or numerical agreement
+alone. Keep S812-12 grouping/Mirsky counterexample constraints intact.
+
+END OF N2-C.1 COLAB EXECUTION AND REPRODUCIBILITY RECORD
