@@ -1,0 +1,128 @@
+OMEGA-ISOP
+RL-027 / SESSION REPORT
+S812-10 — EFFECTIVE LOCALIZATION CANDIDATE
+DATE: 2026-12-18
+VERSION: 0.1
+STATUS: RESEARCH SESSION REPORT ONLY
+ACTIVE CLAIM: S812-10 GENERAL d>=3 EXPLICIT QUANTITATIVE MODULUS
+CLAIM STATUS: INCOMPLETE (UNCHANGED)
+
+REPOSITORY: naydenov54-netizen/OMEGA-ISOP
+BRANCH: main
+BASE HEAD BEFORE THIS REPORT:
+0ee1dc54acc6cdc6291581b61a3c6eff76137c7c
+
+PRIMARY NEW AUDIT NOTE:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-S812-10-EFFECTIVE-LOCALIZATION-CANDIDATE-2026-12-18-v0.1.txt
+
+The candidate note was created and read back from GitHub.
+It records an effective finite-epsilon localization route
+for fixed d>=3 and fixed 0<kappa<2 ln(d).
+
+======================================================================
+1. MATHEMATICAL WORK COMPLETED
+======================================================================
+
+For a=spec(rho_A), s=S(a), and after permutation:
+a=(t,(1-t)z), t=max_i a_i,
+the entropy constraint gives:
+delta_z=ln(d-1)-H(z)
+       =[f(t)-f(x_s)]/(1-t),
+f(v)=h(v)+(1-v)ln(d-1).
+
+The monotonicity of ln((d-1)v/(1-v)) yields:
+0<=delta_z<=L_s*(x_s-t)/(1-t).
+
+A local chi-square estimate is obtained by Taylor expansion
+of D(z||uniform) with an explicit Hessian lower bound on
+the region ||z-uniform||_1<=rho0.
+
+This gives a linear local purity-gap estimate:
+Delta_s=F_d(s)-Q(a)
+>= (c0/2)*(x_s-t)
+for t>=x_s-r0, with explicit positive constants rho0,c0,r0
+depending only on d,kappa.
+
+The remote region t<=x_s-r0 is excluded by an effective
+scalar gap:
+epsilon_far=min G(s,t)>0,
+where G(s,t)=F_d(s)-t^2-(1-t)^2*F_(d-1)(
+(s-h(t))/(1-t))
+over an explicitly specified compact feasible set.
+Strict positivity follows from uniqueness of the entropy-purity
+maximizer, because the comparison vector is not a permutation
+of alpha_s.
+
+This yields an explicit threshold:
+epsilon_0=min(epsilon_I,epsilon_far,epsilon_rank)>0.
+
+For 0<=epsilon<epsilon_0, the candidate proves:
+x_s-t<=2*epsilon/c0,
+a_min>=y0/2,
+||a-alpha_kappa||_1
+<=4*epsilon/c0
+ +sqrt(4*Lmax*epsilon/[c0*(1-x0)])
+ +2*eta(epsilon)/Lmin.
+
+Using:
+tau=||rho_AE-rho_A tensor rho_E||_1
+<=2*sqrt(eta(epsilon)),
+and the independently verified general-dimensional
+tail/truncation/Mirsky estimate:
+delta_bar<=tau*(1+1/a_min)+||a-alpha_kappa||_1,
+one obtains a finite-epsilon modulus Psi_(d,kappa).
+
+The resulting candidate lower bound is:
+Gamma_bar(delta;d,r,kappa)
+>=min{epsilon_0,Psi^(-1)(delta)},
+with the inverse saturated at epsilon_0.
+
+======================================================================
+2. WHAT WAS NOT USED
+======================================================================
+
+No grouping map.
+No simultaneous Mirsky/grouping compatibility.
+No candidate universal post-grouping 2*tau estimate.
+No identification of delta_spec with delta_spec^(pad).
+No changes to Frozen Core or Frozen Architecture.
+No architecture integration.
+No new axiom or external problem.
+
+The tail/truncation estimate is used only after the new
+small-epsilon localization proves a_min>=y0/2>0.
+
+======================================================================
+3. IMPORTANT LIMITATION
+======================================================================
+
+epsilon_far is a positive minimum of an explicit continuous
+function on an explicit compact two-parameter set.
+It is an effective, numerically certifiable scalar optimization
+constant, but no elementary closed form has been derived.
+
+If the phrase "explicit modulus" in S812-10 requires an
+elementary closed-form epsilon_0 with no residual minimization,
+the candidate does not yet meet that stronger requirement.
+
+======================================================================
+4. REQUIRED INDEPENDENT AUDIT
+======================================================================
+
+1. Check compactness and exact feasible domain of K_far.
+2. Check continuity at entropy endpoints 0 and ln(d-1).
+3. Check strict positivity of G throughout K_far.
+4. Check the Taylor/chi-square inequality and constants.
+5. Check uniformity of rho0,c0,r0 over I.
+6. Check epsilon_0 and the saturated inverse of Psi.
+7. Recheck the dimension-independent tail/truncation lemma
+   and support-reduction direction.
+
+Until this audit is complete:
+S812-10 remains INCOMPLETE.
+No checkpoint is created.
+No worklist or handoff status is changed.
+
+======================================================================
+END OF SESSION REPORT
+======================================================================
