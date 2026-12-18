@@ -1,0 +1,446 @@
+OMEGA-ISOP
+RL-027 / S8.12
+S812-10 — U2: DEFINITIONS AND CONSTANTS AUDIT
+
+DOCUMENT_ID: OI-RL-027-S8.12-S812-10-U2-DEFINITIONS-CONSTANTS-INDEPENDENT-AUDIT
+DATE: 2026-12-18
+VERSION: 0.1
+STATUS: RESEARCH RESULTS ONLY
+AUDIT CLASSIFICATION: VERIFIED WITH CONDITIONS
+S812-10 OVERALL STATUS: INCOMPLETE
+ARCHITECTURE INTEGRATION: NONE
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+
+======================================================================
+0. PURPOSE, PROVENANCE AND REPOSITORY SNAPSHOT
+======================================================================
+
+Този запис архивира U2 одита на дефинициите и константите в
+S812-10 / Effective Localization Candidate.
+
+Първоначалният U2 одит е предоставен от потребителя в тази сесия.
+Той е самостоятелна математическа проверка, а не производен от
+предходния GPT-6 одит. Числените проверки са само диагностични и
+не се използват като доказателство.
+
+След получаване на U2 одита бяха прочетени директно от main:
+- кандидатният файл;
+- MASTER HANDOFF v5.8;
+- POST-AUDIT MASTER WORKLIST v0.18;
+- доказателството и независимият одит за entropy-purity envelope.
+
+LIVE BASE HEAD BEFORE THIS RECORD:
+c5aef1ad75dd72012d6f61664e2eecfcd9dd357a
+
+BRANCH: main
+REPOSITORY: naydenov54-netizen/OMEGA-ISOP
+
+SOURCE FILES AND BLOB SHA:
+
+1. Candidate:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-S812-10-EFFECTIVE-LOCALIZATION-CANDIDATE-2026-12-18-v0.1.txt
+SHA: 39ec1fe6383765f1db824f9b6a417c094cbe9fd7
+
+2. Previous GPT-6 independent audit:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-S812-10-INDEPENDENT-AUDIT-GPT6-2026-12-18-v0.1.txt
+SHA: b2851efbfca8967cd4ab69af6a2b857b7d072c63
+
+3. MASTER HANDOFF v5.8:
+RESEARCH/ACTIVE/RL-027/OI-RL-027-MASTER-RESEARCH-AND-OPERATIONAL-HANDOFF-v5.8-2026-12-18.txt
+SHA: ef7c22d351de2fac3a7247a5727c871ad0a87d3c
+
+4. MASTER WORKLIST v0.18:
+RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-18-v0.18.txt
+SHA: aecf7ace7d3156fad58b20c1c821098c9ceeaedf
+
+5. Entropy-purity envelope independent audit:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-INDEPENDENT-AUDIT-3-PURITY-ENVELOPE-ARAKI-LIE-2026-12-13-v0.1.txt
+SHA: 7cf97f485393928ed0951a750715ababf5a24e7e
+
+6. Original entropy-purity checkpoint:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-STRICT-NONATTAINMENT-ENTROPY-PURITY-ENVELOPE-FULL-RANK-MARGINAL-2026-12-09-v0.1.txt
+SHA: df50f00eca9d60c94d0c0ef5b0d3d85121f050c5
+
+The candidate and handoff/worklist are different authority layers.
+The candidate is not treated as an approved status upgrade.
+The current MASTER HANDOFF v5.8 and WORKLIST v0.18 classify
+S812-10 as INCOMPLETE and prohibit the grouping/Mirsky route.
+
+======================================================================
+1. EXACT SCOPE AND NOTATION
+======================================================================
+
+For fixed d>=3 and 0<kappa<2*ln(d), define:
+
+n=d-1
+s0=kappa/2
+s1=(s0+ln(d))/2
+I=[s0,s1]
+f(x)=h(x)+(1-x)*ln(n)
+
+For s in I:
+f(x_s)=s
+x_s>1/d
+y_s=(1-x_s)/n
+R_s=x_s/y_s
+L_s=ln(R_s)
+M_s=R_s-1-L_s
+
+Also:
+x0=x_(s0)
+x_min=x_(s1)
+
+The audited dependency order is:
+
+I -> x_s,y_s,R_s,L_s,M_s
+  -> rho0
+  -> C
+  -> c0
+  -> r0
+  -> K_far
+  -> epsilon_far
+  -> epsilon_I,epsilon_rank
+  -> epsilon_0
+
+No circular dependency was identified.
+
+======================================================================
+2. CONSTANT-BY-CONSTANT RESULT
+======================================================================
+
+2.1. I, s0, s1 — VERIFIED
+
+0<kappa<2*ln(d) gives:
+0<s0<ln(d)
+s0<s1<ln(d)
+
+Thus I is a compact subinterval of (0,ln(d)).
+
+2.2. x_s, y_s, x0, x_min — VERIFIED
+
+f'(x)=ln((1-x)/(n*x))
+f''(x)=-1/[x*(1-x)]<0
+
+On [1/d,1], f is strictly decreasing (with derivative zero
+only at 1/d). Hence x_s is unique, continuous and decreasing
+with s. Consequently:
+
+1/d<x_min<=x_s<=x0<1
+y_s=(1-x_s)/n>0
+min_(s in I) y_s=y_(s0)
+
+2.3. R_s, L_s, M_s — VERIFIED
+
+R_s=n*x_s/(1-x_s)>1 iff x_s>1/d.
+Therefore L_s>0 and M_s>0 by ln(R)<R-1.
+
+R_s and L_s decrease with s. Also:
+f'(x_s)=-L_s.
+
+2.4. Lmax, Lmin — VERIFIED
+
+Lmax=max_I L_s=L_(s0)
+Lmin=min_I L_s=L_(s1)
+
+Both are finite and strictly positive.
+
+2.5. rho0 — VERIFIED
+
+rho0=min_(s in I) M_s/(2*n*L_s)>0.
+
+Since (R-1)/ln(R) increases for R>1 and R_s decreases
+with s, the minimum is attained at s1:
+
+rho0=M_(s1)/(2*n*L_(s1)).
+
+The reported numerical observation rho0>1-1/n for
+d=3, kappa=0.01 is diagnostic only. It correctly warns
+against silently imposing rho0<=1-1/n.
+
+2.6. C — VERIFIED
+
+C=2*(1+n*rho0)/n.
+
+The integral Taylor remainder for D(z||u_n), with
+e=z-u_n and sum_i e_i=0, gives:
+
+D(z||u_n)
+=Int_0^1 (1-tau)*sum_i e_i^2/(1/n+tau*e_i) dtau.
+
+Since |e_i|<=||e||_1/2<=rho0/2, the denominator is
+bounded above by 1/n+rho0. Therefore:
+
+sum_i e_i^2<=2*(1/n+rho0)*D(z||u_n)=C*delta_z.
+
+The coefficient is valid though not optimal. The segment
+u_n+tau*(z-u_n) remains in the simplex; no extra condition
+rho0<2/n is required.
+
+2.7. c0 — VERIFIED
+
+c0=min_(s in I) y_s*M_s>0 by continuity, compactness
+and strict positivity. No monotonicity of the product is assumed.
+
+2.8. c_s(0) identity — VERIFIED
+
+Using d*x_s-1=n*(x_s-y_s) and 1-x_s=n*y_s:
+
+c_s(0)
+=2*(d*x_s-1)/n-C*L_s*(1-x_s)
+=2*y_s*((R_s-1)-(1+n*rho0)*L_s).
+
+From rho0<=M_s/(2*n*L_s):
+
+(1+n*rho0)*L_s<=L_s+M_s/2.
+
+Hence:
+c_s(0)>=y_s*M_s>=c0.
+
+2.9. r0 — VERIFIED
+
+r0=min{
+ (x_min-1/d)/2,
+ c0/[2*(2*d/n+C*Lmax)],
+ rho0^2*(1-x0)/(2*Lmax)
+}>0.
+
+The three terms respectively ensure:
+(1) x_s-r0>1/d and B'(x_s-r0)>0;
+(2) c_s(r0)>=c0/2;
+(3) the Pinsker radius condition ||z-u_n||_1<=rho0
+in the local region.
+
+2.10. Local linear estimate — VERIFIED
+
+For t in [x_s-r0,x_s]:
+
+Delta_s>= (c0/2)*(x_s-t).
+
+The proof uses:
+Q(a)=B(t)+(1-t)^2*sum_i(z_i-1/n)^2,
+B(v)=v^2+(1-v)^2/n,
+B''(v)=2+2/n>0,
+and the preceding chi-square estimate plus (3.1).
+
+2.11. K_far, G and epsilon_far — VERIFIED WITH CONDITIONS
+
+K_far={(s,t):
+ s in I,
+ 1/d<=t<=x_s-r0,
+ h(t)<=s}.
+
+K_far is compact. It is not established whether it is
+nonempty for every (d,kappa). This is harmless because
+the candidate defines epsilon_far=+infinity when K_far
+is empty.
+
+For (s,t) in K_far:
+v_s(t)=(s-h(t))/(1-t)
+satisfies 0<=v_s(t)<ln(n).
+
+G(s,t)=F_d(s)-t^2-(1-t)^2*F_n(v_s(t)).
+
+G is a lower bound for Delta_s. Its strict positivity follows
+if the entropy-purity maximizer in dimensions d and n is
+unique up to permutation: if q_(s,t) were a permutation
+of alpha_s, its coordinate t would have to be x_s or y_s.
+But y_s<1/d<=t<=x_s-r0<x_s, a contradiction.
+
+Thus, under the established entropy-purity envelope uniqueness:
+epsilon_far=min_K_far G>0 when K_far is nonempty;
+otherwise epsilon_far=+infinity.
+
+Important qualification:
+- analytic positivity: established under the cited envelope theorem;
+- certified effective numerical evaluation: not established
+  in the inspected source;
+- elementary closed form: not established.
+
+The two-dimensional compact minimum is a precise variational
+definition. Compactness alone does not provide a certified
+numerical algorithm or an explicit error bound.
+
+2.12. epsilon_I — VERIFIED
+
+epsilon_I=F_d(s0)-F_d(s1)>0 because F_d is strictly
+decreasing on (0,ln(d)) and s0<s1.
+
+2.13. epsilon_rank and a_min — VERIFIED
+
+epsilon_rank=c0*(1-x0)/(16*n^2*Lmax)>0.
+
+From the local estimate and (3.1):
+
+x_s-t<=2*epsilon/c0
+delta_z<=2*Lmax*epsilon/[c0*(1-x0)].
+
+Pinsker gives:
+
+||z-u_n||_1
+<=sqrt(4*Lmax*epsilon/[c0*(1-x0)]).
+
+If epsilon<epsilon_rank, then:
+||z-u_n||_1<1/(2*n)
+z_i>1/(2*n).
+
+Since t<=x_s<=x0:
+(1-t)*z_i>(1-x0)/(2*n)=y0/2,
+where the candidate explicitly defines:
+y0=(1-x0)/n.
+
+Also t>=1/d>y0/2. Therefore:
+a_min>=y0/2
+1/a_min<=2/y0.
+
+This must use the Pinsker route. A chi-square-only argument
+that silently requires rho0<=1-1/n is invalid in general.
+
+2.14. epsilon_0 — VERIFIED WITH CONDITIONS
+
+epsilon_0=min(epsilon_I,epsilon_far,epsilon_rank)>0,
+with epsilon_far=+infinity allowed when K_far is empty.
+
+For epsilon<epsilon_0:
+s in I;
+t>x_s-r0;
+the local estimate applies;
+z_i>1/(2*n);
+a_min>=y0/2.
+
+The implications depend on the strict positivity of
+epsilon_far established in 2.11.
+
+2.15. eta — VERIFIED
+
+eta(epsilon)=F_d^(-1)(F_d(s0)-epsilon)-s0.
+
+For 0<=epsilon<epsilon_I, the inverse is defined in the
+relevant range; eta is continuous, nonnegative,
+nondecreasing and eta(0)=0. Also:
+s-s0<=eta(epsilon).
+
+2.16. Final finite-epsilon spectral localization — VERIFIED
+
+||a-alpha_kappa||_1
+<=4*epsilon/c0
+ +sqrt(4*Lmax*epsilon/[c0*(1-x0)])
+ +2*eta(epsilon)/Lmin.
+
+The first two terms follow from:
+||a-alpha_s||_1
+<=2*(x_s-t)+||z-u_n||_1.
+
+The third follows from:
+dx_s/ds=-1/L_s
+and L_s>=Lmin.
+
+======================================================================
+3. SOURCE RECONCILIATION AFTER THE USER-SUPPLIED AUDIT
+======================================================================
+
+The initial U2 report listed N1-N8 because the extraction service
+did not provide guaranteed verbatim source text or line numbers.
+The exact candidate and related source files were subsequently
+fetched from GitHub main.
+
+N1 — UNIQUENESS OF THE ENTROPY-PURITY MAXIMIZER:
+CLOSED BY EXISTING SOURCE DEPENDENCY.
+The independent entropy-purity audit proves uniqueness up to
+permutation for every dimension d>=2 and the full entropy domain.
+It also proves uniqueness of x(s). This applies to n=d-1>=2.
+Source:
+OI-RL-027-S8.12-INDEPENDENT-AUDIT-3-PURITY-ENVELOPE-ARAKI-LIE
+SHA 7cf97f485393928ed0951a750715ababf5a24e7e.
+
+N3 — DEFINITION OF y0:
+CLOSED BY SOURCE READBACK.
+Candidate Section 7 explicitly states y0=(1-x0)/n.
+
+N4 — PROOF OF z_i>1/(2*n) AND a_min>=y0/2:
+CLOSED BY SOURCE READBACK.
+Candidate Section 7 explicitly gives the Pinsker estimate,
+the strict coordinate lower bound and the a_min conclusion.
+The U2 reconstruction agrees with the source.
+
+N5 — CONTINUITY OF F_n AT 0 AND ln(n):
+CLOSED BY EXISTING SOURCE DEPENDENCY.
+The entropy-purity audit states the endpoint values and
+establishes the envelope for all dimensions d>=2. Since n>=2,
+the same result applies to F_n.
+
+N7 — EXTRACTION FIDELITY:
+THE SPECIFIC DEFINITIONS AND PROOFS ABOVE WERE VERIFIED AGAINST
+THE GITHUB FILE CONTENT, not solely against the extraction excerpt.
+This does not certify every possible extraction fragment.
+
+N6 — NONEMPTINESS OF K_far:
+NOT CLASSIFIED FOR ALL (d,kappa). No proof is required for
+the candidate's convention epsilon_far=+infinity when empty.
+
+N2 — EFFECTIVE EVALUATION OF epsilon_far:
+REMAINS OPEN.
+No certified interval procedure, global optimization certificate,
+modulus of continuity, or explicit analytical lower bound for
+min_K_far G is included in the inspected source. The fact that
+the minimum is mathematically defined and strictly positive does
+not by itself supply a certified numerical evaluation.
+
+N8 — REPOSITORY PROVENANCE:
+The live HEAD and all relevant source blob SHAs are now recorded
+in Section 0. This audit record is a new archival record; it does
+not alter the historical candidate or handoff.
+
+======================================================================
+4. CLASSIFICATION AND LIMITATIONS
+======================================================================
+
+U2 DEFINITIONS AND CONSTANTS:
+VERIFIED WITH CONDITIONS.
+
+No mathematical claim in the supplied U2 audit was refuted.
+The exact-source reconciliation closes N1, N3, N4, N5 and N7
+through existing source records/readback. K_far nonemptiness
+remains unclassified but is harmless under the +infinity convention.
+
+The substantive remaining U2 limitation is N2:
+epsilon_far has analytic positivity but no documented certified
+evaluation procedure or elementary closed form.
+
+S812-10 OVERALL:
+INCOMPLETE.
+
+This U2 audit is not a full closure of S812-10. It does not
+authorize a status upgrade. The candidate's overall modulus
+must still be assessed against the active claim and the
+remaining audit obligations. The explicitness requirement for
+epsilon_far remains a live qualification.
+
+No use is made of:
+- the refuted universal post-grouping 2*tau estimate;
+- the refuted candidate delta_spec<=Omega(epsilon)+4*sqrt(eta);
+- any Mirsky/grouping compatibility assumption;
+- any identification of delta_spec, delta_spec^(pad),
+  delta_bar or delta_full.
+
+No architecture integration.
+No Frozen Core or Frozen Architecture changes.
+No canonical definition changes.
+No diagnostic quantity promotion.
+No mathematical target expansion.
+
+======================================================================
+5. NEXT CHECKS
+======================================================================
+
+1. Resolve N2: derive a certified lower bound for epsilon_far,
+   or provide a certified global optimization procedure with
+   explicit error control, or state the exact limitation.
+2. Keep the candidate's variationally defined epsilon_far
+   distinct from an elementary closed-form constant.
+3. Continue the remaining S812-10 audit obligations without
+   using the prohibited grouping/Mirsky route.
+4. Preserve S812-10 overall status as INCOMPLETE until the
+   full claim is independently closed and the governing
+   handoff/worklist are formally reconciled.
+
+END OF RECORD
