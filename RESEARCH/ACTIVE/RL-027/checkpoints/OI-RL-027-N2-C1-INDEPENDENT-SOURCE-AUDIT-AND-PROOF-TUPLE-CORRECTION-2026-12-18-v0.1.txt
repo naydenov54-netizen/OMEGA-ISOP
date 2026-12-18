@@ -1,0 +1,188 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10 / N2-C.1
+
+N2-C.1 — INDEPENDENT SOURCE AUDIT AND PROOF-TUPLE CORRECTION
+DATE: 2026-12-18
+VERSION: 0.1
+RECORD TYPE: INDEPENDENT AUDIT REPORT REVIEW + SOURCE PATCH TRACE
+STATUS: CONDITIONAL ACCEPTANCE; POST-PATCH EXECUTION PENDING
+
+======================================================================
+1. AUDIT INPUT AND EVIDENCE BOUNDARY
+======================================================================
+
+The independent audit report was supplied by the project owner from
+Claude. Its reported source review, Python 3.13 compilation, interval
+tests, atanh remainder tests, binary-scaling tests, root-isolation
+checks, benchmark runs and stress runs are recorded as REPORTED
+RESULTS, not as executions independently reproduced by this record.
+
+The audited v0.1 source is:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-C1-RATIONAL-INTERVAL-CORE-v0.1.py
+
+Recorded source blob SHA:
+a8498457e3bb6018b222e843abf941c3c059c8d5
+
+Recorded SHA-256:
+5de17b1595febf93430030e53e4947eb9a76426060c8a369ed2768876189672e
+
+The SHA-256 agrees with the pinned-source SHA-256 already recorded
+in the N2-C1 Colab execution record and prior repository audit.
+This supports content identity relative to that recorded digest.
+It does not, by itself, prove mathematical correctness.
+
+======================================================================
+2. INDEPENDENT REVIEW FINDING — CONSERVATIVE DIRECTION
+======================================================================
+
+The supplied audit proposed the proof-tuple assignment:
+
+rho0_r = rho0.lo
+C_r = 2*(1+n*rho0_r)/n
+c0_r = c0.lo
+Lmax_r = Lmax.hi
+x0_r = x0.hi
+xmin_r = xmin.lo
+
+The proposed C_r is the LOWER endpoint C.lo, because
+C = [2*(1+n*rho0.lo)/n, 2*(1+n*rho0.hi)/n].
+
+However, the conservative lower bound for B in the implementation is:
+
+B_lower = c0.lo / (2*(2*d/n + C.hi*Lmax.hi)).
+
+Both denominator factors must use upper endpoints to preserve a
+lower bound on the quotient. Substituting C.lo in place of C.hi can
+decrease the denominator and increase the quotient. Therefore the
+proposed assertion using C_r is not a valid certification of the
+implemented conservative B_lower in general.
+
+This is a material correction to the supplied audit recommendation.
+The source patch below uses C_upper = C.hi. No claim is made that the
+supplied audit independently identified this direction issue.
+
+======================================================================
+3. CORRECTED EXACT-RATIONAL PROOF TUPLE
+======================================================================
+
+The v0.2 source exports the following exact rational quantities:
+
+rho0_lower = rho0.lo
+C_upper = C.hi
+c0_lower = c0.lo
+Lmax_upper = Lmax.hi
+x0_upper = x0.hi
+xmin_lower = xmin.lo
+
+A_lower = (xmin_lower - 1/d)/2
+
+B_lower = c0_lower /
+          (2*(2*d/n + C_upper*Lmax_upper))
+
+E_lower = rho0_lower^2*(1-x0_upper)/(2*Lmax_upper)
+
+r0_lower = r0.lo
+
+The implementation asserts exactly:
+
+r0_lower == min(A_lower, B_lower, E_lower)
+
+r0_lower <= A_lower
+r0_lower <= B_lower
+r0_lower <= E_lower
+
+All tuple entries are fractions.Fraction values. The tuple is
+serialized as exact rational strings in the program output.
+
+======================================================================
+4. SOURCE PATCH AND READBACK
+======================================================================
+
+NEW SOURCE:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-C1-RATIONAL-INTERVAL-CORE-v0.2.py
+
+The v0.1 source is preserved unchanged.
+
+The v0.2 source adds:
+- explicit exact-rational proof_tuple;
+- use of C.hi and Lmax.hi in the conservative B lower bound;
+- exact equality check reproducing r0.lo;
+- three explicit lower-bound assertions;
+- proof_tuple serialization in benchmark, stress and ordinary output.
+
+GitHub readback verified:
+- proof_tuple is present;
+- C_upper_r = C.hi is present;
+- the lower-endpoint C_r substitution is absent;
+- the equality and inequality assertions are present.
+
+v0.2 Git blob SHA:
+e8c73324c288adb5261846cec89062fb56c1433f
+
+POST-PATCH EXECUTION:
+NOT YET RUN IN THIS RECORD.
+The v0.2 source has not yet been independently executed after
+readback. Syntax, benchmark, stress and adversarial tests of v0.2
+remain required before implementation acceptance.
+
+======================================================================
+5. CLASSIFICATION
+======================================================================
+
+SUPPLIED v0.1 INDEPENDENT AUDIT:
+ACCEPT WITH CORRECTION REQUIRED.
+
+CORRECTION:
+The B lower-bound proof tuple must use C.hi, not C.lo.
+
+v0.2 SOURCE PATCH:
+WRITTEN TO GITHUB AND READBACK VERIFIED.
+
+v0.2 EXECUTION / REPRODUCIBILITY:
+PENDING.
+
+N2-C.1 ANALYTIC ENDPOINT REDUCTION:
+VERIFIED, unchanged.
+
+N2-C.1 INTERVAL IMPLEMENTATION:
+RESEARCH IMPLEMENTATION CANDIDATE; NOT YET CERTIFIED.
+
+GENERAL-d NUMERICAL CERTIFICATION:
+NOT ESTABLISHED.
+
+epsilon_far NUMERICAL CERTIFICATE:
+NOT PRODUCED.
+
+UNIFORM TERMINATION BOUND NEAR kappa -> 2*ln(d):
+NOT CLAIMED.
+
+======================================================================
+6. NEXT CONTROLLED ACTIONS
+======================================================================
+
+1. Execute v0.2 under the pinned Python version.
+2. Run syntax compilation, d=3,kappa=1 benchmark and near-boundary
+   stress test from the exact v0.2 source.
+3. Re-run the reported additional cases, including d=4,kappa=1,
+   d=8, tiny-kappa cases and d=100, while preserving their
+   test-only classification.
+4. Independently verify that C.hi and Lmax.hi are used in B_lower.
+5. Check proof_tuple output and all three assertions on each run.
+6. Obtain an independent post-patch source and mathematical audit.
+
+Only after these steps may the N2-C.1 implementation be considered
+for acceptance and the two-dimensional epsilon_far branch-and-bound
+be started.
+
+No inference of mathematical validity is made from GitHub commit
+success, source identity, compilation alone, numerical agreement,
+or process exit code.
+
+No S8.12 status upgrade.
+No epsilon_far execution.
+No grouping/Mirsky compatibility claim.
+No Frozen Architecture or Frozen Core change.
+No canonical definition, axiom, registry or dependency change.
+No architecture integration.
+
+END OF N2-C.1 INDEPENDENT SOURCE AUDIT AND PROOF-TUPLE CORRECTION
