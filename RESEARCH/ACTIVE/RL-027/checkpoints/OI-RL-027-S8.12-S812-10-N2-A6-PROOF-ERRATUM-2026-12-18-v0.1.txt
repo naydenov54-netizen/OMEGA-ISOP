@@ -1,0 +1,101 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10
+
+N2-A.6 PROOF ERRATUM — d=3 MEAN-VALUE LOGIT STEP
+
+DOCUMENT_ID: OI-RL-027-S8.12-S812-10-N2-A6-PROOF-ERRATUM
+DATE: 2026-12-18
+VERSION: 0.1
+STATUS: RESEARCH CORRECTION
+RELATED AUDIT:
+OI-RL-027-S8.12-S812-10-N2-A6-AND-N2-B2-INDEPENDENT-AUDIT-GPT6-2026-12-18-v0.1
+ARCHITECTURE INTEGRATION: NONE
+
+======================================================================
+1. LOCATION OF THE ERROR
+======================================================================
+
+In the d=3 branch of N2-A.6, the source defines:
+L=ln(2*x/(1-x)).
+
+It then writes:
+ln(x/(1-x))=L.
+
+This identity is false. The exact identity is:
+ln(x/(1-x))=L-ln(2).
+
+No definitions of L, M, rho0, C_rad or r0 are changed.
+
+======================================================================
+2. CORRECTED MEAN-VALUE ARGUMENT
+======================================================================
+
+The established inequalities are:
+1/2<beta<x<6/7,
+h(beta)=s1,
+h(x)=s1-(1-x)*ln(2).
+
+By the mean value theorem, for some xi in (beta,x):
+h(beta)-h(x)=h'(xi)*(beta-x).
+
+Since:
+h'(u)=-ln(u/(1-u)),
+we obtain:
+D=x-beta=(1-x)*ln(2)/ln(xi/(1-xi)).
+
+Because:
+1/2<beta<xi<x,
+the logit is positive and strictly increasing. Hence:
+0<ln(xi/(1-xi))
+ <ln(x/(1-x))
+ =L-ln(2)
+ <L.
+
+Therefore:
+D>(1-x)*ln(2)/L.
+
+The preceding estimates in N2-A.6 establish:
+C_rad<(1-x)*ln(2)/L.
+
+Consequently:
+C_rad<D.
+
+Since:
+r0<=C_rad,
+we conclude:
+r0<D=x-beta,
+and therefore:
+x-r0>beta.
+
+As h is strictly decreasing on (1/2,1):
+h(x-r0)<h(beta)=s1.
+
+This violates the second condition required for K_far to be empty.
+Thus K_far(s1) is nonempty in the remaining d=3 case.
+
+======================================================================
+3. RESULT
+======================================================================
+
+The false identity is replaced by the strict inequality chain above.
+The desired lower bound for D is preserved, in fact strengthened.
+
+No new assumption is introduced.
+No parameter definition is changed.
+No other branch of the N2-A.6 proof is modified.
+
+Combined with the d>=4 branch and the immediate d=3 branch
+h(1/3)<=s1, this establishes:
+K_far is nonempty for every d>=3 and
+0<kappa<2*ln(d).
+
+Therefore:
+0<epsilon_far=min_(s,t in K_far) G(s,t)<+infinity,
+using the continuity and strict positivity already established
+in the S812-10 audit.
+
+This erratum is to be read together with, not in place of,
+the original N2-A.6 checkpoint. The original file remains
+unchanged as a historical record.
+
+END OF ERRATUM
