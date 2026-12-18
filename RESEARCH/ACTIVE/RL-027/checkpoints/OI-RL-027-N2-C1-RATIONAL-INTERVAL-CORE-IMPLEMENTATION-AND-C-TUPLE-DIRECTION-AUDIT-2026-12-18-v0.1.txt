@@ -1,0 +1,465 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10 / N2-C.1
+
+N2-C.2 — RATIONAL INTERVAL CORE IMPLEMENTATION
+AND JOINT CONSERVATIVE C-TUPLE DIRECTION AUDIT
+
+DOCUMENT_ID:
+OI-RL-027-N2-C1-RATIONAL-INTERVAL-CORE-IMPLEMENTATION-AND-C-TUPLE-DIRECTION-AUDIT
+
+DATE: 2026-12-18
+VERSION: 0.1
+
+STATUS:
+AUTHOR-SIDE IMPLEMENTATION AND TESTS COMPLETED
+INDEPENDENT CODE / MATHEMATICAL AUDIT PENDING
+
+MATHEMATICAL STATUS UPGRADE: NONE
+ARCHITECTURE INTEGRATION: NONE
+FROZEN ARCHITECTURE / FROZEN CORE: UNCHANGED
+
+======================================================================
+1. AUTHORITY AND VERIFIED REPOSITORY SNAPSHOT
+======================================================================
+
+REPOSITORY:
+naydenov54-netizen/OMEGA-ISOP
+
+BRANCH:
+main
+
+HEAD AT SESSION START:
+31b4e9a255a5f2fccdce4c8ceb703c42dccc2844
+
+SESSION HANDOFF:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-C1-SESSION-HANDOFF-AND-CONSERVATIVE-C-TUPLE-AUDIT-2026-12-18-v0.1.txt
+
+SESSION HANDOFF BLOB:
+ab2d2838cdf222ccba225a64a5784ba1ec68abba
+
+READBACK SOURCES:
+MASTER HANDOFF v5.11
+BLOB: 43267614810f253508d61e3353ba6a6a4bd5194d
+
+POST-AUDIT WORKLIST v0.23
+BLOB: 3abdd1ade3b1d791606353a3bd564fe2053d5ca3
+
+N2-C.1 ENDPOINT REDUCTION
+BLOB: a80e1d2ace08eba5dad2535cff3534ce240f0eda
+
+N2-B.3 ARCHIVED INDEPENDENT AUDIT
+BLOB: 8cfc72a7f21e4670b69186b4e8148d63a735177a
+
+N2-B.2 CERTIFIED ENVELOPE SPECIFICATION
+BLOB: 08dd636399b014815a175c9f330e0f01c8f28ab1
+
+N2-A.6 / N2-B.2 INDEPENDENT MATHEMATICAL AUDIT
+BLOB: 4d9a1597809e66096c2615bc0b86a1404826a806
+
+The session handoff's recorded HEAD 37f11f0... is the parent
+of the verified session-start HEAD 31b4e9a.... The handoff
+commit itself is therefore consistent with the live history.
+
+======================================================================
+2. CORRECTION TO THE CONSERVATIVE DIRECTION FOR C
+======================================================================
+
+N2-C.1 gives:
+
+C=2*(1+n*rho0)/n.
+
+Its derivative is:
+
+dC/drho0=2.
+
+Therefore C is strictly increasing in rho0.
+
+The one-sided assignment in the N2-C.1 tuple:
+
+rho0_r<=rho0
+C_r=2*(1+n*rho0_r)/n
+
+produces C_r<=C. It does NOT produce an upper bound for C.
+
+Consequently, using C_r in the denominator of:
+
+B=c0/[2*(2*d/n+C*Lmax)]
+
+does not establish a lower bound for B.
+
+The corrected joint enclosure is:
+
+rho0_lo<=rho0<=rho0_hi
+
+C_lo=2*(1+n*rho0_lo)/n
+C_hi=2*(1+n*rho0_hi)/n
+
+and:
+
+B_lo=c0_lo/[2*(2*d/n+C_hi*Lmax_hi)].
+
+The historical N2-C.1 file is not modified. This document
+records the direction correction as a separate checkpoint.
+
+======================================================================
+3. FULL MONOTONICITY AUDIT OF THE JOINT TUPLE
+======================================================================
+
+For x>1/d:
+
+R(x)=n*x/(1-x)
+L(x)=ln(R(x))
+M(x)=R(x)-1-L(x)
+
+R and L are strictly increasing in x.
+M is strictly increasing in R>1.
+
+The endpoint identities from N2-C.1 remain:
+
+Lmax=L(x0)
+
+rho0=M(xmin)/(2*n*L(xmin))
+
+c0=g(xmin)
+g(x)=(1-x)*M(x)/n
+
+The function q(R)=M(R)/ln(R) is strictly increasing for R>1.
+The function g is strictly increasing for x>1/d.
+
+Thus rho0 is increasing in xmin, c0 is increasing in xmin,
+and Lmax is increasing in x0.
+
+The three terms of r0 are:
+
+A=(xmin-1/d)/2
+
+B=c0/[2*(2*d/n+C*Lmax)]
+
+E=rho0^2*(1-x0)/(2*Lmax).
+
+Their required conservative directions are:
+
+A_lo=(xmin_lo-1/d)/2
+
+B_lo=c0_lo/[2*(2*d/n+C_hi*Lmax_hi)]
+
+E_lo=rho0_lo^2*(1-x0_hi)/(2*Lmax_hi)
+
+r0_lo=min(A_lo,B_lo,E_lo).
+
+For complete displayed enclosures, the implementation also
+forms upper bounds:
+
+A_hi=(xmin_hi-1/d)/2
+
+B_hi=c0_hi/[2*(2*d/n+C_lo*Lmax_lo)]
+
+E_hi=rho0_hi^2*(1-x0_lo)/(2*Lmax_lo)
+
+r0_hi=min(A_hi,B_hi,E_hi).
+
+All factors used in denominator comparisons are strictly
+positive. The implementation refuses to form the quotient
+bounds until positivity of the relevant logarithmic and
+M-enclosures has been certified.
+
+The monotonicity audit finds no additional direction reversal
+in A, B or E after correcting C.
+
+======================================================================
+4. ROOT ISOLATION AND TERMINATION SPECIFICATION
+======================================================================
+
+Input domain:
+
+d is an integer, d>=3.
+kappa is an exact rational.
+0<kappa<2*ln(d).
+
+n=d-1
+s0=kappa/2
+s1=(s0+ln(d))/2
+
+f_d(x)=h(x)+(1-x)*ln(n)
+
+f_d(x0)=s0
+f_d(xmin)=s1
+
+The implementation isolates x0 and xmin using f_d directly.
+It does not rely on the candidate D_d reparameterization.
+
+For x in (1/d,1):
+
+f_d'(x)=-ln(n*x/(1-x))<0.
+
+Therefore f_d is strictly decreasing and:
+
+f_d([a,b])=[f_d(b),f_d(a)].
+
+The root isolator retains every rational subinterval whose
+outward-enclosed monotone image may contain the rational target.
+It discards an interval only after a certified strict separation.
+Every retained interval is bisected. If the root is exactly at
+a rational subdivision point, both adjacent intervals may be
+retained; their hull still contracts to the root.
+
+The x_min target depends on ln(d). The implementation first
+constructs:
+
+ln(d) in [ld_lo,ld_hi]
+
+s1_lo=(s0+ld_lo)/2
+s1_hi=(s0+ld_hi)/2.
+
+It proves s1_hi<ld_lo before isolating the two rational endpoint
+targets. Since f_d decreases, the root for s1_hi is the lower
+root and the root for s1_lo is the upper root. Their combined
+hull encloses the exact x_min.
+
+The logarithm implementation uses:
+
+q=2^k*m
+1<=m<2
+z=(m-1)/(m+1)
+
+ln(m)=2*SUM[j=0..N-1] z^(2*j+1)/(2*j+1)+R_N
+
+0<=R_N<=2*z^(2*N+1)/((2*N+1)*(1-z^2)).
+
+All series sums, remainders and interval endpoints are exact
+rational numbers. The ln(2) enclosure is computed directly
+with z=1/3. Negative powers of two and negative scaling
+coefficients are handled by exact rational interval arithmetic.
+
+For each fixed valid input and positive requested root width:
+- f_d is continuous and strictly monotone;
+- the root is unique and interior;
+- endpoint logarithm enclosures converge as the term count grows;
+- every closed interval separated from the unique root has
+  a strictly separated exact functional range;
+- increasing precision and repeated bisection eventually
+  discard all such separated intervals;
+- retained intervals around the root eventually have hull
+  width below the requested tolerance.
+
+The implementation has no fixed mathematical precision cap
+or fixed iteration cap. An external resource interruption is
+not a certificate and must be treated as incomplete execution.
+
+Near kappa=2*ln(d), the inverse is poorly conditioned because
+f_d'(x) tends to zero as x approaches 1/d. This affects the
+number of required subdivisions and logarithm terms, not the
+validity of the monotone enclosure method.
+
+======================================================================
+5. IMPLEMENTATION ARTIFACT
+======================================================================
+
+NEW SOURCE:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-C1-RATIONAL-INTERVAL-CORE-v0.1.py
+
+GIT BLOB SHA:
+a8498457e3bb6018b222e843abf941c3c059c8d5
+
+SHA-256 OF READBACK-MATCHING SOURCE:
+5de17b1595febf93430030e53e4947eb9a76426060c8a369ed2768876189672e
+
+IMPLEMENTATION PROPERTIES:
+- exact Fraction endpoints;
+- float and bool inputs rejected;
+- rational +, -, *, / with zero-domain checks;
+- rational outward logarithm enclosures;
+- binary entropy point and interval enclosures;
+- monotone f_d interval evaluation;
+- retained-interval root isolation;
+- explicit ln(d) target uncertainty for xmin;
+- joint rho0, C, Lmax, c0, A, B, E and r0 enclosures;
+- finite-decimal output is rounded outward using integer
+  floor/ceiling; the displayed decimal bounds are exact rationals.
+
+The output tuple is built from one d,kappa input. Root brackets
+are individually certified using the same base precision schedule;
+the final endpoint expressions use one common evaluation precision.
+The source exports the precision metadata.
+
+The source is a research implementation candidate. Its successful
+execution is not an independent code audit or a proof of its own
+correctness.
+
+======================================================================
+6. AUTHOR-SIDE EXECUTION RESULTS
+======================================================================
+
+A. N2-B.3 BENCHMARK
+
+Command:
+--benchmark-d3-kappa1
+
+Result:
+PASS
+
+Scope:
+d=3, kappa=1 only.
+
+Requested root width:
+1e-15.
+
+The following 24-decimal outward intervals were produced:
+
+x0:
+[0.860797884196514040411329,
+ 0.860797884196514188441067]
+
+xmin:
+[0.712419831318569822068790,
+ 0.712419831318569970098528]
+
+rho0:
+[0.367782695912023582381143,
+ 0.367782695912023862695184]
+
+C:
+[1.735565391824047164762286,
+ 1.735565391824047725390367]
+
+Lmax:
+[2.515079964491807264589054,
+ 2.515079964491808499972961]
+
+c0:
+[0.338520620119585041589861,
+ 0.338520620119585278189209]
+
+A:
+[0.189543248992618244367728,
+ 0.189543248992618318382597]
+
+B:
+[0.022981444607989133364859,
+ 0.022981444607989160517069]
+
+E and r0:
+[0.003743230984044949842727,
+ 0.003743230984044961367958]
+
+The code's exact rational interval comparison confirms that
+each new interval is contained in the corresponding archived
+N2-B.3 interval.
+
+This comparison is restricted to d=3,kappa=1. It is not a
+general-d benchmark and does not establish universal code
+correctness.
+
+B. NEAR-BOUNDARY STRESS TEST
+
+Command:
+--near-boundary-stress-test
+
+Exact rational input:
+
+d=3
+
+kappa=1098612288668109691/500000000000000000
+
+Result:
+PASS
+
+xmin:
+[0.333333333629677023661012,
+ 0.333333333629828606111308]
+
+r0:
+[0.000000000000000000049398,
+ 0.000000000000000000049450]
+
+This is a stress test for one rational input close to the
+upper kappa boundary. It is not a general benchmark or a
+uniform complexity bound.
+
+C. INPUT / EXECUTION GUARDS
+
+Author-side checks passed:
+- float rejection;
+- bool rejection;
+- out-of-domain kappa rejection;
+- Python compilation;
+- benchmark command;
+- near-boundary stress command.
+
+No floating-point values enter the interval arithmetic.
+
+======================================================================
+7. IMPORTANT SOURCE AVAILABILITY LIMITATION
+======================================================================
+
+The live repository tree does not contain the original source:
+
+omega_isop_n2b3_rational_interval_core.py
+
+The archived N2-B.3 audit is present, but the original executable
+file and a v2 executable were not found in the current repository
+tree. Therefore this session did not rerun or hash-compare the
+original N2-B.3 program.
+
+The benchmark in Section 6 compares the new implementation's
+exact rational output intervals against the archived N2-B.3
+intervals. It does not claim source-level reproduction of the
+archived program.
+
+If the original file is supplied later, it can be inspected
+without overwriting this new implementation or any historical file.
+
+======================================================================
+8. CLASSIFICATION AND NEXT CONTROLLED ACTION
+======================================================================
+
+CONSERVATIVE MONOTONICITY DIRECTION AUDIT:
+COMPLETED.
+
+C DIRECTION:
+CORRECTED. C_hi IS REQUIRED IN B_lo.
+
+RATIONAL INTERVAL CORE:
+IMPLEMENTED AS RESEARCH CANDIDATE.
+
+AUTHOR-SIDE N2-B.3 BENCHMARK:
+PASS, d=3,kappa=1 ONLY.
+
+NEAR-BOUNDARY STRESS TEST:
+PASS FOR THE SINGLE RATIONAL INPUT RECORDED ABOVE.
+
+INDEPENDENT CODE AUDIT:
+PENDING.
+
+INDEPENDENT ROOT-ISOLATION / TERMINATION AUDIT:
+PENDING.
+
+GENERAL-d NUMERICAL CERTIFICATION:
+NOT ESTABLISHED.
+
+epsilon_far:
+NOT STARTED.
+
+Before epsilon_far:
+1. Independently inspect the complete source and interval operations.
+2. Independently verify the logarithm remainder and scaling.
+3. Independently verify the retained-interval root isolator,
+   including target interval uncertainty and near-boundary termination.
+4. Independently verify every direction in the exported tuple.
+5. Reproduce the d=3,kappa=1 benchmark from the exact source.
+6. Test additional dimensions and valid rational inputs without
+   treating them as extensions of the N2-B.3 benchmark.
+7. Only after independent acceptance may the two-dimensional
+   global branch-and-bound be considered.
+
+No change to MASTER HANDOFF v5.11.
+No change to POST-AUDIT WORKLIST v0.23.
+No change to historical N2-C.1 or N2-B.3 files.
+No Frozen Architecture / Frozen Core modification.
+No new axiom.
+No grouping/Mirsky compatibility claim.
+No delta_spec / delta_spec^(pad) identification.
+No mathematical status upgrade.
+No architecture integration.
+
+END OF N2-C.2 CHECKPOINT
