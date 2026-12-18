@@ -1,0 +1,527 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10
+
+N2-A.6 — UNIVERSAL NONEMPTINESS OF K_far
+N2-B.1 — CERTIFIED INTERVAL BRANCH-AND-BOUND PROPOSAL
+
+DOCUMENT_ID: OI-RL-027-S8.12-S812-10-N2-A6-N2-B1
+DATE: 2026-12-18
+VERSION: 0.1
+STATUS: RESEARCH RESULT — N2-A.6 ANALYTIC PROOF; N2-B.1 ALGORITHMIC PROPOSAL
+INDEPENDENT AUDIT: PENDING FOR N2-A.6 AND N2-B.1
+ARCHITECTURE INTEGRATION: NONE
+
+======================================================================
+0. SCOPE AND SOURCE RECONCILIATION
+======================================================================
+
+Този документ допълва S812-10 effective-localization кандидата.
+Той не използва grouping map и не използва simultaneous
+grouping/Mirsky compatibility.
+
+Задължително разграничение:
+
+A. S812-10 finite-epsilon variational modulus:
+Независимият пълен одит от 2026-12-18 го класифицира
+VERIFIED WITH CONDITIONS, при приемане на epsilon_far като
+точна компактна двумерна вариационна константа и при изрично
+общо нулево допълване в Mirsky сравнението.
+
+B. S812-12 grouping-dependent compression:
+Универсалната post-grouping оценка и кандидатният
+delta_spec <= Omega(epsilon)+4*sqrt(eta(epsilon))
+са REFUTED IN GENERAL. Този резултат не се използва тук.
+
+C. Настоящият документ:
+N2-A.6 доказва непразнота на K_far за целия домейн d>=3.
+N2-B.1 описва предложен сертификационен алгоритъм, но не
+представлява изпълнен алгоритъм или числен сертификат.
+
+Основни източници:
+- EFFECTIVE-LOCALIZATION-CANDIDATE, blob:
+  39ec1fe6383765f1db824f9b6a417c094cbe9fd7
+- S812-10 INDEPENDENT AUDIT, blob:
+  b2851efbfca8967cd4ab69af6a2b857b7d072c63
+- S812-10 U2 DEFINITIONS/CONSTANTS AUDIT, blob:
+  5d7eb5856f1e313be1a34f59e343adf8c364a355
+- MASTER HANDOFF v5.8, blob:
+  ef7c22d351de2fac3a7247a5727c871ad0a87d3c
+- POST-AUDIT WORKLIST v0.19, blob:
+  860d3dbbd6dbb1afff7ca0c1144bc91e52327c6a
+
+======================================================================
+1. CANONICAL DEFINITIONS
+======================================================================
+
+n=d-1
+s0=kappa/2
+s1=(s0+ln(d))/2
+I=[s0,s1]
+
+f(x)=h(x)+(1-x)*ln(n)
+f(x_s)=s
+x_min=x_(s1)
+x0=x_(s0)
+
+L_s=ln(n*x_s/(1-x_s))
+M_s=n*x_s/(1-x_s)-1-L_s
+
+rho0=min_(s in I) M_s/(2*n*L_s)
+
+C_chi=2*(1+n*rho0)/n
+Lmax=max_(s in I) L_s
+c0=min_(s in I) ((1-x_s)/n)*M_s
+
+r0=min{
+ (x_min-1/d)/2,
+ c0/[2*(2*d/n+C_chi*Lmax)],
+ rho0^2*(1-x0)/(2*Lmax)
+}
+
+K_far={(s,t):
+ s in I,
+ 1/d<=t<=x_s-r0,
+ h(t)<=s}
+
+G(s,t)=F_d(s)-t^2-(1-t)^2*F_n((s-h(t))/(1-t))
+
+The endpoint criterion established in the preceding analysis is:
+
+K_far(s) is nonempty
+iff
+min{h(1/d),h(x_s-r0)}<=s.
+
+Since h is concave, its minimum on [1/d,x_s-r0]
+is attained at an endpoint.
+
+The global emptiness criterion is:
+
+K_far is empty
+iff
+h(1/d)>s1
+and
+h(x_s-r0)>s for every s in I.
+
+Define:
+g(s)=h(x_s-r0)-s.
+
+Since x_s'=-1/L_s:
+g'(s)=-h'(x_s-r0)/L_s-1.
+
+The earlier monotonicity argument gives g'(s)<0.
+Thus the global criterion reduces to:
+
+K_far is empty
+iff
+h(1/d)>s1
+and
+h(x_min-r0)>s1.
+
+======================================================================
+2. N2-A.6 — PROOF OF UNIVERSAL NONEMPTINESS
+======================================================================
+
+CLAIM:
+
+For every integer d>=3 and every 0<kappa<2*ln(d),
+K_far is nonempty.
+
+PART I — d>=4
+
+For d>=4:
+1/d<=1/4<1/2.
+
+Binary entropy is strictly increasing on (0,1/2), so:
+h(1/d)<h(1/2)=ln(2).
+
+Also:
+ln(2)<=ln(d)/2<s1.
+
+Therefore:
+h(1/d)<s1.
+
+At s=s1 the endpoint criterion gives:
+K_far(s1) is nonempty.
+
+Hence K_far is nonempty.
+
+PART II — d=3
+
+If:
+h(1/3)<=s1,
+
+then the endpoint criterion at s=s1 immediately gives
+K_far(s1) nonempty.
+
+It remains to consider:
+s1<h(1/3).
+
+Set:
+x=x_(s1)=x_min
+L=ln(2*x/(1-x))
+M=2*x/(1-x)-1-L
+L0=L_(s0).
+
+The function:
+f(u)=h(u)+(1-u)*ln(2)
+has derivative:
+f'(u)=ln((1-u)/(2*u))<0 for u>1/3.
+
+We have:
+s1>=ln(3)/2
+and:
+f(6/7)<ln(3)/2.
+
+The latter inequality is equivalent to:
+7^14<2^10*3^19,
+which is true.
+
+Since f is strictly decreasing:
+x<6/7.
+
+Also x>1/2. Indeed:
+f(1/2)=3*ln(2)/2>s1,
+and f is decreasing on (1/3,1).
+
+Define beta as the unique number in (1/2,1) satisfying:
+h(beta)=s1.
+
+Because:
+h(x)=s1-(1-x)*ln(2)<s1=h(beta),
+and h is strictly decreasing on (1/2,1), we obtain:
+1/2<beta<x<6/7.
+
+Consequently:
+2*x/(1-x)<12,
+and:
+0<L<ln(12).
+
+Define:
+q(L)=(exp(L)-1-L)/L.
+
+For L>0:
+q'(L)=((L-1)*exp(L)+1)/L^2>0.
+
+Therefore:
+M/L=q(L)<q(ln(12))
+=(11-ln(12))/ln(12).
+
+Since ln(12)>2:
+M/L<9/2.
+
+Also:
+ln(2)>2/3,
+so:
+sqrt(32*ln(2))>sqrt(64/3)>9/2.
+
+Thus:
+M^2<32*L^2*ln(2).
+
+Since s0<s1 and L_s decreases with s:
+L0>=L.
+
+Therefore:
+M^2<32*L*L0*ln(2),
+
+equivalently:
+[M/(4*L)]^2*L<2*L0*ln(2).
+
+For d=3, n=2 and the definition of rho0 gives:
+rho0<=M/(4*L).
+
+Also x0>x, because x_s strictly decreases with s.
+Hence 1-x0<1-x.
+
+Using:
+C_rad=rho0^2*(1-x0)/(2*L0),
+
+we obtain:
+C_rad
+<=[M/(4*L)]^2*(1-x)/(2*L0)
+<(1-x)*ln(2)/L.
+
+Now apply the mean value theorem to h on [beta,x].
+There exists xi in (beta,x) such that:
+h(beta)-h(x)=h'(xi)*(beta-x).
+
+Since:
+h'(u)=-ln(u/(1-u)),
+we have:
+D=x-beta=(1-x)*ln(2)/ln(xi/(1-xi)).
+
+The logit u -> ln(u/(1-u)) is strictly increasing on (0,1).
+Since xi<x:
+ln(xi/(1-xi))<ln(x/(1-x))=L.
+
+Therefore:
+D>(1-x)*ln(2)/L.
+
+Combining:
+C_rad<D.
+
+Since:
+r0<=C_rad,
+we conclude:
+r0<D=x-beta.
+
+Thus:
+x-r0>beta>1/2.
+
+Since h is strictly decreasing on (1/2,1):
+h(x-r0)<h(beta)=s1.
+
+The second endpoint condition for emptiness therefore fails.
+Hence K_far is nonempty.
+
+FINAL CONCLUSION:
+
+For every d>=3 and 0<kappa<2*ln(d):
+K_far is nonempty.
+
+The independent localization audit establishes that G is continuous
+and strictly positive on K_far. Compactness therefore gives:
+
+0<epsilon_far=min_(s,t in K_far) G(s,t)<+infinity.
+
+The empty-set convention epsilon_far=+infinity is never activated
+in this parameter domain.
+
+======================================================================
+3. AUDIT NOTES AND EXACT LIMITS OF N2-A.6
+======================================================================
+
+The proof above strengthens the earlier U2 statement by eliminating
+the empty-K_far branch for the full parameter domain.
+
+The proof does NOT:
+- provide a numerical lower bound for epsilon_far;
+- provide an elementary closed form for epsilon_far;
+- execute a certified interval algorithm;
+- alter the independent S812-10 audit's conditions;
+- use or repair the refuted S812-12 grouping route.
+
+A minor presentation correction is mandatory in all archival copies:
+the mean-value step must explicitly state:
+1/2<beta<x<6/7.
+This makes the monotonicity of h and of the logit explicit.
+
+The strict inequality is:
+D>(1-x)*ln(2)/L,
+not merely a weak inequality.
+
+======================================================================
+4. N2-B.1 — INTERVAL BRANCH-AND-BOUND PROPOSAL
+======================================================================
+
+STATUS:
+PROPOSED ALGORITHMIC CONSTRUCTION.
+NOT EXECUTED.
+NO CERTIFIED NUMERICAL OUTPUT.
+NO CLAIM OF COMPLETED IMPLEMENTATION.
+
+A better parameterization uses x instead of s.
+
+Since:
+s=f(x),
+v(x,t)=[f(x)-h(t)]/(1-t),
+
+define:
+G_tilde(x,t)
+= x^2+(1-x)^2/n
+  -t^2
+  -(1-t)^2*F_n(v(x,t)).
+
+This uses:
+F_d(f(x))=x^2+(1-x)^2/n,
+
+so no numerical inversion of F_d is needed in the objective.
+
+The compact feasible domain is:
+D={(x,t):
+ x_min<=x<=x0,
+ 1/d<=t<=x-r0,
+ h(t)<=f(x)}.
+
+Then:
+epsilon_far=min_D G_tilde(x,t).
+
+4.1. INITIAL OUTER RECTANGLE
+
+Use:
+R0=[x_min,x0] x [1/d,x0-r0].
+
+All irrational endpoints and constants must be represented by
+certified outward-rounded rational intervals. The rectangle and
+constraint tests must be constructed so that every point of D
+remains covered.
+
+4.2. FEASIBILITY CONSTRAINTS
+
+Define:
+C1(x,t)=t-x+r0
+C2(x,t)=h(t)-f(x).
+
+For each interval box B=I_x x I_t:
+- compute outward-rounded enclosures C1(B), C2(B);
+- discard B if inf(C1(B))>0;
+- discard B if inf(C2(B))>0;
+- otherwise retain B as potentially feasible.
+
+4.3. DOMAIN CONTROL FOR F_n
+
+For feasible points:
+0<=v(x,t)<=ln(n).
+
+Compute an interval enclosure V(B) for v over each retained box.
+Intersect it with [0,ln(n)].
+If the intersection is empty, the box contains no feasible point
+and can be discarded.
+
+The envelope F_n is continuous on [0,ln(n)] and decreasing.
+Its interval enclosure can be obtained from certified enclosures
+of its endpoint values.
+
+For each endpoint v*, isolate the unique solution u in [1/n,1]
+of:
+h(u)+(1-u)*ln(n)=v*,
+using monotone certified bisection, including the endpoints
+v*=0 and v*=ln(n).
+
+No derivative-based inverse estimate is required at the endpoints.
+
+4.4. OBJECTIVE ENCLOSURE
+
+Compute an outward-rounded interval enclosure:
+G_tilde(B)=[G_lower(B),G_upper(B)].
+
+All evaluations of h, ln, exp and F_n must be outward-rounded.
+The interval extension must converge as the box diameter tends
+to zero.
+
+4.5. SUBDIVISION AND LOWER BOUND
+
+Bisect the longest normalized side of each unresolved box.
+
+At each stage define:
+L_cert=min G_lower(B)
+over all retained boxes.
+
+Every feasible point is covered by a retained box.
+Therefore:
+L_cert<=epsilon_far.
+
+4.6. FEASIBLE UPPER BOUND
+
+N2-A.6 gives strict endpoint margins from which a strictly
+feasible point exists:
+x_min<x<x0,
+1/d<t<x-r0,
+h(t)<f(x).
+
+By density of rational pairs, a rational pair (x_q,t_q)
+can be selected in this strict feasible region.
+
+All strict inequalities must be certified by interval arithmetic.
+
+Evaluate G_tilde(x_q,t_q) with outward rounding and obtain:
+epsilon_far<=U_cert.
+
+4.7. STOPPING CONDITION
+
+For requested tolerance eta>0, stop when:
+0<L_cert
+and:
+U_cert-L_cert<=eta.
+
+Return:
+L_cert<=epsilon_far<=U_cert.
+
+This gives a certified absolute error at most eta.
+
+4.8. TERMINATION ARGUMENT — CONDITIONAL ON IMPLEMENTATION
+
+The feasible set D is compact and nonempty.
+The objective G_tilde is continuous on D.
+
+If:
+- all constants defining D are enclosed rigorously;
+- every interval operation is outward-rounded;
+- the interval extensions converge with box diameter;
+- all potentially feasible boxes are retained;
+- the feasible rational upper-bound point is certified;
+
+then uniform continuity on a compact neighborhood of D implies
+that sufficiently fine subdivision makes the global lower
+enclosure converge to the true minimum. Since N2-A.6 and the
+strict positivity audit give epsilon_far>0, a positive certified
+lower bound is eventually obtained.
+
+This is a mathematical termination rationale for the specified
+ideal interval procedure. It is NOT evidence that a concrete
+implementation has been written, run, or independently checked.
+
+======================================================================
+5. REQUIRED PREPROCESSING FOR ANY IMPLEMENTATION
+======================================================================
+
+The following constants require certified enclosures:
+x_min, x0, rho0, C_chi, Lmax, c0, r0.
+
+One-dimensional extrema defining rho0, Lmax and c0 must be
+enclosed by certified interval methods.
+
+All root isolation must use monotonicity and outward-rounded
+intervals. Floating-point approximations alone are not proof.
+
+A complete implementation must publish:
+- source code and exact version;
+- arithmetic backend and rounding guarantees;
+- root-isolation certificates;
+- interval boxes processed;
+- final L_cert and U_cert;
+- reproducible input parameters d,kappa;
+- independent rerun or certificate verification.
+
+======================================================================
+6. PROJECT STATUS AND GOVERNANCE
+======================================================================
+
+S812-10:
+The independent full audit classifies the finite-epsilon
+variational modulus VERIFIED WITH CONDITIONS.
+
+N2-A.6:
+ANALYTIC RESULT — PROOF PRESENTED; INDEPENDENT AUDIT PENDING.
+
+N2-B.1:
+ALGORITHMIC PROPOSAL — NOT EXECUTED; NOT A CERTIFICATE.
+
+Remaining limitation:
+No certified numerical evaluation of epsilon_far has yet been
+produced. No elementary closed form is claimed.
+
+The variational modulus remains valid under the conditions recorded
+in the S812-10 independent audit. This document does not upgrade
+that audit classification.
+
+S812-12:
+The refuted universal post-grouping estimate remains REFUTED.
+No part of this document relies on it.
+
+No change to:
+Frozen Core,
+Frozen Architecture,
+canonical definitions,
+RL Registry,
+CE / CE-V,
+OMEGA Realization Bridge.
+
+No identification of:
+delta_spec,
+delta_spec^(pad),
+delta_bar,
+delta_full.
+
+No architecture integration is authorized.
+
+END OF CHECKPOINT
