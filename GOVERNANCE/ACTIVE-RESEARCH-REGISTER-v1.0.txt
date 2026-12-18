@@ -510,3 +510,59 @@ the general d>=3 explicit modulus remains open, but only under
 the variational explicitness convention stated above. The
 numerical N2 subtask remains open.
 
+
+
+==================================================
+15. S812-10 N2-A.6 / N2-B.2 AUDIT — 2026-12-18
+==================================================
+
+CURRENT CLAIM-LEVEL WORKLIST:
+RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-18-v0.22.txt
+
+INDEPENDENT MATHEMATICAL AUDIT:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-S812-10-N2-A6-AND-N2-B2-INDEPENDENT-MATHEMATICAL-AUDIT-GPT6-2026-12-18-v0.1.txt
+BLOB SHA: 4d9a1597809e66096c2615bc0b86a1404826a806
+
+N2-A.6 PROOF ERRATUM:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-S812-10-N2-A6-PROOF-ERRATUM-2026-12-18-v0.1.txt
+BLOB SHA: 40d219f4a7c6174b91c15d035e3488e773f526aa
+
+CLASSIFICATION:
+- N2-A.6 universal nonemptiness of K_far:
+  VERIFIED AFTER LOCAL PROOF CORRECTION.
+- N2-B.2 envelope enclosure:
+  VERIFIED AS A MATHEMATICALLY SOUND ALGORITHMIC SPECIFICATION
+  WITH CONDITIONS.
+- N2-B.1 residual inverse equation using ln(n):
+  SUPERSEDED; correct residual map uses ln(n-1).
+- Executable interval implementation:
+  OPEN.
+- Numerical epsilon_far certificate:
+  OPEN.
+- Elementary closed form for epsilon_far:
+  NOT ESTABLISHED.
+
+The N2-A.6 correction is:
+L=ln(2*x/(1-x)) implies
+ln(x/(1-x))=L-ln(2), not L.
+For beta<xi<x, monotonicity of the logit gives:
+0<ln(xi/(1-xi))<L-ln(2)<L,
+which preserves and strengthens the required mean-value bound.
+
+The N2-B.2 audit supports the interval specification only under
+sound arbitrary-precision outward rounding, certified constants,
+complete box coverage and a certified strictly feasible rational
+upper-bound point. No implementation or numerical result is claimed.
+
+NEXT TASK:
+Audit certified enclosures of rho0, Lmax, c0 and r0, including
+the one-dimensional extrema and root-isolation dependencies.
+Then implement and independently verify interval branch-and-bound.
+
+S812-10 remains VERIFIED WITH CONDITIONS.
+No change to Frozen Core, Frozen Architecture, canonical definitions,
+CE/CE-V, formal RL Registry, Canonical Volumes or
+OMEGA Realization Bridge. No architecture integration.
+
+This section does not alter any unrelated research line.
+
