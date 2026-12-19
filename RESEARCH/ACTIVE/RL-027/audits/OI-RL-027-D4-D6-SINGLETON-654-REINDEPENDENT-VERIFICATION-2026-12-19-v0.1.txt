@@ -1,0 +1,143 @@
+OMEGA-ISOP / RL-027 / D4-D6
+SINGLETON {654} — ПОВТОРНА НЕЗАВИСИМА ПРОВЕРКА
+DATE: 2026-12-19
+VERSION: 0.1
+STATUS: VERIFIED WITH CONDITIONS
+EVIDENCE CLASS: EXACT RATIONAL CERTIFICATE + EMPTY-PREMISE COUNTEREXAMPLE
+DOMAIN: RECONSTRUCTED RL-027 / S8.12 / d=4 / D6 LP ONLY
+ARCHITECTURE INTEGRATION: NONE
+
+======================================================================
+1. EXACT ARCHIVE AND DEPENDENCIES
+======================================================================
+
+Singleton final certificate archive:
+Library path:
+/OMEGA-ISOP/Research Archive/RL-027-D6/OI-RL-027-D4-D6-GREEDY-REDUCTION-FINAL-CERTIFICATES.json
+
+Size: 2,585,736 bytes
+SHA-256:
+7304251f4b151545ea08d07bb21f250c02ece73171ece11f684e22dfbb08447d
+
+Independent verifier:
+OI-RL-027-D4-D6-GREEDY-REDUCTION-VERIFIER.py
+SHA-256:
+9daedbb8fe36263d3dc254e7b95a71daef3938b35a0574965b6bef4d1296e6ae
+
+Matrix/candidate definitions dependency:
+OI-RL-027-D4-D6-136-ONE-ROW-OMISSION-CHECKER.py
+SHA-256:
+1f0a51cb0a9b613f9bbfa674fe37cf75fcec10ad0384e598be2418d52824440f
+
+Runner source:
+OI-RL-027-D4-D6-GREEDY-REDUCTION-RUNNER.py
+SHA-256:
+272a96df8cd1106e280345d6b90b0bf5c787aff4c8dd5ef0989a91ba1e7e0511
+
+The singleton archive is distinct from:
+- the original D6 8,800-certificate archive, SHA-256
+  eae456b8bfbdb4b6e5e26847dabe0b4bdcd6b3fd57aff880c30fe63192e5ff2d;
+- the 19,192-record one-row-omission replacement archive, SHA-256
+  3aa6d6581d3b64027d90e2bc7925ecf8acc4e6c1c0ce479d1d7b23f9323996ef.
+
+The equal 8,800 record count of the singleton archive and original
+D6 archive does not make the two JSON files interchangeable.
+
+======================================================================
+2. EXACT VERIFIER EXECUTION
+======================================================================
+
+Executed:
+python OI-RL-027-D4-D6-GREEDY-REDUCTION-VERIFIER.py
+
+Execution directory contained the exact singleton JSON, verifier
+source and the pinned base checker source used to reconstruct
+JSETS, candidates and Fourier-Motzkin rows.
+
+Observed output:
+FINAL_PREMISE_SET: {654}
+CERTIFICATE_COVERAGE: 8800 / 8800 PASS
+EXACT_STATIONARITY: PASS
+EXACT_DUAL_OBJECTIVE_ZERO: PASS
+MAX_DENOMINATOR: 4
+MAX_DUAL_SUPPORT: 14
+PER_TARGET_ROW:
+{1:1200, 2:1800, 3:2400, 4:800, 5:800, 8:1200, 10:600}
+ROW_654_COUNTEREXAMPLE_WITH_ZERO_PREMISES: PASS
+COUNTEREXAMPLE_OBJECTIVE: -1/15
+ARCHIVE_SHA256:
+7304251f4b151545ea08d07bb21f250c02ece73171ece11f684e22dfbb08447d
+RESULT: PASS
+EXIT_CODE: 0
+
+The verifier reconstructs 50 support-cell closures and checks all
+8,800 expected target/cell/candidate cases. It checks exact stationarity
+in all 26 primal coordinates, dual signs, exact dual objective zero,
+coverage uniqueness and the exact empty-premise witness.
+
+======================================================================
+3. MATHEMATICAL CONCLUSION
+======================================================================
+
+Within the reconstructed RL-027 d=4 D6 LP domain:
+
+{654} => T
+where T={1,2,3,4,5,8,10}.
+
+The empty premise set is not sufficient: the exact rational witness
+is feasible for the domain/envelope constraints after removal of the
+sole row-654 implication inequality and has objective -1/15.
+
+Therefore:
+- singleton {654} is sufficient;
+- the empty set is insufficient;
+- the minimum cardinality of a sufficient premise subset is exactly 1;
+- uniqueness of the sufficient singleton is NOT established.
+
+This singleton result is the missing dependency needed for the
+monotonicity closure of 135 of the 136 one-row omissions.
+
+For every r in P136 with r != 654:
+{654} subseteq P136\{r},
+so P136\{r} => T.
+
+For r=654, the 19,192-record replacement archive supplies the
+nontrivial replacement certificates; its full exact checker passed
+in the separate 136-omission audit.
+
+Together, the singleton archive and the replacement archive support
+the 136 individual one-row omission result under the reconstructed
+domain assumptions.
+
+======================================================================
+4. LIMITATIONS
+======================================================================
+
+This is not a canonical OMEGA-ISOP domain theorem.
+It does not establish:
+- canonical-domain correspondence;
+- derivation of the external Horn reduction from Frozen Core;
+- historical provenance of the 138-row pool or the exclusion of
+  rows 23 and 658;
+- uniqueness of singleton {654};
+- universal validity outside the reconstructed d=4 D6 LP and
+  the seven target rows.
+
+The verifier imports the candidate/Fourier-Motzkin definitions from
+the pinned base checker source and independently reconstructs and
+checks the certificate LPs and exact witness. This dependency remains
+explicit; no claim of independent historical facet provenance is made.
+
+======================================================================
+5. GOVERNANCE
+======================================================================
+
+D4-D6 remains separate from N2-C1, N2-B.2 and N2-B.3.
+No Frozen Core modification.
+No Frozen Architecture modification.
+No canonical definition or axiom change.
+No architecture integration.
+No CE-V promotion.
+No RL Registry change.
+
+END OF SINGLETON {654} REINDEPENDENT VERIFICATION
