@@ -1,0 +1,172 @@
+OMEGA-ISOP / RL-027 / S8.12 / S812-10 / N2-B.3
+D4,KAPPA=1 — СТРУКТУРНА И АРИТМЕТИЧНА ПОВТОРНА ПРОВЕРКА
+DATE: 2026-12-19
+VERSION: 0.1
+STATUS: INCOMPLETE — PARTIAL INDEPENDENT STRUCTURAL RECHECK
+EVIDENCE CLASS: TREE IDENTITY / PREFIX STRUCTURE / EXACT GAP / GRID DATA
+ARCHITECTURE INTEGRATION: NONE
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+
+======================================================================
+1. ОБХВАТ
+======================================================================
+
+Проверен е съществуващият N2-B.3 checkpoint за d=4,kappa=1.
+Това не е повторно изпълнение на целия двумерен branch-and-bound.
+Не се прави general-d извод и не се смесва с отделната D4-D6 LP
+одитна линия.
+
+Основен checkpoint:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S812-10-N2-B3-EPSILON-FAR-D4-K1-CERTIFICATE-AND-INDEPENDENT-AUDIT-2026-12-19-v0.1.txt
+Git blob SHA: 5be41fcbdb77ff3767ecb3e3e7db8184035a7d11
+
+F3 grid:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B3-D4-K1-F3-RESIDUAL-ENVELOPE-GRID-v0.4.txt
+Git blob SHA: 944cb4c9cd5df713bc11cb730da3e456c9789717
+
+Strict upper-point candidate:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S812-10-N2-B2-EPSILON-FAR-D4-K1-UPPER-BOUND-CANDIDATE-2026-12-19-v0.1.txt
+Git blob SHA: 1d285f8dc633fadcb36bfb9293593bd2101b2f72
+
+Pinned N2-C.1 v0.3 core:
+Git blob SHA: dfe468027100844ce220c2d7ad406fc6b026c3f8
+
+N2-C.1 post-patch independent checkpoint:
+Git blob SHA: 9f738dd82fec3283c54108b20ee854ea7aa9f0b3
+
+======================================================================
+2. EXACT B&B TREE ENCODING
+======================================================================
+
+The checkpoint declares:
+TREE_CODE_LENGTH = 4657
+TREE_CODE_SHA256 =
+1a1db24c6e4fb92c69f87c931b925a5bdd6dbefda563fcdfb26230a743c6c3c4
+
+Independent SHA-256 recomputation of the extracted tree string:
+MATCH.
+
+The prefix encoding was independently decoded from the exact root
+rectangle. All 4657 tokens were consumed with no trailing data.
+Decoded counts:
+- X split tokens: 974
+- T split tokens: 1354
+- total split nodes: 2328
+- terminal token 1 / C1: 794
+- terminal token 2 / C2: 3
+- terminal token U / upper-bound prune: 392
+- terminal token R / retained frontier: 1140
+- total terminal leaves: 2329
+
+All decoded counts match the checkpoint's declared statistics.
+The prefix tree is structurally complete under its declared recursive
+grammar. This check does not by itself validate each interval witness.
+
+======================================================================
+3. EXACT CERTIFICATE INTERVAL
+======================================================================
+
+L_cert =
+193616179537540285803/200000000000000000000000
+= 0.000968080897687701429015
+
+U_cert =
+5575776813529250366465914079/
+2833419889721787128217600000000
+= 0.0019678611114982801428575968113017504570437984...
+
+Exact difference:
+U_cert-L_cert =
+86450108128698568596703159819272566227/
+86469112845513523200000000000000000000000
+
+Exact rational comparison confirms:
+0 < U_cert-L_cert < 1/1000.
+
+This verifies the arithmetic consistency of the two declared endpoints
+and the requested tolerance. It does not independently establish
+that L_cert is a valid global lower bound.
+
+======================================================================
+4. F3 GRID STRUCTURAL CHECK
+======================================================================
+
+The v0.4 grid contains 220 rational nodes j=0,...,219 and the
+separate exact terminal endpoint s=ln(3).
+
+Independent checks on all 220 node records:
+- q_j equals j/200;
+- rational P3(u_lo) equals the recorded lower value;
+- rational P3(u_hi) equals the recorded upper value;
+- each rational root bracket width is at most 1/100000000;
+- maximum observed width is 1/100663296;
+- stored decimal endpoint intervals are correctly ordered;
+- for all 219 interior nodes j=1,...,219:
+  phi3(u_lo).lo > q_j > phi3(u_hi).hi.
+
+The j=0 record is the exact endpoint u3(0)=1 and phi3(1)=0;
+strict interior root-sign inequalities are not applicable there.
+
+The exact terminal record uses u3(ln(3))=1/3 and F3(ln(3))=1/3.
+The checkpoint's independent positive-series logarithm evaluation
+is not re-executed here; this pass checks the exact rational P3
+substitutions, widths, grid indexing and the ordering of the stored
+decimal sign enclosures.
+
+======================================================================
+5. NOT VERIFIED IN THIS PASS
+======================================================================
+
+The following full certificate obligations remain unverified by
+this session:
+- recomputation of all 794 C1 infeasibility witnesses;
+- recomputation of all 3 C2 infeasibility witnesses;
+- recomputation of all 392 objective upper-bound pruning witnesses;
+- recomputation of all 1140 retained-frontier objective lower bounds;
+- exact sum of terminal box areas against the root rectangle;
+- independent reconstruction of L_cert as the minimum retained
+  frontier lower bound;
+- independent recomputation of the rational feasible point and
+  U_cert from the pinned N2-C.1 core.
+
+The N2-B.3 checkpoint reports that a second rational implementation
+replayed the full tree in 12 deterministic chunks. However, the
+checkpoint does not identify a repository path and SHA-256 for that
+second implementation. The current certificates directory contains
+the N2-B.2 d=3 executable and the N2-B.3 F3 grid, but no separately
+pinned N2-B.3 d=4 branch-and-bound source or independent verifier.
+
+Therefore the reported independent reproduction remains a checkpoint
+claim; it is not fully source-reproducible from the currently pinned
+repository artifacts.
+
+======================================================================
+6. CLASSIFICATION AND NEXT ACTION
+======================================================================
+
+N2-B.3 d=4,kappa=1:
+- numerical certificate and independent reproduction: REPORTED
+  by the primary checkpoint;
+- tree hash and prefix structure: independently rechecked PASS;
+- exact endpoint gap arithmetic: independently rechecked PASS;
+- F3 grid rational structure and stored sign-interval ordering:
+  independently rechecked PASS;
+- full interval witness replay: INCOMPLETE in this audit pass.
+
+No status upgrade to a fully independently verified global
+epsilon_far certificate is made by this structural recheck.
+
+NEXT EXACT ACTION:
+Archive the second rational verifier with source SHA-256, or construct
+a new independent verifier and replay every C1/C2/U/R leaf, the full
+partition, area conservation, retained-frontier lower bound and
+strictly feasible upper point. Then compare its exact L_cert and
+U_cert with this checkpoint.
+
+No general-d inference.
+No S8.12 phase upgrade.
+No grouping/Mirsky compatibility claim.
+No Frozen Core or Frozen Architecture modification.
+No architecture integration.
+
+END OF N2-B.3 D4 STRUCTURAL RECHECK
