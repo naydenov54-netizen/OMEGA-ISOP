@@ -1,0 +1,433 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10 / N2-C.1 / N2-B.2
+
+N2-B.2 CERTIFIED NUMERICAL EVALUATION OF epsilon_far
+d=3, kappa=1
+DATE: 2026-12-19
+VERSION: 0.1
+RECORD TYPE: CERTIFIED RATIONAL INTERVAL BRANCH-AND-BOUND
+STATUS: RESEARCH RESULTS ONLY
+ARCHITECTURE INTEGRATION: NONE
+
+======================================================================
+1. EXACT TARGET AND DOMAIN
+======================================================================
+
+This checkpoint evaluates one concrete instance only:
+d=3, kappa=1.
+
+The variational target is:
+epsilon_far = min_(x,t in D) G_tilde(x,t),
+
+where:
+P_d(x)=x^2+(1-x)^2/(d-1),
+h(x)=-x*ln(x)-(1-x)*ln(1-x),
+f_d(x)=h(x)+(1-x)*ln(d-1),
+v(x,t)=(f_d(x)-h(t))/(1-t),
+
+G_tilde(x,t)=P_d(x)-t^2-(1-t)^2*F_(d-1)(v(x,t)).
+
+The certified domain enclosure uses the N2-A.6 / N2-B.2 domain:
+x_min <= x <= x0,
+1/d <= t <= x-r0,
+h(t) <= f_d(x),
+0 <= v(x,t) <= ln(d-1).
+
+The analytic N2-A.6 result establishes K_far nonempty for
+d>=3 and 0<kappa<2*ln(d). The present numerical certificate
+does not replace that analytic theorem.
+
+The residual inverse map is the corrected N2-B.2 map:
+phi_m(u)=h(u)+(1-u)*ln(m-1).
+For this run m=d-1=2, hence phi_2(u)=h(u).
+The superseded N2-B.1 equation using ln(n) is not used.
+
+======================================================================
+2. DEPENDENCY AND SOURCE IDENTITY
+======================================================================
+
+REPOSITORY:
+naydenov54-netizen/OMEGA-ISOP
+
+BRANCH:
+main
+
+BASE HEAD BEFORE THIS CHECKPOINT:
+124ec59f999d56add0c89659f5d7b63589539e89
+
+VERIFIED N2-C.1 CORE v0.3:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-C1-RATIONAL-INTERVAL-CORE-v0.3.py
+GIT BLOB SHA:
+dfe468027100844ce220c2d7ad406fc6b026c3f8
+
+N2-B.2 BRANCH-AND-BOUND SOURCE:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B2-CERTIFIED-BRANCH-AND-BOUND-D3-K1-v0.1.py
+GIT BLOB SHA:
+e00f0b356312075f0ad0533d5961db811344fd30
+SHA-256:
+cede6f21e04bf2a2c3f873018e018776fac8be6b04884e36856be2f8998bf090
+
+INDEPENDENT AUDIT SOURCE:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B2-CERTIFIED-BRANCH-AND-BOUND-INDEPENDENT-AUDIT-v0.1.py
+GIT BLOB SHA:
+dde0781bdb3f68f064c16972cd7b0c3f68edf3e3
+SHA-256:
+1d66ab6d044189900e2a05a2ab72f70cd0fac1520ebb537fd5ee3dbf9a023c4d
+
+The v0.3 core, B&B source, and independent audit source were
+read back from GitHub. The local B&B source used to generate the
+certificate has the same Git blob SHA as the GitHub source.
+
+======================================================================
+3. AUXILIARY ANALYTIC ENVELOPE BOUND
+======================================================================
+
+The box evaluator uses the exact lower bound:
+F_m(s) >= max(1/m, 1-s), for m>=2 and 0<=s<=ln(m).
+
+Proof:
+
+Let q=1-u_m(s), where:
+s=h(q)+q*ln(m-1),
+P_m(u)=u^2+(1-u)^2/(m-1).
+
+First:
+h(q)>=2*q*(1-q), for 0<=q<=1.
+
+Indeed, g(q)=h(q)-2*q*(1-q) satisfies:
+g(0)=g(1)=0,
+g''(q)=4-1/(q*(1-q))<=0.
+Thus g is concave and lies above its zero endpoint chord.
+
+Next:
+1-P_m(u)=2*q-m*q^2/(m-1).
+
+Therefore:
+s-(1-P_m(u))
+=h(q)+q*ln(m-1)-2*q+m*q^2/(m-1)
+>=q*ln(m-1)-(m-2)*q^2/(m-1)
+=q*(ln(m-1)-(m-2)*q/(m-1)).
+
+Since q<=(m-1)/m:
+s-(1-P_m(u))
+>=q*(ln(m-1)-(m-2)/m)>=0.
+
+For m=2 the final bracket is zero.
+For m>=3, ln(m-1)>(m-2)/m; this follows because
+g(m)=ln(m-1)-(m-2)/m is positive at m=3 and strictly
+increasing for m>=3.
+
+Hence:
+P_m(u)>=1-s.
+Also P_m(u)>=1/m, since P_m has its minimum 1/m at u=1/m.
+
+Consequently:
+F_m(s)>=max(1/m,1-s).
+
+This is a proved analytic enclosure, not a numerical observation.
+
+======================================================================
+4. CERTIFIED F_2 UPPER GRID
+======================================================================
+
+The B&B upper enclosure for F_2 uses a monotone rational grid:
+q_j=j/200, j=0,...,138.
+
+Grid:
+- 139 target points;
+- q_max=0.69;
+- each nonzero target has a certified monotone root bracket;
+- root width <=1/10000;
+- every bracket satisfies certified endpoint inequalities:
+  phi_2(u_lo).lo >= q_j,
+  phi_2(u_hi).hi <= q_j;
+- F_2(q_j) <= P_2(u_hi), because P_2 is increasing.
+
+For any box target interval [qlo,qhi], choose
+q_grid=floor(qlo/(1/200))*(1/200), capped at q_max.
+Then q_grid<=qlo<=v and, since F_2 is decreasing:
+F_2(v)<=F_2(q_grid)<=P_2(u_hi(q_grid)).
+
+The lower endpoint is:
+F_2(v)>=max(1/2,1-v)>=max(1/2,1-qhi).
+
+The independent audit rechecked all 139 root brackets,
+endpoint inequalities, widths, target order and F_2 upper values.
+
+======================================================================
+5. STRICTLY FEASIBLE RATIONAL UPPER-BOUND POINT
+======================================================================
+
+Rational point:
+xq=278289/390625
+tq=3543383/5000000
+
+Strict domain checks:
+- x_min.hi < xq < x0.lo;
+- tq > 1/3;
+- xq-tq-r0.hi > 0;
+- h(tq).hi < f_3(xq).lo;
+- 0 < v(xq,tq) < ln(2).
+
+The certified point intervals include:
+
+f_3(xq):
+[0.799306130441050138294975,
+ 0.799306130441050138294976]
+
+h(tq):
+[0.603332384651142444437357,
+ 0.603332384651142444437358]
+
+v(xq,tq):
+[0.672701697803567079944892,
+ 0.672701697803567079944895]
+
+A separate monotone root bracket at v.hi gives:
+F_2(v) >=
+80513416460520026547914033/154742504910672534362390528.
+
+Substitution into G_tilde yields the certified upper bound:
+
+U_cert =
+243011646586439378014146136181778881447
+/
+96714065569170333976494080000000000000000
+
+Decimal outward display:
+U_cert <= 0.002512681533511135018563.
+
+======================================================================
+6. TWO-DIMENSIONAL BRANCH-AND-BOUND
+======================================================================
+
+Parameters:
+d=3
+kappa=1
+requested tolerance=1/1000
+logarithm interval terms=8
+F_2 root-grid width=1/10000
+F_2 grid step=1/200
+
+The outer rectangle is formed using outward rational endpoints
+for x_min, x0 and r0. It contains the complete N2-B.2 domain D.
+
+For every box B=[xa,xb]x[ta,tb], the evaluator computes
+outward intervals for f_3(x), h(t), v(x,t), F_2(v) and G_tilde.
+
+Certified infeasibility tests:
+C1=t-x+r0<=0.
+A box is rejected only if its certified lower C1 bound is >0.
+
+C2=h(t)-f_3(x)<=0.
+A box is rejected only if its certified lower C2 bound is >0.
+
+Residual entropy:
+A box is rejected only if its certified v interval has no
+intersection with [0,ln(2)].
+
+Objective:
+G_tilde=P_3(x)-t^2-(1-t)^2*F_2(v).
+All interval products and subtractions are outward.
+
+A box is pruned by the feasible upper bound only when its
+certified objective lower bound is >= U_cert.
+
+The priority queue always splits the box with the smallest
+certified lower bound. A split parent is removed and replaced
+by its two exact rational children.
+
+Final complete tree:
+- processed split boxes: 1711;
+- total box records: 3423;
+- retained frontier boxes: 824;
+- C1-infeasible boxes: 525;
+- C2-infeasible boxes: 3;
+- residual-entropy infeasible boxes: 0;
+- boxes pruned by the feasible upper bound: 360.
+
+The 3423 records contain exact rational box endpoints,
+parent/child relations, split dimensions, and outward lower-bound
+witnesses. The frontier is the complete unresolved partition.
+
+======================================================================
+7. CERTIFIED RESULT
+======================================================================
+
+The certified lower endpoint is:
+L_cert =
+756965812537972242743
+/
+500000000000000000000000
+
+Decimal:
+L_cert = 0.001513931625075944485486
+
+The certified upper endpoint is:
+U_cert =
+243011646586439378014146136181778881447
+/
+96714065569170333976494080000000000000000
+
+Decimal:
+U_cert = 0.002512681533511135018563
+
+Exact gap:
+37731704738907767361878841049515333641904327
+/
+37778931862957161709568000000000000000000000000
+
+Decimal:
+U_cert-L_cert = 0.000998749908435190533077
+
+Therefore, for d=3 and kappa=1:
+
+0.001513931625075944485486
+<= epsilon_far(3,1)
+<= 0.002512681533511135018563
+
+and:
+U_cert-L_cert < 0.001.
+
+This is a certified numerical interval for this one concrete
+parameter pair. It is not a closed form.
+
+======================================================================
+8. INDEPENDENT POST-PROCESS VERIFICATION
+======================================================================
+
+Independent audit source:
+OI-RL-027-N2-B2-CERTIFIED-BRANCH-AND-BOUND-INDEPENDENT-AUDIT-v0.1.py
+
+Audit result:
+PASS
+
+Verified independently:
+- source identity and v0.3 dependency hash;
+- exact N2-C.1 proof_tuple reconstruction;
+- outer rectangle outward coverage;
+- all 139 F_2 root brackets and endpoint signs;
+- rational upper-point strict feasibility;
+- upper-bound substitution;
+- all 3423 box records;
+- exact binary tree structure and child coverage;
+- all C1/C2 infeasibility witnesses;
+- all objective lower-bound witnesses;
+- all 360 upper-bound prunes;
+- retained frontier identity;
+- global lower endpoint and final tolerance.
+
+Audit counts:
+grid roots verified: 139
+boxes verified: 3423
+tree splits: 1711
+frontier boxes: 824
+C1 prunes: 525
+C2 prunes: 3
+upper-bound prunes: 360
+
+Processed-box record SHA-256:
+9d198e12ba25529da1375418d94a2701e133f0b60db2acc0a9d6d2bf2f49be78
+
+Independent audit was executed against the generated JSON
+certificate, not merely inspected as source text.
+
+======================================================================
+9. GENERATED CERTIFICATE ARTIFACT
+======================================================================
+
+Filename:
+OI-RL-027-N2-C1-EPSILON-FAR-D3-K1-CERTIFICATE-v0.1.json
+
+Size:
+3745839 bytes
+
+SHA-256:
+b678c964f87bc840ab50a26b238db505753665849c0d9761e453f1bbd0f5bbb5
+
+The full JSON artifact contains:
+- all 139 root-grid enclosures;
+- the exact outer domain rectangle;
+- the feasible rational point;
+- the exact L_cert and U_cert;
+- all 3423 processed-box records;
+- the complete parent/child partition;
+- the 824 frontier identifiers;
+- all outward lower-bound and pruning witnesses.
+
+The complete JSON certificate is retained as a session artifact.
+Its SHA-256 and processed-box digest are recorded here.
+The B&B and independent audit source files are archived in GitHub.
+
+REPRODUCIBILITY COMMANDS:
+
+python3 OI-RL-027-N2-B2-CERTIFIED-BRANCH-AND-BOUND-D3-K1-v0.1.py --max-processed 2000 --tolerance 1/1000 --log-terms 8 --root-width 1/10000 --grid-step 1/200 --output OI-RL-027-N2-C1-EPSILON-FAR-D3-K1-CERTIFICATE-v0.1.json
+
+python3 OI-RL-027-N2-B2-CERTIFIED-BRANCH-AND-BOUND-INDEPENDENT-AUDIT-v0.1.py
+
+Both source files pass Python syntax compilation.
+
+======================================================================
+10. CLASSIFICATION AND NON-IMPLICATIONS
+======================================================================
+
+N2-C.1 analytic endpoint reduction:
+VERIFIED, unchanged.
+
+N2-C.1 v0.3 interval core:
+POST-PATCH EXECUTION AND SOURCE-LEVEL MATHEMATICAL AUDIT
+ACCEPTED WITH CONDITIONS.
+The exact rational serialization defect in v0.2 is corrected in v0.3.
+This does not amount to formal verification of every possible
+Python execution or resource-bound behavior.
+
+N2-B.2 algorithm specification:
+VERIFIED WITH CONDITIONS, unchanged.
+
+N2-B.2 branch-and-bound:
+EXECUTED AND INDEPENDENTLY VERIFIED for d=3,kappa=1,
+with certified tolerance 1/1000.
+
+epsilon_far numerical certificate:
+PRODUCED for d=3,kappa=1 only.
+
+General-d numerical certificate:
+NOT PRODUCED.
+
+General-d B&B implementation:
+NOT CERTIFIED by this single-parameter run.
+
+Elementary closed form for epsilon_far:
+NOT ESTABLISHED.
+
+No universal numerical bound for all d,kappa is inferred.
+No universal complexity or uniform termination bound near
+kappa -> 2*ln(d) is claimed.
+No S8.12 phase upgrade is made.
+S812-10 remains VERIFIED WITH CONDITIONS.
+S812-12 universal post-grouping estimate remains REFUTED.
+No grouping/Mirsky compatibility claim.
+No Frozen Core or Frozen Architecture change.
+No canonical definition, axiom, registry or dependency change.
+No architecture integration.
+
+======================================================================
+11. NEXT CONTROLLED TASK
+======================================================================
+
+The d=3,kappa=1 numerical instance is certified to tolerance 1/1000.
+
+Next:
+1. Preserve this certificate as the first concrete N2-B.2 numerical
+   result.
+2. Refine the same d=3,kappa=1 interval if a tighter tolerance is
+   needed, using the same exact domain and corrected residual map.
+3. Extend the certified B&B to additional explicitly selected
+   (d,kappa) pairs only after validating their residual-envelope
+   grids and feasible upper points.
+4. Keep general-d implementation status separate from this
+   one-instance numerical certificate.
+
+No architecture integration or global scientific status upgrade.
+
+END OF CHECKPOINT
