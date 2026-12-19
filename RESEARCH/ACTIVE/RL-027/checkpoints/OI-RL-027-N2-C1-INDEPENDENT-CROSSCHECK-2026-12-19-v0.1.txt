@@ -1,0 +1,206 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10 / N2-C.1
+
+N2-C.1 v0.3 — INDEPENDENT NUMERICAL CROSS-CHECK
+DATE: 2026-12-19
+VERSION: 0.1
+RECORD TYPE: INDEPENDENT CROSS-CHECK ADDENDUM
+STATUS: PARTIAL INDEPENDENT REPRODUCTION — NUMERICAL CROSS-CHECK PASS
+ARCHITECTURE INTEGRATION: NONE
+
+======================================================================
+1. REPOSITORY IDENTITY
+======================================================================
+
+REPOSITORY:
+naydenov54-netizen/OMEGA-ISOP
+
+BRANCH:
+main
+
+BRANCH HEAD OBSERVED BEFORE THIS ADDENDUM:
+2b65dafaf803700177921cc00010b027a4b141d9
+
+The branch had advanced beyond the earlier session handoff HEAD
+e40c744da772d58014d6a9e102f7c9b00eeaef0e. This addendum was
+appended to the then-current main; no history was rewritten.
+
+v0.3 SOURCE:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-C1-RATIONAL-INTERVAL-CORE-v0.3.py
+GIT BLOB SHA:
+dfe468027100844ce220c2d7ad406fc6b026c3f8
+
+PROOF-TUPLE ARTIFACT:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-C1-v0.2-EXACT-PROOF-TUPLES.json
+GIT BLOB SHA:
+4860c144f4431ace5a8dbee017f2f6bdeda85329
+SHA-256:
+890f0b2b4ac5da07a881ee9190dcb8f4d87ad7ec36e192d944c20f6dfac0e67f
+
+======================================================================
+2. INDEPENDENT HIGH-PRECISION ROOT REPRODUCTION
+======================================================================
+
+A separate calculation was performed using Python Decimal at
+120 significant digits. It did not import or execute the v0.3
+source. It independently solved:
+
+f_d(x0) = kappa/2
+
+f_d(xmin) = (kappa/2 + ln(d))/2
+
+where:
+
+f_d(x) = -x*ln(x) - (1-x)*ln(1-x) + (1-x)*ln(d-1).
+
+The roots were obtained by 500-step bisection on (1/d,1),
+using the strict monotonic decrease of f_d for x>1/d.
+
+All 14 root containment checks passed:
+- x0 in its archived rational-decimal interval: 7/7;
+- xmin in its archived rational-decimal interval: 7/7.
+
+======================================================================
+3. INDEPENDENT HIGH-PRECISION CONSTANT CROSS-CHECK
+======================================================================
+
+From the independently reproduced roots, the following
+quantities were recomputed:
+
+R0 = (d-1)*x0/(1-x0)
+Rm = (d-1)*xmin/(1-xmin)
+Lmax = ln(R0)
+Lm = ln(Rm)
+M = Rm - 1 - Lm
+
+rho0 = M/(2*(d-1)*Lm)
+C = 2*(1+(d-1)*rho0)/(d-1)
+c0 = (1-xmin)*M/(d-1)
+
+A = (xmin-1/d)/2
+B = c0/(2*(2*d/(d-1)+C*Lmax))
+E = rho0^2*(1-x0)/(2*Lmax)
+r0 = min(A,B,E)
+
+All 56 interval containment checks passed:
+rho0, C, Lmax, c0, A, B, E, r0 for each of seven cases.
+
+Total Decimal containment checks:
+70/70 PASS (14 roots + 56 constants).
+
+The Decimal calculation is independent of the v0.3 implementation,
+but Decimal arithmetic is not outward-rounded interval arithmetic.
+These 70 checks are numerical cross-checks, not a proof that the
+published intervals enclose the exact values.
+
+======================================================================
+4. EXACT RATIONAL PROOF-TUPLE RECONSTRUCTION
+======================================================================
+
+The seven archived proof tuples were also checked using exact
+integer/rational arithmetic.
+
+For every case:
+- all ten entries are canonical reduced rational strings;
+- C_upper and Lmax_upper are used in the conservative B bound;
+- the following identities reproduce exactly:
+
+A_lower = (xmin_lower - 1/d)/2
+
+B_lower = c0_lower /
+          (2*(2*d/(d-1) + C_upper*Lmax_upper))
+
+E_lower = rho0_lower^2*(1-x0_upper)/(2*Lmax_upper)
+
+r0_lower = min(A_lower,B_lower,E_lower)
+
+- r0_lower <= A_lower, B_lower, E_lower.
+
+All four exact identities passed for all seven cases.
+All 70 rational tuple components were confirmed inside their
+corresponding published decimal intervals.
+
+This is an exact audit of the archived proof-tuple serialization
+and identities. It is not a second implementation of the complete
+v0.3 interval/root-isolation algorithm.
+
+======================================================================
+5. REPRODUCIBILITY ARTIFACT ADDED
+======================================================================
+
+New independent checker:
+
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-C1-INDEPENDENT-DECIMAL-CROSSCHECK-v0.1.py
+
+The checker:
+- reads the archived seven-case JSON artifact;
+- independently bisects the two scalar roots with Decimal;
+- recomputes all eight constants per case;
+- checks all 70 decimal interval containments;
+- checks exact rational proof-tuple canonicalization and identities;
+- explicitly reports that Decimal checks are not a rational interval proof.
+
+Run from repository root:
+
+python RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-C1-INDEPENDENT-DECIMAL-CROSSCHECK-v0.1.py
+
+Python 3.11+ is required for Decimal.ln().
+
+======================================================================
+6. LIMITATIONS AND CLASSIFICATION
+======================================================================
+
+INDEPENDENT ROOT NUMERICAL CROSS-CHECK:
+PASS, 7 cases.
+
+INDEPENDENT CONSTANT NUMERICAL CROSS-CHECK:
+PASS, 7 cases / 56 values.
+
+EXACT PROOF-TUPLE IDENTITY RECONSTRUCTION:
+PASS, 7 cases.
+
+COMPLETE INDEPENDENT REIMPLEMENTATION OF v0.3 RATIONAL
+INTERVAL ARITHMETIC AND ROOT ISOLATION:
+NOT COMPLETED IN THIS ADDENDUM.
+
+FORMAL OUTWARD-ROUNDING PROOF:
+NOT REPLACED OR UPGRADED BY THIS ADDENDUM.
+
+N2-C.1 SOURCE CLASSIFICATION:
+UNCHANGED FROM THE EXISTING POST-PATCH CHECKPOINT:
+SOURCE-LEVEL ACCEPTANCE WITH CONDITIONS.
+
+No VERIFIED status upgrade is made here.
+No general-d numerical certificate is claimed.
+No epsilon_far result is claimed.
+No universal complexity bound near kappa -> 2*ln(d) is claimed.
+No S8.12 phase upgrade.
+No Frozen Core or Frozen Architecture change.
+No grouping/Mirsky compatibility claim.
+No architecture integration.
+
+======================================================================
+7. NEXT CONTROLLED TASK
+======================================================================
+
+The next task remains the authorized two-dimensional certified
+branch-and-bound for epsilon_far, using the corrected N2-B.2
+algorithm specification and the N2-C.1 constants, while retaining
+the existing conditional source classification.
+
+Before treating the new checker as executed in a clean checkout,
+run the committed script against the committed JSON artifact and
+record its stdout and runtime environment. If any mismatch appears,
+stop and audit; do not silently widen intervals.
+
+The branch-and-bound must cover the complete compact domain,
+preserve feasible points under pruning, use outward-rounded
+constraint/objective enclosures, maintain a complete processed-box
+record, and stop only with a certified interval:
+
+L_cert <= epsilon_far <= U_cert
+U_cert - L_cert <= requested_tolerance
+
+No numerical result may be inferred before that certificate exists.
+
+END OF ADDENDUM
