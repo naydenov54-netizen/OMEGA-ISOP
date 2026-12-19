@@ -1,0 +1,72 @@
+{
+  "schema": "OI-RL-027-ACTIVE-STATE",
+  "schema_version": "1.0",
+  "status": "INITIALIZED_FROM_GITHUB_READBACK",
+  "purpose": "Оперативен индекс; не е заместител на първичните доказателства.",
+  "repository": {
+    "full_name": "naydenov54-netizen/OMEGA-ISOP",
+    "url": "https://github.com/naydenov54-netizen/OMEGA-ISOP",
+    "default_branch": "main",
+    "head_policy": "При всяка сесия установявай live HEAD чрез GitHub branch API. Не използвай запазен SHA като актуален HEAD."
+  },
+  "continuity": {
+    "master_handoff_contains_last_checkpoint": false,
+    "mandatory_rule": "Продължавай от последния релевантен checkpoint, установен директно в GitHub.",
+    "stale_handoff_policy": "Не обсъждай излишно остаряването; reconcile с repository и продължи.",
+    "if_github_unavailable": "Посочи конкретното ограничение; не измисляй HEAD или checkpoint."
+  },
+  "governing_documents": [
+    {
+      "path": "GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt",
+      "git_blob_sha1": "6aa5507df05fd6af2bdb0535287fb9627354849c",
+      "role": "Основен методологичен и оперативен протокол"
+    },
+    {
+      "path": "GOVERNANCE/ACTIVE-RESEARCH-REGISTER-v1.0.txt",
+      "git_blob_sha1": "89713b935fb382af6a6e60e687e4a8e7a633ea64",
+      "role": "Текущ claim-level регистър и repository map"
+    },
+    {
+      "path": "RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-19-v0.31.txt",
+      "git_blob_sha1": "bb137e7bf6449b07c814ac44cd010010d77a9105",
+      "role": "Последен прочетен Post-Audit Worklist; проверявай за по-нова версия при всяка сесия"
+    },
+    {
+      "path": "RESEARCH/ACTIVE/RL-027/HANDOFFS/OI-RL-027-N2-C1-INDEPENDENT-CROSSCHECK-HANDOFF-2026-12-19-v0.1.txt",
+      "git_blob_sha1": "5d9b8a00b620e37c1525ecfb0d7d6582f7f128fa",
+      "role": "Последен прочетен специализиран N2-C1 handoff; проверявай дали има по-нови източници"
+    }
+  ],
+  "active_research": {
+    "phase": "RL-027 / S8.12 / S812-10 / N2 numerical certification",
+    "claim_status": {
+      "S812-10_general_d_finite_epsilon_variational_modulus": "VERIFIED WITH CONDITIONS",
+      "N2-C1_analytic_endpoint_reduction": "VERIFIED",
+      "N2-C1_v0.3_interval_core": "POST-PATCH EXECUTION AND SOURCE-LEVEL MATHEMATICAL AUDIT ACCEPTED WITH CONDITIONS",
+      "N2-B.2_envelope_specification": "VERIFIED WITH CONDITIONS",
+      "N2-B.2_d3_kappa1_certificate": "EXECUTED AND INDEPENDENTLY VERIFIED at tolerance 1/1000; instance-specific only",
+      "N2-B.3_d4_kappa1": "NUMERICAL CERTIFICATE WITH REPORTED INDEPENDENT REPRODUCTION; latest structural audit is PARTIAL / STRUCTURAL ONLY",
+      "S812-12_universal_post_grouping_estimates": "REFUTED IN GENERAL by independently verified quantum-admissible counterexample",
+      "universal_impossibility_of_all_state_specific_grouping": "NOT ESTABLISHED"
+    },
+    "immediate_next_action": "На clean checkout на актуалния main изпълни committed OI-RL-027-N2-C1-INDEPENDENT-DECIMAL-CROSSCHECK-v0.1.py; запиши Python version, stdout и exit code. При разминаване спри и анализирай, без автоматично разширяване на интервали. При PASS продължи по най-новата GitHub инструкция към следващия сертифициран epsilon_far branch-and-bound етап.",
+    "task_source": "RESEARCH/ACTIVE/RL-027/HANDOFFS/OI-RL-027-N2-C1-INDEPENDENT-CROSSCHECK-HANDOFF-2026-12-19-v0.1.txt",
+    "task_source_status": "Прочетен на текущия repository snapshot; при нова сесия провери дали е superseded."
+  },
+  "critical_constraints": [
+    "Не променяй Frozen Core / Frozen Architecture без доказателство, dependency analysis и change control.",
+    "Не повишавай научен статус само въз основа на commit или числен тест.",
+    "Не отъждествявай delta_spec и delta_spec^(pad).",
+    "Не използвай универсалната post-grouping оценка, опровергана от S812-12.",
+    "Не приемай Mirsky/grouping compatibility без валиден state-specific аргумент.",
+    "Не смесвай D4-D6 с N2-C1, N2-B.2 или N2-B.3.",
+    "Не представяй D4,kappa=1 структурната проверка като пълна независима верификация."
+  ],
+  "register_paths": {
+    "master_handoff": "GOVERNANCE/CONTINUITY/OI-RL-027-CONTINUITY-MASTER-HANDOFF-v1.0.txt",
+    "active_state": "GOVERNANCE/CONTINUITY/OI-RL-027-ACTIVE-STATE.json",
+    "checkpoint_ledger": "GOVERNANCE/CONTINUITY/OI-RL-027-CHECKPOINT-LEDGER.jsonl",
+    "evidence_registry": "GOVERNANCE/CONTINUITY/OI-RL-027-EVIDENCE-REGISTRY.json"
+  },
+  "migration_note": "Това е първоначално индексиране на прочетени GitHub източници. То не твърди, че всички артефакти са независимо изпълнени или че всеки посочен SHA-256 е преизчислен."
+}
