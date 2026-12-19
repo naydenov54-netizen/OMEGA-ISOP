@@ -1,0 +1,262 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10 / N2-C.1
+
+N2-C.1 — VERSION LINEAGE AND AUDIT BOUNDARIES
+DATE: 2026-12-19
+VERSION: 0.1
+RECORD TYPE: VERSION CONTROL / SOURCE IDENTITY / AUDIT SCOPE
+STATUS: RESEARCH RESULTS ONLY
+ARCHITECTURE INTEGRATION: NONE
+
+======================================================================
+1. PURPOSE AND EVIDENCE BOUNDARY
+======================================================================
+
+Този запис фиксира проследимата връзка между N2-C.1 source
+версии v0.1, v0.2 и v0.3, както и границите на одитите им.
+
+Това е организационен и доказателствено-проследим checkpoint.
+Той не замества първичните source файлове, execution records,
+independent audit records или MASTER HANDOFF.
+
+Не се смесват:
+- идентичност на source;
+- изпълнение на source;
+- математическа коректност;
+- независима проверка;
+- архитектурна интеграция.
+
+GitHub commit, blob SHA, SHA-256, успешна компилация или
+успешен числен тест сами по себе си не доказват математическа
+валидност.
+
+======================================================================
+2. v0.1 — ORIGINAL SOURCE AND RECEIVED AUDIT
+======================================================================
+
+SOURCE:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-C1-RATIONAL-INTERVAL-CORE-v0.1.py
+
+GIT BLOB SHA:
+a8498457e3bb6018b222e843abf941c3c059c8d5
+
+SHA-256:
+5de17b1595febf93430030e53e4947eb9a76426060c8a369ed2768876189672e
+
+RECORDED SOURCE SIZE:
+18,213 bytes
+
+RECORDED NEWLINE COUNT:
+481
+
+IDENTITY:
+The Colab execution record reports an exact SHA-256 match between
+the user-supplied source and the pinned repository source.
+The recorded identity is relative to that digest and pinned source.
+
+AUDIT BOUNDARY:
+The supplied independent audit was reviewed in:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-C1-INDEPENDENT-SOURCE-AUDIT-AND-PROOF-TUPLE-CORRECTION-2026-12-18-v0.1.txt
+
+Its classification is:
+SUPPLIED v0.1 INDEPENDENT AUDIT: ACCEPT WITH CORRECTION REQUIRED.
+
+The material correction concerns the conservative lower bound B.
+The valid denominator uses C.hi and Lmax.hi:
+B_lower = c0.lo / (2*(2*d/n + C.hi*Lmax.hi)).
+
+Using C.lo instead of C.hi is not generally a valid certification
+of the implemented conservative lower bound.
+
+The audit record preserves the exact distinction between the
+received audit recommendation and the corrected source patch.
+It does not retroactively attribute proof_tuple to v0.1.
+
+The separate Colab execution record is:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-C1-COLAB-EXECUTION-AND-REPRODUCIBILITY-RECORD-2026-12-18-v0.1.txt
+
+That record states that execution was performed by the user in
+Google Colab and supplied in the research conversation. It is not
+represented here as an execution independently performed by the
+assistant.
+
+======================================================================
+3. v0.2 — PROOF-TUPLE INTRODUCTION AND CONSERVATIVE CORRECTION
+======================================================================
+
+SOURCE:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-C1-RATIONAL-INTERVAL-CORE-v0.2.py
+
+GIT BLOB SHA:
+e8c73324c288adb5261846cec89062fb56c1433f
+
+v0.2 is the preserved source patch following v0.1.
+
+The patch introduces the explicit exact-rational proof_tuple and
+the conservative endpoint directions, including:
+- C_upper = C.hi;
+- Lmax_upper = Lmax.hi;
+- exact rational reconstruction of A_lower, B_lower, E_lower;
+- r0_lower = min(A_lower, B_lower, E_lower);
+- explicit lower-bound assertions;
+- proof_tuple serialization in benchmark, stress and ordinary output.
+
+The v0.2 source was written and readback-verified.
+The v0.2 post-patch execution record identified a Python 3.13
+default integer-to-decimal digit-limit failure during serialization.
+The failure occurred after the interval and proof-tuple calculations,
+not in the interval arithmetic itself.
+
+Therefore v0.2 is the version in which the explicit proof_tuple
+was introduced; it must not be described as a feature first
+introduced by v0.3.
+
+======================================================================
+4. v0.3 — RUNTIME SERIALIZATION PATCH AND INDEPENDENT AUDIT
+======================================================================
+
+SOURCE:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-C1-RATIONAL-INTERVAL-CORE-v0.3.py
+
+GIT BLOB SHA:
+dfe468027100844ce220c2d7ad406fc6b026c3f8
+
+SHA-256:
+a1fa7280442ec7cab17dbf8d152e9e3d9ec8ea7f438fecbc3c71be3117818f83
+
+v0.3 is derived from the exact v0.2 GitHub readback.
+The arithmetic, interval, root-isolation and tuple-evaluation code
+is recorded as unchanged. The modification is exact Fraction
+serialization, using chunked base-10 conversion without disabling
+the interpreter's global digit limit and without introducing
+floating-point arithmetic.
+
+POST-PATCH VERIFICATION RECORD:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-C1-V0.3-POST-PATCH-INDEPENDENT-VERIFICATION-2026-12-19-v0.1.txt
+
+Recorded classification:
+- v0.3 syntax compilation: PASS.
+- Benchmark and near-boundary CLI modes under default Python 3.13: PASS.
+- Exact proof_tuple serialization: VERIFIED.
+- Exact proof-tuple reconstruction: PASS for the seven recorded cases.
+- Source-level mathematical audit: ACCEPTED WITH CONDITIONS.
+- N2-C.1 interval preprocessing: VERIFIED WITH CONDITIONS for
+  d>=3 and 0<kappa<2*ln(d), subject to the stated exact-rational
+  arithmetic, monotonicity and root-isolation arguments.
+- General-d numerical certificate: NOT PRODUCED.
+- epsilon_far numerical certificate: NOT PRODUCED.
+- No universal near-boundary complexity bound is claimed.
+
+The seven test cases and their exact proof_tuple outputs are
+described in the v0.3 post-patch verification record.
+Supplemental probes are test-only and are not represented as a
+general-d certificate.
+
+======================================================================
+5. VERSION LINEAGE — CANONICAL INTERPRETATION
+======================================================================
+
+v0.1 -> v0.2 -> v0.3
+
+v0.1:
+Original rational interval source; identity pinned; received audit
+reviewed with a material conservative-direction correction required.
+
+v0.2:
+Adds explicit exact-rational proof_tuple and corrects the
+conservative endpoint selection, including C.hi.
+
+v0.3:
+Preserves the v0.2 mathematical and interval logic and fixes
+large-Fraction decimal serialization for the default Python 3.13
+runtime. The proof_tuple is inherited from v0.2 and remains
+available in v0.3.
+
+The version chain is a source lineage, not automatic inheritance
+of audit conclusions. Each version retains its own source identity,
+execution evidence and audit scope.
+
+Do not state that v0.1 contains the explicit proof_tuple.
+Do not state that v0.3 introduced the tuple for the first time.
+Do not attribute v0.3 execution results to v0.1 or v0.2.
+
+======================================================================
+6. NON-IMPLICATIONS AND RESTRICTIONS
+======================================================================
+
+This record does NOT establish:
+- a general-d numerical certificate;
+- an epsilon_far numerical certificate;
+- a uniform termination or complexity bound near
+  kappa -> 2*ln(d);
+- a new S8.12 phase or status upgrade;
+- mathematical validity merely from source identity or commit;
+- architecture integration.
+
+This record does NOT itself create a new authorization to execute
+epsilon_far. Any next action must follow the current governing
+MASTER HANDOFF and the applicable specific checkpoint. The v0.3
+post-patch verification record remains the source for its own
+next-task statement; this lineage record neither edits nor
+supersedes it.
+
+No change is made to:
+- Frozen Core;
+- Frozen Architecture;
+- canonical definitions or axioms;
+- CE / CE-V;
+- canonical Volumes;
+- RL Registry;
+- dependency architecture.
+
+No S8.12 grouping/Mirsky compatibility claim is made or changed
+by this N2-C.1 version record.
+
+======================================================================
+7. PRIMARY GITHUB REFERENCES
+======================================================================
+
+v0.1 source:
+https://github.com/naydenov54-netizen/OMEGA-ISOP/blob/main/RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-C1-RATIONAL-INTERVAL-CORE-v0.1.py
+
+v0.1 Colab execution record:
+https://github.com/naydenov54-netizen/OMEGA-ISOP/blob/main/RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-C1-COLAB-EXECUTION-AND-REPRODUCIBILITY-RECORD-2026-12-18-v0.1.txt
+
+v0.1 audit and v0.2 proof-tuple correction:
+https://github.com/naydenov54-netizen/OMEGA-ISOP/blob/main/RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-C1-INDEPENDENT-SOURCE-AUDIT-AND-PROOF-TUPLE-CORRECTION-2026-12-18-v0.1.txt
+
+v0.2 source:
+https://github.com/naydenov54-netizen/OMEGA-ISOP/blob/main/RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-C1-RATIONAL-INTERVAL-CORE-v0.2.py
+
+v0.3 source:
+https://github.com/naydenov54-netizen/OMEGA-ISOP/blob/main/RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-C1-RATIONAL-INTERVAL-CORE-v0.3.py
+
+v0.3 post-patch verification:
+https://github.com/naydenov54-netizen/OMEGA-ISOP/blob/main/RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-C1-V0.3-POST-PATCH-INDEPENDENT-VERIFICATION-2026-12-19-v0.1.txt
+
+======================================================================
+8. CHECKPOINT CONTROL
+======================================================================
+
+RECORD TYPE:
+VERSION LINEAGE / AUDIT BOUNDARIES ONLY.
+
+STATUS:
+RESEARCH RESULTS ONLY.
+
+SOURCE FILES:
+PRESERVED UNCHANGED.
+
+MASTER HANDOFF:
+UNCHANGED.
+
+ACTIVE RESEARCH REGISTER:
+UNCHANGED.
+
+FROZEN ARCHITECTURE / FROZEN CORE:
+UNCHANGED.
+
+ARCHITECTURE INTEGRATION:
+NONE.
+
+END OF N2-C.1 VERSION LINEAGE AND AUDIT BOUNDARIES
