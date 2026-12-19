@@ -1,0 +1,498 @@
+OMEGA-ISOP / RL-027
+S8.12 — QUANTITATIVE PURITY GAP AND SPECTRAL STABILITY
+INDEPENDENT ANALYTICAL AUDIT: TASK E AND TASK F
+2026-12-19
+VERSION v0.1
+
+DOCUMENT STATUS
+RECEIVED ANALYTICAL AUDIT REPORT.
+Repository/source verification was NOT performed by the report author.
+This document records the submitted analysis. Its mathematical claims have not
+yet been independently accepted into the OMEGA-ISOP research record.
+No Frozen Core or Frozen Architecture change is authorized by this document.
+
+SOURCE / PROVENANCE
+This report is based only on the mathematical definitions and formulas supplied
+in the audit directive. No repository, checkpoint, or source file was inspected.
+The report author explicitly did not verify GitHub contents or execute repository
+artifacts. Tasks A-D of the original directive remain outside this report.
+
+======================================================================
+0. EXPLICIT ASSUMPTIONS AND MISSING DEFINITIONS
+======================================================================
+
+A1. rho_ABE is pure; rho_AE, rho_A, rho_E are its marginals; beta_B = rho_B.
+    Thus the nonzero spectra of rho_AE and rho_B coincide:
+    b = spec_+(rho_AE) = spec_+(rho_B), r = rank(rho_B).
+
+A2. tau = ||rho_AE - rho_A tensor rho_E||_1 is the unnormalized trace norm,
+    with 0 <= tau <= 2.
+
+A3. t' is the spectrum of rho_E, p is the spectrum of rho_A,
+    d = dim A, and m = ceil(r/d). diag(t') denotes rho_E in its eigenbasis.
+
+A4. Definitions of Q_A, kappa, and their relation to rho_AB (including Ky Fan,
+    Delta, and s_*) were not supplied. The only baseline relation used is:
+    Q_A <= F_d(s_*), s_* = max(kappa/2, kappa-Delta, 0).
+
+A5. The tail is interpreted as
+    T = Tr[(1-P)(rho_A tensor rho_E)],
+    where P projects onto supp(rho_AE). Under this interpretation T <= tau/2.
+
+A6. The report sets p = alpha_kappa to isolate the grouping issue.
+    This equality was not established from the supplied definitions.
+    If p != alpha_kappa, an additional term ||p-alpha_kappa||_1 is required.
+
+======================================================================
+TASK E — S8.12-10 FINITE-EPSILON CLOSURE
+======================================================================
+
+E1. MONOTONICITY AND INVERTIBILITY OF F_d
+Claimed status: ANALYTICALLY VERIFIED.
+
+For d >= 2 and x in [1/d,1], define
+    S(x) = h(x) + (1-x)ln(d-1)
+    P(x) = x^2 + (1-x)^2/(d-1)
+    F_d(s) = P(x(s)).
+
+Derivative:
+    S'(x) = ln((1-x)/((d-1)x)) < 0 for x > 1/d.
+Also S(1/d)=ln d and S(1)=0. Hence x(s) is uniquely defined,
+continuous, and strictly decreasing on [0,ln d].
+
+    P'(x) = 2(dx-1)/(d-1) > 0 for x > 1/d.
+
+Therefore F_d = P o x is continuous and strictly decreasing, with
+    F_d(0)=1
+    F_d(ln d)=1/d.
+
+Thus F_d maps [0,ln d] bijectively onto [1/d,1], and F_d^(-1)
+is continuous and strictly decreasing.
+
+Limitation: the maximal-purity envelope property itself is treated as
+previously established baseline, not reproved in this audit.
+
+E2. DERIVATIVE AND ENDPOINT BEHAVIOUR
+Claimed status: ANALYTICALLY VERIFIED.
+
+    F_d'(s) =
+    2(dx-1) / ((d-1) ln((1-x)/((d-1)x))), x=x(s).
+
+This is negative for x in (1/d,1).
+
+At s -> ln d, writing x=1/d+delta gives
+    F_d - 1/d = d*delta^2/(d-1) + O(delta^3)
+    ln d - s = d^2*delta^2/(2(d-1)) + O(delta^3)
+and hence
+    F_d'(ln d) = -2/d.
+
+At s -> 0, x -> 1, the numerator tends to 2 while the logarithmic
+denominator tends to -infinity, so F_d'(0)=0.
+
+Consequently the inverse slope becomes unbounded near F=1.
+Constants converting epsilon into eta can degenerate as kappa -> 0.
+
+E3. DOMAIN OF F_d^(-1)(F0-epsilon)
+Claimed status: VERIFIED WITH CONDITIONS.
+
+Assume d >= 3 and 0 < kappa < 2 ln d, and set s0=kappa/2,
+F0=F_d(s0), epsilon=F0-Q_A. Then
+    eta(epsilon) = F_d^(-1)(F0-epsilon)-s0
+                 = F_d^(-1)(Q_A)-kappa/2.
+
+Required conditions:
+C1. Q_A >= 1/d, so that Q_A belongs to the range of F_d.
+    This is automatic if Q_A is the purity of a d-dimensional state,
+    but not necessarily if it is the purity of a state on dimension dn.
+
+C2. s_* <= ln d, so F_d(s_*) is defined under the stated domain.
+    If kappa-Delta > ln d, the baseline inequality needs an additional
+    convention or a separately justified extension of F_d.
+
+If C1 and C2 hold, Q_A <= F_d(s_*) <= F_d(kappa/2)=F0,
+because s_* >= kappa/2 and F_d is decreasing. Therefore epsilon >= 0,
+eta >= 0, and eta <= ln d-kappa/2.
+
+E4. QUANTITATIVE EPSILON-TO-ETA CONTROL
+Claimed status: ANALYTICALLY VERIFIED, pointwise in the stated domain.
+
+By the mean value theorem,
+    epsilon = |F_d'(xi)| eta
+for some xi in [s0,s0+eta]. Since |F_d'| is continuous and nonzero
+on [s0,ln d], its minimum there is positive. Thus
+    eta <= epsilon / min_{s in [s0,ln d]} |F_d'(s)|.
+
+The constant depends on d and kappa and degenerates as kappa -> 0.
+Monotonicity of |F_d'| has not been established. No uniform estimate
+over the full open domain 0<kappa<2 ln d is claimed.
+
+E5. PINSKER AND TRACE-NORM NORMALIZATION
+Claimed status: ANALYTICALLY VERIFIED.
+
+In nats,
+    I(A:E) = D(rho_AE || rho_A tensor rho_E).
+
+Quantum Pinsker with the unnormalized trace norm gives
+    D(rho||sigma) >= (1/2)||rho-sigma||_1^2.
+
+Therefore
+    tau <= sqrt(2 I(A:E)).
+For normalized trace distance Tnorm=tau/2:
+    Tnorm <= sqrt(I(A:E)/2).
+
+Consequently tau <= 2 sqrt(eta) follows if
+    I(A:E) <= 2 eta.
+
+For pure ABE,
+    I(A:E)=S(A)+S(E)-S(AE)=S(A)+S(AB)-S(B).
+
+The report notes that Fannes/Audenaert/AFW continuity inequalities
+bound entropy differences from trace distance; they do not reverse
+the implication to obtain a dimension-free trace-distance bound from
+a small entropy gap. Pinsker is the relevant direction for tau.
+
+E6. MISSING INFORMATION-THEORETIC LEMMA
+Claimed status: INCOMPLETE.
+
+The necessary missing implication is
+    (E*) Q_A <= F_d(kappa/2 + I(A:E)/2),
+with kappa/2 + I(A:E)/2 <= ln d.
+
+If E* holds, monotonicity of F_d yields
+    kappa/2 + I(A:E)/2 <= F_d^(-1)(Q_A)
+                         = kappa/2 + eta,
+hence I(A:E) <= 2 eta, and Pinsker gives tau <= 2 sqrt(eta).
+
+The supplied baseline Q_A <= F_d(s_*) only implies a lower bound
+on eta relative to s_*-kappa/2. It does not provide an upper bound
+on I(A:E). E* is not included in the supplied baseline and is not proved.
+
+E7. ZERO EIGENVALUES / SUPPORT
+Claimed status: ANALYTICALLY VERIFIED.
+
+Let Pi_A and Pi_E be support projectors. The report uses
+    1-Pi_A tensor Pi_E
+    <= (1-Pi_A) tensor 1 + 1 tensor (1-Pi_E)
+to conclude
+    supp(rho_AE) subseteq supp(rho_A) tensor supp(rho_E).
+
+Thus D(rho_AE || rho_A tensor rho_E) is finite on the relevant support.
+Full rank is not required for Pinsker.
+
+E8. DIMENSIONAL DEPENDENCE
+eta and I(A:E) are measured in nats; tau is dimensionless.
+Pinsker itself introduces no dim(A) or dim(E) factor.
+The dimension d enters through F_d, kappa, and the constant in E4.
+
+TASK E — REPORT CONCLUSION
+
+Analytically established in the submitted report:
+- E1, E2, E5, E7.
+- E3 under C1-C2.
+- E4 pointwise under the stated domain.
+
+Conditional:
+- tau <= 2 sqrt(eta), only if E* is proved.
+
+Not established:
+- E* linking epsilon to I(A:E).
+- A uniform epsilon-to-eta constant as kappa -> 0.
+- The definitions needed to verify C1-C2 from the project's actual Q_A,
+  kappa, and Delta.
+
+Task E classification: INCOMPLETE.
+
+======================================================================
+TASK F — S8.12-12 GROUPING / MIRSKY COMPATIBILITY
+======================================================================
+
+F1. DISTINCT SPECTRAL DISTANCES
+
+For d dividing r:
+    delta_spec = min_pi min_{u in Delta_m}
+                ||b - pi(alpha tensor u)||_1.
+
+For nondivisible r:
+    delta_spec^(pad) = min_pi min_{u in Delta_m}
+                       ||b^0 - pi(alpha tensor u)||_1.
+
+The report keeps these quantities distinct. Here m=ceil(r/d), and b^0
+is b padded with zeros to length dm when necessary.
+
+For vectors, minimizing L1 over all permutations is achieved by sorting.
+
+F2. MIRSKY, TAIL, AND RANK FACTS
+Claimed status: ANALYTICALLY VERIFIED under A1-A5.
+
+(a) Lidskii-Mirsky:
+    D := ||sort(b^0)-sort(p tensor t')||_1
+       <= ||rho_AE-rho_A tensor diag(t')||_1
+       = tau
+under diag(t')=rho_E. The directive's weaker bound D<=2tau follows.
+
+(b) For P projecting onto supp(rho_AE), Tr(P rho_AE)=1. Since
+X=rho_A tensor rho_E-rho_AE is traceless Hermitian,
+    T=Tr[(1-P)(rho_A tensor rho_E)] <= tau/2.
+
+(c) supp(rho_AE) subseteq supp(rho_A) tensor supp(rho_E) gives
+    r <= d rank(rho_E),
+so k=rank(rho_E) >= ceil(r/d)=m.
+
+F3. DIAGNOSTIC VECTOR EXAMPLE
+
+d=2, r=2, p=(0.8,0.2), t'=(0.7,0.3), b=(0.8,0.2).
+
+    p tensor t' = (0.56,0.24,0.14,0.06).
+
+Unrestricted sorted L1 distance:
+    0.24+0.04+0.14+0.06 = 0.48.
+
+A fixed column-to-block assignment gives 0.60:
+    column 1 against block (0.8,0.2): 0.24+0.06=0.30
+    column 2 against zero block: 0.24+0.06=0.30.
+
+The report cautions that this is a fixed assignment illustration,
+not a quantum countermodel and not a proof that the minimized
+delta_spec^(pad) bound fails. For r=d=2, m=1 and alpha=p,
+delta_spec=0 is possible with u=(1).
+
+F4. TRUNCATION LEMMA
+Claimed status: ANALYTICALLY VERIFIED.
+
+Let t'=(c_1,c_2,...) be sorted, let
+    g = sum_{j>m} c_j < 1,
+and let y be the sorted vector obtained from p tensor
+(c_1,...,c_m,0,...), while f=sort(p tensor t').
+
+The report argues:
+1. y is a submultiset of f, hence f_i >= y_i coordinatewise.
+2. ||f-y||_1 = g.
+3. With u=(c_1,...,c_m)/(1-g), one has
+       p tensor u = y/(1-g),
+   and ||y-p tensor u||_1=g.
+4. By the triangle inequality,
+       delta_spec^(pad) <= D+2g.
+
+Therefore:
+    delta_spec^(pad) <= D+2g <= 2tau+2g
+using the directive's weaker D<=2tau.
+
+Consequences:
+- If g<=tau/2, the displayed bound is 3tau, not 2tau.
+- If g=0 (rank(rho_E)=m), then delta_spec^(pad)<=D<=2tau.
+
+The report emphasizes that tail T and column tail g are different:
+T is mass outside the largest N=dm eigenvalues of p tensor t';
+g is mass in columns j>m. T<=g is stated, but no reverse bound
+g<=cT is established.
+
+F5. ABSTRACT VECTOR COUNTEREXAMPLE
+Claimed status: REFUTES the general vector implication.
+
+Let d=2, r=2, m=1, p=(1-q,q), t'=(1/2,1/2), b=(1/2,1/2),
+where 0<q<1/2.
+
+Then
+    p tensor t'=((1-q)/2,(1-q)/2,q/2,q/2),
+    D=2q,
+    delta_spec=||b-p||_1=1-2q.
+
+As q->0, D->0 while delta_spec->1. Thus small unrestricted
+sorted distance alone cannot imply a continuity bound for delta_spec
+with Phi(0)=0.
+
+F6. QUANTUM FAMILY COUNTEREXAMPLE TO THE STANDALONE LEMMA
+Claimed status: quantum counterexample to the standalone implication,
+but NOT established as a counterexample to the full S8.12 closure.
+
+Set d=2, |B|=|E|=r=2k0, k0>=1, and 0<q<1. Define
+    |phi> = sqrt(1-q)|0> + sqrt(q)|1>
+and
+    |Psi> = r^(-1/2) sum_{i=1}^r |psi_i>_AE |b_i>_B,
+where the |b_i> are orthonormal and
+    |psi_i> = |0,e_i> for odd i,
+    |psi_i> = |phi,e_i> for even i.
+
+The report computes:
+    rho_B = I/r,
+    rho_E = I/r,
+    rank(rho_B)=r,
+    rho_A = (1/2)|0><0|+(1/2)|phi><phi|.
+
+The eigenvalues of rho_A are
+    lambda_plus/minus = (1 +/- sqrt(1-q))/2.
+
+For this family the report obtains:
+    tau = ||rho_AE-rho_A tensor rho_E||_1 = sqrt(q),
+    D = ||sort(b)-sort(p tensor t')||_1
+      = 1-sqrt(1-q),
+    T = lambda_minus <= tau/2,
+    I(A:E)=H(lambda_plus,lambda_minus) -> 0 as q->0.
+
+For alpha=p and m=k0, it gives the lower bound
+    delta_spec >= 1-2*k0*lambda_minus,
+so delta_spec tends to 1 as q->0. For d=2,r=2,k0=1,
+    delta_spec = lambda_plus-lambda_minus = sqrt(1-q).
+
+Classification carefully limited by the report:
+- This is a genuine quantum-state construction for the standalone
+  implication based only on purity, small tau, Mirsky distance,
+  tail, rank, and p=alpha.
+- The report does NOT establish that the family satisfies the
+  additional full-closure hypotheses involving epsilon, Q_A, kappa,
+  rho_AB, and the project's Ky Fan relation, because those definitions
+  were not supplied.
+- It is therefore not a counterexample to the complete S8.12 closure
+  unless those additional hypotheses are checked and satisfied.
+
+F7. METHOD REVIEW
+
+Combinatorial:
+Top-N sorted product entries need not correspond to the first m
+columns. For nonuniform p, column/block alignment can fail.
+
+Majorization:
+The truncation argument yields the D+2g estimate, with the extra
+column-tail term g.
+
+Optimization:
+Independent minimization of unrestricted permutation and grouping
+does not establish a jointly compatible minimizer.
+
+Transport:
+Sorted L1 is the one-dimensional optimal transport distance.
+Restricting transport to a column/block assignment is a different
+optimization problem and can be more expensive.
+
+Quantum structure:
+Purity gives b=spec(rho_AE), support inclusion, and k>=m.
+The submitted analysis finds no upper bound on g from these facts alone.
+
+TASK F — REPORT CONCLUSION
+
+Claimed analytically established:
+- Mirsky estimate and tail estimate under the stated assumptions.
+- rank(rho_E)>=ceil(r/d).
+- delta_spec^(pad)<=D+2g.
+- delta_spec^(pad)<=2tau if rank(rho_E)=m and D<=2tau.
+
+Conditional:
+- delta_spec^(pad)<=3tau if g<=tau/2.
+- Any stronger bound requires a separate control of g.
+
+Refuted:
+- The general abstract implication from small unrestricted Mirsky
+  distance to small grouped spectral distance.
+
+Standalone quantum implication:
+- The constructed family is reported to refute the standalone lemma
+  under the limited assumptions listed in F6.
+- It does not settle the full closure because epsilon-related
+  hypotheses have not been checked.
+
+Not verified:
+- Grouping compatibility under the complete S8.12 hypotheses.
+- A bound g<=c*tau or g<=c*sqrt(eta) from the full closure assumptions.
+- Whether small epsilon excludes the F6 family.
+
+Task F classification: NOT VERIFIED for the full grouping/Mirsky closure.
+
+======================================================================
+3. CONSOLIDATED RESULTS
+======================================================================
+
+PROVEN IN THE SUBMITTED ANALYTICAL REPORT
+1. F_d is a continuous strictly decreasing bijection
+   [0,ln d] -> [1/d,1].
+2. F_d'(ln d)=-2/d and F_d'(0)=0.
+3. tau<=sqrt(2 I(A:E)) for unnormalized trace norm and nats.
+4. Relative entropy is finite on the relevant support without full rank.
+5. The stated Mirsky and tail bounds follow under A1-A5.
+6. rank(rho_E)>=ceil(r/d).
+7. delta_spec^(pad)<=D+2g.
+8. The abstract vector implication in F5 is false.
+9. The F6 quantum construction refutes the standalone implication
+   under its stated limited hypotheses.
+
+VALID ONLY WITH ADDITIONAL CONDITIONS
+1. tau<=2sqrt(eta) requires E*.
+2. eta requires Q_A>=1/d and s_*<=ln d.
+3. delta_spec^(pad)<=3tau requires g<=tau/2 and D<=2tau.
+4. delta_spec^(pad)<=2tau follows when g=0 and D<=2tau.
+
+NOT ESTABLISHED
+1. E*: Q_A<=F_d(kappa/2+I(A:E)/2).
+2. Uniform epsilon-to-eta control as kappa->0.
+3. Grouping compatibility with constant 2 under the full closure assumptions.
+4. A bound on g from epsilon or eta.
+5. Whether the F6 family satisfies or violates the full closure hypotheses.
+
+======================================================================
+4. EXACT MATHEMATICAL GAPS IDENTIFIED
+======================================================================
+
+P1. TASK E:
+Missing lemma connecting epsilon to I(A:E), such as E*.
+
+P2. TASK E:
+Q_A, kappa, and Delta are not defined in the supplied directive,
+so domain conditions and the actual closure implication cannot be checked.
+
+P3. TASK F:
+Missing grouping-tail lemma controlling
+    g = sum_{j>m} c_j
+by tau, eta, or epsilon. Without it, D+2g does not close.
+
+P4. TASK F:
+The identity p=alpha_kappa is assumed for isolation but not derived.
+
+P5. TASK F:
+It is unknown whether small epsilon forces rank dominance of rho_E,
+k=m, or a small column tail g.
+
+======================================================================
+5. MINIMAL NEXT RESEARCH STEPS
+======================================================================
+
+1. State the exact project definitions of Q_A, kappa, Delta, alpha_kappa,
+   and their relation to rho_AB and rho_A.
+2. Substitute the F6 family into those definitions and compute Q_A,
+   F_d(kappa/2), and epsilon as q->0.
+3. If epsilon remains bounded away from zero, the family is excluded
+   from the near-attainment regime; then investigate a grouping-tail
+   estimate under the actual near-attainment hypotheses.
+4. If epsilon tends to zero, test whether the full S8.12 grouping
+   conclusion is contradicted.
+5. Independently prove or refute a lemma of the form
+       epsilon small => sum_{j>m} c_j <= C*sqrt(eta)
+   or another explicitly quantified bound.
+6. Do not infer grouping compatibility from unrestricted Mirsky matching.
+
+======================================================================
+6. FINAL CLASSIFICATION OF THIS REPORT
+======================================================================
+
+S8.12-10: INCOMPLETE.
+The report claims E1-E5 and E7 analytically verified under the stated
+definitions/conditions. The decisive implication E* is not proved.
+The estimate tau<=2sqrt(eta) is conditional, not unconditional.
+
+S8.12-12: NOT VERIFIED.
+The unrestricted Mirsky-to-grouping implication is false in the
+abstract vector setting. A standalone quantum construction is supplied,
+but it is not shown to satisfy the full epsilon/near-attainment hypotheses.
+The D+2g truncation estimate is the strongest established general
+grouping estimate in this report. The 2tau estimate requires g=0;
+the 3tau estimate requires g<=tau/2 and D<=2tau.
+
+S8.12 overall: NOT VERIFIED.
+
+Frozen Core / Frozen Architecture:
+No changes proposed or authorized.
+
+REPOSITORY STATUS:
+This report is an analytical submission only. It does not verify
+repository artifacts, does not complete Tasks A-D, does not modify
+the theory, and does not authorize architecture integration.
+
+END OF REPORT.
