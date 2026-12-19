@@ -1,0 +1,250 @@
+OMEGA-ISOP / RL-027 / D4-D6
+136-ONE-ROW-OMISSION — ПОВТОРНА НЕЗАВИСИМА ПРОВЕРКА
+DATE: 2026-12-19
+VERSION: 0.1
+STATUS: RESEARCH RESULTS ONLY
+EVIDENCE CLASS: EXACT JSON IDENTITY + EXACT RATIONAL CHECKER EXECUTION
+SCOPE: RECONSTRUCTED RL-027 / S8.12 / d=4 / D6 LP DOMAIN ONLY
+ARCHITECTURE INTEGRATION: NONE
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+
+======================================================================
+1. ЦЕЛ И ГРАНИЦА НА ПРОВЕРКАТА
+======================================================================
+
+Този checkpoint документира повторна проверка на:
+- оригиналния D4-D6 exact-certificate JSON;
+- 136 one-row-omission replacement JSON;
+- съответните Python checker източници;
+- несъответствието max_dual_support=22 срещу наблюдаван максимум 24.
+
+Проверката е отделна от S812-10 N2-C1 / N2-B.2 / N2-B.3.
+Не се пренасят резултати между тези линии.
+
+======================================================================
+2. ИДЕНТИЧНОСТ НА JSON АРХИВИТЕ
+======================================================================
+
+A. ORIGINAL D6 CERTIFICATES
+
+GitHub path:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-S8.12-D4-D6-EXACT-CERTIFICATES.json
+
+Library path:
+ /OMEGA-ISOP/Research Archive/RL-027-D6/OI-RL-027-S8.12-D4-D6-EXACT-CERTIFICATES.json
+
+Size: 3,011,453 bytes
+SHA-256:
+eae456b8bfbdb4b6e5e26847dabe0b4bdcd6b3fd57aff880c30fe63192e5ff2d
+
+Структурна проверка:
+- JSON syntax: PASS
+- duplicate object keys: 0
+- floating-point JSON numbers: 0
+- certificate records: 8,800
+- unique case keys: 8,800
+- no duplicate case keys: PASS
+
+B. 136 ONE-ROW-OMISSION REPLACEMENT CERTIFICATES
+
+GitHub split paths:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-D4-D6-136-ONE-ROW-OMISSION-REPLACEMENT-CERTIFICATES.json.part-001-of-005
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-D4-D6-136-ONE-ROW-OMISSION-REPLACEMENT-CERTIFICATES.json.part-002-of-005
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-D4-D6-136-ONE-ROW-OMISSION-REPLACEMENT-CERTIFICATES.json.part-003-of-005
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-D4-D6-136-ONE-ROW-OMISSION-REPLACEMENT-CERTIFICATES.json.part-004-of-005
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-D4-D6-136-ONE-ROW-OMISSION-REPLACEMENT-CERTIFICATES.json.part-005-of-005
+
+Library path:
+ /OMEGA-ISOP/Research Archive/RL-027-D6/OI-RL-027-D4-D6-136-ONE-ROW-OMISSION-REPLACEMENT-CERTIFICATES.json
+
+Part byte lengths:
+001: 1,500,000
+002: 1,500,000
+003: 1,500,000
+004: 1,500,000
+005: 1,309,850
+
+Part SHA-256:
+001: 898e799381faa7fff1a2397af830e016f241453744ffb869d8a371edd47bfc18
+002: 3f5ed400841e5373fccd121fc75903cb8d67953db4c431dd20859718d1684f42
+003: 97ce1bb9c1e83976eaa9ca4e5ad1819551707ac2952e66a1529dad5096d28e2c
+004: 598a7f6b15145bb64087dc9a3d10ac46a09c598c7228c5efb25a08ec087a189e
+005: a7357f3b59e042d8b99055e47cbe9a89836ea4f4086eccd9cb4b739d2c11d967
+
+Reconstruction rule:
+Concatenate parts 001 through 005 in numeric order with no separators
+and no inserted bytes.
+
+Reconstructed size: 7,309,850 bytes
+Reconstructed SHA-256:
+3aa6d6581d3b64027d90e2bc7925ecf8acc4e6c1c0ce479d1d7b23f9323996ef
+
+The reconstructed SHA-256 matches:
+- the published chunk manifest;
+- the materialized Library copy;
+- the replacement JSON expected digest.
+
+Structural check:
+- JSON syntax: PASS
+- duplicate object keys: 0
+- floating-point JSON numbers: 0
+- certificate records: 19,192
+- unique omission-case keys: 19,192
+- duplicate omission-case keys: 0
+- rational dual coefficient strings: canonical reduced form
+- maximum rational denominator: 239
+
+======================================================================
+3. EXACT CHECKER EXECUTION
+======================================================================
+
+ORIGINAL 8,800-CERTIFICATE ARCHIVE
+
+Checker:
+OI-RL-027-S8.12-D4-D6-CERTIFICATE-CHECKER-v1.2.py
+
+SHA-256:
+889fd8a3d4277422f4ae3da53c853df050fa4765afb796c8241141c4b513572e
+
+Execution result:
+RECORDS: 8800
+EXPECTED_CASES: 8800
+FAILED: 0
+MAX_DENOMINATOR: 264
+MAX_DUAL_SUPPORT: 24
+PREMISE_ROWS: 138
+AMBIENT_FACETS: 145
+SUPPORT_CELLS: 50
+RESULT: PASS
+
+136 REPLACEMENT-CERTIFICATE ARCHIVE
+
+Library checker v1.0:
+OI-RL-027-D4-D6-136-ONE-ROW-OMISSION-CHECKER.py
+
+SHA-256:
+1f0a51cb0a9b613f9bbfa674fe37cf75fcec10ad0384e598be2418d52824440f
+
+Executed in normal Python mode against the materialized original and
+replacement JSON files.
+
+Execution result:
+BASELINE_PREMISES: 136
+REMOVED_ROWS: (23, 658)
+ONE-ROW_OMISSION_TESTS: 136
+REPLACEMENT_CERTIFICATES: 19192
+EXPECTED: 19192
+COVERAGE: PASS
+EXACT_STATIONARITY: PASS
+EXACT_DUAL_OBJECTIVE_ZERO: PASS
+MAX_DENOMINATOR: 239
+MAX_DUAL_SUPPORT: 24
+REPLACEMENT_JSON_BYTES: 7309850
+REPLACEMENT_JSON_SHA256:
+3aa6d6581d3b64027d90e2bc7925ecf8acc4e6c1c0ce479d1d7b23f9323996ef
+RESULT: PASS
+
+The GitHub hardened checker v1.1 is separately present:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-D4-D6-136-ONE-ROW-OMISSION-CHECKER-v1.1.py
+Git blob SHA: 265b54b7ebd0db5146fe44d14d00c5dd1726c400
+
+The v1.1 source replaces assert checks with always-on need() checks.
+Its optimized-mode mutation tests are documented in the 2026-12-12
+closure addendum. This session executed v1.0 in normal mode; it did
+not rerun v1.1 under -O/-OO.
+
+======================================================================
+4. MAX_DUAL_SUPPORT METADATA RECONCILIATION
+======================================================================
+
+Replacement JSON metadata:
+max_dual_support = 22
+
+Independent record scan:
+maximum support excluding equality multipliers = 22
+maximum total support including equality multipliers = 24
+
+The exact checker constructs:
+allm = inequality multipliers
+     + equality multipliers
+     + lower-bound multipliers
+     + upper-bound multipliers
+
+and reports len(allm), yielding 24.
+
+The metadata value 22 counts inequality and bound multipliers
+without equality multipliers. The closure addendum explicitly
+documents this convention.
+
+RESULT:
+22 versus 24 is a metric-definition difference, not a failed
+dual identity and not evidence of corrupted replacement records.
+No JSON was modified. No replacement archive was overwritten.
+
+======================================================================
+5. MATHEMATICAL CONCLUSIONS WITH EXACT SCOPE
+======================================================================
+
+Let P136 be the fixed 136-row premise set obtained from the
+recorded 138-row pool by excluding rows 23 and 658.
+
+The verified singleton result is:
+{654} => T
+where T={1,2,3,4,5,8,10}.
+
+For each r in P136 with r != 654:
+{654} subseteq P136\{r}
+therefore P136\{r} => T by monotonicity.
+
+For r=654, the 2,009 replacement certificates establish that
+P136\{654} also implies T. The remaining 6,791 original
+certificates do not use row 654 and remain valid.
+
+The 19,192 replacement records cover every expected affected
+case for all 136 omission tests. All exact stationarity and
+zero-dual-objective checks passed.
+
+The exact no-premise witness has objective -1/15.
+Therefore, within the reconstructed RL-027 LP domain:
+- all 136 baseline premises are individually redundant relative
+  to the other 135;
+- {654} is a sufficient singleton;
+- the minimum cardinality of a sufficient premise subset is 1;
+- uniqueness of the sufficient singleton is NOT established.
+
+======================================================================
+6. LIMITATIONS — NOT CLOSED BY THIS AUDIT
+======================================================================
+
+The following remain unresolved:
+- historical mathematical reason for selecting exactly rows 23
+  and 658 for exclusion from the 138-row pool;
+- full historical replay of the greedy reduction process;
+- uniqueness of {654} as a sufficient singleton;
+- correspondence of the reconstructed RL-027 Omega domain to the
+  canonical OMEGA-ISOP spectral/orthogonal domain;
+- derivation of the external Horn reduction from Frozen Core;
+- Horn feasibility equivalence to orthogonal realizability in the
+  required d=4 setting;
+- transfer to ISOP-Lambda-SPINE, CE-V, Canonical Volumes or the
+  canonical OMEGA-ISOP architecture.
+
+The results are conditional on the exact reconstructed LP domain,
+the listed target rows and the recorded conventions.
+
+No universal statement outside this domain is established.
+
+======================================================================
+7. GOVERNANCE
+======================================================================
+
+D4-D6 remains a separate audit line.
+No transfer to N2-C1, N2-B.2 or N2-B.3.
+No Frozen Core modification.
+No Frozen Architecture modification.
+No canonical definition or axiom change.
+No architecture integration.
+No CE-V promotion.
+No RL Registry change.
+
+END OF REINDEPENDENT VERIFICATION CHECKPOINT
