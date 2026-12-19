@@ -1,0 +1,394 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10 / N2-C.1
+
+N2-C.1 v0.3 — POST-PATCH EXECUTION AND INDEPENDENT SOURCE AUDIT
+DATE: 2026-12-19
+VERSION: 0.1
+RECORD TYPE: SOURCE PATCH, EXECUTION, AND INDEPENDENT MATHEMATICAL AUDIT
+STATUS: SOURCE-LEVEL ACCEPTANCE WITH CONDITIONS
+ARCHITECTURE INTEGRATION: NONE
+
+======================================================================
+1. REPOSITORY AND SOURCE IDENTITY
+======================================================================
+
+REPOSITORY:
+naydenov54-netizen/OMEGA-ISOP
+
+BRANCH:
+main
+
+BASE COMMIT BEFORE THIS CHECKPOINT:
+7fe9dbf0a763c07aef8fe13cd60a5487ff1d531a
+
+PRESERVED v0.2 SOURCE:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-C1-RATIONAL-INTERVAL-CORE-v0.2.py
+GIT BLOB SHA:
+e8c73324c288adb5261846cec89062fb56c1433f
+
+NEW v0.3 SOURCE:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-C1-RATIONAL-INTERVAL-CORE-v0.3.py
+GIT BLOB SHA:
+dfe468027100844ce220c2d7ad406fc6b026c3f8
+SHA-256:
+a1fa7280442ec7cab17dbf8d152e9e3d9ec8ea7f438fecbc3c71be3117818f83
+
+v0.3 is derived from the exact v0.2 GitHub readback. The arithmetic,
+interval, root-isolation, and tuple-evaluation code is unchanged.
+The only modification is exact Fraction serialization.
+
+======================================================================
+2. v0.2 RUNTIME DEFECT AND MINIMAL CORRECTION
+======================================================================
+
+On Python 3.13 with the default integer-to-decimal digit limit
+(4300 digits), the exact v0.2 benchmark and near-boundary CLI modes
+terminate during proof_tuple serialization.
+
+Failure:
+ValueError: Exceeds the limit (4300 digits) for integer string conversion.
+
+The failure occurs at str(v) for Fraction values in proof_tuple.
+It occurs after interval and proof-tuple calculations, during output
+serialization. It is not an interval-arithmetic failure.
+
+The exact v0.2 benchmark and near-boundary outputs both complete
+when run with PYTHONINTMAXSTRDIGITS=0. Their JSON outputs are
+identical to the v0.3 outputs.
+
+v0.3 adds:
+- _int_to_decimal_string(), using base-10^9 chunks;
+- _fraction_to_string(), serializing numerator and denominator
+  without invoking Python's large-integer decimal conversion limit;
+- replacement of the two proof_tuple str(Fraction) call sites.
+
+No global interpreter limit is disabled. No floating-point
+arithmetic is introduced. Exact rational values are preserved.
+
+The v0.3 patch is a runtime/output correction only. It does not
+change any mathematical formula, interval endpoint, root bracket,
+or conservative direction.
+
+======================================================================
+3. EXECUTION RESULTS
+======================================================================
+
+RUNTIME:
+Python 3.13
+
+v0.3 syntax compilation:
+PASS
+
+v0.3 CLI benchmark d=3, kappa=1:
+PASS, exit code 0.
+Exact proof_tuple contains all ten required entries.
+
+v0.3 CLI near-boundary stress test:
+PASS, exit code 0.
+Exact proof_tuple contains all ten required entries.
+
+v0.3 CLI additional d=4, kappa=1:
+PASS, exit code 0.
+Program status remains:
+RESEARCH OUTPUT — NOT INDEPENDENTLY VERIFIED.
+This is a test-only result, not a general-d certificate.
+
+Additional test-only probes:
+- d=8, kappa=1/10^6;
+- d=8, kappa=1/10^12;
+- d=100, kappa=1;
+- d=100, kappa=1/10^12.
+
+All four completed with exact rational proof tuples and all
+proof-tuple assertions passing.
+
+The exact rational inputs for these supplemental probes are
+recorded in the delivered JSON output artifact. The earlier audit
+checkpoint named d=8, tiny-kappa and d=100 cases but did not record
+their exact original input values. These probes must therefore not
+be described as byte-for-byte reproduction of unspecified inputs.
+
+======================================================================
+4. BENCHMARK AND STRESS VALUES
+======================================================================
+
+d=3, kappa=1:
+
+x0:
+[0.860797884196514040411329,
+ 0.860797884196514188441067]
+
+xmin:
+[0.712419831318569822068790,
+ 0.712419831318569970098528]
+
+rho0:
+[0.367782695912023582381143,
+ 0.367782695912023862695184]
+
+C:
+[1.735565391824047164762286,
+ 1.735565391824047725390367]
+
+Lmax:
+[2.515079964491807264589054,
+ 2.515079964491808499972961]
+
+c0:
+[0.338520620119585041589861,
+ 0.338520620119585278189209]
+
+A:
+[0.189543248992618244367728,
+ 0.189543248992618318382597]
+
+B:
+[0.022981444607989133364859,
+ 0.022981444607989160517069]
+
+E = r0:
+[0.003743230984044949842727,
+ 0.003743230984044961367958]
+
+Near-boundary d=3 input:
+kappa=1098612288668109691/500000000000000000
+
+xmin:
+[0.333333333629677023661012,
+ 0.333333333629828606111308]
+
+r0:
+[0.000000000000000000049398,
+ 0.000000000000000000049450]
+
+This is one stress input only. It is not a uniform near-boundary
+termination or complexity result.
+
+======================================================================
+5. PROOF-TUPLE VERIFICATION
+======================================================================
+
+For every executed test case, the exact rational proof tuple
+contains:
+
+rho0_lower
+C_upper
+c0_lower
+Lmax_upper
+x0_upper
+xmin_lower
+A_lower
+B_lower
+E_lower
+r0_lower
+
+Independent exact reconstruction verifies:
+
+C_upper = C.hi
+Lmax_upper = Lmax.hi
+
+A_lower = (xmin_lower - 1/d)/2
+
+B_lower =
+c0_lower /
+(2*(2*d/n + C_upper*Lmax_upper))
+
+E_lower =
+rho0_lower^2*(1-x0_upper)/(2*Lmax_upper)
+
+r0_lower = min(A_lower, B_lower, E_lower)
+
+and:
+
+r0_lower <= A_lower
+r0_lower <= B_lower
+r0_lower <= E_lower
+
+The B lower bound uses C.hi and Lmax.hi. The earlier incorrect
+use of C.lo is absent.
+
+The exact proof-tuple JSON artifact contains all ten exact rational
+strings for seven cases:
+d=3 benchmark, d=3 near-boundary stress, d=4, two d=8 cases,
+and two d=100 cases.
+
+Artifact SHA-256:
+890f0b2b4ac5da07a881ee9190dcb8f4d87ad7ec36e192d944c20f6dfac0e67f
+
+Artifact filename:
+OI-RL-027-N2-C1-v0.2-EXACT-PROOF-TUPLES.json
+
+======================================================================
+6. INDEPENDENT SOURCE AND MATHEMATICAL AUDIT
+======================================================================
+
+6.1. Exact rational interval operations
+
+Addition, subtraction, multiplication and reciprocal are the
+standard interval extensions. Multiplication checks all four
+endpoint products. Reciprocal rejects any denominator interval
+containing zero and reverses endpoints correctly on either
+positive or negative intervals.
+
+A separate randomized endpoint-containment test passed 5000
+rational interval cases.
+
+6.2. Logarithm enclosure
+
+For 1<=m<=2:
+z=(m-1)/(m+1), 0<=z<=1/3,
+
+ln(m)=2*sum_(j>=0) z^(2j+1)/(2j+1).
+
+After N terms, the positive tail is bounded by:
+
+2*z^(2N+1)/((2N+1)*(1-z^2)).
+
+The source uses this exact rational remainder bound.
+
+For a positive rational q, binary scaling gives:
+q=2^k*m, 1<=m<2.
+
+The interval operation k*ln(2)+ln(m) remains outward for negative
+as well as positive k. No floating-point arithmetic is used.
+
+Independent high-precision Decimal comparisons confirmed the
+ln_point enclosures at representative small, unit, intermediate,
+large, and binary-scaled rational inputs.
+
+6.3. Binary entropy and f_d
+
+h_point uses interval products with exact rational x and
+outward logarithm bounds.
+
+h_interval uses concavity of binary entropy, endpoint minima,
+and the maximum ln(2) when 1/2 belongs to the interval.
+
+For d>=3:
+f_d(x)=h(x)+(1-x)*ln(d-1)
+is strictly decreasing on (1/d,1), with derivative:
+f_d'(x)=-ln((d-1)*x/(1-x))<0.
+
+The endpoint range enclosure in f_interval is therefore
+outward and correctly oriented.
+
+Independent high-precision Decimal comparisons confirmed
+h_point enclosures at six rational arguments.
+
+6.4. Root isolation
+
+The root isolator retains every dyadic interval whose certified
+endpoint ranges do not exclude the target. It discards an interval
+only when the lower enclosure at its right endpoint exceeds the
+target, or the upper enclosure at its left endpoint is below
+the target.
+
+The atanh tail decreases geometrically because z<=1/3.
+The number of terms increases with subdivision depth.
+For each fixed interior rational target, monotonicity and
+continuity give a unique interior root; intervals separated
+from that root are eventually discarded, while retained intervals
+shrink to the root. Exact subdivision-endpoint overlap is safe:
+both adjacent intervals may be retained, and their hull still
+shrinks to zero.
+
+For xmin, the source encloses ln(d), forms the rational interval
+for s1, isolates roots at both rational endpoints, and combines
+them in the correct reverse order because f_d is decreasing.
+
+Independent endpoint-sign checks passed for:
+- d=3, kappa=1;
+- d=4, kappa=1;
+- d=8, kappa=1/10^6;
+- d=100, kappa=1.
+
+6.5. Joint tuple
+
+The analytic N2-C.1 endpoint checkpoint establishes:
+- Lmax at x0;
+- rho0 at xmin by monotonicity of (R-1)/ln(R)-1;
+- c0 at xmin by strict monotonicity of g(x)=(1-x)*M(R(x))/n.
+
+The source uses these endpoint identities and outward rational
+bounds. The directions for rho0, C, Lmax, c0, A, B and E are
+consistent with positivity and the stated monotonicities.
+The minimum interval is formed by taking the minimum of the
+respective lower and upper endpoints.
+
+Independent exact reconstruction of the proof tuple passed for
+all seven cases. Independent high-precision Decimal evaluation
+of the underlying constants fell inside the computed intervals
+for all seven cases.
+
+The Decimal comparisons are cross-checks, not proofs. The
+mathematical soundness rests on the exact rational interval
+operations, atanh remainder, monotonicity arguments, and
+root-isolation logic described above.
+
+======================================================================
+7. CLASSIFICATION
+======================================================================
+
+N2-C.1 ANALYTIC ENDPOINT REDUCTION:
+VERIFIED, unchanged.
+
+v0.2 SOURCE:
+ARITHMETIC OUTPUT EXECUTED WITH PYTHON DIGIT-LIMIT OVERRIDE;
+DEFAULT CLI SERIALIZATION DEFECT IDENTIFIED.
+
+v0.3 SOURCE:
+SYNTAX VERIFIED.
+BENCHMARK AND STRESS CLI MODES PASS UNDER DEFAULT PYTHON 3.13.
+EXACT PROOF-TUPLE SERIALIZATION VERIFIED.
+SOURCE-LEVEL MATHEMATICAL AUDIT ACCEPTED WITH CONDITIONS.
+
+N2-C.1 INTERVAL PREPROCESSING:
+VERIFIED WITH CONDITIONS for the stated domain
+d>=3 and 0<kappa<2*ln(d), subject to exact rational arithmetic
+and the analytic monotonicity/termination arguments.
+
+GENERAL-d NUMERICAL CERTIFICATE:
+NOT PRODUCED.
+
+epsilon_far NUMERICAL CERTIFICATE:
+NOT PRODUCED.
+
+TWO-DIMENSIONAL BRANCH-AND-BOUND:
+NOT YET STARTED IN THIS RECORD.
+
+No universal complexity bound near kappa -> 2*ln(d) is claimed.
+No S8.12 phase upgrade.
+No change to S812-10 classification.
+No grouping/Mirsky compatibility claim.
+No Frozen Core or Frozen Architecture change.
+No canonical definition, axiom, registry or dependency change.
+No architecture integration.
+
+======================================================================
+8. NEXT CONTROLLED TASK
+======================================================================
+
+The v0.3 interval preprocessing source has passed the required
+post-patch execution and source-level audit with conditions.
+
+The next authorized mathematical task is to begin the
+two-dimensional certified branch-and-bound for epsilon_far,
+using only the corrected N2-B.2 algorithm specification and the
+verified N2-C.1 constants.
+
+The branch-and-bound must:
+- cover the complete compact domain;
+- preserve every feasible point under interval pruning;
+- use outward-rounded constraint and objective enclosures;
+- remove parent boxes when replaced by children;
+- certify a strictly feasible rational upper-bound point;
+- retain a complete processed-box record;
+- compute the global lower bound over the complete current partition;
+- stop only with a certified interval
+  L_cert <= epsilon_far <= U_cert
+  and U_cert-L_cert <= requested tolerance.
+
+No numerical epsilon_far result may be inferred from this
+preprocessing checkpoint.
+
+END OF CHECKPOINT
