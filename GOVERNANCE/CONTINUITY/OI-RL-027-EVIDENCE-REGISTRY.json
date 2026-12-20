@@ -131,6 +131,59 @@
       "sha256_status": "NOT_RECOMPUTED",
       "role": "Active Research Register v4.1 with additive live-pointer reconciliation addendum",
       "readback": "FETCHED_FROM_MAIN"
+    },
+    {
+      "id": "N2B3-D4-K1-PRIMARY-CERTIFICATE",
+      "path": "RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S812-10-N2-B3-EPSILON-FAR-D4-K1-CERTIFICATE-AND-INDEPENDENT-AUDIT-2026-12-19-v0.1.txt",
+      "git_blob_sha1": "5be41fcbdb77ff3767ecb3e3e7db8184035a7d11",
+      "sha256": null,
+      "sha256_status": "NOT_RECOMPUTED",
+      "role": "Primary N2-B.3 d=4,kappa=1 numerical certificate and reported independent reproduction",
+      "readback": "FETCHED_FROM_MAIN",
+      "limitations": [
+        "Second independent implementation is reported but its source path and SHA-256 are not pinned in the repository record.",
+        "Full independent C1/C2/U/R leaf replay remains outstanding."
+      ]
+    },
+    {
+      "id": "N2B3-D4-K1-STRUCTURAL-RECHECK",
+      "path": "RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-D4-K1-STRUCTURAL-RECHECK-2026-12-19-v0.1.txt",
+      "git_blob_sha1": "097fd32845e98352ffc36ac3129ed2b4ed93935e",
+      "sha256": null,
+      "sha256_status": "NOT_RECOMPUTED",
+      "role": "Partial independent structural recheck of N2-B.3 prefix tree",
+      "readback": "FETCHED_FROM_MAIN",
+      "verification_scope": "Tree decoding, token consumption, split/leaf counts and exact rational certificate-width arithmetic",
+      "limitations": [
+        "Does not verify all leaf witnesses.",
+        "Does not independently reconstruct L_cert from the retained frontier.",
+        "Does not fully recompute U_cert."
+      ]
+    },
+    {
+      "id": "N2B3-D4-K1-F3-GRID-V04",
+      "path": "RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B3-D4-K1-F3-RESIDUAL-ENVELOPE-GRID-v0.4.txt",
+      "git_blob_sha1": "944cb4c9cd5df713bc11cb730da3e456c9789717",
+      "sha256": null,
+      "sha256_status": "NOT_RECOMPUTED",
+      "role": "F3 residual-envelope root grid for N2-B.3 d=4,kappa=1",
+      "readback": "FETCHED_FROM_MAIN",
+      "verification_scope": "Independent exact-rational endpoint-sign, width and P3 endpoint checks for 219 interior root brackets",
+      "limitations": [
+        "Grid component only; does not verify the full two-dimensional branch-and-bound certificate."
+      ]
+    },
+    {
+      "id": "N2B3-D4-K1-UPPER-POINT-CANDIDATE",
+      "path": "RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S812-10-N2-B2-EPSILON-FAR-D4-K1-UPPER-BOUND-CANDIDATE-2026-12-19-v0.1.txt",
+      "git_blob_sha1": "1d285f8dc633fadcb36bfb9293593bd2101b2f72",
+      "sha256": null,
+      "sha256_status": "NOT_RECOMPUTED",
+      "role": "Strictly feasible rational upper-point candidate for N2-B.3 d=4,kappa=1",
+      "readback": "FETCHED_FROM_MAIN",
+      "limitations": [
+        "Upper-bound candidate only; not a global lower-bound certificate."
+      ]
     }
   ],
   "verification_events": [
@@ -147,6 +200,20 @@
       "event_type": "REPOSITORY_SOURCE_CROSSCHECK",
       "status": "INCOMPLETE",
       "details": "Directly compared governing protocol, Active Research Register, Active State, Checkpoint Ledger, Evidence Registry, Continuity Master Handoff and Worklist v0.31. Confirmed findings C-01 through C-05. No mathematical claim was re-evaluated or promoted."
+    },
+    {
+      "id": "N2B3-F3-GRID-INDEPENDENT-CHECK-2026-12-20",
+      "artifact_id": "N2B3-D4-K1-F3-GRID-V04",
+      "event_type": "INDEPENDENT_EXACT_RATIONAL_COMPONENT_CHECK",
+      "status": "NUMERICALLY CHECKED",
+      "details": "Independent rational implementation using ln(m)=sum_{k=1}^N z^k/k, z=(m-1)/m, N=72, with exact positive tail bound z^(N+1)/((N+1)*(1-z)). Checked 219 interior root brackets, widths and exact P3 endpoint comparisons. This verifies the F3 grid component only."
+    },
+    {
+      "id": "N2B3-STRUCTURAL-REPLAY-2026-12-20",
+      "artifact_id": "N2B3-D4-K1-STRUCTURAL-RECHECK",
+      "event_type": "PARTIAL_STRUCTURAL_REPLAY",
+      "status": "NUMERICALLY CHECKED",
+      "details": "4,657 prefix tokens consumed; 2,328 split nodes; 2,329 terminal leaves; category counts C1=794, C2=3, U=392, R=1,140. Structural decoding only; full witness replay and L_cert/U_cert independent reconstruction remain not verified."
     }
   ],
   "note": "SHA-256 стойностите, отбелязани като reported, са преписани от посочените GitHub източници и не се представят като независимо преизчислени при създаването на този регистър."
