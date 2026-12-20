@@ -1,0 +1,413 @@
+OMEGA-ISOP
+ACTIVE CLAIM STATUS NORMALIZATION MATRIX
+DATE: 2026-12-20
+VERSION: 0.1
+TYPE: CLAIM-LEVEL GOVERNANCE / EVIDENCE CLASSIFICATION
+STATUS: PARTIAL — NINE ACTIVE-STATE CLAIM KEYS REVIEWED
+BRANCH: main
+GOVERNING VOCABULARY: GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
+GOVERNING PROTOCOL BLOB SHA-1: d67f3b7928de6680da7e0b4d3f0adc5b4a2e949f
+
+======================================================================
+1. SCOPE AND METHOD
+======================================================================
+
+Тази матрица нормализира деветте ключа, които присъстват в
+active_research.claim_status на OI-RL-027-ACTIVE-STATE.json към
+2026-12-20.
+
+Това НЕ е пълна нормализация на всички исторически твърдения в
+Worklist v0.31 или на всички научни твърдения в repository.
+Историческите записи не се пренаписват.
+
+За всеки ключ са разделени:
+- legacy_description: оригиналното свободно описание;
+- canonical_status: един от седемте официални статуса;
+- claim_scope: точното твърдение и област;
+- evidence: първичен източник и проверочни източници с Git blob SHA-1;
+- verification_scope: действително провереното;
+- limitations: непровереното или изключеното.
+
+Статусът се отнася до посоченото твърдение в заявения обхват, а не
+до цялата изследователска линия или до съседни задачи.
+
+Git blob SHA-1 идентификаторите не са SHA-256. Тази матрица не
+твърди ново преизчисляване на SHA-256.
+
+======================================================================
+2. NORMALIZED ACTIVE CLAIMS
+======================================================================
+
+CLAIM 1
+ID: S812-10_general_d_finite_epsilon_variational_modulus
+
+LEGACY DESCRIPTION:
+VERIFIED WITH CONDITIONS
+
+CANONICAL STATUS:
+PROVED
+
+CLAIM SCOPE:
+Общ-d вариационен finite-epsilon modulus при фиксирани d>=3,
+0<kappa<2*ln(d), крайни размерности и admissible rho_AB, при
+условията B1-B3 и коректното common-dimension zero-padding,
+посочени в независимия математически одит.
+
+PRIMARY PROOF:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-S812-10-EFFECTIVE-LOCALIZATION-CANDIDATE-2026-12-18-v0.1.txt
+Git blob SHA-1: 39ec1fe6383765f1db824f9b6a417c094cbe9fd7
+
+INDEPENDENT MATHEMATICAL AUDIT:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-S812-10-INDEPENDENT-AUDIT-GPT6-2026-12-18-v0.1.txt
+Git blob SHA-1: b2851efbfca8967cd4ab69af6a2b857b7d072c63
+
+VERIFICATION SCOPE:
+Одномерна редукция; локална chi-square оценка и Pinsker константи;
+положителност на rho0,c0,r0; локална линейна оценка; компактност и
+строга положителност на far-region; finite-epsilon оценки;
+общ-d product-tail/truncation/Mirsky transfer при a_min>0;
+вариационен modulus и положителна Gamma_bar граница.
+
+LIMITATIONS:
+epsilon_far е точен вариационен минимум върху компактна област.
+Не е установена елементарна затворена формула и не е даден
+сертифициран числен алгоритъм за произволни входове. Условията за
+използване на common-dimension zero-padding трябва да останат
+изрично записани. Не се твърди числена оценка за конкретен вход от
+този общ-d proof audit.
+
+----------------------------------------------------------------------
+CLAIM 2
+ID: N2-C1_analytic_endpoint_reduction
+
+LEGACY DESCRIPTION:
+VERIFIED
+
+CANONICAL STATUS:
+PROVED
+
+CLAIM SCOPE:
+За d>=3 и 0<kappa<2*ln(d), едномерните екстремуми за rho0,
+Lmax и c0 се свеждат до посочените крайни оценки при x0 и xmin.
+
+PRIMARY PROOF:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-S812-10-N2-C1-CONSTANTS-ENDPOINT-REDUCTION-2026-12-18-v0.1.txt
+Git blob SHA-1: a80e1d2ace08eba5dad2535cff3534ce240f0eda
+
+CORROBORATING SOURCE-LEVEL AUDIT:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-C1-V0.3-POST-PATCH-INDEPENDENT-VERIFICATION-2026-12-19-v0.1.txt
+Git blob SHA-1: 9f738dd82fec3283c54108b20ee854ea7aa9f0b3
+
+VERIFICATION SCOPE:
+Монотонност на x_s,R_s,L_s; производна на q(R);
+монотонност на y_s*M_s; точни endpoint identities за Lmax,
+rho0 и c0.
+
+LIMITATIONS:
+Това доказателство не сертифицира числените root enclosures за
+произволни параметри и не затваря двуизмерния epsilon_far минимум.
+N2-B.3 числените интервали са instance-specific.
+
+----------------------------------------------------------------------
+CLAIM 3
+ID: N2-C1_v0.3_interval_core
+
+LEGACY DESCRIPTION:
+POST-PATCH EXECUTION AND SOURCE-LEVEL MATHEMATICAL AUDIT ACCEPTED
+WITH CONDITIONS
+
+CANONICAL STATUS:
+INCOMPLETE
+
+CLAIM SCOPE:
+Коректност и възпроизводимост на конкретната v0.3 реализация на
+rational interval core, включително root isolation и proof tuple.
+
+PRIMARY SOURCE:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-C1-RATIONAL-INTERVAL-CORE-v0.3.py
+Git blob SHA-1: dfe468027100844ce220c2d7ad406fc6b026c3f8
+SHA-256 recorded by source audit:
+a1fa7280442ec7cab17dbf8d152e9e3d9ec8ea7f438fecbc3c71be3117818f83
+
+SOURCE-LEVEL MATHEMATICAL AUDIT:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-C1-V0.3-POST-PATCH-INDEPENDENT-VERIFICATION-2026-12-19-v0.1.txt
+Git blob SHA-1: 9f738dd82fec3283c54108b20ee854ea7aa9f0b3
+
+NUMERICAL CROSS-CHECK:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-C1-INDEPENDENT-DECIMAL-CROSSCHECK-2026-12-20-v0.1.txt
+Git blob SHA-1: 5edf524f4c74c2557e859116e23636e968adf321
+
+VERIFICATION SCOPE:
+Source-level audit accepted the minimal exact serialization patch.
+Execution and proof-tuple checks passed for the recorded test cases.
+The later independent Decimal cross-check reports seven cases,
+70 Decimal containment checks and seven exact rational tuple identity
+checks.
+
+LIMITATIONS:
+The Decimal checks are not outward-rounded rational interval proofs.
+No formal proof of all possible executions, resource behavior or
+arbitrary input correctness is established here. Therefore the
+implementation claim remains INCOMPLETE; the finite test scope alone
+is NUMERICALLY CHECKED and must not be conflated with full proof.
+
+----------------------------------------------------------------------
+CLAIM 4
+ID: N2-B.2_envelope_specification
+
+LEGACY DESCRIPTION:
+VERIFIED WITH CONDITIONS
+
+CANONICAL STATUS:
+PROVED
+
+CLAIM SCOPE:
+Коректна аналитична спецификация на residual entropy map
+phi_m(u)=h(u)+(1-u)*ln(m-1), endpoint-safe monotone root isolation,
+certified range construction и termination за фиксирана положителна
+root-bracket ширина при sound arbitrary-precision interval
+implementation.
+
+PRIMARY SPECIFICATION:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-S812-10-N2-B2-CERTIFIED-ENVELOPE-EVALUATION-AND-B1-CORRECTION-2026-12-18-v0.1.txt
+Git blob SHA-1: 08dd636399b014815a175c9f330e0f01c8f28ab1
+
+INDEPENDENT MATHEMATICAL AUDIT:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-S812-10-N2-A6-AND-N2-B2-INDEPENDENT-MATHEMATICAL-AUDIT-GPT6-2026-12-18-v0.1.txt
+Git blob SHA-1: 4d9a1597809e66096c2615bc0b86a1404826a806
+
+VERIFICATION SCOPE:
+Корекцията ln(n-1) е потвърдена; монотонност, endpoint стойности,
+root isolation и заявената логика за termination са одитирани като
+математически sound specification при посочените условия.
+
+LIMITATIONS:
+Спецификацията не е изпълним сертификат сама по себе си.
+Тя не доказва реализиран interval engine, числен epsilon_far,
+глобална B&B оценка или произволен-d софтуерен verifier.
+Изпълнението и numerical certificate са отделни твърдения.
+
+----------------------------------------------------------------------
+CLAIM 5
+ID: N2-B.2_d3_kappa1_certificate
+
+LEGACY DESCRIPTION:
+EXECUTED AND INDEPENDENTLY VERIFIED at tolerance 1/1000;
+instance-specific only
+
+CANONICAL STATUS:
+INDEPENDENTLY VERIFIED
+
+CLAIM SCOPE:
+Конкретният рационален branch-and-bound сертификат за d=3,
+kappa=1, с обявена точност 1/1000.
+
+PRIMARY CERTIFICATE:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S812-10-N2-B2-EPSILON-FAR-D3-K1-CERTIFICATE-AND-INDEPENDENT-AUDIT-2026-12-19-v0.1.txt
+Git blob SHA-1: b1a897155482ed3682bbf415afe4d6b1671eb3ee
+
+INDEPENDENT STRUCTURAL / ARCHIVAL REVALIDATION:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B2-D3-K1-JSON-RECONSTRUCTION-AND-PROOF-TUPLE-REVALIDATION-2026-12-19-v0.1.txt
+Git blob SHA-1: 2c9b517026dd4c9d7024c04a536f9673b8a8d23e
+
+VERIFICATION SCOPE:
+Първичният checkpoint отчита изпълнен и независимо проверен B&B
+за този конкретен параметър с tolerance 1/1000. Последващата
+revalidation потвърждава byte identity на JSON архива, partition
+reconstruction, record IDs и processed-record digest.
+
+LIMITATIONS:
+Архивната revalidation сама по себе си не повтаря пълния B&B
+математически checker; за математическия PASS се използва
+специализираният независим B&B audit, посочен в primary checkpoint.
+Не се прави general-d или uniform termination inference.
+
+----------------------------------------------------------------------
+CLAIM 6
+ID: N2-B.3_d4_kappa1
+
+LEGACY DESCRIPTION:
+NUMERICAL CERTIFICATE WITH REPORTED INDEPENDENT REPRODUCTION;
+latest structural audit is PARTIAL / STRUCTURAL ONLY
+
+CANONICAL STATUS:
+INCOMPLETE
+
+CLAIM SCOPE:
+Пълната валидност на N2-B.3 рационалния B&B сертификат за d=4,
+kappa=1, включително всички C1/C2/U/R leaf witnesses, пълното
+разделяне, retained-frontier lower bound и strict upper point.
+
+PRIMARY CERTIFICATE:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S812-10-N2-B3-EPSILON-FAR-D4-K1-CERTIFICATE-AND-INDEPENDENT-AUDIT-2026-12-19-v0.1.txt
+Git blob SHA-1: 5be41fcbdb77ff3767ecb3e3e7db8184035a7d11
+
+STRUCTURAL RECHECK:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-D4-K1-STRUCTURAL-RECHECK-2026-12-19-v0.1.txt
+Git blob SHA-1: 097fd32845e98352ffc36ac3129ed2b4ed93935e
+
+F3 GRID:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B3-D4-K1-F3-RESIDUAL-ENVELOPE-GRID-v0.4.txt
+Git blob SHA-1: 944cb4c9cd5df713bc11cb730da3e456c9789717
+
+UPPER-POINT CANDIDATE:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S812-10-N2-B2-EPSILON-FAR-D4-K1-UPPER-BOUND-CANDIDATE-2026-12-19-v0.1.txt
+Git blob SHA-1: 1d285f8dc633fadcb36bfb9293593bd2101b2f72
+
+VERIFICATION SCOPE:
+Структурно са декодирани 4,657 prefix tokens; 2,328 split nodes;
+2,329 leaves; category counts C1=794,C2=3,U=392,R=1140.
+F3 grid: 219 interior root brackets, widths and exact P3 endpoint
+comparisons са NUMERICALLY CHECKED. Точният рационален израз
+U_cert-L_cert е проверен като положителен и по-малък от 1/1000.
+
+LIMITATIONS:
+Пълният C1/C2/U/R witness replay не е завършен.
+Пълната area conservation не е независимо реконструирана.
+L_cert не е независимо възстановен от retained frontier.
+U_cert и strict upper point не са изцяло преизчислени независимо.
+Вторият verifier не е pinned в repository с точен source и SHA-256.
+Не използвай INDEPENDENTLY VERIFIED за целия сертификат.
+
+----------------------------------------------------------------------
+CLAIM 7
+ID: S812-12_universal_post_grouping_estimates
+
+LEGACY DESCRIPTION:
+REFUTED IN GENERAL by independently verified quantum-admissible
+counterexample
+
+CANONICAL STATUS:
+REFUTED
+
+CLAIM SCOPE:
+Универсалната post-grouping оценка
+min_(pi,u) ||b-pi(p tensor u)||_1 <= 2*tau
+и кандидат-неравенството
+delta_spec <= Omega(epsilon)+4*sqrt(eta(epsilon))
+са неверни в общия случай.
+
+COUNTEREXAMPLE AND INDEPENDENT VERIFICATION:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-S812-12-QUANTUM-GROUPING-COUNTEREXAMPLE-INDEPENDENT-VERIFICATION-2026-12-18-v0.1.txt
+Git blob SHA-1: fccb72f2404168539897ba924de9ca6595be2951
+
+VERIFICATION SCOPE:
+Проверена е валидността на крайномерното квантово състояние,
+точният trace-distance, unrestricted Mirsky matching и долната
+граница за всеки grouping assignment в конкретния контрапример.
+Това refutes универсалните неравенства.
+
+LIMITATIONS:
+Не е доказана универсална невъзможност на всички grouping
+конструкции. Не е доказано, че state-specific grouping не може
+да работи за други състояния. delta_spec и delta_spec^(pad)
+остават различни величини. Отделната d=2 Critical Audit Section 3.5
+modulus не е refuted от този резултат.
+
+----------------------------------------------------------------------
+CLAIM 8
+ID: universal_impossibility_of_all_state_specific_grouping
+
+LEGACY DESCRIPTION:
+NOT ESTABLISHED
+
+CANONICAL STATUS:
+NOT VERIFIED
+
+CLAIM SCOPE:
+Твърдението, че всяка state-specific grouping конструкция е
+невъзможна за всички допустими състояния.
+
+EVIDENCE:
+Същият S812-12 независим одит, Git blob SHA-1:
+fccb72f2404168539897ba924de9ca6595be2951
+
+VERIFICATION SCOPE:
+Одитът изрично отделя универсалната refutation от общата
+невъзможност; последната е NOT ESTABLISHED.
+
+LIMITATIONS:
+Няма доказателство за невъзможност и няма общ положителен
+state-specific compatibility theorem. Статусът NOT VERIFIED
+означава липса на установен резултат, а не REFUTED.
+
+----------------------------------------------------------------------
+CLAIM 9
+ID: N2C1_independent_decimal_crosscheck
+
+LEGACY DESCRIPTION:
+NUMERICALLY CHECKED for seven committed cases: 70 Decimal
+containment checks and 7 exact proof-tuple identity cases;
+not a rational interval proof.
+
+CANONICAL STATUS:
+NUMERICALLY CHECKED
+
+CLAIM SCOPE:
+Само седемте фиксирани N2-C.1 parameter cases, 70 Decimal
+containment checks и седем exact Fraction proof-tuple identity
+checks от записания clean-checkout run.
+
+EXECUTION RECORD:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-C1-INDEPENDENT-DECIMAL-CROSSCHECK-2026-12-20-v0.1.txt
+Git blob SHA-1: 5edf524f4c74c2557e859116e23636e968adf321
+
+PINNED CHECKER:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-C1-INDEPENDENT-DECIMAL-CROSSCHECK-v0.1.py
+Git blob SHA-1: 84df6fabf33db6c7619ff1e67df92be2895ca537
+
+PINNED INPUT:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-C1-v0.2-EXACT-PROOF-TUPLES.json
+Git blob SHA-1: 4860c144f4431ace5a8dbee017f2f6bdeda85329
+
+VERIFICATION SCOPE:
+PASS е отчетен за 7 cases, 70 Decimal containment checks и
+7 exact tuple identity checks. Run-ът използва отделен Decimal
+root bisection и Fraction проверки за tuple identities.
+
+LIMITATIONS:
+Decimal containment не е rational interval proof.
+Process exit code не е отделно заснет в предоставения transcript.
+Не се повишава статусът на v0.3 core, не се доказва epsilon_far
+сертификат и не се прави general-d inference.
+
+======================================================================
+3. CROSS-CLAIM CONSISTENCY RULES
+======================================================================
+
+1. S812-10 общият вариационен proof и N2-B.2 спецификацията са
+   математически твърдения; N2-C1 v0.3 и N2-C1 Decimal run са
+   отделни софтуерни/изчислителни твърдения.
+2. N2-B.2 d=3,kappa=1 сертификатът не се обобщава към d=4 или
+   произволни d,kappa.
+3. N2-B.3 остава INCOMPLETE, въпреки проверените структурни и
+   F3 компоненти.
+4. S812-12 REFUTED се отнася само до посочените универсални
+   post-grouping неравенства.
+5. Universal impossibility of all state-specific grouping е
+   NOT VERIFIED, а не REFUTED.
+6. Нито една класификация не разрешава Frozen Core / Frozen
+   Architecture промяна или архитектурна интеграция.
+
+======================================================================
+4. RESULT
+======================================================================
+
+Нормализирани са деветте активни claim_status ключа от Active State.
+Това е claim-level класификационна корекция, не ново математическо
+доказателство и не promotion на научен резултат.
+
+Историческите legacy descriptions се запазват в Active State.
+Canonical statuses се добавят в отделно поле и се проследяват
+до посочените първични източници.
+
+ОБЩ СТАТУС НА РЕПОЗИТОРНИЯ CONSISTENCY AUDIT:
+INCOMPLETE. C-03 е затворен само за деветте ключа в Active State.
+Worklist v0.31 и всички останали исторически/активни claim записи
+не са изцяло нормализирани.
+
+No Frozen Core / Frozen Architecture change.
+No scientific checkpoint promotion.
+No architecture integration.
+
+END OF ACTIVE CLAIM STATUS NORMALIZATION MATRIX
