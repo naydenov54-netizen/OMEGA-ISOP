@@ -58,3 +58,7 @@ CONTENT STANDARD
 Не променяй Frozen Architecture или Frozen Core.
 
 END OF PROTOCOL
+
+
+CANONICAL PROTOCOL ALIGNMENT
+The operative protocol is GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt, including its M3.2 CONSOLIDATION ADDENDUM. At each new chat, verify the live canonical file and its Git Blob SHA directly in GitHub. Historical reference identifiers are provenance markers, not a substitute for live verification. The CHAT-BUFFER is a continuity aid and does not replace the canonical protocol or repository registers.
