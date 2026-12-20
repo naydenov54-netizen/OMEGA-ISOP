@@ -1,0 +1,190 @@
+OMEGA-ISOP
+REPOSITORY CONSISTENCY AUDIT — PROGRESS UPDATE
+DATE: 2026-12-20
+VERSION: 0.2
+BRANCH: main
+CLASSIFICATION: INCOMPLETE / PROGRESS ONLY
+GOVERNING PROTOCOL: M3.2
+NO FROZEN CORE / FROZEN ARCHITECTURE CHANGE
+NO ARCHITECTURE INTEGRATION
+
+======================================================================
+1. LIVE BASELINE
+======================================================================
+
+Live main HEAD at the start of this update:
+b349b90ce0236b7a2ddafa0ac13f6a42081b6a43
+
+The live tree contained 441 file blobs. The governing protocol and
+the main continuity files were fetched directly from main.
+
+Current controlling source pointers at the time of this update:
+- Protocol:
+  GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
+  d67f3b7928de6680da7e0b4d3f0adc5b4a2e949f
+- Active Research Register after section 27:
+  GOVERNANCE/ACTIVE-RESEARCH-REGISTER-v1.0.txt
+  6c4807434b0c0a9f0a12f991a1d6d4f494ea62b7
+- Active State after S8.12 normalization:
+  GOVERNANCE/CONTINUITY/OI-RL-027-ACTIVE-STATE.json
+  b11d73dc12963420aeba802f7ccadbed3e4f23ee
+- Evidence Registry after append-only S8.12 evidence:
+  GOVERNANCE/CONTINUITY/OI-RL-027-EVIDENCE-REGISTRY.json
+  12b65dc6af4c4d38b7d47354c705b1a5feb61200
+- Worklist v0.31 after sections I.37-I.38:
+  RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-19-v0.31.txt
+  43277f8edcbc996b2ed4f61af94fc2d95d2d8476
+- Nine-key Active State normalization matrix:
+  GOVERNANCE/AUDITS/OI-RL-027-ACTIVE-CLAIM-STATUS-NORMALIZATION-2026-12-20-v0.1.txt
+  c6a44b8075ff53626d3e2728d8eda5606ece745e
+- New S8.12 Worklist normalization supplement:
+  GOVERNANCE/AUDITS/OI-RL-027-WORKLIST-S812-CLAIM-NORMALIZATION-2026-12-20-v0.1.txt
+  019a2f3c00d835427751354b659dad9f9a404291
+
+The listed hashes are Git blob SHA-1, not SHA-256.
+
+======================================================================
+2. C-03 — PARTIAL CLOSURE OF THE S8.12 CLAIM BATCH
+======================================================================
+
+Claim-by-claim normalization is complete for Worklist entries
+S812-01 through S812-13. Exact scopes, assumptions, canonical
+statuses, primary proof sources, independent audit sources and
+limitations are in the S8.12 normalization supplement above.
+
+Canonical status summary:
+- S812-01 through S812-09: PROVED within the exact stated domains.
+- S812-10: PROVED for the general-d finite-epsilon variational
+  modulus under the independent audit's conditions. The separate
+  arbitrary-input certified numerical evaluation of epsilon_far
+  remains INCOMPLETE.
+- S812-11: PROVED for the exact d=2, ambient-r=4 Section 17 family
+  and stated parameter restrictions only.
+- S812-12: REFUTED for the universal post-grouping estimates.
+  Universal impossibility of all state-specific grouping remains
+  NOT VERIFIED.
+- S812-13: PROVED for d=3, kappa=1, finite dimensions, nonempty
+  fixed-beta admissible set and positive corresponding canonical
+  defect. Its pinned local-cap/PSI verifier was also executed in an
+  isolated Python runtime; all exact-rational assertions passed.
+  This execution is NUMERICALLY CHECKED evidence, not a substitute
+  for the analytic proof chain.
+
+Two stale hash references in Worklist S812-11 and S812-12 were
+identified. Both cite the same v5.7 handoff path using the historical
+blob SHA:
+624a9ec8012ef94beda1166eb44043383d085401
+
+The current live handoff blob is:
+1b93e7984c064897eac70561fe842bef4a38e453
+
+The path resolves. The old value remains historical; no source text
+was silently rewritten. The correction is recorded in the S8.12
+normalization supplement and Worklist I.38.
+
+C-03 STATUS:
+CLOSED FOR S812-01 THROUGH S812-13 ONLY.
+REPOSITORY-WIDE CLAIM NORMALIZATION: INCOMPLETE.
+
+======================================================================
+3. D3, KAPPA=1 LOCAL-CAP/PSI VERIFIER RUN
+======================================================================
+
+Pinned source:
+scripts/verify_s8_12_d3_kappa1_local_cap_psi.py
+Git blob SHA-1:
+668da7b7c49c1286d5feb87d0af5e103b43568b3
+
+The exact source was fetched from main and executed in an isolated
+Python runtime. Result:
+ALL EXACT-RATIONAL ASSERTIONS: PASS.
+
+Selected outward rational interval outputs:
+rho:
+(0.000036892202978041, 0.000036936492829873)
+
+gamma0:
+(1.2321547431683, 1.2323985557781)
+
+T1:
+(150.70000333536, 150.72596333396)
+
+epsilon_cap:
+(0.00000061875068135257, 0.00000061906866249321)
+
+Psi upper:
+(0.083555057686337, 0.083577898161944)
+
+The script checks the fixed d=3,kappa=1 scalar/root and local-cap
+assertions. It does not by itself prove the rank-capacity tail lemma,
+ambient padding, or the full G_d theorem. Those are separately
+linked to the Issue #2 proof-chain comments and the certification
+record. No grouping map is used.
+
+======================================================================
+4. C-04 — N2-B.3 REMAINS PARTIAL
+======================================================================
+
+No change to the prior C-04 finding.
+
+The archived one-dimensional rational interval cores are not the
+missing d=4 two-dimensional epsilon_far B&B verifier. The reported
+second 2D verifier remains unpinned by repository path and SHA-256.
+Full C1/C2/U/R leaf replay, complete partition/area reconstruction,
+independent L_cert reconstruction and full U_cert recomputation
+remain outstanding.
+
+N2-B.3 canonical status remains INCOMPLETE.
+
+======================================================================
+5. C-05 — POINTERS AND EVIDENCE REGISTRY
+======================================================================
+
+The S8.12 supplement, updated Worklist, current v5.7 handoff readback
+and verifier source were appended to the Evidence Registry.
+Issue #2 proof-chain comments were recorded as external GitHub
+evidence references, not represented as repository files.
+
+Active State pointers were synchronized to the live blobs for:
+- Active Research Register;
+- Worklist v0.31;
+- Evidence Registry;
+and now include the S8.12 normalization supplement and D3 verifier
+run metadata.
+
+The prior C-05 scan remains limited. No claim is made that the
+repository-wide orphan/stale-pointer/duplicate-version audit is
+complete.
+
+======================================================================
+6. CURRENT FINDING STATUS
+======================================================================
+
+C-01: RESOLVED.
+C-02: RESOLVED.
+C-03: PARTIAL — S812-01 through S812-13 closed; remaining Worklist
+      claim entries and historical families remain unnormalized.
+C-04: PARTIAL — N2-B.3 independent verifier source and full replay
+      remain unresolved.
+C-05: PARTIAL — initial path/hash scan and current S8.12 evidence
+      linkage improved; repository-wide scan remains open.
+
+OVERALL REPOSITORY CONSISTENCY: INCOMPLETE.
+
+======================================================================
+7. NEXT CONTROLLED ACTIONS
+======================================================================
+
+1. Continue C-03 with the next Worklist claim family, beginning with
+   S8.13 entries. Do not mix the fixed-beta special case with
+   general M_d(beta) claims.
+2. Keep NOT AUDITED as an audit-coverage label, not a canonical
+   scientific status.
+3. Continue C-04 source search for the second N2-B.3 d=4 2D verifier.
+   If absent, implement a genuinely independent verifier.
+4. Continue C-05 stale-pointer and orphan-evidence scan across the
+   remaining repository tree.
+5. Keep D2, D4-D6 and S7 separate. No scientific status promotion
+   without source-level proof review.
+
+END OF PROGRESS UPDATE v0.2
