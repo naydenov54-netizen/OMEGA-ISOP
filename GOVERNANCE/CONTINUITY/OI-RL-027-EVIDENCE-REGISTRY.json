@@ -202,6 +202,21 @@
       "sha256_status": "NOT_RECOMPUTED",
       "role": "Active Research Register with current pointer reconciliation and circular registry-hash correction",
       "readback": "FETCHED_FROM_MAIN"
+    },
+    {
+      "id": "GOV-ACTIVE-CLAIM-STATUS-NORMALIZATION-2026-12-20-V01",
+      "path": "GOVERNANCE/AUDITS/OI-RL-027-ACTIVE-CLAIM-STATUS-NORMALIZATION-2026-12-20-v0.1.txt",
+      "git_blob_sha1": "86e09b6a2c00d9d1d71cccec624a540437919355",
+      "sha256": null,
+      "sha256_status": "NOT_RECOMPUTED",
+      "role": "Claim-level normalization of the nine active Active State claim_status keys",
+      "readback": "FETCHED_FROM_MAIN",
+      "classification": "PARTIAL; governance classification only; no mathematical status promotion",
+      "scope": "Nine active_research.claim_status keys in Active State; not all Worklist claims",
+      "limitations": [
+        "Worklist v0.31 and all historical/remaining claim records are not fully normalized.",
+        "No Frozen Core or Frozen Architecture change."
+      ]
     }
   ],
   "verification_events": [
@@ -246,6 +261,13 @@
       "event_type": "GOVERNANCE_POINTER_DEPENDENCY_CHECK",
       "status": "NUMERICALLY CHECKED",
       "details": "The Active Research Register references the Evidence Registry by canonical path rather than pinning its mutable blob SHA. This avoids a circular hash-pointer dependency while the Evidence Registry records the exact current Active Research Register blob SHA."
+    },
+    {
+      "id": "GOV-ACTIVE-CLAIM-STATUS-NORMALIZATION-2026-12-20",
+      "artifact_id": "GOV-ACTIVE-CLAIM-STATUS-NORMALIZATION-2026-12-20-V01",
+      "event_type": "CLAIM_LEVEL_STATUS_VOCABULARY_NORMALIZATION",
+      "status": "INCOMPLETE",
+      "details": "Nine active Active State claim_status keys were mapped individually to the governing seven-status vocabulary with exact scope, primary evidence, verification scope and limitations. C-03 is closed only for these nine keys; repository-wide claim normalization remains incomplete. No mathematical claim was re-evaluated or promoted."
     }
   ],
   "note": "SHA-256 стойностите, отбелязани като reported, са преписани от посочените GitHub източници и не се представят като независимо преизчислени при създаването на този регистър."
