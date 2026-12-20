@@ -1,0 +1,231 @@
+OMEGA-ISOP
+REPOSITORY-WIDE CONSISTENCY AUDIT — PROGRESS REPORT
+DATE: 2026-12-20
+VERSION: 0.1
+BRANCH: main
+AUDIT CLASSIFICATION: INCOMPLETE / PROGRESS ONLY
+GOVERNING PROTOCOL: GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
+NO SCIENTIFIC STATUS PROMOTION
+NO FROZEN CORE / FROZEN ARCHITECTURE CHANGE
+NO ARCHITECTURE INTEGRATION
+
+======================================================================
+1. AUDIT BASELINE
+======================================================================
+
+Live branch HEAD fetched from GitHub:
+3af40f6facf8b0b56e7c5f21f8af741ca672baec
+
+Parent:
+460c59bc6c6be85e08170511661f469448224ef9
+
+The live HEAD matches the handoff's last-checked HEAD.
+
+Direct readback and Git blob SHA-1 checks:
+- GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
+  d67f3b7928de6680da7e0b4d3f0adc5b4a2e949f
+- GOVERNANCE/ACTIVE-RESEARCH-REGISTER-v1.0.txt
+  2747dd31fd911ece1d13388a154cf74f593bba94
+- GOVERNANCE/CONTINUITY/OI-RL-027-ACTIVE-STATE.json
+  89c4d806a76f13ddf20d48c117c2b87709ec96df
+- GOVERNANCE/CONTINUITY/OI-RL-027-EVIDENCE-REGISTRY.json
+  a162cf0fe65856b3c3fc5d85c42156a1c3b5fe85
+- RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-19-v0.31.txt
+  365e446bab6b93830950bfe6cf7cd68876365978
+- GOVERNANCE/AUDITS/OI-RL-027-ACTIVE-CLAIM-STATUS-NORMALIZATION-2026-12-20-v0.1.txt
+  c6a44b8075ff53626d3e2728d8eda5606ece745e
+
+All six values above were fetched from main and match the live Git tree entries.
+
+======================================================================
+2. C-03 — CLAIM STATUS NORMALIZATION
+======================================================================
+
+The Worklist v0.31 contains a broad claim inventory and later source-bound
+addenda. A structural extraction identified 75 claim-ID entries across
+the Worklist's S8.12, S8.13, S8.14, S8.7-S8.9, source-inventory,
+S8.14.2/S8.14.9 and D4-D6 sections. This is an inventory count, not a
+claim count already audited or a count of unique mathematical theorems.
+
+The opening inventory includes legacy labels such as VERIFIED,
+VERIFIED WITH CONDITIONS, NUMERICAL EVIDENCE ONLY and NOT AUDITED.
+Worklist section I.34 correctly states that these are not official
+scientific statuses and prohibits automatic one-to-one conversion.
+
+Worklist section I.35 and the current normalization matrix cover only
+the nine Active State claim_status keys. Worklist section I.36 correctly
+qualifies the N2-B.2 d=3 certificate as NUMERICALLY CHECKED because its
+verifier shares the N2-C1 v0.3 numerical core.
+
+Finding:
+C-03 remains PARTIAL. The 75 Worklist claim-ID entries have not yet
+received claim-by-claim canonical_status, exact source linkage,
+verification_scope and limitations. No global replacement or automatic
+status mapping is justified.
+
+The next C-03 pass must classify claims individually against their
+primary proof/checkpoint and any source/verifier. In particular,
+NOT AUDITED is audit coverage, SUPERSEDED is lifecycle metadata, and
+VERIFIED WITH CONDITIONS has no automatic canonical equivalent.
+
+======================================================================
+3. C-04 — N2-B.3 EVIDENCE DEPENDENCIES
+======================================================================
+
+Primary N2-B.3 checkpoint:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S812-10-N2-B3-EPSILON-FAR-D4-K1-CERTIFICATE-AND-INDEPENDENT-AUDIT-2026-12-19-v0.1.txt
+Git blob SHA-1: 5be41fcbdb77ff3767ecb3e3e7db8184035a7d11
+
+Structural recheck:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-D4-K1-STRUCTURAL-RECHECK-2026-12-19-v0.1.txt
+Git blob SHA-1: 097fd32845e98352ffc36ac3129ed2b4ed93935e
+
+F3 grid v0.4:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B3-D4-K1-F3-RESIDUAL-ENVELOPE-GRID-v0.4.txt
+Git blob SHA-1: 944cb4c9cd5df713bc11cb730da3e456c9789717
+
+Upper-point candidate:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S812-10-N2-B2-EPSILON-FAR-D4-K1-UPPER-BOUND-CANDIDATE-2026-12-19-v0.1.txt
+Git blob SHA-1: 1d285f8dc633fadcb36bfb9293593bd2101b2f72
+
+The live recursive Git tree contains 440 file blobs. An exact path-name
+inspection found no separately pinned N2-B.3 d=4 two-dimensional B&B
+generator or independent verifier. It does contain two archived files:
+- RESEARCH/ARCHIVE/RL-027/N2-B3/omega_isop_n2b3_rational_interval_core.py
+  Git blob SHA-1: 2b0321e14f4fd3904c46d5513a6715fdf8b70efa
+- RESEARCH/ARCHIVE/RL-027/N2-B3/omega_isop_n2b3_rational_interval_core_v2.py
+  Git blob SHA-1: 8f7f4690100fc34395183b7dfe3fea9c98c6bf60
+
+These are rational interval-core implementations for the one-dimensional
+constant/root work. Their main configurations are d=3, kappa=1; v2
+contains parameterized n expressions but its main execution remains
+the d=3 fixed test. They are not the missing two-dimensional d=4
+epsilon_far B&B verifier.
+
+The audit OI-RL-027-N2-B3-RATIONAL-INTERVAL-CORE-INDEPENDENT-AUDIT
+(8cfc72a7f21e4670b69186b4e8148d63a735177a) explicitly says its v2
+audit is pending and that epsilon_far has not been computed by those
+one-dimensional scripts.
+
+The primary N2-B.3 checkpoint reports a second rational implementation
+and a 12-chunk replay, but does not pin its repository path or SHA-256.
+The structural recheck confirms that this is not source-reproducible
+from the current pinned artifacts.
+
+Finding:
+C-04 remains PARTIAL. The missing second N2-B.3 B&B verifier has not
+been found in the current repository tree. Do not equate the archived
+one-dimensional interval cores with that verifier. Do not infer that
+the reported external implementation never existed.
+
+N2-B.3 remains INCOMPLETE. The 4,657-token tree structure, split/leaf
+counts, exact declared endpoint-gap arithmetic and F3-grid checks
+remain component checks only. Full C1/C2/U/R witness replay, area
+conservation, independent L_cert reconstruction and full U_cert
+recomputation remain outstanding.
+
+======================================================================
+4. C-05 — POINTERS, PATHS, HASHES AND EVIDENCE REGISTRY
+======================================================================
+
+A recursive tree read returned 440 file blobs. A path-reference scan of
+the governing protocol, Active Research Register, Active State,
+Evidence Registry, Worklist v0.31 and claim-normalization matrix found
+149 distinct referenced path strings. The ten apparent missing strings
+were directory prefixes or directory references, not missing file
+targets. This limited scan found no broken file-path reference among
+those six documents. It is not yet a repository-wide semantic orphan
+audit.
+
+Evidence Registry:
+- 21 artifact records;
+- 8 verification events;
+- every artifact path currently resolves to a file in the live tree;
+- every verification event references an existing artifact ID;
+- no duplicate artifact ID was found;
+- multiple artifact records for one mutable path represent historical
+  versions and must not be collapsed.
+
+Five artifact records contain Git blob SHA-1 values that differ from
+the current live blob at the same path. These are historical records
+for earlier versions, not proof of missing files. The registry is
+append-only, so they must not be rewritten. A new current-version
+artifact record is needed for Worklist v0.31 at its live blob SHA-1
+365e446bab6b93830950bfe6cf7cd68876365978; the current registry's
+Worklist records point to earlier blob versions bb137e... and d777d8....
+
+Confirmed stale operational pointer:
+Active Research Register section 21 labels Worklist v0.31 as CURRENT
+but records blob SHA-1 d777d85f0c00623ca8ff2206ee77aa339603df7d.
+The live Worklist v0.31 blob is:
+365e446bab6b93830950bfe6cf7cd68876365978.
+Active State already contains the correct live Worklist SHA.
+
+Historical matrix-pointer qualifications:
+- Worklist I.35 records matrix SHA-1 86e09b6a2c00d9d1d71cccec624a540437919355;
+  the live matrix SHA-1 is c6a44b8075ff53626d3e2728d8eda5606ece745e.
+  Worklist I.36 correctly gives the current matrix SHA.
+- Active Register section 23 records the old matrix SHA; section 24
+  correctly gives the current matrix SHA.
+These older addenda should be explicitly treated as superseded
+historical readbacks, not silently rewritten.
+
+Evidence Registry's older Active Register and Worklist artifact hashes
+are append-only historical versions. The current Active Register blob
+is 2747dd31fd911ece1d13388a154cf74f593bba94. The registry contains a
+later Active Register artifact record matching that live blob.
+The registry's older hash records must remain intact.
+
+The Evidence Registry blob hash in Active Register section 21 is
+explicitly reclassified as historical by section 22 to avoid circular
+hash-pointer dependencies. Do not treat that one as a live pointer.
+
+Finding:
+C-05 remains PARTIAL. One stale live-labelled Worklist pointer in
+Active Register section 21 is confirmed. Several old matrix and
+registry hashes are correctly superseded by later addenda, but the
+historical/superseded semantics should be made explicit. The Evidence
+Registry needs an append-only record for the current Worklist blob.
+The full repository-wide stale-pointer, duplicate-version and orphan
+evidence review has not yet been completed.
+
+======================================================================
+5. CURRENT FINDING STATUS
+======================================================================
+
+C-01: RESOLVED — official status vocabulary is controlling.
+C-02: RESOLVED — section 19 historical pointers are explicitly labelled.
+C-03: PARTIAL — nine Active State keys normalized; Worklist claim
+      inventory remains to be classified claim by claim.
+C-04: PARTIAL — N2-B.3 evidence chain exists; second 2D verifier is
+      not pinned; full certificate replay remains outstanding.
+C-05: PARTIAL — initial path/hash scan completed; stale live Worklist
+      pointer and missing current Worklist registry record identified;
+      global orphan/stale-pointer audit remains open.
+
+OVERALL REPOSITORY CONSISTENCY: INCOMPLETE.
+
+======================================================================
+6. NEXT CONTROLLED ACTIONS
+======================================================================
+
+1. Reconcile the stale live Worklist pointer in Active Register
+   section 21 through a new additive section; do not rewrite history.
+2. Append a current Worklist v0.31 artifact record to Evidence Registry.
+   Preserve old artifact records and avoid circular hash dependencies.
+3. Add an explicit supersession note for the old matrix hash in
+   Worklist I.35; I.36 already provides the correct current hash.
+4. Continue C-03 by auditing each active Worklist claim against its
+   primary proof/checkpoint and verifier, assigning canonical_status
+   only where the evidence supports it.
+5. Continue C-05 across the remaining repository files and evidence
+   families, including duplicate versions and orphaned artifacts.
+6. Continue N2-B.3 only after the documentary evidence chain is stable.
+   If no second verifier source can be recovered, build a genuinely
+   independent d=4 two-dimensional verifier and replay all obligations.
+
+No scientific status promotion.
+No Frozen Core / Frozen Architecture change.
+No architecture integration.
+
+END OF PROGRESS REPORT
