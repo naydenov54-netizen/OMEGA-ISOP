@@ -23,12 +23,12 @@
     },
     {
       "path": "GOVERNANCE/ACTIVE-RESEARCH-REGISTER-v1.0.txt",
-      "git_blob_sha1": "ae105afbd3585b1bfd59b5c1e01d60e06f465acc",
+      "git_blob_sha1": "9ca953db830e220aa0845e30854037f621d6e219",
       "role": "Active Research Register with current live pointers and registry hash-cycle rule"
     },
     {
       "path": "RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-19-v0.31.txt",
-      "git_blob_sha1": "d777d85f0c00623ca8ff2206ee77aa339603df7d",
+      "git_blob_sha1": "ef65fda33fb394b7ea40089f14a88d36a15986a4",
       "role": "Worklist v0.31 with official status vocabulary compatibility addendum I.34"
     },
     {
@@ -39,7 +39,7 @@
     {
       "path": "GOVERNANCE/CONTINUITY/OI-RL-027-EVIDENCE-REGISTRY.json",
       "role": "Append-only evidence and verification-event registry",
-      "git_blob_sha1": "577ddf347d55233bcf1a09eb663eb0391b263604"
+      "git_blob_sha1": "ba5bdfad263484303c55edd34eeabc28f8a1b77e"
     }
   ],
   "active_research": {
@@ -57,7 +57,54 @@
     },
     "immediate_next_action": "N2-B.3, d=4, kappa=1: archive the second independent verifier with exact source and SHA-256, or implement a pinned independent verifier. Replay every C1/C2/U/R leaf. Verify the complete partition, area conservation, retained-frontier lower bound and strict upper point. Compare exact L_cert and U_cert with the primary N2-B.3 checkpoint. Preserve the existing classification as NUMERICAL CERTIFICATE WITH REPORTED INDEPENDENT REPRODUCTION; the structural audit remains PARTIAL / STRUCTURAL ONLY. Keep separate from N2-C1 and D4-D6.",
     "task_source": "RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-19-v0.31.txt",
-    "task_source_status": "Read from live main; N2-C1 clean-checkout Decimal cross-check completed and recorded; next controlled action is N2-B.3 d=4,kappa=1."
+    "task_source_status": "Read from live main; N2-C1 clean-checkout Decimal cross-check completed and recorded; next controlled action is N2-B.3 d=4,kappa=1.",
+    "canonical_claim_status": {
+      "S812-10_general_d_finite_epsilon_variational_modulus": {
+        "canonical_status": "PROVED",
+        "scope": "General-d variational finite-epsilon modulus under the exact conditions in the independent audit.",
+        "evidence_matrix": "GOVERNANCE/AUDITS/OI-RL-027-ACTIVE-CLAIM-STATUS-NORMALIZATION-2026-12-20-v0.1.txt"
+      },
+      "N2-C1_analytic_endpoint_reduction": {
+        "canonical_status": "PROVED",
+        "scope": "Endpoint reduction for rho0, Lmax and c0 for d>=3 and 0<kappa<2*ln(d).",
+        "evidence_matrix": "GOVERNANCE/AUDITS/OI-RL-027-ACTIVE-CLAIM-STATUS-NORMALIZATION-2026-12-20-v0.1.txt"
+      },
+      "N2-C1_v0.3_interval_core": {
+        "canonical_status": "INCOMPLETE",
+        "scope": "Implementation-level correctness beyond the audited source patch and finite tested cases is not fully established.",
+        "evidence_matrix": "GOVERNANCE/AUDITS/OI-RL-027-ACTIVE-CLAIM-STATUS-NORMALIZATION-2026-12-20-v0.1.txt"
+      },
+      "N2-B.2_envelope_specification": {
+        "canonical_status": "PROVED",
+        "scope": "Mathematically sound corrected algorithmic specification under its stated arbitrary-precision interval assumptions; not an executed certificate.",
+        "evidence_matrix": "GOVERNANCE/AUDITS/OI-RL-027-ACTIVE-CLAIM-STATUS-NORMALIZATION-2026-12-20-v0.1.txt"
+      },
+      "N2-B.2_d3_kappa1_certificate": {
+        "canonical_status": "INDEPENDENTLY VERIFIED",
+        "scope": "Only the d=3, kappa=1 certificate at tolerance 1/1000.",
+        "evidence_matrix": "GOVERNANCE/AUDITS/OI-RL-027-ACTIVE-CLAIM-STATUS-NORMALIZATION-2026-12-20-v0.1.txt"
+      },
+      "N2-B.3_d4_kappa1": {
+        "canonical_status": "INCOMPLETE",
+        "scope": "Full certificate remains incomplete; structural and F3 subcomponents are checked only within their recorded scopes.",
+        "evidence_matrix": "GOVERNANCE/AUDITS/OI-RL-027-ACTIVE-CLAIM-STATUS-NORMALIZATION-2026-12-20-v0.1.txt"
+      },
+      "S812-12_universal_post_grouping_estimates": {
+        "canonical_status": "REFUTED",
+        "scope": "Only the specified universal post-grouping estimate and candidate delta_spec inequality.",
+        "evidence_matrix": "GOVERNANCE/AUDITS/OI-RL-027-ACTIVE-CLAIM-STATUS-NORMALIZATION-2026-12-20-v0.1.txt"
+      },
+      "universal_impossibility_of_all_state_specific_grouping": {
+        "canonical_status": "NOT VERIFIED",
+        "scope": "No general impossibility theorem for all state-specific grouping constructions is established.",
+        "evidence_matrix": "GOVERNANCE/AUDITS/OI-RL-027-ACTIVE-CLAIM-STATUS-NORMALIZATION-2026-12-20-v0.1.txt"
+      },
+      "N2C1_independent_decimal_crosscheck": {
+        "canonical_status": "NUMERICALLY CHECKED",
+        "scope": "Seven pinned cases, 70 Decimal containment checks and seven exact proof-tuple identity checks only.",
+        "evidence_matrix": "GOVERNANCE/AUDITS/OI-RL-027-ACTIVE-CLAIM-STATUS-NORMALIZATION-2026-12-20-v0.1.txt"
+      }
+    }
   },
   "critical_constraints": [
     "Не променяй Frozen Core / Frozen Architecture без доказателство, dependency analysis и change control.",
@@ -102,8 +149,14 @@
       "latest_reconciliation_commit": "36893ae9634080c4054bd7e171dda05a0b3bc845"
     },
     "status_normalization": {
-      "state": "PENDING_CLAIM_BY_CLAIM",
-      "rule": "Official statuses are defined only by MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt. Existing free-text claim_status values are retained as explanatory legacy descriptions until each claim is checked against its primary proof and audit."
+      "state": "PARTIAL_ACTIVE_STATE_KEYS_NORMALIZED",
+      "matrix_path": "GOVERNANCE/AUDITS/OI-RL-027-ACTIVE-CLAIM-STATUS-NORMALIZATION-2026-12-20-v0.1.txt",
+      "matrix_git_blob_sha1": "86e09b6a2c00d9d1d71cccec624a540437919355",
+      "normalized_claim_count": 9,
+      "active_state_claim_count": 9,
+      "worklist_v031_all_claims_normalized": false,
+      "repository_wide_status": "INCOMPLETE",
+      "rule": "Legacy claim_status strings are preserved. canonical_claim_status is the separate official-status field; see the matrix for exact evidence and limitations."
     }
   }
 }
