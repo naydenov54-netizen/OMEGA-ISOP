@@ -192,34 +192,45 @@ CLAIM 5
 ID: N2-B.2_d3_kappa1_certificate
 
 LEGACY DESCRIPTION:
-EXECUTED AND INDEPENDENTLY VERIFIED at tolerance 1/1000;
-instance-specific only
+EXECUTED; NUMERICALLY CHECKED at tolerance 1/1000;
+verifier shares N2-C1 v0.3 interval core; instance-specific only
 
 CANONICAL STATUS:
-INDEPENDENTLY VERIFIED
+NUMERICALLY CHECKED
 
 CLAIM SCOPE:
 Конкретният рационален branch-and-bound сертификат за d=3,
-kappa=1, с обявена точност 1/1000.
+kappa=1, с обявена точност 1/1000. Пълна независимост на verifier-а
+от използваното N2-C1 interval core не е установена.
 
 PRIMARY CERTIFICATE:
 RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S812-10-N2-B2-EPSILON-FAR-D3-K1-CERTIFICATE-AND-INDEPENDENT-AUDIT-2026-12-19-v0.1.txt
 Git blob SHA-1: b1a897155482ed3682bbf415afe4d6b1671eb3ee
 
-INDEPENDENT STRUCTURAL / ARCHIVAL REVALIDATION:
+STRUCTURAL / ARCHIVAL REVALIDATION:
 RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B2-D3-K1-JSON-RECONSTRUCTION-AND-PROOF-TUPLE-REVALIDATION-2026-12-19-v0.1.txt
 Git blob SHA-1: 2c9b517026dd4c9d7024c04a536f9673b8a8d23e
 
+B&B VERIFIER SOURCE:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B2-CERTIFIED-BRANCH-AND-BOUND-INDEPENDENT-AUDIT-v0.1.py
+Git blob SHA-1: dde0781bdb3f68f064c16972cd7b0c3f68edf3e3
+
 VERIFICATION SCOPE:
-Първичният checkpoint отчита изпълнен и независимо проверен B&B
-за този конкретен параметър с tolerance 1/1000. Последващата
-revalidation потвърждава byte identity на JSON архива, partition
-reconstruction, record IDs и processed-record digest.
+Verifier-ът проверява 139 F-grid roots, всички 3,423 box records,
+дървото, pruning свидетелствата, retained frontier, L_cert, U_cert
+и tolerance. Архивната revalidation потвърждава byte identity на
+JSON архива, partition reconstruction, record IDs и digest.
+
+INDEPENDENCE LIMITATION:
+Verifier-ът импортира и използва N2-C1 v0.3 core за root isolation,
+proof tuple, logarithm/entropy interval evaluations и box interval
+arithmetic. Следователно той проверява отделно B&B сертификата и
+дървесните свидетелства, но споделя критичното числено ядро с
+генератора. По строгия критерий на управляващия протокол това не
+установява пълна независимост на целия сертификат. Каноничният
+статус е NUMERICALLY CHECKED, а не INDEPENDENTLY VERIFIED.
 
 LIMITATIONS:
-Архивната revalidation сама по себе си не повтаря пълния B&B
-математически checker; за математическия PASS се използва
-специализираният независим B&B audit, посочен в primary checkpoint.
 Не се прави general-d или uniform termination inference.
 
 ----------------------------------------------------------------------
