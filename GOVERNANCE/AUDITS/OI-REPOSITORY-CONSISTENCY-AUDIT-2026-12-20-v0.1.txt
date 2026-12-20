@@ -1,0 +1,297 @@
+OMEGA-ISOP
+REPOSITORY CONSISTENCY AUDIT
+DATE: 2026-12-20
+VERSION: 0.1
+TYPE: GOVERNANCE / OPERATIONAL CONSISTENCY AUDIT
+STATUS: INCOMPLETE
+BRANCH: main
+AUDIT BASE HEAD: c9c37e54cb68dc7beaa1ef8daa755f1687a3487e
+
+======================================================================
+1. PURPOSE AND SCOPE
+======================================================================
+
+Целта е да се открият и отстранят разминавания между управляващия
+протокол, Active Research Register, Post-Audit Worklist и Continuity
+Registers, без да се променят Frozen Core, Frozen Architecture,
+канонични математически определения, доказателства или научни
+резултати.
+
+Този документ е организационен одит. Той не е математическо
+доказателство, не е research checkpoint и не повишава научен статус.
+
+Проверени са директно от GitHub main:
+- GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
+- GOVERNANCE/ACTIVE-RESEARCH-REGISTER-v1.0.txt
+- GOVERNANCE/CONTINUITY/OI-RL-027-CONTINUITY-MASTER-HANDOFF-v1.0.txt
+- GOVERNANCE/CONTINUITY/OI-RL-027-ACTIVE-STATE.json
+- GOVERNANCE/CONTINUITY/OI-RL-027-CHECKPOINT-LEDGER.jsonl
+- GOVERNANCE/CONTINUITY/OI-RL-027-EVIDENCE-REGISTRY.json
+- RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-19-v0.31.txt
+- N2-B.3 primary checkpoint and F3 grid v0.4.
+
+Git blob SHA-1 идентификаторите и точните пътища са в текущия
+repository. Този одит не твърди, че всички съдържащи се в източниците
+SHA-256 стойности са преизчислени.
+
+======================================================================
+2. ESTABLISHED REPOSITORY SNAPSHOT
+======================================================================
+
+Repository: naydenov54-netizen/OMEGA-ISOP
+Branch: main
+HEAD at audit start:
+c9c37e54cb68dc7beaa1ef8daa755f1687a3487e
+
+Governing protocol blob SHA-1:
+d67f3b7928de6680da7e0b4d3f0adc5b4a2e949f
+
+Active Research Register blob SHA-1:
+89713b935fb382af6a6e60e687e4a8e7a633ea64
+
+Active State blob SHA-1:
+7038a7cc3e6ccaaf618c81233060010297e3606d
+
+Checkpoint Ledger blob SHA-1:
+c2ef7b0c88494f4c9f020b9803011c91cab34fda
+
+Evidence Registry blob SHA-1:
+1a5538a125a8bebeb55a1e2b7008a098eb4fea48
+
+Post-Audit Worklist v0.31 blob SHA-1:
+bb137e7bf6449b07c814ac44cd010010d77a9105
+
+======================================================================
+3. CONFIRMED CONSISTENCY ISSUES
+======================================================================
+
+ISSUE C-01 — NON-CANONICAL STATUS VOCABULARY IN WORKLIST
+
+The governing protocol defines the official scientific status vocabulary
+as exactly:
+PROVED
+INDEPENDENTLY VERIFIED
+NUMERICALLY CHECKED
+CANDIDATE
+INCOMPLETE
+NOT VERIFIED
+REFUTED
+
+The Worklist v0.31 separately declares:
+VERIFIED
+VERIFIED WITH CONDITIONS
+INCOMPLETE
+NUMERICAL EVIDENCE ONLY
+NOT AUDITED
+SUPERSEDED
+
+These two vocabularies are not identical. In particular, VERIFIED WITH
+CONDITIONS and NUMERICAL EVIDENCE ONLY have no one-to-one canonical
+equivalent. A global automatic replacement would risk changing the
+meaning of individual claims.
+
+REQUIRED REPAIR:
+Retain historical labels as quoted legacy descriptors where needed,
+but give every active claim one canonical status field and a separate
+scope/qualification note. Normalize claim by claim from its primary
+proof and audit sources. Do not infer PROVED or INDEPENDENTLY VERIFIED
+from the legacy word VERIFIED.
+
+ISSUE C-02 — ACTIVE REGISTER CONTAINS A STALE LIVE-POINTER BLOCK
+
+The ending N2 update in Active Research Register v4.1 points to:
+- Worklist v0.26;
+- research handoff v5.14;
+- a 2026-12-19 N2 status snapshot.
+
+The live Active State points to Worklist v0.31 and the Continuity
+Master Handoff. The v4.1 block is historically dated and is not
+necessarily false as a record of its own date, but it is not a valid
+current navigation pointer unless explicitly marked historical.
+
+REQUIRED REPAIR:
+Do not rewrite or erase the historical v4.1 snapshot. Add a dated,
+clearly labelled live-pointer reconciliation section that points to
+the current Worklist, current Continuity Registers and latest
+checkpoint, with the exact source blob identifiers.
+
+ISSUE C-03 — ACTIVE STATE MIXES STATUS AND EXPLANATORY PROSE
+
+The Active State claim_status values include descriptive strings such
+as:
+- "POST-PATCH EXECUTION AND SOURCE-LEVEL MATHEMATICAL AUDIT ACCEPTED
+  WITH CONDITIONS";
+- "NUMERICAL CERTIFICATE WITH REPORTED INDEPENDENT REPRODUCTION;
+  latest structural audit is PARTIAL / STRUCTURAL ONLY";
+- "REFUTED IN GENERAL by independently verified quantum-admissible
+  counterexample".
+
+These contain useful qualifications but are not single values from
+the protocol's official status vocabulary.
+
+REQUIRED REPAIR:
+For each claim, separate:
+canonical_status: one official protocol status;
+status_scope: the exact domain and claim covered;
+verification_note: what was actually checked;
+limitations: what remains unchecked.
+Do not collapse a partial verification into an overall INDEPENDENTLY
+VERIFIED status.
+
+ISSUE C-04 — EVIDENCE REGISTRY IS A PARTIAL INVENTORY, NOT A COMPLETE
+CLAIM-LEVEL DEPENDENCY MAP
+
+The current Evidence Registry is deliberately cautious about
+unrecomputed SHA-256 values. However, the current Active State and
+Worklist refer to research artifacts that are not all represented as
+fully cross-linked evidence entries. In particular, N2-B.3's primary
+checkpoint, structural recheck, F3 grid, upper-point candidate and
+the partial verification performed in this audit need a single
+claim-level dependency chain.
+
+REQUIRED REPAIR:
+Extend the Evidence Registry with source-bound entries for each
+relevant N2-B.3 artifact. Record separately:
+Git blob SHA-1; recomputed SHA-256; source role; parent/dependency;
+verification scope; verification status; limitations.
+Do not copy a reported SHA-256 into a field implying independent
+recomputation.
+
+ISSUE C-05 — ACTIVE TASK POINTERS ARE NOT YET A SINGLE NAVIGATION
+CHAIN
+
+The Active State points to Worklist v0.31, while the Active Research
+Register's last N2 update points to v0.26. The Continuity Master
+Handoff correctly says live HEAD and current worklist must be fetched
+at session start, but the repository navigation still requires
+cross-reading several documents to discover which pointer is current.
+
+REQUIRED REPAIR:
+Establish one operational chain:
+Governing Protocol
+-> Active Research Register (current live pointer section)
+-> Active State (current operational task)
+-> Worklist (claim-level task and dependencies)
+-> Primary checkpoint
+-> Source / generator / verifier / certificate
+-> Verification report
+-> Evidence Registry.
+The Checkpoint Ledger remains append-only history and is not a substitute
+for the current task pointer.
+
+======================================================================
+4. N2-B.3 CURRENT SCIENTIFIC SCOPE — PRESERVED, NOT PROMOTED
+======================================================================
+
+Task: N2-B.3, d=4, kappa=1.
+
+Primary checkpoint:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-S812-10-N2-B3-EPSILON-FAR-D4-K1-CERTIFICATE-AND-INDEPENDENT-AUDIT-2026-12-19-v0.1.txt
+
+Primary checkpoint Git blob SHA-1:
+5be41fcbdb77ff3767ecb3e3e7db8184035a7d11
+
+F3 grid:
+RESEARCH/ACTIVE/RL-027/certificates/
+OI-RL-027-N2-B3-D4-K1-F3-RESIDUAL-ENVELOPE-GRID-v0.4.txt
+
+F3 grid Git blob SHA-1:
+944cb4c9cd5df713bc11cb730da3e456c9789717
+
+Established in the current audit context:
+- Prefix-tree decoding consumed all 4,657 tokens.
+- 2,328 split nodes and 2,329 terminal leaves were reconstructed.
+- Leaf counts: C1=794, C2=3, U=392, R=1140.
+- The exact rational U_cert-L_cert expression was checked and is
+  strictly between 0 and 1/1000.
+- The F3 grid was independently checked with exact rational arithmetic:
+  219 interior root brackets, widths and exact P3 endpoint comparisons
+  passed.
+
+Not established by this audit:
+- Complete independent replay of every C1/C2/U/R witness.
+- Exact terminal-area conservation in the full replay.
+- Independent reconstruction of L_cert from the retained frontier.
+- Full independent recomputation of U_cert and the strict upper point.
+
+Therefore N2-B.3 remains at its existing classification:
+NUMERICAL CERTIFICATE WITH REPORTED INDEPENDENT REPRODUCTION;
+the current structural audit is PARTIAL / STRUCTURAL ONLY.
+This quoted classification is a descriptive legacy label and must be
+normalized to the official status vocabulary in the claim-level
+register without upgrading its evidence.
+
+======================================================================
+5. SAFE NORMALIZATION RULES
+======================================================================
+
+1. Never silently rewrite historical checkpoints or ledger entries.
+2. Never change a mathematical claim to make two status strings match.
+3. Preserve legacy status text for provenance, but mark it as legacy.
+4. Every active claim receives one official status from the governing
+   protocol and a separate qualification note.
+5. Every status must cite the exact primary source and the scope audited.
+6. A partial verifier result applies only to the components it checked.
+7. Git blob SHA-1 and file SHA-256 must remain distinct fields.
+8. Current pointers are updated additively; dated historical snapshots
+   remain intact and are labelled historical.
+9. Do not modify Frozen Core, Frozen Architecture, canonical definitions,
+   axioms, theorem statements or scientific dependencies as part of
+   this organizational audit.
+10. No CE/CE-V promotion, formal RL registration or architecture
+    integration is authorized by this audit.
+
+======================================================================
+6. CONTROLLED REPAIR ORDER
+======================================================================
+
+PHASE A — POINTER RECONCILIATION
+- Add current live pointers to Active Research Register.
+- Preserve all historical dated snapshots.
+- Verify paths and blob identifiers by readback.
+
+PHASE B — STATUS NORMALIZATION
+- Create a claim-by-claim mapping from Worklist v0.31 legacy labels
+  to official protocol statuses.
+- Resolve each mapping against primary proofs and independent audits.
+- Do not use global find/replace.
+
+PHASE C — EVIDENCE LINKAGE
+- Complete the Evidence Registry dependency chain for active claims.
+- Distinguish reported hashes from recomputed hashes.
+- Link every active claim to source, certificate and verification report.
+
+PHASE D — CONSISTENCY CHECK
+- Check all current pointers resolve.
+- Check every active status is canonical.
+- Check every active claim has scope, evidence and limitations.
+- Check that no historical record was overwritten.
+- Read back every modified file from GitHub.
+
+PHASE E — N2-B.3 MATHEMATICAL VERIFICATION
+- Continue the independent C1/C2/U/R replay as a separate scientific task.
+- Do not treat organizational consistency as mathematical verification.
+
+======================================================================
+7. CURRENT AUDIT RESULT
+======================================================================
+
+Repository consistency: INCOMPLETE.
+Confirmed governance/documentation mismatches: C-01 through C-05.
+No mathematical contradiction was established by this organizational
+pass. The findings concern status vocabulary, stale navigation pointers
+and incomplete evidence cross-linking.
+
+No source document has been silently modified by this audit.
+No Frozen Architecture/Core change.
+No scientific status upgrade.
+No checkpoint ledger entry is created because this is an operational
+consistency audit, not a research checkpoint.
+
+NEXT ACTION:
+Begin Phase A with an additive live-pointer reconciliation in the
+Active Research Register, then proceed to claim-by-claim status
+normalization.
+
+END OF CONSISTENCY AUDIT v0.1
