@@ -169,8 +169,8 @@ function objectiveLower(xa,xb,ta,tb) {
   return sub(sub(p4(xa),mul(tb,tb)),product);
 }
 
-const rootMatch=mustMatch(/x in \[\s*([0-9/]+),\s*([0-9/]+)\s*\]\s*t in \[\s*([0-9/]+),\s*([0-9/]+)\s*\]/,primary,"outer rectangle");
-const root={xa:parseQ(rootMatch[1]),xb:parseQ(rootMatch[2]),ta:parseQ(rootMatch[3]),tb:parseQ(rootMatch[4])};
+const rootMatch=mustMatch(/x in \[\s*([0-9]+)\s*\/\s*([0-9]+),\s*([0-9]+)\s*\/\s*([0-9]+)\s*\]\s*t in \[\s*([0-9]+)\s*\/\s*([0-9]+),\s*([0-9]+)\s*\/\s*([0-9]+)\s*\]/,primary,"outer rectangle");
+const root={xa:Q(rootMatch[1],rootMatch[2]),xb:Q(rootMatch[3],rootMatch[4]),ta:Q(rootMatch[5],rootMatch[6]),tb:Q(rootMatch[7],rootMatch[8])};
 const r0lo=parseFracAfter("r0_lower",primary);
 const Lcert=parseFracAfter("L_cert",primary);
 const Ucert=parseFracAfter("U_cert",primary);
