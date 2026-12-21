@@ -35,7 +35,7 @@
     },
     {
       "path": "RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-19-v0.31.txt",
-      "git_blob_sha1": "ec408d0019054731b7dc86aabf681c1688c2f217",
+      "git_blob_sha1": "df89f9678a56d55f02e7e5b3073510ebcb0a2192",
       "role": "Worklist v0.31 with official status vocabulary compatibility and D3 verifier-dependency addenda I.34-I.36"
     },
     {
@@ -46,7 +46,7 @@
     {
       "path": "GOVERNANCE/CONTINUITY/OI-RL-027-EVIDENCE-REGISTRY.json",
       "role": "Append-only evidence and verification-event registry",
-      "git_blob_sha1": "74afadc90f3d301c4a192bad20ce49d476c5fc90"
+      "git_blob_sha1": "51ad3fe07149319c8b945c6ab72dd2837951cf50"
     },
     {
       "path": "GOVERNANCE/CONTINUITY/CHAT-BUFFER/README.txt",
@@ -67,9 +67,9 @@
       "universal_impossibility_of_all_state_specific_grouping": "NOT ESTABLISHED",
       "N2C1_independent_decimal_crosscheck": "NUMERICALLY CHECKED for seven committed cases: 70 Decimal containment checks and 7 exact proof-tuple identity cases; not a rational interval proof."
     },
-    "immediate_next_action": "Review the user-supplied Decimal cross-check for reproducibility and rounding rigor; if retained, archive its exact source and SHA-256 as NUMERICALLY CHECKED, not as a second rational interval proof. Independently confirm the reported standalone Node CLI wrapper execution from a clean checkout if available. Preserve the existing INDEPENDENTLY VERIFIED status of the pinned v0.4 rational interval certificate; no general-d inference or S8.12 phase promotion.",
-    "task_source": "RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-19-v0.31.txt, section I.41, plus current-session audit of the supplied Decimal cross-check.",
-    "task_source_status": "N2-B.3 d=4,kappa=1 full rational interval replay is archived as INDEPENDENTLY VERIFIED. Remaining follow-up concerns only the supplemental user-supplied Decimal verifier and reported CLI wrapper run; neither changes the certificate status.",
+    "immediate_next_action": "The supplemental user-supplied Python Decimal cross-check audit is archived as NUMERICALLY CHECKED only. If the exact Python source and inputs are supplied for pinning, archive their exact bytes and SHA-256, prove the Decimal rounding/error bounds, and resolve the F3 bucket selection j=int(vlo_dec*200). Independently reproduce the user-reported standalone Node CLI run from a clean checkout if repository access permits. Preserve the existing INDEPENDENTLY VERIFIED status of the pinned v0.4 rational interval certificate; no general-d inference or S8.12 phase promotion.",
+    "task_source": "RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-19-v0.31.txt, sections I.41-I.42, and RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-D4-K1-USER-DECIMAL-CROSSCHECK-SOURCE-AUDIT-2026-12-21-v0.1.txt.",
+    "task_source_status": "N2-B.3 d=4,kappa=1 full rational interval certificate is INDEPENDENTLY VERIFIED at absolute tolerance 1/1000. The supplemental Python Decimal cross-check is NUMERICALLY CHECKED only; its source and inputs remain unpinned and its Decimal rounding bound and F3 bucket selection are not formally established. User-reported Node CLI execution remains independently unconfirmed.",
     "canonical_claim_status": {
       "S812-10_general_d_finite_epsilon_variational_modulus": {
         "canonical_status": "PROVED",
@@ -130,10 +130,8 @@
         "scope": "Exact structural claim only: complete decoding of the 4657-token N2-B.3 prefix tree, 2328 exact midpoint splits, 2329 terminal rectangles, and exact rational equality between terminal-area sum and root-rectangle area.",
         "evidence": "RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B3-D4-K1-EXACT-PREFIX-TREE-PARTITION-AND-AREA-VERIFICATION-2026-12-21-v0.1.txt",
         "limitations": [
-          "No C1/C2/U/R interval witness inequality was replayed.",
-          "No independent reconstruction of L_cert or U_cert.",
-          "The full N2-B.3 certificate remains INCOMPLETE.",
-          "The JavaScript verifier source is not yet archived as an executable artifact."
+          "This entry verifies only the structural partition and area-conservation subclaim.",
+          "The earlier statement that the full N2-B.3 certificate remains INCOMPLETE is historical and is superseded for the d=4,kappa=1 full certificate by Worklist I.41 and the full independent verification checkpoint."
         ]
       },
       "N2B3_tree_code_sha256_integrity": {
@@ -141,9 +139,20 @@
         "scope": "Exact 4657-character embedded prefix-tree payload in the primary N2-B.3 checkpoint hashes to the declared SHA-256. This is a byte-integrity claim only, not a certificate-validity claim.",
         "evidence": "RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-D4-K1-TREE-CODE-SHA256-RECOMPUTATION-2026-12-21-v0.1.txt",
         "limitations": [
-          "No C1/C2/U/R interval witness replay.",
-          "No L_cert or U_cert independent reconstruction.",
-          "Full N2-B.3 remains INCOMPLETE."
+          "This entry verifies only the embedded tree-code byte-integrity subclaim.",
+          "The earlier statement that full N2-B.3 remains INCOMPLETE is historical and is superseded for d=4,kappa=1 by Worklist I.41 and the full independent verification checkpoint."
+        ]
+      },
+      "N2B3_user_decimal_crosscheck": {
+        "canonical_status": "NUMERICALLY CHECKED",
+        "scope": "Supplemental user-supplied Python 3.13 cross-check for N2-B.3 d=4,kappa=1 only; not a second rational interval proof.",
+        "evidence": "RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-D4-K1-USER-DECIMAL-CROSSCHECK-SOURCE-AUDIT-2026-12-21-v0.1.txt",
+        "evidence_git_blob_sha1": "362a0c2000bcbabffd2c45c408702efd74904da1",
+        "limitations": [
+          "Exact Python source and inputs are not archived or SHA-256 pinned.",
+          "Decimal precision=300 and MARGIN=10^-150 do not establish a formal global rounding-error bound.",
+          "F3 grid bucket selection j=int(vlo_dec*200) is not formally protected against Decimal rounding.",
+          "User-reported Node.js v22.23.5 standalone CLI execution was not independently reproduced in the audit."
         ]
       }
     }
@@ -155,7 +164,7 @@
     "Не използвай универсалната post-grouping оценка, опровергана от S812-12.",
     "Не приемай Mirsky/grouping compatibility без валиден state-specific аргумент.",
     "Не смесвай D4-D6 с N2-C1, N2-B.2 или N2-B.3.",
-    "Не представяй D4,kappa=1 структурната проверка като пълна независима верификация."
+    "Не представяй само структурната проверка на d=4,kappa=1 като пълна верификация; пълната рационална interval верификация е отделно архивирана в I.41 с instance-specific обхват."
   ],
   "register_paths": {
     "master_handoff": "GOVERNANCE/CONTINUITY/OI-RL-027-CONTINUITY-MASTER-HANDOFF-v1.0.txt",
@@ -280,6 +289,23 @@
       "exact_gap": "86450108128698568596703159819272566227/86469112845513523200000000000000000000000",
       "tolerance": "1/1000",
       "scope": "Instance-specific d=4,kappa=1 full rational interval certificate replay."
+    },
+    "n2_b3_user_decimal_crosscheck_source_audit": {
+      "path": "RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-D4-K1-USER-DECIMAL-CROSSCHECK-SOURCE-AUDIT-2026-12-21-v0.1.txt",
+      "git_blob_sha1": "362a0c2000bcbabffd2c45c408702efd74904da1",
+      "commit": "2a932610eb6b386ec1b8486673880ad8cfe0251a",
+      "worklist_section": "I.42",
+      "evidence_registry_blob_sha1": "51ad3fe07149319c8b945c6ab72dd2837951cf50",
+      "ledger_event_commit": "11058fcd306f23450c9b56f39b7b5ada0e27bde6",
+      "status": "NUMERICALLY CHECKED",
+      "scope": "Supplemental Python Decimal cross-check; source-unpinned; not a second rational interval proof.",
+      "findings": [
+        "Decimal precision=300 and MARGIN=10^-150 have no formally propagated global rounding-error proof.",
+        "F3 bucket selection j=int(vlo_dec*200) is not certified against rounding near grid boundaries.",
+        "Exact rational U_cert-L_cert identity and GAP<1/1000 independently recomputed.",
+        "Python source/input SHA-256 not available because exact source bytes are not archived.",
+        "User-reported Node CLI exit code not independently reproduced."
+      ]
     }
   }
 }
