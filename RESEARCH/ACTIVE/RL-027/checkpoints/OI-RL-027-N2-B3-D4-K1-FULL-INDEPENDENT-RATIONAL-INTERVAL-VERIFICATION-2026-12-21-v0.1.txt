@@ -1,0 +1,338 @@
+OMEGA-ISOP / RL-027 / S8.12 / S812-10 / N2-B.3
+D4,KAPPA=1 — FULL INDEPENDENT RATIONAL INTERVAL CERTIFICATE VERIFICATION
+DATE: 2026-12-21
+VERSION: 0.1
+STATUS: INDEPENDENTLY VERIFIED — INSTANCE-SPECIFIC CERTIFICATE AT TOLERANCE 1/1000
+ARCHITECTURE INTEGRATION: NONE
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+S8.12 PHASE STATUS: UNCHANGED
+
+======================================================================
+1. CLAIM AND SCOPE
+======================================================================
+
+The pinned N2-B.3 rational branch-and-bound certificate for d=4,
+kappa=1 is independently verified in its stated numerical scope:
+
+L_cert <= epsilon_far(4,1) <= U_cert
+
+and:
+
+U_cert - L_cert <= 1/1000.
+
+The independent verification covers:
+- preprocessing endpoint brackets and the jointly conservative
+  ten-component proof tuple;
+- outer-rectangle coverage of the complete feasible domain;
+- all 219 interior F3 residual-grid root brackets and endpoint signs;
+- complete decoding of the 4657-token prefix tree;
+- all C1, C2, U and R terminal witness inequalities;
+- exact rational partition-area conservation;
+- independent reconstruction of the retained-frontier lower bound;
+- strict feasibility of the rational upper point;
+- independent reconstruction of U_cert;
+- exact final gap and requested tolerance.
+
+This is an instance-specific result for d=4, kappa=1. It is not a
+general-d certificate, an analytic closed form for epsilon_far, or
+an S8.12 phase promotion.
+
+======================================================================
+2. PINNED INPUTS
+======================================================================
+
+Primary N2-B.3 checkpoint:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S812-10-N2-B3-EPSILON-FAR-D4-K1-CERTIFICATE-AND-INDEPENDENT-AUDIT-2026-12-19-v0.1.txt
+Git blob SHA-1:
+5be41fcbdb77ff3767ecb3e3e7db8184035a7d11
+
+F3 residual-envelope grid v0.4:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B3-D4-K1-F3-RESIDUAL-ENVELOPE-GRID-v0.4.txt
+Git blob SHA-1:
+944cb4c9cd5df713bc11cb730da3e456c9789717
+
+Strict upper-point candidate:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S812-10-N2-B2-EPSILON-FAR-D4-K1-UPPER-BOUND-CANDIDATE-2026-12-19-v0.1.txt
+Git blob SHA-1:
+1d285f8dc633fadcb36bfb9293593bd2101b2f72
+
+Independent verifier v0.4:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B3-D4-K1-INDEPENDENT-RATIONAL-INTERVAL-VERIFIER-v0.4.mjs
+Git blob SHA-1:
+989b25f581409c9a500f5b02f959dd5e666d64d6
+
+The verifier source was fetched back from live main and its content
+matched the intended source exactly.
+
+======================================================================
+3. INDEPENDENT ARITHMETIC
+======================================================================
+
+The verifier is a separate JavaScript BigInt rational implementation.
+It does not import, invoke or reuse the N2-C1 v0.3 interval/logarithm
+core, nor the reported second B&B implementation.
+
+All finite interval endpoints and comparisons are exact rationals.
+
+For logarithms, after exact binary scaling to 1 <= m < 2, it uses:
+
+ln(m) = 2 * SUM_{j=0}^{N-1} z^(2j+1)/(2j+1) + R_N,
+z = (m-1)/(m+1),
+
+0 <= R_N <= 2*z^(2N+1)/((2N+1)*(1-z^2)).
+
+The positive series terms are enclosed with integer arithmetic at
+fixed-point scale 10^90. N=150 terms are used. The tail is enclosed
+by an exact rational ceiling. Binary scaling and the ln(2) interval
+are combined with the correct endpoint order for positive and
+negative scaling exponents.
+
+Binary entropy uses exact rational interval products and endpoint
+monotonicity/concavity. f_4 uses its decreasing endpoint range on
+x>1/4. The F3 inverse envelope uses the pinned two-sided grid and
+the strict monotonicity of phi_3.
+
+Execution record:
+The exact v0.4 source body was executed in a fresh V8 runtime against
+the live GitHub contents of the three pinned inputs. Only the Node
+filesystem/CLI input wrapper was adapted to inject those fetched
+contents; the verifier's mathematical and arithmetic body was
+executed as stored. The standalone Node CLI file-loading wrapper was
+not separately run under Node in this session.
+
+======================================================================
+4. PREPROCESSING AND OUTER-DOMAIN VERIFICATION
+======================================================================
+
+The verifier independently rechecked the endpoint signs and refined
+the root brackets for:
+
+x0:
+[146148302004723560936504128278690581/166153499473114484112975882535043072,
+ 292296604009447121873008256557381165/332306998946228968225951765070086144]
+
+xmin:
+[116076584258217047281870030358431739/166153499473114484112975882535043072,
+ 232153168516434094563740060716863481/332306998946228968225951765070086144]
+
+The xmin endpoint targets use the independently enclosed ln(4)
+interval in s1=(1/2+ln(4))/2. The two target endpoints are isolated
+separately and combined in the correct reverse order because f4 is
+strictly decreasing.
+
+All 14 preprocessing checks passed:
+- x0_upper is conservative;
+- xmin_lower is conservative;
+- rho0_lower is conservative;
+- C_upper is conservative;
+- c0_lower is conservative;
+- Lmax_upper is conservative;
+- A_lower identity is exact;
+- B_lower identity is exact;
+- E_lower identity is exact;
+- r0_lower equals min(A_lower,B_lower,E_lower);
+- r0_lower is strictly positive;
+- outer x lower endpoint covers xmin;
+- outer x upper endpoint covers x0;
+- outer t upper endpoint covers x0-r0_lower.
+
+The analytic monotonicity identities used for rho0, c0 and the
+endpoint reduction are the established N2-C1 analytic endpoint
+results. Their interval/logarithm implementation was independently
+replaced here.
+
+======================================================================
+5. F3 RESIDUAL GRID
+======================================================================
+
+Grid rows: 220, including the exact q=0 endpoint.
+Interior root brackets checked: 219.
+
+For every interior q_j:
+phi_3(u_lo).lo > q_j > phi_3(u_hi).hi.
+
+All exact rational root widths satisfy:
+u_hi-u_lo <= 1/100000000.
+
+All exact P3(u_lo), P3(u_hi) identities match the grid records.
+The independently enclosed ln(3) satisfies:
+ln(3).lo > 219/200.
+
+The endpoint cases F3(0)=1 and F3(ln(3))=1/3 are handled
+symbolically. The monotone grid envelopes cover every interval
+between adjacent grid points, including the final interval ending
+at ln(3).
+
+Result: all F3 grid checks PASS.
+
+======================================================================
+6. PREFIX TREE AND TERMINAL WITNESSES
+======================================================================
+
+Tree characters: 4657
+Tokens consumed: 4657
+Unconsumed suffix: none
+Total records: 4657
+Maximum depth: 21
+
+Exact split counts:
+X = 974
+T = 1354
+Total split nodes = 2328
+
+Terminal leaves:
+C1 = 794
+C2 = 3
+U  = 392
+R  = 1140
+Total terminal leaves = 2329
+
+Every split is an exact rational midpoint split. The sum of the
+2329 exact terminal rectangle areas equals the exact root rectangle
+area. No binary floating-point arithmetic is used.
+
+C1:
+All 794 strict inequalities
+ta - xb + r0_lower > 0
+pass.
+
+Minimum exact C1 margin:
+11070069779032832319999182089515475342058367460887
+/
+33631232531365096960000000000000000000000000000000000000
+
+C2:
+All 3 strict interval inequalities
+h(I_t).lo - f4(I_x).hi > 0
+pass.
+
+Minimum exact C2 margin:
+563203600689936928893818075416670596801820190242623964487178312066514384010753270437434738654636146959449655964242396660282879912785892779703
+/
+262744004151289820000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+
+U-pruning:
+All 392 objective lower bounds are >= U_cert.
+
+Minimum exact U-leaf lower bound:
+941311073194913117440080257896611027840368075845892286411631813863748020295452366654575284890353186342701665445942629751487
+/
+477547546961606773778914168288265744533152862725734400000000000000000000000000000000000000000000000000000000000000000000000000
+
+Exact margin above U_cert:
+521275545922825775018736336419101325007307118649613676468742642082673431817455551525094963451062114233888481980876583829
+/
+159182515653868924592971389429421914844384287575244800000000000000000000000000000000000000000000000000000000000000000000000000
+
+R-frontier:
+All 1140 retained-frontier objective lower bounds are >= L_cert.
+
+Minimum exact R-leaf lower bound:
+154101552650384013529872013567876794995831915792148287007079720987056916228811367577224090275738118025294417303082711019781
+/
+159182515653868924592971389429421914844384287575244800000000000000000000000000000000000000000000000000000000000000000000000000
+
+L_cert:
+193616179537540285803/200000000000000000000000
+
+Exact positive margin of the minimum R-leaf lower bound over L_cert:
+114644437618007746199242939758630115185562688609044228811367577224090275738118025294417303082711019781
+/
+159182515653868924592971389429421914844384287575244800000000000000000000000000000000000000000000000000000000000000000000000000
+
+Thus the independently reconstructed minimum retained-frontier
+lower bound is strictly above the declared L_cert.
+
+======================================================================
+7. STRICT FEASIBLE POINT AND U_cert
+======================================================================
+
+The exact rational point is:
+xq = 6987/10000
+tq = 6962/10000
+
+All checks pass:
+xmin < xq < x0;
+1/4 < tq < xq-r0;
+h(tq) < f4(xq);
+0 < v(xq,tq) < ln(3).
+
+Independent residual interval:
+v(xq,tq) in
+
+[3289239161180092590964733906672402481745331206609342035964507340254095446963059513472709234293
+ /3038000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+
+ 10278872378687789346764793458351257755454160020654193862389085438294048271759560979602240931
+ /9493750000000000000000000000000000000000000000000000000000000000000000000000000000000000000]
+
+The independent phi_3 endpoint signs strictly bracket the inverse
+root using the pinned rational u_lo/u_hi interval, whose width is
+less than 1/10^12.
+
+The reconstructed exact upper bound is:
+U_cert =
+5575776813529250366465914079
+/
+2833419889721787128217600000000
+
+It matches both the U_point value in the upper-point candidate and
+the U_cert value in the primary N2-B.3 checkpoint exactly.
+
+======================================================================
+8. FINAL GAP
+======================================================================
+
+L_cert =
+193616179537540285803/200000000000000000000000
+
+U_cert =
+5575776813529250366465914079/2833419889721787128217600000000
+
+Exact difference:
+U_cert-L_cert =
+
+86450108128698568596703159819272566227
+/
+86469112845513523200000000000000000000000
+
+Exact comparison:
+U_cert-L_cert < 1/1000.
+
+The reported primary-checkpoint gap matches the independently
+reconstructed rational difference exactly.
+
+Therefore:
+L_cert <= epsilon_far(4,1) <= U_cert
+and
+U_cert-L_cert <= 1/1000.
+
+======================================================================
+9. CLASSIFICATION
+======================================================================
+
+N2-B.3 d=4,kappa=1 certificate:
+INDEPENDENTLY VERIFIED at the declared absolute tolerance 1/1000,
+within this instance-specific scope.
+
+This verification independently replays the full pinned prefix-tree
+certificate and independently checks the numerical preprocessing
+needed by that certificate. It does not rely on the N2-C1 v0.3
+interval/logarithm implementation.
+
+The exact analytic endpoint monotonicity results remain dependencies
+with their previously established conditions. The verifier does not
+turn the d=4,kappa=1 instance into a general-d result.
+
+Limitations:
+- Standalone Node CLI file-loading wrapper was not separately run
+  under Node; the exact source body was run in a fresh V8 runtime
+  with the live fetched inputs injected.
+- No general-d certificate or general termination/complexity theorem.
+- No transfer to D4-D6 or other parameter pairs.
+- No S8.12 phase promotion.
+- No grouping/Mirsky compatibility claim.
+- No Frozen Core/Frozen Architecture change.
+- No architecture integration.
+
+END OF N2-B.3 D4,KAPPA=1 FULL INDEPENDENT VERIFICATION
