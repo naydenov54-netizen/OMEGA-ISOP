@@ -1,0 +1,237 @@
+OMEGA-ISOP / RL-027 / S8.12 / S812-10 / N2-B.3
+D4,KAPPA=1 — SECOND-ROUND INDEPENDENT AUDIT REPORT
+DATE: 2026-12-21
+VERSION: 0.1
+CLASSIFICATION: PARTIALLY VERIFIED (reported second-round execution; source-unpinned)
+ROLE: SUPPLEMENTAL AUDIT; NOT A NEW FULL CERTIFICATE
+ARCHITECTURE INTEGRATION: NONE
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+S8.12 PHASE STATUS: UNCHANGED
+
+1. PURPOSE AND EVIDENCE BASIS
+
+This record archives the second-round audit report supplied in the
+current conversation. The report states that the audit was conducted
+against the live main branch and attempted to challenge, rather than
+merely confirm, the N2-B.3 d=4,kappa=1 certificate.
+
+Important provenance qualification:
+- The detailed execution results below are reported by the audit author.
+- The exact source code of the new exp-Taylor/rational-bisection
+  verifier, its SHA-256, full raw logs and machine-readable outputs
+  were not included with the report and are not archived by this file.
+- Therefore this archival action does not independently reproduce
+  the new verifier or certify its implementation.
+- This document is a record of the report and its limitations, not
+  a new mathematical checkpoint.
+
+2. REPOSITORY AND INPUT INTEGRITY REPORTED BY THE AUDITOR
+
+Reported live origin/main HEAD:
+7456f5c89a88ebbbaa252aea8e752a617d327e0a
+
+Reported comparison:
+git diff fee192c1a7d6b2bf6ed73a234c46f259d7a92489..origin/main --
+RESEARCH/ACTIVE/RL-027/certificates
+RESEARCH/ACTIVE/RL-027/checkpoints
+
+The reported diff was empty for the audited certificate/checkpoint
+paths. The report states that the following Git blob SHA-1 values
+were rechecked and matched:
+
+- Official v0.4 verifier:
+  989b25f581409c9a500f5b02f959dd5e666d64d6
+- F3 residual grid v0.4:
+  944cb4c9cd5df713bc11cb730da3e456c9789717
+- Primary N2-B.3 checkpoint:
+  5be41fcbdb77ff3767ecb3e3e7db8184035a7d11
+- Strict upper-point candidate:
+  1d285f8dc633fadcb36bfb9293593bd2101b2f72
+
+The report identifies the intervening commits as governance/continuity
+documentation updates, including the previous supplemental Decimal
+audit. No change to the pinned mathematical input files was reported.
+
+3. OFFICIAL v0.4 EXECUTION — SECOND-ROUND REPORT
+
+The auditor reports personally executing the standalone Node CLI
+under Node.js v22.23.5 in the current audit session:
+
+- Exit code: 0
+- JSON result: failures=[]
+- Reported execution timestamp: 2026-12-21 12:09:40 UTC
+
+The report also notes that v0.4 uses exact JavaScript BigInt rational
+arithmetic for the F3 bucket index:
+j = floor(200 * vlo.n / vlo.d)
+via exact integer division, not Decimal or floating-point arithmetic.
+
+This second-round execution report is recorded as auditor-reported
+evidence. The archival assistant did not independently execute the
+Node CLI in this operation. The controlling I.41 full rational
+certificate verification and its existing INDEPENDENTLY VERIFIED
+classification remain unchanged.
+
+4. CRITICAL REVIEW OF THE PREVIOUS DECIMAL CROSS-CHECK
+
+The second-round report cites the Decimal module's documented
+correct-rounding guarantee for Decimal.ln() and argues that precision
+300 leaves a very large numerical margin relative to MARGIN=10^-150.
+
+The report further argues that the only potentially consequential
+Decimal-to-discrete transition in the previous implementation was
+the F3 bucket selection:
+j = int(vlo_dec * 200)
+
+The report correctly isolates the need to control the direction of
+this selection. It states that because phi3 is strictly decreasing,
+u_hi(j) is non-increasing in j, and P3 is increasing, choosing a
+smaller j is conservative while choosing an excessively large j
+could be unsafe.
+
+However, the supplied report does not include a complete,
+machine-checkable worst-case error propagation derivation for the
+entire Decimal expression graph. Correct rounding of individual
+operations does not, by itself, establish the claimed aggregate
+bound for all dependent operations, intermediate conversions,
+comparisons and discrete index selection. The numerical estimate
+that accumulated error is several times 10^-299 remains a reported
+analysis, not a fully archived proof in this record.
+
+The previous Decimal verifier therefore remains NUMERICALLY CHECKED.
+The new argument is a material improvement in the audit discussion,
+but it does not yet justify a certified global Decimal error bound.
+
+5. NEW EXP-TAYLOR / RATIONAL-BISECTION VERIFIER
+
+The report describes a structurally different verifier that avoids
+Decimal and the atanh logarithm series.
+
+Reported method:
+- expQ(x,N): rational Taylor approximation to exp(x), with a
+  rationally computed Lagrange-type remainder bound.
+- ln(m), m in [1,2): monotone rational bisection using comparisons
+  against expQ, rather than a logarithm series.
+- Domain reduction to [1,2) by powers of two.
+- F3 bucket selection from a certified rational lower bound on v,
+  followed by exact Fraction floor division.
+- No float or Decimal in the reported rational verification path.
+
+Reported analytical obligations include proving the Taylor remainder
+bound, proving the bisection invariants and proving that the
+floor-based F3 index is always on the conservative side.
+
+The source code, exact rational remainder implementation, bisection
+invariants as executable assertions, and full raw output were not
+included in the supplied report. The mathematical method is
+plausible in outline, but the implementation and all proof obligations
+remain subject to source-level independent review.
+
+6. REPORTED EXECUTION RESULTS OF THE NEW VERIFIER
+
+The auditor reports the following successful runs:
+
+A. F3 residual grid:
+- 220 grid rows;
+- 219 interior roots;
+- exact-rational checks;
+- failures=0;
+- reported runtime approximately 38 seconds.
+
+B. Preprocessing tuple:
+- independently bisected x0 and xmin roots;
+- reported conservative/exact checks for rho0_lower, C_upper,
+  c0_lower and Lmax_upper;
+- A/B/E/r0_lower exact identities;
+- failures=0;
+- reported runtime approximately 47 seconds.
+
+C. Critical witness checks:
+- Minimum R witness: rational margin approximately
+  7.202075e-25; j=213; passed.
+- Minimum U witness: rational margin approximately
+  3.274704e-06; j=208; passed.
+- Three C2 witnesses: positive reported rational margins,
+  approximately 2.14e-03, 4.48e-02 and 2.13e-02.
+- Strict upper point: reported v-bracket and phi3 inequalities
+  passed using the rational method.
+- U_cert reconstruction: reported exact polynomial reconstruction
+  equals the declared U_cert.
+- Two additional median-margin R/U spot checks: passed.
+
+These results are recorded as reported targeted checks. Without the
+source and raw rational outputs they are not independently reproduced
+by this archival operation.
+
+7. EXPLICIT LIMITATION: NOT ALL 2329 TERMINALS REPLAYED
+
+The auditor explicitly states that the new exp-bisection verifier
+was not run exhaustively over all 2329 terminal leaves.
+
+The complete terminal coverage therefore remains supported by:
+1. The pinned official v0.4 BigInt rational verifier and its
+   controlling I.41 verification record.
+2. The previous Decimal cross-check, which is not a second
+   directed-rational interval proof.
+3. Targeted rational checks of the critical witnesses and selected
+   additional cases, as reported in this second-round audit.
+
+The new verifier has not yet supplied a complete independent replay
+of all 2329 terminal cases. No claim to the contrary is permitted.
+
+8. FINDINGS AND CLASSIFICATION
+
+No counterexample or failed inequality is reported.
+
+Official v0.4 N2-B.3 d=4,kappa=1 certificate:
+INDEPENDENTLY VERIFIED at absolute tolerance 1/1000, instance-specific.
+This status is controlled by the pinned v0.4 rational interval
+verification record in Worklist I.41 and is not upgraded by this
+supplemental audit.
+
+Previous Decimal cross-check:
+NUMERICALLY CHECKED. The second-round report provides a better
+argument for the documented Decimal.ln() rounding guarantee and
+isolates the bucket-index issue, but no complete global Decimal
+error-propagation proof is archived here.
+
+New exp-Taylor/rational-bisection verifier:
+PARTIALLY VERIFIED — targeted reported checks only. The method is
+structurally distinct and the reported critical cases passed, but
+the source is not pinned and all 2329 terminal leaves have not been
+replayed.
+
+Full independent second verifier:
+NOT COMPLETED.
+
+9. REQUIRED FOLLOW-UP
+
+1. Archive the exact exp-bisection verifier source.
+2. Record SHA-256 of the exact source bytes and pin exact inputs.
+3. Provide the full command, runtime/interpreter version, raw output
+   and machine-readable per-leaf results.
+4. Independently audit the rational Taylor remainder formula and
+   all domain conditions.
+5. Prove the rational bisection invariants for ln(m), m in [1,2).
+6. Prove the floor-based F3 index selection is conservative for
+   every permitted input.
+7. Execute the verifier exhaustively on all 2329 terminal leaves.
+8. Compare all X/T/C1/C2/U/R classifications and margins with v0.4.
+9. Preserve exact rational witnesses and logs sufficient for a
+   third party to reproduce the run.
+
+10. GOVERNANCE BOUNDARIES
+
+- No new mathematical checkpoint is created by this report.
+- No S8.12 phase promotion.
+- No general-d or general-kappa inference.
+- No transfer to D4-D6.
+- No grouping/Mirsky compatibility claim.
+- Entropy-gap and spectral-compression lines remain separate.
+- No diagnostic quantity integration.
+- Frozen Core and Frozen Architecture remain unchanged.
+- No architecture integration.
+- Git commits and successful software execution do not substitute
+  for mathematical proof of the claimed general statements.
+
+END OF SECOND-ROUND AUDIT REPORT
