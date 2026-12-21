@@ -6,6 +6,9 @@ PURPOSE: Временен запис на същественото от теку
 
 SESSION CONTROL
 SESSION_START_LIVE_MAIN_HEAD: fee192c1a7d6b2bf6ed73a234c46f259d7a92489
+LATEST_SESSION_COMMIT: 9241d418474abca36642cb73aaa5d87cc84299d6
+LATEST_SESSION_COMMIT_MESSAGE: RL-027: reconcile Active State with N2-B.3 full verification
+LATEST_ACTIVE_STATE_BLOB_SHA1: 489e77156e81e2f69b0f7809894ed3394dd34019
 SESSION_START_HEAD_METHOD: GitHub commit search sorted by committer date; fee192 is one commit ahead of 8b576 and modifies only this buffer. Main branch exists. Exact branch-ref SHA endpoint was not available through the connector in this session.
 LATEST_COMMIT: fee192c1a7d6b2bf6ed73a234c46f259d7a92489
 LATEST_COMMIT_MESSAGE: CONTINUITY_ONLY: append N2-B.3 full independent verification handoff
@@ -62,7 +65,7 @@ Active State has inconsistent duplicated operational fields:
 - active_research.claim_status still describes N2-B.3 as numerical certificate / partial structural audit and immediate_next_action still asks for full replay.
 - canonical_claim_status.N2-B.3 and latest_checkpoint correctly state INDEPENDENTLY VERIFIED for d=4,kappa=1.
 - Worklist I.41 already supersedes earlier partial/structural-only status for this exact instance.
-No Active State correction was made in this session.
+Active State was corrected and read back at commit 9241d418474abca36642cb73aaa5d87cc84299d6; live blob SHA1 489e77156e81e2f69b0f7809894ed3394dd34019. The N2-B.3 claim_status and immediate_next_action now agree with canonical_claim_status and Worklist I.41.
 
 ESTABLISHED MATHEMATICAL SCOPE
 L_cert <= epsilon_far(4,1) <= U_cert.
@@ -72,7 +75,7 @@ No general-d inference, no transfer to D4-D6 or other parameter pairs, no S8.12 
 NEXT VALID ACTION
 1. If further validating the user-supplied Python verifier, establish rigorous rounding/error bounds or retain its status as NUMERICALLY CHECKED only; audit the grid-index selection at every box.
 2. If the reported standalone Node CLI execution is to close the archived wrapper limitation, pin exact source/input SHA-256 values and independently capture a clean-checkout Node CLI run.
-3. Reconcile stale Active State active_research.claim_status and immediate_next_action with canonical_claim_status and Worklist I.41, preserving historical records.
+3. COMPLETED: reconciled Active State active_research.claim_status and immediate_next_action with canonical_claim_status and Worklist I.41; historical records preserved.
 4. Do not create another mathematical checkpoint unless a new durable result is established.
 5. Keep N2-B.3 separate from N2-C1, D4-D6, grouping/Mirsky and global S8.12 closure.
 6. No Frozen Architecture/Core changes.
