@@ -705,6 +705,50 @@
       "role": "N2-B.3 core v0.1 source identity recovery and v0.1 tuple reconciliation",
       "classification": "CORE SOURCE IDENTITY PROVED; RECORDED TUPLE NUMERICALLY CHECKED; CANDIDATE PACKAGE LINKAGE NOT VERIFIED",
       "scope": "The reported N2-B.3 core.py v0.1 digest matches the exact N2-C.1 v0.1 source bytes. Recorded d=4,kappa=1 output endpoints satisfy I.45 coarse rational assumptions; candidate-specific import/chart/hull remain unverified."
+    },
+    {
+      "id": "N2B3-TARGETED-REFINEMENT-TREE-2026-12-21",
+      "path": "RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B3-D4-K1-TARGETED-REFINEMENT-TREE-v0.1.txt",
+      "git_blob_sha1": "d1086d3fb7793863e5330faccb848efa8301ec17",
+      "sha256": "3de93bc57200278fe929b37857ec0c59a07888813975035051f0d4a4d4a93acb",
+      "sha256_status": "RECOMPUTED_FROM_EXACT_UTF8_CONTENT",
+      "role": "Combined exact midpoint prefix tree replacing the original R frontier with targeted P lower-bound leaves",
+      "readback": "FETCHED_FROM_MAIN_EXACT",
+      "classification": "INDEPENDENTLY VERIFIED",
+      "scope": "d=4,kappa=1; proves epsilon_far>=913/500000 after two exact fixed-point verifier replays."
+    },
+    {
+      "id": "N2B3-TARGETED-REFINEMENT-VERIFIER-ATANH-2026-12-21",
+      "path": "RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B3-D4-K1-TARGETED-REFINEMENT-VERIFIER-v0.1.mjs",
+      "git_blob_sha1": "c3959b278f7b0ee1614d196b5a40126b7563b0e8",
+      "sha256": "8977a02c016a518480237e48b2d8717508812962dbf433b0b6acb0e6e1ce905f",
+      "sha256_status": "RECOMPUTED_FROM_EXACT_UTF8_CONTENT",
+      "role": "Exact BigInt fixed-point interval verifier using the atanh logarithm series",
+      "readback": "FETCHED_FROM_MAIN_EXACT",
+      "classification": "INDEPENDENTLY VERIFIED",
+      "scope": "Full 38067-token targeted refinement tree; scale 10^40, 40 atanh terms."
+    },
+    {
+      "id": "N2B3-TARGETED-REFINEMENT-VERIFIER-POSITIVE-SERIES-2026-12-21",
+      "path": "RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B3-D4-K1-TARGETED-REFINEMENT-VERIFIER-POSITIVE-SERIES-v0.1.mjs",
+      "git_blob_sha1": "94a03b3c0334991a552adfc91e213d6721f6cd70",
+      "sha256": "deeaca9becc4ec4dc0391e436ee34152e8065b8a35c0bd3ff4845d9ae214c29c",
+      "sha256_status": "RECOMPUTED_FROM_EXACT_UTF8_CONTENT",
+      "role": "Independent exact BigInt fixed-point interval verifier using the positive logarithm series",
+      "readback": "FETCHED_FROM_MAIN_EXACT",
+      "classification": "INDEPENDENTLY VERIFIED",
+      "scope": "Full 38067-token targeted refinement tree; scale 10^30, 100 positive-series terms."
+    },
+    {
+      "id": "N2B3-TARGETED-FRONTIER-REFINEMENT-CHECKPOINT-2026-12-21",
+      "path": "RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B3-D4-K1-TARGETED-FRONTIER-REFINEMENT-AND-DUAL-VERIFIER-2026-12-21-v0.1.txt",
+      "git_blob_sha1": "1c351354987db4dbb8b8ab1e7365d9bb8561ee79",
+      "sha256": "15171cd4743b08a59c5deca233e7b8144e9c958063e6942c5ed55e78f6ba5c46",
+      "sha256_status": "RECOMPUTED_FROM_EXACT_UTF8_CONTENT",
+      "role": "Fixed-instance d=4,kappa=1 targeted frontier refinement and dual-verifier checkpoint",
+      "readback": "FETCHED_FROM_MAIN_EXACT",
+      "classification": "INDEPENDENTLY VERIFIED",
+      "scope": "epsilon_far(4,1)>=913/500000>73/40000; exact final gap below 1/1000."
     }
   ],
   "verification_events": [
@@ -951,7 +995,40 @@
         "Изходът от d=4 run е user-reported Colab record и е означен RESEARCH OUTPUT — NOT INDEPENDENTLY VERIFIED; source не е rerun в този audit.",
         "Не е доказано, че 28,494-leaf package използва точно този tuple/chart."
       ]
+    },
+    {
+      "id": "N2B3-TARGETED-REFINEMENT-ATANH-REPLAY-2026-12-21",
+      "artifact_id": "N2B3-TARGETED-FRONTIER-REFINEMENT-CHECKPOINT-2026-12-21",
+      "event_type": "EXACT_TARGETED_FRONTIER_TREE_REPLAY_ATANH_LOG_SERIES",
+      "status": "INDEPENDENTLY VERIFIED",
+      "details": "Пълният 38067-token tree е replay-нат с отделна BigInt fixed-point rational interval реализация, scale 10^40 и 40 atanh terms. Всички C1=6162, C2=3, U=392 и P=12477 terminal inequalities PASS; X=7883 и T=11150 са точни midpoint splits; tree е изчерпан без suffix.",
+      "limitations": [
+        "Standalone Node CLI wrapper not separately launched; exact mathematical body executed in V8 with live pinned input contents.",
+        "Instance-specific d=4,kappa=1 only."
+      ]
+    },
+    {
+      "id": "N2B3-TARGETED-REFINEMENT-POSITIVE-SERIES-REPLAY-2026-12-21",
+      "artifact_id": "N2B3-TARGETED-FRONTIER-REFINEMENT-CHECKPOINT-2026-12-21",
+      "event_type": "INDEPENDENT_EXACT_TARGETED_FRONTIER_REPLAY_POSITIVE_LOG_SERIES",
+      "status": "INDEPENDENTLY VERIFIED",
+      "details": "Същият пълен tree е независимо преигран с различна положителна логаритмична серия, scale 10^30 и 100 terms, с directed integer rounding. Всички C1/C2/U/P inequalities и tree counts PASS.",
+      "limitations": [
+        "Standalone Node CLI wrapper not separately launched; exact mathematical body executed in V8 with live pinned input contents.",
+        "Shares the pinned mathematical tree and F3 grid with verifier A; logarithm enclosure series and fixed-point scale differ."
+      ]
+    },
+    {
+      "id": "N2B3-F3-CONVEX-SECANT-UPPER-ENVELOPE-LEMMA-2026-12-21",
+      "artifact_id": "N2B3-TARGETED-FRONTIER-REFINEMENT-CHECKPOINT-2026-12-21",
+      "event_type": "ANALYTIC_F3_CONVEXITY_AND_RATIONAL_SECANT_UPPER_BOUND",
+      "status": "PROVED",
+      "details": "За u in [1/3,1/2], g(u)=3u(1-u)L-(3u-1), L=ln(2u/(1-u)), удовлетворява g(1/3)=0 и g'(u)=3(1-2u)L>=0. Следователно F3''>=0 за s>=3/2 ln(2). Exact interval enclosure verifies 1.04>3/2 ln(2), което оправдава рационалните secant upper bounds на grid intervals j=208..218.",
+      "limitations": [
+        "Depends on the established inverse-branch definition and verified F3 grid endpoint upper bounds.",
+        "No general-d inference."
+      ]
     }
   ],
-  "note": "SHA-256 стойностите, отбелязани като reported, са преписани от посочените GitHub източници и не се представят като независимо преизчислени при създаването на този регистър. Supplemental conditional Lipschitz audit added on 2026-12-21; no candidate status transfer. Supplemental I.46 source recovery: core v0.1 bytes recovered and SHA-256 recomputed; recorded tuple endpoints checked; candidate package linkage remains unverified."
+  "note": "SHA-256 стойностите, отбелязани като reported, са преписани от посочените GitHub източници и не се представят като независимо преизчислени при създаването на този регистър. Supplemental conditional Lipschitz audit added on 2026-12-21; no candidate status transfer. Supplemental I.46 source recovery: core v0.1 bytes recovered and SHA-256 recomputed; recorded tuple endpoints checked; candidate package linkage remains unverified.\nSupplemental I.47: exact targeted frontier refinement establishes epsilon_far(4,1)>=913/500000>73/40000 using a new 38067-token tree and two distinct fixed-point logarithm series verifiers. Original 28494-leaf package remains NOT VERIFIED and unreconstructed."
 }

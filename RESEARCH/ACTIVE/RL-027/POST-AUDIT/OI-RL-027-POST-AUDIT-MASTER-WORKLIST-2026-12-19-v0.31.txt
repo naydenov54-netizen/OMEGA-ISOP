@@ -4194,3 +4194,81 @@ r0r and clamp semantics before applying I.45 to the candidate.
 Keep the exp-Taylor/rational-bisection verifier as a separate task.
 
 END OF I.46
+
+======================================================================
+I.47 - N2-B.3 D4,KAPPA=1 TARGETED FRONTIER REFINEMENT
+DATE: 2026-12-21
+STATUS: INDEPENDENTLY VERIFIED - INSTANCE-SPECIFIC
+======================================================================
+
+CLAIM:
+epsilon_far(4,1) >= 913/500000 = 0.001826 > 73/40000 = 0.001825.
+
+The exact excess over the requested lower bound is 1/1000000.
+Combining with the I.41 strict feasible upper point:
+
+U_cert =
+5575776813529250366465914079/2833419889721787128217600000000
+
+gives
+
+U_cert - 913/500000 =
+401952094897267070340576479/2833419889721787128217600000000
+< 1/1000.
+
+METHOD:
+The pinned 2329-leaf I.41 tree was retained as the root partition.
+Every original R leaf was replaced by a targeted midpoint-refinement
+subtree. The F3 upper envelope uses monotone left-grid bounds below
+1.04 and rational secants on the convex region 1.04<=s<q_219.
+The analytic lemma F3''(s)>=0 for s>=(3/2)ln(2) is proved in the
+checkpoint; exact interval arithmetic verifies 1.04>(3/2)ln(2).
+
+EXACT TREE REPLAY:
+- Combined prefix tree: 38067 characters, fully consumed, no suffix.
+- X splits: 7883; T splits: 11150.
+- C1 leaves: 6162; C2 leaves: 3; U leaves: 392; P leaves: 12477.
+- 19033 exact midpoint splits and 19034 terminal leaves.
+- Every C1/C2/U/P terminal inequality passed in two distinct exact
+  BigInt fixed-point verifiers.
+- Verifier A: atanh logarithm series, scale 10^40, 40 terms.
+- Verifier B: positive logarithm series, scale 10^30, 100 terms.
+
+PINNED EVIDENCE:
+Checkpoint:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B3-D4-K1-TARGETED-FRONTIER-REFINEMENT-AND-DUAL-VERIFIER-2026-12-21-v0.1.txt
+Blob SHA-1: 1c351354987db4dbb8b8ab1e7365d9bb8561ee79
+SHA-256: 15171cd4743b08a59c5deca233e7b8144e9c958063e6942c5ed55e78f6ba5c46
+Commit: 1eea23da13d08b9b391a7f4f0b12a44b869e1cb4
+
+Tree:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B3-D4-K1-TARGETED-REFINEMENT-TREE-v0.1.txt
+Blob SHA-1: d1086d3fb7793863e5330faccb848efa8301ec17
+SHA-256: 3de93bc57200278fe929b37857ec0c59a07888813975035051f0d4a4d4a93acb
+
+Verifier A:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B3-D4-K1-TARGETED-REFINEMENT-VERIFIER-v0.1.mjs
+Blob SHA-1: c3959b278f7b0ee1614d196b5a40126b7563b0e8
+SHA-256: 8977a02c016a518480237e48b2d8717508812962dbf433b0b6acb0e6e1ce905f
+
+Verifier B:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B3-D4-K1-TARGETED-REFINEMENT-VERIFIER-POSITIVE-SERIES-v0.1.mjs
+Blob SHA-1: 94a03b3c0334991a552adfc91e213d6721f6cd70
+SHA-256: deeaca9becc4ec4dc0391e436ee34152e8065b8a35c0bd3ff4845d9ae214c29c
+
+LIMITATIONS:
+The original 28494-leaf package remains NOT VERIFIED and is not
+reconstructed. This new certificate independently establishes the
+fixed d=4,kappa=1 lower-bound claim without it. The standalone Node
+CLI wrappers were not separately launched; both mathematical
+verifier bodies were executed in V8 against the pinned live inputs.
+No general-d inference, D4-D6 transfer, S8.12 phase promotion,
+Frozen Core/Frozen Architecture change, or architecture integration.
+
+NEXT:
+Optionally run both pinned Node CLI wrappers in a fresh Node runtime
+and archive stdout/stderr and exit codes. Do not resume source-package
+recovery as a prerequisite for this fixed-instance claim.
+
+END OF I.47
+
