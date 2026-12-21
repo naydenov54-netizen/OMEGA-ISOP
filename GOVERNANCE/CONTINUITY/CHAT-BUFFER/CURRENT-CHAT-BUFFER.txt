@@ -1,377 +1,78 @@
 OMEGA-ISOP — CURRENT CHAT BUFFER
 STATUS: OPEN
 BUFFER VERSION: 1.0
-LAST UPDATED: 2026-12-20
-PURPOSE: Временен, възстановим запис на същественото от текущия чат. Не е checkpoint и не замества първични доказателства, Active State, Worklist или Evidence Registry.
+LAST UPDATED: 2026-12-21
+PURPOSE: Временен запис на същественото от текущия чат. Не е checkpoint и не замества първични доказателства или регистри.
 
 SESSION CONTROL
-SESSION_ARCHIVE_STATUS: ARCHIVED_BY_RESEARCH_CHECKPOINT_OR_SUBSTANTIVE_COMMIT
-SESSION_START_HEAD: b71a740a72dd8faffb217686e4bbe57124144548
-SESSION_END_HEAD_BEFORE_FINAL_BUFFER_UPDATE: 98d12be1899c0efb5b37b006a04c5916b58fa2ca
-SESSION_END_COMMIT: 3b377ab31b7aa6a576d36a446413f13a7839eaaa (substantive narrow research checkpoint; followed by ledger/evidence/Active State commits)
-CONTINUITY_ONLY_COMMITS_DO_NOT_TRIGGER_CLEAR: YES
+SESSION_START_LIVE_MAIN_HEAD: fee192c1a7d6b2bf6ed73a234c46f259d7a92489
+SESSION_START_HEAD_METHOD: GitHub commit search sorted by committer date; fee192 is one commit ahead of 8b576 and modifies only this buffer. Main branch exists. Exact branch-ref SHA endpoint was not available through the connector in this session.
+LATEST_COMMIT: fee192c1a7d6b2bf6ed73a234c46f259d7a92489
+LATEST_COMMIT_MESSAGE: CONTINUITY_ONLY: append N2-B.3 full independent verification handoff
+LATEST_COMMIT_CHANGE: CURRENT-CHAT-BUFFER.txt only.
+PREVIOUS_COMMIT: 8b57629ef94233e6878d771a82bc9b91f99aa925
+PREVIOUS_COMMIT_MESSAGE: RL-027: update Active State with full N2-B.3 D4 independent verification
+REPOSITORY: naydenov54-netizen/OMEGA-ISOP
+BRANCH: main
+PROTOCOL: M3.2
+CANONICAL_PROTOCOL_PATH: GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
+LIVE_CANONICAL_BLOB_SHA1: c0d426ecfbbb8bfc2959b960e155705655ff15b7
+HISTORICAL_M3.2_REFERENCE_BLOB_SHA1: d67f3b7928de6680da7e0b4d3f0adc5b4a2e949f
+PROTOCOL_VERSION_CHANGE: NONE; live canonical includes M3.2 consolidation addendum.
 
-CLEAR RULE
-При следващия чат:
-1. Първо прочети този файл и провери live HEAD, Active State, Checkpoint Ledger и релевантните checkpoint-и.
-2. Ако предишната сесия е отбелязана с SESSION_ARCHIVE_STATUS=ARCHIVED_BY_RESEARCH_CHECKPOINT_OR_SUBSTANTIVE_COMMIT и checkpoint/commit-ът е потвърден чрез GitHub read-back, изчисти само съдържанието на този буферен файл. Не изтривай папката, README или историческите артефакти.
-3. Ако няма потвърден research checkpoint или substantive research commit, запази съдържанието, възстанови задачата и продължи от последната точка.
-4. Commit-и, които променят само този буфер или неговия README, са CONTINUITY_ONLY и не задействат изчистване.
-5. Не изтривай буфера само защото е създаден обикновен commit. Провери дали commit-ът архивира съществен резултат/етап от изследователската работа.
-6. При неяснота запази буфера. Предпочитай дублирана информация пред загуба на информация.
+LATEST RELEVANT RESEARCH CHECKPOINT
+Path: RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B3-D4-K1-FULL-INDEPENDENT-RATIONAL-INTERVAL-VERIFICATION-2026-12-21-v0.1.txt
+Blob SHA1: 71969ba5999e352c94868e2ee2030a9e63cdc716
+Checkpoint commit: 1cb3ef57c0a568e92012452419c1950d44e23613
+Status: INDEPENDENTLY VERIFIED
+Scope: N2-B.3, d=4, kappa=1, absolute tolerance 1/1000 only.
+Pinned verifier: RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B3-D4-K1-INDEPENDENT-RATIONAL-INTERVAL-VERIFIER-v0.4.mjs
+Verifier blob SHA1: 989b25f581409c9a500f5b02f959dd5e666d64d6
+Pinned inputs:
+- Primary checkpoint blob SHA1 5be41fcbdb77ff3767ecb3e3e7db8184035a7d11
+- F3 grid blob SHA1 944cb4c9cd5df713bc11cb730da3e456c9789717
+- Upper-point candidate blob SHA1 1d285f8dc633fadcb36bfb9293593bd2101b2f72
 
-CURRENT CHAT — MAIN RECORD
-Потребителят поиска постоянна временна папка в OMEGA-ISOP, в която да се записва основното от всеки чат, така че при запълване/прекъсване да не се губи незавършената работа.
+REPOSITORY SOURCES READ
+- GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
+- GOVERNANCE/ACTIVE-RESEARCH-REGISTER-v1.0.txt
+- GOVERNANCE/CONTINUITY/OI-RL-027-ACTIVE-STATE.json
+- GOVERNANCE/CONTINUITY/OI-RL-027-CHECKPOINT-LEDGER.jsonl
+- GOVERNANCE/CONTINUITY/OI-RL-027-EVIDENCE-REGISTRY.json
+- GOVERNANCE/CONTINUITY/OI-RL-027-CONTINUITY-MASTER-HANDOFF-v1.0.txt
+- GOVERNANCE/CONTINUITY/CHAT-BUFFER/README.txt
+- RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-19-v0.31.txt
+- N2-B.3 primary checkpoint, v0.4 verifier source, full independent verification checkpoint.
 
-Решение:
-Създава се GOVERNANCE/CONTINUITY/CHAT-BUFFER/.
-Този файл е единственият изменяем текущ буфер.
-README описва протокола за запис, възстановяване и изчистване.
-Не се създават checkpoint-и от обикновени разговорни резюмета.
-При внезапно прекъсване последният записан буфер остава точката за възстановяване.
-Буферът се изчиства само в следващ чат и само след потвърждение, че предишната сесия достигнала до архивиран research checkpoint или substantive research commit.
-
-REPOSITORY READBACK AT SESSION START
-Repository: naydenov54-netizen/OMEGA-ISOP
-Branch: main
-Live HEAD at start: b71a740a72dd8faffb217686e4bbe57124144548
-Latest commit message: GOVERNANCE: synchronize Active State to progress v0.5
-Latest commit timestamp: 2026-12-20T19:48:37Z
-Active State SHA-1: a38e37007b922de0dd73fc4ed2591ad5678b1dc5
-Active Research Register SHA-1: 9293647a499e01cc1f76576f89f4504a8f9235fe
-Worklist v0.31 SHA-1: 31bd1316c4909ed13fad4d6663eabbf8bc8706d9
-Master Operational Protocol Git blob SHA-1: d67f3b7928de6680da7e0b4d3f0adc5b4a2e949f
-A pre-existing CHAT-BUFFER/CURRENT-CHAT-BUFFER.txt was not found on main at session start (GitHub contents API returned 404).
-
-ACTIVE RESEARCH CONTEXT READ FROM ACTIVE STATE
-Active phase: RL-027 / S8.12 / S812-10 / N2 numerical certification.
-Immediate next action: N2-B.3, d=4, kappa=1.
-Required work:
-- Find and pin the exact source and SHA-256 of the second independent verifier, or implement a pinned independent verifier if appropriate.
-- Replay every C1/C2/U/R leaf.
-- Verify complete partition and area conservation.
-- Verify retained-frontier lower bound and strict upper point.
-- Independently reconstruct L_cert.
-- Recompute complete U_cert.
-- Compare exact L_cert and U_cert against the primary N2-B.3 checkpoint.
-- Preserve status as NUMERICAL CERTIFICATE WITH REPORTED INDEPENDENT REPRODUCTION; structural audit remains PARTIAL / STRUCTURAL ONLY until full verification.
-- Keep N2-B.3 separate from N2-C1 and D4-D6.
-
-Latest checkpoint recorded in Active State:
-RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-C1-INDEPENDENT-DECIMAL-CROSSCHECK-2026-12-20-v0.1.txt
-Git blob SHA-1: 5edf524f4c74c2557e859116e23636e968adf321
-Checkpoint commit: 396821ab63d993b0330a494b42060c2e8eb3fdce
-Classification: NUMERICALLY CHECKED, seven-case scope only.
-Important limitation: 70 Decimal containment checks and 7 exact proof-tuple identity checks do not constitute a rational interval proof.
-
-Repository consistency:
-C-01 RESOLVED
-C-02 RESOLVED
-C-03 PARTIAL
-C-04 PARTIAL
-C-05 PARTIAL
-Overall repository consistency INCOMPLETE.
-Do not promote claims or numerical checks beyond their documented scope.
-
-CURRENT SESSION PROGRESS
-Only the continuity-buffer infrastructure is being created in this session.
-No new mathematical proof, research checkpoint, or substantive research commit has been produced in this session. The buffer setup and Active State pointer commits are CONTINUITY_ONLY.
-The commits that create/update this buffer infrastructure are continuity-only and do not count as a research archive trigger.
-
-NEXT CHAT — REQUIRED FIRST ACTIONS
-1. Fetch current main HEAD and recent commits.
-2. Read this buffer, README, Active State, Active Research Register, Worklist, Checkpoint Ledger and Evidence Registry.
-3. Determine whether a substantive research checkpoint/commit occurred after SESSION_START_HEAD.
-4. If yes and verified, clear this buffer content, then continue from the latest Active State/checkpoint.
-5. If no, retain this buffer and continue the N2-B.3 d=4, kappa=1 task from the listed exact requirements.
-6. At each material milestone and before ending the chat, update this buffer with decisions, verified facts, exact paths/SHAs, tests, blockers and next action.
-7. Never claim a file/commit/checkpoint exists until GitHub read-back confirms it.
-
-END OF CURRENT BUFFER
-
-
-USER-SUPPLIED MASTER PROTOCOL FOR EACH NEW CHAT
-The user has supplied the complete document titled:
-"OMEGA-ISOP — MASTER OPERATIONAL PROTOCOL M3.2, CONSOLIDATED EDITION"
-and states that they will provide this document again in every new chat.
-
-Required handling:
-1. Treat the user-supplied document at the start of each new chat as the explicit operational instruction and working protocol context for that session.
-2. Do not merely summarize or restate it. Execute its startup procedure: verify GitHub main HEAD, latest commits, canonical protocol content and Git Blob SHA, then restore repository state and provide the required startup report before continuing research.
-3. Compare the supplied document's stated canonical identifiers with the live canonical file:
-   Path: GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
-   Reference protocol: M3.2
-   Reference commit: feac1ab71797ab4a8b3b66dc82794114a134bfba
-   Reference Git Blob SHA: d67f3b7928de6680da7e0b4d3f0adc5b4a2e949f
-4. The live canonical file fetched during this chat returned Git Blob SHA d67f3b7928de6680da7e0b4d3f0adc5b4a2e949f. Its opening text is the shorter "OMEGA-ISOP — MASTER OPERATIONAL PROTOCOL" edition, not textually identical to the user's supplied "CONSOLIDATED EDITION". Do not silently overwrite the canonical file or assume the two editions are identical. Treat this as a version/content distinction to audit if relevant; the user's supplied document remains the explicit session instruction, while GitHub remains the authority for repository state and canonical-file provenance.
-5. The user explicitly intends to paste the full protocol into every new chat. Do not ask them to repeat it within the same chat. At a new chat, use the newly supplied copy and independently verify the live repository.
-6. This note is a continuity instruction only. It is not a protocol amendment, checkpoint, canonical acceptance, or authorization to change Frozen Architecture/Core.
-
-CURRENT SESSION NOTE
-The user asked that this complete M3.2 Consolidated Edition be retained as the standing instruction they will supply in every new chat. The full document is present in the current conversation; this buffer records how it must be handled on recovery without duplicating or replacing the protected canonical protocol file.
-
-
-M3.2 CANONICAL CONSOLIDATION COMPLETED
-The user explicitly authorized synchronization of the user-supplied M3.2 Consolidated Edition with the repository canonical protocol.
-
-Updated canonical path:
-GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
-Consolidation commit: 08bef05e67384ffeaf0b6401375b677c943e18ec
-Live Git Blob SHA after read-back: c0d426ecfbbb8bfc2959b960e155705655ff15b7
-Prior live Git Blob SHA: d67f3b7928de6680da7e0b4d3f0adc5b4a2e949f
-Historical M3.2 reference commit remains: feac1ab71797ab4a8b3b66dc82794114a134bfba
-Historical M3.2 reference Git Blob SHA remains: d67f3b7928de6680da7e0b4d3f0adc5b4a2e949f
-
-The canonical file retains its original content and now includes an explicit M3.2 Consolidation Addendum. It records protocol identity/version handling, startup verification/reporting, evidence hierarchy, exact scientific statuses, checkpoint/continuity discipline, autonomous archival scope and limits, Architecture-First / Separation-and-Proof, anti-loop rule, unresolved-problem reporting, Android handoff, chat-buffer lifecycle, and S8.12 constraints.
-
-Read-back checks passed:
-- Consolidation addendum present.
-- Chat buffer rule present.
-- All seven official statuses present.
-- Historical reference commit preserved.
-- Historical reference blob preserved.
-
-This is an operational protocol consolidation authorized by the user. It is not a research checkpoint, mathematical proof, Frozen Architecture/Core change, or scientific status promotion. It does not trigger clearing of the chat buffer.
-
-Next chat: verify live HEAD and canonical file; expect current canonical blob c0d426ecfbbb8bfc2959b960e155705655ff15b7 unless later repository changes supersede it. Continue the active research task from Active State and latest relevant checkpoint; do not treat this governance commit as research progress.
-
-
-ACTIVE STATE SYNCHRONIZATION
-Active State was updated after the canonical protocol consolidation:
-Path: GOVERNANCE/CONTINUITY/OI-RL-027-ACTIVE-STATE.json
-Commit: f13626b8ee6d05d68b349a41be48337dd92966f3
-Blob SHA-1: 0eaa299775f3970309f3dbe6beea6ecb4a89dc28
-Its governing_documents pointer now records the consolidated canonical protocol blob SHA c0d426ecfbbb8bfc2959b960e155705655ff15b7 and includes the chat-buffer README pointer.
-
-No research checkpoint, mathematical proof, or substantive research result was created by this protocol synchronization. These are governance/continuity commits only. The buffer must therefore remain OPEN at the next chat unless a later substantive research checkpoint/commit is independently verified.
-
-
-================================================================
-SESSION UPDATE — 2026-12-21
-================================================================
-
-LIVE REPOSITORY START STATE VERIFIED:
-Repository: naydenov54-netizen/OMEGA-ISOP
-Branch: main
-HEAD before research write: 1b6940c136b93a9c823ca5279cf84412f5fa7b76
-Canonical protocol: M3.2, live blob c0d426ecfbbb8bfc2959b960e155705655ff15b7
-The existing buffer was retained because the previous session had no substantive research checkpoint.
-
-ACTIVE TASK RESTORED FROM LIVE ACTIVE STATE:
-RL-027 / S8.12 / S812-10 / N2 numerical certification.
-Immediate task: N2-B.3, d=4, kappa=1.
-Full N2-B.3 certificate remains INCOMPLETE.
-Required: pin or implement a second independent verifier; replay all C1/C2/U/R leaves; verify complete partition and area conservation; reconstruct retained-frontier L_cert and strict feasible U_cert. Keep separate from N2-C1 and D4-D6.
-
-PRIMARY N2-B.3 CHECKPOINT:
-RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S812-10-N2-B3-EPSILON-FAR-D4-K1-CERTIFICATE-AND-INDEPENDENT-AUDIT-2026-12-19-v0.1.txt
-Git blob SHA-1: 5be41fcbdb77ff3767ecb3e3e7db8184035a7d11
-Declared tree code length 4657; declared TREE_CODE_SHA256 1a1db24c6e4fb92c69f87c931b925a5bdd6dbefda563fcdfb26230a743c6c3c4.
-
-STRUCTURAL RECHECK SOURCE:
-RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-D4-K1-STRUCTURAL-RECHECK-2026-12-19-v0.1.txt
-Git blob SHA-1: 097fd32845e98352ffc36ac3129ed2b4ed93935e
-It had confirmed prefix structure and F3 grid components but had not independently reconstructed exact leaf-area conservation or replayed all interval witnesses.
-
-NEW NARROW RESEARCH CHECKPOINT CREATED AND READ BACK:
-RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B3-D4-K1-EXACT-PREFIX-TREE-PARTITION-AND-AREA-VERIFICATION-2026-12-21-v0.1.txt
-Git blob SHA-1: 2cb0febb18dc291881470311b9b06869b07445cf
-Checkpoint commit: 3b377ab31b7aa6a576d36a446413f13a7839eaaa
-Classification: INDEPENDENTLY VERIFIED, but only for complete prefix parse, split/leaf counts and exact rational partition-area conservation.
-Independent implementation: JavaScript BigInt rational arithmetic in a separate functions runtime; did not import N2-C1 v0.3 core.
-Exact output:
-- 4657 tokens consumed, no trailing token;
-- X=974, T=1354, total splits=2328;
-- leaves: C1=794, C2=3, U=392, R=1140; total leaves=2329;
-- max depth=21;
-- exact sum of all 2329 terminal rectangle areas equals exact root rectangle area:
-932160798036924884228512914402954993271403685296313985952379473464726131729/
-8210750129727806875000000000000000000000000000000000000000000000000000000000
-
-Important limits:
-- TREE_CODE_SHA256 was not recomputed in this audit.
-- No C1/C2/U/R interval inequality was replayed.
-- L_cert and U_cert were not independently reconstructed.
-- Full N2-B.3 certificate remains INCOMPLETE.
-- The JavaScript verifier source is not yet archived as an executable artifact.
-
-CONTINUITY REGISTERS UPDATED IN REQUIRED ORDER:
-1. Checkpoint created and fetched back.
-2. CHECKPOINT LEDGER appended with event RL-027-N2-B3-D4-K1-EXACT-PREFIX-TREE-PARTITION-2026-12-21-V0.1.
-   Ledger blob SHA-1: 6a8905bcedacc64830b161f7b1ded586f551b75b
-   Commit: a9a93d7bfccff701731381933a983c7e879ff6fd
-3. EVIDENCE REGISTRY updated with one artifact and one verification event.
-   Blob SHA-1: a084781af94c606d5b5d11894182310b81f6dd19
-   Commit: 651e4f6765f065d7ce74b68f4bd32177408f271b
-4. ACTIVE STATE updated last; latest_checkpoint now points to the narrow partition checkpoint and the full N2-B.3 claim remains INCOMPLETE.
-   Blob SHA-1: 84ffdc26fcbea5712961c8f0677e415d5e50d514
-   Commit: 98d12be1899c0efb5b37b006a04c5916b58fa2ca
-
-Read-back verification passed for checkpoint, ledger entry, evidence artifact/event and Active State pointer.
-HEAD before this buffer-only update: 98d12be1899c0efb5b37b006a04c5916b58fa2ca.
-
-NEXT ACTION:
-Build and pin a genuinely separate executable verifier for all C1/C2/U/R witnesses, using an independently controlled rational interval/logarithm/entropy implementation; reconstruct L_cert from all retained-frontier leaves and independently recompute the strict feasible point and U_cert. Do not reuse N2-C1 v0.3 core. Preserve the full certificate status as INCOMPLETE until all obligations pass.
-
-Do not change Frozen Architecture/Core. Do not infer general-d results. Do not conflate N2-B.3 with N2-C1 or D4-D6. Do not revive the refuted universal post-grouping estimate. Do not clear this buffer in the current chat.
-
-
-================================================================
-SESSION UPDATE — 2026-12-21 (TREE-CODE SHA-256 AUDIT)
-================================================================
-
-LIVE REPOSITORY:
-Repository: naydenov54-netizen/OMEGA-ISOP
-Branch: main
-HEAD after read-back: f88634652ba159af081918c9edadd66b178b31bd
-Canonical protocol: M3.2
-Canonical protocol blob SHA-1: c0d426ecfbbb8bfc2959b960e155705655ff15b7
-
-ADDITIONAL VERIFIED RESULT:
-Primary N2-B.3 tree-code SHA-256 was independently recomputed from
-the exact payload between TREE_CODE_BEGIN and TREE_CODE_END.
-Exact extracted length: 4657 ASCII characters.
-Computed SHA-256:
-1a1db24c6e4fb92c69f87c931b925a5bdd6dbefda563fcdfb26230a743c6c3c4
-This exactly matches the digest declared in the primary checkpoint.
-The pure-JavaScript SHA-256 implementation passed the standard
-SHA256("abc") test vector.
-
-Audit artifact:
-RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-D4-K1-TREE-CODE-SHA256-RECOMPUTATION-2026-12-21-v0.1.txt
-Git blob SHA-1: e82ad49a3a081db57e16e7b8e892f16d71723ae3
-Audit commit: 065e771a0eceeb1f58f22d06997e0c3bf0bd9ae1
-
-Evidence Registry updated:
-Blob SHA-1: 32aea96bdcc5582687dbeb26c954e9eecc8ade8e
-Commit: 7ba5aa4d130c223f20c14dcb9b666d5f1d14d692
-
-Active State updated last:
-Blob SHA-1: f1952c804b4d45134e3084676e2ff81115c21860
-Commit: f88634652ba159af081918c9edadd66b178b31bd
-
-Read-back verification passed for audit artifact, Evidence Registry,
-and Active State. This was an audit artifact, not a new research
-checkpoint; CHECKPOINT LEDGER was correctly left unchanged.
-
-SCOPE:
-INDEPENDENTLY VERIFIED applies only to the tree-code content-integrity
-claim. It does not validate any C1/C2/U/R interval witness, L_cert,
-U_cert, or the full N2-B.3 certificate.
-
-FULL N2-B.3:
-INCOMPLETE.
-
-NEXT TASK:
-Implement/pin the separate d=4,kappa=1 interval verifier and replay
-all C1/C2/U/R witnesses; independently reconstruct L_cert and U_cert.
-Do not reuse N2-C1 v0.3 as the critical interval/logarithm core.
-
-CHAT BUFFER:
-Preserved and appended. Do not clear in this chat.
-The next chat must reconcile the buffer with live main and may clear
-only after confirming the substantive audit/checkpoint and its
-evidence dependencies are archived.
-
-
-================================================================
-SESSION UPDATE — 2026-12-21 (N2-B.3 D4,KAPPA=1 FULL INDEPENDENT REPLAY)
-================================================================
-
-LIVE REPOSITORY:
-Repository: naydenov54-netizen/OMEGA-ISOP
-Branch: main
-HEAD before this buffer-only update:
-8b57629ef94233e6878d771a82bc9b91f99aa925
-Canonical protocol: M3.2
-Protocol blob SHA-1:
-c0d426ecfbbb8bfc2959b960e155705655ff15b7
-
-NEW RESEARCH CHECKPOINT:
-RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B3-D4-K1-FULL-INDEPENDENT-RATIONAL-INTERVAL-VERIFICATION-2026-12-21-v0.1.txt
-Git blob SHA-1:
-71969ba5999e352c94868e2ee2030a9e63cdc716
-Checkpoint commit:
-1cb3ef57c0a568e92012452419c1950d44e23613
-
-CLASSIFICATION:
-N2-B.3 d=4,kappa=1 certificate:
-INDEPENDENTLY VERIFIED at absolute tolerance 1/1000, instance-specific only.
-
-PINNED INDEPENDENT VERIFIER:
-RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B3-D4-K1-INDEPENDENT-RATIONAL-INTERVAL-VERIFIER-v0.4.mjs
-Git blob SHA-1:
-989b25f581409c9a500f5b02f959dd5e666d64d6
-Verifier commit:
-61953f24e97d1837cb6798a45fc5b388a47921f5
-
-EXECUTION:
-Exact v0.4 source body executed in a fresh V8 runtime against live GitHub contents of the pinned primary checkpoint, F3 grid and upper-point candidate. The Node filesystem/CLI input wrapper was adapted to inject those contents; standalone Node CLI execution was not separately performed.
-Independent JavaScript BigInt rational arithmetic; 90-digit fixed-point log scale; 150 positive atanh-series terms; exact rational remainder. No N2-C1 v0.3 interval/logarithm code imported or invoked.
-
-ALL CHECKS PASSED:
-- 219/219 interior F3 root brackets, endpoint signs, widths and P3 identities.
-- C1: 794/794 strict witnesses.
-- C2: 3/3 strict witnesses.
-- U-pruning: 392/392 objective lower bounds.
-- R-frontier: 1140/1140 lower bounds.
-- Complete 4657-token prefix tree; 974 X splits, 1354 T splits, 2329 leaves; exact rational area conservation.
-- All 14 preprocessing tuple and outer-domain coverage checks.
-- Strict feasible rational point.
-- Exact independent U_cert reconstruction.
-- Exact U_cert-L_cert and tolerance check.
-
-Exact bounds:
+USER-SUPPLIED ADDITIONAL AUDIT
+User supplied a Python 3.13 verifier using fractions.Fraction and decimal.Decimal.ln at precision 300, and reports running the official v0.4 standalone Node CLI under Node v22.23.5 with exit code 0.
+Reported Python output: 0 failures; 220 F3 grid rows; all 4657 tree records consumed; counts X=974,T=1354,C1=794,C2=3,U=392,R=1140; exact area conservation; exact U_cert reconstruction; final gap < 1/1000.
+This user-supplied source and execution report have NOT been archived in GitHub and were NOT executed by the assistant in this session.
+Assistant independently recomputed with Python Fraction:
 L_cert = 193616179537540285803/200000000000000000000000
 U_cert = 5575776813529250366465914079/2833419889721787128217600000000
-U_cert-L_cert =
-86450108128698568596703159819272566227/86469112845513523200000000000000000000000
-< 1/1000.
+GAP = 86450108128698568596703159819272566227/86469112845513523200000000000000000000000
+Exact equality to reported gap: PASS. GAP < 1/1000: PASS.
+Code-audit limitation: Decimal operations are not directed interval operations; MARGIN=10^-150 has no formally propagated rounding-error proof. f3_upper_bound selects grid index via int(vlo_dec*200) without a certified downward-rounding or grid-boundary-distance check. Thus this Python run is an additional NUMERICALLY CHECKED cross-check, not a second rational interval proof.
+Attempted local git clone to independently run Node CLI failed because container DNS could not resolve github.com. Do not claim assistant-side Node CLI execution.
+The existing archived INDEPENDENTLY VERIFIED classification remains supported by the repository's v0.4 exact-rational verifier record, with its previously recorded limitation that standalone Node filesystem/CLI wrapper was not separately run. User reports that this wrapper was run, but this session did not independently verify that report.
 
-GOVERNANCE READ-BACK:
-Worklist v0.31 appended I.41:
-blob SHA-1 ec408d0019054731b7dc86aabf681c1688c2f217
-commit b3c3a7dbb02fb20495c47bb4e22c04ea72602372
+KNOWN REPOSITORY CONSISTENCY ISSUE
+Active State has inconsistent duplicated operational fields:
+- active_research.claim_status still describes N2-B.3 as numerical certificate / partial structural audit and immediate_next_action still asks for full replay.
+- canonical_claim_status.N2-B.3 and latest_checkpoint correctly state INDEPENDENTLY VERIFIED for d=4,kappa=1.
+- Worklist I.41 already supersedes earlier partial/structural-only status for this exact instance.
+No Active State correction was made in this session.
 
-Active Research Register appended section 34:
-blob SHA-1 e00c07b82f91dcefb702b1e5e8d1029cae638035
-commit f07708f5895ca5b45a625c0ff84b07714142ee60
+ESTABLISHED MATHEMATICAL SCOPE
+L_cert <= epsilon_far(4,1) <= U_cert.
+U_cert-L_cert < 1/1000.
+No general-d inference, no transfer to D4-D6 or other parameter pairs, no S8.12 phase promotion, no grouping/Mirsky compatibility claim, no Frozen Core/Frozen Architecture change, no architecture integration.
 
-Checkpoint Ledger appended:
-blob SHA-1 a422ed6ee089a33483772edf01675642aef16f37
-commit c565541ffb5bb3958542721f1c84130130442b52
-
-Evidence Registry updated:
-blob SHA-1 74afadc90f3d301c4a192bad20ce49d476c5fc90
-commit 16e36c40d7a0eab9abd518fbcffdd12cbe70671f
-51 artifacts, 21 verification events.
-
-Active State updated last:
-blob SHA-1 600b63c3a71ffae4b436fbd6e9c6b6aaccff9209
-commit 8b57629ef94233e6878d771a82bc9b91f99aa925
-canonical_claim_status for N2-B.3_d4_kappa1 = INDEPENDENTLY VERIFIED.
-latest_checkpoint points to the full verification checkpoint.
-Legacy claim_status was preserved; no other claims were promoted.
-
-FINAL READ-BACK:
-Checkpoint, verifier, Worklist I.41, Active Register section 34,
-Ledger event, Evidence Registry artifact/event, Active State status
-and all updated pointers were fetched again from main. All consistency
-checks passed.
-
-CLAUDE INDEPENDENT AUDIT:
-This is now the appropriate point to request a genuinely separate,
-adversarial Claude audit of the pinned v0.4 verifier and checkpoint,
-before any general-d inference, broader phase promotion or reliance
-on this instance as a foundation for further claims.
-No Claude audit has been performed yet.
-
-LIMITATIONS / NON-ACTIONS:
-- Instance-specific d=4,kappa=1 only.
-- No general-d certificate or general termination/complexity theorem.
-- No D4-D6 transfer.
-- No S8.12 phase promotion.
-- No grouping/Mirsky compatibility claim.
-- No Frozen Core/Frozen Architecture change.
-- No architecture integration.
-- Chat Buffer preserved and appended; do not clear in this chat.
+NEXT VALID ACTION
+1. If further validating the user-supplied Python verifier, establish rigorous rounding/error bounds or retain its status as NUMERICALLY CHECKED only; audit the grid-index selection at every box.
+2. If the reported standalone Node CLI execution is to close the archived wrapper limitation, pin exact source/input SHA-256 values and independently capture a clean-checkout Node CLI run.
+3. Reconcile stale Active State active_research.claim_status and immediate_next_action with canonical_claim_status and Worklist I.41, preserving historical records.
+4. Do not create another mathematical checkpoint unless a new durable result is established.
+5. Keep N2-B.3 separate from N2-C1, D4-D6, grouping/Mirsky and global S8.12 closure.
+6. No Frozen Architecture/Core changes.
