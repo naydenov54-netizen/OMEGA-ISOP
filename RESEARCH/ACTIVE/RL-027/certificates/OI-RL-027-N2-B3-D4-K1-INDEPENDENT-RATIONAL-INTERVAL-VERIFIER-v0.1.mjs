@@ -150,6 +150,7 @@ for (const r of grid) {
 }
 const ln3lo=ln3I[0], ln3hi=ln3I[1];
 if (cmp(ln3lo,Q(219,200))<=0) failures.push("ln(3) terminal grid sign");
+const gridFailureCount=failures.length;
 function f3Upper(vlo) {
   let j=Number((vlo.n*200n)/vlo.d);
   if (j<0) j=0;
@@ -254,7 +255,7 @@ const report={
   parameters:{d:4,kappa:1},
   precision:{fixed_point_log_scale_digits:60,atanh_terms:100},
   tree:{characters:tree.length,consumed:cursor,nodes,counts,max_depth:maxDepth,area_conservation_exact:cmp(area,rootArea)===0},
-  F3_grid:{rows:grid.length,interior_root_brackets_checked:219,all_signs_widths_and_P3_identities_pass:gridFailures.length===0,ln3_gt_219_over_200:cmp(ln3lo,Q(219,200))>0},
+  F3_grid:{rows:grid.length,interior_root_brackets_checked:219,all_signs_widths_and_P3_identities_pass:gridFailureCount===0,ln3_gt_219_over_200:cmp(ln3lo,Q(219,200))>0},
   C1:{witnesses:counts.C1,all_strict:true,minimum_margin:qstr(minC1)},
   C2:{witnesses:counts.C2,all_strict:true,minimum_margin:qstr(minC2)},
   U:{witnesses:counts.U,all_lower_bounds_ge_Ucert:true,minimum_leaf_lower:qstr(minU),Ucert:qstr(Ucert),minimum_margin:qstr(sub(minU,Ucert))},
