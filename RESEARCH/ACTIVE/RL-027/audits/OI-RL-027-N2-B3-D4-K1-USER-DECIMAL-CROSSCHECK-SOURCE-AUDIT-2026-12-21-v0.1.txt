@@ -1,0 +1,196 @@
+OMEGA-ISOP / RL-027 / S8.12 / S812-10 / N2-B.3
+D4,KAPPA=1 — AUDIT НА ДОПЪЛНИТЕЛНИЯ PYTHON DECIMAL CROSS-CHECK
+DATE: 2026-12-21
+VERSION: 0.1
+CLASSIFICATION: NUMERICALLY CHECKED (reported execution); SOURCE AUDIT WITH LIMITATIONS
+ROLE: SUPPLEMENTAL COMPUTATIONAL CROSS-CHECK ONLY
+ARCHITECTURE INTEGRATION: NONE
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+S8.12 PHASE STATUS: UNCHANGED
+
+1. PURPOSE AND SCOPE
+
+Този документ записва одита на допълнителната Python 3.13 реализация,
+предоставена от потребителя като независим computational cross-check
+за N2-B.3 при d=4, kappa=1.
+
+Одитът не създава второ рационално интервално доказателство и не
+замества официалния pinned JavaScript BigInt rational interval
+verifier v0.4. Обхватът е source-level оценка на описаната Python
+реализация, класификация на численото изпълнение и точна проверка
+на крайните рационални L_cert, U_cert и GAP.
+
+Python source-ът не е архивиран в repository. Следователно няма
+pinned source path, Git blob SHA-1 или независимо преизчислен
+SHA-256 за точните му байтове. Настоящият документ не трябва да
+се представя като одит на архивирана source revision.
+
+2. USER-REPORTED EXECUTION
+
+Потребителят докладва:
+- Python 3.13;
+- fractions.Fraction за точна рационална аритметика;
+- decimal.Decimal.ln() при precision=300;
+- MARGIN=10^-150;
+- 220 F3 residual-grid реда и 219 вътрешни корена;
+- preprocessing tuple;
+- всички 4657 prefix-tree записа;
+- 2329 терминални листа и C1/C2/U/R свидетелите;
+- точно запазване на partition area;
+- реконструкция на U_cert;
+- 0 failures.
+
+Декларирани броячи:
+X=974, T=1354, C1=794, C2=3, U=392, R=1140.
+
+Потребителят отделно докладва, че официалният v0.4 Node CLI е
+изпълнен под Node.js v22.23.5 с exit code 0 и failures=[].
+Това е user-reported execution. Асистентът не е изпълнил самостоятелно
+Node CLI wrapper-а в рамките на този одит и не удостоверява exit code-а.
+
+3. INDEPENDENCE AND CLASSIFICATION
+
+fractions.Fraction осигурява точна рационална аритметика за
+операциите, изразени чрез Fraction. Това е различна реализация
+от JavaScript BigInt рационалната аритметика във v0.4.
+
+Decimal.ln() е различен числен маршрут за логаритмите спрямо
+рационалната atanh-series реализация във v0.4. Това е полезна
+алгоритмична независимост за откриване на несъответствия, но
+не превръща Decimal стойностите в доказателствени интервални
+ограждания.
+
+Decimal при фиксирана precision не е автоматично насочена
+интервална аритметика. Самото задаване на MARGIN=10^-150 не
+доказва, че маржът покрива всички натрупани грешки от закръгляне
+във всяка зависима операция и сравнение.
+
+Следователно докладваното изпълнение се класифицира като
+NUMERICALLY CHECKED. Python реализацията е допълнителен cross-check,
+не второ exact-rational interval proof и не основание за промяна
+на статуса на официалния v0.4 сертификат.
+
+4. CONCRETE SOURCE-LEVEL LIMITATION: F3 GRID INDEX
+
+В прегледания код f3_upper_bound(vlo_dec) избира grid индекс чрез:
+
+j = int(vlo_dec * 200)
+
+При Decimal стойност, получена чрез закръглени предходни операции,
+това не удостоверява, че избраният bucket е от безопасната страна
+на точната математическа граница.
+
+Необходима е поне една формална защита:
+- избор с изрично гарантирано закръгляне надолу спрямо точната
+  входна стойност; или
+- проверка на разстоянието до съседните grid граници, която
+  покрива всички възможни Decimal rounding отклонения; или
+- точен рационален избор на индекса от Fraction представяне.
+
+Без такава гаранция успешните grid проверки са числено свидетелство,
+но не формално доказателство за коректност на bucket selection
+за всички обработени входове.
+
+5. EXACT RATIONAL ARITHMETIC CROSS-CHECK
+
+Крайното рационално изваждане и сравнение бяха проверени отделно
+с Fraction:
+
+L_cert =
+193616179537540285803/200000000000000000000000
+
+U_cert =
+5575776813529250366465914079/2833419889721787128217600000000
+
+GAP =
+86450108128698568596703159819272566227/
+86469112845513523200000000000000000000000
+
+Проверки:
+- exact U_cert - L_cert == GAP: PASS
+- exact GAP < 1/1000: PASS
+
+Десетични ориентири:
+L_cert ≈ 0.0009680808976877015
+U_cert ≈ 0.0019678611114982802
+GAP ≈ 0.0009997802138105786
+1/1000 - GAP ≈ 0.0000002197861894214
+
+Тази проверка удостоверява само рационалната идентичност и
+сравнението на крайните числа. Тя не преизпълнява prefix tree,
+не проверява повторно C1/C2/U/R witness inequalities и не
+замества пълния v0.4 replay.
+
+6. RELATION TO THE CANONICAL N2-B.3 RESULT
+
+Каноничният checkpoint:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B3-D4-K1-FULL-INDEPENDENT-RATIONAL-INTERVAL-VERIFICATION-2026-12-21-v0.1.txt
+Git blob SHA-1:
+71969ba5999e352c94868e2ee2030a9e63cdc716
+
+Pinned verifier:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B3-D4-K1-INDEPENDENT-RATIONAL-INTERVAL-VERIFIER-v0.4.mjs
+Git blob SHA-1:
+989b25f581409c9a500f5b02f959dd5e666d64d6
+
+Неговата класификация остава:
+INDEPENDENTLY VERIFIED — d=4, kappa=1, absolute tolerance 1/1000,
+instance-specific only.
+
+Настоящият Python audit не понижава и не повишава тази
+класификация. Официалният checkpoint е основан на отделната
+точна рационална interval implementation и не зависи от
+Decimal cross-check-а.
+
+Ограничението за отделно изпълнение на standalone Node
+filesystem/CLI wrapper-а остава отделен въпрос. Потребителят
+докладва успешно Node CLI изпълнение, но този audit не го
+потвърждава независимо.
+
+7. REQUIRED FOLLOW-UP FOR A STRONGER PYTHON CLASSIFICATION
+
+За по-силна доказателствена класификация са необходими:
+1. Архивиране на точния Python source и точните входни файлове.
+2. SHA-256 върху точните оригинални байтове.
+3. Изрично определяне на rounding mode за Decimal операциите,
+   участващи в граници и логически сравнения.
+4. Формална error propagation оценка за Decimal.ln(), умножения,
+   деления, сумиране и преобразуване към grid index.
+5. Доказателство, че MARGIN=10^-150 надхвърля общата worst-case
+   грешка във всяко използвано сравнение.
+6. Корекция или формална обосновка на j=int(vlo_dec*200) за
+   всеки възможен box вход.
+7. Повторно изпълнение от pinned source и pinned inputs с
+   записан interpreter/runtime и пълен машинен изход.
+
+Докато тези условия не са изпълнени, класификацията остава
+NUMERICALLY CHECKED.
+
+8. FINAL AUDIT CONCLUSION
+
+Python 3.13 кодът предоставя полезен независим високоточен
+computational cross-check на N2-B.3 d=4,kappa=1. Декларираните
+резултати са съгласувани с вече проверените крайни рационални
+стойности. Точната рационална разлика е потвърдена и е строго
+под 1/1000.
+
+Но Decimal precision=300 и MARGIN=10^-150 сами по себе си не
+дават доказана глобална rounding-error граница. Изборът на F3
+grid bucket чрез int(vlo_dec*200) също не е формално защитен
+от закръгляне в прегледания код.
+
+Класификация на Python cross-check-а:
+NUMERICALLY CHECKED — supplemental, instance-specific,
+source-unpinned, not a second rational interval proof.
+
+Официалният N2-B.3 d=4,kappa=1 сертификат остава:
+INDEPENDENTLY VERIFIED at absolute tolerance 1/1000,
+instance-specific only.
+
+Няма нов математически checkpoint.
+Няма general-d inference, S8.12 phase promotion или D4-D6 transfer.
+Няма grouping/Mirsky compatibility claim.
+Няма промяна на Frozen Core / Frozen Architecture.
+Няма architecture integration.
+
+END OF AUDIT
