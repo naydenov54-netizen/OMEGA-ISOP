@@ -30,12 +30,12 @@
     },
     {
       "path": "GOVERNANCE/ACTIVE-RESEARCH-REGISTER-v1.0.txt",
-      "git_blob_sha1": "9293647a499e01cc1f76576f89f4504a8f9235fe",
+      "git_blob_sha1": "e00c07b82f91dcefb702b1e5e8d1029cae638035",
       "role": "Active Research Register with current live pointers and registry hash-cycle rule"
     },
     {
       "path": "RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-19-v0.31.txt",
-      "git_blob_sha1": "31bd1316c4909ed13fad4d6663eabbf8bc8706d9",
+      "git_blob_sha1": "ec408d0019054731b7dc86aabf681c1688c2f217",
       "role": "Worklist v0.31 with official status vocabulary compatibility and D3 verifier-dependency addenda I.34-I.36"
     },
     {
@@ -46,7 +46,7 @@
     {
       "path": "GOVERNANCE/CONTINUITY/OI-RL-027-EVIDENCE-REGISTRY.json",
       "role": "Append-only evidence and verification-event registry",
-      "git_blob_sha1": "b629a007d948dca14d704ab19d8aa1aec9b1447b"
+      "git_blob_sha1": "74afadc90f3d301c4a192bad20ce49d476c5fc90"
     },
     {
       "path": "GOVERNANCE/CONTINUITY/CHAT-BUFFER/README.txt",
@@ -97,9 +97,18 @@
         "evidence_matrix": "GOVERNANCE/AUDITS/OI-RL-027-ACTIVE-CLAIM-STATUS-NORMALIZATION-2026-12-20-v0.1.txt"
       },
       "N2-B.3_d4_kappa1": {
-        "canonical_status": "INCOMPLETE",
-        "scope": "Full certificate remains incomplete; structural and F3 subcomponents are checked only within their recorded scopes.",
-        "evidence_matrix": "GOVERNANCE/AUDITS/OI-RL-027-ACTIVE-CLAIM-STATUS-NORMALIZATION-2026-12-20-v0.1.txt"
+        "canonical_status": "INDEPENDENTLY VERIFIED",
+        "scope": "The pinned N2-B.3 rational interval certificate for d=4,kappa=1 is independently verified at absolute tolerance 1/1000: full preprocessing tuple and outer-domain coverage, 219 F3 interior root brackets, all 794 C1 / 3 C2 / 392 U / 1140 R witnesses, complete 4657-token prefix tree, exact area conservation, strict feasible point, independent U_cert reconstruction and exact final gap. Instance-specific only.",
+        "evidence": "RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B3-D4-K1-FULL-INDEPENDENT-RATIONAL-INTERVAL-VERIFICATION-2026-12-21-v0.1.txt",
+        "verifier": "RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B3-D4-K1-INDEPENDENT-RATIONAL-INTERVAL-VERIFIER-v0.4.mjs",
+        "verifier_git_blob_sha1": "989b25f581409c9a500f5b02f959dd5e666d64d6",
+        "checkpoint_commit": "1cb3ef57c0a568e92012452419c1950d44e23613",
+        "limitations": [
+          "Only d=4,kappa=1 and the declared 1/1000 tolerance; no general-d certificate or general termination/complexity theorem.",
+          "Exact verifier source body executed in a fresh V8 runtime with live fetched inputs injected; standalone Node filesystem/CLI wrapper not separately run under Node.",
+          "Existing analytic endpoint monotonicity results remain dependencies under their previously established conditions.",
+          "No D4-D6 transfer, no S8.12 phase promotion, no Frozen Core/Frozen Architecture change, no architecture integration."
+        ]
       },
       "S812-12_universal_post_grouping_estimates": {
         "canonical_status": "REFUTED",
@@ -155,13 +164,13 @@
     "evidence_registry": "GOVERNANCE/CONTINUITY/OI-RL-027-EVIDENCE-REGISTRY.json"
   },
   "migration_note": "Това е първоначално индексиране на прочетени GitHub източници. То не твърди, че всички артефакти са независимо изпълнени или че всеки посочен SHA-256 е преизчислен.",
-  "last_updated_date": "2026-12-20",
+  "last_updated_date": "2026-12-21",
   "latest_checkpoint": {
-    "path": "RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B3-D4-K1-EXACT-PREFIX-TREE-PARTITION-AND-AREA-VERIFICATION-2026-12-21-v0.1.txt",
-    "git_blob_sha1": "2cb0febb18dc291881470311b9b06869b07445cf",
-    "checkpoint_commit": "3b377ab31b7aa6a576d36a446413f13a7839eaaa",
-    "classification": "INDEPENDENTLY VERIFIED (exact prefix-tree partition and area conservation only)",
-    "note": "This is a narrow structural checkpoint. It does not validate any C1/C2/U/R witness inequalities, L_cert, U_cert, or the full N2-B.3 certificate; that full claim remains INCOMPLETE."
+    "path": "RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B3-D4-K1-FULL-INDEPENDENT-RATIONAL-INTERVAL-VERIFICATION-2026-12-21-v0.1.txt",
+    "git_blob_sha1": "71969ba5999e352c94868e2ee2030a9e63cdc716",
+    "checkpoint_commit": "1cb3ef57c0a568e92012452419c1950d44e23613",
+    "classification": "INDEPENDENTLY VERIFIED (full d=4,kappa=1 rational interval certificate at 1/1000; instance-specific only)",
+    "note": "Full independent replay passed for the pinned d=4,kappa=1 certificate. This does not establish a general-d result or promote the S8.12 phase."
   },
   "maintenance": {
     "repository_consistency_audit": {
@@ -260,6 +269,17 @@
       "evidence_registry_commit": "7ba5aa4d130c223f20c14dcb9b666d5f1d14d692",
       "status": "INDEPENDENTLY VERIFIED",
       "scope": "Tree-code SHA-256 integrity only; full N2-B.3 remains INCOMPLETE."
+    },
+    "n2_b3_d4_k1_full_independent_verification": {
+      "path": "RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B3-D4-K1-FULL-INDEPENDENT-RATIONAL-INTERVAL-VERIFICATION-2026-12-21-v0.1.txt",
+      "git_blob_sha1": "71969ba5999e352c94868e2ee2030a9e63cdc716",
+      "commit": "1cb3ef57c0a568e92012452419c1950d44e23613",
+      "status": "INDEPENDENTLY VERIFIED",
+      "verifier_path": "RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B3-D4-K1-INDEPENDENT-RATIONAL-INTERVAL-VERIFIER-v0.4.mjs",
+      "verifier_git_blob_sha1": "989b25f581409c9a500f5b02f959dd5e666d64d6",
+      "exact_gap": "86450108128698568596703159819272566227/86469112845513523200000000000000000000000",
+      "tolerance": "1/1000",
+      "scope": "Instance-specific d=4,kappa=1 full rational interval certificate replay."
     }
   }
 }
