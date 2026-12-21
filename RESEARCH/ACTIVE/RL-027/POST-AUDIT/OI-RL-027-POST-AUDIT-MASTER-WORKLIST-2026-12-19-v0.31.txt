@@ -3870,3 +3870,72 @@ LIMITATIONS:
 - No architecture integration.
 
 END OF I.41 N2-B.3 FULL INDEPENDENT VERIFICATION
+
+
+======================================================================
+I.42 N2-B.3 D4,KAPPA=1 — SUPPLEMENTAL PYTHON DECIMAL CROSS-CHECK AUDIT
+DATE: 2026-12-21
+======================================================================
+
+SUPPLEMENTAL AUDIT:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-D4-K1-USER-DECIMAL-CROSSCHECK-SOURCE-AUDIT-2026-12-21-v0.1.txt
+Git blob SHA-1:
+362a0c2000bcbabffd2c45c408702efd74904da1
+Audit commit:
+2a932610eb6b386ec1b8486673880ad8cfe0251a
+
+SCOPE:
+Потребителски предоставен Python 3.13 cross-check с
+fractions.Fraction, decimal.Decimal.ln() при precision=300 и
+MARGIN=10^-150 за N2-B.3 d=4,kappa=1.
+
+USER-REPORTED RUN:
+- 0 failures;
+- 220 F3 grid rows, 219 interior roots;
+- всички 4657 tree records;
+- X=974, T=1354, C1=794, C2=3, U=392, R=1140;
+- 2329 terminal leaves;
+- exact area conservation и U_cert reconstruction.
+
+AUDIT FINDINGS:
+1. Fraction arithmetic е точна рационална аритметика за съответните
+   операции и е отделна реализация от JavaScript BigInt verifier.
+2. Decimal.ln() осигурява различен числен маршрут, но Decimal
+   precision=300 не е directed interval arithmetic.
+3. MARGIN=10^-150 няма формално доказана обща rounding-error
+   граница за всички натрупани операции.
+4. f3_upper_bound избира grid bucket чрез
+   j=int(vlo_dec*200). Без доказано downward rounding, точна
+   Fraction индексация или проверка на отстоянието до границите
+   не е доказана безопасността на bucket selection.
+5. Крайното рационално изваждане е независимо проверено:
+   U_cert-L_cert =
+   86450108128698568596703159819272566227/
+   86469112845513523200000000000000000000000
+   и е строго под 1/1000.
+
+CLASSIFICATION:
+NUMERICALLY CHECKED — supplemental, instance-specific,
+source-unpinned; not a second rational interval proof.
+
+SOURCE LIMITATION:
+Python source-ът не е архивиран в repository; няма pinned source
+SHA-256. Потребителският отчет за Node.js v22.23.5 standalone CLI
+exit code 0 не е независимо потвърден в този audit.
+
+RELATION TO I.41:
+I.41 remains controlling for the official N2-B.3 certificate:
+INDEPENDENTLY VERIFIED at absolute tolerance 1/1000,
+d=4,kappa=1 only. I.42 neither upgrades nor downgrades I.41.
+
+REQUIRED FOLLOW-UP:
+Archive and hash exact Python source and inputs; formalize Decimal
+rounding/error bounds; resolve the F3 bucket-index issue; optionally
+capture a clean-checkout Node CLI run. Until then retain
+NUMERICALLY CHECKED classification.
+
+No general-d inference. No S8.12 phase promotion. No D4-D6 transfer.
+No grouping/Mirsky compatibility claim. No Frozen Core/Frozen
+Architecture change. No architecture integration.
+
+END OF I.42 SUPPLEMENTAL PYTHON DECIMAL CROSS-CHECK AUDIT
