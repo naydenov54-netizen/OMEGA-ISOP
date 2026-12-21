@@ -3939,3 +3939,75 @@ No grouping/Mirsky compatibility claim. No Frozen Core/Frozen
 Architecture change. No architecture integration.
 
 END OF I.42 SUPPLEMENTAL PYTHON DECIMAL CROSS-CHECK AUDIT
+
+
+
+======================================================================
+I.43 N2-B.3 D4,KAPPA=1 — SECOND-ROUND EXP-BISECTION AUDIT
+DATE: 2026-12-21
+======================================================================
+
+SECOND-ROUND AUDIT REPORT:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-D4-K1-SECOND-ROUND-EXP-BISECTION-AUDIT-2026-12-21-v0.1.txt
+Audit commit:
+f0ad3f7cd8afee6f20a069dfb331039055f5c42e
+
+SCOPE:
+Second-round adversarial audit report for N2-B.3 d=4,kappa=1.
+The report describes a new exp-Taylor/rational-bisection verifier,
+a revised argument for Decimal rounding and a rational lower-bound
+approach to F3 bucket selection.
+
+REPORTED REPOSITORY SNAPSHOT:
+origin/main HEAD at audit time:
+7456f5c89a88ebbbaa252aea8e752a617d327e0a
+The report states that the four primary certificate/checkpoint
+inputs were unchanged from the pinned fee192c snapshot and that
+their Git blob SHA-1 values matched:
+- v0.4 verifier: 989b25f581409c9a500f5b02f959dd5e666d64d6
+- F3 grid: 944cb4c9cd5df713bc11cb730da3e456c9789717
+- primary checkpoint: 5be41fcbdb77ff3767ecb3e3e7db8184035a7d11
+- upper-point candidate: 1d285f8dc633fadcb36bfb9293593bd2101b2f72
+
+REPORTED EXECUTION:
+- Official v0.4 standalone Node.js v22.23.5 CLI: exit 0,
+  failures=[] (auditor-reported execution in this second-round report).
+- New exp-Taylor/rational-bisection verifier:
+  F3 grid 220 rows / 219 interior roots, failures=0;
+  preprocessing tuple, failures=0;
+  critical minimum-R and minimum-U witnesses passed;
+  all three C2 witnesses passed;
+  strict upper point and U_cert reconstruction passed;
+  two additional spot checks passed.
+
+LIMITATION:
+The new verifier source, SHA-256, full raw logs and per-terminal
+machine-readable results were not included with the report.
+The new rational verifier was NOT executed over all 2329 terminal
+leaves. The reported targeted checks are not a complete independent
+replay of the certificate.
+
+CLASSIFICATION:
+- Official v0.4 N2-B.3 d=4,kappa=1 certificate remains
+  INDEPENDENTLY VERIFIED at absolute tolerance 1/1000,
+  instance-specific, controlled by I.41.
+- Previous Decimal cross-check remains NUMERICALLY CHECKED.
+  The new report improves the rounding discussion but does not
+  archive a complete global Decimal error-propagation proof.
+- New exp-Taylor/rational-bisection verifier:
+  PARTIALLY VERIFIED for the reported targeted checks only.
+- Full independent second verifier: NOT COMPLETED.
+
+REQUIRED NEXT ACTION:
+Archive and SHA-256-pin the exact exp-bisection source and inputs;
+audit its rational Taylor remainder and bisection invariants;
+prove the conservative floor-based F3 index rule; then run the
+verifier exhaustively over all 2329 terminal leaves and compare
+X/T/C1/C2/U/R results with v0.4.
+
+No new mathematical checkpoint.
+No S8.12 phase promotion or general-d/general-kappa inference.
+No D4-D6 transfer, grouping/Mirsky claim, entropy-gap transfer,
+Frozen Core/Frozen Architecture change or architecture integration.
+
+END OF I.43 SECOND-ROUND EXP-BISECTION AUDIT
