@@ -592,6 +592,34 @@
       "limitations": [
         "Does not verify C1/C2/U/R witnesses, interval arithmetic, L_cert, U_cert or full N2-B.3 certificate."
       ]
+    },
+    {
+      "id": "N2B3-D4-K1-FULL-INDEPENDENT-RATIONAL-INTERVAL-VERIFICATION-2026-12-21",
+      "path": "RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B3-D4-K1-FULL-INDEPENDENT-RATIONAL-INTERVAL-VERIFICATION-2026-12-21-v0.1.txt",
+      "git_blob_sha1": "71969ba5999e352c94868e2ee2030a9e63cdc716",
+      "sha256": null,
+      "sha256_status": "NOT_RECOMPUTED",
+      "role": "Full independent exact-rational interval verification of the N2-B.3 d=4,kappa=1 certificate at absolute tolerance 1/1000",
+      "readback": "FETCHED_FROM_MAIN",
+      "classification": "INDEPENDENTLY VERIFIED",
+      "limitations": [
+        "Instance-specific d=4,kappa=1 only.",
+        "Standalone Node CLI file-loading wrapper was not separately run under Node; exact verifier body executed in fresh V8 with live inputs injected.",
+        "No general-d certificate, D4-D6 transfer, S8.12 phase promotion or architecture integration."
+      ]
+    },
+    {
+      "id": "N2B3-D4-K1-INDEPENDENT-RATIONAL-INTERVAL-VERIFIER-V0.4-2026-12-21",
+      "path": "RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B3-D4-K1-INDEPENDENT-RATIONAL-INTERVAL-VERIFIER-v0.4.mjs",
+      "git_blob_sha1": "989b25f581409c9a500f5b02f959dd5e666d64d6",
+      "sha256": null,
+      "sha256_status": "NOT_RECOMPUTED",
+      "role": "Pinned independent JavaScript BigInt rational interval verifier for N2-B.3 d=4,kappa=1",
+      "readback": "FETCHED_FROM_MAIN",
+      "classification": "SOURCE ARCHIVED; EXACT SOURCE BODY EXECUTED IN FRESH V8 RUNTIME",
+      "limitations": [
+        "Node filesystem/CLI wrapper not separately executed under Node in this session."
+      ]
     }
   ],
   "verification_events": [
@@ -734,6 +762,13 @@
       "event_type": "TREE_CODE_SHA256_RECOMPUTATION",
       "status": "INDEPENDENTLY VERIFIED",
       "details": "Exact extraction length 4657; pure JavaScript SHA-256 implementation passed the standard abc test vector and recomputed 1a1db24c6e4fb92c69f87c931b925a5bdd6dbefda563fcdfb26230a743c6c3c4, exactly matching the primary checkpoint declaration."
+    },
+    {
+      "id": "N2B3-D4-K1-FULL-INDEPENDENT-INTERVAL-REPLAY-2026-12-21",
+      "artifact_id": "N2B3-D4-K1-FULL-INDEPENDENT-RATIONAL-INTERVAL-VERIFICATION-2026-12-21",
+      "event_type": "INDEPENDENT_RATIONAL_INTERVAL_CERTIFICATE_REPLAY",
+      "status": "INDEPENDENTLY VERIFIED",
+      "details": "Exact source body of pinned verifier v0.4 executed in a fresh V8 runtime against live GitHub inputs. All 219 F3 interior root brackets; 794 C1, 3 C2, 392 U and 1140 R witnesses; 4657 tree records; exact partition area; preprocessing tuple and outer-domain coverage; strict feasible upper point; exact U_cert and exact gap < 1/1000 passed. Independent BigInt rational arithmetic, fixed-point log scale 10^90, 150 atanh terms and exact rational remainder. No N2-C1 v0.3 interval/logarithm code reuse."
     }
   ],
   "note": "SHA-256 стойностите, отбелязани като reported, са преписани от посочените GitHub източници и не се представят като независимо преизчислени при създаването на този регистър."
