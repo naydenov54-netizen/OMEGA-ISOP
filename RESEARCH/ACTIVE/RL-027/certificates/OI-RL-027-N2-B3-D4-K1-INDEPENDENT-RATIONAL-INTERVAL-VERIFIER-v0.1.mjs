@@ -47,9 +47,9 @@ function mustMatch(re, text, label) {
   return m;
 }
 function parseFracAfter(label, text) {
-  const re = new RegExp(label+"\\\\s*=\\\\s*([0-9]+\\\\s*/\\\\s*[0-9]+)");
+  const re = new RegExp(label+"\\s*=\\s*([0-9]+\\s*/\\s*[0-9]+)");
   const m = mustMatch(re,text,label);
-  return parseQ(m[1].replace(/\\s/g,""));
+  return parseQ(m[1].replace(/\s/g,""));
 }
 const SCALE = 10n**60n;
 const NLOG = 100;
@@ -130,9 +130,9 @@ function p4(x) { const z=sub(Q(1),x); return add(mul(x,x),div(mul(z,z),Q(3))); }
 function p3(u) { const z=sub(Q(1),u); return add(mul(u,u),div(mul(z,z),Q(2))); }
 function phi3(u) { return iadd(hPoint(u),imul(I(sub(Q(1),u)),ln2I)); }
 
-const treeMatch=mustMatch(/TREE_CODE_BEGIN\\n([X T12UR]+)\\nTREE_CODE_END/,primary,"prefix tree");
-const tree=treeMatch[1].replace(/\\s/g,"");
-const rows=gridText.split(/\\r?\\n/).filter(s=>/^\\d+\\|/.test(s)).map(s=>s.split("|"));
+const treeMatch=mustMatch(/TREE_CODE_BEGIN\n([X T12UR]+)\nTREE_CODE_END/,primary,"prefix tree");
+const tree=treeMatch[1].replace(/\s/g,"");
+const rows=gridText.split(/\r?\n/).filter(s=>/^\d+\|/.test(s)).map(s=>s.split("|"));
 if (rows.length!==220) throw new Error("Expected 220 F3 grid rows, got "+rows.length);
 const grid=rows.map(f=>({
   j:Number(f[0]), q:parseQ(f[1]), ulo:parseQ(f[2]), uhi:parseQ(f[3]),
@@ -169,7 +169,7 @@ function objectiveLower(xa,xb,ta,tb) {
   return sub(sub(p4(xa),mul(tb,tb)),product);
 }
 
-const rootMatch=mustMatch(/x in \\[\\s*([0-9/]+),\\s*([0-9/]+)\\s*\\]\\s*t in \\[\\s*([0-9/]+),\\s*([0-9/]+)\\s*\\]/,primary,"outer rectangle");
+const rootMatch=mustMatch(/x in \[\s*([0-9/]+),\s*([0-9/]+)\s*\]\s*t in \[\s*([0-9/]+),\s*([0-9/]+)\s*\]/,primary,"outer rectangle");
 const root={xa:parseQ(rootMatch[1]),xb:parseQ(rootMatch[2]),ta:parseQ(rootMatch[3]),tb:parseQ(rootMatch[4])};
 const r0lo=parseFracAfter("r0_lower",primary);
 const Lcert=parseFracAfter("L_cert",primary);
@@ -221,13 +221,13 @@ for (const k of Object.keys(expected)) if (counts[k]!==expected[k]) failures.pus
 const rootArea=mul(sub(root.xb,root.xa),sub(root.tb,root.ta));
 if (cmp(area,rootArea)!==0) failures.push("exact area conservation");
 
-const x0=mustMatch(/x0:\\s*\\[\\s*([0-9/]+),\\s*([0-9/]+)/,primary,"x0 bracket").slice(1).map(parseQ);
-const xmin=mustMatch(/xmin:\\s*\\[\\s*([0-9/]+),\\s*([0-9/]+)/,primary,"xmin bracket").slice(1).map(parseQ);
-const xq=parseQ(mustMatch(/xq\\s*=\\s*([0-9/]+)/,upperText,"xq")[1]);
-const tq=parseQ(mustMatch(/tq\\s*=\\s*([0-9/]+)/,upperText,"tq")[1]);
-const ulo=parseQ(mustMatch(/u_lo\\s*=\\s*([0-9/]+)/,upperText,"u_lo")[1]);
-const uhi=parseQ(mustMatch(/u_hi\\s*=\\s*([0-9/]+)/,upperText,"u_hi")[1]);
-const r0range=mustMatch(/r0:\\s*\\[\\s*([0-9.]+),\\s*([0-9.]+)/,upperText,"r0 interval");
+const x0=mustMatch(/x0:\s*\[\s*([0-9/]+),\s*([0-9/]+)/,primary,"x0 bracket").slice(1).map(parseQ);
+const xmin=mustMatch(/xmin:\s*\[\s*([0-9/]+),\s*([0-9/]+)/,primary,"xmin bracket").slice(1).map(parseQ);
+const xq=parseQ(mustMatch(/xq\s*=\s*([0-9/]+)/,upperText,"xq")[1]);
+const tq=parseQ(mustMatch(/tq\s*=\s*([0-9/]+)/,upperText,"tq")[1]);
+const ulo=parseQ(mustMatch(/u_lo\s*=\s*([0-9/]+)/,upperText,"u_lo")[1]);
+const uhi=parseQ(mustMatch(/u_hi\s*=\s*([0-9/]+)/,upperText,"u_hi")[1]);
+const r0range=mustMatch(/r0:\s*\[\s*([0-9.]+),\s*([0-9.]+)/,upperText,"r0 interval");
 const r0hi=parseQ(r0range[2]);
 const pointF=f4Point(xq), pointH=hPoint(tq);
 const pointV=idiv(I(sub(pointF[0],pointH[1]),sub(pointF[1],pointH[0])),I(sub(Q(1),tq)));
