@@ -133,3 +133,93 @@ No new mathematical checkpoint. No general-d inference, S8.12 phase promotion, D
 
 NEXT:
 If exact Python source and inputs are provided, archive and SHA-256 pin them; formalize Decimal rounding/error propagation and F3 bucket selection. Optionally independently reproduce the reported Node CLI wrapper from a clean checkout. Preserve the existing v0.4 certificate status.
+
+
+======================================================================
+CURRENT SESSION ADDENDUM — N2-B.3 SECOND-ROUND EXP-BISECTION AUDIT
+DATE: 2026-12-21
+======================================================================
+
+LIVE MAIN HEAD BEFORE THIS ADDENDUM:
+7456f5c89a88ebbbaa252aea8e752a617d327e0a
+The second-round audit report states that the four primary N2-B.3
+certificate/checkpoint files are unchanged from the fee192c snapshot
+and that their pinned blob SHA-1 values match.
+
+ARCHIVED SECOND-ROUND AUDIT:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-D4-K1-SECOND-ROUND-EXP-BISECTION-AUDIT-2026-12-21-v0.1.txt
+Commit: f0ad3f7cd8afee6f20a069dfb331039055f5c42e
+Classification: PARTIALLY VERIFIED (reported targeted checks; source-unpinned).
+
+WORKLIST:
+RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-19-v0.31.txt
+New additive section I.43.
+Commit: ee5810667fde27f182f6543b9b04394ae150fdf9
+Blob SHA-1: 61d0e00127601055f33118955c7d8b335dac9de3
+
+EVIDENCE REGISTRY:
+Commit: 41d8c787aa43047783792c939bc9860f5bafbf2d
+Blob SHA-1: ffc8a4782c424dbe021441f08535572c58e08721
+Added the second-round audit report and Worklist I.43, plus a
+PARTIALLY VERIFIED supplemental audit event.
+
+CHECKPOINT LEDGER:
+Commit: 32b3d18de05b463fff7521be2bb23eb2a1db8aba
+Blob SHA-1: 347680bbc73feccb571845b3df7beac6fe803d6b
+Appended SUPPLEMENTAL_AUDIT. event_is_research_checkpoint=false;
+event_is_scientific_result=false.
+
+ACTIVE STATE:
+Commit: 871f1d2aa8bf3cc45245c456434f6bda3ec5c91d
+Blob SHA-1: 799d92f329483a9d883cc3326932512a6eb64022
+Added separate canonical status for the second-round exp-bisection
+audit and updated the next action. I.41 remains controlling for the
+official v0.4 certificate.
+
+SECOND-ROUND REPORT — REPORTED RESULTS:
+- Official v0.4 standalone Node.js v22.23.5 CLI: exit 0,
+  failures=[] (auditor-reported execution).
+- Four primary input/checkpoint blob hashes reported unchanged:
+  v0.4 989b25f581409c9a500f5b02f959dd5e666d64d6;
+  F3 grid 944cb4c9cd5df713bc11cb730da3e456c9789717;
+  primary checkpoint 5be41fcbdb77ff3767ecb3e3e7db8184035a7d11;
+  upper-point candidate 1d285f8dc633fadcb36bfb9293593bd2101b2f72.
+- New exp-Taylor/rational-bisection verifier reportedly passed:
+  220 F3 grid rows / 219 interior roots; preprocessing tuple;
+  minimum-R and minimum-U witnesses; three C2 witnesses;
+  strict upper point; U_cert reconstruction; two additional
+  spot checks.
+- Reported minimum R margin: approximately 7.202075e-25,
+  j=213. Reported minimum U margin: approximately 3.274704e-06,
+  j=208.
+- No counterexample reported.
+
+CRITICAL LIMITATIONS:
+- New exp-bisection source code and exact inputs are not archived
+  or SHA-256 pinned.
+- Full raw logs and per-terminal machine-readable outputs are absent.
+- New verifier was NOT executed over all 2329 terminal leaves.
+- Rational Taylor remainder, bisection invariants and floor-based
+  F3 bucket rule have not yet received source-level independent audit.
+- Correct rounding of individual Decimal.ln operations alone does
+  not establish a fully propagated aggregate error bound.
+
+CLASSIFICATION:
+- Official v0.4 N2-B.3 d=4,kappa=1 certificate remains
+  INDEPENDENTLY VERIFIED at absolute tolerance 1/1000,
+  instance-specific, under Worklist I.41.
+- Previous Decimal cross-check remains NUMERICALLY CHECKED.
+- New exp-Taylor/rational-bisection verifier:
+  PARTIALLY VERIFIED for reported targeted checks only.
+- Full independent second verifier: NOT COMPLETED.
+
+NEXT:
+Obtain exact exp-bisection source and inputs; archive and SHA-256 pin;
+audit Taylor remainder, bisection invariants and F3 floor-index
+proof; then exhaustively replay all 2329 leaves and compare
+X/T/C1/C2/U/R outputs and margins with v0.4.
+
+No new mathematical checkpoint. No S8.12 phase promotion.
+No general-d/general-kappa inference, D4-D6 transfer, grouping/Mirsky
+claim, entropy-gap transfer, Frozen Core/Frozen Architecture change
+or architecture integration.
