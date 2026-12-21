@@ -1,0 +1,219 @@
+OMEGA-ISOP
+RL-027 / N2-B.3 / d=4, kappa=1
+INITIAL ANALYTIC LIPSCHITZ CLOSURE AUDIT
+DATE: 2026-12-21
+VERSION: v0.1
+CLASSIFICATION: PARTIAL ANALYTIC RESULT; GLOBAL Kx/Ks CLOSURE NOT ESTABLISHED
+STATUS: RESEARCH RESULTS ONLY
+
+0. PURPOSE AND SCOPE
+
+This record preserves the first analytic stage of the requested audit of the
+28,494-leaf candidate package described in the session handoff. It is not a
+certificate verification and does not establish the candidate lower bound
+epsilon_far(4,1) >= 73/40000.
+
+The audit is restricted to:
+(i) deriving the F3 derivative bound;
+(ii) proving the global Lipschitz property of the clamp extension;
+(iii) independently deriving the displayed first derivatives of v and G;
+(iv) identifying the exact missing inputs required to verify Kx=4.416 and
+     Ks=1.717.
+
+No B&B was started. No d=5 work was performed. No Frozen Architecture,
+Frozen Core, N2-B.2 or S8.12 content was changed.
+
+1. REPOSITORY SNAPSHOT AND SOURCE DISCIPLINE
+
+Repository: naydenov54-netizen/OMEGA-ISOP
+Branch: main
+HEAD verified before this audit write: f619e83221dbaa7646086807f40b822ba4da8fa3
+HEAD commit message: RL-027: record N2-B.3 Library discovery artifact cleanup
+
+The current repository continuity records identify the official N2-B.3
+d=4,kappa=1 certificate with 2,329 terminal leaves as INDEPENDENTLY VERIFIED
+at absolute tolerance 1/1000, instance-specific. That is a separate
+certificate and proof chain from the 28,494-leaf candidate package described
+in the session handoff. No status is transferred between them.
+
+The five historical primary mathematical documents named in the handoff
+were fetched at the verified HEAD. This audit does not claim that their
+contents validate the unlocated 28,494-leaf package or its generator.
+
+2. DEFINITIONS USED FOR THIS LOCAL ANALYTIC RESULT
+
+h(u) = -u*ln(u) - (1-u)*ln(1-u)
+
+phi3(u) = h(u)+(1-u)*ln(2)
+
+F3(phi3(u)) = u^2+(1-u)^2/2
+
+For 1/3 <= u <= 1, phi3 maps [1/3,1] continuously and monotonically
+onto [ln(3),0] (orientation reversed). Thus F3 is defined continuously
+on 0 <= s <= ln(3).
+
+For the d=4 candidate expression:
+
+P4(x) = x^2+(1-x)^2/3
+f4(x) = h(x)+(1-x)*ln(3)
+v(x,t) = (f4(x)-h(t))/(1-t)
+
+G(x,t) = P4(x)-t^2-(1-t)^2*F3(v(x,t))
+
+The clamp extension is:
+F_tilde(v) = F3(clamp(v,0,ln(3))).
+
+3. PROVED LEMMA: GLOBAL DERIVATIVE BOUND FOR F3
+
+For 1/3 < u < 1:
+
+phi3'(u) = ln((1-u)/(2u))
+d/du [u^2+(1-u)^2/2] = 3u-1
+
+Therefore:
+F3'(s) = (3u-1)/ln((1-u)/(2u))
+
+and:
+|F3'(s)| = (3u-1)/ln(2u/(1-u)).
+
+Define:
+q(u) = ln(2u/(1-u))-4u+4/3.
+
+Then:
+q(1/3)=0
+
+q'(u) = 1/[u*(1-u)]-4
+      = (2u-1)^2/[u*(1-u)]
+      >= 0.
+
+Hence:
+ln(2u/(1-u)) >= 4u-4/3
+                 = (4/3)*(3u-1).
+
+Consequently:
+|F3'(s)| <= 3/4
+for all interior points.
+
+Boundary limits:
+u -> 1/3+: |F3'| -> 2/3.
+u -> 1-:   |F3'| -> 0.
+
+The endpoint function values are:
+F3(0)=1
+F3(ln(3))=1/3.
+
+Thus F3 is continuous on [0,ln(3)] and globally 3/4-Lipschitz there.
+The one-sided derivative extensions at s=ln(3) and s=0 are respectively
+-2/3 and 0.
+
+4. PROVED LEMMA: CLAMP EXTENSION
+
+The map C(z)=clamp(z,0,ln(3)) is 1-Lipschitz:
+|C(a)-C(b)| <= |a-b|.
+
+Since F3 is 3/4-Lipschitz on [0,ln(3)]:
+|F_tilde(a)-F_tilde(b)|
+= |F3(C(a))-F3(C(b))|
+<= (3/4)*|C(a)-C(b)|
+<= (3/4)*|a-b|.
+
+This proves the global Lipschitz property of the clamp extension,
+including the regions v<=0, 0<v<ln(3), and v>=ln(3).
+At clamp junctions a classical derivative need not exist; the global
+Lipschitz inequality remains valid. The a.e. derivative is zero in the
+strictly clamped exterior regions and equals F3' in the interior.
+
+5. INDEPENDENT DERIVATION OF THE FIRST DERIVATIVES
+
+The elementary derivatives are:
+P4'(x) = 2x-2(1-x)/3
+f4'(x) = ln((1-x)/(3x))
+h'(t) = ln((1-t)/t).
+
+For fixed t:
+v_x = f4'(x)/(1-t).
+
+Therefore, in the unclamped differentiable interior:
+G_x|t = P4'(x)-(1-t)*F3'(v)*f4'(x).
+
+For fixed x, quotient differentiation gives:
+v_t =
+[-h'(t)*(1-t)+(f4(x)-h(t))]/(1-t)^2
+=
+[f4(x)-h(t)-(1-t)*h'(t)]/(1-t)^2.
+
+This confirms algebraically the v_t formula stated in the session handoff.
+
+Differentiating G with respect to t:
+G_t = -2t+2(1-t)*F3(v)-(1-t)^2*F3'(v)*v_t.
+
+For the coordinate transformation:
+t(x,s)=1/4+s*(x-r0r-1/4),
+
+dt/dx|s = s
+dt/ds|x = x-r0r-1/4.
+
+Thus, wherever the classical chain rule applies:
+G_x|s = G_x|t+s*G_t
+G_s = (x-r0r-1/4)*G_t.
+
+These formulas are verified locally in the differentiable interior. For a
+global estimate across clamp boundaries, the Lipschitz composition argument
+must be used; classical derivatives at the junctions are not assumed.
+
+6. EXACT UNRESOLVED DEPENDENCIES FOR Kx AND Ks
+
+The proved bound |F_tilde'|<=3/4 is only one factor in the chain rule.
+It does not by itself establish either claimed global constant.
+
+The following inputs are still required from the exact 28,494-leaf
+certificate and its primary source:
+(a) exact x-interval and exact s-interval used for the certificate hull;
+(b) exact r0r value and the definition/version from N2-C.1 v0.3;
+(c) exact lower bound for 1-t over the full expanded hull;
+(d) certified global bounds for |f4'(x)| and |h'(t)| on that hull;
+(e) a certified global bound for |v_t|, including the boundary behavior;
+(f) the exact preprocessing and clamp semantics used by the generator;
+(g) confirmation that the displayed parameterization t(x,s) is exactly
+    the one used for all 28,494 leaves.
+
+In particular, v_t contains division by (1-t)^2. No global numerical
+bound for v_t can be asserted until a certified positive lower bound for
+1-t on the actual expanded domain is supplied.
+
+The current repository snapshot did not yield the named 28,494-leaf JSON
+and generator files by their supplied names. Therefore their exact domain
+hull, r0r, and implementation semantics have not been independently
+read back from GitHub in this audit.
+
+7. CLASSIFICATION
+
+PROVED:
+- |F3'(s)|<=3/4 on the interior, with the stated one-sided endpoint limits.
+- F3 is globally 3/4-Lipschitz on [0,ln(3)].
+- F3(clamp(v,0,ln(3))) is globally 3/4-Lipschitz on the real line.
+- The displayed formulas for v_x, v_t, G_x|t, G_t, G_x|s and G_s
+  follow by direct differentiation in the applicable differentiable regions.
+
+NOT ESTABLISHED:
+- A global bound |G_x|s|<=4.416.
+- A global bound |G_s|<=1.717.
+- Validity of the 28,494-leaf cell criterion using those constants.
+- The candidate lower bound epsilon_far(4,1)>=73/40000.
+
+No counterexample to Kx=4.416 or Ks=1.717 has been established. The
+constants are presently UNVERIFIED, not refuted.
+
+8. NEXT VALID STEP
+
+Recover and read back the exact candidate JSON and source files from the
+current repository or supplied file artifacts. Pin their SHA-256 values.
+Then recover the exact preprocessing tuple, r0r and expanded (x,s) hull.
+Only after those inputs are fixed should the global inequalities for
+|G_x|s| and |G_s| be derived and compared quantitatively with 4.416 and
+1.717.
+
+No status promotion, checkpoint promotion, architecture integration,
+Frozen Core/Frozen Architecture change, or change to N2-B.2/S8.12 is made.
+
+END OF AUDIT
