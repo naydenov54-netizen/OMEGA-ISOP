@@ -43,7 +43,7 @@ function mustMatch(re,txt,label) {
   return m;
 }
 function parseFracAfter(label,txt) {
-  return parseQ(mustMatch(new RegExp(label+"\\s*=\\s*([0-9]+\\s*/\\s*[0-9]+)"),txt,label)[1].replace(/\\s/g,""));
+  return parseQ(mustMatch(new RegExp(label+"\\s*=\\s*([0-9]+\\s*/\\s*[0-9]+)"),txt,label)[1].replace(/\s/g,""));
 }
 
 const SCALE=10n**40n, NLOG=40n;
@@ -139,7 +139,7 @@ function divIntInterval(num,denLo,denHi) {
 const p3=u=>{const z=sub(Q(1),u);return add(mul(u,u),div(mul(z,z),Q(2)));};
 const p4=x=>{const z=sub(Q(1),x);return add(mul(x,x),div(mul(z,z),Q(3)));};
 
-const rows=gridText.split(/\\r?\\n/).filter(s=>/^\\d+\\|/.test(s)).map(s=>s.split("|"));
+const rows=gridText.split(/\r?\n/).filter(s=>/^\d+\|/.test(s)).map(s=>s.split("|"));
 if (rows.length!==220) throw new Error("Expected 220 F3 grid rows");
 const grid=rows.map(f=>({j:Number(f[0]),q:parseQ(f[1]),uhi:parseQ(f[3])}));
 for (let j=0;j<220;j++) {
@@ -153,7 +153,7 @@ for (let j=0;j<220;j++) {
 // g'(u)=3(1-2u)L>=0 on 1/3<=u<=1/2.
 // Hence F3''>=0 for s>=phi3(1/2)=3/2 ln(2).
 // The exact log interval verifies 1.04>3/2 ln(2).
-const convexThresholdPass=75n*ln2I[1]<52n*SCALE;
+const convexThresholdPass=75n*ln2Int[1]<52n*SCALE;
 
 function f3Upper(vlo) {
   let j=Number(floorDiv(200n*vlo,SCALE));
@@ -198,7 +198,7 @@ function fixedString(x) {
 }
 
 const rootMatch=mustMatch(
-  /x in \\[\\s*([0-9]+)\\s*\\/\\s*([0-9]+),\\s*([0-9]+)\\s*\\/\\s*([0-9]+)\\s*\\]\\s*t in \\[\\s*([0-9]+)\\s*\\/\\s*([0-9]+),\\s*([0-9]+)\\s*\\/\\s*([0-9]+)\\s*\\]/,
+  /x in \[\s*([0-9]+)\s*\/\s*([0-9]+),\s*([0-9]+)\s*\/\s*([0-9]+)\s*\]\s*t in \[\s*([0-9]+)\s*\/\s*([0-9]+),\s*([0-9]+)\s*\/\s*([0-9]+)\s*\]/,
   primary,"outer rectangle"
 );
 const root={
@@ -212,8 +212,8 @@ const gap=sub(Ucert,Lnew);
 const gapPass=cmp(gap,Q(1,1000))<0 && cmp(gap,Q(0))>0;
 const targetPass=cmp(Lnew,targetClaim)>0;
 
-const treeMatch=mustMatch(/TREE_CODE_BEGIN\\n([X T12URP]+)\\nTREE_CODE_END/,treeFile,"refinement tree");
-const tree=treeMatch[1].replace(/\\s/g,"");
+const treeMatch=mustMatch(/TREE_CODE_BEGIN\n([X T12URP]+)\nTREE_CODE_END/,treeFile,"refinement tree");
+const tree=treeMatch[1].replace(/\s/g,"");
 const counts={X:0,T:0,C1:0,C2:0,U:0,P:0};
 const failures=[];
 let cursor=0,maxDepth=0,minP=null,minU=null,minC1=null;
