@@ -1,0 +1,176 @@
+OMEGA-ISOP
+RL-027 / N2-B.3 / d=4, kappa=1
+LIBRARY AND LIVE GITHUB SOURCE-RECONCILIATION AUDIT
+
+DATE: 2026-12-21
+VERSION: v0.1
+BASE HEAD: 624e163792fa19f36a1757372c04b6060a89bf90
+STATUS: NOT VERIFIED (target source artifacts not recovered)
+TYPE: SOURCE INVENTORY / PROVENANCE AUDIT
+MATHEMATICAL CHECKPOINT: NONE
+ARCHITECTURE INTEGRATION: NONE
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+
+1. PURPOSE
+
+Recheck the availability of the distinct 28,494-leaf N2-B.3 candidate
+JSON/generator required by the analytic Lipschitz audit, and the separate
+exp-Taylor/rational-bisection verifier described in the second-round audit.
+This record inventories the available Library and live GitHub sources.
+It does not certify either missing artifact and does not change any
+mathematical claim or status.
+
+2. LIVE GITHUB INVENTORY
+
+Repository: naydenov54-netizen/OMEGA-ISOP
+Branch: main
+HEAD at audit start: 624e163792fa19f36a1757372c04b6060a89bf90
+Recursive Git tree entries: 496
+
+A recursive path inventory was performed for:
+N2-B3, N2B3, N2_B3, 28,494 / 28494, Lipschitz, exp-bisection,
+candidate JSON and generator names.
+
+No path matching a 28,494-leaf candidate JSON or its generator was found.
+No path matching a separately named exp-Taylor/rational-bisection
+verifier was found.
+
+The live tree contains the official N2-B.3 d=4,kappa=1 artifacts:
+- F3 residual grid v0.1 through v0.4.
+- Official independent rational interval verifier v0.1 through v0.4.
+- Primary 2,329-terminal-leaf certificate/checkpoint.
+- Full independent rational interval verification checkpoint.
+- Supplemental structural, Decimal, source-discovery and Lipschitz audits.
+
+It also contains only two legacy N2-B3 core files under:
+RESEARCH/ARCHIVE/RL-027/N2-B3/
+- omega_isop_n2b3_rational_interval_core.py
+- omega_isop_n2b3_rational_interval_core_v2.py
+
+3. LIBRARY INVENTORY
+
+The Library root recursive listing returned 117 items, with no further
+pagination. The folder:
+ /OMEGA-ISOP/Research Archive/Legacy Research/N2-B3/
+contains exactly two files:
+- omega_isop_n2b3_rational_interval_core.py (7,168 bytes)
+- omega_isop_n2b3_rational_interval_core_v2.py (7,532 bytes)
+
+Both scripts were read in full. Both hard-code d=3, kappa=1 (the v2
+script sets n=2 and d=3). They are historical d=3 sources, not the
+missing d=4 candidate package or its generator.
+
+The Library also retains:
+ /OMEGA_ISOP_N2_B3_DISCOVERY_RESULTS.zip
+Size: 1,657,859 bytes
+SHA-256: 9734498dc92aec95e27577c2b3a91e99d671fab2ddecaf84901178a5e7140f6c
+
+The ZIP contains 82 files, including N2_B3_SOURCE_DISCOVERY_REPORT.json
+and FINAL_SHA256_MANIFEST.json. The discovery report states:
+- timestamp: 2026-12-21T15:27:51.698176+00:00
+- read_only: true
+- reconstruction_performed: false
+- GitHub matches: 80
+- local matches: 0
+- archive matches: 0
+- Decimal signature candidates: 14
+- exp-Taylor signature candidates: 71
+- input signature candidates: 21
+- notebooks: 0
+
+The 71 exp-Taylor entries are signature matches, not 71 implementations.
+Inspection of the listed source-like artifacts found only the official
+N2-B.3 verifier versions v0.1-v0.4. No source body for the new
+exp-Taylor/rational-bisection verifier is included in the ZIP.
+
+4. OFFICIAL v0.4 VERIFIER IS NOT THE REPORTED NEW EXP-TAYLOR VERIFIER
+
+Official source:
+RESEARCH/ACTIVE/RL-027/certificates/
+OI-RL-027-N2-B3-D4-K1-INDEPENDENT-RATIONAL-INTERVAL-VERIFIER-v0.4.mjs
+
+Git blob SHA-1:
+989b25f581409c9a500f5b02f959dd5e666d64d6
+
+SHA-256 recorded in the discovery manifest and independently matched
+against the exact ZIP member bytes:
+9a7da0a47fa332bdcd1dfb0650aca7c9e1568bf247e6d81772fcb306bb4851c3
+
+The source uses exact BigInt rational intervals and an atanh logarithm
+series (logSeries, NLOG=150). It is not the separately described
+exp-Taylor/rational-bisection verifier using expQ and monotone ln
+bisection. The existence of v0.4 therefore does not fill the missing
+source dependency of the second-round audit.
+
+5. STATUS RECONCILIATION
+
+Official 2,329-terminal-leaf N2-B.3 d=4,kappa=1 certificate:
+INDEPENDENTLY VERIFIED at absolute tolerance 1/1000, instance-specific.
+Controlling source:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-N2-B3-D4-K1-FULL-INDEPENDENT-RATIONAL-INTERVAL-VERIFICATION-2026-12-21-v0.1.txt
+Git blob SHA-1:
+71969ba5999e352c94868e2ee2030a9e63cdc716
+Checkpoint commit:
+1cb3ef57c0a568e92012452419c1950d44e23613
+
+The earlier tree-code SHA audit commit 065e771a0eceeb1f58f22d06997e0c3bf0bd9ae1
+predates the full verification checkpoint and contains an older statement
+that the full certificate remains INCOMPLETE. The later full checkpoint
+and current Active State explicitly supersede that historical statement
+for this exact d=4,kappa=1 certificate.
+
+Separate 28,494-leaf candidate:
+NOT VERIFIED. It is not the 2,329-leaf certificate. No status transfer.
+
+Separate exp-Taylor/rational-bisection verifier:
+PARTIALLY VERIFIED only for reported targeted checks. Its source, SHA-256,
+full raw logs and per-terminal outputs remain unavailable; no exhaustive
+2,329-terminal replay is archived.
+
+6. ANALYTIC LIPSCHITZ DEPENDENCIES
+
+The existing local analytic audit remains unchanged:
+- PROVED: |F3'(s)| <= 3/4 and the global clamp Lipschitz extension.
+- PROVED: the displayed local derivative identities in the differentiable
+  interior.
+- NOT VERIFIED: global Kx=4.416 and Ks=1.717.
+- NOT VERIFIED: validity of the distinct 28,494-leaf candidate and
+  epsilon_far(4,1) >= 73/40000.
+
+Still missing for that candidate:
+exact JSON/source, generator, SHA-256, expanded (x,s) hull, exact r0r,
+preprocessing/clamp semantics and certified positive lower bound for 1-t.
+
+7. CONCLUSION AND NEXT VALID ACTION
+
+The present Library and live GitHub inventory does not contain the exact
+28,494-leaf candidate JSON/generator. It also does not contain the source
+of the second exp-Taylor/rational-bisection verifier.
+
+Do not substitute:
+- the official 2,329-leaf v0.4 certificate;
+- the two legacy d=3 Python core scripts;
+- the 71 lexical exp-Taylor signature matches;
+- the discovery report or its ZIP container.
+
+Next action for the 28,494-leaf line:
+obtain the original candidate JSON and generator (or exact mounted source
+artifacts), pin their SHA-256 values, and recover the exact domain,
+r0r and preprocessing tuple before attempting the global Kx/Ks proof.
+
+Next action for the second verifier:
+obtain its exact source and exact inputs, pin SHA-256, audit the Taylor
+remainder, rational bisection invariants and conservative F3 floor rule,
+then perform exhaustive replay over all 2,329 terminal leaves.
+
+No new mathematical checkpoint.
+No checkpoint-ledger entry.
+No status promotion or downgrade.
+No general-d inference.
+No D4-D6 transfer.
+No S8.12 phase promotion.
+No Frozen Core/Frozen Architecture change.
+No architecture integration.
+
+END OF AUDIT
