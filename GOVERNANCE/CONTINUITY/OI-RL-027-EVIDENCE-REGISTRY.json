@@ -620,6 +620,17 @@
       "limitations": [
         "Node filesystem/CLI wrapper not separately executed under Node in this session."
       ]
+    },
+    {
+      "id": "N2B3-D4-K1-USER-DECIMAL-CROSSCHECK-AUDIT-2026-12-21",
+      "path": "RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-D4-K1-USER-DECIMAL-CROSSCHECK-SOURCE-AUDIT-2026-12-21-v0.1.txt",
+      "git_blob_sha1": "362a0c2000bcbabffd2c45c408702efd74904da1",
+      "sha256": null,
+      "sha256_status": "AUDIT FILE SHA256 NOT RECOMPUTED; USER PYTHON SOURCE NOT ARCHIVED OR PINNED",
+      "role": "Supplemental source-level audit of user-provided Python Decimal cross-check",
+      "readback": "COMMITTED_TO_MAIN; PYTHON SOURCE ITSELF NOT ARCHIVED",
+      "classification": "NUMERICALLY CHECKED",
+      "scope": "Supplemental d=4,kappa=1 cross-check only; not a second rational interval proof"
     }
   ],
   "verification_events": [
@@ -769,6 +780,20 @@
       "event_type": "INDEPENDENT_RATIONAL_INTERVAL_CERTIFICATE_REPLAY",
       "status": "INDEPENDENTLY VERIFIED",
       "details": "Exact source body of pinned verifier v0.4 executed in a fresh V8 runtime against live GitHub inputs. All 219 F3 interior root brackets; 794 C1, 3 C2, 392 U and 1140 R witnesses; 4657 tree records; exact partition area; preprocessing tuple and outer-domain coverage; strict feasible upper point; exact U_cert and exact gap < 1/1000 passed. Independent BigInt rational arithmetic, fixed-point log scale 10^90, 150 atanh terms and exact rational remainder. No N2-C1 v0.3 interval/logarithm code reuse."
+    },
+    {
+      "id": "N2B3-D4-K1-USER-DECIMAL-CROSSCHECK-AUDIT-2026-12-21",
+      "artifact_id": "N2B3-D4-K1-USER-DECIMAL-CROSSCHECK-AUDIT-2026-12-21",
+      "event_type": "SUPPLEMENTAL_DECIMAL_VERIFIER_SOURCE_AUDIT",
+      "status": "NUMERICALLY CHECKED",
+      "details": "Одитиран е предоставеният Python 3.13 cross-check с Fraction и Decimal.ln() при precision=300. Установени са липса на формална обща Decimal rounding-error граница при MARGIN=10^-150 и недоказана безопасност на F3 grid bucket selection чрез int(vlo_dec*200). Крайните рационални L_cert, U_cert и GAP са проверени отделно; GAP<1/1000. Python source-ът не е архивиран/pinned и audit-ът не е второ rational interval proof. Потребителският Node CLI execution report не е независимо потвърден.",
+      "limitations": [
+        "Exact Python source and input bytes are not archived or SHA-256 pinned.",
+        "Decimal precision and fixed margin do not constitute directed interval arithmetic or a proved global rounding bound.",
+        "F3 grid index selection requires a certified downward-rounding or boundary-distance argument.",
+        "User-reported Node.js v22.23.5 standalone CLI exit code was not independently reproduced.",
+        "No change to the official N2-B.3 INDEPENDENTLY VERIFIED status."
+      ]
     }
   ],
   "note": "SHA-256 стойностите, отбелязани като reported, са преписани от посочените GitHub източници и не се представят като независимо преизчислени при създаването на този регистър."
