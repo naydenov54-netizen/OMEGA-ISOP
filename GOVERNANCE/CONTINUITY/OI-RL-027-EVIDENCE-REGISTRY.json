@@ -641,6 +641,27 @@
       "role": "Worklist v0.31 with additive I.42 supplemental N2-B.3 Python Decimal cross-check audit",
       "readback": "COMMITTED_TO_MAIN",
       "scope": "I.42 records supplemental NUMERICALLY CHECKED source audit; I.41 remains the controlling full rational certificate verification"
+    },
+    {
+      "id": "N2B3-D4-K1-SECOND-ROUND-EXP-BISECTION-AUDIT-2026-12-21",
+      "path": "RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-D4-K1-SECOND-ROUND-EXP-BISECTION-AUDIT-2026-12-21-v0.1.txt",
+      "git_blob_sha1": null,
+      "sha256": null,
+      "sha256_status": "NOT_RECOMPUTED; AUDIT REPORT SOURCE ARTIFACT ONLY; NEW VERIFIER SOURCE NOT ARCHIVED",
+      "role": "Second-round supplemental audit report describing targeted exp-Taylor/rational-bisection checks for N2-B.3 d=4,kappa=1",
+      "readback": "COMMITTED_TO_MAIN",
+      "classification": "PARTIALLY VERIFIED (reported targeted checks; new verifier source-unpinned; no exhaustive 2329-terminal replay)",
+      "scope": "Supplemental second-round audit only; does not replace I.41 or establish a second full independent certificate"
+    },
+    {
+      "id": "WORKLIST-V031-I43-2026-12-21",
+      "path": "RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-19-v0.31.txt",
+      "git_blob_sha1": "61d0e00127601055f33118955c7d8b335dac9de3",
+      "sha256": null,
+      "sha256_status": "NOT_RECOMPUTED",
+      "role": "Worklist v0.31 with additive I.43 second-round N2-B.3 exp-bisection audit record",
+      "readback": "COMMITTED_TO_MAIN",
+      "scope": "I.43 records targeted reported checks as PARTIALLY VERIFIED and preserves I.41"
     }
   ],
   "verification_events": [
@@ -811,6 +832,21 @@
       "event_type": "WORKLIST_SUPPLEMENTAL_AUDIT_ADDENDUM",
       "status": "NUMERICALLY CHECKED",
       "details": "I.42 records the user-supplied N2-B.3 d=4,kappa=1 Python Decimal cross-check audit. It explicitly preserves I.41's INDEPENDENTLY VERIFIED status and limits the supplemental Python run to NUMERICALLY CHECKED."
+    },
+    {
+      "id": "N2B3-D4-K1-SECOND-ROUND-EXP-BISECTION-AUDIT-2026-12-21",
+      "artifact_id": "N2B3-D4-K1-SECOND-ROUND-EXP-BISECTION-AUDIT-2026-12-21",
+      "event_type": "SECOND_ROUND_SUPPLEMENTAL_EXP_BISECTION_AUDIT",
+      "status": "PARTIALLY VERIFIED",
+      "details": "Архивиран е вторият одитен доклад. Одиторът съобщава нов exp-Taylor/rational-bisection verifier и успешни целеви проверки на F3 grid-а, preprocessing tuple-а, min-R/min-U, трите C2 свидетеля, strict upper point, U_cert reconstruction и два spot-check-а. Официалният v0.4 standalone Node CLI е докладван като изпълнен с Node v22.23.5, exit 0 и failures=[]. Новият verifier не е изпълнен върху всички 2329 терминала; source code, SHA-256 и пълните raw logs не са предоставени. Това не е второ пълно независимо доказателство.",
+      "limitations": [
+        "New exp-Taylor/rational-bisection verifier source and exact inputs are not archived or SHA-256 pinned.",
+        "Full raw logs and per-terminal machine-readable results are not supplied.",
+        "Exhaustive replay over all 2329 terminal leaves was not completed.",
+        "Correct-rounded Decimal.ln documentation does not alone establish the complete aggregate error propagation bound claimed in the report.",
+        "The rational Taylor remainder, bisection invariants and floor-based F3 bucket rule require source-level proof audit.",
+        "No change to the official v0.4 INDEPENDENTLY VERIFIED status in Worklist I.41."
+      ]
     }
   ],
   "note": "SHA-256 стойностите, отбелязани като reported, са преписани от посочените GitHub източници и не се представят като независимо преизчислени при създаването на този регистър."
