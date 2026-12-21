@@ -662,6 +662,17 @@
       "role": "Worklist v0.31 with additive I.43 second-round N2-B.3 exp-bisection audit record",
       "readback": "COMMITTED_TO_MAIN",
       "scope": "I.43 records targeted reported checks as PARTIALLY VERIFIED and preserves I.41"
+    },
+    {
+      "id": "N2B3-D4-K1-ANALYTIC-LIPSCHITZ-INITIAL-AUDIT-2026-12-21",
+      "path": "GOVERNANCE/AUDITS/OI-RL-027-N2-B3-D4-K1-ANALYTIC-LIPSCHITZ-INITIAL-CLOSURE-AUDIT-2026-12-21-v0.1.txt",
+      "git_blob_sha1": "fb35a293b7473d0e4d3919737fef83145d0c4613",
+      "sha256": null,
+      "sha256_status": "NOT_COMPUTED; UTF-8 repository text; Git blob SHA-1 readback only",
+      "role": "Initial analytic audit of F3 derivative bound, clamp Lipschitz extension, and chain-rule derivatives for the 28,494-leaf N2-B.3 candidate.",
+      "readback": "COMMITTED_TO_MAIN_AND_FULL_CONTENT_READ_BACK_MATCHED",
+      "classification": "PARTIAL ANALYTIC RESULT; Kx=4.416 AND Ks=1.717 NOT VERIFIED",
+      "scope": "Proves |F3'|<=3/4 and global 3/4-Lipschitz clamp extension; derives local derivatives; does not establish global Kx/Ks or validate the 28,494-leaf certificate."
     }
   ],
   "verification_events": [
@@ -846,6 +857,20 @@
         "Correct-rounded Decimal.ln documentation does not alone establish the complete aggregate error propagation bound claimed in the report.",
         "The rational Taylor remainder, bisection invariants and floor-based F3 bucket rule require source-level proof audit.",
         "No change to the official v0.4 INDEPENDENTLY VERIFIED status in Worklist I.41."
+      ]
+    },
+    {
+      "id": "N2B3-D4-K1-ANALYTIC-LIPSCHITZ-INITIAL-AUDIT-2026-12-21",
+      "artifact_id": "N2B3-D4-K1-ANALYTIC-LIPSCHITZ-INITIAL-AUDIT-2026-12-21",
+      "event_type": "ANALYTIC_LOCAL_LEMMA_AND_CHAIN_RULE_AUDIT",
+      "status": "PROVED",
+      "details": "Аналитично доказани |F3'(s)|<=3/4, непрекъснатото продължение в краищата и глобалната 3/4-Lipschitz оценка на F3(clamp(v,0,ln(3))). Независимо са изведени v_x, v_t, G_x|t, G_t, G_x|s и G_s във вътрешната диференцируема област. Глобалните оценки Kx=4.416 и Ks=1.717 остават НЕПРОВЕРЕНИ поради липса на удостоверени домейн, r0r и preprocessing входове за 28,494-листния пакет.",
+      "limitations": [
+        "No exact 28,494-leaf JSON/generator readback was located in the current repository snapshot by the supplied names.",
+        "Exact expanded (x,s) hull, r0r tuple and certified lower bound for 1-t remain unavailable.",
+        "No global |G_x|s|<=4.416 or |G_s|<=1.717 bound is proved.",
+        "No counterexample to either constant is established.",
+        "No status transfer from the separate 2,329-leaf INDEPENDENTLY VERIFIED certificate."
       ]
     }
   ],
