@@ -1,0 +1,182 @@
+OMEGA-ISOP / RL-027 / S8.12 / S812-10 / N2-B.3
+D4,KAPPA=1 — EXACT PREFIX-TREE PARTITION AND AREA VERIFICATION
+DATE: 2026-12-21
+VERSION: 0.1
+STATUS: INDEPENDENTLY VERIFIED (NARROW STRUCTURAL CLAIM ONLY)
+ARCHITECTURE INTEGRATION: NONE
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+
+======================================================================
+1. CLAIM AND SCOPE
+======================================================================
+
+Claim verified:
+The 4657-character prefix encoding in the primary N2-B.3 checkpoint
+decodes completely under its declared recursive grammar into a full
+binary subdivision tree of the exact outer rectangle. Every X or T
+node bisects the corresponding rational coordinate interval at its
+exact midpoint and has exactly two recursively decoded children.
+The resulting 2329 terminal rectangles form an exact partition of
+the root rectangle, and the sum of their exact rational areas equals
+the exact rational area of the root rectangle.
+
+This is a structural/partition claim only. It does NOT verify any
+C1/C2/U/R interval inequality or any pruning witness.
+
+======================================================================
+2. PINNED PRIMARY INPUT
+======================================================================
+
+Primary checkpoint:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S812-10-N2-B3-EPSILON-FAR-D4-K1-CERTIFICATE-AND-INDEPENDENT-AUDIT-2026-12-19-v0.1.txt
+
+Git blob SHA-1:
+5be41fcbdb77ff3767ecb3e3e7db8184035a7d11
+
+Declared tree code length: 4657
+Declared tree code SHA-256:
+1a1db24c6e4fb92c69f87c931b925a5bdd6dbefda563fcdfb26230a743c6c3c4
+
+The tree code was extracted from the fetched primary checkpoint.
+The declared SHA-256 was not recomputed in this audit.
+
+Exact root rectangle:
+x in [
+698610529578331806987989/1000000000000000000000000,
+879598097350793750592857/1000000000000000000000000
+]
+
+t in [
+1/4,
+28812403812567281100284682569484163802390634303745137/
+32843000518911227500000000000000000000000000000000000
+]
+
+======================================================================
+3. INDEPENDENT METHOD
+======================================================================
+
+A separate JavaScript implementation was executed in a fresh
+functions runtime. It used BigInt rational arithmetic throughout;
+no binary floating-point arithmetic was used.
+
+The parser recursively applied the checkpoint's declared grammar:
+
+X: bisect the current x interval at its exact rational midpoint;
+   recursively decode left child, then right child.
+
+T: bisect the current t interval at its exact rational midpoint;
+   recursively decode lower-t child, then upper-t child.
+
+1, 2, U, R: terminal leaf; accumulate the exact rational area
+            of the current rectangle.
+
+The parser rejected an unknown token, premature end, or unconsumed
+trailing token. At each split it passed the two exact child rectangles
+to the recursive calls. Every terminal area was computed as
+(x_right-x_left)*(t_right-t_left), reduced as an exact rational.
+
+This implementation did not import or call the N2-C1 v0.3 Python
+interval core, the reported second B&B implementation, or the
+structural-recheck implementation.
+
+======================================================================
+4. EXACT RESULTS
+======================================================================
+
+Tree characters: 4657
+Tokens consumed: 4657
+Unconsumed trailing tokens: 0
+
+Split counts:
+X splits: 974
+T splits: 1354
+Total split nodes: 2328
+
+Terminal counts:
+C1 / token 1: 794
+C2 / token 2: 3
+U / upper-bound prune: 392
+R / retained frontier: 1140
+Total terminal leaves: 2329
+
+Maximum recursion depth: 21
+
+Exact root rectangle area:
+932160798036924884228512914402954993271403685296313985952379473464726131729/
+8210750129727806875000000000000000000000000000000000000000000000000000000000
+
+Exact sum of all 2329 terminal rectangle areas:
+932160798036924884228512914402954993271403685296313985952379473464726131729/
+8210750129727806875000000000000000000000000000000000000000000000000000000000
+
+Exact equality:
+SUM(terminal leaf areas) = AREA(root rectangle).
+
+All counts agree with the primary checkpoint's declared statistics.
+
+======================================================================
+5. MATHEMATICAL CONSEQUENCE
+======================================================================
+
+The exact area equality also follows by induction on the decoded
+subtree: each X or T operation replaces one rectangle by two
+rectangles with disjoint interiors whose union is the parent, and
+whose exact areas sum to the parent area. Since the parser consumed
+the complete prefix string and every internal node has both children,
+the terminal rectangles cover the root rectangle without gaps or
+interior overlap. The exact rational sum is an independent arithmetic
+check of that structural argument.
+
+======================================================================
+6. EXPLICIT LIMITATIONS
+======================================================================
+
+Not checked here:
+- any of the 794 C1 infeasibility inequalities;
+- any of the 3 C2 infeasibility inequalities;
+- any of the 392 U objective lower-bound pruning inequalities;
+- any of the 1140 R retained-frontier objective lower bounds;
+- the validity of the interval arithmetic used in those inequalities;
+- independent reconstruction of L_cert from the retained frontier;
+- independent recomputation of the strict feasible point and U_cert;
+- the F3 root-sign enclosures or their logarithm bounds;
+- the declared TREE_CODE_SHA256.
+
+Therefore this result does not verify the global lower bound
+L_cert, the global certificate, epsilon_far(4,1), or the reported
+second independent implementation. It does not upgrade the
+N2-B.3 full-certificate status from INCOMPLETE.
+
+The separate verifier source used for this session's structural
+calculation has not yet been archived as an executable artifact.
+The exact method and output are recorded here; executable
+source-pinning remains an open reproducibility improvement.
+
+======================================================================
+7. CLASSIFICATION AND NEXT ACTION
+======================================================================
+
+Narrow claim:
+INDEPENDENTLY VERIFIED — complete prefix parse, split/leaf counts,
+and exact rational partition-area conservation.
+
+Full N2-B.3 certificate:
+INCOMPLETE.
+
+Next action:
+Implement and pin a separately executable verifier for all C1/C2/U/R
+witnesses, independently recompute the retained-frontier minimum
+L_cert, and independently reconstruct the feasible-point U_cert.
+The implementation must not reuse the N2-C1 v0.3 interval core or
+inherit its critical logarithm/entropy interval assumptions without
+independent control.
+
+No S8.12 phase upgrade.
+No general-d inference.
+No D4-D6 transfer.
+No grouping/Mirsky compatibility claim.
+No Frozen Core / Frozen Architecture change.
+No architecture integration.
+
+END OF N2-B.3 EXACT PARTITION VERIFICATION
