@@ -241,3 +241,88 @@ READBACK RECONCILIATION:
   commit 32b3d18de05b463fff7521be2bb23eb2a1db8aba
   blob SHA-1 347680bbc73feccb571845b3df7beac6fe803d6b
 - No checkpoint ledger research-checkpoint/scientific-result event was created.
+
+
+======================================================================
+CURRENT SESSION ADDENDUM — N2-B.3 ANALYTIC LIPSCHITZ INITIAL AUDIT
+DATE: 2026-12-21
+======================================================================
+
+LIVE MAIN HEAD AT SESSION START:
+f619e83221dbaa7646086807f40b822ba4da8fa3
+Commit: RL-027: record N2-B.3 Library discovery artifact cleanup
+
+M3.2 / GOVERNANCE:
+Read the live canonical GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt.
+Its M3.2 autonomous archival policy authorizes durable audit artifacts and
+routine governance/continuity updates without a separate prompt for each
+write. It prohibits status inflation, edits to Frozen Core/Architecture,
+and treating commits as mathematical proof. Storage Policy v1.3 confirms
+GitHub main as authoritative and identifies GOVERNANCE/AUDITS for governance
+audits and RESEARCH/ACTIVE/RL-027/audits for active RL-027 mathematical audits.
+The current interim result was therefore archived under GOVERNANCE/AUDITS
+and indexed in the continuity records.
+
+ARCHIVED AUDIT:
+GOVERNANCE/AUDITS/OI-RL-027-N2-B3-D4-K1-ANALYTIC-LIPSCHITZ-INITIAL-CLOSURE-AUDIT-2026-12-21-v0.1.txt
+Commit: d0565c8e89adcebe2b984166cabaf27c2eab5189
+Blob SHA-1: fb35a293b7473d0e4d3919737fef83145d0c4613
+Readback: exact full-content match PASS.
+
+EVIDENCE REGISTRY:
+Commit: eae15bd3b9bdebbf4ad05b24036ad9912cea3857
+Blob SHA-1: 756e0016dba969638d59146889c39b85bfd3d2dc
+Added artifact and analytic local-lemma audit event.
+
+CHECKPOINT LEDGER:
+Commit: 1bdc2fc7992c366f28667e003a6ef0bdc1b37ade
+Blob SHA-1: 41d409388fd95e2249438304577a843664c3ac98
+Appended SUPPLEMENTAL_AUDIT; event_is_research_checkpoint=false;
+event_is_scientific_result=false.
+
+ACTIVE STATE:
+Updated maintenance.n2_b3_analytic_lipschitz_initial_audit.
+Commit: recorded in repository after this buffer update.
+The official 2,329-leaf certificate remains INDEPENDENTLY VERIFIED at
+absolute tolerance 1/1000 for d=4,kappa=1 only. This is separate from the
+28,494-leaf candidate package in the user handoff. No status is transferred.
+
+MATHEMATICAL RESULTS PROVED IN THIS SESSION:
+1. For phi3(u)=h(u)+(1-u)ln(2), F3(phi3(u))=u^2+(1-u)^2/2,
+   |F3'(s)|<=3/4 on the interior 0<s<ln(3).
+   Proof uses q(u)=ln(2u/(1-u))-4u+4/3, q(1/3)=0 and
+   q'(u)=(2u-1)^2/[u(1-u)]>=0.
+2. Boundary limits: |F3'| -> 2/3 as u->1/3+ and ->0 as u->1-.
+   F3(0)=1 and F3(ln(3))=1/3; F3 is continuous and 3/4-Lipschitz
+   on [0,ln(3)].
+3. clamp(v,0,ln(3)) is 1-Lipschitz, hence
+   F3(clamp(v,0,ln(3))) is globally 3/4-Lipschitz on R.
+4. Independently derived:
+   v_x=f4'(x)/(1-t)
+   v_t=[f4(x)-h(t)-(1-t)h'(t)]/(1-t)^2
+   G_x|t=P4'(x)-(1-t)F3'(v)f4'(x)
+   G_t=-2t+2(1-t)F3(v)-(1-t)^2F3'(v)v_t
+   G_x|s=G_x|t+sG_t
+   G_s=(x-r0r-1/4)G_t.
+   The identities hold in the relevant differentiable interior; clamp
+   junctions are handled by the global Lipschitz composition argument.
+
+NOT PROVED:
+- No global |G_x|_s <= 4.416 proof.
+- No global |G_s| <= 1.717 proof.
+- No counterexample to either constant.
+- No validation of the 28,494-leaf candidate or epsilon_far>=73/40000.
+
+BLOCKER:
+Exact candidate JSON/generator and exact expanded (x,s) hull, r0r tuple,
+preprocessing semantics and certified lower bound for 1-t have not yet been
+located/read back from the current repository snapshot. Since v_t contains
+(1-t)^-2, a global bound cannot be stated without these exact inputs.
+
+NEXT ACTION:
+Recover exact 28,494-leaf JSON and generator (or mounted user artifacts),
+pin SHA-256, recover exact preprocessing tuple and expanded hull, then
+derive strict global bounds for |G_x|_s and |G_s| and compare with 4.416
+and 1.717. No B&B, d=5, status promotion or architecture change.
+
+END SESSION ADDENDUM
