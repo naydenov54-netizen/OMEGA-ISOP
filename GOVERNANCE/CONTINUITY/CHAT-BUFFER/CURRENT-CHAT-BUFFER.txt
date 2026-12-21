@@ -2,414 +2,101 @@ OMEGA-ISOP — CURRENT CHAT BUFFER
 STATUS: OPEN
 BUFFER VERSION: 1.0
 LAST UPDATED: 2026-12-21
-PURPOSE: Временен запис на същественото от текущия чат. Не е checkpoint и не замества първични доказателства или регистри.
+PURPOSE: Текущо състояние след I.46 source-recovery audit. Не е checkpoint и не замества първичните доказателства или регистрите.
 
 SESSION CONTROL
-SESSION_START_LIVE_MAIN_HEAD: fee192c1a7d6b2bf6ed73a234c46f259d7a92489
-LATEST_SESSION_COMMIT: 9241d418474abca36642cb73aaa5d87cc84299d6
-LATEST_SESSION_COMMIT_MESSAGE: RL-027: reconcile Active State with N2-B.3 full verification
-LATEST_ACTIVE_STATE_BLOB_SHA1: 489e77156e81e2f69b0f7809894ed3394dd34019
-SESSION_START_HEAD_METHOD: GitHub commit search sorted by committer date; fee192 is one commit ahead of 8b576 and modifies only this buffer. Main branch exists. Exact branch-ref SHA endpoint was not available through the connector in this session.
-LATEST_COMMIT: fee192c1a7d6b2bf6ed73a234c46f259d7a92489
-LATEST_COMMIT_MESSAGE: CONTINUITY_ONLY: append N2-B.3 full independent verification handoff
-LATEST_COMMIT_CHANGE: CURRENT-CHAT-BUFFER.txt only.
-PREVIOUS_COMMIT: 8b57629ef94233e6878d771a82bc9b91f99aa925
-PREVIOUS_COMMIT_MESSAGE: RL-027: update Active State with full N2-B.3 D4 independent verification
-REPOSITORY: naydenov54-netizen/OMEGA-ISOP
-BRANCH: main
-PROTOCOL: M3.2
-CANONICAL_PROTOCOL_PATH: GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
-LIVE_CANONICAL_BLOB_SHA1: c0d426ecfbbb8bfc2959b960e155705655ff15b7
-HISTORICAL_M3.2_REFERENCE_BLOB_SHA1: d67f3b7928de6680da7e0b4d3f0adc5b4a2e949f
-PROTOCOL_VERSION_CHANGE: NONE; live canonical includes M3.2 consolidation addendum.
+SESSION_START_LIVE_MAIN_HEAD: c3ac0d3f6b2182000158659a4da0ddc4caf46fc8
+PREVIOUS_SESSION_SUBSTANTIVE_COMMIT: c3ac0d3f6b2182000158659a4da0ddc4caf46fc8
+PREVIOUS_SESSION_COMMIT_MESSAGE: RL-027: reconcile Active State pointers after conditional Lipschitz audit
+PREVIOUS_SESSION_RESULT: I.45 conditional analytic Lipschitz closure was committed and read back. The previous buffer was reconciled and its stale contents were replaced in this session.
+LATEST_SESSION_SUBSTANTIVE_COMMIT: ed2d9519244b3ff8dc438d1bd2b2fcc58a620b09
+LATEST_SESSION_COMMIT_MESSAGE: RL-027: recover N2-B3 core v0.1 source identity
+LATEST_ACTIVE_STATE_BLOB_SHA1: 62c6d48119a790ab3c3b44d4d28ef403972603a7
+LATEST_WORKLIST_BLOB_SHA1: 3fab36a1a35721ae0548a36c74968023546fd7d6
+LATEST_EVIDENCE_REGISTRY_BLOB_SHA1: ce46ffe2eba5356728f92595fa823cdd9daf2dc0
+LATEST_CHECKPOINT_LEDGER_BLOB_SHA1: c7ab892c5a618c097e69085f9636b31a88882555
 
-LATEST RELEVANT RESEARCH CHECKPOINT
-Path: RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B3-D4-K1-FULL-INDEPENDENT-RATIONAL-INTERVAL-VERIFICATION-2026-12-21-v0.1.txt
-Blob SHA1: 71969ba5999e352c94868e2ee2030a9e63cdc716
-Checkpoint commit: 1cb3ef57c0a568e92012452419c1950d44e23613
-Status: INDEPENDENTLY VERIFIED
-Scope: N2-B.3, d=4, kappa=1, absolute tolerance 1/1000 only.
-Pinned verifier: RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B3-D4-K1-INDEPENDENT-RATIONAL-INTERVAL-VERIFIER-v0.4.mjs
-Verifier blob SHA1: 989b25f581409c9a500f5b02f959dd5e666d64d6
-Pinned inputs:
-- Primary checkpoint blob SHA1 5be41fcbdb77ff3767ecb3e3e7db8184035a7d11
-- F3 grid blob SHA1 944cb4c9cd5df713bc11cb730da3e456c9789717
-- Upper-point candidate blob SHA1 1d285f8dc633fadcb36bfb9293593bd2101b2f72
-
-REPOSITORY SOURCES READ
-- GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
-- GOVERNANCE/ACTIVE-RESEARCH-REGISTER-v1.0.txt
-- GOVERNANCE/CONTINUITY/OI-RL-027-ACTIVE-STATE.json
-- GOVERNANCE/CONTINUITY/OI-RL-027-CHECKPOINT-LEDGER.jsonl
-- GOVERNANCE/CONTINUITY/OI-RL-027-EVIDENCE-REGISTRY.json
-- GOVERNANCE/CONTINUITY/OI-RL-027-CONTINUITY-MASTER-HANDOFF-v1.0.txt
-- GOVERNANCE/CONTINUITY/CHAT-BUFFER/README.txt
-- RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-19-v0.31.txt
-- N2-B.3 primary checkpoint, v0.4 verifier source, full independent verification checkpoint.
-
-USER-SUPPLIED ADDITIONAL AUDIT
-User supplied a Python 3.13 verifier using fractions.Fraction and decimal.Decimal.ln at precision 300, and reports running the official v0.4 standalone Node CLI under Node v22.23.5 with exit code 0.
-Reported Python output: 0 failures; 220 F3 grid rows; all 4657 tree records consumed; counts X=974,T=1354,C1=794,C2=3,U=392,R=1140; exact area conservation; exact U_cert reconstruction; final gap < 1/1000.
-This user-supplied source and execution report have NOT been archived in GitHub and were NOT executed by the assistant in this session.
-Assistant independently recomputed with Python Fraction:
-L_cert = 193616179537540285803/200000000000000000000000
-U_cert = 5575776813529250366465914079/2833419889721787128217600000000
-GAP = 86450108128698568596703159819272566227/86469112845513523200000000000000000000000
-Exact equality to reported gap: PASS. GAP < 1/1000: PASS.
-Code-audit limitation: Decimal operations are not directed interval operations; MARGIN=10^-150 has no formally propagated rounding-error proof. f3_upper_bound selects grid index via int(vlo_dec*200) without a certified downward-rounding or grid-boundary-distance check. Thus this Python run is an additional NUMERICALLY CHECKED cross-check, not a second rational interval proof.
-Attempted local git clone to independently run Node CLI failed because container DNS could not resolve github.com. Do not claim assistant-side Node CLI execution.
-The existing archived INDEPENDENTLY VERIFIED classification remains supported by the repository's v0.4 exact-rational verifier record, with its previously recorded limitation that standalone Node filesystem/CLI wrapper was not separately run. User reports that this wrapper was run, but this session did not independently verify that report.
-
-KNOWN REPOSITORY CONSISTENCY ISSUE
-Active State has inconsistent duplicated operational fields:
-- active_research.claim_status still describes N2-B.3 as numerical certificate / partial structural audit and immediate_next_action still asks for full replay.
-- canonical_claim_status.N2-B.3 and latest_checkpoint correctly state INDEPENDENTLY VERIFIED for d=4,kappa=1.
-- Worklist I.41 already supersedes earlier partial/structural-only status for this exact instance.
-Active State was corrected and read back at commit 9241d418474abca36642cb73aaa5d87cc84299d6; live blob SHA1 489e77156e81e2f69b0f7809894ed3394dd34019. The N2-B.3 claim_status and immediate_next_action now agree with canonical_claim_status and Worklist I.41.
-
-ESTABLISHED MATHEMATICAL SCOPE
-L_cert <= epsilon_far(4,1) <= U_cert.
-U_cert-L_cert < 1/1000.
-No general-d inference, no transfer to D4-D6 or other parameter pairs, no S8.12 phase promotion, no grouping/Mirsky compatibility claim, no Frozen Core/Frozen Architecture change, no architecture integration.
-
-NEXT VALID ACTION
-1. If further validating the user-supplied Python verifier, establish rigorous rounding/error bounds or retain its status as NUMERICALLY CHECKED only; audit the grid-index selection at every box.
-2. If the reported standalone Node CLI execution is to close the archived wrapper limitation, pin exact source/input SHA-256 values and independently capture a clean-checkout Node CLI run.
-3. COMPLETED: reconciled Active State active_research.claim_status and immediate_next_action with canonical_claim_status and Worklist I.41; historical records preserved.
-4. Do not create another mathematical checkpoint unless a new durable result is established.
-5. Keep N2-B.3 separate from N2-C1, D4-D6, grouping/Mirsky and global S8.12 closure.
-6. No Frozen Architecture/Core changes.
-
-
-======================================================================
-CURRENT SESSION ADDENDUM — N2-B.3 SUPPLEMENTAL PYTHON DECIMAL AUDIT
-DATE: 2026-12-21
-======================================================================
-
-LATEST PRE-BUFFER UPDATE COMMIT:
-879f22dd1504e2c7e56ad37e939d3e81b326bcdb
-Message: RL-027: refresh Active State evidence registry pointer
-
-ARCHIVED AUDIT:
-RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-D4-K1-USER-DECIMAL-CROSSCHECK-SOURCE-AUDIT-2026-12-21-v0.1.txt
-Commit: 2a932610eb6b386ec1b8486673880ad8cfe0251a
-Git blob SHA-1: 362a0c2000bcbabffd2c45c408702efd74904da1
-
-WORKLIST:
-RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-19-v0.31.txt
-New additive section I.42.
-Commit: 9d565e547983eec19fea9fa2ea3fe5773d4046b9
-Git blob SHA-1: df89f9678a56d55f02e7e5b3073510ebcb0a2192
-
-EVIDENCE REGISTRY:
-Commit: 3de8fa7734fdf30c8c016f3458972573d85f947d
-Git blob SHA-1: ebe3d4038d53c67ae597ffb459f947267f96d296
-53 artifacts, 23 verification events after additive audit records.
-
-CHECKPOINT LEDGER:
-Commit: 11058fcd306f23450c9b56f39b7b5ada0e27bde6
-Git blob SHA-1: 228dbb4a62cb64cd4d77ada7a4c2d6d5b5cdfdb2
-Appended SUPPLEMENTAL_AUDIT event. This is explicitly NOT a research checkpoint and NOT a scientific result.
-
-ACTIVE STATE:
-Commit: 879f22dd1504e2c7e56ad37e939d3e81b326bcdb
-Git blob SHA-1: e7701a34cf12aedb0e00e292c43fabd584146d46
-Updated next action, source pointers, supplemental NUMERICALLY CHECKED claim, audit maintenance record, current Worklist and Evidence Registry pointers, and corrected the obsolete constraint that implied the full d=4,kappa=1 certificate was only structurally checked.
-
-AUDIT CONCLUSION:
-- User-reported Python 3.13 run: 0 failures; 220 F3 grid rows; 219 interior roots; all 4657 tree records; X=974,T=1354,C1=794,C2=3,U=392,R=1140; exact area conservation and U_cert reconstruction.
-- fractions.Fraction is exact rational arithmetic for those operations and distinct from JS BigInt implementation.
-- Decimal.ln() at precision=300 is not directed interval arithmetic.
-- MARGIN=10^-150 has no formally propagated global rounding-error bound.
-- f3_upper_bound uses j=int(vlo_dec*200); safe bucket selection is not proved against Decimal rounding near grid boundaries.
-- Exact L_cert/U_cert/GAP arithmetic was independently checked; exact GAP < 1/1000.
-- Python source and exact inputs are not archived or SHA-256 pinned.
-- User-reported Node.js v22.23.5 standalone CLI exit code was not independently reproduced.
-
-CLASSIFICATION:
-Python supplemental cross-check: NUMERICALLY CHECKED only; source-unpinned; not a second rational interval proof.
-Official v0.4 N2-B.3 certificate remains INDEPENDENTLY VERIFIED at absolute tolerance 1/1000 for d=4,kappa=1 only.
-No new mathematical checkpoint. No general-d inference, S8.12 phase promotion, D4-D6 transfer, grouping/Mirsky claim, Frozen Core/Architecture change or architecture integration.
-
-NEXT:
-If exact Python source and inputs are provided, archive and SHA-256 pin them; formalize Decimal rounding/error propagation and F3 bucket selection. Optionally independently reproduce the reported Node CLI wrapper from a clean checkout. Preserve the existing v0.4 certificate status.
-
-
-======================================================================
-CURRENT SESSION ADDENDUM — N2-B.3 SECOND-ROUND EXP-BISECTION AUDIT
-DATE: 2026-12-21
-======================================================================
-
-LIVE MAIN HEAD BEFORE THIS ADDENDUM:
-7456f5c89a88ebbbaa252aea8e752a617d327e0a
-The second-round audit report states that the four primary N2-B.3
-certificate/checkpoint files are unchanged from the fee192c snapshot
-and that their pinned blob SHA-1 values match.
-
-ARCHIVED SECOND-ROUND AUDIT:
-RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-D4-K1-SECOND-ROUND-EXP-BISECTION-AUDIT-2026-12-21-v0.1.txt
-Commit: f0ad3f7cd8afee6f20a069dfb331039055f5c42e
-Classification: PARTIALLY VERIFIED (reported targeted checks; source-unpinned).
-
-WORKLIST:
-RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-19-v0.31.txt
-New additive section I.43.
-Commit: ee5810667fde27f182f6543b9b04394ae150fdf9
-Blob SHA-1: 61d0e00127601055f33118955c7d8b335dac9de3
-
-EVIDENCE REGISTRY:
-Commit: 41d8c787aa43047783792c939bc9860f5bafbf2d
-Blob SHA-1: ffc8a4782c424dbe021441f08535572c58e08721
-Added the second-round audit report and Worklist I.43, plus a
-PARTIALLY VERIFIED supplemental audit event.
-
-CHECKPOINT LEDGER:
-Commit: 32b3d18de05b463fff7521be2bb23eb2a1db8aba
-Blob SHA-1: 347680bbc73feccb571845b3df7beac6fe803d6b
-Appended SUPPLEMENTAL_AUDIT. event_is_research_checkpoint=false;
-event_is_scientific_result=false.
-
-ACTIVE STATE:
-Commit: 871f1d2aa8bf3cc45245c456434f6bda3ec5c91d
-Blob SHA-1: 799d92f329483a9d883cc3326932512a6eb64022
-Added separate canonical status for the second-round exp-bisection
-audit and updated the next action. I.41 remains controlling for the
-official v0.4 certificate.
-
-SECOND-ROUND REPORT — REPORTED RESULTS:
-- Official v0.4 standalone Node.js v22.23.5 CLI: exit 0,
-  failures=[] (auditor-reported execution).
-- Four primary input/checkpoint blob hashes reported unchanged:
-  v0.4 989b25f581409c9a500f5b02f959dd5e666d64d6;
-  F3 grid 944cb4c9cd5df713bc11cb730da3e456c9789717;
-  primary checkpoint 5be41fcbdb77ff3767ecb3e3e7db8184035a7d11;
-  upper-point candidate 1d285f8dc633fadcb36bfb9293593bd2101b2f72.
-- New exp-Taylor/rational-bisection verifier reportedly passed:
-  220 F3 grid rows / 219 interior roots; preprocessing tuple;
-  minimum-R and minimum-U witnesses; three C2 witnesses;
-  strict upper point; U_cert reconstruction; two additional
-  spot checks.
-- Reported minimum R margin: approximately 7.202075e-25,
-  j=213. Reported minimum U margin: approximately 3.274704e-06,
-  j=208.
-- No counterexample reported.
-
-CRITICAL LIMITATIONS:
-- New exp-bisection source code and exact inputs are not archived
-  or SHA-256 pinned.
-- Full raw logs and per-terminal machine-readable outputs are absent.
-- New verifier was NOT executed over all 2329 terminal leaves.
-- Rational Taylor remainder, bisection invariants and floor-based
-  F3 bucket rule have not yet received source-level independent audit.
-- Correct rounding of individual Decimal.ln operations alone does
-  not establish a fully propagated aggregate error bound.
-
-CLASSIFICATION:
-- Official v0.4 N2-B.3 d=4,kappa=1 certificate remains
-  INDEPENDENTLY VERIFIED at absolute tolerance 1/1000,
-  instance-specific, under Worklist I.41.
-- Previous Decimal cross-check remains NUMERICALLY CHECKED.
-- New exp-Taylor/rational-bisection verifier:
-  PARTIALLY VERIFIED for reported targeted checks only.
-- Full independent second verifier: NOT COMPLETED.
-
-NEXT:
-Obtain exact exp-bisection source and inputs; archive and SHA-256 pin;
-audit Taylor remainder, bisection invariants and F3 floor-index
-proof; then exhaustively replay all 2329 leaves and compare
-X/T/C1/C2/U/R outputs and margins with v0.4.
-
-No new mathematical checkpoint. No S8.12 phase promotion.
-No general-d/general-kappa inference, D4-D6 transfer, grouping/Mirsky
-claim, entropy-gap transfer, Frozen Core/Frozen Architecture change
-or architecture integration.
-
-
-READBACK RECONCILIATION:
-- Second-round audit report live blob SHA-1:
-  81b7f000885624bc157a45f9b21919fbac5f9bd6
-- Evidence Registry final update (audit artifact hash pinned):
-  commit f6968074e34baff3ef693a80aabf9a887fcbc87c
-  blob SHA-1 66d9d70a4062b0c9bb0502020eeae49abaf793f4
-- Active State pointer/maintenance reconciliation:
-  commit c49a84e5a726912029e1eccd6498774954ef9e1c
-  blob SHA-1 fe82815124a49f635eb4eda5f2d02c5d5a8bc59c
-- Evidence Registry readback: 55 artifacts and 24 verification events.
-- Worklist I.43 readback confirmed; blob SHA-1:
-  61d0e00127601055f33118955c7d8b335dac9de3
-- Checkpoint Ledger supplemental event readback confirmed:
-  commit 32b3d18de05b463fff7521be2bb23eb2a1db8aba
-  blob SHA-1 347680bbc73feccb571845b3df7beac6fe803d6b
-- No checkpoint ledger research-checkpoint/scientific-result event was created.
-
-
-======================================================================
-CURRENT SESSION ADDENDUM — N2-B.3 ANALYTIC LIPSCHITZ INITIAL AUDIT
-DATE: 2026-12-21
-======================================================================
-
-LIVE MAIN HEAD AT SESSION START:
-f619e83221dbaa7646086807f40b822ba4da8fa3
-Commit: RL-027: record N2-B.3 Library discovery artifact cleanup
-
-M3.2 / GOVERNANCE:
-Read the live canonical GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt.
-Its M3.2 autonomous archival policy authorizes durable audit artifacts and
-routine governance/continuity updates without a separate prompt for each
-write. It prohibits status inflation, edits to Frozen Core/Architecture,
-and treating commits as mathematical proof. Storage Policy v1.3 confirms
-GitHub main as authoritative and identifies GOVERNANCE/AUDITS for governance
-audits and RESEARCH/ACTIVE/RL-027/audits for active RL-027 mathematical audits.
-The current interim result was therefore archived under GOVERNANCE/AUDITS
-and indexed in the continuity records.
-
-ARCHIVED AUDIT:
-GOVERNANCE/AUDITS/OI-RL-027-N2-B3-D4-K1-ANALYTIC-LIPSCHITZ-INITIAL-CLOSURE-AUDIT-2026-12-21-v0.1.txt
-Commit: d0565c8e89adcebe2b984166cabaf27c2eab5189
-Blob SHA-1: fb35a293b7473d0e4d3919737fef83145d0c4613
-Readback: exact full-content match PASS.
-
-EVIDENCE REGISTRY:
-Commit: eae15bd3b9bdebbf4ad05b24036ad9912cea3857
-Blob SHA-1: 756e0016dba969638d59146889c39b85bfd3d2dc
-Added artifact and analytic local-lemma audit event.
-
-CHECKPOINT LEDGER:
-Commit: 1bdc2fc7992c366f28667e003a6ef0bdc1b37ade
-Blob SHA-1: 41d409388fd95e2249438304577a843664c3ac98
-Appended SUPPLEMENTAL_AUDIT; event_is_research_checkpoint=false;
-event_is_scientific_result=false.
-
-ACTIVE STATE:
-Updated maintenance.n2_b3_analytic_lipschitz_initial_audit.
-Commit: 2a30c243232e9ba320da1d7c0fbb20eb64cd5fc6
-Blob SHA-1: f7bb023aa578a3bca466d0d2b808b149034b7152.
-The official 2,329-leaf certificate remains INDEPENDENTLY VERIFIED at
-absolute tolerance 1/1000 for d=4,kappa=1 only. This is separate from the
-28,494-leaf candidate package in the user handoff. No status is transferred.
-
-MATHEMATICAL RESULTS PROVED IN THIS SESSION:
-1. For phi3(u)=h(u)+(1-u)ln(2), F3(phi3(u))=u^2+(1-u)^2/2,
-   |F3'(s)|<=3/4 on the interior 0<s<ln(3).
-   Proof uses q(u)=ln(2u/(1-u))-4u+4/3, q(1/3)=0 and
-   q'(u)=(2u-1)^2/[u(1-u)]>=0.
-2. Boundary limits: |F3'| -> 2/3 as u->1/3+ and ->0 as u->1-.
-   F3(0)=1 and F3(ln(3))=1/3; F3 is continuous and 3/4-Lipschitz
-   on [0,ln(3)].
-3. clamp(v,0,ln(3)) is 1-Lipschitz, hence
-   F3(clamp(v,0,ln(3))) is globally 3/4-Lipschitz on R.
-4. Independently derived:
-   v_x=f4'(x)/(1-t)
-   v_t=[f4(x)-h(t)-(1-t)h'(t)]/(1-t)^2
-   G_x|t=P4'(x)-(1-t)F3'(v)f4'(x)
-   G_t=-2t+2(1-t)F3(v)-(1-t)^2F3'(v)v_t
-   G_x|s=G_x|t+sG_t
-   G_s=(x-r0r-1/4)G_t.
-   The identities hold in the relevant differentiable interior; clamp
-   junctions are handled by the global Lipschitz composition argument.
-
-NOT PROVED:
-- No global |G_x|_s <= 4.416 proof.
-- No global |G_s| <= 1.717 proof.
-- No counterexample to either constant.
-- No validation of the 28,494-leaf candidate or epsilon_far>=73/40000.
-
-BLOCKER:
-Exact candidate JSON/generator and exact expanded (x,s) hull, r0r tuple,
-preprocessing semantics and certified lower bound for 1-t have not yet been
-located/read back from the current repository snapshot. Since v_t contains
-(1-t)^-2, a global bound cannot be stated without these exact inputs.
-
-NEXT ACTION:
-Recover exact 28,494-leaf JSON and generator (or mounted user artifacts),
-pin SHA-256, recover exact preprocessing tuple and expanded hull, then
-derive strict global bounds for |G_x|_s and |G_s| and compare with 4.416
-and 1.717. No B&B, d=5, status promotion or architecture change.
-
-END SESSION ADDENDUM
-
-
-======================================================================
-CURRENT SESSION ADDENDUM — M3.2 STARTUP RECONCILIATION
-DATE: 2026-12-21
-======================================================================
-
-LIVE GITHUB READBACK
+REPOSITORY
 Repository: naydenov54-netizen/OMEGA-ISOP
 Branch: main
-HEAD: e1e429eac078319558031472a61bceb704900771
-HEAD message: CONTINUITY_ONLY: correct Active State audit pointer in chat buffer
+Protocol: M3.2
+Canonical protocol path: GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
+Live canonical protocol blob SHA-1: c0d426ecfbbb8bfc2959b960e155705655ff15b7
+Active Worklist: RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-19-v0.31.txt
+Worklist section: I.46
+Evidence Registry artifact count: 59
+Evidence Registry verification-event count: 29
 
-PROTOCOL
-Canonical path:
-GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
-Live Git Blob SHA-1:
-c0d426ecfbbb8bfc2959b960e155705655ff15b7
-M3.2 reference commit:
-feac1ab71797ab4a8b3b66dc82794114a134bfba
-Reference blob verified at that commit:
-d67f3b7928de6680da7e0b4d3f0adc5b4a2e949f
-Current canonical history shows consolidation commit:
-08bef05e67384ffeaf0b6401375b677c943e18ec
-Classification: protocol remains M3.2; current file contains M3.2 consolidation addendum. No M3.3 change.
-
-LIVE GOVERNANCE POINTERS
-Active Research Register:
-GOVERNANCE/ACTIVE-RESEARCH-REGISTER-v1.0.txt
-Blob SHA-1: e00c07b82f91dcefb702b1e5e8d1029cae638035
-
-Active State:
-GOVERNANCE/CONTINUITY/OI-RL-027-ACTIVE-STATE.json
-Blob SHA-1: f7bb023aa578a3bca466d0d2b808b149034b7152
-
-Worklist v0.31:
-RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-19-v0.31.txt
-Blob SHA-1: 61d0e00127601055f33118955c7d8b335dac9de3
-Latest additive sections: I.41, I.42, I.43.
-
-Checkpoint Ledger:
-GOVERNANCE/CONTINUITY/OI-RL-027-CHECKPOINT-LEDGER.jsonl
-Blob SHA-1: 41d409388fd95e2249438304577a843664c3ac98
-
-Evidence Registry:
-GOVERNANCE/CONTINUITY/OI-RL-027-EVIDENCE-REGISTRY.json
-Blob SHA-1: 756e0016dba969638d59146889c39b85bfd3d2dc
-
-Continuity Master Handoff:
-GOVERNANCE/CONTINUITY/OI-RL-027-CONTINUITY-MASTER-HANDOFF-v1.0.txt
-Blob SHA-1: 19779684208ea5db94992e6d9ed42ef8b0c2e1b9
-
-LATEST RELEVANT CHECKPOINT
-RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B3-D4-K1-FULL-INDEPENDENT-RATIONAL-INTERVAL-VERIFICATION-2026-12-21-v0.1.txt
+LATEST RELEVANT MATHEMATICAL CHECKPOINT
+Path: RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B3-D4-K1-FULL-INDEPENDENT-RATIONAL-INTERVAL-VERIFICATION-2026-12-21-v0.1.txt
 Blob SHA-1: 71969ba5999e352c94868e2ee2030a9e63cdc716
 Checkpoint commit: 1cb3ef57c0a568e92012452419c1950d44e23613
-Status: INDEPENDENTLY VERIFIED; d=4,kappa=1; absolute tolerance 1/1000; instance-specific only. 2329 terminal leaves. No general-d inference, D4-D6 transfer or S8.12 phase promotion.
+Status: INDEPENDENTLY VERIFIED
+Scope: Official N2-B.3 d=4,kappa=1 certificate with 2,329 terminal leaves, absolute tolerance 1/1000 only. This is separate from the 28,494-leaf candidate.
 
-LATEST RELEVANT COMMITS
-e1e429eac078319558031472a61bceb704900771 — continuity-only buffer pointer correction
-5415c33c4356415b63d7146fab831c3b2d521a06 — continuity-only append N2-B.3 analytic Lipschitz handoff
-2a30c243232e9ba320da1d7c0fbb20eb64cd5fc6 — index initial analytic Lipschitz audit in Active State
-1bdc2fc7992c366f28667e003a6ef0bdc1b37ade — append supplemental audit event
-d0565c8e89adcebe2b984166cabaf27c2eab5189 — archive initial analytic Lipschitz audit
+I.45 CONDITIONAL LIPSCHITZ AUDIT
+Path: RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-D4-K1-CONDITIONAL-LIPSCHITZ-CLOSURE-2026-12-21-v0.1.txt
+Blob SHA-1: 0a3a393ed3da2f381eb05b7f21cea6c4b01057ca
+Result under explicit assumptions:
+Kx <= 4.405 < 4.416
+Ks <= 1.71675 < 1.717
+Key identity:
+h(t)+(1-t)h'(t)=-ln(t)
+Candidate-specific chart/hull/clamp applicability remains NOT VERIFIED.
 
-ANALYTIC LIPSCHITZ SUBTASK — 28,494-LEAF CANDIDATE
-Archived audit:
-GOVERNANCE/AUDITS/OI-RL-027-N2-B3-D4-K1-ANALYTIC-LIPSCHITZ-INITIAL-CLOSURE-AUDIT-2026-12-21-v0.1.txt
-Blob SHA-1: fb35a293b7473d0e4d3919737fef83145d0c4613
-Status: PROVED local F3 derivative/clamp lemmas and derivative identities; global Kx=4.416 and Ks=1.717 NOT VERIFIED.
-The 28,494-leaf candidate is distinct from the official 2,329-leaf independently verified certificate. No status transfers.
+I.46 SOURCE RECOVERY AUDIT
+Path: RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-CORE-V01-SOURCE-RECOVERY-AND-TUPLE-RECONCILIATION-2026-12-21-v0.1.txt
+Git blob SHA-1: e958093225a0b8874610ad9135c85f09e69f4e0b
+SHA-256: b0fb4e64ca231df9d529e7eb3d18aa24d2f74260f14a877eaca5d8a26ff17685
+Worklist: I.46
 
-Source-recovery search performed against live GitHub tree/code and Library:
-- No exact 28,494-leaf candidate JSON or generator was found.
-- Search hits for the digit string 28494 in GitHub were incidental matches in unrelated N2-C1 D3 JSON parts; no matching 28,494-leaf D4 package was recovered.
-- The retained Library discovery report says the scan did not recover the exact proposed verifier/source; signature matches were leads only.
-Missing exact inputs remain: candidate JSON/source, SHA-256, expanded (x,s) hull, exact r0r tuple, preprocessing/clamp semantics and certified positive lower bound for 1-t.
-Next valid action: obtain exact candidate JSON and generator or mounted source artifacts, pin SHA-256, then derive global bounds for |G_x|_s and |G_s|. Do not validate epsilon_far(4,1)>=73/40000 until these steps are proved.
+RECOVERED SOURCE COMPONENT
+Historical N2-B.3 continuity record reports core.py v0.1 SHA-256:
+5de17b1595febf93430030e53e4947eb9a76426060c8a369ed2768876189672e
+and 481 lines.
 
-SEPARATE ACTIVE-STATE NEXT ACTION
-Active State immediate_next_action remains the source-pinned audit of the exp-Taylor/rational-bisection verifier: obtain exact source/inputs, compute SHA-256, prove Taylor remainder and bisection invariants and conservative F3 floor bucket rule, then replay all 2329 official terminal leaves and compare X/T/C1/C2/U/R outputs and margins. The new verifier remains PARTIALLY VERIFIED for reported targeted checks only; it is not a second full replay.
+Exact matching source recovered at:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-C1-RATIONAL-INTERVAL-CORE-v0.1.py
+Git blob SHA-1: a8498457e3bb6018b222e843abf941c3c059c8d5
+SHA-256 independently recomputed: 5de17b1595febf93430030e53e4947eb9a76426060c8a369ed2768876189672e
+UTF-8 bytes: 18,213
+Newline count: 481
 
-NO STATUS OR ARCHITECTURE CHANGE
-No new research checkpoint. No new mathematical result. No B&B or d=5 work. No Frozen Core/Frozen Architecture change. No architecture integration. No GitHub source/certificate write other than this continuity-buffer append. SHA-256 of the canonical protocol file was not recomputed in this session.
+RECORDED v0.1 d=4,kappa=1 OUTPUT
+Execution record:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-C1-COLAB-EXECUTION-AND-REPRODUCIBILITY-RECORD-2026-12-18-v0.1.txt
+Blob SHA-1: b83688d186b485a5f3d7d92522582056fbb6159a
+Recorded outward-rounded intervals:
+x0=[0.879598097350708485464565,0.879598097350879015721148]
+xmin=[0.698610529578331806987989,0.698610529578502337244573]
+r0=[0.002321254268904025226986,0.002321254268912161115839]
 
-END CURRENT SESSION ADDENDUM
+Exact rational comparisons PASS:
+x0_upper < 22/25
+xmin_lower > 69/100
+r0_lower > 1/500
+r0_upper < 1/100
+
+Important limitation: the d=4 run is a user-reported Colab output, labelled by the program "RESEARCH OUTPUT — NOT INDEPENDENTLY VERIFIED". This session did not rerun it. The exact endpoint comparisons are NUMERICALLY CHECKED; candidate use of the tuple remains NOT VERIFIED.
+
+STILL MISSING FROM THE DISTINCT 28,494-LEAF PACKAGE
+- certificate.json; reported SHA-256 9727e79d350d344f5bfb03f28caa705b1b11180fa0e3aea160c1c2815ac2842d remains unverified;
+- common.py;
+- full B&B generator / bnb.py;
+- full independent verifier;
+- full candidate execution log;
+- candidate-specific import/dependency manifest;
+- exact expanded (x,s) hull, chart and clamp/preprocessing semantics.
+
+Do not substitute the official 2,329-leaf certificate, legacy d=3 scripts, N2-B2 code, exp-Taylor signature hits or discovery ZIP.
+
+NEXT ACTION
+Obtain the original 28,494-leaf package files. Pin every SHA-256. Confirm candidate import of the recovered core bytes. Read actual t(x,s) chart, expanded hull, r0r and clamp/preprocessing semantics. Test every I.45 assumption against the exact source-defined domain. Only then audit all 28,494 leaf inequalities and exact tiling.
+Separately recover the exp-Taylor/rational-bisection verifier and complete its exhaustive 2,329-leaf replay.
+
+STATUS / GOVERNANCE
+Official 2,329-leaf d=4,kappa=1 certificate remains INDEPENDENTLY VERIFIED at 1/1000, instance-specific.
+Separate 28,494-leaf candidate remains NOT VERIFIED.
+No S8.12 phase promotion. No general-d or D4-D6 transfer. No Frozen Core/Frozen Architecture change. No architecture integration.
+The I.46 source-recovery audit is substantive research archival, not a mathematical checkpoint.
+This buffer update is continuity-only.
