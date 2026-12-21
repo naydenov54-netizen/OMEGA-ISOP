@@ -4118,3 +4118,79 @@ No status promotion for epsilon_far(4,1).
 No Frozen Core/Frozen Architecture change or architecture integration.
 
 END OF I.45
+
+
+======================================================================
+I.46 N2-B.3 D4,KAPPA=1 — CORE v0.1 SOURCE RECOVERY AND TUPLE RECONCILIATION
+DATE: 2026-12-21
+======================================================================
+
+AUDIT:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-CORE-V01-SOURCE-RECOVERY-AND-TUPLE-RECONCILIATION-2026-12-21-v0.1.txt
+Git blob SHA-1: e958093225a0b8874610ad9135c85f09e69f4e0b
+SHA-256: b0fb4e64ca231df9d529e7eb3d18aa24d2f74260f14a877eaca5d8a26ff17685
+
+RECOVERED SOURCE COMPONENT:
+The historical N2-B.3 continuity record reports that its 28,494-leaf
+candidate used core.py v0.1, not v0.3, with SHA-256:
+5de17b1595febf93430030e53e4947eb9a76426060c8a369ed2768876189672e
+and 481 lines.
+
+The exact matching bytes are present in live main as:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-C1-RATIONAL-INTERVAL-CORE-v0.1.py
+Git blob SHA-1: a8498457e3bb6018b222e843abf941c3c059c8d5
+UTF-8 byte length: 18213
+Newline count: 0
+SHA-256 independently recomputed in this audit: 5de17b1595febf93430030e53e4947eb9a76426060c8a369ed2768876189672e
+
+This establishes exact source-byte identity. The candidate-specific
+import/dependency link remains reported, not source-verified, because
+common.py, the B&B generator and verifier remain unavailable.
+
+RECORDED v0.1 d=4,KAPPA=1 TUPLE:
+The pinned N2-C1 v0.1 execution record RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-C1-COLAB-EXECUTION-AND-REPRODUCIBILITY-RECORD-2026-12-18-v0.1.txt
+(blob b83688d186b485a5f3d7d92522582056fbb6159a) contains outward-rounded intervals:
+x0=[0.879598097350708485464565,0.879598097350879015721148]
+xmin=[0.698610529578331806987989,0.698610529578502337244573]
+r0=[0.002321254268904025226986,0.002321254268912161115839]
+
+Exact rational comparisons PASS:
+x0_upper < 22/25
+xmin_lower > 69/100
+r0_lower > 1/500
+r0_upper < 1/100
+
+Thus the coarse preprocessing bounds in conditional audit I.45
+are consistent with the recorded v0.1 d=4,kappa=1 output. The
+execution record is user-reported and labels its output
+"RESEARCH OUTPUT — NOT INDEPENDENTLY VERIFIED"; this audit did not
+rerun the source. These checks do not prove that the missing
+28,494-leaf package actually used this tuple or chart.
+
+STILL MISSING:
+- 28,494-leaf certificate.json (reported SHA-256 remains unverified);
+- common.py;
+- full B&B generator / bnb.py;
+- full independent verifier;
+- full candidate execution log;
+- candidate-specific import manifest, expanded (x,s) hull,
+  exact chart and clamp/preprocessing semantics.
+
+CLASSIFICATION:
+- Recovered core source identity: PROVED.
+- Exact comparisons on recorded v0.1 tuple endpoints: NUMERICALLY CHECKED.
+- 28,494-leaf candidate package linkage, certificate and
+  epsilon_far(4,1)>=73/40000: NOT VERIFIED.
+
+The official 2,329-leaf d=4,kappa=1 certificate remains
+INDEPENDENTLY VERIFIED under I.41, separate from this candidate.
+No mathematical checkpoint, no status promotion, no Frozen Core /
+Frozen Architecture change and no architecture integration.
+
+NEXT:
+Obtain the missing original package files. Confirm the import of
+the recovered core, then read the exact chart, expanded hull,
+r0r and clamp semantics before applying I.45 to the candidate.
+Keep the exp-Taylor/rational-bisection verifier as a separate task.
+
+END OF I.46

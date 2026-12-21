@@ -1,0 +1,217 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10 / N2-B.3
+D4, KAPPA=1 — CORE v0.1 SOURCE RECOVERY AND TUPLE RECONCILIATION
+DATE: 2026-12-21
+VERSION: v0.1
+CLASSIFICATION: CORE SOURCE IDENTITY PROVED; RECORDED TUPLE NUMERICALLY CHECKED; CANDIDATE PACKAGE LINKAGE NOT VERIFIED
+TYPE: SOURCE-PROVENANCE AND NUMERICAL-INPUT RECONCILIATION
+MATHEMATICAL CHECKPOINT: NONE
+ARCHITECTURE INTEGRATION: NONE
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+
+1. PURPOSE AND SCOPE
+
+This audit continues recovery of the distinct N2-B.3 d=4,kappa=1
+candidate reported to contain 28,494 terminal leaves. It does not
+verify that candidate certificate or its claimed lower bound
+epsilon_far(4,1)>=73/40000.
+
+One source component is now recovered byte-for-byte: the exact
+core.py v0.1 source identified in the historical N2-B.3 record is
+the same byte sequence as the pinned N2-C.1 v0.1 rational interval
+core currently present in GitHub main.
+
+The historical N2-B.3 record says that Claude's package used
+core.py v0.1, not v0.3, and reports SHA-256
+5de17b1595febf93430030e53e4947eb9a76426060c8a369ed2768876189672e with 481 lines. The live N2-C.1 v0.1 source has:
+- Git blob SHA-1: a8498457e3bb6018b222e843abf941c3c059c8d5
+- UTF-8 byte length: 18213
+- newline count: 0
+- independently recomputed SHA-256: 5de17b1595febf93430030e53e4947eb9a76426060c8a369ed2768876189672e
+
+The SHA-256, byte length and newline count match the historical
+N2-B.3 report exactly. This establishes source-byte identity. It
+does not by itself establish the missing candidate package's actual
+import graph, because common.py, the generator and verifier are
+still unavailable.
+
+2. SOURCE RECORDS AND PROVENANCE
+
+Historical N2-B.3 continuity record:
+RESEARCH/ACTIVE/RL-027/POST-AUDIT/RL-027-CONTINUITY-CHECKPOINT-N2-B3-D4-KAPPA1-2026-12-19-v0.1.txt
+Git blob SHA-1: dd380d3450f22ededae55041c07b9fec7302d779
+
+Relevant recorded statements in that file:
+- candidate certificate reported 28,494 leaves;
+- core.py v0.1, not v0.3, reportedly used;
+- reported core SHA-256: 5de17b1595febf93430030e53e4947eb9a76426060c8a369ed2768876189672e;
+- reported core line count: 481;
+- verifier reportedly shared the core and rational ln_point
+  procedure with the generator;
+- exact candidate JSON and complete source files were not attached
+  or available when that record was created.
+
+Recovered exact source:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-C1-RATIONAL-INTERVAL-CORE-v0.1.py
+Git blob SHA-1: a8498457e3bb6018b222e843abf941c3c059c8d5
+SHA-256 recomputed over exact UTF-8 bytes: 5de17b1595febf93430030e53e4947eb9a76426060c8a369ed2768876189672e
+
+The source file is currently stored under the N2-C.1 path. Its
+content identity matches the core.py v0.1 digest reported for the
+N2-B.3 candidate. Candidate-specific dependency linkage remains
+reported provenance until the original common.py/generator/verifier
+or an import manifest is recovered.
+
+3. RECORDED d=4, KAPPA=1 PREPROCESSING OUTPUT
+
+The pinned v0.1 execution record is:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-C1-COLAB-EXECUTION-AND-REPRODUCIBILITY-RECORD-2026-12-18-v0.1.txt
+Git blob SHA-1: b83688d186b485a5f3d7d92522582056fbb6159a
+
+It records a user-run Colab smoke test for d=4, kappa=1, requested
+root width 1/10^12. The program itself labels the output:
+"RESEARCH OUTPUT — NOT INDEPENDENTLY VERIFIED".
+This audit does not claim to have rerun that program. It treats the
+printed finite-decimal endpoints as the exact rational bounds they
+are specified to be by the source's _interval_json routine:
+lower endpoints rounded downward and upper endpoints rounded upward
+using integer arithmetic.
+
+Recorded intervals:
+
+x0:
+[0.879598097350708485464565,
+ 0.879598097350879015721148]
+
+xmin:
+[0.698610529578331806987989,
+ 0.698610529578502337244573]
+
+r0:
+[0.002321254268904025226986,
+ 0.002321254268912161115839]
+
+4. EXACT RATIONAL COMPARISON WITH THE I.45 COARSE ASSUMPTIONS
+
+Each finite decimal above is interpreted as an exact rational number.
+Cross-multiplication with BigInt arithmetic gives:
+
+x0_upper
+0.879598097350879015721148 < 22/25 = 0.88
+
+xmin_lower
+0.698610529578331806987989 > 69/100 = 0.69
+
+r0_lower
+0.002321254268904025226986 > 1/500 = 0.002
+
+r0_upper
+0.002321254268912161115839 < 1/100 = 0.01
+
+All four exact rational comparisons PASS.
+
+Therefore the coarse numerical enclosure assumptions used by the
+conditional Lipschitz audit I.45 are consistent with the recorded
+N2-C.1 v0.1 d=4,kappa=1 output. This is stronger source/tuple
+reconciliation than the previous use of only the later v0.3 tuple.
+
+It remains a comparison against a user-reported execution record,
+not a fresh execution of the source and not proof that the missing
+28,494-leaf package used precisely these output values.
+
+5. CURRENT SOURCE-RECOVERY INVENTORY
+
+Live main recursive tree at the session start:
+498 entries; not truncated.
+
+The following exact candidate-specific artifacts remain absent
+from the live main tree and the targeted GitHub code-search results:
+- certificate.json with 28,494 leaves;
+- common.py;
+- full two-dimensional B&B generator (reported as bnb.py);
+- full independent verifier;
+- full candidate execution log.
+
+The reported certificate SHA-256
+9727e79d350d344f5bfb03f28caa705b1b11180fa0e3aea160c1c2815ac2842d
+remains unverified because the certificate bytes are unavailable.
+
+The exact core source is no longer a missing byte artifact. The
+remaining package dependency graph is still incomplete.
+
+Search scope and results:
+- recursive path inventory of live main: no candidate JSON,
+  common.py, bnb.py, or candidate verifier path;
+- GitHub code search for 28494, 28,494, common.py, bnb.py,
+  certificate.json, candidate generator and the reported certificate
+  digest: no candidate package files recovered;
+- commit search for "28,494" and "N2-B3 candidate": no matching
+  source-archival commit;
+- branch-name inventory: no N2-B3 candidate-specific branch;
+- Library semantic search: no candidate JSON or generator surfaced.
+The earlier I.44 full inventory remains the controlling complete
+Library inventory for its recorded 117 entries and retained
+82-file discovery ZIP.
+
+Do not substitute:
+- the official 2,329-leaf d=4,kappa=1 certificate;
+- the two archived legacy d=3 N2-B3 Python cores;
+- N2-B2 d=3 code;
+- the exp-Taylor lexical signature hits;
+- the discovery report or ZIP as if it were the missing source.
+
+6. WHAT IS AND IS NOT ESTABLISHED
+
+PROVED:
+- The current N2-C.1 v0.1 core source bytes have SHA-256
+  5de17b1595febf93430030e53e4947eb9a76426060c8a369ed2768876189672e.
+- That digest, byte length and newline count match the core.py v0.1
+  identity reported for the 28,494-leaf N2-B.3 package.
+- The source's _interval_json routine defines exact outward-rounded
+  finite-decimal interval endpoints.
+
+NUMERICALLY CHECKED:
+- Exact rational comparisons of the recorded v0.1 d=4,kappa=1
+  x0, xmin and r0 endpoints satisfy all four coarse inequalities
+  required in conditional audit I.45.
+
+NOT VERIFIED:
+- That the 28,494-leaf package actually imported this recovered core.
+- The original common.py, B&B generator, independent verifier,
+  candidate JSON and full candidate execution log.
+- The candidate's exact expanded (x,s) hull and exact chart used
+  for every leaf.
+- Candidate-specific preprocessing/clamp semantics and the
+  positive lower bound for 1-t over the expanded hull.
+- The 28,494-leaf cell inequalities and exact tiling.
+- The claimed certificate SHA-256 and
+  epsilon_far(4,1)>=73/40000.
+
+The official 2,329-leaf d=4,kappa=1 certificate remains separately
+INDEPENDENTLY VERIFIED at absolute tolerance 1/1000 under I.41.
+No result or status transfers between the two packages.
+
+7. NEXT VALID ACTION
+
+Obtain the exact original candidate package or its source archive:
+certificate.json, common.py, B&B generator, independent verifier,
+full execution log and any import/dependency manifest. Pin SHA-256
+for every file. Then:
+1. Confirm the candidate imports the recovered core bytes.
+2. Read the actual t(x,s) chart and expanded hull from source.
+3. Reconcile exact r0r, preprocessing and clamp semantics.
+4. Test every I.45 assumption against the source-defined domain.
+5. Only then audit the 28,494 terminal-cell inequalities and tiling.
+
+The source-recovery task is now partially narrowed: the reported
+core.py v0.1 bytes are identified, but the package cannot be
+reconstructed or verified from that one component.
+
+No mathematical checkpoint.
+No epsilon_far status promotion.
+No S8.12 phase promotion.
+No general-d inference or D4-D6 transfer.
+No Frozen Core/Frozen Architecture change.
+No architecture integration.
+
+END OF SOURCE RECOVERY AUDIT
