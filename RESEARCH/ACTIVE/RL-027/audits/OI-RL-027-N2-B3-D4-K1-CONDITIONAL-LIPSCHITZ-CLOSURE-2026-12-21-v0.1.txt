@@ -1,0 +1,311 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10 / N2-B.3
+D4, KAPPA=1 — CONDITIONAL ANALYTIC LIPSCHITZ CLOSURE
+DATE: 2026-12-21
+VERSION: v0.1
+CLASSIFICATION: PROVED CONDITIONAL LEMMA; 28,494-LEAF CANDIDATE APPLICABILITY NOT VERIFIED
+TYPE: MATHEMATICAL AUDIT / CONDITIONAL DERIVATION
+MATHEMATICAL CHECKPOINT: NONE
+ARCHITECTURE INTEGRATION: NONE
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+
+1. PURPOSE AND STRICT SCOPE
+
+This audit closes a conditional analytic estimate for the coordinate
+representation used in the initial N2-B.3 Lipschitz audit. It proves
+the numerical bounds Kx < 4.416 and Ks < 1.717 under a short list
+of explicit rational domain assumptions.
+
+It does NOT establish that the separate 28,494-leaf candidate JSON,
+generator, or preprocessing actually satisfies those assumptions.
+Those source artifacts remain unrecovered. Therefore this result is
+a proved conditional lemma, not validation of the 28,494-leaf
+certificate and not a status promotion for epsilon_far(4,1).
+
+The official 2,329-leaf d=4,kappa=1 certificate remains separately
+INDEPENDENTLY VERIFIED under Worklist I.41. No result is transferred
+between the two certificate packages.
+
+2. CONDITIONAL DOMAIN ASSUMPTIONS
+
+Let
+
+P4(x) = x^2 + (1-x)^2/3
+f4(x) = h(x) + (1-x)*ln(3)
+v(x,t) = (f4(x)-h(t))/(1-t)
+G(x,t) = P4(x)-t^2-(1-t)^2*F3_tilde(v(x,t))
+
+where F3_tilde(z)=F3(clamp(z,0,ln(3))).
+
+Assume the candidate's coordinate chart is exactly
+
+t(x,s) = 1/4 + s*(x-r0r-1/4)
+
+on a rectangle satisfying
+
+xmin <= x <= x0
+0 <= s <= 1
+
+and the following rational enclosures hold:
+
+x0 <= x0_upper
+x0_upper = 879598097350793751/1000000000000000000
+x0_upper < 22/25
+
+xmin >= xmin_lower
+xmin_lower = 349305264789165903/500000000000000000
+xmin_lower > 69/100
+
+1/500 < r0r < 1/100.
+
+The displayed x0_upper, xmin_lower and r0_lower used for the
+r0r interval are taken from the official d=4,kappa=1 preprocessing
+tuple in the primary N2-B.3 checkpoint. Their existence there does
+not by itself prove that the distinct 28,494-leaf candidate uses
+the same tuple. The candidate-source match is an explicit
+applicability condition, not an assumption hidden in this proof.
+
+Under these assumptions:
+
+x-r0r-1/4 > 69/100 - 1/100 - 1/4 = 43/100 > 0.
+
+Hence
+
+1/4 <= t(x,s) <= x-r0r < 22/25 - 1/500 = 439/500.
+
+In particular
+
+1-t > 61/500 > 0
+and
+0 < x-r0r-1/4 < 63/100.
+
+3. EXACT CANCELLATION IN G_t
+
+The binary entropy identity is
+
+h(t)+(1-t)*h'(t) = -ln(t).
+
+Since
+
+v_t = [f4(x)-h(t)-(1-t)*h'(t)]/(1-t)^2,
+
+we obtain
+
+v_t = [f4(x)+ln(t)]/(1-t)^2.
+
+Differentiating G with respect to t in the differentiable region gives
+
+G_t = -2t + 2(1-t)*F3_tilde(v)
+      -(1-t)^2*F3_tilde'(v)*v_t.
+
+Substitution cancels the denominator exactly:
+
+G_t = -2t + 2(1-t)*F3_tilde(v)
+      -F3_tilde'(v)*(f4(x)+ln(t)).
+
+This identity is the key improvement over the initial audit:
+a bound on v_t itself, and therefore a separate use of
+(1-t)^(-2), is not needed to bound G_t.
+
+At clamp junctions the classical derivative may fail to exist.
+The clamp composition is locally Lipschitz and the displayed
+derivative identity holds almost everywhere, with
+F3_tilde'=0 in the strictly clamped exterior and
+-3/4 <= F3_tilde' <= 0 almost everywhere.
+
+4. UNIFORM BOUNDS USED
+
+The previously proved F3 lemma gives
+
+1/3 <= F3_tilde(z) <= 1
+-3/4 <= F3_tilde'(z) <= 0
+almost everywhere.
+
+Also
+
+0 <= f4(x) <= ln(4).
+
+The latter follows because f4(x) is the Shannon entropy of the
+four-component probability vector
+(x,(1-x)/3,(1-x)/3,(1-x)/3).
+
+Since 1/4 <= t < 1,
+
+-ln(4) <= ln(t) <= 0,
+
+and consequently
+
+|f4(x)+ln(t)| <= ln(4) < 7/5.
+
+The strict logarithm estimate is rationally certifiable:
+e^(7/5) > sum_{k=0}^5 (7/5)^k/k!
+          = 189479/46875 > 4.
+
+For the first derivative,
+
+f4'(x)=ln((1-x)/(3x)) < 0
+because x > 69/100 > 1/4.
+
+Furthermore x < 22/25 implies
+
+|f4'(x)| = ln(3x/(1-x)) < ln(22) < 10/3.
+
+The last inequality is certified by
+
+e^(10/3) > sum_{k=0}^6 (10/3)^k/k!
+           = 174131/6561 > 22.
+
+Finally,
+
+P4'(x)=(8x-2)/3,
+
+so the rational x bounds give
+
+88/75 < P4'(x) < 42/25.
+
+5. BOUND FOR G_t AND K_s
+
+Set
+
+B(t,F)=-2t+2(1-t)*F,
+1/3 <= F <= 1,
+1/4 <= t < 439/500.
+
+Monotonicity in F and t gives
+
+2/3 - 8t/3 <= B(t,F) <= 2-4t.
+
+Therefore
+
+-628/375 < B(t,F) <= 1,
+
+and hence
+
+|B(t,F)| < 67/40.
+
+Using the exact cancellation in Section 3,
+
+|G_t|
+<= |B(t,F3_tilde(v))|
+   + |F3_tilde'(v)|*|f4(x)+ln(t)|
+
+< 67/40 + (3/4)*(7/5)
+= 109/40
+= 2.725.
+
+The coordinate derivative is
+
+G_s = (x-r0r-1/4)*G_t.
+
+Since 0 < x-r0r-1/4 < 63/100,
+
+|G_s| < (63/100)*(109/40)
+      = 6867/4000
+      = 1.71675
+      < 1.717.
+
+Thus the target Ks=1.717 bound follows under the stated assumptions.
+
+6. BOUND FOR G_x AND K_x
+
+At fixed t,
+
+G_x|t = P4'(x)
+        -(1-t)*F3_tilde'(v)*f4'(x).
+
+Because F3_tilde' <= 0 and f4'(x) < 0, the product
+(1-t)*F3_tilde'(v)*f4'(x) is nonnegative.
+
+Its magnitude is bounded by
+
+(1-t)*|F3_tilde'(v)|*|f4'(x)|
+<= (3/4)*(3/4)*(10/3)
+= 15/8.
+
+Consequently
+
+88/75 - 15/8 < G_x|t < 42/25,
+
+i.e.
+
+-421/600 < G_x|t < 42/25.
+
+Since 421/600 < 42/25,
+
+|G_x|t| < 42/25.
+
+The chart identity is
+
+G_x|s = G_x|t + s*G_t.
+
+With 0 <= s <= 1,
+
+|G_x|s|
+<= |G_x|t| + s*|G_t|
+< 42/25 + 109/40
+= 881/200
+= 4.405
+< 4.416.
+
+Thus the target Kx=4.416 bound also follows under the stated
+assumptions.
+
+7. CLAMP JUNCTIONS AND GLOBAL LIPSCHITZ CONCLUSION
+
+The function F3_tilde is globally 3/4-Lipschitz. Its composition
+with the smooth chart (x,s)->(x,t(x,s)) is locally Lipschitz.
+The derivative bounds above hold almost everywhere on the
+assumed rectangle.
+
+On each horizontal or vertical line segment the composed function
+is absolutely continuous. Integrating the almost-everywhere
+partial-derivative bounds therefore gives the corresponding
+coordinatewise Lipschitz estimates across clamp junctions as well.
+No classical derivative at a clamp junction is assumed.
+
+The resulting conditional constants are
+
+Kx <= 881/200 = 4.405 < 4.416
+Ks <= 6867/4000 = 1.71675 < 1.717.
+
+8. WHAT IS AND IS NOT ESTABLISHED
+
+PROVED, CONDITIONAL ON SECTION 2:
+- The exact cancellation identity for G_t.
+- The uniform bound |G_t| < 109/40.
+- The coordinatewise Lipschitz bound Kx <= 4.405.
+- The coordinatewise Lipschitz bound Ks <= 1.71675.
+- The denominator is safely separated from zero:
+  1-t > 61/500.
+
+NOT VERIFIED:
+- That the 28,494-leaf candidate uses this exact x,s chart.
+- That its expanded hull is contained in the rectangle in Section 2.
+- That its r0r parameter satisfies 1/500 < r0r < 1/100.
+- That its preprocessing and clamp semantics match the definitions here.
+- The exact 28,494-leaf JSON, generator and their SHA-256 values.
+- The claimed validity of the 28,494-leaf cell certificate.
+- The claimed epsilon_far(4,1) lower bound 73/40000.
+
+The official 2,329-leaf d=4,kappa=1 certificate remains
+INDEPENDENTLY VERIFIED at tolerance 1/1000 under I.41 only.
+No status transfer is made.
+
+9. NEXT VALID STEP
+
+Recover the exact 28,494-leaf JSON and generator. Read back their
+domain hull, chart definition, r0r, preprocessing tuple and clamp
+semantics. Check each Section 2 assumption against those exact
+source bytes. If all match, the two global Lipschitz constants are
+closed for that candidate and the remaining audit can proceed to
+the leaf/cell inequalities. If any assumption differs, redo the
+bounds on the actual source-defined domain.
+
+No new mathematical checkpoint.
+No S8.12 phase promotion.
+No general-d inference or D4-D6 transfer.
+No grouping/Mirsky or entropy-gap transfer.
+No Frozen Core/Frozen Architecture change.
+No architecture integration.
+
+END OF CONDITIONAL LIPSCHITZ CLOSURE AUDIT

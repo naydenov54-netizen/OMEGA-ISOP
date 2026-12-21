@@ -4063,3 +4063,58 @@ No mathematical checkpoint. No ledger entry. No status promotion.
 No Frozen Architecture/Core change. No architecture integration.
 
 END OF I.44 SOURCE RECONCILIATION
+
+
+
+======================================================================
+I.45 N2-B.3 D4,KAPPA=1 — CONDITIONAL ANALYTIC LIPSCHITZ CLOSURE
+DATE: 2026-12-21
+======================================================================
+
+AUDIT:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-D4-K1-CONDITIONAL-LIPSCHITZ-CLOSURE-2026-12-21-v0.1.txt
+Git blob SHA-1: 0a3a393ed3da2f381eb05b7f21cea6c4b01057ca
+
+RESULT:
+A conditional analytic derivation closes both requested coordinate
+Lipschitz constants under the explicit assumptions recorded in the
+audit:
+- x0 < 22/25 and xmin > 69/100;
+- 1/500 < r0r < 1/100;
+- t(x,s)=1/4+s*(x-r0r-1/4), 0<=s<=1;
+- the candidate domain and clamp semantics agree with the stated
+  N2-B.3 d=4,kappa=1 definitions.
+
+The key exact identity is:
+h(t)+(1-t)h'(t)=-ln(t),
+so
+v_t=(f4(x)+ln(t))/(1-t)^2,
+and the denominator cancels in G_t:
+G_t=-2t+2(1-t)F3_tilde(v)-F3_tilde'(v)*(f4(x)+ln(t)).
+
+Using only rational coarse bounds:
+ln(4)<7/5, ln(22)<10/3,
+|G_t|<109/40,
+|G_x|s|<881/200=4.405<4.416,
+|G_s|<6867/4000=1.71675<1.717.
+
+The almost-everywhere derivative bounds extend across clamp
+junctions by absolute continuity on coordinate line segments.
+
+CLASSIFICATION:
+PROVED conditional analytic lemma.
+The actual 28,494-leaf candidate applicability remains NOT VERIFIED.
+The exact candidate JSON/generator, expanded hull, r0r and preprocessing
+semantics are still required. No claim is made that the 28,494-leaf
+certificate is valid.
+
+The rational enclosures used in the conditional derivation are
+available in the separate official 2,329-leaf d=4,kappa=1 checkpoint.
+Their presence there does not establish that the distinct 28,494-leaf
+candidate uses the same tuple. No status is transferred.
+
+No mathematical checkpoint or ledger research-checkpoint event.
+No status promotion for epsilon_far(4,1).
+No Frozen Core/Frozen Architecture change or architecture integration.
+
+END OF I.45
