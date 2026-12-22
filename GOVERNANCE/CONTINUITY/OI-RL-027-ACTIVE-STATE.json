@@ -516,21 +516,19 @@
     "n2_b4_exact_rational_revalidation": {
       "verifier_path": "RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-EXACT-RATIONAL-DERIVATIVE-AUDIT-v0.1.py",
       "verifier_git_blob_sha1": "a3407b809948acc84a7c15e0a6ef545875de3e41",
-      "verifier_commit": "76459bd798428aa1d50b272e5b382771426ce19e",
-      "audit_path": "RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B4-EXACT-RATIONAL-REVALIDATION-2026-12-22-v0.1.txt",
-      "audit_git_blob_sha1": "9fcdde0fcc301db53540f9e29c70be04dc39900f",
-      "audit_commit": "1e19e16c2ba7f6c48237021aa0a5f9962f6906f7",
-      "evidence_registry_commit": "c3573c79d10aea3b13a0c638431f70f6d97411f3",
-      "status": "EXACT-RATIONAL SUBAUDIT PASS; OVERALL N2-B.4 REMAINS CANDIDATE",
-      "scope": "d=4, kappa in [0.99,1.01]: exact rational parameter/derivative enclosures; A>E and B>E so r0=E; scalar entropy/log comparisons; projection constant dist_inf <= (20/9)[g]_+.",
+      "verifier_status": "NOT VERIFIED",
+      "defect": "lnq() pairs interval endpoints incorrectly when binary exponent k<0; multiplication by negative k reverses the ln(2) interval endpoints.",
+      "corrected_formula": "if k>=0: (k*a_lo+b_lo, k*a_hi+b_hi); if k<0: (k*a_hi+b_lo, k*a_lo+b_hi).",
+      "corrected_reimplementation_audit": "RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B4-NEGATIVE-EXPONENT-INTERVAL-ORIENTATION-AUDIT-2026-12-22-v0.1.txt",
+      "corrected_reimplementation_audit_blob_sha1": "d53741976f77897a49227ed7acc51cdc4e9b9669",
+      "corrected_reimplementation_audit_commit": "bb1690c18561c0f1f4d85ac9508a9745f3052006",
+      "corrected_reimplementation_status": "NUMERICALLY CHECKED",
+      "scope": "d=4, kappa in [0.99,1.01]; exact Fraction interval reimplementation with corrected negative-k orientation reproduces root, derivative, rho0, A/B/E and scalar enclosures.",
       "limitations": [
-        "No separate canonical N2-B.4 defining-source file was found; parameterization/objective are pinned to the N2-B.4 candidate audit.",
-        "F3 envelope bounds and equivalence of the auxiliary clamp extension to the controlling objective convention remain to be independently source-matched.",
-        "No mathematical checkpoint, Worklist registration, Active Research Register promotion or architecture integration."
-      ],
-      "verifier_sha256": "6eced8cea40541fbd0994e38a94547f44c72cb81682f2ee464152674acc19488",
-      "verifier_sha256_status": "RECOMPUTED_FROM_EXACT_GITHUB_READBACK_BYTES",
-      "verifier_execution": "Executed from exact GitHub read-back bytes; Python exit code 0."
+        "Corrected reimplementation source has not yet been pinned as a repository verifier artifact.",
+        "Corrected verifier exact GitHub read-back execution and separate source-level audit remain pending.",
+        "The original v0.1 verifier's parameter certification cannot be relied upon."
+      ]
     },
     "n2_b4_conditional_value_function_closure": {
       "verifier_path": "RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-F3-CLAMP-LIPSCHITZ-VERIFIER-v0.1.py",
@@ -541,12 +539,14 @@
       "audit_git_blob_sha1": "ecd0fa4ecedba02f73872e1aaade7831285d4bef",
       "audit_commit": "38b8b2999e59444ffc7dcd3f514d62cf725d3aa4",
       "evidence_registry_commit": "5b3b5de820f91437874189283851026f535631b9",
-      "status": "PROVED FOR SOURCE-RECONCILED N2-B.4 LINE; kappa in [0.99,1.01]",
+      "status": "CANDIDATE PENDING CORRECTED PINNED EXACT-RATIONAL PARAMETER VERIFICATION",
       "result": "For the exact N2-B.4 v0.1 parameterization/objective, |m(kappa)-m(kappa0)| <= (253837/45000)*|kappa-kappa0| < 5.65*|kappa-kappa0| on [0.99,1.01].",
       "limitations": [
-        "The fixed-square chart is user-supplied and is pinned by the source-provenance audit; no standalone N2-B.4 source file exists in the repository.",
+        "The fixed-square chart is user-supplied and is pinned by the source-reconciliation audit; no standalone N2-B.4 file contains the composite line.",
         "No general-kappa extension.",
-        "No checkpoint, Worklist registration, Active Research Register promotion or Frozen Architecture integration."
+        "The parameter enclosures and scalar comparisons depend on the N2-B.4 v0.1 exact-rational verifier, whose lnq() interval orientation is invalid when k<0; see the negative-exponent audit.",
+        "A corrected exact-Fraction reimplementation reproduces the reported bounds, but its source is not yet pinned and audited.",
+        "No mathematical checkpoint, Worklist registration, Active Research Register promotion or Frozen Architecture integration."
       ],
       "source_reconciliation": {
         "audit_path": "RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B4-SOURCE-PROVENANCE-AND-DEFINITION-RECONCILIATION-2026-12-22-v0.1.txt",
