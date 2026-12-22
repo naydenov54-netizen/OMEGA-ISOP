@@ -448,3 +448,88 @@ chat, read this file and reconcile it with live GitHub before research.
 Clear only after a substantive research checkpoint/commit and all dependent
 evidence have been read-back verified. Never clear after a continuity-only
 buffer commit.
+
+
+======================================================================
+CONTINUITY UPDATE — BELOW-0.98 DERIVATIVE REDUCTION — 2026-12-22
+======================================================================
+
+LIVE STATE AT START OF THIS ANALYSIS
+Repository: naydenov54-netizen/OMEGA-ISOP
+Branch: main
+Verified HEAD: 660bfa7b9ff7e4a41049bf766101f4756f040e72
+HEAD commit class: CONTINUITY_ONLY; parent f09082ed391c0f151605f4d953fd3ad0eea0b1eb.
+Canonical M3.2 protocol path:
+GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
+Live Git blob SHA-1: c0d426ecfbbb8bfc2959b960e155705655ff15b7
+CHAT-BUFFER README blob SHA-1: fb501ba775e6cef5544390a545f9ae5a13ec5411
+Current buffer blob before this append:
+353cae8b96c219ad2798720f5913cb67ce169ab3
+Latest research checkpoint remains I.48:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B4-EXTENDED-KAPPA-LOCAL-LIPSCHITZ-CLOSURE-2026-12-22-v0.1.txt
+Checkpoint commit: 700a8c076823d1692beed2f07840dbee213d62fb
+Checkpoint blob: 63690c82384382be744fd8c41a83fe83f71fd4cc
+Worklist v0.31 contains I.49; blob:
+69eccbb0897562a9fe1923aa466ad2af3ad31840
+No research checkpoint or substantive research commit was created in this analysis.
+
+BELOW-0.98 LINE — NEW ANALYTIC REDUCTION, NOT A CLOSED PROOF
+Scope: 0<kappa<=0.98. The existing [0.98,2*ln(2)] and local
+[0.98,4*ln(2)) results remain PROVED. The extension below 0.98 remains
+INCOMPLETE; the proposed branch identity r0=E remains CANDIDATE.
+
+Write L(x)=ln(3*x/(1-x)), so f4'(x)=-L(x). From the root equations,
+where the roots are in (1/4,1):
+x0'(kappa)=-1/(2*L(x0))
+xmin'(kappa)=-1/(4*L(xmin)).
+For x=xmin+u*(x0-xmin):
+x_kappa=-(1-u)/(4*L(xmin))-u/(2*L(x0)).
+
+Conditional on the candidate branch r0=E, put b=1-x0 and
+q=1-t=(3/4)*(1-s)+s*(1-x+E). Then:
+t_kappa=s*(x_kappa-E')
+E=rho^2*b/(2*L0), rho=M(xmin)/(6*L(xmin)), L0=L(x0).
+Differentiating exactly, using b'=1/(2*L0) and
+L0'=-1/(2*x0*b*L0), gives:
+E'=rho*rho'*b/L0 + rho^2/(4*L0^2) + rho^2/(4*x0*L0^3).
+Here rho' is controlled by xmin and xmin' on the compact xmin-range
+induced by 0<=kappa<=0.98. This identity exposes the endpoint scaling
+of E' and is more useful than bounding E' by a crude constant alone.
+
+A useful domain split for the singular factor h'(t)=ln(q/(1-q)):
+- If s<=1/2, q>=(3/4)*(1-s)>=3/8, so h'(t) is uniformly bounded
+  because t>=1/4.
+- If s>=1/2, q>=s*(1-x+E)>=(1-x)/2. Thus the only possible
+  logarithmic growth is controlled by ln(2/(1-x)).
+- Since 1-x=(1-u)*(1-xmin)+u*(1-x0), the two terms in x_kappa
+  can be paired with the corresponding convex weights (1-u) and u.
+  The elementary bounds y*ln(1/y)<=1/e and
+  L0=ln(3*x0/(1-x0)) reduce the apparent singularity to finite
+  scalar bounds, provided the compact root bounds and r0=E are
+  rigorously established.
+- The E' identity above similarly reduces E'*ln(2/(1-x)) to bounded
+  terms after splitting u<=1/2 and u>=1/2; this remains a proof
+  program until explicit uniform constants and all endpoint inequalities
+  are written and checked.
+
+STATUS / DEPENDENCIES
+This is a structural analytic reduction only. It does NOT prove:
+1. r0=E throughout (0,0.98];
+2. a fully explicit uniform bound for |h'(t)*t_kappa|;
+3. the proposed projection constant 50/3;
+4. the below-0.98 value-function Lipschitz extension.
+The branch identity r0=E is a necessary dependency for the displayed
+formula t_kappa=s*(x_kappa-E'). Do not silently assume it. No verifier
+has been created or executed for this line. No Worklist, Active Research
+Register, Checkpoint Ledger, Evidence Registry, checkpoint, Frozen Core,
+or Frozen Architecture change was made.
+
+NEXT VALID ACTION
+First close or refute r0=E on the entire interval (0,0.98] from the
+canonical definitions, with rigorous bounds on A-E and B-E. In parallel,
+turn the weighted logarithmic split above into explicit rational/logarithmic
+constants. Only then derive a certified projection constant and build an
+exact-rational verifier. Keep kappa=4*ln(2) as a separate endpoint task.
+
+This append is continuity-only. Preserve the buffer; do not clear it.
+======================================================================
