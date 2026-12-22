@@ -857,3 +857,83 @@ and read back its dependencies. Only after that checkpoint and all
 dependent evidence are verified may the buffer contents be cleared,
 as explicitly requested by the user. Preserve this buffer until then.
 ======================================================================
+
+
+======================================================================
+CONTINUITY UPDATE — N2-B.4 I.53 PROJECTION CLOSURE — 2026-12-22
+======================================================================
+
+LIVE CHECKPOINT
+Repository: naydenov54-netizen/OMEGA-ISOP
+Branch: main
+Research checkpoint:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B4-LOW-KAPPA-PROJECTION-METRIC-REGULARITY-2026-12-22-v0.1.txt
+Sequence: I.53
+Classification: PROVED
+Scope: d=4, 0<kappa<=0.98, full square (u,s) in [0,1]^2.
+Checkpoint commit:
+b5ce8c38b2a6cf2f85441bf8ae8157ee43142326
+Checkpoint blob SHA-1:
+b6332f8e422016bdf9a9ccda82e13258b6549454
+Checkpoint SHA-256:
+737d29d4cbd7264aa2225fd011fe098acf78148001bfdd5c3a10ca49cb7773a5
+
+Exact-rational verifier:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-LOW-KAPPA-PROJECTION-EXACT-RATIONAL-VERIFIER-v0.1.py
+Verifier commit:
+67b20c1be44993045af4a28af3ee759066a5324f
+Verifier blob SHA-1:
+747d808a9cb19fd2000b1132d15c8a8bfa958f14
+Verifier SHA-256:
+f40da8e6e69d2d7874ee401fc29bdfad01b68cb842c46d9af77a9105fd3a46df
+Exact GitHub read-back source executed in Python; exit code 0.
+
+MATHEMATICAL RESULT
+For the source-reconciled N2-B.4 line:
+dist_inf(z,D_kappa)
+<= (25/(3*ln(3)))*[g_kappa(z)]_+
+<= 8*[g_kappa(z)]_+.
+Thus C=10 follows.
+
+Core proof:
+- I.50 gives r0=E, 0<r0<A and xmin>0.645>1/2.
+- partial_x GEO>ln(3) on the full chart:
+  * t<=1/2: h'(t)>=0 and L(x)>ln(3);
+  * t>1/2: s*h'(t)>=h'(t), t<x, and h' strictly decreases.
+- Exact rational enclosures:
+  f4(0.95)>1/4
+  f4(0.82)<ln(2)
+  f4(0.88)>0.49
+  f4(0.76)<ln(2)+1/8
+  24*ln(3)>25.
+- Two kappa slabs yield Delta=x0-xmin>3/25.
+- Fix s, find unique x' with GEO(x',s)=0, and set z'=(u',s).
+- Full original constraints hold at z': 1/4<=t'<=x'-r0<x'<1,
+  h(t')=f4(x'), v=0.
+
+CORRECTIONS TO OLD CANDIDATE
+- t<x-1/4 was false; the valid relation is t<x because r0>0.
+- xmin<0.76 was false on all 0<kappa<=1/2; use xmin<0.82 there.
+- The corrected uniform root gap is Delta>3/25.
+
+GOVERNANCE READ-BACK
+- Worklist I.53 appended.
+- Active Research Register section 39 appended.
+- Checkpoint Ledger I.53 event appended.
+- Evidence Registry checkpoint, verifier and verification event appended.
+- Frozen Core / Frozen Architecture unchanged.
+- No formal RL/CE/CE-V promotion.
+- The mathematical status is PROVED, not INDEPENDENTLY VERIFIED.
+
+NEXT TASK
+Use the new projection estimate and existing
+|partial_kappa g|<327/100 to prove Hausdorff stability of D_kappa
+below 0.98. Then derive objective spatial and parameter Lipschitz
+bounds for minimizer-free value-function stability. Keep
+kappa=4*ln(2) as a separate endpoint task.
+
+BUFFER POLICY
+This buffer remains intact until the next chat performs live HEAD
+recovery and read-back verification of I.53 and all dependencies.
+Only then clear this file's contents; preserve the file and directory.
+======================================================================
