@@ -1,0 +1,202 @@
+OMEGA-ISOP
+RL-027 / S8.12
+GROUPING-COMPATIBILITY PENALTY AND CORRECTED SPECTRAL BOUND
+DATE: 2026-12-22
+VERSION: v0.1
+CHECKPOINT SEQUENCE: I.57
+CLASSIFICATION: PROVED (diagnostic decomposition and conditional bound)
+SCOPE: finite d>=2, q=rank(beta_B), m=ceil(q/d)
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+ARCHITECTURE INTEGRATION: NONE
+FORMAL RL REGISTRY / CE / CE-V PROMOTION: NONE
+
+======================================================================
+1. DIAGNOSTIC DEFINITION
+======================================================================
+
+Let p=spec(rho_A) be sorted, and let t' be the normalized truncated
+environment spectrum, zero-padded to exactly q=rank(beta_B)
+components. Put
+
+  P=p tensor t'
+
+as a vector indexed by d*q cells. Let b^0 be the q positive
+eigenvalues of beta_B padded with zeros to d*q components.
+
+For a grouping g, partition [q] into m=ceil(q/d) nonempty groups
+J_1,...,J_m, each of size at most d, and define
+
+  f_g(i,j)=(i,g(j)).
+
+A coordinate assignment pi is g-compatible if the q positive
+entries of pi(b^0) map to distinct output bins, so that the
+pushforward is b padded to d*m components, up to permutation.
+
+Define
+
+  D_M=min_pi ||pi(b^0)-P||_1
+     =||sort(b^0)-sort(P)||_1,
+
+  C_grp=min over g and g-compatible pi
+         ||pi(b^0)-P||_1,
+
+  kappa_grp=C_grp-D_M.
+
+This is a non-canonical diagnostic. It does not replace or redefine
+delta_spec, delta_spec^(pad), delta_bar or delta_full.
+
+======================================================================
+2. EXACT DECOMPOSITION
+======================================================================
+
+The set of grouping-compatible assignments is a nonempty finite
+subset of all coordinate permutations. Hence
+
+  C_grp>=D_M,
+  kappa_grp>=0.
+
+Equality kappa_grp=0 holds exactly when an unrestricted
+Mirsky-optimal matching is compatible with some allowed grouping.
+
+For a fixed Ferrers tie-breaking with row profile n_i, I.56 gives
+the exact compatibility condition:
+
+  arbitrary groups: n_1<=m;
+
+  consecutive blocks:
+  n_1<=m and q-n_1+1<=d*(m-n_1+1).
+
+If the cutoff product value is tied, apply this criterion to every
+admissible Ferrers tie-breaking; equality C_grp=D_M holds iff at
+least one optimal tie-breaking is compatible.
+
+======================================================================
+3. CORRECTED COMPRESSION INEQUALITY
+======================================================================
+
+For a grouping g, let
+
+  u_g=(SUM_{j in J_1}t'_j,...,SUM_{j in J_m}t'_j).
+
+The pushforward is stochastic and satisfies
+
+  f_g(P)=p tensor u_g.
+
+For a g-compatible assignment pi,
+
+  f_g(pi(b^0))=b^pad
+
+up to permutation. L1 contraction gives
+
+  ||b^pad-p tensor u_g||_1
+  <=||pi(b^0)-P||_1.
+
+Since p and alpha_kappa are sorted,
+
+  ||p tensor u_g-alpha_kappa tensor u_g||_1
+  =||p-alpha_kappa||_1.
+
+The triangle inequality and minimization in the canonical padded
+defect therefore yield
+
+  delta_spec^(pad)
+  <=min_pi||p-pi(alpha_kappa)||_1+C_grp.
+
+By the definition of Omega,
+
+  min_pi||p-pi(alpha_kappa)||_1<=Omega_d,kappa(epsilon).
+
+Since C_grp=D_M+kappa_grp and the established Mirsky/truncation
+bounds give
+
+  D_M<=2*tau,
+  tau<=2*sqrt(eta(epsilon)),
+
+we obtain the corrected estimate
+
+  delta_spec^(pad)
+  <=Omega_d,kappa(epsilon)
+    +4*sqrt(eta(epsilon))
+    +kappa_grp.
+
+The candidate Phi inequality without kappa_grp is recovered only
+when kappa_grp=0, i.e. when a sorted Mirsky-optimal matching is
+grouping-compatible.
+
+If q is divisible by d, delta_spec^(pad) coincides with the
+original delta_spec under the canonical definition. If q is not
+divisible by d, this checkpoint proves only the padded statement.
+No identification is made.
+
+======================================================================
+4. S812-12 COUNTEREXAMPLE
+======================================================================
+
+For the independently verified quantum state:
+
+  d=2, q=4, m=2,
+  p=(0.9999,0.0001),
+  t'=(0.9929,0.0040,0.0031,0),
+
+the unrestricted Mirsky cost is
+
+  D_M=tau=71/25000000=0.00000284.
+
+The S812-12 independent audit proves
+
+  ||b-pi(p tensor u)||_1>=0.0062
+
+for every u in simplex_2 and every permutation pi.
+
+Every compatible grouping pushes forward to one such p tensor u.
+By L1 contraction, its pre-pushforward cost is at least 0.0062.
+Consequently
+
+  C_grp>=0.0062,
+
+and
+
+  kappa_grp>=0.0062-0.00000284
+             =0.00619716
+             =154929/25000000.
+
+This is a state-specific strict positive compatibility penalty.
+It does not prove that kappa_grp is positive for every state.
+
+======================================================================
+5. STATUS AND LIMITATIONS
+======================================================================
+
+PROVED:
+- C_grp is well-defined and finite for each fixed finite input.
+- C_grp>=D_M and kappa_grp>=0.
+- kappa_grp=0 iff an unrestricted Mirsky-optimal matching is
+  compatible with an allowed grouping.
+- I.56 supplies the Ferrers criterion for this equality.
+- The corrected inequality
+  delta_spec^(pad)<=Omega+4*sqrt(eta)+kappa_grp
+  follows under the existing source conditions.
+- In the S812-12 counterexample,
+  kappa_grp>=0.00619716.
+
+NOT ESTABLISHED:
+- A general upper bound on kappa_grp in terms of epsilon, tau,
+  eta or previously established quantities.
+- kappa_grp->0 as epsilon->0 in the admissible quantum domain.
+- A replacement positive purity-gap modulus from this inequality.
+- Any universal post-grouping 2*tau estimate or candidate Phi bound.
+
+The universal post-grouping 2*tau estimate and candidate
+delta_spec<=Omega+4*sqrt(eta) inequality remain REFUTED.
+Universal impossibility of all state-specific grouping assignments
+remains NOT ESTABLISHED.
+
+No identification of delta_spec, delta_spec^(pad), delta_bar or
+delta_full. No S812-10 transfer. No Frozen Core/Frozen Architecture
+change, architecture integration or formal RL/CE/CE-V promotion.
+
+AUDIT:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8-12-GROUPING-COMPATIBILITY-PENALTY-AND-CORRECTED-SPECTRAL-BOUND-2026-12-22-v0.1.txt
+Git blob SHA-1: 44e1b187eafacd59395e2eff6adbea35a26cba4b
+
+END OF CHECKPOINT I.57
