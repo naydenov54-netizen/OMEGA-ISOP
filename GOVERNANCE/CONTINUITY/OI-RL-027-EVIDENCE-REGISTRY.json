@@ -883,6 +883,29 @@
       "commit": "a144d0d6cd4b3af1689ae2e02b96fb61b7c46e48",
       "classification": "PROVED",
       "scope": "Corrected negative-k interval orientation, exact rational root bisection and parameter enclosure proof for d=4, kappa in [0.99,1.01]."
+    },
+    {
+      "id": "N2B4-EXTENDED-KAPPA-VERIFIER-2026-12-22",
+      "path": "RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-EXTENDED-KAPPA-INTERVAL-VERIFIER-v0.1.py",
+      "git_blob_sha1": "7e76c0c40657c21e5a46e09b0dcd3f425011f95e",
+      "sha256": "ce3ca5090fd0f1626a7b7d576021e2dd39389592c18e7945eea23c8e6a15bd08",
+      "sha256_status": "RECOMPUTED_FROM_EXACT_GITHUB_READBACK_BYTES",
+      "role": "Exact-rational interval verifier for N2-B.4 extended kappa interval",
+      "readback": "FETCHED_FROM_MAIN_AND_EXACT_BYTES_EXECUTED"
+    },
+    {
+      "id": "N2B4-EXTENDED-KAPPA-STABILITY-AUDIT-2026-12-22",
+      "path": "RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B4-EXTENDED-KAPPA-VALUE-FUNCTION-STABILITY-2026-12-22-v0.1.txt",
+      "git_blob_sha1": "d61971cad28d3d0497b6d6f964f85d6ef4a4dbde",
+      "role": "Analytic minimizer-free value-function extension and upper-branch local-Lipschitz proof",
+      "readback": "FETCHED_FROM_MAIN"
+    },
+    {
+      "id": "N2B4-EXTENDED-KAPPA-CHECKPOINT-2026-12-22",
+      "path": "RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B4-EXTENDED-KAPPA-LOCAL-LIPSCHITZ-CLOSURE-2026-12-22-v0.1.txt",
+      "git_blob_sha1": "63690c82384382be744fd8c41a83fe83f71fd4cc",
+      "role": "Research checkpoint: explicit kappa interval Lipschitz bound and local-Lipschitz closure",
+      "readback": "FETCHED_FROM_MAIN"
     }
   ],
   "verification_events": [
@@ -1231,6 +1254,19 @@
         "Обхватът е само d=4 и kappa в [0.99,1.01].",
         "Старият v0.1 verifier остава NOT VERIFIED и се пази исторически.",
         "Няма general-kappa extension, математически checkpoint, Worklist регистрация или архитектурна интеграция."
+      ]
+    },
+    {
+      "id": "N2B4-EXTENDED-KAPPA-EXACT-RATIONAL-CLOSURE-2026-12-22",
+      "artifact_id": "N2B4-EXTENDED-KAPPA-CHECKPOINT-2026-12-22",
+      "event_type": "EXACT_RATIONAL_PARAMETER_CERTIFICATE_AND_ANALYTIC_VALUE_FUNCTION_CLOSURE",
+      "status": "PROVED",
+      "details": "Точният read-back verifier v0.1 е изпълнен с exit code 0; Git blob SHA-1 съвпада с точните реконструирани bytes и SHA-256 е преизчислен. Exact Fraction interval arithmetic на осем рационални kappa slabs доказва root/derivative enclosures, A>E, B>E, r0=E, Delta bounds и scalar inequalities. Аналитичният projection map дава dist_inf(z,D_kappa)<=(80/33)[g_kappa(z)]_+ и minimizer-free Lipschitz коефициент 81613/11000 върху [0.98,2*ln(2)]. За kappa>=2*ln(2), D_kappa=[0,1]^2; compactness и smoothness дават локална Lipschitz непрекъснатост до всяко K<4*ln(2).",
+      "limitations": [
+        "Няма една обща крайна Lipschitz константа върху [0.98,4*ln(2)).",
+        "Не е доказано Lipschitz затваряне в kappa=4*ln(2) или продължение под 0.98.",
+        "Не е general-d result и няма D2/D4-D6 transfer.",
+        "Няма Frozen Architecture/Core промяна или архитектурна интеграция."
       ]
     }
   ],
