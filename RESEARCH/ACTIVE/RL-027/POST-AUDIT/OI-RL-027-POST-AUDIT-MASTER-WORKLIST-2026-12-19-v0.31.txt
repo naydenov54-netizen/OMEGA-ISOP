@@ -4857,3 +4857,81 @@ Active Research Register phase promotion: NONE.
 Frozen Core/Frozen Architecture: UNCHANGED. Architecture integration: NONE.
 
 END OF I.54
+
+
+======================================================================
+I.55 N2-B.4 UPPER-ENDPOINT LIPSCHITZ CLOSURE
+DATE: 2026-12-22
+======================================================================
+
+STATUS: PROVED
+SCOPE: d=4, source-reconciled N2-B.4,
+       kappa in [2*ln(2),4*ln(2)].
+
+THEOREM:
+For m(kappa)=min_{w in D_kappa} G(kappa,w), there exists a finite
+C_* such that
+
+  |m(kappa)-m(kappa0)|<=C_*|kappa-kappa0|
+
+on the full closed upper interval, and
+
+  m(4*ln(2))=0.
+
+The proof uses z=sqrt(4*ln(2)-kappa) and analytic factorizations:
+
+  ln(4)-f4(1/4+q)=q^2*a(q)
+  L(1/4+q)=q*l(q)
+  M(1/4+q)=q^2*n(q).
+
+These give analytic extensions of x0, xmin, A, B and E in z.
+Therefore r0=min(A,B,E) is Lipschitz even at active-branch switches.
+The upper-branch feasible set is exactly [0,1]^2. On this fixed
+square the analytic endpoint cancellations yield
+
+  |G_z|<=C3*z
+
+with an explicitly defined finite C3, hence C_*=C3/2.
+
+PRIMARY CHECKPOINT:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B4-ENDPOINT-LIPSCHITZ-CLOSURE-2026-12-22-v0.1.txt
+Git blob SHA-1: e7c44d2904191b6a96d10ac36e3028c2d14f3902
+SHA-256: 77c80a2c1b067229fb3f66f650b3d0fb803a1e03c35718bde225cff2dd902522
+Checkpoint commit: 404353ffec76b645351215194ce0d8a585860065
+
+ANALYTIC AUDIT:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B4-ENDPOINT-ANALYTIC-REGULARIZATION-INDEPENDENT-AUDIT-2026-12-22-v0.2.txt
+Git blob SHA-1: 79b84d3921bff9cc225b43012dcb1ab8a45a12b4
+SHA-256: 9f23d9492b9af8372a94654480f351503540cc142d2f16fc2562a75f7eed2ae3
+
+DEPENDENCIES:
+- N2-C.1 exact roots and r0=min(A,B,E).
+- N2-B.4 source reconciliation.
+- Established d=3 F3 envelope, F3(ln(3))=1/3 and |F3'|<=3/4.
+- I.48: D_kappa=[0,1]^2 and Lipschitz result on [0.98,2*ln(2)].
+- I.54: Lipschitz result on (0,0.98].
+
+COMBINED RESULT:
+m is Lipschitz on (0,4*ln(2)] with finite constant
+
+  C_global=max(81613/11000,38307/200,C_*).
+
+LIMITATIONS:
+- No numerical value or optimality for C_*.
+- No executable or exact-rational verifier for this analytic proof.
+- Status PROVED, not INDEPENDENTLY VERIFIED.
+- d=4 and source-reconciled N2-B.4 only.
+- No general-d, D2 or D4-D6 transfer.
+- No S8.12 grouping-map/Mirsky compatibility result.
+- No Frozen Core/Frozen Architecture change or architecture integration.
+
+NEXT:
+N2-B.4 upper-endpoint closure is complete within the stated scope.
+Return to the separate S8.12 Mirsky-optimal matching / grouping-map
+compatibility blocker. Do not merge these research lines.
+
+GOVERNANCE:
+Checkpoint I.55 added. Frozen Core/Frozen Architecture unchanged.
+No architecture integration or formal RL/CE/CE-V promotion.
+
+END OF I.55
