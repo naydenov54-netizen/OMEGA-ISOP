@@ -1,0 +1,363 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10 / N2-B.4
+LOW-KAPPA PROJECTION AND METRIC-REGULARITY CLOSURE
+DATE: 2026-12-22
+VERSION: v0.1
+CHECKPOINT SEQUENCE: I.53
+CLASSIFICATION: PROVED
+SCOPE: d=4, 0<kappa<=0.98, full fixed square (u,s) in [0,1]^2
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+ARCHITECTURE INTEGRATION: NONE
+FORMAL RL REGISTRY / CE / CE-V PROMOTION: NONE
+
+======================================================================
+1. THEOREM
+======================================================================
+
+For the source-reconciled N2-B.4 chart in dimension d=4, for every
+0<kappa<=0.98 and every z=(u,s) in [0,1]^2:
+
+dist_inf(z,D_kappa)
+<= (25/(3*ln(3)))*[g_kappa(z)]_+
+<= 8*[g_kappa(z)]_+,
+
+where [a]_+=max(a,0).
+
+In particular, the requested estimate with C=10 is valid:
+dist_inf(z,D_kappa)<=10*[g_kappa(z)]_+.
+
+The constant 8 is a proved convenient integer constant. No claim
+that it is optimal is made.
+
+======================================================================
+2. SOURCE-RECONCILED DEFINITIONS
+======================================================================
+
+h(y)=-y*ln(y)-(1-y)*ln(1-y)
+f4(y)=h(y)+(1-y)*ln(3)
+L(x)=ln(3*x/(1-x))
+f4'(x)=-L(x), for x>1/4.
+
+The roots are:
+f4(x0(kappa))=kappa/2
+f4(xmin(kappa))=ln(2)+kappa/4.
+
+The exact N2-C.1 branch selector is:
+r0=min(A,B,E),
+with the definitions in I.50. Checkpoint I.50 proves on this
+complete interval:
+r0=E,
+A-E>36289/200000>0,
+B/E>702/437>1,
+0.645<xmin<0.82,
+x0>0.8107,
+x0<1,
+L(xmin)>1.69,
+L(x0)>2.5,
+rho0<0.65.
+
+In particular r0>0:
+R(xmin)=3*xmin/(1-xmin)>1;
+M(R)=R-1-ln(R) satisfies M(1)=0 and
+M'(R)=1-1/R>0 for R>1, hence M(R)>0;
+L(xmin)>0, hence rho0=M/(6L)>0.
+Since x0<1 and L(x0)>0:
+E=rho0^2*(1-x0)/(2*L(x0))>0.
+I.50 also proves A>E, so:
+0<r0=E<A=(xmin-1/4)/2.
+
+The fixed-square chart is:
+x=xmin+u*(x0-xmin)
+t=1/4+s*(x-r0-1/4)
+0<=u<=1, 0<=s<=1.
+
+The constraint and feasible set are:
+g_kappa(u,s)=h(t)-f4(x)
+D_kappa={(u,s) in [0,1]^2 : g_kappa(u,s)<=0}.
+
+The source-reconciliation audit identifies this as the exact
+pullback of the N2-B.3 d=4 constraints:
+xmin<=x<=x0,
+1/4<=t<=x-r0,
+h(t)<=f4(x),
+0<=v<=ln(3),
+where v=(f4(x)-h(t))/(1-t).
+The upper bound v<=ln(3) is redundant on the chart because
+t<x and f4 is decreasing; at the constructed boundary point
+v=0 directly.
+
+Controlling source chain:
+- N2-C.1 analytic endpoint reduction: roots and exact A,B,E,r0.
+- I.50: low-kappa identity r0=E and strict A>E, B>E.
+- N2-B.3 d=4 target: objective-independent original feasible domain.
+- N2-B.4 source-provenance reconciliation: supplied fixed-square chart
+  is matched to those definitions and constraints.
+
+======================================================================
+3. CHART VALIDITY AND THE KEY DOMAIN FACT
+======================================================================
+
+Since:
+0<r0<A=(xmin-1/4)/2,
+we have:
+xmin-r0-1/4 > 0.
+Thus for every x in [xmin,x0] and s in [0,1]:
+1/4<=t<=x-r0<x<1.
+
+Also I.50 gives xmin>0.645>1/2. Therefore every x in the chart
+satisfies x>1/2 and:
+L(x)>L(1/2)=ln(3).
+
+This stronger lower bound on xmin is all that is needed for the
+derivative estimate below; the older x>=0.645-specific logarithmic
+comparison is not needed.
+
+======================================================================
+4. CORRECTED UNIFORM X-DERIVATIVE LEMMA
+======================================================================
+
+Define, at fixed kappa and s:
+GEO(x,s)=h(t(x,s))-f4(x),
+t(x,s)=1/4+s*(x-r0-1/4).
+
+Then:
+partial_x GEO=s*h'(t)+L(x),
+h'(t)=ln((1-t)/t),
+h''(t)=-1/(t*(1-t))<0.
+
+Claim:
+partial_x GEO(x,s)>ln(3)
+for every x in [xmin,x0] and s in [0,1].
+
+Proof:
+
+Case A: t<=1/2.
+Then h'(t)>=0, so:
+partial_x GEO>=L(x)>ln(3).
+
+Case B: t>1/2.
+Then h'(t)<0. Since 0<=s<=1:
+s*h'(t)>=h'(t).
+The chart gives:
+t=1/4+s*(x-r0-1/4)<=x-r0<x,
+because r0>0.
+Since h' is strictly decreasing:
+h'(t)>h'(x).
+Consequently:
+partial_x GEO
+>=L(x)+h'(t)
+>L(x)+h'(x)
+=ln(3*x/(1-x))+ln((1-x)/x)
+=ln(3).
+
+The cases include t=1/2 and s=0 or s=1. Thus the strict
+uniform derivative lower bound holds on the complete chart.
+
+======================================================================
+5. UNIFORM ROOT SEPARATION
+======================================================================
+
+Let:
+Delta(kappa)=x0(kappa)-xmin(kappa).
+
+The exact-rational verifier certifies:
+f4(0.95)>1/4
+f4(0.76)<ln(2)+1/8
+f4(0.88)>0.49
+f4(0.82)<ln(2).
+
+Since f4 is strictly decreasing on (1/4,1):
+
+A) If 0<kappa<=1/2:
+f4(x0)=kappa/2<=1/4<f4(0.95),
+hence x0>0.95.
+Also:
+f4(xmin)=ln(2)+kappa/4>=ln(2)>f4(0.82),
+hence xmin<0.82.
+Therefore:
+Delta>0.95-0.82=0.13>3/25.
+
+B) If 1/2<=kappa<=0.98:
+f4(x0)=kappa/2<=0.49<f4(0.88),
+hence x0>0.88.
+The root xmin(kappa) decreases with kappa because its defining
+right-hand side ln(2)+kappa/4 increases and f4 is strictly
+decreasing. Thus:
+xmin(kappa)<=xmin(1/2).
+At kappa=1/2:
+f4(xmin(1/2))=ln(2)+1/8>f4(0.76),
+so xmin(1/2)<0.76 and hence xmin(kappa)<0.76.
+Therefore:
+Delta>0.88-0.76=0.12=3/25.
+
+Combining the two slabs:
+Delta(kappa)>3/25
+for all 0<kappa<=0.98.
+
+The scalar entropy/logarithm comparisons and the inequality
+24*ln(3)>25 are certified by:
+RESEARCH/ACTIVE/RL-027/certificates/
+OI-RL-027-N2-B4-LOW-KAPPA-PROJECTION-EXACT-RATIONAL-VERIFIER-v0.1.py
+
+The verifier uses exact Fraction arithmetic, 120 terms of the
+atanh logarithm series, and an explicit positive rational tail
+bound. It does not use floating-point arithmetic.
+
+======================================================================
+6. CONSTRUCTIVE PROJECTION
+======================================================================
+
+Take z=(u,s) in [0,1]^2.
+
+If g_kappa(z)<=0, then z is already in D_kappa and its distance
+to D_kappa is zero.
+
+Suppose g_kappa(z)>0. Write x=x(kappa,u).
+
+At x=xmin:
+GEO(xmin,s)
+=h(t(xmin,s))-f4(xmin)
+<=ln(2)-(ln(2)+kappa/4)
+=-kappa/4<0.
+
+At the original x:
+GEO(x,s)=g_kappa(z)>0.
+
+By continuity and the strict derivative estimate in Section 4,
+there is a unique x' in (xmin,x) such that:
+GEO(x',s)=0.
+
+Define:
+u'=(x'-xmin)/Delta,
+s'=s,
+z'=(u',s).
+
+Then:
+0<u'<u<=1,
+0<=s'<=1,
+xmin<x'<x<=x0.
+
+Chart feasibility:
+t'=1/4+s*(x'-r0-1/4).
+Since r0<A=(xmin-1/4)/2 and x'>xmin:
+x'-r0>1/4.
+Thus:
+1/4<=t'<=x'-r0<x'<1.
+
+Boundary constraint:
+h(t')=f4(x'), so:
+g_kappa(z')=0
+and
+v(x',t')=(f4(x')-h(t'))/(1-t')=0.
+The denominator is positive because t'<x'<1.
+Therefore 0<=v<=ln(3), and all original N2-B.3 feasibility
+constraints are satisfied. In particular z' belongs to D_kappa.
+
+This verifies the complete feasible set, not merely the scalar
+entropy inequality.
+
+======================================================================
+7. DISTANCE ESTIMATE
+======================================================================
+
+By the mean value theorem, for some xi in (x',x):
+g_kappa(z)
+=GEO(x,s)-GEO(x',s)
+=partial_x GEO(xi,s)*(x-x')
+>ln(3)*(x-x').
+
+Since s'=s:
+||z-z'||_inf
+=|u-u'|
+=(x-x')/Delta.
+
+Using Delta>3/25:
+dist_inf(z,D_kappa)
+<=(25/(3*ln(3)))*g_kappa(z).
+
+The exact-rational verifier proves:
+24*ln(3)>25.
+Hence:
+25/(3*ln(3))<8.
+
+Combining with the already-feasible case g<=0:
+dist_inf(z,D_kappa)
+<=(25/(3*ln(3)))*[g_kappa(z)]_+
+<=8*[g_kappa(z)]_+,
+with the zero-violation case interpreted as equality zero.
+
+Therefore the C=8 estimate is proved, and C=10 follows immediately.
+
+======================================================================
+8. CORRECTIONS TO THE SUPERSEDED CANDIDATE ARGUMENT
+======================================================================
+
+The earlier candidate proof contained two invalid steps:
+
+1. It asserted t<x-1/4. This is false: at s=1,
+t=x-r0, and I.50 gives 0<r0<1/4. The resulting derivative
+lower bound >5/3 is therefore not established by that argument.
+The corrected proof uses t<x, which follows directly from r0>0,
+and obtains the stronger valid estimate partial_x GEO>ln(3).
+
+2. It used xmin<0.76 throughout 0<kappa<=1/2. That is false
+near kappa=0. The corrected Delta proof uses xmin<0.82 on
+0<kappa<=1/2, and reserves xmin<0.76 for kappa>=1/2.
+The resulting uniform separation is Delta>3/25.
+
+From I.50, E<3211/200000<1/4, so the counterexample condition
+r0<1/4 is also explicit. These corrections do not alter any frozen
+definition or architecture component.
+
+======================================================================
+9. VERIFICATION AND STATUS BOUNDARIES
+======================================================================
+
+PROVED:
+- r0=E and 0<r0<A on d=4, 0<kappa<=0.98 (dependency I.50).
+- partial_x GEO>ln(3) on the complete low-kappa chart.
+- Delta>3/25 on the complete low-kappa interval.
+- The constructed point z' satisfies the full original feasible set.
+- dist_inf(z,D_kappa)<=(25/(3*ln(3)))*[g_kappa(z)]_+
+  <=8*[g_kappa(z)]_+.
+- The requested C=10 estimate follows.
+
+EXACT-RATIONAL VERIFICATION:
+The new verifier checks the four entropy/logarithm comparisons
+used for Delta and 24*ln(3)>25. The prior I.50 verifier was also
+re-run from its exact source logic; all assertions passed.
+The proof of monotonicity, the derivative lemma, root existence,
+chart admissibility and mean-value estimate is analytic.
+
+INDEPENDENCE LIMIT:
+This checkpoint is classified PROVED, not INDEPENDENTLY VERIFIED.
+The exact-rational verifier certifies scalar enclosures; it does not
+replace the analytic proof and is not claimed as a third-party
+independent proof implementation.
+
+NOT ESTABLISHED BY THIS CHECKPOINT:
+- A below-0.98 Lipschitz bound for the value function m(kappa).
+- A Lipschitz extension at kappa=4*ln(2).
+- A single uniform Lipschitz constant on all of [0.98,4*ln(2)).
+- Any transfer to d other than 4, D2 or D4-D6.
+- Any S8.12 grouping-map/Mirsky compatibility result.
+- Any Frozen Core/Frozen Architecture change or architecture integration.
+
+NEXT VALID ACTION:
+Use the newly proved projection estimate together with the existing
+full constraint parameter derivative bound |partial_kappa g|<3.27
+to establish Hausdorff stability of D_kappa below 0.98.
+Then independently derive the objective's spatial and parameter
+Lipschitz bounds needed for a minimizer-free value-function estimate.
+Keep the endpoint kappa=4*ln(2) separate.
+
+GOVERNANCE:
+Checkpoint I.53.
+Worklist update: additive entry I.53 only.
+Checkpoint Ledger and Evidence Registry: append-only updates.
+Active State: updated last.
+Frozen Core / Frozen Architecture: UNCHANGED.
+Architecture integration: NONE.
+Formal RL / CE / CE-V promotion: NONE.
+
+END OF I.53
