@@ -350,3 +350,101 @@ NEXT MATHEMATICAL WORK:
 3. Then return to the S8.12 grouping-map/Mirsky compatibility blocker, preserving the established rank(beta_B)>d criterion and keeping delta_spec distinct from delta_spec^(pad).
 
 This section supersedes earlier N2-B.4 buffer notes that state the only proved interval is [0.99,1.01].
+
+
+======================================================================
+CONTINUITY UPDATE — CHAT SESSION 2026-12-22
+======================================================================
+
+PURPOSE OF THIS UPDATE
+This update restores the missing session continuity record. The CHAT-BUFFER
+protocol was not followed consistently in the preceding exchange: new
+mathematical analysis below 0.98 had been discussed but was not appended to
+this persistent buffer. The user correctly identified this as a continuity
+failure. This addendum is appended without deleting or rewriting historical
+records above.
+
+LIVE REPOSITORY STATE AT THIS UPDATE
+Repository: naydenov54-netizen/OMEGA-ISOP
+Branch: main
+Verified pre-write HEAD: f09082ed391c0f151605f4d953fd3ad0eea0b1eb
+Pre-write buffer Git Blob SHA-1: 0b95168bf8e8bf4779075ce35b1b7e1cb8fd1c94
+Canonical buffer path: GOVERNANCE/CONTINUITY/CHAT-BUFFER/CURRENT-CHAT-BUFFER.txt
+No research checkpoint or substantive research commit was created in this
+chat. This update is continuity-only and must not trigger buffer clearing.
+
+N2-B.4 EXTENSION BELOW kappa=0.98 — CURRENT MATHEMATICAL STATUS
+
+Scope under investigation:
+0 < kappa <= 0.98.
+
+CANDIDATE BRANCH IDENTITY:
+The proposed identity is r0=E throughout this interval.
+The draft uses rough scalar bounds:
+0.88 < x0 < 1
+0.70 < xmin < 0.85
+L(x0) > ln(22) > 3
+L(xmin) > ln(7) > 1.9
+0 < 1-x0 < 0.12
+rho0 < 1
+A > 0.225
+E < 0.02
+and
+B/E = 12*(1-xmin)*L(xmin)^2 /
+      [M(xmin)*(1-x0)*(C+8/(3*L(x0)))].
+A rough lower estimate in the draft gives B/E > 1.08.
+These estimates suggest A>E and B>E, hence r0=E, but the complete
+inequalities and their derivation from the canonical root definitions have
+not yet been independently audited or certified on the full interval.
+STATUS: CANDIDATE, not PROVED. No verifier for this interval has been pinned
+or executed.
+
+CANDIDATE PROJECTION GEOMETRY:
+Proposed estimate:
+dist_infinity(z,D_kappa) <= (50/3)*[g_kappa(z)]_+
+where g_kappa=h(t)-f4(x).
+The draft uses xc defined by f4(xc)=ln(2), and x* defined by
+f4(x*)=h(t), with a proposed comparison t+r0<x* and derivative bounds.
+The coordinate estimates leading to 50/3 still require a complete line-by-line
+proof of all interval hypotheses and chart bounds.
+STATUS: CANDIDATE, not PROVED.
+
+OPEN DERIVATIVE BOUND / ACTUAL BLOCKER:
+A uniform bound is still needed for h'(t)*t_kappa, because
+h'(t)=ln((1-t)/t) is unbounded as t approaches 1.
+With q=1-t, q0=1-x0, and
+q=(3/4)*(1-s)+s*(1-x+E),
+the draft identifies a possible compensation through q/L(q), where
+L(q)=ln(3*(1-q)/q).
+The boundedness of the relevant composite derivative across the full
+(u,s,kappa) domain has NOT been proved. A rigorous domain split or explicit
+uniform estimate is still required.
+
+STATUS SUMMARY:
+- Existing N2-B.4 result on [0.98,2*ln(2)] remains PROVED as recorded above.
+- Local Lipschitz on [0.98,4*ln(2)) remains PROVED as recorded above.
+- Extension below 0.98: INCOMPLETE; branch identity and projection estimates
+  are CANDIDATE; uniform derivative bound remains open.
+- Endpoint kappa=4*ln(2): separate open problem; no endpoint closure is
+  established by this update.
+- No new mathematical verifier was run in this chat.
+- No research checkpoint, Worklist change, Active Research Register
+  promotion, Frozen Core/Architecture change, or architecture integration
+  was performed.
+- No substantive research commit was created. This buffer update alone is
+  CONTINUITY_ONLY.
+
+NEXT VALID ACTION:
+Continue the below-0.98 line by first proving or rejecting the uniform bound
+for h'(t)*t_kappa on the complete parameter domain. Do not treat the
+candidate r0=E or 50/3 projection estimate as established. Once that
+derivative bound is closed, audit all preceding inequalities with a pinned
+exact-rational verifier. Keep the endpoint kappa=4*ln(2) as a separate task.
+
+SESSION CONTINUITY RULE REAFFIRMED:
+Update this file after every material mathematical step, blocker, correction,
+or verifier result, and before ending the session. At the start of the next
+chat, read this file and reconcile it with live GitHub before research.
+Clear only after a substantive research checkpoint/commit and all dependent
+evidence have been read-back verified. Never clear after a continuity-only
+buffer commit.
