@@ -1101,6 +1101,41 @@
         "Universal post-grouping 2*tau and candidate Phi inequalities remain REFUTED.",
         "No canonical defect identification or architecture integration."
       ]
+    },
+    {
+      "id": "S812-GROUPING-PENALTY-AUDIT-V01-2026-12-22",
+      "path": "RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8-12-GROUPING-COMPATIBILITY-PENALTY-AND-CORRECTED-SPECTRAL-BOUND-2026-12-22-v0.1.txt",
+      "git_blob_sha1": "44e1b187eafacd59395e2eff6adbea35a26cba4b",
+      "sha256": "8abbfdf9f372b602720c6cc141db08c857e623662aabdb80f956cc0f8d25d1a5",
+      "sha256_status": "RECOMPUTED_FROM_EXACT_GITHUB_READBACK_BYTES",
+      "role": "Analytic audit defining state-specific grouping compatibility penalty and deriving corrected spectral bound",
+      "readback": "FETCHED_FROM_MAIN_EXACT",
+      "commit": "229eda22dd774b1a894832e49d2fc25906a1ae0e",
+      "classification": "PROVED",
+      "scope": "Finite d>=2, q=rank(beta_B), m=ceil(q/d); source conditions for Mirsky/truncation",
+      "limitations": [
+        "kappa_grp is diagnostic, not canonical.",
+        "No general upper bound or continuity modulus for kappa_grp.",
+        "No positive purity-gap modulus follows yet."
+      ]
+    },
+    {
+      "id": "S812-GROUPING-PENALTY-CHECKPOINT-I57-2026-12-22",
+      "path": "RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8-12-GROUPING-COMPATIBILITY-PENALTY-AND-CORRECTED-SPECTRAL-BOUND-2026-12-22-v0.1.txt",
+      "git_blob_sha1": "d3f57d49c661d1f03bdc5e84c242d84676e01ea9",
+      "sha256": "018c4d62467828e2e1185d61b9174f042d2163bbd149b6ef1de24f92aec7ba55",
+      "sha256_status": "RECOMPUTED_FROM_EXACT_GITHUB_READBACK_BYTES",
+      "role": "Research checkpoint I.57: compatibility penalty and corrected S8.12 spectral inequality",
+      "readback": "FETCHED_FROM_MAIN_EXACT",
+      "commit": "d67fd081cfce008938aaf98db426a44d126bb460",
+      "classification": "PROVED",
+      "scope": "Finite d>=2, q=rank(beta_B), m=ceil(q/d), exact grouping-compatible matching and corrected padded spectral bound",
+      "limitations": [
+        "No general upper bound or continuity modulus for kappa_grp.",
+        "No positive purity-gap modulus follows yet.",
+        "Universal 2*tau/Phi estimates remain REFUTED.",
+        "No canonical defect identification, S812-10 transfer or architecture integration."
+      ]
     }
   ],
   "verification_events": [
@@ -1551,6 +1586,20 @@
         "State-specific compatibility outside the S812-12 counterexample remains unresolved.",
         "Universal post-grouping 2*tau and candidate Phi inequalities remain REFUTED; universal impossibility of all groupings remains NOT ESTABLISHED.",
         "No delta_spec/delta_spec^(pad)/delta_bar/delta_full identification, no S812-10 transfer, no Frozen Core/Frozen Architecture change or integration."
+      ]
+    },
+    {
+      "id": "S812-GROUPING-PENALTY-I57-VERIFICATION-2026-12-22",
+      "artifact_id": "S812-GROUPING-PENALTY-CHECKPOINT-I57-2026-12-22",
+      "event_type": "GROUPING_COMPATIBILITY_PENALTY_AND_CORRECTED_SPECTRAL_BOUND",
+      "status": "PROVED",
+      "details": "Define D_M as unrestricted sorted Mirsky L1 cost and C_grp as the minimum pre-pushforward L1 cost over allowed groupings and compatible coordinate assignments. The finite compatible assignment set gives C_grp>=D_M and kappa_grp=C_grp-D_M>=0, with equality iff a sorted Mirsky optimum is grouping-compatible. Stochastic pushforward and triangle inequality give delta_spec^(pad)<=min_pi||p-pi(alpha)||_1+C_grp, hence delta_spec^(pad)<=Omega+4*sqrt(eta)+kappa_grp under existing Mirsky/truncation conditions. For the S812-12 state, D_M=tau=0.00000284 and every grouped output has L1 defect >=0.0062, so C_grp>=0.0062 and kappa_grp>=0.00619716. This is a diagnostic corrected inequality, not a positive purity-gap theorem. Exact read-back SHA-256 values were recomputed.",
+      "limitations": [
+        "kappa_grp is diagnostic, not canonical.",
+        "No general upper bound or continuity modulus for kappa_grp.",
+        "No positive purity-gap modulus follows yet.",
+        "Universal 2*tau and candidate Phi estimates remain REFUTED; universal impossibility of all groupings remains NOT ESTABLISHED.",
+        "No delta_spec/delta_spec^(pad)/delta_bar/delta_full identification, no S812-10 transfer, no architecture integration."
       ]
     }
   ],
