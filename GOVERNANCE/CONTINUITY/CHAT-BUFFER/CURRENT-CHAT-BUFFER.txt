@@ -937,3 +937,85 @@ This buffer remains intact until the next chat performs live HEAD
 recovery and read-back verification of I.53 and all dependencies.
 Only then clear this file's contents; preserve the file and directory.
 ======================================================================
+
+
+======================================================================
+CONTINUITY UPDATE — N2-B.4 I.54 LOW-KAPPA VALUE-FUNCTION CLOSURE
+DATE: 2026-12-22
+======================================================================
+
+LATEST CHECKPOINT
+Sequence: I.54
+Classification: PROVED
+Scope: d=4, 0<kappa<=0.98.
+Checkpoint:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B4-LOW-KAPPA-HAUSDORFF-AND-VALUE-FUNCTION-LIPSCHITZ-2026-12-22-v0.1.txt
+Final corrected checkpoint commit:
+e63e9172b44f56969d753278013e9371d63118e2
+Git blob SHA-1:
+fcd691ffee11aead2c07914bc25f67d28106cc5e
+SHA-256:
+6bd33c2a18802e4dabdd976d059ef706c70d7330d1a25900d5d43051a106bd6e
+
+Exact-rational verifier:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-LOW-KAPPA-OBJECTIVE-EXACT-RATIONAL-VERIFIER-v0.1.py
+Commit:
+ca97fc99a7e624f22e6565849053903f52008fa2
+Git blob SHA-1:
+426ab6676be3c0ee4419cc844b83c5a4e7f2f6ef
+SHA-256:
+20af440a0d11cf70aae1faa22b44b100243bca49e65c75d2cbbb8843a45332aa
+Exact GitHub read-back source executed in Python; exit code 0.
+
+MATHEMATICAL RESULTS
+For d=4 and 0<kappa,kappa0<=0.98:
+d_H,inf(D_kappa,D_kappa0)
+<=(654/25)*|kappa-kappa0|.
+
+For:
+m(kappa)=min_{z in D_kappa} G(kappa,z),
+the minimizer-free estimate is:
+|m(kappa)-m(kappa0)|
+<=(38307/200)*|kappa-kappa0|.
+
+The proof uses:
+- I.52: |partial_kappa g|<327/100.
+- I.53: projection estimate with C=8.
+- F3 envelope: 1/3<=F3<=1 and -3/4<=F3'<=0.
+- Feasibility-aware bound (1-t)*L(x)<4.
+- Clamped objective bounds: |G_x|<2, |G_t|<5,
+  Lip_z(G_tilde)<=29/4, |G_kappa|<=15/8.
+- Compact-set minimizer-free comparison.
+
+The existing extended-kappa checkpoints cover [0.98,2*ln(2)]
+and every [2*ln(2),K] with K<4*ln(2). Together with I.54:
+m is locally Lipschitz on (0,4*ln(2)).
+
+LIMITATIONS
+- No single uniform Lipschitz constant on all (0,4*ln(2)).
+- Endpoint kappa=4*ln(2) remains open.
+- No extension to kappa=0 without separate endpoint analysis.
+- No general-d/D2/D4-D6 transfer.
+- No S8.12 grouping-map/Mirsky compatibility result.
+- No Frozen Core/Frozen Architecture change or architecture integration.
+- Status PROVED, not INDEPENDENTLY VERIFIED.
+
+GOVERNANCE READ-BACK
+- Worklist I.54 appended.
+- Active Research Register section 40 appended.
+- Checkpoint Ledger I.54 event appended.
+- Evidence Registry checkpoint, verifier and verification event appended.
+- Frozen Core / Frozen Architecture unchanged.
+- No formal RL/CE/CE-V promotion.
+
+NEXT TASK
+I.53's next-action item is closed. The next valid research direction
+is a separate audit of the endpoint kappa=4*ln(2), or a return to
+the S8.12 grouping-map/Mirsky compatibility blocker. These lines
+must remain separate.
+
+BUFFER POLICY
+Preserve this buffer until the next chat performs live HEAD recovery
+and read-back verification of I.53, I.54 and all dependencies.
+Only then clear this file's contents; preserve the file and directory.
+======================================================================
