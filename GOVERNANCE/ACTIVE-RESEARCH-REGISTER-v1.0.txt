@@ -1812,3 +1812,85 @@ No Active Research Register phase promotion.
 No architecture integration.
 
 END OF I.56
+
+
+==================================================
+43. S8.12 GROUPING-COMPATIBILITY PENALTY — I.57
+DATE: 2026-12-22
+==================================================
+
+A state-specific compatibility penalty is now defined and its
+corrected spectral inequality is PROVED under the existing
+source conditions.
+
+For b^0 (the q=rank(beta_B) positive eigenvalues padded to d*q),
+P=p tensor t', and the unrestricted Mirsky cost
+
+  D_M=min_pi||pi(b^0)-P||_1,
+
+define C_grp as the minimum pre-pushforward L1 cost over all
+capacity-d groupings and coordinate assignments whose positive
+b^0 support is collision-free. Define
+
+  kappa_grp=C_grp-D_M>=0.
+
+Then kappa_grp=0 iff an unrestricted Mirsky-optimal matching is
+grouping-compatible. I.56 gives the exact Ferrers criterion.
+
+L1 contraction under the grouping pushforward yields
+
+  delta_spec^(pad)
+  <=min_pi||p-pi(alpha_kappa)||_1+C_grp
+
+and hence
+
+  delta_spec^(pad)
+  <=Omega_d,kappa(epsilon)
+    +4*sqrt(eta(epsilon))
+    +kappa_grp.
+
+The original candidate Phi inequality is recovered only when
+kappa_grp=0. No general upper bound on kappa_grp is established.
+
+For the S812-12 quantum counterexample:
+D_M=tau=0.00000284 and every grouped output has L1 defect at
+least 0.0062. Thus
+
+  kappa_grp>=0.00619716.
+
+PRIMARY CHECKPOINT:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8-12-GROUPING-COMPATIBILITY-PENALTY-AND-CORRECTED-SPECTRAL-BOUND-2026-12-22-v0.1.txt
+Git blob SHA-1: d3f57d49c661d1f03bdc5e84c242d84676e01ea9
+SHA-256: 018c4d62467828e2e1185d61b9174f042d2163bbd149b6ef1de24f92aec7ba55
+Commit: d67fd081cfce008938aaf98db426a44d126bb460
+
+AUDIT:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8-12-GROUPING-COMPATIBILITY-PENALTY-AND-CORRECTED-SPECTRAL-BOUND-2026-12-22-v0.1.txt
+Git blob SHA-1: 44e1b187eafacd59395e2eff6adbea35a26cba4b
+SHA-256: 8abbfdf9f372b602720c6cc141db08c857e623662aabdb80f956cc0f8d25d1a5
+
+LIMITATIONS:
+- kappa_grp is diagnostic, not a canonical spectral defect.
+- No general upper bound or continuity modulus for kappa_grp.
+- No positive purity-gap modulus follows yet.
+- Universal post-grouping 2*tau and candidate Phi inequalities
+  remain REFUTED.
+- Universal impossibility of all state-specific grouping remains
+  NOT ESTABLISHED.
+- delta_spec, delta_spec^(pad), delta_bar and delta_full remain
+  distinct.
+- No S812-10 transfer, no Frozen Core/Frozen Architecture change,
+  no architecture integration.
+
+NEXT:
+Seek a state-specific upper bound or continuity modulus for
+kappa_grp in regimes where it can be controlled. Do not attempt
+the refuted universal estimate.
+
+Current Worklist v0.31 blob after I.57:
+1ab5e41a24e83f489479dcacbad988152bb7af1f
+
+No Active Research Register phase promotion.
+No architecture integration.
+
+END OF I.57
