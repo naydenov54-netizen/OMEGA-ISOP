@@ -4935,3 +4935,80 @@ Checkpoint I.55 added. Frozen Core/Frozen Architecture unchanged.
 No architecture integration or formal RL/CE/CE-V promotion.
 
 END OF I.55
+
+
+======================================================================
+I.56 S8.12 — FERRERS CRITERION FOR SORTED-MIRSKY/GROUPING
+DATE: 2026-12-22
+======================================================================
+
+STATUS: PROVED (combinatorial compatibility criterion).
+SCOPE: finite d>=2, q=rank(beta_B)>=1, m=ceil(q/d);
+       p=spec(rho_A), t' normalized and zero-padded to q components.
+
+Let P_ij=p_i*t'_j with p and t' sorted decreasing. The q largest
+product cells can be tie-broken to form a Ferrers order ideal with
+row prefixes of lengths
+
+  q>=n_1>=n_2>=...>=n_d>=0.
+
+For a grouping partition of [q] into m groups of capacity at most d,
+the same sorted Mirsky matching can be pushed forward without
+collisions iff
+
+  n_1<=m.
+
+If the groups must be consecutive nonempty intervals, the exact
+criterion is
+
+  n_1<=m
+  and
+  q-n_1+1<=d*(m-n_1+1).
+
+The proof and full tie-breaking/domain treatment are recorded in:
+
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8-12-MIRSKY-GROUPING-FERRERS-COMPATIBILITY-CRITERION-2026-12-22-v0.1.txt
+Git blob SHA-1: ada379af70143447a93f233d8ddb1fd777a483c0
+SHA-256: a10ebd125aeecb9a5a1c2c4a80bec99ad97d655ed049500b188f3ee58b12bb0a
+Commit: 722fabc67d9f64095b678519c61215fbdddb15a0
+
+AUDIT:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8-12-MIRSKY-GROUPING-FERRERS-COMPATIBILITY-CRITERION-2026-12-22-v0.1.txt
+Git blob SHA-1: 09c58501dd8439eebc2ef4039c61494981476f79
+SHA-256: ef09deea49fc8ddd361dc2a1deedfdea4e4656cd05626679a40eb4d9059b461b
+
+COUNTEREXAMPLE DIAGNOSTIC:
+For the independently verified S812-12 state,
+d=2, q=4, m=2,
+p=(0.9999,0.0001),
+t'=(0.9929,0.0040,0.0031,0),
+the Ferrers row profile is n=(3,1), hence n_1=3>m=2.
+No capacity-2 grouping can preserve the exact sorted Mirsky matching
+without collisions. The independent S812-12 audit separately proves
+the stronger lower bound min_(pi,u)||b-pi(p tensor u)||_1>=0.0062
+>2*tau=0.00000568.
+
+LIMITATIONS:
+- This is an exact compatibility criterion for the sorted Mirsky
+  matching, not a quantitative estimate for near-optimal compatible
+  matchings.
+- State-specific compatibility outside the S812-12 counterexample
+  remains unresolved.
+- The universal post-grouping 2*tau estimate and candidate Phi
+  inequality remain REFUTED.
+- Universal impossibility of all state-specific grouping assignments
+  remains NOT ESTABLISHED.
+- delta_spec, delta_spec^(pad), delta_bar and delta_full remain
+  distinct; no canonical definition changes.
+- This lemma is not to be used for the separate S812-10 general-d
+  finite-epsilon modulus line, whose governing handoff excludes
+  the grouping/Mirsky route.
+- No Frozen Core/Frozen Architecture change or integration.
+
+NEXT:
+Investigate whether the row-occupancy criterion can be extended to
+near-optimal matchings with an explicit compatibility penalty, or
+derive a state-specific alternative bound. Do not seek to prove the
+refuted universal 2*tau/Phi estimates.
+
+END OF I.56
