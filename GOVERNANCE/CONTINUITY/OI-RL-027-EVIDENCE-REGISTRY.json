@@ -1031,6 +1031,41 @@
       "execution": "Exact GitHub read-back source executed in Python; exit code 0; all assertions passed.",
       "classification": "PROVED",
       "scope": "Scalar enclosures supporting the global low-kappa clamped-objective Lipschitz proof."
+    },
+    {
+      "id": "N2B4-ENDPOINT-ANALYTIC-AUDIT-V02-2026-12-22",
+      "path": "RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B4-ENDPOINT-ANALYTIC-REGULARIZATION-INDEPENDENT-AUDIT-2026-12-22-v0.2.txt",
+      "git_blob_sha1": "79b84d3921bff9cc225b43012dcb1ab8a45a12b4",
+      "sha256": "9f23d9492b9af8372a94654480f351503540cc142d2f16fc2562a75f7eed2ae3",
+      "sha256_status": "RECOMPUTED_FROM_EXACT_GITHUB_READBACK_BYTES",
+      "role": "Source-based analytic audit closing the N2-B.4 upper-endpoint regularity proof",
+      "readback": "FETCHED_FROM_MAIN_EXACT",
+      "commit": "48d1089ba33cac18fb50a88c1f8aa541f6f32ba1",
+      "classification": "PROVED",
+      "scope": "d=4, source-reconciled N2-B.4, kappa in [2*ln(2),4*ln(2)]",
+      "limitations": [
+        "No numerical C_* or optimality claim.",
+        "No executable or exact-rational verifier; analytic compactness proof only.",
+        "Not INDEPENDENTLY VERIFIED."
+      ]
+    },
+    {
+      "id": "N2B4-ENDPOINT-LIPSCHITZ-CHECKPOINT-I55-2026-12-22",
+      "path": "RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B4-ENDPOINT-LIPSCHITZ-CLOSURE-2026-12-22-v0.1.txt",
+      "git_blob_sha1": "e7c44d2904191b6a96d10ac36e3028c2d14f3902",
+      "sha256": "77c80a2c1b067229fb3f66f650b3d0fb803a1e03c35718bde225cff2dd902522",
+      "sha256_status": "RECOMPUTED_FROM_EXACT_GITHUB_READBACK_BYTES",
+      "role": "Research checkpoint I.55: upper-endpoint Lipschitz closure for the N2-B.4 value function",
+      "readback": "FETCHED_FROM_MAIN_EXACT",
+      "commit": "404353ffec76b645351215194ce0d8a585860065",
+      "classification": "PROVED",
+      "scope": "d=4, source-reconciled N2-B.4, kappa in [2*ln(2),4*ln(2)]; finite C_*=C3/2 and m(4*ln(2))=0",
+      "limitations": [
+        "No numerical C_* or optimality claim.",
+        "No executable or exact-rational verifier; analytic compactness proof only.",
+        "Not INDEPENDENTLY VERIFIED.",
+        "No general-d, D2/D4-D6 or S8.12 grouping-map/Mirsky transfer."
+      ]
     }
   ],
   "verification_events": [
@@ -1453,6 +1488,20 @@
         "New explicit constants apply to d=4 and 0<kappa<=0.98.",
         "Combined local Lipschitz conclusion on (0,4*ln(2)) relies on prior proved upper-interval checkpoints; no uniform full-interval constant is claimed.",
         "Endpoint kappa=4*ln(2), kappa=0, general dimensions, D2/D4-D6 and S8.12 grouping-map/Mirsky remain outside scope."
+      ]
+    },
+    {
+      "id": "N2B4-ENDPOINT-LIPSCHITZ-CLOSURE-VERIFICATION-2026-12-22",
+      "artifact_id": "N2B4-ENDPOINT-LIPSCHITZ-CHECKPOINT-I55-2026-12-22",
+      "event_type": "ANALYTIC_ENDPOINT_REGULARIZATION_AND_VALUE_FUNCTION_LIPSCHITZ_PROOF",
+      "status": "PROVED",
+      "details": "The source-based analytic audit derives positive analytic factorizations for ln(4)-f4(1/4+q), L(1/4+q), and M(1/4+q), yielding analytic q0,qm,A,B,E and Lipschitz r0=min(A,B,E) through branch switches. On kappa in [2*ln(2),4*ln(2)], D_kappa=[0,1]^2 and 0<=v<=ln(3). The endpoint cancellations and explicit compact-set constants give |G_z|<=C3*z a.e.; integration in z=sqrt(4*ln(2)-kappa) proves |m(kappa)-m(kappa0)|<=(C3/2)|kappa-kappa0| and m(4*ln(2))=0. Together with I.48 and I.54, m is Lipschitz on (0,4*ln(2)]. Exact read-back SHA-256 values were recomputed for the audit and checkpoint. No executable verifier or numerical C_* is claimed.",
+      "limitations": [
+        "PROVED, not INDEPENDENTLY VERIFIED.",
+        "d=4 and source-reconciled N2-B.4 only.",
+        "C_* is finite but no numerical value or optimality is claimed.",
+        "No executable/exact-rational verifier.",
+        "No general-d, D2/D4-D6 transfer, S8.12 grouping-map/Mirsky result, Frozen Core/Frozen Architecture change, or architecture integration."
       ]
     }
   ],
