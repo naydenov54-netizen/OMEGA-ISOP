@@ -1,0 +1,292 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10 / N2-B.4
+UPPER-ENDPOINT LIPSCHITZ CLOSURE
+DATE: 2026-12-22
+VERSION: v0.1
+CHECKPOINT SEQUENCE: I.55
+CLASSIFICATION: PROVED
+SCOPE: d=4, source-reconciled N2-B.4, kappa in [2*ln(2),4*ln(2)]
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+ARCHITECTURE INTEGRATION: NONE
+FORMAL RL REGISTRY / CE / CE-V PROMOTION: NONE
+
+======================================================================
+1. THEOREM
+======================================================================
+
+For the source-reconciled N2-B.4 value function
+
+  m(kappa)=min_{w in D_kappa} G(kappa,w),
+
+there exists a finite constant C_* such that
+
+  |m(kappa)-m(kappa0)|<=C_*|kappa-kappa0|
+
+for all kappa,kappa0 in [2*ln(2),4*ln(2)].
+
+Moreover,
+
+  m(4*ln(2))=0.
+
+No numerical or optimal value of C_* is claimed.
+
+Combining this result with I.48 and I.54 gives a finite global
+Lipschitz constant for m on (0,4*ln(2)]:
+
+  C_global=max(81613/11000,38307/200,C_*).
+
+I.54 separately implies a unique continuous extension of m to
+kappa=0 as a real-valued function. This checkpoint does not claim
+that the original chart variables remain unchanged at kappa=0.
+
+======================================================================
+2. ENDPOINT REGULARIZATION
+======================================================================
+
+Set
+
+  kappa_*=4*ln(2)
+  z=sqrt(kappa_*-kappa)
+  q=x-1/4.
+
+For 0<=q<=1/4,
+
+  ln(4)-f4(1/4+q)=q^2*a(q),
+
+  a(q)=integral_0^1
+       (1-t)/[(1/4+t*q)*(3/4-t*q)] dt.
+
+Thus a is analytic and positive, a(0)=8/3. Put
+
+  psi(q)=q*sqrt(a(q)).
+
+Then psi'(0)=sqrt(8/3)>0 and, for q>0,
+
+  psi'(q)=-f4'(1/4+q)/(2*psi(q))>0.
+
+Compactness gives inf psi'>0 on [0,1/4], so psi has an analytic
+inverse Q with bounded derivative on its image.
+
+The root equations become
+
+  psi(q0)=z/sqrt(2)
+  psi(qm)=z/2,
+
+hence
+
+  q0(z)=Q(z/sqrt(2))
+  qm(z)=Q(z/2).
+
+They are analytic on [0,sqrt(2*ln(2))] and satisfy
+
+  q0(z)=z*a0(z)
+  qm(z)=z*am(z),
+
+where a0,am are analytic and strictly positive, including their
+removable values at z=0.
+
+======================================================================
+3. BRANCH SELECTOR r0
+======================================================================
+
+Write
+
+  L(1/4+q)=q*l(q),
+  l(q)=integral_0^1
+       1/[(1/4+t*q)*(3/4-t*q)] dt,
+
+so l is analytic positive and l(0)=16/3.
+
+With
+
+  w(q)=4*q/(3/4-q),
+
+we have
+
+  M(1/4+q)=q^2*n(q),
+
+  n(q)=[4/(3/4-q)]^2
+       *integral_0^1 t/[1+t*w(q)] dt,
+
+so n is analytic positive and n(0)=128/9.
+
+Consequently
+
+  rho0=qm*n(qm)/(6*l(qm))
+
+is analytic and O(z). The exact N2-C.1 branches satisfy
+
+  A=qm/2,
+  B=(3/4-qm)*qm^2*n(qm)/
+    [6*(8/3+C0*q0*l(q0))],
+  C0=2*(1+3*rho0)/3,
+
+and
+
+  E=z*am(z)^2*n(qm)^2*(3/4-q0)/
+    [72*a0(z)*l(qm)^2*l(q0)].
+
+All three branches extend analytically to z=0, are Lipschitz on
+the compact z interval, and vanish there. Therefore
+
+  r0(z)=min(A(z),B(z),E(z))
+
+is Lipschitz, including at every branch switch, with r0(0)=0.
+For z>0 all three branches are positive. Also r0<=A.
+
+======================================================================
+4. FIXED FEASIBLE SQUARE
+======================================================================
+
+For kappa in [2*ln(2),kappa_*]:
+
+  1/4<=xmin<=x<=x0<=1/2.
+
+Since 0<=r0<=A,
+
+  1/4<=t<=x-r0<=x<=1/2.
+
+Thus h(t)<=ln(2)<=f4(x), so
+
+  D_kappa=[0,1]^2.
+
+Since t<=x and f4 is decreasing,
+
+  0<=v=(f4(x)-h(t))/(1-t)<=ln(3).
+
+The entire chart lies in the compact rectangle
+K=[1/4,1/2]^2, and 1-t>=1/2.
+
+At z=0, x=t=1/4 for every (u,s).
+
+======================================================================
+5. KEY DERIVATIVE ESTIMATE
+======================================================================
+
+At (x,t)=(1/4,1/4),
+
+  v=ln(3)
+  grad(v)=0
+  P4'(1/4)=0
+  -2*t+2*(1-t)*F3(v)=0.
+
+Let
+
+  zmax=sqrt(2*ln(2))
+  Mx=max(sup|q0'|,sup|qm'|)
+  Cq=sup(q0(z)/z), with its removable value at z=0
+  Lr=Lipschitz constant of r0
+  Hv=sup_K ||D^2 v||_op
+  Cv=Hv*sqrt(2)*Cq*sqrt(Mx^2+(Mx+Lr)^2).
+
+All these constants are finite. The chart gives, almost everywhere,
+
+  |x_z|<=Mx
+  |t_z|<=Mx+Lr
+  |x-1/4|<=Cq*z
+  |t-1/4|<=Cq*z
+  |v-ln(3)|<=Hv*Cq^2*z^2
+  |v_z|<=Cv*z.
+
+The established d=3 envelope gives
+
+  F3(ln(3))=1/3
+  1/3<=F3<=1
+  |F3'|<=3/4.
+
+Differentiating
+
+  G=P4(x)-t^2-(1-t)^2*F3(v)
+
+almost everywhere yields
+
+  G_z=P4'(x)*x_z
+      +[-2*t+2*(1-t)*F3(v)]*t_z
+      -(1-t)^2*F3'(v)*v_z.
+
+The coefficient of t_z is bounded by
+
+  4*Cq*z+(9/8)*Hv*Cq^2*z^2.
+
+Hence the explicit finite choice
+
+  C3=(8/3)*Cq*Mx
+     +[4*Cq+(9/8)*Hv*Cq^2*zmax]*(Mx+Lr)
+     +(3/4)*Cv
+
+satisfies
+
+  |G_z(z,u,s)|<=C3*z
+
+almost everywhere, uniformly on the square.
+
+The possible branch switches of r0 cause no gap: r0 is Lipschitz,
+hence absolutely continuous and differentiable almost everywhere.
+For each fixed (u,s), G is absolutely continuous in z.
+
+Integration gives
+
+  |G(z,u,s)-G(z0,u,s)|
+  <=(C3/2)*|z^2-z0^2|
+  =(C3/2)*|kappa-kappa0|.
+
+======================================================================
+6. VALUE FUNCTION AND ENDPOINT VALUE
+======================================================================
+
+The feasible set is the same square for all kappa in the upper
+interval. Therefore
+
+  |min G_kappa-min G_kappa0|
+  <=sup_[0,1]^2 |G_kappa-G_kappa0|,
+
+and the theorem follows with C_*=C3/2.
+
+At the endpoint,
+
+  P4(1/4)=1/4
+  (1/4)^2=1/16
+  (3/4)^2*F3(ln(3))=3/16.
+
+Thus G(kappa_*,u,s)=0 for all (u,s), and
+
+  m(kappa_*)=0.
+
+======================================================================
+7. EVIDENCE AND LIMITATIONS
+======================================================================
+
+Independent source-based analytic audit:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B4-ENDPOINT-ANALYTIC-REGULARIZATION-INDEPENDENT-AUDIT-2026-12-22-v0.2.txt
+Git blob SHA-1:
+79b84d3921bff9cc225b43012dcb1ab8a45a12b4
+
+Source reconciliation:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B4-SOURCE-PROVENANCE-AND-DEFINITION-RECONCILIATION-2026-12-22-v0.1.txt
+Git blob SHA-1: a5da238b116525d9862db0af1152ffecd73ba306
+
+Conditional minimizer-free/F3 source:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B4-CONDITIONAL-MINIMIZER-FREE-VALUE-FUNCTION-CLOSURE-2026-12-22-v0.1.txt
+Git blob SHA-1: ecd0fa4ecedba02f73872e1aaade7831285d4bef
+
+I.48 checkpoint:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B4-EXTENDED-KAPPA-LOCAL-LIPSCHITZ-CLOSURE-2026-12-22-v0.1.txt
+Git blob SHA-1: 63690c82384382be744fd8c41a83fe83f71fd4cc
+
+I.54 checkpoint:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B4-LOW-KAPPA-HAUSDORFF-AND-VALUE-FUNCTION-LIPSCHITZ-2026-12-22-v0.1.txt
+Git blob SHA-1: fcd691ffee11aead2c07914bc25f67d28106cc5e
+
+LIMITATIONS:
+- d=4 and the source-reconciled N2-B.4 line only.
+- C_* is finite and explicitly defined through compact-set suprema,
+  but no numerical value or optimality is claimed.
+- No executable or exact-rational verifier is claimed for this
+  compactness-based analytic proof.
+- Status PROVED, not INDEPENDENTLY VERIFIED.
+- No transfer to other dimensions, D2 or D4-D6.
+- No S8.12 grouping-map/Mirsky compatibility result.
+- Frozen Core/Frozen Architecture unchanged; no architecture
+  integration or formal RL/CE/CE-V promotion.
+
+END OF CHECKPOINT I.55
