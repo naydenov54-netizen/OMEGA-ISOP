@@ -956,6 +956,31 @@
       "commit": "ebbde67d014a3e1a7ab7dda3668e8f7d3e8f3aad",
       "classification": "PROVED",
       "scope": "d=4, 0<kappa<=0.98 and full square; derivative-product bound only."
+    },
+    {
+      "id": "N2B4-LOW-KAPPA-X-DERIVATIVE-VERIFIER-2026-12-22",
+      "path": "RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-LOW-KAPPA-X-DERIVATIVE-VERIFIER-v0.1.py",
+      "git_blob_sha1": "989e69403199757ed7b8d32c2d0171bf32948fd5",
+      "sha256": "a8cb08befebdafa9740230b125a4df26b884e3bf5bad26fc636a1566ab68438e",
+      "sha256_status": "RECOMPUTED_FROM_EXACT_AUTHORED_BYTES; GITHUB_READBACK_CONTENT_MATCHED_EXACTLY",
+      "role": "Exact Fraction scalar verifier for low-kappa L(x)*x_kappa weighted bound",
+      "readback": "FETCHED_FROM_MAIN_EXACT",
+      "commit": "d954d89ac64bdf6dd8fbb87ba53e685e0354965f",
+      "execution": "Exact source content executed in Python; exit code 0; all assertions passed.",
+      "classification": "PROVED",
+      "scope": "d=4, 0<kappa<=0.98; weighted x-coordinate contribution and combined partial_kappa g bound."
+    },
+    {
+      "id": "N2B4-LOW-KAPPA-FULL-CONSTRAINT-DERIVATIVE-CHECKPOINT-2026-12-22",
+      "path": "RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B4-LOW-KAPPA-FULL-CONSTRAINT-DERIVATIVE-2026-12-22-v0.1.txt",
+      "git_blob_sha1": "42726ab9a463eb2941a6c88d65122c708a5e7612",
+      "sha256": "432ff763678b703cd4ff29f1d0de50d1564c1fafedd6f30e3fac2abd1d4b670e",
+      "sha256_status": "RECOMPUTED_FROM_EXACT_AUTHORED_BYTES; GITHUB_READBACK_CONTENT_MATCHED_EXACTLY",
+      "role": "Research checkpoint I.52: uniform low-kappa bound for full constraint derivative",
+      "readback": "FETCHED_FROM_MAIN_EXACT",
+      "commit": "248cbbce57b477e113c10c7d3e51189a2d1f687d",
+      "classification": "PROVED",
+      "scope": "d=4, 0<kappa<=0.98 and full square; |partial_kappa g|<3.27 only."
     }
   ],
   "verification_events": [
@@ -1340,6 +1365,18 @@
       "limitations": [
         "Не е доказан равномерен bound за L(x)*x_kappa и следователно не е затворен целият partial_kappa g.",
         "Не е доказана projection estimate или value-function Lipschitz extension под 0.98.",
+        "No second independent verifier implementation; do not label INDEPENDENTLY VERIFIED."
+      ]
+    },
+    {
+      "id": "N2B4-LOW-KAPPA-FULL-CONSTRAINT-DERIVATIVE-EXACT-RATIONAL-VERIFICATION-2026-12-22",
+      "artifact_id": "N2B4-LOW-KAPPA-FULL-CONSTRAINT-DERIVATIVE-CHECKPOINT-2026-12-22",
+      "event_type": "EXACT_RATIONAL_WEIGHTED_DERIVATIVE_BOUND",
+      "status": "PROVED",
+      "details": "Точният Fraction verifier с 120 atanh terms и явен рационален остатък преминава с exit code 0. Аналитично е доказано L(x)|x_kappa|<61/50 чрез разделяне u<=1/2 и u>=1/2. Заедно с I.51, |h'(t)*t_kappa|<41/20, следва |partial_kappa g|<327/100=3.27.",
+      "limitations": [
+        "Не е доказана projection/metric-regularity оценка за D_kappa.",
+        "Кандидатната константа 50/3 и value-function Lipschitz extension под 0.98 остават NOT ESTABLISHED.",
         "No second independent verifier implementation; do not label INDEPENDENTLY VERIFIED."
       ]
     }
