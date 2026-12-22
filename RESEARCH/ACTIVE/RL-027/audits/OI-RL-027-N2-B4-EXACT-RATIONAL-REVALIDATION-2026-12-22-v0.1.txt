@@ -1,0 +1,220 @@
+OMEGA-ISOP
+RL-027 / N2-B.4
+EXACT-RATIONAL REVALIDATION OF PARAMETER ENCLOSURES AND SCALAR INEQUALITIES
+DATE: 2026-12-22
+VERSION: v0.1
+CLASSIFICATION: EXACT-RATIONAL SUBAUDIT PASS; OVERALL N2-B.4 REMAINS CANDIDATE
+MATHEMATICAL CHECKPOINT: NONE
+WORKLIST REGISTRATION: NONE
+ARCHITECTURE INTEGRATION: NONE
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+
+1. SCOPE
+
+This addendum revalidates the carried-forward d=4 parameter enclosures,
+the branch identity r0=E, the derivative bounds, and the three scalar
+logarithm/entropy comparisons required by the N2-B.4 feasible-set
+projection argument, uniformly for kappa in [0.99,1.01].
+
+It does not certify the full value-function estimate independently of
+the F3 envelope and clamp-convention dependencies. It is not a
+mathematical checkpoint and does not register N2-B.4 as a Worklist task.
+
+2. PINNED INPUT AND VERIFIER
+
+Primary root/tuple source:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-C1-RATIONAL-INTERVAL-CORE-v0.3.py
+Git Blob SHA-1: dfe468027100844ce220c2d7ad406fc6b026c3f8
+
+The source uses exact Fraction endpoints, an atanh logarithm series
+with an explicit positive rational remainder, monotone root isolation,
+and exact rational proof tuples. It does not implement parameter
+derivatives with respect to kappa.
+
+New focused verifier:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-EXACT-RATIONAL-DERIVATIVE-AUDIT-v0.1.py
+Git Blob SHA-1: a3407b809948acc84a7c15e0a6ef545875de3e41
+
+The focused verifier uses only fractions.Fraction arithmetic:
+- 120 atanh-series terms with an explicit rational tail bound;
+- 100 exact bisection steps for each endpoint root;
+- outward interval arithmetic for all derivative and tuple expressions;
+- no float input or floating-point arithmetic.
+
+The verifier was executed successfully in the Python runtime. Exit code:
+0. Its assertions include all scalar comparisons, A>E, B>E, the
+carried-forward derivative enclosures, Delta bounds, and r0=E.
+
+3. IMPLICIT ROOTS AND DERIVATIVES
+
+Definitions:
+f4(y)=h(y)+(1-y)ln(3)
+f4'(y)=ln((1-y)/(3y))
+f4(x0(kappa))=kappa/2
+f4(xmin(kappa))=kappa/4+ln(2)
+
+Therefore:
+x0'=1/(2*f4'(x0))
+xmin'=1/(4*f4'(xmin))
+
+For Rm=3*xmin/(1-xmin), Lm=ln(Rm), M=Rm-1-Lm:
+Rm'=3*xmin'/(1-xmin)^2
+Lm'=xmin'/(xmin*(1-xmin))
+M'=(1-1/Rm)*Rm'
+rho'=(M'*Lm-M*Lm')/(6*Lm^2)
+
+For R0=3*x0/(1-x0), L=ln(R0):
+L'=x0'/(x0*(1-x0))
+
+With E=rho^2*(1-x0)/(2*L):
+E'=E*(2*rho'/rho-x0'/(1-x0)-L'/L)
+
+The interval evaluation gives:
+
+xmin       in [0.697319366468, 0.699897622787]
+x0         in [0.877974513203, 0.881213658913]
+
+xmin'      in [-0.129320764439, -0.128506777367]
+x0'        in [-0.162760420770, -0.161155888546]
+
+Delta      in [0.180655146734, 0.181316036126]
+Delta'     in [-0.034253643403, -0.031835124108]
+
+rho        in [0.342981025864, 0.347068183301]
+rho'       in [-0.213030991174, -0.195824067749]
+
+A           in [0.223659683234, 0.224948811394]
+B           in [0.029133373343, 0.029702307669]
+E           in [0.002251919565, 0.002392373361]
+E'          in [0.001264431227, 0.001793719266]
+
+All displayed finite decimal endpoints are outward-rounded rational
+bounds produced by the verifier.
+
+4. BRANCH IDENTITY r0=E
+
+The exact interval comparisons give:
+A-E > 0.221267309873727
+B-E > 0.026740999982570
+
+Hence A>E and B>E uniformly on [0.99,1.01]. Since the N2-C1 tuple
+defines r0=min(A,B,E), this proves throughout the full interval:
+r0(kappa)=E(kappa).
+
+Consequently the uniform derivative enclosure is:
+0.001264431227 < r0'(kappa) < 0.001793719266.
+
+This is strictly inside the previously carried-forward bound
+0.001094 < r0' < 0.001948.
+
+The derivative enclosure also gives:
+|x_kappa| < 0.162761
+|t_kappa| <= |x_kappa|+|r0'| < 0.164555 < 0.165
+
+The endpoint monotonicity Delta'<0 and the two exact endpoint root
+brackets give:
+0.180655146734 < Delta(kappa) < 0.181316036126,
+which verifies the previously used coarse bound 0.18<Delta<0.182.
+
+Also:
+0.697 < xmin < x0 < 0.882
+0.002 < r0 < 0.003
+x0-r0 < 0.88
+
+5. EXACT SCALAR COMPARISONS
+
+The verifier obtains the following outward rational enclosures:
+
+f4(0.81) in
+[0.694959299508733, 0.694959299508734]
+
+ln(2) in
+[0.693147180559945, 0.693147180559946]
+
+h(0.805) in
+[0.493392331740262, 0.493392331740263]
+
+ln(243/19) in
+[2.548622464174107, 2.548622464174108]
+
+Therefore, with strict rational margins:
+f4(0.81)>ln(2)
+h(0.805)<0.495
+ln(243/19)>5/2
+
+6. PROJECTION ARGUMENT RECHECK
+
+Let xc be the unique root f4(xc)=ln(2). Since f4(0.81)>ln(2)
+and f4 is strictly decreasing, xc>0.81.
+
+For any square point z=(u,s) with
+g_kappa(z)=h(t)-f4(x)>0:
+- f4(x)>=f4(x0)=kappa/2>=0.495, hence h(t)>0.495;
+- because t<=x-r0<0.88 and h(0.805)<0.495, the entropy monotonicity
+  on [1/2,1] implies t<0.805;
+- r0<0.003 and xc>0.81 imply t<xc-r0;
+- h(t)<=ln(2), so the unique x* satisfying f4(x*)=h(t) obeys
+  xc<=x*<x<=x0;
+- thus t<=x*-r0, and (x*,t) is feasible.
+
+On [x*,x], x>=xc>0.81, so
+|f4'(x)|=ln(3x/(1-x))>=ln(243/19)>5/2.
+The mean-value theorem yields:
+x-x* < (2/5)*g_kappa(z).
+
+For the square coordinates:
+|u-u*|=(x-x*)/Delta < (50/9)*(x-x*)
+because Delta>0.18.
+At fixed t,
+|s-s*|=(t-1/4)*(x-x*)/
+       ((x-r0-1/4)*(x*-r0-1/4)).
+Since t<=x*-r0 and x>=x*, this is bounded by
+(x-x*)/(x*-r0-1/4).
+Using x*>xc>0.81 and r0<0.003 gives a denominator greater than
+0.557, so this is also less than (50/9)*(x-x*).
+
+Therefore the projection estimate is valid:
+dist_infinity(z,D_kappa)
+<= (20/9)*[g_kappa(z)]_+.
+
+Together with |partial_kappa g|<0.874, this gives:
+d_H,infinity(D_kappa,D_kappa0)
+< (20/9)*0.874*|kappa-kappa0|
+< 1.943*|kappa-kappa0|.
+
+7. STATUS AND REMAINING DEPENDENCIES
+
+CLOSED BY THIS SUBAUDIT:
+- Exact rational enclosures for xmin, x0, Delta and their kappa
+  derivatives on the full interval.
+- Strict A>E and B>E, hence r0=E throughout the interval.
+- Exact rational enclosure for r0' and t_kappa.
+- All three scalar entropy/logarithm comparisons.
+- The projection construction and its constants, conditional only on
+  the definitions and parameterization explicitly stated in the
+  archived N2-B.4 audit.
+
+NOT CLOSED:
+1. The repository currently contains the N2-B.4 candidate audit but no
+   separate canonical N2-B.4 defining-source file. The parameterization
+   and objective convention are therefore pinned to the audit text,
+   not independently reconciled against a separate primary definition.
+2. The full value-function estimate still uses the stated F3 envelope
+   bounds and the auxiliary clamped extension. The exact equivalence
+   of that extension with the controlling N2-B.4 objective convention
+   has not been independently source-matched.
+3. No new independent implementation of the F3 envelope bounds is
+   supplied by this subaudit.
+
+Thus the carried-forward parameter-enclosure and scalar-inequality
+dependencies in N2-B.4 v0.1 are closed, and the projection argument
+is rechecked. The overall estimate
+|m(kappa)-m(kappa0)|<5.65*|kappa-kappa0|
+remains CANDIDATE until the objective/clamp source match and all
+remaining F3-envelope dependencies are reconciled.
+
+No checkpoint, Worklist registration, Active Research Register
+promotion, Frozen Core/Frozen Architecture change, or architecture
+integration is made.
+
+END OF EXACT-RATIONAL N2-B.4 SUBAUDIT
