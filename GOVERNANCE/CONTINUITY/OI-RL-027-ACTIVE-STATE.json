@@ -30,12 +30,12 @@
     },
     {
       "path": "GOVERNANCE/ACTIVE-RESEARCH-REGISTER-v1.0.txt",
-      "git_blob_sha1": "ecd799af9cf90a9c8cf2edb70e949cf7e38199a3",
+      "git_blob_sha1": "d099b719b31c41376ee17128fa90005587e9500c",
       "role": "Active Research Register with current live pointers and registry hash-cycle rule"
     },
     {
       "path": "RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-19-v0.31.txt",
-      "git_blob_sha1": "69eccbb0897562a9fe1923aa466ad2af3ad31840",
+      "git_blob_sha1": "0b2a12c2ce8c408d0f7968d9e69acf2346fe81ad",
       "role": "Worklist v0.31 with additive audit entries I.34-I.46"
     },
     {
@@ -46,7 +46,7 @@
     {
       "path": "GOVERNANCE/CONTINUITY/OI-RL-027-EVIDENCE-REGISTRY.json",
       "role": "Append-only evidence and verification-event registry",
-      "git_blob_sha1": "d5580c4c401cfa5c0795eba5cd4df2fbae17df7a"
+      "git_blob_sha1": "51d763480b4cef112de48252404ced449ce3731a"
     },
     {
       "path": "GOVERNANCE/CONTINUITY/CHAT-BUFFER/README.txt",
@@ -67,6 +67,11 @@
       "path": "RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B3-D4-K1-TARGETED-FRONTIER-REFINEMENT-AND-DUAL-VERIFIER-2026-12-21-v0.1.txt",
       "git_blob_sha1": "1c351354987db4dbb8b8ab1e7365d9bb8561ee79",
       "role": "I.47 targeted frontier refinement checkpoint; exact d=4,kappa=1 lower-bound certificate"
+    },
+    {
+      "path": "GOVERNANCE/CONTINUITY/OI-RL-027-CHECKPOINT-LEDGER.jsonl",
+      "git_blob_sha1": "1ad4f0f7743abbad3934dddf1b9b385aac84c742",
+      "role": "Append-only research checkpoint history; includes I.50"
     }
   ],
   "active_research": {
@@ -82,11 +87,12 @@
       "universal_impossibility_of_all_state_specific_grouping": "NOT ESTABLISHED",
       "N2C1_independent_decimal_crosscheck": "NUMERICALLY CHECKED for seven committed cases: 70 Decimal containment checks and 7 exact proof-tuple identity cases; not a rational interval proof.",
       "N2-B.3_d4_k1": "INDEPENDENTLY VERIFIED: original I.41 certificate at absolute tolerance 1/1000 remains valid; supplemental I.47 targeted refinement proves epsilon_far(4,1)>=913/500000>73/40000 with exact gap to U_cert below 1/1000; instance-specific only.",
-      "N2-B.4_extended_kappa_value_function": "PROVED: |m(kappa)-m(kappa0)| <= (81613/11000)|kappa-kappa0| on [0.98,2*ln(2)]; m is locally Lipschitz on [0.98,4*ln(2))."
+      "N2-B.4_extended_kappa_value_function": "PROVED: |m(kappa)-m(kappa0)| <= (81613/11000)|kappa-kappa0| on [0.98,2*ln(2)]; m is locally Lipschitz on [0.98,4*ln(2)).",
+      "N2-B.4_low_kappa_branch_identity": "PROVED: r0=min(A,B,E)=E on d=4, 0<kappa<=0.98; branch identity only."
     },
-    "immediate_next_action": "Continue N2-B.4 closure by extending below kappa=0.98 and analyzing the kappa=4*ln(2) endpoint. Treat 0.98 as a proof threshold, not a mathematical boundary, and 4*ln(2) as the current chart-degeneracy boundary, not a proved impossibility. Then return to the S8.12 grouping-map/Mirsky compatibility blocker without changing Frozen Architecture.",
-    "task_source": "Worklist I.41-I.44; RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-D4-K1-SECOND-ROUND-EXP-BISECTION-AUDIT-2026-12-21-v0.1.txt; RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-LIBRARY-AND-GITHUB-SOURCE-RECONCILIATION-2026-12-21-v0.1.txt; RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-D4-K1-CONDITIONAL-LIPSCHITZ-CLOSURE-2026-12-21-v0.1.txt (conditional analytic closure; Worklist I.45); Worklist I.46; RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-CORE-V01-SOURCE-RECOVERY-AND-TUPLE-RECONCILIATION-2026-12-21-v0.1.txt; Worklist I.47; RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B3-D4-K1-TARGETED-FRONTIER-REFINEMENT-AND-DUAL-VERIFIER-2026-12-21-v0.1.txt; Worklist I.49; RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B4-EXTENDED-KAPPA-LOCAL-LIPSCHITZ-CLOSURE-2026-12-22-v0.1.txt",
-    "task_source_status": "Official v0.4 N2-B.3 d=4,kappa=1 remains INDEPENDENTLY VERIFIED at absolute tolerance 1/1000 under I.41. Previous Decimal cross-check remains NUMERICALLY CHECKED. New exp-Taylor/rational-bisection verifier is PARTIALLY VERIFIED for reported targeted checks only; it is source-unpinned and has not replayed all 2329 terminal leaves. Source inventory I.44 confirms that the separate 28,494-leaf candidate JSON/generator and the new exp-Taylor verifier source are not present in the inspected Library/GitHub inventory; no mathematical status changes. A separate conditional analytic derivation now proves Kx<=4.405 and Ks<=1.71675 under explicit rational chart assumptions; applicability to the missing 28,494-leaf candidate remains NOT VERIFIED. The exact source bytes matching the N2-B.3-reported core.py v0.1 SHA-256 have now been recovered from the pinned N2-C.1 v0.1 path and independently rehashed. Recorded v0.1 d=4,kappa=1 x0/xmin/r0 interval endpoints satisfy the four coarse I.45 assumptions by exact rational comparisons. Candidate-specific import linkage, certificate JSON, common.py, B&B generator, verifier, full log, chart and expanded hull remain NOT VERIFIED. I.47 adds an exact targeted frontier refinement proving epsilon_far(4,1)>=913/500000>73/40000 with two different fixed-point logarithm verifiers. The missing 28494-leaf package remains NOT VERIFIED; it is not used by the new certificate. N2-B.4 extended-kappa result: exact-rational verifier v0.1 passed on a rational slab containing [0.98,2*ln(2)]; explicit value-function coefficient 81613/11000 on [0.98,2*ln(2)]; D_kappa is the full square for kappa>=2*ln(2), yielding local Lipschitz closure up to every K<4*ln(2). No endpoint or below-0.98 claim.",
+    "immediate_next_action": "Use the proved identity r0=E on 0<kappa<=0.98 to close or refute a uniform bound for |h'(t)*t_kappa| over the full (u,s,kappa) domain. Then derive a certified projection estimate and minimizer-free value-function extension. Keep kappa=4*ln(2) as a separate endpoint task; after the N2-B.4 line is maximally closed, return to the S8.12 grouping-map/Mirsky compatibility blocker without changing Frozen Architecture.",
+    "task_source": "Worklist I.41-I.44; RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-D4-K1-SECOND-ROUND-EXP-BISECTION-AUDIT-2026-12-21-v0.1.txt; RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-LIBRARY-AND-GITHUB-SOURCE-RECONCILIATION-2026-12-21-v0.1.txt; RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-D4-K1-CONDITIONAL-LIPSCHITZ-CLOSURE-2026-12-21-v0.1.txt (conditional analytic closure; Worklist I.45); Worklist I.46; RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-CORE-V01-SOURCE-RECOVERY-AND-TUPLE-RECONCILIATION-2026-12-21-v0.1.txt; Worklist I.47; RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B3-D4-K1-TARGETED-FRONTIER-REFINEMENT-AND-DUAL-VERIFIER-2026-12-21-v0.1.txt; Worklist I.49; RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B4-EXTENDED-KAPPA-LOCAL-LIPSCHITZ-CLOSURE-2026-12-22-v0.1.txt; Worklist I.50; RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B4-LOW-KAPPA-BRANCH-E-IDENTITY-2026-12-22-v0.1.txt",
+    "task_source_status": "Official v0.4 N2-B.3 d=4,kappa=1 remains INDEPENDENTLY VERIFIED at absolute tolerance 1/1000 under I.41. Previous Decimal cross-check remains NUMERICALLY CHECKED. New exp-Taylor/rational-bisection verifier is PARTIALLY VERIFIED for reported targeted checks only; it is source-unpinned and has not replayed all 2329 terminal leaves. Source inventory I.44 confirms that the separate 28,494-leaf candidate JSON/generator and the new exp-Taylor verifier source are not present in the inspected Library/GitHub inventory; no mathematical status changes. A separate conditional analytic derivation now proves Kx<=4.405 and Ks<=1.71675 under explicit rational chart assumptions; applicability to the missing 28,494-leaf candidate remains NOT VERIFIED. The exact source bytes matching the N2-B.3-reported core.py v0.1 SHA-256 have now been recovered from the pinned N2-C.1 v0.1 path and independently rehashed. Recorded v0.1 d=4,kappa=1 x0/xmin/r0 interval endpoints satisfy the four coarse I.45 assumptions by exact rational comparisons. Candidate-specific import linkage, certificate JSON, common.py, B&B generator, verifier, full log, chart and expanded hull remain NOT VERIFIED. I.47 adds an exact targeted frontier refinement proving epsilon_far(4,1)>=913/500000>73/40000 with two different fixed-point logarithm verifiers. The missing 28494-leaf package remains NOT VERIFIED; it is not used by the new certificate. N2-B.4 extended-kappa result: exact-rational verifier v0.1 passed on a rational slab containing [0.98,2*ln(2)]; explicit value-function coefficient 81613/11000 on [0.98,2*ln(2)]; D_kappa is the full square for kappa>=2*ln(2), yielding local Lipschitz closure up to every K<4*ln(2). No endpoint or below-0.98 claim. I.50 proves only the exact low-kappa branch identity r0=E on 0<kappa<=0.98 using exact Fraction scalar enclosures and analytic comparisons. The uniform derivative bound, projection estimate and value-function extension below 0.98 remain open.",
     "canonical_claim_status": {
       "S812-10_general_d_finite_epsilon_variational_modulus": {
         "canonical_status": "PROVED",
@@ -195,6 +201,19 @@
           "Standalone Node CLI wrappers were not separately launched; exact verifier bodies were executed in V8 against pinned live inputs.",
           "No general-d inference or S8.12 phase promotion."
         ]
+      },
+      "N2-B.4_low_kappa_branch_identity": {
+        "canonical_status": "PROVED",
+        "scope": "d=4, 0<kappa<=0.98; exact N2-C.1 branch selector r0=min(A,B,E) equals E by uniform strict comparisons A>E and B>E.",
+        "evidence": "RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B4-LOW-KAPPA-BRANCH-E-IDENTITY-2026-12-22-v0.1.txt",
+        "verifier": "RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-BRANCH-E-LOW-KAPPA-EXACT-RATIONAL-VERIFIER-v0.1.py",
+        "verifier_git_blob_sha1": "4847d05eb6dcf64b4f8f760ee0ea9a7fe892a538",
+        "limitations": [
+          "Does not prove a uniform |h'(t)*t_kappa| bound.",
+          "Does not prove the candidate projection constant 50/3 or a below-0.98 value-function Lipschitz extension.",
+          "No second independent verifier implementation; status is PROVED, not INDEPENDENTLY VERIFIED.",
+          "No endpoint kappa=4*ln(2) closure, general-d transfer, D2/D4-D6 transfer, or architecture integration."
+        ]
       }
     },
     "related_source_recovery_audit": {
@@ -294,11 +313,11 @@
   "migration_note": "Това е първоначално индексиране на прочетени GitHub източници. То не твърди, че всички артефакти са независимо изпълнени или че всеки посочен SHA-256 е преизчислен.",
   "last_updated_date": "2026-12-22",
   "latest_checkpoint": {
-    "path": "RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B4-EXTENDED-KAPPA-LOCAL-LIPSCHITZ-CLOSURE-2026-12-22-v0.1.txt",
-    "git_blob_sha1": "63690c82384382be744fd8c41a83fe83f71fd4cc",
-    "checkpoint_commit": "700a8c076823d1692beed2f07840dbee213d62fb",
-    "classification": "PROVED (explicit minimizer-free Lipschitz bound on [0.98,2*ln(2)]; local-Lipschitz closure on [0.98,4*ln(2)))",
-    "note": "Exact-rational verifier v0.1 read back from main, exact Git blob identity and SHA-256 confirmed, Python exit code 0. r0=E, 0.165<Delta<0.182, constructive projection constant 80/33; for kappa>=2ln2, D_kappa=[0,1]^2. No endpoint closure at 4ln2 or extension below 0.98."
+    "path": "RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B4-LOW-KAPPA-BRANCH-E-IDENTITY-2026-12-22-v0.1.txt",
+    "git_blob_sha1": "83705e03f3da7b7d5189d68f36dc08f9ae128ca7",
+    "checkpoint_commit": "3f171f613283f0970c8a8aa137c3fecb37a4bd34",
+    "classification": "PROVED (d=4 exact branch identity r0=E on 0<kappa<=0.98 only)",
+    "note": "Exact Fraction verifier v0.1 was read back from main byte-for-byte and executed with exit code 0. Uniform bounds A>79/400, E<3211/200000, B/E>702/437 prove r0=E. This does not yet prove a uniform |h'(t)*t_kappa| bound, projection estimate, or below-0.98 value-function Lipschitz extension."
   },
   "maintenance": {
     "repository_consistency_audit": {
@@ -596,6 +615,20 @@
         "execution_exit_code": 0,
         "execution_scope": "All exact rational parameter/derivative assertions and scalar comparisons for d=4, kappa in [0.99,1.01]."
       }
+    },
+    "n2_b4_low_kappa_branch_identity": {
+      "path": "RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B4-LOW-KAPPA-BRANCH-E-IDENTITY-2026-12-22-v0.1.txt",
+      "git_blob_sha1": "83705e03f3da7b7d5189d68f36dc08f9ae128ca7",
+      "commit": "3f171f613283f0970c8a8aa137c3fecb37a4bd34",
+      "sha256": "705fd6a0fa0c93a042988beba1b8b0b579e54c5eeef30c25eced0b2699a8effe",
+      "verifier_path": "RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-BRANCH-E-LOW-KAPPA-EXACT-RATIONAL-VERIFIER-v0.1.py",
+      "verifier_git_blob_sha1": "4847d05eb6dcf64b4f8f760ee0ea9a7fe892a538",
+      "verifier_sha256": "720408f6f86748a4503c4129ce82bf1c559cb32f438dc8b1cc6f565455359a86",
+      "worklist_section": "I.50",
+      "evidence_registry_commit": "a87c2cc3e7657967df70a04c8d51b24813ed4014",
+      "ledger_commit": "172166b0b77d099b245bc58e0dec931fb7f0bac9",
+      "status": "PROVED",
+      "scope": "d=4, 0<kappa<=0.98; branch identity only."
     }
   }
 }
