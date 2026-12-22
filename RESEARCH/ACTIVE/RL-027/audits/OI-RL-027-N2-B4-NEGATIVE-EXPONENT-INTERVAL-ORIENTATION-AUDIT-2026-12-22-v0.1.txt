@@ -1,0 +1,120 @@
+OMEGA-ISOP
+RL-027 / S8.12 / N2-B.4
+NEGATIVE-EXPONENT INTERVAL ORIENTATION BUG AND CORRECTED EXACT-RATIONAL RECHECK
+DATE: 2026-12-22
+VERSION: v0.1
+CLASSIFICATION: NUMERICALLY CHECKED (CORRECTED EXACT-RATIONAL REIMPLEMENTATION)
+ORIGINAL VERIFIER STATUS: NOT VERIFIED
+MATHEMATICAL CHECKPOINT: NONE
+WORKLIST REGISTRATION: NONE
+ACTIVE RESEARCH REGISTER PROMOTION: NONE
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+ARCHITECTURE INTEGRATION: NONE
+
+1. FINDING
+
+The committed verifier
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-EXACT-RATIONAL-DERIVATIVE-AUDIT-v0.1.py
+contains an interval-orientation defect in lnq(q) when the binary exponent k is negative.
+
+The original implementation computes:
+vals=(k*a[0]+b[0], k*a[1]+b[1])
+return (min(vals),max(vals))
+
+Here a=[ln(2)_lo,ln(2)_hi] and b=[ln(q/2^k)_lo,ln(q/2^k)_hi].
+For k<0, multiplication by k reverses the endpoints of a. Sorting the two paired sums does not restore the full interval enclosure when b has nonzero width.
+
+The correct enclosure is:
+if k>=0:
+    return (k*a[0]+b[0], k*a[1]+b[1])
+else:
+    return (k*a[1]+b[0], k*a[0]+b[1])
+
+This is a proof-relevant defect. lnq is used by hq(x) and f4q(x) for arguments in (0,1), including the root bisection and scalar entropy comparisons. Therefore the original v0.1 verifier's PASS output does not certify those claims. The original verifier execution record and its claimed exact-rational certification are NOT VERIFIED.
+
+2. SCOPE OF IMPACT
+
+The defect affects the interval enclosures produced by the parameter verifier for:
+- x0 and xmin root isolation;
+- x0' and xmin' derivative intervals;
+- Delta, rho0, rho0', A, B, E and E';
+- f4(0.81) and h(0.805) scalar comparisons;
+- the downstream claims A>E, B>E, r0=E and the projection constant that depend on those enclosures.
+
+The separate F3-clamp scalar verifier uses ln(22/3), ln(1323/59) and ln(4), all with positive binary exponents. This specific negative-exponent defect does not affect that verifier's logarithm comparisons or its exact rational arithmetic identities. This observation is limited to this identified defect and is not a complete independent audit of that verifier.
+
+The source-provenance reconciliation is unaffected: the identities and source mapping between N2-C.1, N2-B.3 and the user-supplied fixed-square chart remain a source-level match. The analytic F3 derivative inequality and the abstract minimizer-free comparison argument also remain valid as conditional mathematics.
+
+3. CORRECTED EXACT-RATIONAL REIMPLEMENTATION
+
+A separate exact-Fraction reimplementation was executed with the corrected negative-k endpoint orientation, 120-term atanh logarithm enclosures with explicit positive rational remainder, and 100 exact rational bisection steps.
+
+The corrected reimplementation reproduced the following outward decimal enclosures:
+
+xmin:
+[0.697319366468567, 0.699897622786911]
+
+x0:
+[0.877974513203235, 0.881213658912118]
+
+xmin':
+[-0.129320764438679, -0.128506777367455]
+
+x0':
+[-0.162760420769883, -0.161155888546797]
+
+Delta:
+[0.180655146734668, 0.181316036125207]
+
+Delta':
+[-0.034253643402428, -0.031835124108118]
+
+rho0:
+[0.342981025864530, 0.347068183300420]
+
+rho0':
+[-0.213030991173906, -0.195824067749449]
+
+A:
+[0.223659683234284, 0.224948811393455]
+
+B:
+[0.029133373343126, 0.029702307668617]
+
+E:
+[0.002251919565344, 0.002392373360556]
+
+E':
+[0.001264431227275, 0.001793719265102]
+
+Corrected strict separation margins:
+A-E > 0.221267309873728
+B-E > 0.026740999982570
+
+Corrected scalar comparisons:
+f4(0.81)-ln(2) > 0.001812118948788
+h(0.805) < 0.495
+ln(243/19) > 2.5
+
+The corrected exact-rational reimplementation therefore reproduces the numerical enclosures and strict margins recorded by the earlier audit. The displayed decimal values are summaries; the underlying reimplementation used exact Fraction endpoints.
+
+4. STATUS CONSEQUENCES
+
+The old v0.1 parameter verifier is NOT VERIFIED because its interval routine is not a valid enclosure for general negative k.
+
+The corrected independent reimplementation is NUMERICALLY CHECKED in the stated parameter interval and reproduces all reported bounds. Its complete source has not yet been pinned as a repository verifier artifact or subjected to a separate source-level audit. Therefore this record does not yet restore the parameter subaudit to PROVED.
+
+The N2-B.4 minimizer-free estimate remains a valid conditional mathematical derivation under the explicit parameter enclosures and scalar bounds stated in the closure audit. Its application to the source-reconciled N2-B.4 line remains CANDIDATE until the corrected parameter-verification source is archived, read back and audited.
+
+No claim is made that the mathematical inequality is false. No REFUTED classification applies to the value-function lemma. Only the original verifier's certification claim is invalidated.
+
+5. NEXT VALID ACTION
+
+1. Archive a corrected verifier with the negative-k interval orientation fixed.
+2. Execute the exact GitHub read-back bytes.
+3. Independently inspect the corrected verifier's interval operations and root-bisection invariants.
+4. Recompute the verifier SHA-256 from the exact read-back bytes.
+5. Only after these checks, restore the parameter subaudit's PROVED status and reassess the conditional value-function lemma's PROVED applicability.
+6. Do not create a mathematical checkpoint, Worklist registration, Active Research Register promotion or architecture integration as part of this correction.
+
+END OF AUDIT
