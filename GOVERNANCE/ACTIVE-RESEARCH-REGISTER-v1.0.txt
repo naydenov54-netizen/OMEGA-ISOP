@@ -1536,3 +1536,71 @@ No Frozen Core or Frozen Architecture change.
 No architecture integration.
 
 END OF N2-B.4 LOW-KAPPA FULL DERIVATIVE POINTER
+
+
+==================================================
+39. N2-B.4 LOW-KAPPA PROJECTION / METRIC REGULARITY — I.53
+DATE: 2026-12-22
+==================================================
+
+The constructive projection estimate is now PROVED for the
+source-reconciled N2-B.4 chart in d=4 and 0<kappa<=0.98:
+
+dist_inf(z,D_kappa)
+<= (25/(3*ln(3)))*[g_kappa(z)]_+
+<= 8*[g_kappa(z)]_+.
+
+In particular, the previously requested C=10 estimate follows.
+
+The proof uses:
+- I.50: r0=E, 0<r0<A and xmin>0.645>1/2.
+- Uniform derivative lower bound partial_x GEO>ln(3).
+- Corrected two-slab root separation Delta=x0-xmin>3/25.
+- Fixed-s constructive root projection x' with all original
+  N2-B.3 feasibility constraints checked, including v=0.
+- Exact-rational scalar verifier for the four Delta comparisons
+  and 24*ln(3)>25.
+
+Checkpoint:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B4-LOW-KAPPA-PROJECTION-METRIC-REGULARITY-2026-12-22-v0.1.txt
+Git blob SHA-1:
+b6332f8e422016bdf9a9ccda82e13258b6549454
+SHA-256:
+737d29d4cbd7264aa2225fd011fe098acf78148001bfdd5c3a10ca49cb7773a5
+Commit:
+b5ce8c38b2a6cf2f85441bf8ae8157ee43142326
+
+Exact-rational verifier:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-LOW-KAPPA-PROJECTION-EXACT-RATIONAL-VERIFIER-v0.1.py
+Git blob SHA-1:
+747d808a9cb19fd2000b1132d15c8a8bfa958f14
+SHA-256:
+f40da8e6e69d2d7874ee401fc29bdfad01b68cb842c46d9af77a9105fd3a46df
+Exact GitHub read-back content executed; Python exit code 0.
+
+The original candidate proof is corrected:
+- t<x-1/4 is false; the valid relation is t<x because r0>0.
+- xmin<0.76 is not uniform on (0,1/2]; use xmin<0.82
+  there and xmin<0.76 only on [1/2,0.98].
+
+The mathematical status is PROVED, not INDEPENDENTLY VERIFIED.
+The verifier certifies scalar enclosures; analytic steps are
+provided in the checkpoint.
+
+Scope limits:
+- d=4 and 0<kappa<=0.98 only.
+- No below-0.98 value-function Lipschitz bound yet.
+- No closure at kappa=4*ln(2).
+- No other-d, D2 or D4-D6 transfer.
+- No S8.12 grouping-map/Mirsky result.
+- No Frozen Core/Frozen Architecture change or architecture integration.
+
+The next task is to combine the projection estimate with the
+existing |partial_kappa g|<327/100 bound to prove Hausdorff
+stability of D_kappa below 0.98, then derive objective derivative
+bounds for minimizer-free value-function stability.
+
+No Active Research Register phase promotion.
+No architecture integration.
+
+END OF I.53
