@@ -1,0 +1,204 @@
+OMEGA-ISOP
+RL-027 SESSION HANDOFF
+DATE: 2026-12-22
+VERSION: I.58 / HASH-RECONCILED
+REPOSITORY: https://github.com/naydenov54-netizen/OMEGA-ISOP
+BRANCH: main
+LANGUAGE: Bulgarian
+
+======================================================================
+1. LIVE REPOSITORY STATE
+======================================================================
+
+HEAD immediately before this handoff commit:
+3de5bbf7c6ee3f4c6caf5039588fd61adda50b2b
+
+Branch main confirmed.
+
+Latest research checkpoint:
+I.57 — S8.12 GROUPING-COMPATIBILITY PENALTY AND CORRECTED SPECTRAL BOUND
+
+Path:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8-12-GROUPING-COMPATIBILITY-PENALTY-AND-CORRECTED-SPECTRAL-BOUND-2026-12-22-v0.1.txt
+Git blob SHA-1:
+d3f57d49c661d1f03bdc5e84c242d84676e01ea9
+SHA-256:
+018c4d62467828e2e1185d61b9174f042d2163bbd149b6ef1de24f92aec7ba55
+Commit:
+d67fd081cfce008938aaf98db426a44d126bb460
+Classification: PROVED (diagnostic decomposition and conditional bound).
+
+Governance blobs:
+Active Research Register:
+830edfeb1474688b1301b7a8c94f0ff4bb825642
+Worklist v0.31:
+85f8efd676fcc2187307d999349ba274516dfa8e
+Checkpoint Ledger:
+f22039b4fc469ee0c46bba9319b1a742c97d8263
+Evidence Registry:
+669ab7e5ff4926d133f04fc20776871ccc033498
+Active State:
+38fcc247b2d0950dac9a246639bcaac003a58615
+Current Chat Buffer:
+a6079616ff3fb3181f8d342694f59e39e610430d
+
+Ledger contains 20 records, including the I.56 metadata correction.
+Evidence Registry contains 93 artifacts and 48 verification events.
+Current Chat Buffer is ACTIVE / OPEN. Do not clear.
+
+======================================================================
+2. I.55 — N2-B.4 ENDPOINT CLOSURE
+======================================================================
+
+Path:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B4-ENDPOINT-LIPSCHITZ-CLOSURE-2026-12-22-v0.1.txt
+Git blob SHA-1:
+e7c44d2904191b6a96d10ac36e3028c2d14f3902
+SHA-256:
+77c80a2c1b067229fb3f66f650b3d0fb803a1e03c35718bde225cff2dd902522
+Commit:
+404353ffec76b645351215194ce0d8a585860065
+Classification: PROVED, not INDEPENDENTLY VERIFIED.
+
+For d=4, source-reconciled N2-B.4:
+
+  |m(kappa)-m(kappa0)|<=C_*|kappa-kappa0|
+
+on [2*ln(2),4*ln(2)], with finite C_*=C3/2, and
+
+  m(4*ln(2))=0.
+
+Together with I.48 and I.54, m is Lipschitz on (0,4*ln(2)].
+No numerical value or optimality of C_* is claimed; no executable
+or exact-rational verifier is claimed.
+
+======================================================================
+3. I.56 — FERRERS COMPATIBILITY CRITERION
+======================================================================
+
+Path:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8-12-MIRSKY-GROUPING-FERRERS-COMPATIBILITY-CRITERION-2026-12-22-v0.1.txt
+Git blob SHA-1:
+ada379af70143447a93f233d8ddb1fd777a483c0
+CORRECT SHA-256:
+eef758ac226bf51ca969236363c2a7c05044cbbbf35a4435a6e18ec0fb976734
+Commit:
+722fabc67d9f64095b678519c61215fbdddb15a0
+
+Audit:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8-12-MIRSKY-GROUPING-FERRERS-COMPATIBILITY-CRITERION-2026-12-22-v0.1.txt
+Git blob SHA-1:
+09c58501dd8439eebc2ef4039c61494981476f79
+CORRECT SHA-256:
+7cb6aa2161c6a0fb8ef89aa86990bf1e0315f98826eed4ef0b47cff998db69be
+
+The q largest product cells p_i*t'_j can be tie-broken as a
+Ferrers order ideal with row-prefix lengths n_1>=...>=n_d.
+For arbitrary groups of capacity at most d, the exact sorted
+Mirsky matching is collision-free groupable iff n_1<=m=ceil(q/d).
+For consecutive blocks, the additional exact condition is
+q-n_1+1<=d*(m-n_1+1).
+
+The S812-12 counterexample has d=2,q=4,m=2 and profile n=(3,1),
+so n_1>m.
+
+IMPORTANT METADATA CORRECTION:
+The SHA-256 values originally recorded for I.56 were wrong.
+The corrected values above were recomputed from exact live GitHub
+read-back bytes. Git blob SHA-1, commits, file contents, proof and
+classification are unchanged. The Worklist, Register, Ledger,
+Evidence Registry, Active State and Buffer all contain the
+correction. The older I.56 and I.57 session handoffs are superseded
+for I.56 SHA-256 metadata by this I.58 handoff.
+
+======================================================================
+4. I.57 — COMPATIBILITY PENALTY AND CORRECTED BOUND
+======================================================================
+
+Path:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8-12-GROUPING-COMPATIBILITY-PENALTY-AND-CORRECTED-SPECTRAL-BOUND-2026-12-22-v0.1.txt
+Git blob SHA-1:
+d3f57d49c661d1f03bdc5e84c242d84676e01ea9
+SHA-256:
+018c4d62467828e2e1185d61b9174f042d2163bbd149b6ef1de24f92aec7ba55
+Commit:
+d67fd081cfce008938aaf98db426a44d126bb460
+Classification: PROVED.
+
+Define D_M as unrestricted sorted Mirsky cost and C_grp as the
+minimum pre-pushforward L1 cost over grouping-compatible
+assignments. Set
+
+  kappa_grp=C_grp-D_M>=0.
+
+Then kappa_grp=0 iff an unrestricted Mirsky-optimal matching is
+grouping-compatible. I.56 gives the exact Ferrers criterion.
+
+L1 contraction and triangle inequality give
+
+  delta_spec^(pad)
+  <=min_pi||p-pi(alpha_kappa)||_1+C_grp
+
+and hence
+
+  delta_spec^(pad)
+  <=Omega_d,kappa(epsilon)
+    +4*sqrt(eta(epsilon))
+    +kappa_grp.
+
+For S812-12:
+D_M=tau=0.00000284,
+C_grp>=0.0062,
+kappa_grp>=0.00619716.
+
+This is a corrected diagnostic inequality, not a positive
+purity-gap theorem. No general upper bound or continuity modulus
+for kappa_grp is proved.
+
+======================================================================
+5. S8.12 CLAIM-LEVEL STATUS
+======================================================================
+
+REFUTED:
+- universal post-grouping 2*tau estimate;
+- candidate delta_spec<=Omega+4*sqrt(eta) inequality.
+
+NOT ESTABLISHED:
+- universal impossibility of every state-specific grouping;
+- state-specific compatibility outside S812-12;
+- any general upper bound or continuity modulus for kappa_grp.
+
+PROVED:
+- I.56 exact sorted-Mirsky/Ferrers compatibility criterion;
+- I.57 diagnostic penalty kappa_grp>=0 and corrected padded
+  spectral inequality with the extra kappa_grp term.
+
+Do not identify delta_spec with delta_spec^(pad), delta_bar or
+delta_full.
+
+======================================================================
+6. SEPARATE S812-10 LINE
+======================================================================
+
+The repo master handoff v5.8 makes S812-10 general-d explicit
+finite-epsilon modulus the Phase 2 priority and explicitly excludes
+the grouping/Mirsky route for that claim.
+
+The user-supplied M3.2 priority for grouping-map audit is a separate
+research line only. Keep the two lines strictly separate.
+
+======================================================================
+7. NEXT TASK
+======================================================================
+
+Seek a state-specific upper bound or continuity modulus for
+kappa_grp, or characterize a regime in which the Ferrers criterion
+forces kappa_grp=0.
+
+Do not attempt the refuted universal 2*tau/Phi estimates.
+Do not infer universal state-specific impossibility from the one
+quantum counterexample.
+No Frozen Core/Frozen Architecture changes, no architecture
+integration, no formal RL/CE/CE-V promotion.
+
+END OF SESSION HANDOFF
