@@ -1,0 +1,253 @@
+OMEGA-ISOP
+RL-027 / S8.12
+GROUPING-COMPATIBILITY PENALTY AND CORRECTED SPECTRAL BOUND
+DATE: 2026-12-22
+VERSION: v0.1
+CLASSIFICATION: PROVED (diagnostic decomposition and conditional bound)
+SCOPE: finite d>=2, q=rank(beta_B), m=ceil(q/d)
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+ARCHITECTURE INTEGRATION: NONE
+
+======================================================================
+1. PURPOSE
+======================================================================
+
+I.56 characterizes when the exact sorted Mirsky-optimal matching
+can be preserved by a collision-free grouping. When it cannot,
+the unrestricted Mirsky distance alone does not control the
+best grouping-compatible assignment.
+
+This audit defines a non-canonical, state-specific compatibility
+penalty and derives the exact corrected inequality that the
+candidate compression route would need.
+
+No universal estimate for this penalty is claimed.
+
+======================================================================
+2. DEFINITIONS
+======================================================================
+
+Let q=rank(beta_B), m=ceil(q/d), and let
+
+  p=spec(rho_A),
+  t'=normalized truncated spec(rho_E),
+
+with p sorted and t' padded with zeros to exactly q components.
+Let
+
+  P=p tensor t'
+
+be indexed by the d*q cells (i,j).
+
+Let b^0 be the q positive eigenvalues of beta_B padded with zeros
+to d*q components.
+
+A grouping g is a partition [q]=J_1 union ... union J_m with
+|J_g|<=d. Its coordinate pushforward is
+
+  f_g(i,j)=(i,g(j)).
+
+A permutation/coordinate assignment pi is g-compatible if the
+q positive coordinates of pi(b^0) lie in distinct output bins
+(i,g), so that the pushforward of pi(b^0) is exactly b padded
+with zeros to d*m components, up to an output permutation.
+
+Define the unrestricted Mirsky cost:
+
+  D_M(b,p,t')=
+  min_pi ||pi(b^0)-P||_1
+  =||sort(b^0)-sort(P)||_1.
+
+Define the best grouping-compatible pre-pushforward cost:
+
+  C_grp(b,p,t')=
+  min over groupings g
+  min over g-compatible pi
+  ||pi(b^0)-P||_1.
+
+The set of groupings and permutations is finite. It is nonempty:
+each group has at most d columns and hence d output bins; the q
+positive b coordinates can be assigned at most one per output bin
+because q<=d*m.
+
+Define the compatibility penalty:
+
+  kappa_grp=C_grp-D_M.
+
+This is a diagnostic quantity only. It is not a canonical spectral
+defect and is not integrated into Frozen Architecture.
+
+======================================================================
+3. BASIC PROPERTIES
+======================================================================
+
+Since the compatible assignments form a subset of all coordinate
+permutations,
+
+  C_grp>=D_M,
+  kappa_grp>=0.
+
+Because the minimizations are finite, equality holds precisely
+when at least one unrestricted Mirsky-optimal matching is
+grouping-compatible:
+
+  kappa_grp=0
+  iff
+  there exists a sorted Mirsky-optimal matching and a grouping
+  that is collision-free for its positive support.
+
+For a fixed Ferrers tie-breaking with row profile n_i, I.56 gives:
+
+  arbitrary groups: compatibility iff n_1<=m;
+
+  consecutive blocks: compatibility iff
+  n_1<=m and q-n_1+1<=d*(m-n_1+1).
+
+If the q-th product value is tied, the criterion is applied to
+each admissible Ferrers tie-breaking. Existence of a compatible
+optimal matching is equivalent to at least one such tie-breaking
+satisfying the relevant condition.
+
+If no sorted Mirsky-optimal matching is compatible, then
+kappa_grp>0. No quantitative lower bound follows from I.56 alone.
+
+======================================================================
+4. GROUPING CONTRACTION AND CORRECTED BOUND
+======================================================================
+
+For a grouping g, define
+
+  u_g=(SUM_{j in J_1}t'_j,...,SUM_{j in J_m}t'_j).
+
+The deterministic pushforward is stochastic and satisfies
+
+  f_g(P)=p tensor u_g.
+
+For a g-compatible assignment pi,
+
+  f_g(pi(b^0))=b padded to d*m components,
+
+up to a permutation. L1 contraction therefore gives
+
+  ||b^pad-p tensor u_g||_1
+  <=||pi(b^0)-P||_1.
+
+Taking a minimizing compatible pair yields
+
+  min_{u in simplex_m,pi_out}
+  ||b^pad-pi_out(p tensor u)||_1
+  <=C_grp.
+
+Let alpha_kappa be the entropy-purity optimizer. Since
+
+  ||p tensor u-alpha_kappa tensor u||_1
+  =||p-alpha_kappa||_1,
+
+the triangle inequality gives
+
+  delta_spec^(pad)
+  <=min_pi||p-pi(alpha_kappa)||_1+C_grp.
+
+Under the original epsilon notation and the definition of
+Omega_d,kappa(epsilon),
+
+  min_pi||p-pi(alpha_kappa)||_1<=Omega_d,kappa(epsilon).
+
+Hence the corrected estimate is
+
+  delta_spec^(pad)
+  <=Omega_d,kappa(epsilon)+C_grp.
+
+By definition C_grp=D_M+kappa_grp. Under the established Mirsky
+and truncation estimates,
+
+  D_M<=2*tau,
+  tau<=2*sqrt(eta(epsilon)).
+
+Therefore
+
+  delta_spec^(pad)
+  <=Omega_d,kappa(epsilon)
+    +4*sqrt(eta(epsilon))
+    +kappa_grp.
+
+This is the corrected form of the candidate compression inequality.
+The previously claimed Phi bound omits kappa_grp. It is recovered
+only in the compatible regime kappa_grp=0.
+
+If q is divisible by d, the padded defect in this display agrees
+with the original delta_spec under the canonical definition.
+If q is not divisible by d, the conclusion is only for
+delta_spec^(pad). No identification is made.
+
+======================================================================
+5. S812-12 QUANTUM COUNTEREXAMPLE
+======================================================================
+
+The independently verified S812-12 state has
+
+  d=2, q=4, m=2,
+  p=(0.9999,0.0001),
+  t'=(0.9929,0.0040,0.0031,0).
+
+Its unrestricted Mirsky cost is
+
+  D_M=tau=71/25000000=0.00000284.
+
+The independent counterexample audit proves for every u in
+simplex_2 and every permutation pi:
+
+  ||b-pi(p tensor u)||_1>=0.0062.
+
+Every grouping-compatible assignment pushes forward to one such
+vector p tensor u. By L1 contraction, its pre-pushforward cost
+cannot be smaller. Thus
+
+  C_grp>=0.0062.
+
+Consequently
+
+  kappa_grp=C_grp-D_M
+  >=0.0062-0.00000284
+  =0.00619716
+  =154929/25000000.
+
+The compatibility penalty is therefore strictly positive and
+large in this state. This is consistent with I.56, whose Ferrers
+profile is n=(3,1), with n_1=3>m=2.
+
+======================================================================
+6. CLAIM-LEVEL STATUS
+======================================================================
+
+PROVED:
+- C_grp is well-defined and finite for each fixed finite input.
+- C_grp>=D_M and kappa_grp>=0.
+- kappa_grp=0 exactly when an unrestricted Mirsky-optimal
+  matching is compatible with an allowed grouping.
+- I.56 gives the exact Ferrers row-occupancy criterion for that
+  equality.
+- The corrected inequality
+  delta_spec^(pad)<=Omega+4*sqrt(eta)+kappa_grp
+  follows under the existing source conditions.
+- In the S812-12 counterexample,
+  kappa_grp>=0.00619716.
+
+NOT ESTABLISHED:
+- A general upper bound on kappa_grp in terms of epsilon, tau,
+  eta or other previously established quantities.
+- kappa_grp->0 as epsilon->0 in the admissible quantum domain.
+- A replacement positive purity-gap modulus from this inequality.
+- Any universal post-grouping 2*tau estimate or candidate Phi bound.
+
+The universal post-grouping 2*tau estimate and the candidate
+delta_spec<=Omega+4*sqrt(eta) inequality remain REFUTED.
+Universal impossibility of all state-specific grouping assignments
+remains NOT ESTABLISHED.
+
+No identification of delta_spec, delta_spec^(pad), delta_bar or
+delta_full. No use for S812-10 general-d modulus. No Frozen Core/
+Frozen Architecture change, architecture integration or formal
+RL/CE/CE-V promotion.
+
+END OF AUDIT
