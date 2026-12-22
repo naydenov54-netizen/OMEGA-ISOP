@@ -7,7 +7,7 @@ PURPOSE: Временна непрекъснатост за отделната �
 REPOSITORY
 Repository: naydenov54-netizen/OMEGA-ISOP
 Branch: main
-Last verified HEAD before this buffer refresh: 53900891bec2e9e28ef467c45e154ee254fad320
+Last verified HEAD before this buffer refresh: 340dff20bac3f02951745e5bfa7a840e04047037
 Canonical protocol:
 GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
 Live Git Blob SHA-1: c0d426ecfbbb8bfc2959b960e155705655ff15b7
@@ -139,5 +139,47 @@ The conditional estimate is proved for the exact parameterization/objective in t
 
 NEXT:
 Locate or establish the controlling canonical N2-B.4 definition and reconcile it with the v0.1 audit. If it agrees, the conditional lemma can be assessed for canonical adoption; otherwise audit the exact difference. I.47 remains the last research checkpoint; its optional CLI-wrapper task is separate.
+
+
+N2-B.4 SOURCE PROVENANCE RECONCILIATION — 2026-12-22
+Audit:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B4-SOURCE-PROVENANCE-AND-DEFINITION-RECONCILIATION-2026-12-22-v0.1.txt
+Git Blob SHA-1: a5da238b116525d9862db0af1152ffecd73ba306
+Commit: 32703410ddd8535db1854998bd72a48a66dc22ee
+Evidence Registry update: fbd79c4b1e581a482f2781eacaab8a71d63f5937
+Active State update: 340dff20bac3f02951745e5bfa7a840e04047037
+
+SOURCE CHAIN RECONCILED:
+1. N2-C.1 analytic endpoint reduction:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-S812-10-N2-C1-CONSTANTS-ENDPOINT-REDUCTION-2026-12-18-v0.1.txt
+Blob SHA-1: a80e1d2ace08eba5dad2535cff3534ce240f0eda
+Defines n=d-1, s0=kappa/2, s1=(s0+ln d)/2, f_d, x0=x_s0, xmin=x_s1, Lmax, rho0, c0, C and exact r0=min(A,B,E).
+For d=4,n=3:
+f4(x0)=kappa/2
+f4(xmin)=kappa/4+ln(4)/2
+R=3x/(1-x), rho0=M(xmin)/(6L(xmin)),
+c0=(1-xmin)M(xmin)/3, C=2(1+3rho0)/3,
+A=(xmin-1/4)/2, B=c0/[2(8/3+C*Lmax)],
+E=rho0^2(1-x0)/(2*Lmax).
+
+2. N2-B.3 d=4 target:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S812-10-N2-B3-EPSILON-FAR-D4-K1-CERTIFICATE-AND-INDEPENDENT-AUDIT-2026-12-19-v0.1.txt
+Blob SHA-1: 5be41fcbdb77ff3767ecb3e3e7db8184035a7d11
+Defines P4, f4, v, G_tilde, F3 via phi3(y)=h(y)+(1-y)ln2 and the original feasible constraints.
+
+3. Fixed-square chart:
+The exact chart x=xmin+u(x0-xmin), t=1/4+s(x-r0-1/4), 0<=u,s<=1 was user-supplied for the separate N2-B.4 line. It is the exact pullback of the N2-B.3 x/t rectangle.
+
+SEMANTIC DISTINCTION:
+Exact r0(kappa)=min(A,B,E) is not the conservative rational proof-tuple r0_lower used for safe pruning in interval certificates. N2-B.4 chart uses exact r0(kappa). The N2-B.4 rational audit proves A>E and B>E uniformly, so r0=E on [0.99,1.01].
+
+OBJECTIVE/CLAMP:
+N2-B.3 G_tilde and N2-B.4 G agree on the feasible set because 0<=v<=ln(3). The N2-B.4 clamp extension only defines off-feasible comparisons and does not change feasible values.
+
+CONCLUSION:
+No definitional discrepancy found. The conditional minimizer-free value-function lemma is applicable to the source-reconciled N2-B.4 line on kappa in [0.99,1.01]:
+|m(kappa)-m(kappa0)| <= (253837/45000)|kappa-kappa0| < 5.65|kappa-kappa0|.
+
+No mathematical checkpoint, Worklist registration, Active Research Register promotion, or Frozen Architecture/Core change. No general-kappa extension.
 
 END CURRENT CHAT BUFFER
