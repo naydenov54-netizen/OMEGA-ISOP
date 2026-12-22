@@ -1119,3 +1119,76 @@ The formal checkpoint update sequence is complete.
 
 The buffer remains OPEN and is not cleared in this chat.
 ======================================================================
+
+
+======================================================================
+CONTINUITY UPDATE — S8.12 I.56 FERRERS GROUPING CRITERION — 2026-12-22
+======================================================================
+
+NEW CHECKPOINT
+Sequence: I.56
+Classification: PROVED (exact combinatorial criterion).
+Scope: finite d>=2, q=rank(beta_B), m=ceil(q/d), t' padded to q.
+
+For the q largest cells of P_ij=p_i*t'_j, choose a sorted
+Mirsky-optimal tie-breaking whose selected set is a Ferrers order
+ideal with row-prefix lengths n_1>=...>=n_d.
+
+Arbitrary capacity-d grouping preserves this exact sorted matching
+without collisions iff:
+
+  n_1<=m.
+
+Consecutive nonempty interval grouping preserves it iff:
+
+  n_1<=m
+  and q-n_1+1<=d*(m-n_1+1).
+
+Checkpoint:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8-12-MIRSKY-GROUPING-FERRERS-COMPATIBILITY-CRITERION-2026-12-22-v0.1.txt
+Git blob SHA-1: ada379af70143447a93f233d8ddb1fd777a483c0
+SHA-256: a10ebd125aeecb9a5a1c2c4a80bec99ad97d655ed049500b188f3ee58b12bb0a
+Commit: 722fabc67d9f64095b678519c61215fbdddb15a0
+
+Audit:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8-12-MIRSKY-GROUPING-FERRERS-COMPATIBILITY-CRITERION-2026-12-22-v0.1.txt
+Git blob SHA-1: 09c58501dd8439eebc2ef4039c61494981476f79
+SHA-256: ef09deea49fc8ddd361dc2a1deedfdea4e4656cd05626679a40eb4d9059b461b
+
+S812-12 counterexample:
+d=2, q=4, m=2,
+p=(0.9999,0.0001),
+t'=(0.9929,0.0040,0.0031,0),
+row profile n=(3,1), hence n_1=3>m=2.
+Thus no arbitrary capacity-2 grouping preserves the exact sorted
+Mirsky matching without collisions. The independent counterexample
+audit separately proves min_(pi,u)||b-pi(p tensor u)||_1>=0.0062
+>2*tau=0.00000568.
+
+LIMITATIONS:
+- This is not a quantitative bound for near-optimal compatible
+  matchings.
+- State-specific compatibility outside the counterexample remains
+  unresolved.
+- Universal post-grouping 2*tau and candidate Phi inequalities
+  remain REFUTED; universal impossibility of every grouping remains
+  NOT ESTABLISHED.
+- delta_spec, delta_spec^(pad), delta_bar and delta_full remain
+  distinct.
+- This result is separate from S812-10 general-d modulus, whose
+  governing handoff excludes the grouping/Mirsky route.
+- No Frozen Core/Frozen Architecture change or integration.
+
+NEXT:
+Derive or bound the state-specific compatibility penalty for
+near-optimal matchings, or find an alternative state-specific bound.
+Do not attempt the refuted universal estimate.
+
+GOVERNANCE:
+Worklist I.56 and Active Research Register section 42 appended.
+Ledger, Evidence Registry and Active State updates pending.
+
+BUFFER POLICY:
+Keep buffer OPEN; do not clear until later live recovery confirms
+all substantive work and all governance updates are archived.
+======================================================================
