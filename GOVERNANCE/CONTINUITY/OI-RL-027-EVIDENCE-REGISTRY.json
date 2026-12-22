@@ -906,6 +906,31 @@
       "git_blob_sha1": "63690c82384382be744fd8c41a83fe83f71fd4cc",
       "role": "Research checkpoint: explicit kappa interval Lipschitz bound and local-Lipschitz closure",
       "readback": "FETCHED_FROM_MAIN"
+    },
+    {
+      "id": "N2B4-LOW-KAPPA-BRANCH-E-VERIFIER-2026-12-22",
+      "path": "RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-BRANCH-E-LOW-KAPPA-EXACT-RATIONAL-VERIFIER-v0.1.py",
+      "git_blob_sha1": "4847d05eb6dcf64b4f8f760ee0ea9a7fe892a538",
+      "sha256": "720408f6f86748a4503c4129ce82bf1c559cb32f438dc8b1cc6f565455359a86",
+      "sha256_status": "RECOMPUTED_FROM_EXACT_AUTHORED_BYTES; GITHUB_READBACK_CONTENT_MATCHED_EXACTLY",
+      "role": "Exact Fraction scalar verifier for low-kappa branch identity r0=E",
+      "readback": "FETCHED_FROM_MAIN_EXACT",
+      "commit": "4d6c9e586fbb770c931b0c8a89269685dfd63788",
+      "execution": "Exact source content executed in Python; exit code 0; all assertions passed.",
+      "classification": "PROVED",
+      "scope": "d=4, 0<kappa<=0.98; exact scalar entropy/logarithm enclosures and rational comparison bounds for A>E and B>E."
+    },
+    {
+      "id": "N2B4-LOW-KAPPA-BRANCH-E-CHECKPOINT-2026-12-22",
+      "path": "RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B4-LOW-KAPPA-BRANCH-E-IDENTITY-2026-12-22-v0.1.txt",
+      "git_blob_sha1": "83705e03f3da7b7d5189d68f36dc08f9ae128ca7",
+      "sha256": "705fd6a0fa0c93a042988beba1b8b0b579e54c5eeef30c25eced0b2699a8effe",
+      "sha256_status": "RECOMPUTED_FROM_EXACT_AUTHORED_BYTES; GITHUB_READBACK_CONTENT_MATCHED_EXACTLY",
+      "role": "Research checkpoint I.50: proof that r0=E throughout 0<kappa<=0.98",
+      "readback": "FETCHED_FROM_MAIN_EXACT",
+      "commit": "3f171f613283f0970c8a8aa137c3fecb37a4bd34",
+      "classification": "PROVED",
+      "scope": "d=4, 0<kappa<=0.98; branch identity only, no value-function Lipschitz extension."
     }
   ],
   "verification_events": [
@@ -1267,6 +1292,18 @@
         "Не е доказано Lipschitz затваряне в kappa=4*ln(2) или продължение под 0.98.",
         "Не е general-d result и няма D2/D4-D6 transfer.",
         "Няма Frozen Architecture/Core промяна или архитектурна интеграция."
+      ]
+    },
+    {
+      "id": "N2B4-LOW-KAPPA-BRANCH-E-EXACT-RATIONAL-VERIFICATION-2026-12-22",
+      "artifact_id": "N2B4-LOW-KAPPA-BRANCH-E-CHECKPOINT-2026-12-22",
+      "event_type": "EXACT_RATIONAL_SCALAR_CERTIFICATE_AND_ANALYTIC_BRANCH_PROOF",
+      "status": "PROVED",
+      "details": "Точният Fraction verifier използва 120 atanh terms с явен рационален остатък и exit code 0. Сертифицирани са f4(0.8107)>ln2, f4(0.645)>0.245+ln2, f4(0.82)<ln2, ln(243/19)>5/2, ln(387/71)>169/100 и rho(0.82)<13/20. Аналитичната монотонност на f4 и rho, плюс точните алгебрични сравнения, дават A-E>36289/200000 и B/E>702/437>1. Следователно r0=E за d=4, 0<kappa<=0.98.",
+      "limitations": [
+        "Verifier checks the scalar rational enclosures; analytic monotonicity and algebraic comparison steps are explicitly proved in checkpoint I.50.",
+        "No second independent verifier implementation; do not label INDEPENDENTLY VERIFIED.",
+        "No proof yet of a uniform |h'(t)*t_kappa| bound or below-0.98 value-function Lipschitz extension."
       ]
     }
   ],
