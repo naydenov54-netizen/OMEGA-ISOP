@@ -4601,3 +4601,62 @@ Frozen Core/Frozen Architecture: UNCHANGED. Architecture integration:
 NONE.
 
 END OF I.51
+
+======================================================================
+I.52 - N2-B.4 LOW-KAPPA UNIFORM FULL CONSTRAINT DERIVATIVE
+DATE: 2026-12-22
+STATUS: PROVED
+======================================================================
+
+CLAIM:
+
+For the source-reconciled N2-B.4 line in d=4, using I.50-I.51,
+the full constraint derivative is uniformly bounded:
+|partial_kappa g_kappa(u,s)|<327/100=3.27
+for 0<kappa<=0.98 and all (u,s) in [0,1]^2.
+
+PRIMARY CHECKPOINT:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B4-LOW-KAPPA-FULL-CONSTRAINT-DERIVATIVE-2026-12-22-v0.1.txt
+Git blob SHA-1: 42726ab9a463eb2941a6c88d65122c708a5e7612
+Checkpoint commit: 248cbbce57b477e113c10c7d3e51189a2d1f687d
+SHA-256: 432ff763678b703cd4ff29f1d0de50d1564c1fafedd6f30e3fac2abd1d4b670e
+
+EXACT-RATIONAL VERIFIER:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-LOW-KAPPA-X-DERIVATIVE-VERIFIER-v0.1.py
+Git blob SHA-1: 989e69403199757ed7b8d32c2d0171bf32948fd5
+SHA-256: a8cb08befebdafa9740230b125a4df26b884e3bf5bad26fc636a1566ab68438e
+Exact read-back content matched. Exact Fraction execution exit code 0.
+
+PROOF SUMMARY:
+I.51 establishes |h'(t)*t_kappa|<41/20.
+The new weighted estimate splits the x_kappa terms:
+- (1-u)*L(x)/(4*Lm) < 175/338 < 13/25.
+- For u<=1/2, u*L(x)/(2*L0)<2/5.
+- For u>=1/2, u*L(x)/(2*L0)<7/10.
+Thus:
+L(x)*|x_kappa|<61/50.
+Therefore:
+|partial_kappa g|<41/20+61/50=327/100.
+
+LIMITATIONS:
+A uniform parameter derivative bound does not itself produce a
+projection/metric-regularity estimate for D_kappa. The earlier
+fixed-t coordinate reduction is not known to remain feasible over
+the entire low-kappa square. Thus the candidate projection constant
+50/3 and the below-0.98 value-function Lipschitz extension remain
+NOT ESTABLISHED. No second independent verifier implementation;
+status PROVED, not INDEPENDENTLY VERIFIED. No endpoint 4*ln(2),
+general-d, D2/D4-D6 transfer, Frozen Core/Frozen Architecture
+change, or architecture integration.
+
+NEXT:
+Construct a valid projection or metric-regularity estimate for
+D_kappa on the full low-kappa square, respecting both
+h(t)<=f4(x) and the chart constraint t<=x-r0-1/4.
+
+GOVERNANCE:
+Checkpoint I.52 added. Active Research Register promotion: NONE.
+Frozen Core/Frozen Architecture: UNCHANGED. Architecture integration:
+NONE.
+
+END OF I.52
