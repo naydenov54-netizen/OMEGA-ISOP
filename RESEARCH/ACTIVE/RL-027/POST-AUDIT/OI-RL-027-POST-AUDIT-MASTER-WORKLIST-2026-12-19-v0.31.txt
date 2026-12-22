@@ -4541,3 +4541,63 @@ Frozen Core/Frozen Architecture: UNCHANGED. Architecture integration:
 NONE.
 
 END OF I.50
+
+======================================================================
+I.51 - N2-B.4 LOW-KAPPA UNIFORM LOGARITHMIC DERIVATIVE-PRODUCT
+DATE: 2026-12-22
+STATUS: PROVED
+======================================================================
+
+CLAIM:
+
+For the source-reconciled N2-B.4 chart in d=4, using the proved
+branch identity r0=E from I.50, for all 0<kappa<=0.98 and
+(u,s) in [0,1]^2:
+
+|h'(t)*t_kappa| < 61253/30000 < 2.05.
+
+PRIMARY CHECKPOINT:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B4-LOW-KAPPA-UNIFORM-DERIVATIVE-PRODUCT-2026-12-22-v0.1.txt
+Git blob SHA-1: 28eb7cf51f17cfccbc4d18db1740176bbeffff15
+Checkpoint commit: ebbde67d014a3e1a7ab7dda3668e8f7d3e8f3aad
+SHA-256: d50d8698cee4692ce2518f31b70604670cabca80f6719c780df1daf32e4dfe94
+
+EXACT-RATIONAL VERIFIER:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-LOW-KAPPA-DERIVATIVE-LOG-PRODUCT-VERIFIER-v0.1.py
+Git blob SHA-1: e3741c52098bad391c61007198a0d20753ba06e3
+SHA-256: 7b406738cdafb283e7d2caa7de3c57dc77643f8877bac18d7b841ce8671f4eaf
+Exact read-back content matched the authored source. Exact Fraction
+execution returned exit code 0; all assertions passed.
+
+PROOF STRUCTURE:
+- I.50 supplies r0=E on the full low-kappa interval.
+- Implicit differentiation gives x_kappa=-(1-u)/(4*Lm)-u/(2*L0).
+- rho_R' and the compact xmin bounds give |rho'|<7/5.
+- Exact differentiation of E gives |E'|<0.095.
+- For s<=1/2, q=1-t>=3/8 and the product is <177/400.
+- For s>=1/2, q>=(1-x)/2. With D=ln(6/(1-x)), weighted
+  logarithmic estimates yield |x_kappa|*D<47/30 and
+  |E'|*D<4751/10000.
+- Therefore |h'(t)*t_kappa|<61253/30000<2.05.
+
+LIMITATIONS:
+This does not bound the remaining term L(x)*x_kappa in
+partial_kappa g=h'(t)*t_kappa+L(x)*x_kappa. Therefore it does not
+yet prove a uniform partial_kappa g bound, the candidate projection
+constant 50/3, or the below-0.98 value-function Lipschitz extension.
+No second independent verifier implementation; status PROVED, not
+INDEPENDENTLY VERIFIED. No endpoint 4*ln(2), general-d transfer,
+D2/D4-D6 transfer, Frozen Core/Frozen Architecture change, or
+architecture integration.
+
+NEXT:
+Prove a uniform weighted bound for L(x)*x_kappa, then derive a
+matching coordinate projection estimate and test the proposed 50/3
+constant.
+
+GOVERNANCE:
+Checkpoint I.51 added. Active Research Register promotion: NONE.
+Frozen Core/Frozen Architecture: UNCHANGED. Architecture integration:
+NONE.
+
+END OF I.51
