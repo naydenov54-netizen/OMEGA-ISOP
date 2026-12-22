@@ -1236,3 +1236,74 @@ near-optimal matchings, or find a narrower state-specific alternative.
 Do not attempt the refuted universal estimates.
 
 ======================================================================
+
+
+======================================================================
+CONTINUITY UPDATE — S8.12 I.57 COMPATIBILITY PENALTY — 2026-12-22
+======================================================================
+
+NEW CHECKPOINT
+Sequence: I.57
+Classification: PROVED (diagnostic decomposition and conditional
+spectral bound).
+
+Define:
+- D_M = unrestricted sorted Mirsky L1 cost between b^0 and
+  P=p tensor t';
+- C_grp = minimum pre-pushforward L1 cost over all allowed
+  groupings and coordinate assignments whose positive b^0 support
+  is collision-free;
+- kappa_grp=C_grp-D_M>=0.
+
+Grouping pushforward is stochastic and maps P to p tensor u_g
+and b^0 to b padded to d*m. Therefore:
+
+  delta_spec^(pad)
+  <=min_pi||p-pi(alpha_kappa)||_1+C_grp
+
+and hence
+
+  delta_spec^(pad)
+  <=Omega_d,kappa(epsilon)
+    +4*sqrt(eta(epsilon))
+    +kappa_grp.
+
+The old candidate Phi bound is recovered only if kappa_grp=0.
+I.56 gives the exact Ferrers criterion for that equality.
+
+For S812-12:
+D_M=tau=0.00000284,
+C_grp>=0.0062,
+kappa_grp>=0.00619716.
+
+Checkpoint:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8-12-GROUPING-COMPATIBILITY-PENALTY-AND-CORRECTED-SPECTRAL-BOUND-2026-12-22-v0.1.txt
+Git blob SHA-1: d3f57d49c661d1f03bdc5e84c242d84676e01ea9
+SHA-256: 018c4d62467828e2e1185d61b9174f042d2163bbd149b6ef1de24f92aec7ba55
+Commit: d67fd081cfce008938aaf98db426a44d126bb460
+
+Audit:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8-12-GROUPING-COMPATIBILITY-PENALTY-AND-CORRECTED-SPECTRAL-BOUND-2026-12-22-v0.1.txt
+Git blob SHA-1: 44e1b187eafacd59395e2eff6adbea35a26cba4b
+SHA-256: 8abbfdf9f372b602720c6cc141db08c857e623662aabdb80f956cc0f8d25d1a5
+
+LIMITATIONS:
+- kappa_grp is diagnostic, not a canonical spectral defect.
+- No general upper bound or continuity modulus for kappa_grp.
+- No positive purity-gap modulus follows yet.
+- Universal 2*tau/Phi estimates remain REFUTED.
+- Universal impossibility of all state-specific grouping remains
+  NOT ESTABLISHED.
+- delta_spec, delta_spec^(pad), delta_bar and delta_full remain
+  distinct.
+- No S812-10 transfer or architecture integration.
+
+NEXT:
+Seek a state-specific upper bound or continuity modulus for
+kappa_grp. Do not attempt the refuted universal estimate.
+
+GOVERNANCE:
+Worklist I.57 and Active Research Register section 43 appended.
+Ledger, Evidence Registry and Active State updates pending.
+Keep buffer OPEN and do not clear.
+======================================================================
