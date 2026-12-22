@@ -7,7 +7,7 @@ PURPOSE: Временна непрекъснатост за отделната �
 REPOSITORY
 Repository: naydenov54-netizen/OMEGA-ISOP
 Branch: main
-Last verified HEAD before this buffer refresh: 577f475a1b9bb3481ae37e01e0c20e2866598974
+Last verified HEAD before this buffer refresh: 53900891bec2e9e28ef467c45e154ee254fad320
 Canonical protocol:
 GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
 Live Git Blob SHA-1: c0d426ecfbbb8bfc2959b960e155705655ff15b7
@@ -97,10 +97,47 @@ dist_inf(z,D_kappa) <= (20/9)*[g_kappa(z)]_+
 and therefore d_H,infinity(D_kappa,D_kappa0)<1.943*|kappa-kappa0|.
 
 OVERALL STATUS:
-The parameter/derivative and projection dependencies are closed by the exact-rational subaudit. The full value-function estimate remains CANDIDATE because the repository has no separate canonical N2-B.4 defining-source file and the F3 envelope/clamp-objective convention still requires source matching.
+PROVED CONDITIONAL LEMMA for the exact parameterization and objective recorded in N2-B.4 audit v0.1. The F3 derivative envelope and clamp agreement on the feasible set are now analytically proved; exact rational objective and feasibility Lipschitz constants give the minimizer-free coefficient 253837/45000<5.65. Canonical-source adoption remains NOT VERIFIED because no separate canonical N2-B.4 defining-source file was found in the inspected repository.
 No checkpoint, Worklist registration, Active Register promotion, or Frozen Architecture/Core change. I.47 remains the last research checkpoint and its optional CLI-wrapper task remains separate.
 
 NEXT:
 Reconcile the exact N2-B.4 objective/clamp convention and F3 envelope bounds against their controlling primary source; only then reassess the full 5.65 value-function estimate.
+
+
+N2-B.4 F3 CLAMP / VALUE-FUNCTION CLOSURE — 2026-12-22
+Verifier:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-F3-CLAMP-LIPSCHITZ-VERIFIER-v0.1.py
+Git Blob SHA-1: 8eecc70943731df7a1d100337371dd75a2f0f915
+SHA-256: 56c57d85141d30a75e31ed622cbfa0cde1c9b43086b16416f0b8721925e5cd3d
+Verifier commit: 17f64bdd6aff1320bf6766067ef68c70b1d37e3e
+Exact GitHub read-back bytes executed in Python; exit code 0.
+
+Conditional proof:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B4-CONDITIONAL-MINIMIZER-FREE-VALUE-FUNCTION-CLOSURE-2026-12-22-v0.1.txt
+Git Blob SHA-1: 12a13cd58fa37e987db75b5d2278976a09cf6880
+Audit correction commit: fdcd487ae16f9339ad22674616a9b23bb6664624
+Evidence Registry commit: 5b3b5de820f91437874189283851026f535631b9
+Active State commit: 53900891bec2e9e28ef467c45e154ee254fad320
+
+F3 derivative proof:
+q(y)=3*ln(2y/(1-y))-4*(3y-1)
+q(1/3)=0
+q'(y)=3*(2y-1)^2/(y*(1-y))>=0
+Therefore -3/4<=F3'(s)<=0 and 1/3<=F3(s)<=1.
+F3_tilde(z)=F3(clamp(z,0,ln(3))) is globally 3/4-Lipschitz and equals F3 on every feasible point because 0<=v<=ln(3).
+
+Exact rational constants:
+|G_kappa|<0.727
+|G_u|<0.805
+|G_s|<1.724
+Lip_infinity(G)<2.53
+|partial_kappa g|<0.874
+Hausdorff coefficient =437/225<1.943
+Final value coefficient =253837/45000=5.640822222...<5.65
+
+The conditional estimate is proved for the exact parameterization/objective in the N2-B.4 v0.1 audit, on kappa in [0.99,1.01]. It is not a general-kappa theorem or a canonical-source adoption. No mathematical checkpoint, Worklist registration, Active Register promotion, or Frozen Architecture/Core change.
+
+NEXT:
+Locate or establish the controlling canonical N2-B.4 definition and reconcile it with the v0.1 audit. If it agrees, the conditional lemma can be assessed for canonical adoption; otherwise audit the exact difference. I.47 remains the last research checkpoint; its optional CLI-wrapper task is separate.
 
 END CURRENT CHAT BUFFER
