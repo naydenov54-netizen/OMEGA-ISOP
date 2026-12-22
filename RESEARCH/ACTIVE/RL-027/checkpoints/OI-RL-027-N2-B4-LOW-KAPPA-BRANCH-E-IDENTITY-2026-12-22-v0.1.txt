@@ -1,0 +1,218 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10 / N2-B.4
+LOW-KAPPA EXACT BRANCH IDENTITY r0(kappa)=E(kappa)
+DATE: 2026-12-22
+VERSION: v0.1
+CHECKPOINT SEQUENCE: I.50
+CLASSIFICATION: PROVED
+SCOPE: d=4, 0<kappa<=0.98; exact N2-C.1 constants and N2-B.4 chart
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+ARCHITECTURE INTEGRATION: NONE
+FORMAL RL REGISTRY / CE / CE-V PROMOTION: NONE
+
+======================================================================
+1. THEOREM
+======================================================================
+
+For the source-reconciled N2-B.4 parameterization in dimension d=4,
+for every 0<kappa<=0.98, the exact branch selector satisfies:
+
+r0(kappa)=min(A(kappa),B(kappa),E(kappa))=E(kappa).
+
+In particular, both comparisons are strict:
+A(kappa)>E(kappa), B(kappa)>E(kappa).
+
+This is a branch-identity result only. It does NOT establish a
+below-0.98 projection estimate, a uniform bound for
+h'(t)*t_kappa, or a below-0.98 Lipschitz extension of m.
+
+======================================================================
+2. SOURCE-RECONCILED DEFINITIONS
+======================================================================
+
+h(x)=-x*ln(x)-(1-x)*ln(1-x)
+f4(x)=h(x)+(1-x)*ln(3)
+f4'(x)=-L(x), L(x)=ln(3*x/(1-x)), for x>1/4.
+
+The two roots are uniquely defined by:
+f4(x0(kappa))=kappa/2
+f4(xmin(kappa))=kappa/4+ln(2).
+
+Write:
+R(x)=3*x/(1-x)
+L(x)=ln(R(x))
+M(x)=R(x)-1-L(x)
+rho0=M(xmin)/(6*L(xmin))
+c0=(1-xmin)*M(xmin)/3
+C=2*(1+3*rho0)/3
+A=(xmin-1/4)/2
+B=c0/[2*(8/3+C*L(x0))]
+E=rho0^2*(1-x0)/(2*L(x0))
+r0=min(A,B,E).
+
+These are the exact N2-C.1 definitions, not conservative proof-tuple
+surrogates. The N2-B.4 chart uses exact r0(kappa).
+
+======================================================================
+3. UNIFORM ROOT ENCLOSURES
+======================================================================
+
+Throughout 0<kappa<=0.98, f4 is strictly decreasing on (1/4,1).
+
+The exact rational scalar inequalities, certified by the verifier, are:
+f4(0.8107)>ln(2)
+f4(0.645)>0.245+ln(2)
+f4(0.82)<ln(2).
+
+Since 0<kappa/2<=0.49<ln(2), the x0 root equation implies:
+x0>0.8107.
+
+Since ln(2)<kappa/4+ln(2)<=0.245+ln(2), the xmin root equation
+and the two scalar comparisons imply:
+0.645<xmin<0.82.
+
+Consequently:
+1-x0<0.1893<0.19
+L(x0)>ln(243/19)>2.5
+1-xmin>0.18
+L(xmin)>ln(387/71)>1.69.
+
+The rational comparisons
+R(0.8107)>243/19 and R(0.645)=387/71
+are exact.
+
+======================================================================
+4. UNIFORM rho0 AND C BOUNDS
+======================================================================
+
+For R>1 define:
+rho(R)=(R-1-ln(R))/(6*ln(R)).
+
+Its derivative is:
+rho'(R)=[ln(R)-1+1/R]/[6*(ln(R))^2]>0,
+because ln(R)-1+1/R vanishes at R=1 and has derivative
+(R-1)/R^2>0.
+
+Since R(x) is strictly increasing and xmin<0.82:
+rho0<rho(0.82)<0.65.
+
+The final scalar inequality rho(0.82)<13/20 is certified exactly
+by the rational logarithm enclosure in the verifier.
+
+Therefore:
+C=2/3+2*rho0<2.
+
+======================================================================
+5. PROOF THAT A>E
+======================================================================
+
+From xmin>0.645:
+A=(xmin-1/4)/2
+  >(0.645-0.25)/2
+  =79/400
+  =0.1975.
+
+From rho0<0.65, 1-x0<0.19 and L(x0)>2.5:
+E=rho0^2*(1-x0)/(2*L(x0))
+  <(0.65^2*0.19)/5
+  =3211/200000
+  =0.016055.
+
+Thus:
+A-E>79/400-3211/200000
+    =36289/200000
+    >0.
+
+======================================================================
+6. PROOF THAT B>E
+======================================================================
+
+By the exact definition of rho0:
+M(xmin)=6*rho0*L(xmin).
+
+Hence:
+c0=2*(1-xmin)*rho0*L(xmin).
+
+Substituting into B/E gives the exact identity:
+B/E =
+2*(1-xmin)*L(xmin)*L(x0)
+/
+[rho0*(1-x0)*(8/3+C*L(x0))].
+
+The function L/(8/3+C*L) is increasing in L>0 and decreasing
+in C>0. Since L(x0)>2.5 and C<2:
+L(x0)/(8/3+C*L(x0))
+>2.5/(8/3+5)
+=15/46.
+
+Using also:
+1-xmin>9/50
+L(xmin)>169/100
+rho0<13/20
+1-x0<19/100,
+
+we obtain:
+B/E >
+(15/46) *
+[2*(9/50)*(169/100)] /
+[(13/20)*(19/100)]
+=702/437
+>1.
+
+Therefore B>E throughout the full interval.
+
+======================================================================
+7. EXACT-RATIONAL VERIFIER
+======================================================================
+
+Verifier:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-BRANCH-E-LOW-KAPPA-EXACT-RATIONAL-VERIFIER-v0.1.py
+
+Git blob SHA-1:
+4847d05eb6dcf64b4f8f760ee0ea9a7fe892a538
+
+SHA-256:
+720408f6f86748a4503c4129ce82bf1c559cb32f438dc8b1cc6f565455359a86
+
+The verifier uses exact Fraction arithmetic and 120 terms of the
+atanh logarithm series with an explicit positive rational remainder.
+It checks all scalar logarithm/entropy inequalities used above,
+the exact rational A and E comparison bounds, and B/E>702/437.
+
+The exact authored source was fetched back from live GitHub and its
+content matched byte-for-byte. The same exact source content was
+executed in Python; exit code 0 and all assertions passed.
+
+The verifier certifies the scalar inequalities. The monotonicity
+arguments and algebraic comparisons in Sections 3-6 are analytic
+proof steps recorded explicitly here. No claim of independent
+verification by a second implementation is made.
+
+======================================================================
+8. STATUS AND LIMITATIONS
+======================================================================
+
+PROVED:
+- x0>0.8107 and 0.645<xmin<0.82 on 0<kappa<=0.98.
+- rho0<0.65 and C<2 on this interval.
+- A>E and B>E uniformly.
+- Exact branch identity r0=E on 0<kappa<=0.98.
+
+NOT ESTABLISHED:
+- A uniform bound for |h'(t)*t_kappa| on the full square and interval.
+- The candidate projection constant 50/3.
+- A below-0.98 minimizer-free Lipschitz bound for m.
+- Continuity or Lipschitz closure at kappa=4*ln(2).
+- Any transfer to other dimensions, D2 or D4-D6.
+
+No change to Frozen Core/Frozen Architecture.
+No architecture integration.
+No S8.12 phase promotion.
+No modification of established rank(beta_B)>d results or grouping-map blocker.
+
+NEXT VALID ACTION:
+Use the now-proved identity r0=E to complete a uniform bound for
+h'(t)*t_kappa on 0<kappa<=0.98. Keep the kappa=4*ln(2) endpoint
+as a separate task.
+
+END OF I.50
