@@ -1,0 +1,208 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10 / N2-B.4
+LOW-KAPPA UNIFORM FULL CONSTRAINT-PARAMETER DERIVATIVE BOUND
+DATE: 2026-12-22
+VERSION: v0.1
+CHECKPOINT SEQUENCE: I.52
+CLASSIFICATION: PROVED
+SCOPE: d=4, 0<kappa<=0.98, (u,s) in [0,1]^2
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+ARCHITECTURE INTEGRATION: NONE
+FORMAL RL REGISTRY / CE / CE-V PROMOTION: NONE
+
+======================================================================
+1. THEOREM
+======================================================================
+
+For the source-reconciled N2-B.4 chart and exact branch identity
+r0=E, the constraint function:
+g_kappa(u,s)=h(t(kappa,u,s))-f4(x(kappa,u))
+
+satisfies:
+|partial_kappa g_kappa(u,s)|<327/100=3.27
+
+for every 0<kappa<=0.98 and every (u,s) in [0,1]^2.
+
+The proof combines I.51:
+|h'(t)*t_kappa|<41/20=2.05
+with the new weighted estimate:
+L(x)*|x_kappa|<61/50=1.22.
+
+This is a parameter-derivative bound only. It does not by itself
+establish a projection estimate or a value-function Lipschitz bound.
+
+======================================================================
+2. EXACT DECOMPOSITION
+======================================================================
+
+Since:
+g=h(t)-f4(x)
+f4'(x)=-L(x),
+
+we have:
+partial_kappa g
+=h'(t)*t_kappa+L(x)*x_kappa.
+
+Checkpoint I.51 proves uniformly:
+|h'(t)*t_kappa|<41/20.
+
+It remains to bound L(x)*|x_kappa|.
+
+The exact chart and implicit root derivatives give:
+x_kappa=-(1-u)/(4*Lm)-u/(2*L0),
+where:
+Lm=L(xmin)>1.69
+L0=L(x0)>2.5
+1-xmin>0.18
+b=1-x0>0
+x0>0.8107.
+
+Also:
+1-x=(1-u)*(1-xmin)+u*b.
+
+======================================================================
+3. FIRST WEIGHTED TERM
+======================================================================
+
+Since x<1:
+L(x)=ln(3*x/(1-x))<=ln(3/(1-x)).
+
+Put w=1-u. From 1-x>=0.18*w:
+L(x)<=ln(50/(3*w)).
+
+Using:
+ln(50/3)<3
+w*ln(1/w)<=1/e<1/2,
+
+we obtain:
+w*L(x)<3+1/2=7/2.
+
+Therefore:
+[(1-u)/(4*Lm)]*L(x)
+< (7/2)/(4*1.69)
+=175/338
+<13/25.
+
+The endpoint w=0 follows by continuity; the weighted term itself
+vanishes there.
+
+======================================================================
+4. SECOND WEIGHTED TERM
+======================================================================
+
+Consider:
+u*L(x)/(2*L0).
+
+Case I: 0<=u<=1/2.
+
+Then:
+1-x>=(1-u)*(1-xmin)>=0.09.
+
+Hence:
+L(x)<ln(100/3)<4.
+
+Therefore:
+u*L(x)/(2*L0)
+<(1/2)*4/(2*2.5)
+=2/5.
+
+Case II: 1/2<=u<=1.
+
+Since:
+1-x>=u*b,
+
+we have:
+L(x)<=ln(3/(u*b))
+     =L0+ln(1/(u*x0)).
+
+From u>=1/2 and x0>0.8107:
+1/(u*x0)<=20000/8107,
+and the exact rational logarithm verifier gives:
+ln(20000/8107)<1.
+
+Thus:
+L(x)<L0+1.
+
+Consequently:
+u*L(x)/(2*L0)
+<(1/2)*(1+1/L0)
+<(1/2)*(1+1/2.5)
+=7/10.
+
+Combining the two cases with the first weighted term:
+L(x)*|x_kappa|
+<175/338+7/10
+=1029/845
+<61/50
+=1.22.
+
+(The small-u case gives the stronger bound 1551/1690<0.92.)
+
+======================================================================
+5. FULL PARAMETER DERIVATIVE
+======================================================================
+
+By the triangle inequality and I.51:
+|partial_kappa g|
+<=|h'(t)*t_kappa|+L(x)*|x_kappa|
+<41/20+61/50
+=327/100
+=3.27.
+
+Thus the full parameter derivative of the constraint is uniformly
+bounded on the complete square for 0<kappa<=0.98.
+
+======================================================================
+6. EXACT-RATIONAL VERIFIER
+======================================================================
+
+Verifier:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-LOW-KAPPA-X-DERIVATIVE-VERIFIER-v0.1.py
+
+Git blob SHA-1:
+989e69403199757ed7b8d32c2d0171bf32948fd5
+
+SHA-256:
+a8cb08befebdafa9740230b125a4df26b884e3bf5bad26fc636a1566ab68438e
+
+The verifier uses exact Fraction arithmetic and 120 terms of the
+atanh logarithm series with an explicit positive rational remainder.
+It checks the scalar logarithm inequalities, exact rational weighted
+bounds, and the final coefficient 327/100.
+
+Exact GitHub read-back content matched the authored source
+byte-for-byte. The exact source content was executed in Python;
+exit code 0 and all assertions passed.
+
+The verifier certifies scalar inequalities. The weighted estimates
+and derivative decomposition are analytic proof steps written
+explicitly above. No second independent verifier implementation
+is claimed.
+
+======================================================================
+7. STATUS AND LIMITATIONS
+======================================================================
+
+PROVED:
+- L(x)*|x_kappa|<61/50 on the full square and low-kappa interval.
+- |partial_kappa g|<327/100 on d=4, 0<kappa<=0.98.
+
+NOT ESTABLISHED:
+- A valid projection map from every point outside D_kappa to D_kappa.
+- The candidate projection constant 50/3.
+- A below-0.98 minimizer-free value-function Lipschitz extension.
+- Continuity or Lipschitz closure at kappa=4*ln(2).
+- General-d, D2 or D4-D6 transfer.
+
+No Frozen Core/Frozen Architecture change.
+No architecture integration.
+No S8.12 phase promotion.
+
+NEXT VALID ACTION:
+Construct and prove a projection/metric-regularity estimate for
+D_kappa. The earlier fixed-t coordinate reduction is not
+automatically valid throughout the low-kappa chart; do not assume it.
+Only after a valid projection is established may the value-function
+Lipschitz comparison be closed.
+
+END OF I.52
