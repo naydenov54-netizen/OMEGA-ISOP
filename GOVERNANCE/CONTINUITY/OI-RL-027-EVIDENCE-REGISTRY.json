@@ -931,6 +931,31 @@
       "commit": "3f171f613283f0970c8a8aa137c3fecb37a4bd34",
       "classification": "PROVED",
       "scope": "d=4, 0<kappa<=0.98; branch identity only, no value-function Lipschitz extension."
+    },
+    {
+      "id": "N2B4-LOW-KAPPA-DERIVATIVE-LOG-PRODUCT-VERIFIER-2026-12-22",
+      "path": "RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-LOW-KAPPA-DERIVATIVE-LOG-PRODUCT-VERIFIER-v0.1.py",
+      "git_blob_sha1": "e3741c52098bad391c61007198a0d20753ba06e3",
+      "sha256": "7b406738cdafb283e7d2caa7de3c57dc77643f8877bac18d7b841ce8671f4eaf",
+      "sha256_status": "RECOMPUTED_FROM_EXACT_AUTHORED_BYTES; GITHUB_READBACK_CONTENT_MATCHED_EXACTLY",
+      "role": "Exact Fraction scalar verifier for low-kappa logarithmic derivative-product bound",
+      "readback": "FETCHED_FROM_MAIN_EXACT",
+      "commit": "85783ebdf534f2476013445d1ebfeccc2dcbc0a9",
+      "execution": "Exact source content executed in Python; exit code 0; all assertions passed.",
+      "classification": "PROVED",
+      "scope": "d=4, 0<kappa<=0.98, (u,s) in [0,1]^2; scalar bounds supporting |h'(t)*t_kappa|<61253/30000."
+    },
+    {
+      "id": "N2B4-LOW-KAPPA-DERIVATIVE-PRODUCT-CHECKPOINT-2026-12-22",
+      "path": "RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B4-LOW-KAPPA-UNIFORM-DERIVATIVE-PRODUCT-2026-12-22-v0.1.txt",
+      "git_blob_sha1": "28eb7cf51f17cfccbc4d18db1740176bbeffff15",
+      "sha256": "d50d8698cee4692ce2518f31b70604670cabca80f6719c780df1daf32e4dfe94",
+      "sha256_status": "RECOMPUTED_FROM_EXACT_AUTHORED_BYTES; GITHUB_READBACK_CONTENT_MATCHED_EXACTLY",
+      "role": "Research checkpoint I.51: uniform low-kappa bound for h'(t)*t_kappa",
+      "readback": "FETCHED_FROM_MAIN_EXACT",
+      "commit": "ebbde67d014a3e1a7ab7dda3668e8f7d3e8f3aad",
+      "classification": "PROVED",
+      "scope": "d=4, 0<kappa<=0.98 and full square; derivative-product bound only."
     }
   ],
   "verification_events": [
@@ -1304,6 +1329,18 @@
         "Verifier checks the scalar rational enclosures; analytic monotonicity and algebraic comparison steps are explicitly proved in checkpoint I.50.",
         "No second independent verifier implementation; do not label INDEPENDENTLY VERIFIED.",
         "No proof yet of a uniform |h'(t)*t_kappa| bound or below-0.98 value-function Lipschitz extension."
+      ]
+    },
+    {
+      "id": "N2B4-LOW-KAPPA-DERIVATIVE-PRODUCT-EXACT-RATIONAL-VERIFICATION-2026-12-22",
+      "artifact_id": "N2B4-LOW-KAPPA-DERIVATIVE-PRODUCT-CHECKPOINT-2026-12-22",
+      "event_type": "EXACT_RATIONAL_SCALAR_CERTIFICATE_AND_ANALYTIC_DERIVATIVE_BOUND",
+      "status": "PROVED",
+      "details": "Точният Fraction verifier с 120 atanh terms и явен рационален остатък преминава с exit code 0. Аналитично са доказани |rho'|<7/5, |E'|<0.095; разделянето s<=1/2 и s>=1/2 и претеглените логаритмични оценки дават |h'(t)*t_kappa|<61253/30000<2.05 за целия квадрат и 0<kappa<=0.98.",
+      "limitations": [
+        "Не е доказан равномерен bound за L(x)*x_kappa и следователно не е затворен целият partial_kappa g.",
+        "Не е доказана projection estimate или value-function Lipschitz extension под 0.98.",
+        "No second independent verifier implementation; do not label INDEPENDENTLY VERIFIED."
       ]
     }
   ],
