@@ -1,0 +1,384 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10 / N2-B.4
+INDEPENDENT SOURCE-BASED ANALYTIC AUDIT OF THE UPPER ENDPOINT
+DATE: 2026-12-22
+VERSION: v0.2
+CLASSIFICATION: PROVED
+SCOPE: d=4, source-reconciled N2-B.4, kappa in [2*ln(2),4*ln(2)]
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+ARCHITECTURE INTEGRATION: NONE
+
+======================================================================
+1. AUDIT CONCLUSION
+======================================================================
+
+The endpoint argument in audit v0.1 is mathematically closable from
+the source definitions. This v0.2 supplies the uniform regularity
+details that v0.1 only asserted.
+
+For
+  kappa_* = 4*ln(2),
+  z = sqrt(kappa_*-kappa),
+  m(kappa)=min_{w in D_kappa} G(kappa,w),
+
+there exists a finite constant C_* such that
+
+  |m(kappa)-m(kappa0)| <= C_* |kappa-kappa0|
+
+for all kappa,kappa0 in [2*ln(2),kappa_*], and
+
+  m(kappa_*)=0.
+
+The proof is analytic and uses compactness to define finite constants.
+No numerical value for C_* is claimed. No exact-rational endpoint
+verifier is needed for this compactness-based argument; no verifier
+execution or independent implementation is claimed.
+
+======================================================================
+2. SOURCE DEFINITIONS AND ENDPOINT ROOTS
+======================================================================
+
+Use the reconciled N2-B.4 definitions:
+
+  h(x)=-x*ln(x)-(1-x)*ln(1-x)
+  f4(x)=h(x)+(1-x)*ln(3)
+  f4'(x)=-L(x)
+  L(x)=ln(3*x/(1-x))
+  P4(x)=x^2+(1-x)^2/3
+
+  f4(x0)=kappa/2
+  f4(xmin)=ln(2)+kappa/4
+
+  R(x)=3*x/(1-x)
+  M(x)=R(x)-1-ln(R(x))
+  rho0=M(xmin)/(6*L(xmin))
+  c0=(1-xmin)*M(xmin)/3
+  C0=2*(1+3*rho0)/3
+  A=(xmin-1/4)/2
+  B=c0/[2*(8/3+C0*L(x0))]
+  E=rho0^2*(1-x0)/(2*L(x0))
+  r0=min(A,B,E)
+
+  x=xmin+u*(x0-xmin)
+  t=1/4+s*(x-r0-1/4)
+  v=(f4(x)-h(t))/(1-t)
+  G=P4(x)-t^2-(1-t)^2*F3(v)
+
+with (u,s) in [0,1]^2 and
+D_kappa={(u,s): h(t)<=f4(x)}.
+
+These definitions are source-reconciled in:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B4-SOURCE-PROVENANCE-AND-DEFINITION-RECONCILIATION-2026-12-22-v0.1.txt
+Git blob SHA-1:
+a5da238b116525d9862db0af1152ffecd73ba306
+
+The exact N2-C.1 root definitions are pinned by:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-S812-10-N2-C1-CONSTANTS-ENDPOINT-REDUCTION-2026-12-18-v0.1.txt
+Git blob SHA-1:
+a80e1d2ace08eba5dad2535cff3534ce240f0eda
+
+The objective and F3 envelope dependencies are recorded in:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B4-CONDITIONAL-MINIMIZER-FREE-VALUE-FUNCTION-CLOSURE-2026-12-22-v0.1.txt
+Git blob SHA-1:
+ecd0fa4ecedba02f73872e1aaade7831285d4bef
+
+======================================================================
+3. REGULARIZATION OF THE ROOTS
+======================================================================
+
+Put q=x-1/4. On 0<=q<=1/4:
+
+  f4'(1/4)=0
+  f4''(1/4+q)=-1/[(1/4+q)*(3/4-q)].
+
+Taylor's integral formula gives
+
+  ln(4)-f4(1/4+q)=q^2*a(q),
+
+where
+
+  a(q)=integral_0^1
+       (1-t)/[(1/4+t*q)*(3/4-t*q)] dt.
+
+Thus a is analytic and strictly positive on [0,1/4], with
+a(0)=8/3.
+
+Define
+
+  psi(q)=q*sqrt(a(q)).
+
+Then psi'(0)=sqrt(8/3)>0. For q>0,
+
+  psi'(q)=-f4'(1/4+q)/(2*psi(q))>0.
+
+Therefore psi'>0 on the entire compact interval [0,1/4].
+By continuity there is c_psi>0 with psi'(q)>=c_psi.
+The inverse Q exists on the corresponding compact image and is
+analytic, with |Q'|<=1/c_psi.
+
+For kappa_*=4*ln(2), z=sqrt(kappa_*-kappa), the root equations
+become exactly
+
+  psi(q0)=z/sqrt(2)
+  psi(qm)=z/2,
+
+where x0=1/4+q0 and xmin=1/4+qm. Hence
+
+  q0(z)=Q(z/sqrt(2))
+  qm(z)=Q(z/2).
+
+Both are analytic on [0,zmax], where zmax=sqrt(2*ln(2)).
+They satisfy q0(0)=qm(0)=0, q0>=qm, and
+
+  q0(z)=z*a0(z)
+  qm(z)=z*am(z),
+
+for analytic strictly positive a0,am on [0,zmax], using removable
+values at z=0. In particular q0,qm and their z-derivatives are
+uniformly bounded, and q0,qm=O(z).
+
+======================================================================
+4. ANALYTIC EXTENSION OF A, B, E AND LIPSCHITZ REGULARITY OF r0
+======================================================================
+
+For q in [0,1/4], define
+
+  L(1/4+q)=q*l(q),
+
+where
+
+  l(q)=integral_0^1
+       1/[(1/4+t*q)*(3/4-t*q)] dt.
+
+The function l is analytic and positive, l(0)=16/3.
+
+Also R(1/4+q)-1=4*q/(3/4-q). Since
+M=R-1-ln(R), there is an analytic positive n(q) such that
+
+  M(1/4+q)=q^2*n(q),
+  n(0)=128/9.
+
+For example, with w(q)=4*q/(3/4-q),
+
+  n(q)=[4/(3/4-q)]^2
+       * integral_0^1 t/[1+t*w(q)] dt,
+
+which proves analyticity and positivity including q=0.
+
+Consequently
+
+  rho0=qm*n(qm)/(6*l(qm))
+
+is analytic in z and O(z).
+
+The three branch functions have analytic extensions:
+
+  A(z)=qm(z)/2.
+
+  B(z)=
+  (3/4-qm)*qm^2*n(qm) /
+  [6*(8/3+C0*q0*l(q0))],
+
+where C0=2*(1+3*rho0)/3. Its denominator is positive and tends
+to 16/3, so B is analytic and O(z^2).
+
+For E, use q0=z*a0(z), qm=z*am(z):
+
+  E(z)=z*am(z)^2*n(qm)^2*(3/4-q0) /
+       [72*a0(z)*l(qm)^2*l(q0)].
+
+Every denominator in this expression is positive on the compact
+interval, including at z=0. Thus E is analytic and O(z).
+
+Therefore A,B,E are Lipschitz on [0,zmax]. Their minimum
+
+  r0(z)=min(A(z),B(z),E(z))
+
+is Lipschitz, regardless of branch switches, and r0(0)=0.
+For z>0 all three branches are positive, so r0(z)>0.
+By definition r0<=A=(xmin-1/4)/2.
+
+This closes the branch-switch issue without assuming a fixed active
+branch near or at the endpoint.
+
+======================================================================
+5. FIXED SQUARE, COMPACT DOMAIN AND RANGE OF v
+======================================================================
+
+For kappa in [2*ln(2),kappa_*]:
+
+  x0<=1/2,
+  1/4<=xmin<=x<=x0<=1/2.
+
+Since 0<=r0<=A and x>=xmin,
+
+  1/4<=t<=x-r0<=x<=1/2.
+
+Thus h(t)<=ln(2), while monotonicity of f4 gives
+
+  f4(x)>=f4(x0)=kappa/2>=ln(2).
+
+Therefore D_kappa=[0,1]^2 throughout the closed upper interval.
+
+Also t<=x and f4 is decreasing, so f4(x)<=f4(t). Hence
+
+  0<=v=(f4(x)-h(t))/(1-t)<=ln(3).
+
+The denominator satisfies 1-t>=1/2. All evaluations of v occur
+inside the compact rectangle K=[1/4,1/2]^2, where v is smooth and
+its Hessian is bounded.
+
+At z=0, q0=qm=r0=0, so x=t=1/4 for every (u,s).
+
+======================================================================
+6. QUADRATIC VANISHING OF v-ln(3)
+======================================================================
+
+At (x,t)=(1/4,1/4):
+
+  v(1/4,1/4)=ln(3)
+  grad(v)(1/4,1/4)=0.
+
+The gradient identity follows from f4'(1/4)=0 and
+h'(1/4)=ln(3), together with
+f4(1/4)-h(1/4)=(3/4)*ln(3).
+
+Let H_v be the finite supremum of the operator norm of the Hessian
+of v on K. Since x-1/4=O(z) and t-1/4=O(z), Taylor's theorem gives
+
+  |v-ln(3)|<=C_v0*z^2
+
+uniformly over (u,s) in the square, for a finite C_v0.
+
+The same Hessian bound and the chart derivative bounds below give
+|v_z|<=C_v1*z almost everywhere, uniformly in (u,s).
+
+======================================================================
+7. UNIFORM CHART DERIVATIVES AND THE KEY G_z ESTIMATE
+======================================================================
+
+Because q0 and qm are analytic, there are finite constants Mx,Cq
+such that
+
+  |x_z|<=Mx,
+  0<=x-1/4<=Cq*z.
+
+Since r0 is Lipschitz, let Lr be a Lipschitz constant for r0.
+Then for almost every z,
+
+  |t_z|=s*|x_z-r0'(z)|<=Mx+Lr.
+
+Also 0<=t-1/4<=Cq*z.
+
+The Hessian estimate in Section 6 implies a finite Cv with
+
+  |v_z|<=Cv*z
+
+almost everywhere, uniformly on the square.
+
+The d=3 envelope source gives
+
+  F3(ln(3))=1/3,
+  1/3<=F3<=1,
+  |F3'|<=3/4.
+
+Differentiate G almost everywhere:
+
+  G_z =
+    P4'(x)*x_z
+    +[-2*t+2*(1-t)*F3(v)]*t_z
+    -(1-t)^2*F3'(v)*v_z.
+
+Now P4'(1/4)=0 and P4' is linear, so its first contribution is
+O(z). The coefficient
+
+  T(t,v)=-2*t+2*(1-t)*F3(v)
+
+vanishes at (1/4,ln(3)). It is Lipschitz in (t,v), with bounded
+partial derivatives because F3 is 3/4-Lipschitz and takes values
+in [1/3,1]. Since t-1/4=O(z) and v-ln(3)=O(z^2), T=O(z).
+The final term is O(z) because |F3'|<=3/4 and |v_z|<=Cv*z.
+
+Consequently there exists one finite C3, independent of (u,s), such
+that
+
+  |G_z(z,u,s)|<=C3*z
+
+for almost every z in [0,zmax] and every (u,s) in [0,1]^2.
+
+The possible branch switches in r0 do not invalidate this estimate:
+a Lipschitz function of one real variable is absolutely continuous,
+differentiable almost everywhere, and has derivative bounded by its
+Lipschitz constant.
+
+For each fixed (u,s), G is absolutely continuous in z. Integrating:
+
+  |G(z,u,s)-G(z0,u,s)|
+  <=(C3/2)*|z^2-z0^2|
+  =(C3/2)*|kappa-kappa0|.
+
+======================================================================
+8. VALUE FUNCTION AND ENDPOINT VALUE
+======================================================================
+
+On the entire upper interval D_kappa=[0,1]^2. For two functions
+on a common compact set,
+
+  |min G_kappa-min G_kappa0|
+  <=sup |G_kappa-G_kappa0|.
+
+Therefore
+
+  |m(kappa)-m(kappa0)|
+  <=(C3/2)*|kappa-kappa0|.
+
+At kappa=kappa_*, x=t=1/4 and
+
+  P4(1/4)=1/4,
+  (1/4)^2=1/16,
+  (3/4)^2*F3(ln(3))=3/16.
+
+Thus G(kappa_*,u,s)=0 for every (u,s), and
+
+  m(kappa_*)=0.
+
+Set C_*=C3/2<infinity. This proves Lipschitz closure on
+[2*ln(2),4*ln(2)].
+
+Combining with I.48 and I.54 gives a finite global Lipschitz
+constant on (0,4*ln(2)]:
+
+  C_global=max(81613/11000,38307/200,C_*).
+
+I.54 separately implies a unique continuous extension of m to
+kappa=0 as a real-valued function. This does not assert that the
+original chart variables remain unchanged at kappa=0.
+
+======================================================================
+9. STATUS AND LIMITATIONS
+======================================================================
+
+PROVED:
+- analytic regularization of x0 and xmin in z;
+- analytic extensions of A, B and E to z=0;
+- Lipschitz regularity of r0=min(A,B,E), including branch switches;
+- D_kappa=[0,1]^2 on the closed upper interval;
+- 0<=v<=ln(3) and uniform compact-domain control;
+- |G_z|<=C3*z with finite C3;
+- m(kappa_*)=0;
+- Lipschitz closure of m on [2*ln(2),4*ln(2)];
+- finite global Lipschitz regularity on (0,4*ln(2)] after combining
+  I.48, I.54 and this endpoint result.
+
+NOT CLAIMED:
+- a numerical value or optimality of C_*;
+- an exact-rational or executable verifier for this analytic proof;
+- INDEPENDENTLY VERIFIED status;
+- transfer to other dimensions, D2 or D4-D6;
+- any S8.12 Mirsky/grouping-map compatibility result;
+- Frozen Core/Frozen Architecture changes or architecture integration.
+
+The endpoint chart degeneracy is removable for this value function.
+It is not a mathematical obstruction to endpoint Lipschitz closure.
+
+END OF AUDIT v0.2
