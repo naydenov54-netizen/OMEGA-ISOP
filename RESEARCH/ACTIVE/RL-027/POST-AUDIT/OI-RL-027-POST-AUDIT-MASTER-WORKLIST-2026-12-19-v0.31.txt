@@ -4395,3 +4395,69 @@ I.47 remains the last research checkpoint and remains
 INDEPENDENTLY VERIFIED, instance-specific only.
 
 END OF I.48
+
+
+======================================================================
+I.49 - N2-B.4 EXTENDED KAPPA INTERVAL AND LOCAL-LIPSCHITZ CLOSURE
+DATE: 2026-12-22
+STATUS: PROVED IN THE DECLARED SCOPE
+======================================================================
+
+RESULT:
+
+For the source-reconciled N2-B.4 line:
+
+|m(kappa)-m(kappa0)|
+<= (81613/11000)*|kappa-kappa0|
+< 7.42*|kappa-kappa0|
+
+for all kappa,kappa0 in [0.98,2*ln(2)].
+
+For every K with 2*ln(2)<=K<4*ln(2), m is Lipschitz on
+[2*ln(2),K] with a finite K-dependent constant. Hence m is locally
+Lipschitz on [0.98,4*ln(2)).
+
+PRIMARY CHECKPOINT:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B4-EXTENDED-KAPPA-LOCAL-LIPSCHITZ-CLOSURE-2026-12-22-v0.1.txt
+Git blob SHA-1: 63690c82384382be744fd8c41a83fe83f71fd4cc
+Checkpoint commit: 700a8c076823d1692beed2f07840dbee213d62fb
+
+PROOF AUDIT:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B4-EXTENDED-KAPPA-VALUE-FUNCTION-STABILITY-2026-12-22-v0.1.txt
+Git blob SHA-1: d61971cad28d3d0497b6d6f964f85d6ef4a4dbde
+
+EXACT-RATIONAL VERIFIER:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-EXTENDED-KAPPA-INTERVAL-VERIFIER-v0.1.py
+Git blob SHA-1: 7e76c0c40657c21e5a46e09b0dcd3f425011f95e
+SHA-256: ce3ca5090fd0f1626a7b7d576021e2dd39389592c18e7945eea23c8e6a15bd08
+Exact GitHub read-back bytes were reconstructed, Git blob identity matched, and Python execution returned exit code 0 with all assertions passing.
+
+KEY NEW FACTS:
+- r0=E throughout [0.98,2*ln(2)].
+- 0.165<Delta<0.182.
+- A-E>0.19 and B-E>0.023.
+- Constructive projection:
+  dist_inf(z,D_kappa)<=(80/33)*[g_kappa(z)]_+.
+- For kappa>=2*ln(2), D_kappa=[0,1]^2.
+- The chart is nondegenerate for 0<kappa<4*ln(2).
+
+SCOPE LIMITS:
+- No single uniform Lipschitz constant is claimed on all of [0.98,4*ln(2)).
+- Lipschitz closure at kappa=4*ln(2) is not established.
+- No extension below kappa=0.98.
+- No global-kappa theorem or transfer to other dimensions.
+- No D2 or D4-D6 transfer.
+- No Frozen Core/Frozen Architecture change, formal RL promotion or architecture integration.
+
+NEXT MATHEMATICAL TASK:
+1. Improve the projection geometry and exact-rational parameter subdivision to extend below kappa=0.98. Treat 0.98 as a current proof threshold, not a mathematical boundary.
+2. Analyze the endpoint kappa=4*ln(2) directly, where Delta tends to zero. Determine whether m has a Lipschitz or weaker continuous extension; do not infer impossibility from chart degeneration.
+3. After the N2-B.4 interval work is maximally closed, return to the independent S8.12 grouping-map/Mirsky compatibility blocker. Preserve the established rank(beta_B)>d criterion and keep delta_spec distinct from delta_spec^(pad).
+
+GOVERNANCE:
+- Checkpoint I.48 added; I.47 remains unchanged historically.
+- Active Research Register promotion: NONE.
+- Frozen Core/Frozen Architecture: UNCHANGED.
+- Architecture integration: NONE.
+
+END OF I.49
