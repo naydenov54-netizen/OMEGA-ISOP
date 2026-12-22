@@ -1,0 +1,423 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10 / N2-B.4
+LOW-KAPPA HAUSDORFF AND VALUE-FUNCTION LIPSCHITZ CLOSURE
+DATE: 2026-12-22
+VERSION: v0.1
+CHECKPOINT SEQUENCE: I.54
+CLASSIFICATION: PROVED
+SCOPE: d=4, 0<kappa<=0.98, source-reconciled N2-B.4 line
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+ARCHITECTURE INTEGRATION: NONE
+FORMAL RL REGISTRY / CE / CE-V PROMOTION: NONE
+
+======================================================================
+1. THEOREM
+======================================================================
+
+Let:
+m(kappa)=min_{z in D_kappa} G(kappa,z),
+
+where G is the source-reconciled N2-B.4 objective, extended
+off-feasibility by the F3 clamp described below.
+
+For every kappa,kappa0 in (0,0.98]:
+
+d_H,inf(D_kappa,D_kappa0)
+<=(654/25)*|kappa-kappa0|,
+
+and:
+
+|m(kappa)-m(kappa0)|
+<=(38307/200)*|kappa-kappa0|.
+
+No differentiability, uniqueness, or continuous movement of a
+minimizer is assumed.
+
+Consequently m is uniformly Lipschitz on the complete open-left
+low-kappa interval (0,0.98], with explicit constant 38307/200.
+
+Together with the existing proved N2-B.4 results on
+[0.98,2*ln(2)] and on every [2*ln(2),K] with K<4*ln(2),
+this closes local Lipschitz continuity of m on (0,4*ln(2)).
+No endpoint claim at kappa=4*ln(2) is made.
+
+======================================================================
+2. SOURCE DEPENDENCIES AND DEFINITIONS
+======================================================================
+
+The exact N2-B.4 chart and source reconciliation are recorded in:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-N2-B4-SOURCE-PROVENANCE-AND-DEFINITION-RECONCILIATION-2026-12-22-v0.1.txt
+Git blob SHA-1:
+a5da238b116525d9862db0af1152ffecd73ba306.
+
+The objective and conditional minimizer-free framework are recorded in:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-N2-B4-CONDITIONAL-MINIMIZER-FREE-VALUE-FUNCTION-CLOSURE-2026-12-22-v0.1.txt
+Git blob SHA-1:
+ecd0fa4ecedba02f73872e1aaade7831285d4bef.
+
+The d=3 entropy-purity envelope source is:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-INDEPENDENT-AUDIT-3-PURITY-ENVELOPE-ARAKI-LIEB-2026-12-13-v0.1.txt
+Git blob SHA-1:
+7cf97f485393928ed0951a750715ababf5a24e7e.
+
+Use:
+h(y)=-y*ln(y)-(1-y)*ln(1-y)
+f4(x)=h(x)+(1-x)*ln(3)
+L(x)=ln(3*x/(1-x))
+P4(x)=x^2+(1-x)^2/3
+
+x=xmin+u*Delta,
+Delta=x0-xmin,
+t=1/4+s*(x-r0-1/4),
+v=(f4(x)-h(t))/(1-t),
+
+where:
+f4(x0)=kappa/2,
+f4(xmin)=ln(2)+kappa/4,
+0<=u,s<=1.
+
+The feasible set is:
+D_kappa={(u,s) in [0,1]^2 : h(t)<=f4(x)}.
+
+The objective on feasible points is:
+G(kappa,u,s)=P4(x)-t^2-(1-t)^2*F3(v).
+
+I.50 proves r0=E, 0<r0<A and xmin>0.645.
+I.51 proves |x_kappa|<1/5 and |E'|<19/200, hence:
+|t_kappa|=|s*(x_kappa-E')|<59/200.
+I.52 proves:
+|partial_kappa g_kappa(u,s)|<327/100
+on the full square and 0<kappa<=0.98.
+I.53 proves:
+dist_inf(z,D_kappa)<=8*[g_kappa(z)]_+
+on the same full domain.
+
+The F3 source proves, for y in [1/3,1]:
+s=h(y)+(1-y)*ln(2),
+F3(s)=y^2+(1-y)^2/2,
+1/3<=F3(s)<=1,
+-3/4<=F3'(s)<=0.
+
+The derivative inequality follows analytically by defining:
+q(y)=3*ln(2*y/(1-y))-4*(3*y-1).
+Then q(1/3)=0 and:
+q'(y)=3*(2*y-1)^2/(y*(1-y))>=0.
+Thus:
+ln(2*y/(1-y)>=(4/3)*(3*y-1),
+which yields -3/4<=F3'(s)<=0, including endpoint limits.
+
+Define the global comparison extension:
+F3_tilde(w)=F3(clamp(w,0,ln(3))).
+
+It is globally 3/4-Lipschitz, takes values in [1/3,1],
+and has derivative in [-3/4,0] almost everywhere.
+It agrees with F3 on every feasible point.
+
+For off-feasible comparisons define:
+G_tilde=P4(x)-t^2-(1-t)^2*F3_tilde(v).
+
+======================================================================
+3. HAUSDORFF STABILITY OF THE FEASIBLE SETS
+======================================================================
+
+For fixed z=(u,s), I.52 and the mean value theorem in kappa give:
+|g_kappa(z)-g_kappa0(z)|
+<=(327/100)*|kappa-kappa0|.
+
+Take z in D_kappa. Then g_kappa(z)<=0, so:
+[g_kappa0(z)]_+
+<=(327/100)*|kappa-kappa0|.
+
+By I.53:
+dist_inf(z,D_kappa0)
+<=8*[g_kappa0(z)]_+
+<=(654/25)*|kappa-kappa0|.
+
+Taking the supremum over z in D_kappa gives one directed
+Hausdorff bound. Interchanging kappa and kappa0 gives the reverse
+directed bound. Therefore:
+d_H,inf(D_kappa,D_kappa0)
+<=(654/25)*|kappa-kappa0|.
+
+The sets are compact because each is a closed subset of [0,1]^2.
+They are nonempty: on u=0, x=xmin and
+1/4<=t<=xmin-r0<1, so h(t)<=ln(2), while
+f4(xmin)=ln(2)+kappa/4. Hence:
+g_kappa(0,s)<=-kappa/4<0
+for every s in [0,1].
+
+======================================================================
+4. A FEASIBILITY-AWARE LOGARITHMIC PRODUCT BOUND
+======================================================================
+
+For every chart point:
+1/4<=t<=x-r0<x<1,
+xmin>0.645,
+f4 is strictly decreasing,
+f4(x)=h(x)+(1-x)*ln(3).
+
+We prove that on the feasible region g_kappa(u,s)<=0:
+(1-t)*L(x)<4.
+
+Write q=1-x.
+
+Case A: x<=19/20.
+Since L is increasing:
+L(x)<=L(19/20)=ln(57)<ln(60)<5.
+Also 1-t<=3/4.
+Thus:
+(1-t)*L(x)<15/4<4.
+
+Case B: x>=19/20.
+Then 0<q<=1/20.
+The exact-rational verifier establishes:
+f4(19/20)<h(1/4),
+and:
+1<ln(60)<5.
+
+Since f4 is decreasing:
+f4(x)<=f4(19/20)<h(1/4).
+If t<=1/2, then t in [1/4,1/2] and h(t)>=h(1/4),
+contradicting feasibility h(t)<=f4(x).
+Therefore t>1/2.
+
+Put p=1-t. Since t<x:
+p>q.
+Feasibility gives:
+h(p)<=h(q)+q*ln(3).
+
+Suppose p>=2q. Since 2q<=1/10, for y in [q,2q]:
+h'(y)=ln((1-y)/y)>=ln(9)>ln(3).
+Therefore:
+h(p)-h(q)
+>=h(2q)-h(q)
+=integral_q^(2q) h'(y)dy
+>q*ln(3),
+contradicting feasibility.
+Hence p<2q.
+
+It follows:
+(1-t)*L(x)
+=p*ln(3*x/q)
+<2q*ln(3/q).
+
+The function q*ln(3/q) is increasing on (0,1/20],
+because its derivative is ln(3/q)-1>=ln(60)-1>0.
+Thus:
+2q*ln(3/q)
+<= (1/10)*ln(60)
+<1/2<4.
+
+This proves the claimed product bound on the entire feasible
+part of the chart.
+
+The exact-rational verifier for the two scalar comparisons is:
+RESEARCH/ACTIVE/RL-027/certificates/
+OI-RL-027-N2-B4-LOW-KAPPA-OBJECTIVE-EXACT-RATIONAL-VERIFIER-v0.1.py
+
+======================================================================
+5. GLOBAL OBJECTIVE DERIVATIVE BOUNDS
+======================================================================
+
+On the chart:
+P4'(x)=(8*x-2)/3.
+Since x>=xmin>0.645 and x<1:
+1<P4'(x)<2.
+
+Also:
+0<=f4(x)<=ln(4),
+-ln(4)<=ln(t)<=0,
+ln(4)<2.
+
+The derivative formulas, almost everywhere, are:
+G_x=P4'(x)-(1-t)*F3_tilde'(v)*f4'(x),
+G_t=-2*t+2*(1-t)*F3_tilde(v)
+    -F3_tilde'(v)*(f4(x)+ln(t)).
+
+Since:
+f4'(x)=-L(x),
+-3/4<=F3_tilde'(v)<=0,
+the product subtracted in G_x is nonnegative.
+
+If v<0, the clamp is constant and F3_tilde'(v)=0.
+If v>0, then g_kappa(u,s)<0, so the point is feasible and
+Section 4 applies. At v=0 the same bound follows by the
+one-sided/absolute-continuity derivative bound.
+
+Consequently, almost everywhere:
+0<=(1-t)*F3_tilde'(v)*f4'(x)
+<(3/4)*(1-t)*L(x)<3
+whenever the product is nonzero.
+Thus:
+-2<G_x<2,
+so:
+|G_x|<2.
+
+For G_t:
+|-2*t|<=2,
+0<=2*(1-t)*F3_tilde(v)<=3/2,
+|f4(x)+ln(t)|<=ln(4)<2,
+and |F3_tilde'|<=3/4.
+Therefore:
+|G_t|<2+3/2+(3/4)*2=5.
+
+The coordinate derivatives are:
+G_u=Delta*(G_x+s*G_t),
+G_s=(x-r0-1/4)*G_t.
+
+Since:
+Delta=x0-xmin<1-0.645<1/2,
+0<x-r0-1/4<3/4,
+we obtain:
+|G_u|<(1/2)*(2+5)=7/2,
+|G_s|<(3/4)*5=15/4.
+
+Along coordinate segments the clamped objective is absolutely
+continuous. Therefore:
+|G_tilde(kappa,z)-G_tilde(kappa,z')|
+<=(29/4)*||z-z'||_inf.
+
+In particular, the spatial Lipschitz constant 29/4 is valid
+uniformly on the complete square and 0<kappa<=0.98.
+
+For the parameter derivative:
+G_kappa=G_x*x_kappa+G_t*t_kappa.
+By I.51:
+|x_kappa|<1/5,
+|t_kappa|<59/200.
+Hence almost everywhere:
+|G_kappa|
+<2*(1/5)+5*(59/200)
+=15/8.
+
+Absolute continuity along every compact positive-kappa interval
+then gives:
+|G_tilde(kappa,z)-G_tilde(kappa0,z)|
+<=(15/8)*|kappa-kappa0|.
+
+The clamp extension is used only for comparison. On D_kappa,
+0<=v<ln(3), so G_tilde=G and the minimum is unchanged.
+
+======================================================================
+6. MINIMIZER-FREE VALUE-FUNCTION COMPARISON
+======================================================================
+
+The feasible sets are compact and nonempty, and G_tilde is
+continuous, so minimizers exist.
+
+For kappa,kappa0 in (0,0.98], take a minimizer z_kappa in D_kappa.
+By the Hausdorff estimate there is z_kappa0 in D_kappa0 such that:
+||z_kappa-z_kappa0||_inf
+<=(654/25)*|kappa-kappa0|.
+
+Using the parameter and spatial Lipschitz bounds:
+m(kappa0)
+<=G_tilde(kappa0,z_kappa0)
+<=G_tilde(kappa0,z_kappa)
+ +(29/4)*||z_kappa-z_kappa0||_inf
+<=m(kappa)+(15/8)*|kappa-kappa0|
+ +(29/4)*(654/25)*|kappa-kappa0|.
+
+Interchanging kappa and kappa0 gives the reverse inequality.
+Therefore:
+|m(kappa)-m(kappa0)|
+<=[15/8+(29/4)*(654/25)]*|kappa-kappa0|.
+
+The exact coefficient is:
+15/8+(29/4)*(654/25)
+=38307/200
+=191.535.
+
+Thus m is uniformly Lipschitz on (0,0.98].
+
+======================================================================
+7. COMBINATION WITH THE EXISTING EXTENDED-KAPPA RESULTS
+======================================================================
+
+The existing extended-kappa checkpoint proves:
+- a Lipschitz bound on [0.98,2*ln(2)];
+- for every K with 2*ln(2)<=K<4*ln(2), a finite
+  K-dependent Lipschitz bound on [2*ln(2),K].
+
+Checkpoint I.54 now supplies the missing interval (0,0.98].
+The definitions and objective are source-reconciled to the same
+N2-B.4 line. The estimates agree at the common endpoint 0.98.
+
+Consequently:
+m is locally Lipschitz on (0,4*ln(2)).
+
+This does not prove a single uniform Lipschitz constant as
+kappa approaches 4*ln(2), and does not include that endpoint.
+
+======================================================================
+8. EXACT-RATIONAL VERIFICATION
+======================================================================
+
+The new verifier checks:
+f4(19/20)<h(1/4),
+1<ln(60)<5.
+
+It uses exact Fraction arithmetic, 120 terms of the atanh
+logarithm series and an explicit positive rational tail bound.
+No floating-point arithmetic is used.
+
+The remaining ingredients are analytic:
+- I.50-I.53 parameter, projection and derivative bounds;
+- the F3 derivative inequality;
+- the feasibility-aware product bound;
+- objective derivative formulas;
+- Hausdorff and minimizer-free comparison.
+
+The verifier is a scalar certificate, not a substitute for the
+analytic proof.
+
+======================================================================
+9. CLASSIFICATION AND LIMITATIONS
+======================================================================
+
+PROVED:
+- d_H,inf(D_kappa,D_kappa0)<=(654/25)*|kappa-kappa0|
+  for d=4 and 0<kappa,kappa0<=0.98.
+- |G_x|<2 and |G_t|<5 almost everywhere on the full comparison
+  chart for the clamped objective.
+- Spatial Lipschitz constant 29/4 in the infinity norm.
+- Parameter Lipschitz constant 15/8 at fixed (u,s).
+- |m(kappa)-m(kappa0)|<=(38307/200)*|kappa-kappa0|
+  for d=4 and 0<kappa,kappa0<=0.98.
+- Combined with the existing upper-interval checkpoints,
+  m is locally Lipschitz on (0,4*ln(2)).
+
+NOT ESTABLISHED:
+- A uniform Lipschitz constant on all of (0,4*ln(2)).
+- Continuity/Lipschitz closure at kappa=4*ln(2).
+- Any extension to kappa=0 without a separate endpoint argument.
+- Any transfer to d other than 4, D2 or D4-D6.
+- Any S8.12 grouping-map/Mirsky compatibility result.
+- Any Frozen Core/Frozen Architecture change or architecture integration.
+
+INDEPENDENCE:
+Classification is PROVED, not INDEPENDENTLY VERIFIED.
+The scalar verifier certifies the two additional logarithmic/
+entropy comparisons; the full result is established by the
+analytic proof and the cited proved dependencies.
+
+NEXT VALID ACTION:
+The below-0.98 N2-B.4 value-function line is now closed.
+Next, either:
+(a) audit the endpoint kappa=4*ln(2) as a separate task, or
+(b) return to the S8.12 grouping-map/Mirsky compatibility blocker.
+Do not merge these lines or change Frozen Architecture.
+
+GOVERNANCE:
+Checkpoint I.54.
+Worklist update: additive entry I.54 only.
+Checkpoint Ledger and Evidence Registry: append-only updates.
+Active State: updated last.
+Frozen Core / Frozen Architecture: UNCHANGED.
+Architecture integration: NONE.
+Formal RL / CE / CE-V promotion: NONE.
+
+END OF I.54
