@@ -202,3 +202,35 @@ Scope: kappa,kappa0 in [0.99,1.01].
 No further canonical-source reconciliation is pending. No general-kappa extension. No checkpoint, Worklist registration, Active Register promotion, or architecture integration.
 
 END CURRENT CHAT BUFFER
+
+
+
+N2-B.4 VERIFIER DEFECT FOUND — 2026-12-22
+Audit:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B4-NEGATIVE-EXPONENT-INTERVAL-ORIENTATION-AUDIT-2026-12-22-v0.1.txt
+Git Blob SHA-1: d53741976f77897a49227ed7acc51cdc4e9b9669
+Commit: bb1690c18561c0f1f4d85ac9508a9745f3052006
+
+Finding:
+The lnq() implementation in
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-EXACT-RATIONAL-DERIVATIVE-AUDIT-v0.1.py
+pairs interval endpoints incorrectly when binary exponent k<0. The original parameter verifier is NOT VERIFIED.
+
+Correct formula:
+if k>=0:
+    (k*a_lo+b_lo, k*a_hi+b_hi)
+else:
+    (k*a_hi+b_lo, k*a_lo+b_hi)
+
+A separate exact-Fraction reimplementation with corrected orientation reproduced the reported root/derivative/rho/A/B/E enclosures, strict A-E and B-E margins, and scalar comparisons. This is NUMERICALLY CHECKED; corrected source has not yet been pinned and audited.
+
+Consequences:
+- Source-provenance reconciliation remains valid.
+- Analytic F3 derivative/clamp proof remains valid as conditional mathematics.
+- Original v0.1 parameter-verifier certification is NOT VERIFIED.
+- N2-B.4 value-function lemma application is CANDIDATE pending corrected pinned parameter verifier.
+- No checkpoint, Worklist registration, Active Register promotion, or architecture integration.
+
+Current repository HEAD at buffer update time will be recorded after read-back.
+NEXT:
+Archive a corrected verifier; execute its exact GitHub read-back bytes; audit interval arithmetic and root bisection; recompute SHA-256; then reassess N2-B.4 proof status. Do not restart N2-B.3 or I.47.
