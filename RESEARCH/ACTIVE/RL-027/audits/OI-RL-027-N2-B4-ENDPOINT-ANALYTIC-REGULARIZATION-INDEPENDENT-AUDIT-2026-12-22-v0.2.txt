@@ -257,24 +257,33 @@ The same Hessian bound and the chart derivative bounds below give
 7. UNIFORM CHART DERIVATIVES AND THE KEY G_z ESTIMATE
 ======================================================================
 
-Because q0 and qm are analytic, there are finite constants Mx,Cq
-such that
+Define the finite constants
+
+  zmax=sqrt(2*ln(2))
+  Mx=max(sup|q0'|,sup|qm'|)
+  Cq=sup_{0<=z<=zmax} q0(z)/z,
+
+where q0(z)/z is assigned its removable value at z=0. These
+suprema are finite because q0,qm are analytic and q0(z)=O(z).
+Since q0>=qm,
 
   |x_z|<=Mx,
   0<=x-1/4<=Cq*z.
 
-Since r0 is Lipschitz, let Lr be a Lipschitz constant for r0.
-Then for almost every z,
+Let Lr be any Lipschitz constant for r0. Then almost everywhere,
 
-  |t_z|=s*|x_z-r0'(z)|<=Mx+Lr.
+  |t_z|<=Mx+Lr,
+  0<=t-1/4<=Cq*z.
 
-Also 0<=t-1/4<=Cq*z.
+Let Hv=sup_K ||D^2 v||_op, finite by compactness. The endpoint
+gradient vanishes, so
 
-The Hessian estimate in Section 6 implies a finite Cv with
+  |v-ln(3)|<=Hv*Cq^2*z^2,
+  |v_z|<=Cv*z,
 
-  |v_z|<=Cv*z
+where
 
-almost everywhere, uniformly on the square.
+  Cv=Hv*sqrt(2)*Cq*sqrt(Mx^2+(Mx+Lr)^2).
 
 The d=3 envelope source gives
 
