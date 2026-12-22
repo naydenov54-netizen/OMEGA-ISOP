@@ -1578,3 +1578,228 @@ SUM_(a in A)(P_a-P_phi(a))
 Предходните числени данни за S812-12 остават отделно: P_T=0.99690000, Gamma_grp(P)=0.00309929, 2*Gamma_grp(P)=0.00619858; докладваната точна рационална оптимизация дава kappa_grp=0.00619858. Това е конкретен резултат и не е доказателство за обща epsilon-връзка.
 
 Няма checkpoint, status upgrade или архитектурна интеграция.
+
+
+======================================================================
+CONTINUITY UPDATE — S8.12 CLAUDE INDEPENDENT AUDIT OF GROUPING PENALTY
+DATE: 2026-12-22
+STATUS: AUDIT RESULT RECORDED; NO CHECKPOINT OR ARCHITECTURE INTEGRATION
+======================================================================
+
+PROVENANCE AND SCOPE
+The following records the full substantive conclusions of the
+independent audit text supplied by the user from Claude in this chat.
+The audit reports a read-only inspection of live HEAD
+f3d3ec7de9dc57b82241865c5e23c5ce1097deb1.
+This assistant has not independently reproduced every derivation or
+verified the audit against the live source files. Treat this as a
+continuity record of Claude's audit, not a new primary proof artifact.
+
+The audit concerns the fixed sector:
+  d=2
+  q=rank(beta_B)=4
+  m=ceil(q/d)=2
+
+PARAMETRIC QUANTUM FAMILY
+  t1=0.9929
+  t2=0.0040
+  t3=0.0031
+  t1+t2+t3=1
+  0<a<t3/(t1+t3)=31/9960
+
+  |Omega_a> =
+    sqrt(t1-a)|1,e1,1>
+    +sqrt(a)|2,e2,1>
+    +sqrt(t2)|1,e3,2>
+    +sqrt(t3)|1,e4,3>
+
+with mutually orthogonal basis vectors and factor order |A,B,E|.
+
+Marginals:
+  rho_A=diag(1-a,a)
+  rho_E=diag(t1,t2,t3)
+  beta_B=diag(t1-a,a,t2,t3)
+  rank(beta_B)=4
+
+The nonzero diagonal entries of rho_AE are:
+  q11=t1-a
+  q21=a
+  q12=t2
+  q13=t3
+
+GROUPING DEFINITIONS AND EXACT GAP
+The audit reports the source definition:
+[q] is partitioned into m nonempty groups J_g, each |J_g|<=d;
+f_g(i,j)=(i,g), j in J_g.
+A coordinate assignment is g-compatible when the q positive
+coordinates are sent to distinct output bins.
+
+  G_q={T: |T|=q and f_g is injective on T for some admissible g}
+
+  Gamma_grp(P)
+    = SUM_(a in S)P_a - max_(T in G_q)SUM_(c in T)P_c
+
+where S is the set of q largest cells.
+
+For d=2,q=4,m=2, both groups have size 2. A compatible T selects
+one cell from each of the four output bins, equivalently two cells
+per row with their columns belonging to different groups.
+
+The audit reports:
+  max_(T in G_q) SUM_(c in T)P_c = t1+t2
+
+attained by:
+  J1={1,3}
+  J2={2,4}
+  T={(1,1),(1,2),(2,1),(2,2)}
+
+For 0<a<31/9960, the top-four set is:
+  S={(1,1),(1,2),(1,3),(2,1)}
+
+and:
+  SUM_(a in S)P_a=1-a*(1-t1)
+  Gamma_grp(P(a))=t3-a*(1-t1)
+
+Therefore:
+  lim_(a->0+)Gamma_grp(P(a))=0.0031
+
+MIRSKY DISTANCE
+The trace distance is reported exactly:
+  tau(a)=||rho_AE-rho_A tensor rho_E||_1
+        =4*a*(1-t1)
+
+The sorted P order is valid on the stated interval. The sorted b
+order has two regimes:
+  0<a<=t3:
+    b_sorted=(t1-a,t2,t3,a)
+  t3<a<31/9960:
+    b_sorted=(t1-a,t2,a,t3)
+
+Direct L1 summation in both regimes gives:
+  D_M=4*a*(1-t1)=tau(a)
+
+GROUPING-COMPATIBLE COST
+The audit corrects an earlier informal argument: the two smallest
+components of p tensor u have total mass <=a, not necessarily a;
+the two largest have total mass >=1-a, not necessarily 1-a.
+
+Using the two smallest coordinates K of sorted b, whose mass is
+a+t3, and the complementary coordinates:
+  ||b-sigma(p tensor u)||_1
+    >= |b(K)-v(K)|+|b(K^c)-v(K^c)|
+    = 2*|b(K)-v(K)|
+    >= 2*t3
+
+The grouping push-forward is a 0/1 stochastic map and is L1
+contractive. Thus:
+  C_grp>=2*t3
+
+The audit further reports the exact optimization:
+  C_grp=2*t3+2*a*(1-t1)
+
+Combining with D_M:
+  kappa_grp=C_grp-D_M
+           =2*t3-2*a*(1-t1)
+           =2*Gamma_grp(P(a))
+
+Consequently:
+  lim_(a->0+)kappa_grp(a)=0.0062
+
+REPAIR LEMMA
+The general repair estimate is:
+  0<=kappa_grp<=2*Gamma_grp(P)
+
+The proof does not assume that the Mirsky-optimal assignment is
+grouping-compatible. It starts from a sorted-optimal assignment,
+chooses any admissible T in G_q, and moves the selected positive
+coordinates to T using a bijection fixed on S intersect T.
+The pointwise cost increase is bounded by twice the corresponding
+P-mass loss. Minimizing over T yields the estimate.
+
+EPSILON AND MUTUAL INFORMATION
+Let:
+  h(a)=-a*ln(a)-(1-a)*ln(1-a)
+
+The audit derives:
+  I(A:E)=h(a)-t1*h(a/t1)
+  kappa(a)=I(A:B)=h(a)+t1*h(a/t1)
+
+Hence:
+  h(a)<kappa(a)<2*h(a)
+
+There is a unique c(a) in (0,a) such that:
+  h(c(a))=kappa(a)/2
+
+With:
+  Q_A=(1-a)^2+a^2
+
+the entropy-purity gap is:
+  epsilon(a)
+    =F_2(kappa(a)/2)-Q_A
+    =2*(a-c(a))*(1-a-c(a))
+
+Thus:
+  epsilon(a)>0
+  epsilon(a)<=2*a
+  epsilon(a)->0
+
+MAIN CONCLUSION: KAPPA-INDEPENDENT MODULUS
+The family satisfies:
+  epsilon(a)->0
+  Gamma_grp(P(a))->0.0031
+  kappa_grp(a)->0.0062
+  kappa(a)=I(A:B)->0
+
+Therefore it refutes a vanishing modulus controlling Gamma_grp or
+kappa_grp that is uniform in / independent of the positive
+parameter kappa, in the sector d=2, rank(beta_B)=4.
+
+It does NOT refute a modulus when kappa is held fixed and positive.
+The distinction is essential.
+
+CLAIMED FIXED-KAPPA COMPACTNESS RESULT — REQUIRES SECOND-PASS AUDIT
+Claude additionally proposes that for each fixed kappa>0 there is
+a qualitative modulus f_kappa(epsilon)->0 controlling Gamma_grp,
+using compactness of the finite-dimensional state space.
+
+This is not yet accepted as closed. Required checks:
+1. Use the compact closure rank(beta_B)<=4, since exact rank 4 is
+   not a closed condition.
+2. Fix a common finite-dimensional purification space.
+3. Prove continuity of P and Gamma_grp at lower-rank boundary
+   states, including any normalization and padding conventions.
+4. At epsilon=0 and I(A:B)>=kappa, establish equality in the
+   entropy-purity bound and I(A:E)=0.
+5. Apply the exact product-state rank identity and show
+   rank(rho_E)<=2.
+6. From the actual G_q definition, exhibit a compatible T carrying
+   all mass of P_*, giving Gamma_grp(P_*)=0.
+7. Complete the sequential compactness argument.
+
+Until these points are source-checked and proved, fixed-kappa
+vanishing modulus remains CANDIDATE / INCOMPLETE, not PROVED.
+
+STATUS AND GOVERNANCE
+- The sectoral counterexample against a kappa-independent modulus:
+  reported PROVED by Claude's independent audit.
+- Exact formulas for D_M, C_grp, Gamma_grp and kappa_grp:
+  reported PROVED in the stated parameter interval.
+- General repair lemma 0<=kappa_grp<=2*Gamma_grp:
+  reported PROVED.
+- Fixed-kappa qualitative modulus:
+  INCOMPLETE pending the second-pass compactness audit.
+- No checkpoint, Worklist or Active Research Register promotion.
+- No Frozen Core/Frozen Architecture modification or integration.
+- No identification of delta_spec with delta_spec^(pad).
+- No repository research artifact was created by this continuity
+  record; this is buffer-only archival of the audit conclusions.
+
+NEXT ACTION
+Perform the second-pass compactness audit specified above. Preserve
+the distinction between a kappa-independent modulus and a modulus
+for each fixed positive kappa.
+
+BUFFER POLICY
+CURRENT-CHAT-BUFFER remains OPEN. Do not clear until later live
+recovery/read-back and archive verification.
+======================================================================
