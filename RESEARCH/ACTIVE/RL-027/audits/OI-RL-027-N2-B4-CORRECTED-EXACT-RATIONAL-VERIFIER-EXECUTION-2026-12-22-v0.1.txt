@@ -1,0 +1,152 @@
+OMEGA-ISOP
+RL-027 / S8.12 / N2-B.4
+CORRECTED EXACT-RATIONAL VERIFIER EXECUTION AND PARAMETER-PROOF RESTORATION
+DATE: 2026-12-22
+VERSION: v0.1
+CLASSIFICATION: PROVED (PARAMETER-ENCLOSURE SCOPE)
+MATHEMATICAL CHECKPOINT: NONE
+WORKLIST REGISTRATION: NONE
+ACTIVE RESEARCH REGISTER PROMOTION: NONE
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+ARCHITECTURE INTEGRATION: NONE
+
+1. CORRECTED SOURCE
+
+Corrected verifier:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-EXACT-RATIONAL-DERIVATIVE-AUDIT-v0.2.py
+
+Git Blob SHA-1:
+38d06e5cb2d41bc5eb14d3bf9e8b88472f29e385
+
+SHA-256:
+b515143457af6382802f376b4ad7eb61bd7e6dbb0f0357f97a3294d350450c49
+
+UTF-8 byte length:
+5656
+
+The corrected source was fetched back from GitHub main. Its exact bytes were reconstructed in the execution runtime and the computed Git blob SHA-1, including the Git blob header, matched the read-back Git Blob SHA-1 above. The computed SHA-256 also matches the exact reconstructed source bytes.
+
+The only source change from v0.1 is the negative-exponent endpoint orientation in lnq():
+if k >= 0:
+    return (k*a[0]+b[0], k*a[1]+b[1])
+return (k*a[1]+b[0], k*a[0]+b[1])
+
+2. EXECUTION
+
+Execution method:
+Python subprocess, exact Fraction arithmetic, 120-term atanh logarithm enclosures with explicit positive rational remainder, and 100 exact rational bisection steps.
+
+Process exit code:
+0
+
+All assertions passed. The script reproduced the full parameter and derivative enclosures, strict A-E and B-E separation, r0=E, and the scalar entropy/logarithm comparisons.
+
+The execution runtime emitted a separate spreadsheet warmup warning after the subprocess completed. The verifier subprocess itself returned exit code 0 and produced the complete PASS output. The warning is unrelated to the verifier process.
+
+3. VERIFIED PARAMETER ENCLOSURES
+
+xmin:
+[0.697319366468, 0.699897622787]
+
+x0:
+[0.877974513203, 0.881213658913]
+
+xmin':
+[-0.129320764439, -0.128506777367]
+
+x0':
+[-0.162760420770, -0.161155888546]
+
+Delta:
+[0.180655146734, 0.181316036126]
+
+Delta':
+[-0.034253643403, -0.031835124108]
+
+rho0:
+[0.342981025864, 0.347068183301]
+
+rho0':
+[-0.213030991174, -0.195824067749]
+
+A:
+[0.223659683234, 0.224948811394]
+
+B:
+[0.029133373343, 0.029702307669]
+
+E:
+[0.002251919565, 0.002392373361]
+
+E':
+[0.001264431227, 0.001793719266]
+
+Strict rational separation checks:
+A-E > 0.221267309873727
+B-E > 0.026740999982570
+
+Therefore:
+A>E and B>E uniformly on [0.99,1.01].
+Since r0=min(A,B,E):
+r0(kappa)=E(kappa) throughout [0.99,1.01].
+
+Scalar comparisons:
+f4(0.81)>ln(2)
+h(0.805)<0.495
+ln(243/19)>5/2
+
+4. SOURCE-LEVEL MATHEMATICAL AUDIT
+
+The corrected logarithm interval is valid because:
+ln(q)=k*ln(2)+ln(q/2^k), with q/2^k in [1,2).
+
+For k>=0, multiplication preserves interval endpoint order.
+For k<0, multiplication reverses endpoint order, giving:
+lower = k*ln(2)_upper + ln(q/2^k)_lower
+upper = k*ln(2)_lower + ln(q/2^k)_upper.
+
+The atanh expansion used by ln_m is:
+ln(m)=2*SUM_{j=0}^{N-1} z^(2j+1)/(2j+1) + R_N,
+z=(m-1)/(m+1),
+with the positive rational remainder bound:
+0<=R_N<=2*z^(2N+1)/((2N+1)*(1-z^2)).
+For m in [1,2], 0<=z<=1/3.
+
+The interval root bisection uses the strict monotonicity:
+f4'(x)=ln((1-x)/(3x))<0 for x>1/4.
+A midpoint is accepted only when the full outward interval for f4(mid) lies strictly on one side of the target. An unresolved midpoint raises an exception; it is never guessed.
+
+Interval addition, subtraction, multiplication and reciprocal use the standard outward endpoint rules. iln uses monotonicity of ln and outward endpoint enclosures.
+
+The corrected source-level review found no remaining negative-exponent orientation error in lnq, no midpoint ambiguity, and no division interval containing zero in the executed assertion path.
+
+5. STATUS CONSEQUENCES
+
+The historical v0.1 verifier remains NOT VERIFIED because it contains the negative-k endpoint defect.
+
+The corrected v0.2 verifier is PROVED for the stated parameter-enclosure task on d=4 and kappa in [0.99,1.01], subject to the explicitly inspected interval implementation and exact execution above.
+
+The exact parameter bounds needed by the minimizer-free value-function derivation are therefore restored. Together with:
+- the source-provenance reconciliation linking N2-C.1, N2-B.3 and the user-supplied chart;
+- the analytic F3 derivative envelope and globally Lipschitz clamp extension;
+- the exact objective and feasibility derivative bounds;
+- the projection estimate and Hausdorff comparison;
+
+the conditional minimizer-free estimate is PROVED for the source-reconciled N2-B.4 line:
+
+For kappa,kappa0 in [0.99,1.01]:
+|m(kappa)-m(kappa0)|
+<= (253837/45000)*|kappa-kappa0|
+< 5.65*|kappa-kappa0|.
+
+No general-kappa extension is established.
+
+6. GOVERNANCE
+
+No mathematical checkpoint is created.
+No Worklist registration or Active Research Register promotion is made.
+No Frozen Core or Frozen Architecture modification is made.
+No architecture integration is made.
+I.47 remains the last research checkpoint; its optional CLI-wrapper task remains separate.
+
+END OF CORRECTED N2-B.4 VERIFIER EXECUTION AUDIT
