@@ -1739,3 +1739,76 @@ No Active Research Register phase promotion.
 No architecture integration.
 
 END OF I.55
+
+
+==================================================
+42. S8.12 SORTED-MIRSKY / GROUPING FERRERS CRITERION — I.56
+DATE: 2026-12-22
+==================================================
+
+A new exact combinatorial criterion is PROVED for when a sorted
+Mirsky-optimal matching can be preserved by a collision-free
+column grouping.
+
+Let q=rank(beta_B), m=ceil(q/d), and let p and t' be the sorted
+probability vectors, with t' zero-padded to q components. The q
+largest cells of P_ij=p_i*t'_j can be tie-broken as a Ferrers
+order ideal with row-prefix lengths
+
+  q>=n_1>=...>=n_d>=0.
+
+For arbitrary groups J_g of capacity at most d, a collision-free
+grouping compatible with this sorted Mirsky matching exists iff
+
+  n_1<=m.
+
+For consecutive nonempty interval blocks, the exact condition is
+
+  n_1<=m
+  and q-n_1+1<=d*(m-n_1+1).
+
+PRIMARY CHECKPOINT:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8-12-MIRSKY-GROUPING-FERRERS-COMPATIBILITY-CRITERION-2026-12-22-v0.1.txt
+Git blob SHA-1: ada379af70143447a93f233d8ddb1fd777a483c0
+SHA-256: a10ebd125aeecb9a5a1c2c4a80bec99ad97d655ed049500b188f3ee58b12bb0a
+Commit: 722fabc67d9f64095b678519c61215fbdddb15a0
+
+AUDIT:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8-12-MIRSKY-GROUPING-FERRERS-COMPATIBILITY-CRITERION-2026-12-22-v0.1.txt
+Git blob SHA-1: 09c58501dd8439eebc2ef4039c61494981476f79
+SHA-256: ef09deea49fc8ddd361dc2a1deedfdea4e4656cd05626679a40eb4d9059b461b
+
+The S812-12 quantum counterexample has
+d=2, q=4, m=2, p=(0.9999,0.0001),
+t'=(0.9929,0.0040,0.0031,0), and row profile n=(3,1).
+Thus n_1=3>m=2, so no arbitrary capacity-2 grouping preserves
+the exact sorted Mirsky matching without collisions. The independent
+S812-12 audit separately proves the stronger quantitative lower
+bound min_(pi,u)||b-pi(p tensor u)||_1>=0.0062>2*tau.
+
+LIMITATIONS:
+- The criterion concerns exact sorted-Mirsky compatibility only.
+- It does not bound the best near-optimal compatible matching.
+- State-specific compatibility outside the counterexample remains
+  unresolved.
+- The universal post-grouping 2*tau estimate and candidate Phi
+  inequality remain REFUTED; universal impossibility of every
+  state-specific grouping remains NOT ESTABLISHED.
+- delta_spec, delta_spec^(pad), delta_bar and delta_full remain
+  distinct.
+- This result is separate from S812-10 general-d finite-epsilon
+  modulus, for which the governing handoff excludes grouping/Mirsky.
+- No Frozen Core/Frozen Architecture change or integration.
+
+NEXT:
+Investigate a quantitative compatibility penalty for near-optimal
+matchings or a state-specific alternative bound. Do not attempt to
+prove the refuted universal 2*tau/Phi estimates.
+
+Current Worklist v0.31 blob after I.56:
+ae655b233551627ce24c9589182aa53a07726741
+
+No Active Research Register phase promotion.
+No architecture integration.
+
+END OF I.56
