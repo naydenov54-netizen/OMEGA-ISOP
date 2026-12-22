@@ -1374,3 +1374,82 @@ Ledger and Evidence Registry. Active State update is pending.
 
 BUFFER remains OPEN.
 ======================================================================
+
+======================================================================
+CONTINUITY UPDATE — S8.12 I.59 GROUPING-PENALTY REPAIR ESTIMATE — 2026-12-22
+======================================================================
+
+SCOPE
+This is a continuity-buffer addendum only. It records the user-supplied
+mathematical result and its stated proof status. It is not, by itself,
+a checkpoint, independent audit, or architecture integration.
+
+GROUPING-COMPATIBLE REPAIR ESTIMATE
+For the S812-12 counterexample, the best grouping-compatible support
+reported is:
+
+  P_T = 0.99690000
+  Gamma_grp(P) = 0.00309929
+
+The general estimate gives:
+
+  kappa_grp <= 2*Gamma_grp(P)
+  kappa_grp <= 0.00619858
+
+The reported exact rational optimization gives:
+
+  kappa_grp = 0.00619858
+
+Thus, in this example, the general upper bound is attained with
+equality. The repair estimate is therefore quantitatively sharp for
+this specific counterexample, rather than merely formal.
+
+PROVED / ESTABLISHED CLAIMS AS REPORTED
+1. The general estimate
+     kappa_grp <= 2*Gamma_grp(P)
+   is proved.
+2. Gamma_grp is Lipschitz-stable with respect to P.
+3. For S812-12, the exact rational optimization reports
+     kappa_grp = 0.00619858,
+   matching the general upper bound
+     2*Gamma_grp(P) = 0.00619858.
+
+OPEN CLAIMS
+1. No bound of the form
+     Gamma_grp(P) <= f(epsilon)
+   has been proved.
+2. No universal modulus implying
+     kappa_grp -> 0 as epsilon -> 0
+   has been proved.
+
+INTERPRETATION / LIMITS
+- Equality in the S812-12 example establishes sharpness for this
+  particular example only.
+- It does not establish that Gamma_grp(P) is controlled by epsilon.
+- It does not establish a universal vanishing modulus for kappa_grp.
+- The state-specific grouping-penalty line remains distinct from
+  the unresolved global spectral-compression implication.
+- No identification of delta_spec with delta_spec^(pad).
+- No Frozen Core/Frozen Architecture change or integration.
+- No status upgrade, checkpoint, or Active Research Register
+  promotion is authorized by this buffer entry alone.
+
+PROVENANCE
+This entry records the numerical values and proof-status statements
+supplied in the current conversation. The exact rational optimization
+and the general proofs have not been independently re-executed or
+audited as part of this buffer-only write.
+
+NEXT ACTION
+Preserve the distinction between:
+(a) the proved general repair estimate and Lipschitz stability;
+(b) the sharp equality reported for S812-12; and
+(c) the still-open epsilon-control problem.
+A separate source-based audit may verify the exact rational optimizer
+and the Lipschitz proof. Do not infer a universal epsilon-modulus.
+
+BUFFER POLICY
+Keep CURRENT-CHAT-BUFFER OPEN. Do not clear it until a later chat
+performs live HEAD recovery and read-back verification of all
+substantive results and governance dependencies.
+======================================================================
