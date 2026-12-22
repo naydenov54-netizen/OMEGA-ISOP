@@ -1,147 +1,57 @@
 OMEGA-ISOP — CURRENT CHAT BUFFER
 STATUS: OPEN
 BUFFER VERSION: 1.0
-LAST UPDATED: 2026-12-21
-PURPOSE: Текущо състояние след I.46 source-recovery audit. Не е checkpoint и не замества първичните доказателства или регистрите.
-
-SESSION CONTROL
-SESSION_START_LIVE_MAIN_HEAD: c3ac0d3f6b2182000158659a4da0ddc4caf46fc8
-PREVIOUS_SESSION_SUBSTANTIVE_COMMIT: c3ac0d3f6b2182000158659a4da0ddc4caf46fc8
-PREVIOUS_SESSION_COMMIT_MESSAGE: RL-027: reconcile Active State pointers after conditional Lipschitz audit
-PREVIOUS_SESSION_RESULT: I.45 conditional analytic Lipschitz closure was committed and read back. The previous buffer was reconciled and its stale contents were replaced in this session.
-LATEST_SESSION_SUBSTANTIVE_COMMIT: ed2d9519244b3ff8dc438d1bd2b2fcc58a620b09
-LATEST_SESSION_COMMIT_MESSAGE: RL-027: recover N2-B3 core v0.1 source identity
-LATEST_ACTIVE_STATE_BLOB_SHA1: 62c6d48119a790ab3c3b44d4d28ef403972603a7
-LATEST_WORKLIST_BLOB_SHA1: 3fab36a1a35721ae0548a36c74968023546fd7d6
-LATEST_EVIDENCE_REGISTRY_BLOB_SHA1: ce46ffe2eba5356728f92595fa823cdd9daf2dc0
-LATEST_CHECKPOINT_LEDGER_BLOB_SHA1: c7ab892c5a618c097e69085f9636b31a88882555
+LAST UPDATED: 2026-12-22
+PURPOSE: Временна непрекъснатост за отделната параметрична линия N2-B.4 след архивиране на кандидат-одита v0.1. Не е checkpoint и не замества първичните доказателства.
 
 REPOSITORY
 Repository: naydenov54-netizen/OMEGA-ISOP
 Branch: main
-Protocol: M3.2
-Canonical protocol path: GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
-Live canonical protocol blob SHA-1: c0d426ecfbbb8bfc2959b960e155705655ff15b7
-Active Worklist: RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-19-v0.31.txt
-Worklist section: I.46
-Evidence Registry artifact count: 59
-Evidence Registry verification-event count: 29
+Last verified HEAD before continuity update: fff3bd58eaee06c849bc1e50aa992e7226ff0d38
+Canonical protocol:
+GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
+Live Git Blob SHA-1: c0d426ecfbbb8bfc2959b960e155705655ff15b7
+Protocol designation in Active State: M3.2 canonical with consolidation addendum.
+Active Research Register: GOVERNANCE/ACTIVE-RESEARCH-REGISTER-v1.0.txt (v4.1)
+Worklist: RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-19-v0.31.txt
+Registered I.47 remains the last research checkpoint; INDEPENDENTLY VERIFIED only for d=4,kappa=1.
+I.47 immediate Worklist action remains optional execution of both pinned standalone Node CLI wrappers. N2-B.4 is separate and is not registered as that Worklist task.
 
-LATEST RELEVANT MATHEMATICAL CHECKPOINT
-Path: RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B3-D4-K1-FULL-INDEPENDENT-RATIONAL-INTERVAL-VERIFICATION-2026-12-21-v0.1.txt
-Blob SHA-1: 71969ba5999e352c94868e2ee2030a9e63cdc716
-Checkpoint commit: 1cb3ef57c0a568e92012452419c1950d44e23613
-Status: INDEPENDENTLY VERIFIED
-Scope: Official N2-B.3 d=4,kappa=1 certificate with 2,329 terminal leaves, absolute tolerance 1/1000 only. This is separate from the 28,494-leaf candidate.
+N2-B.4 AUDIT ARCHIVAL
+Path: RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B4-FEASIBLE-SET-AND-VALUE-FUNCTION-STABILITY-AUDIT-2026-12-22-v0.1.txt
+Git Blob SHA-1: 25fce1bfd993bd6183c7f5751208eeedbdc89b16
+Research audit commit: 6db3665cfebce5a54ebf594ced9aac16ffa44957
+Status: CANDIDATE; not a mathematical checkpoint.
+Evidence Registry has an append-only artifact entry. No Worklist, Active Research Register, Checkpoint Ledger, Frozen Core or Frozen Architecture change.
 
-I.45 CONDITIONAL LIPSCHITZ AUDIT
-Path: RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-D4-K1-CONDITIONAL-LIPSCHITZ-CLOSURE-2026-12-21-v0.1.txt
-Blob SHA-1: 0a3a393ed3da2f381eb05b7f21cea6c4b01057ca
-Result under explicit assumptions:
-Kx <= 4.405 < 4.416
-Ks <= 1.71675 < 1.717
-Key identity:
-h(t)+(1-t)h'(t)=-ln(t)
-Candidate-specific chart/hull/clamp applicability remains NOT VERIFIED.
+PARAMETERIZATION
+x(kappa,u)=xmin(kappa)+u*(x0(kappa)-xmin(kappa))
+t(kappa,u,s)=1/4+s*(x(kappa,u)-r0(kappa)-1/4)
+0<=u,s<=1
 
-I.46 SOURCE RECOVERY AUDIT
-Path: RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B3-CORE-V01-SOURCE-RECOVERY-AND-TUPLE-RECONCILIATION-2026-12-21-v0.1.txt
-Git blob SHA-1: e958093225a0b8874610ad9135c85f09e69f4e0b
-SHA-256: b0fb4e64ca231df9d529e7eb3d18aa24d2f74260f14a877eaca5d8a26ff17685
-Worklist: I.46
+FEASIBLE-SET REDUCTION
+f4(y)=h(y)+(1-y)ln(3), f4'(y)=ln((1-y)/(3y))<=0 for y>=1/4.
+Since 1/4<=t<=x-r0<x, the constraint v<=ln(3) is redundant.
+The only nontrivial feasibility condition is h(t)<=f4(x), equivalently v>=0.
+For x<=xc, where f4(xc)=ln(2), all t are feasible. For x>xc, feasible t-fibres are the low/high entropy branches outside the interval between the two roots of h(t)=f4(x).
 
-RECOVERED SOURCE COMPONENT
-Historical N2-B.3 continuity record reports core.py v0.1 SHA-256:
-5de17b1595febf93430030e53e4947eb9a76426060c8a369ed2768876189672e
-and 481 lines.
+CANDIDATE VALUE-FUNCTION ESTIMATE
+Audit v0.1 derives, conditional on carried-forward N2-B.4 parameter enclosures and exact scalar entropy/log bounds:
+d_H,infinity(D_kappa,D_kappa0)<1.943*|kappa-kappa0|
+|G(kappa,z)-G(kappa0,z)|<0.727*|kappa-kappa0|
+Lip_z(G)<2.53
+therefore
+|m(kappa)-m(kappa0)|<5.65*|kappa-kappa0|
+for kappa,kappa0 in [0.99,1.01], without differentiability or uniqueness of a minimizing point.
 
-Exact matching source recovered at:
-RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-C1-RATIONAL-INTERVAL-CORE-v0.1.py
-Git blob SHA-1: a8498457e3bb6018b222e843abf941c3c059c8d5
-SHA-256 independently recomputed: 5de17b1595febf93430030e53e4947eb9a76426060c8a369ed2768876189672e
-UTF-8 bytes: 18,213
-Newline count: 481
-
-RECORDED v0.1 d=4,kappa=1 OUTPUT
-Execution record:
-RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-C1-COLAB-EXECUTION-AND-REPRODUCIBILITY-RECORD-2026-12-18-v0.1.txt
-Blob SHA-1: b83688d186b485a5f3d7d92522582056fbb6159a
-Recorded outward-rounded intervals:
-x0=[0.879598097350708485464565,0.879598097350879015721148]
-xmin=[0.698610529578331806987989,0.698610529578502337244573]
-r0=[0.002321254268904025226986,0.002321254268912161115839]
-
-Exact rational comparisons PASS:
-x0_upper < 22/25
-xmin_lower > 69/100
-r0_lower > 1/500
-r0_upper < 1/100
-
-Important limitation: the d=4 run is a user-reported Colab output, labelled by the program "RESEARCH OUTPUT — NOT INDEPENDENTLY VERIFIED". This session did not rerun it. The exact endpoint comparisons are NUMERICALLY CHECKED; candidate use of the tuple remains NOT VERIFIED.
-
-STILL MISSING FROM THE DISTINCT 28,494-LEAF PACKAGE
-- certificate.json; reported SHA-256 9727e79d350d344f5bfb03f28caa705b1b11180fa0e3aea160c1c2815ac2842d remains unverified;
-- common.py;
-- full B&B generator / bnb.py;
-- full independent verifier;
-- full candidate execution log;
-- candidate-specific import/dependency manifest;
-- exact expanded (x,s) hull, chart and clamp/preprocessing semantics.
-
-Do not substitute the official 2,329-leaf certificate, legacy d=3 scripts, N2-B2 code, exp-Taylor signature hits or discovery ZIP.
+UNRESOLVED DEPENDENCIES
+1. Re-read exact N2-C1 v0.3 source and N2-B.4 defining expressions.
+2. Recompute/pin the carried-forward rational enclosures for xmin', x0', r0', xmin, x0, Delta and r0.
+3. Certify f4(0.81)>ln(2), h(0.805)<0.495, ln(243/19)>5/2 with exact rational logarithm intervals.
+4. Verify the projection map and constants line by line.
+5. Confirm the auxiliary clamped F3 extension matches the N2-B.4 objective convention.
 
 NEXT ACTION
-Obtain the original 28,494-leaf package files. Pin every SHA-256. Confirm candidate import of the recovered core bytes. Read actual t(x,s) chart, expanded hull, r0r and clamp/preprocessing semantics. Test every I.45 assumption against the exact source-defined domain. Only then audit all 28,494 leaf inequalities and exact tiling.
-Separately recover the exp-Taylor/rational-bisection verifier and complete its exhaustive 2,329-leaf replay.
+Perform source-based exact-rational revalidation of the N2-B.4 input enclosures and scalar inequalities. Keep N2-B.4 separate from Worklist I.47. Do not promote CANDIDATE, create a mathematical checkpoint, or integrate into Frozen Architecture until the dependencies are closed.
 
-STATUS / GOVERNANCE
-Official 2,329-leaf d=4,kappa=1 certificate remains INDEPENDENTLY VERIFIED at 1/1000, instance-specific.
-Separate 28,494-leaf candidate remains NOT VERIFIED.
-No S8.12 phase promotion. No general-d or D4-D6 transfer. No Frozen Core/Frozen Architecture change. No architecture integration.
-The I.46 source-recovery audit is substantive research archival, not a mathematical checkpoint.
-This buffer update is continuity-only.
-
-======================================================================
-SESSION UPDATE I.47 - TARGETED FRONTIER REFINEMENT
-======================================================================
-
-Live repository HEAD at checkpoint archival:
-1eea23da13d08b9b391a7f4f0b12a44b869e1cb4
-
-New exact checkpoint:
-RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B3-D4-K1-TARGETED-FRONTIER-REFINEMENT-AND-DUAL-VERIFIER-2026-12-21-v0.1.txt
-Blob SHA-1: 1c351354987db4dbb8b8ab1e7365d9bb8561ee79
-SHA-256: 15171cd4743b08a59c5deca233e7b8144e9c958063e6942c5ed55e78f6ba5c46
-Checkpoint commit: 1eea23da13d08b9b391a7f4f0b12a44b869e1cb4
-Parent before checkpoint commit: 433d89d31b8fb71f4b9dd4cf6a4ce62a22732ea3
-
-New result:
-epsilon_far(4,1) >= 913/500000 = 0.001826 > 73/40000.
-Exact excess over 73/40000: 1/1000000.
-Exact gap to retained I.41 U_cert:
-401952094897267070340576479/2833419889721787128217600000000 < 1/1000.
-
-New tree:
-RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B3-D4-K1-TARGETED-REFINEMENT-TREE-v0.1.txt
-Blob SHA-1: d1086d3fb7793863e5330faccb848efa8301ec17
-SHA-256: 3de93bc57200278fe929b37857ec0c59a07888813975035051f0d4a4d4a93acb
-Tree characters: 38067, fully consumed.
-X=7883, T=11150, C1=6162, C2=3, U=392, P=12477.
-
-Exact verifiers:
-A RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B3-D4-K1-TARGETED-REFINEMENT-VERIFIER-v0.1.mjs
-Blob: c3959b278f7b0ee1614d196b5a40126b7563b0e8
-SHA-256: 8977a02c016a518480237e48b2d8717508812962dbf433b0b6acb0e6e1ce905f
-B RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B3-D4-K1-TARGETED-REFINEMENT-VERIFIER-POSITIVE-SERIES-v0.1.mjs
-Blob: 94a03b3c0334991a552adfc91e213d6721f6cd70
-SHA-256: deeaca9becc4ec4dc0391e436ee34152e8065b8a35c0bd3ff4845d9ae214c29c
-
-Both exact verifier bodies passed. A uses the atanh log series (10^40 scale, 40 terms). B uses the positive log series (10^30 scale, 100 terms). Standalone Node CLI wrappers were not separately launched.
-
-The old 28494-leaf package remains NOT VERIFIED and is not reconstructed. It is no longer required for the fixed d=4,kappa=1 lower-bound result.
-
-Worklist I.47 and Active Register section 35 record this result. No general-d inference, no S8.12 phase promotion, no D4-D6 transfer, no Frozen Core/Frozen Architecture change, no architecture integration.
-
-Next action: optionally run both pinned standalone Node CLI wrappers in a fresh Node runtime and archive raw outputs and exit codes.
-
-======================================================================
+END CURRENT CHAT BUFFER
