@@ -514,20 +514,25 @@
       ]
     },
     "n2_b4_exact_rational_revalidation": {
-      "verifier_path": "RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-EXACT-RATIONAL-DERIVATIVE-AUDIT-v0.1.py",
-      "verifier_git_blob_sha1": "a3407b809948acc84a7c15e0a6ef545875de3e41",
-      "verifier_status": "NOT VERIFIED",
-      "defect": "lnq() pairs interval endpoints incorrectly when binary exponent k<0; multiplication by negative k reverses the ln(2) interval endpoints.",
-      "corrected_formula": "if k>=0: (k*a_lo+b_lo, k*a_hi+b_hi); if k<0: (k*a_hi+b_lo, k*a_lo+b_hi).",
-      "corrected_reimplementation_audit": "RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B4-NEGATIVE-EXPONENT-INTERVAL-ORIENTATION-AUDIT-2026-12-22-v0.1.txt",
-      "corrected_reimplementation_audit_blob_sha1": "d53741976f77897a49227ed7acc51cdc4e9b9669",
-      "corrected_reimplementation_audit_commit": "bb1690c18561c0f1f4d85ac9508a9745f3052006",
-      "corrected_reimplementation_status": "NUMERICALLY CHECKED",
-      "scope": "d=4, kappa in [0.99,1.01]; exact Fraction interval reimplementation with corrected negative-k orientation reproduces root, derivative, rho0, A/B/E and scalar enclosures.",
+      "historical_v01_verifier_path": "RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-EXACT-RATIONAL-DERIVATIVE-AUDIT-v0.1.py",
+      "historical_v01_verifier_git_blob_sha1": "a3407b809948acc84a7c15e0a6ef545875de3e41",
+      "historical_v01_status": "NOT VERIFIED",
+      "historical_v01_defect": "lnq() paired interval endpoints incorrectly when binary exponent k<0.",
+      "corrected_verifier_path": "RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-EXACT-RATIONAL-DERIVATIVE-AUDIT-v0.2.py",
+      "corrected_verifier_git_blob_sha1": "38d06e5cb2d41bc5eb14d3bf9e8b88472f29e385",
+      "corrected_verifier_sha256": "b515143457af6382802f376b4ad7eb61bd7e6dbb0f0357f97a3294d350450c49",
+      "corrected_verifier_sha256_status": "RECOMPUTED_FROM_EXACT_GITHUB_READBACK_BYTES",
+      "corrected_verifier_commit": "9675919957df648fe25f2d4be9b40b93b0f989ec",
+      "corrected_verifier_execution": "Exact read-back byte-identical source executed in Python subprocess; exit code 0; all assertions passed.",
+      "corrected_execution_audit_path": "RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B4-CORRECTED-EXACT-RATIONAL-VERIFIER-EXECUTION-2026-12-22-v0.1.txt",
+      "corrected_execution_audit_git_blob_sha1": "11251abe83cf9b2b6dc3b95cb8da10a7ccafff51",
+      "corrected_execution_audit_commit": "a144d0d6cd4b3af1689ae2e02b96fb61b7c46e48",
+      "status": "PROVED",
+      "scope": "d=4, kappa in [0.99,1.01]: exact rational root/derivative enclosures; A>E and B>E; r0=E; scalar entropy/log comparisons; projection prerequisites.",
       "limitations": [
-        "Corrected reimplementation source has not yet been pinned as a repository verifier artifact.",
-        "Corrected verifier exact GitHub read-back execution and separate source-level audit remain pending.",
-        "The original v0.1 verifier's parameter certification cannot be relied upon."
+        "Only d=4 and kappa in [0.99,1.01].",
+        "The historical v0.1 verifier remains NOT VERIFIED; v0.2 is the controlling corrected source.",
+        "No general-kappa extension."
       ]
     },
     "n2_b4_conditional_value_function_closure": {
@@ -539,13 +544,12 @@
       "audit_git_blob_sha1": "ecd0fa4ecedba02f73872e1aaade7831285d4bef",
       "audit_commit": "38b8b2999e59444ffc7dcd3f514d62cf725d3aa4",
       "evidence_registry_commit": "5b3b5de820f91437874189283851026f535631b9",
-      "status": "CANDIDATE PENDING CORRECTED PINNED EXACT-RATIONAL PARAMETER VERIFICATION",
+      "status": "PROVED FOR SOURCE-RECONCILED N2-B.4 LINE; kappa in [0.99,1.01]",
       "result": "For the exact N2-B.4 v0.1 parameterization/objective, |m(kappa)-m(kappa0)| <= (253837/45000)*|kappa-kappa0| < 5.65*|kappa-kappa0| on [0.99,1.01].",
       "limitations": [
         "The fixed-square chart is user-supplied and is pinned by the source-reconciliation audit; no standalone N2-B.4 file contains the composite line.",
         "No general-kappa extension.",
-        "The parameter enclosures and scalar comparisons depend on the N2-B.4 v0.1 exact-rational verifier, whose lnq() interval orientation is invalid when k<0; see the negative-exponent audit.",
-        "A corrected exact-Fraction reimplementation reproduces the reported bounds, but its source is not yet pinned and audited.",
+        "The historical v0.1 parameter verifier had a negative-k interval-orientation defect and remains NOT VERIFIED; corrected v0.2 has been read back, hash-matched and executed with exit code 0.",
         "No mathematical checkpoint, Worklist registration, Active Research Register promotion or Frozen Architecture integration."
       ],
       "source_reconciliation": {
@@ -563,7 +567,14 @@
         "conclusion": "The conditional minimizer-free value-function lemma is applicable to the source-reconciled N2-B.4 line on [0.99,1.01]."
       },
       "evidence_registry_source_reconciliation_commit": "fbd79c4b1e581a482f2781eacaab8a71d63f5937",
-      "evidence_registry_lemma_reconciliation_commit": "8ac7572553e4eacd8b6204aa9bf415813332b21a"
+      "evidence_registry_lemma_reconciliation_commit": "8ac7572553e4eacd8b6204aa9bf415813332b21a",
+      "corrected_parameter_verifier": {
+        "path": "RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-EXACT-RATIONAL-DERIVATIVE-AUDIT-v0.2.py",
+        "git_blob_sha1": "38d06e5cb2d41bc5eb14d3bf9e8b88472f29e385",
+        "sha256": "b515143457af6382802f376b4ad7eb61bd7e6dbb0f0357f97a3294d350450c49",
+        "execution_exit_code": 0,
+        "execution_scope": "All exact rational parameter/derivative assertions and scalar comparisons for d=4, kappa in [0.99,1.01]."
+      }
     }
   }
 }
