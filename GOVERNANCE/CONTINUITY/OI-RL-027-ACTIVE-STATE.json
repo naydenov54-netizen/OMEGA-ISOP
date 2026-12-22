@@ -20,8 +20,15 @@
       "protocol": "GOVERNANCE/CONTINUITY/CHAT-BUFFER/README.txt",
       "rule": "At each new chat, read and reconcile the buffer against live GitHub state. Continue it if no research checkpoint/substantive research commit was archived. Clear only the buffer file contents after verified archival; never delete the directory or historical artifacts. Buffer-only commits are continuity-only.",
       "status": "ACTIVE",
-      "last_verified_commit": "9a7dbc0498d183aa267a0d6d9e36820e18826f57",
-      "last_verified_blob_sha1": "74962ba42495124b8209fd6172a1630acb629f18"
+      "last_verified_commit": "1b2bde6ca9473bb16321bfa15217309e509eb2ef",
+      "last_verified_blob_sha1": "a6079616ff3fb3181f8d342694f59e39e610430d"
+    },
+    "metadata_corrections": {
+      "date": "2026-12-22",
+      "target": "I.56 checkpoint and audit SHA-256 values",
+      "checkpoint_sha256": "eef758ac226bf51ca969236363c2a7c05044cbbbf35a4435a6e18ec0fb976734",
+      "audit_sha256": "7cb6aa2161c6a0fb8ef89aa86990bf1e0315f98826eed4ef0b47cff998db69be",
+      "effect": "Metadata only. Git blob SHA-1, commits, contents, proof and classification unchanged."
     }
   },
   "governing_documents": [
@@ -32,13 +39,13 @@
     },
     {
       "path": "GOVERNANCE/ACTIVE-RESEARCH-REGISTER-v1.0.txt",
-      "git_blob_sha1": "e6515e0eafbb63738d316197f31e256eff438f28",
+      "git_blob_sha1": "830edfeb1474688b1301b7a8c94f0ff4bb825642",
       "role": "Active Research Register with current live pointers and registry hash-cycle rule"
     },
     {
       "path": "RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-19-v0.31.txt",
-      "git_blob_sha1": "1ab5e41a24e83f489479dcacbad988152bb7af1f",
-      "role": "Worklist v0.31 with additive audit entries through I.57"
+      "git_blob_sha1": "85f8efd676fcc2187307d999349ba274516dfa8e",
+      "role": "Worklist v0.31 with I.55-I.57 research entries and I.56 SHA-256 metadata correction"
     },
     {
       "path": "RESEARCH/ACTIVE/RL-027/HANDOFFS/OI-RL-027-N2-C1-INDEPENDENT-CROSSCHECK-HANDOFF-2026-12-19-v0.1.txt",
@@ -48,7 +55,7 @@
     {
       "path": "GOVERNANCE/CONTINUITY/OI-RL-027-EVIDENCE-REGISTRY.json",
       "role": "Append-only evidence and verification-event registry",
-      "git_blob_sha1": "70b3ae12c554d2bb342dff225f83a51a0a54ac90"
+      "git_blob_sha1": "669ab7e5ff4926d133f04fc20776871ccc033498"
     },
     {
       "path": "GOVERNANCE/CONTINUITY/CHAT-BUFFER/README.txt",
@@ -72,8 +79,8 @@
     },
     {
       "path": "GOVERNANCE/CONTINUITY/OI-RL-027-CHECKPOINT-LEDGER.jsonl",
-      "git_blob_sha1": "0c9e90f2e09e7fb260ccaac752ae32a6e5848f26",
-      "role": "Append-only research checkpoint history; includes I.57"
+      "git_blob_sha1": "f22039b4fc469ee0c46bba9319b1a742c97d8263",
+      "role": "Append-only research checkpoint history; includes I.55-I.57 and I.56 metadata correction"
     }
   ],
   "active_research": {
@@ -432,11 +439,11 @@
     "s8_12_grouping_audit": {
       "checkpoint_path": "RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8-12-MIRSKY-GROUPING-FERRERS-COMPATIBILITY-CRITERION-2026-12-22-v0.1.txt",
       "checkpoint_git_blob_sha1": "ada379af70143447a93f233d8ddb1fd777a483c0",
-      "checkpoint_sha256": "a10ebd125aeecb9a5a1c2c4a80bec99ad97d655ed049500b188f3ee58b12bb0a",
+      "checkpoint_sha256": "eef758ac226bf51ca969236363c2a7c05044cbbbf35a4435a6e18ec0fb976734",
       "checkpoint_commit": "722fabc67d9f64095b678519c61215fbdddb15a0",
       "audit_path": "RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8-12-MIRSKY-GROUPING-FERRERS-COMPATIBILITY-CRITERION-2026-12-22-v0.1.txt",
       "audit_git_blob_sha1": "09c58501dd8439eebc2ef4039c61494981476f79",
-      "audit_sha256": "ef09deea49fc8ddd361dc2a1deedfdea4e4656cd05626679a40eb4d9059b461b",
+      "audit_sha256": "7cb6aa2161c6a0fb8ef89aa86990bf1e0315f98826eed4ef0b47cff998db69be",
       "status": "PROVED",
       "scope": "Exact sorted-Mirsky/grouping compatibility criterion, finite d,q.",
       "limitations": [
@@ -444,7 +451,8 @@
         "No general state-specific compatibility result.",
         "Universal post-grouping 2*tau and candidate Phi inequalities remain REFUTED.",
         "No architecture integration."
-      ]
+      ],
+      "sha256_reconciliation": "Exact live GitHub read-back recomputed 2026-12-22; previous SHA-256 strings superseded, Git blob SHA-1/content unchanged."
     },
     "parallel_research_focus": "S8.12 grouping-map audit, strictly separate from the S812-10 general-d finite-epsilon modulus line.",
     "s8_12_grouping_penalty": {
