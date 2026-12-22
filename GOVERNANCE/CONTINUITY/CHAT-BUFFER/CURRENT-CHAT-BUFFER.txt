@@ -671,3 +671,82 @@ No buffer clearing: I.50 and I.51 are substantive checkpoints
 created in this chat; preserve this buffer until the next chat's
 verified recovery step.
 ======================================================================
+
+======================================================================
+CONTINUITY UPDATE — N2-B.4 I.52 FULL LOW-KAPPA CONSTRAINT DERIVATIVE — 2026-12-22
+======================================================================
+
+LATEST CHECKPOINT
+I.52 — PROVED, d=4, 0<kappa<=0.98:
+|partial_kappa g_kappa(u,s)|<327/100=3.27
+for every (u,s) in [0,1]^2.
+
+Exact decomposition:
+partial_kappa g=h'(t)*t_kappa+L(x)*x_kappa.
+
+I.51 established:
+|h'(t)*t_kappa|<61253/30000<2.05.
+
+New weighted x-coordinate estimate:
+L(x)*|x_kappa|<61/50=1.22.
+
+Proof split:
+- First weighted term (1-u)*L(x)/(4*Lm)<175/338<0.52.
+- For u<=1/2, second term u*L(x)/(2*L0)<2/5.
+- For u>=1/2, second term u*L(x)/(2*L0)<7/10.
+Thus the total x-coordinate contribution is <61/50.
+Combined with I.51:
+|partial_kappa g|<41/20+61/50=327/100.
+
+Checkpoint:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B4-LOW-KAPPA-FULL-CONSTRAINT-DERIVATIVE-2026-12-22-v0.1.txt
+Git blob SHA-1: 42726ab9a463eb2941a6c88d65122c708a5e7612
+SHA-256: 432ff763678b703cd4ff29f1d0de50d1564c1fafedd6f30e3fac2abd1d4b670e
+Commit: 248cbbce57b477e113c10c7d3e51189a2d1f687d
+
+Verifier:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-LOW-KAPPA-X-DERIVATIVE-VERIFIER-v0.1.py
+Git blob SHA-1: 989e69403199757ed7b8d32c2d0171bf32948fd5
+SHA-256: a8cb08befebdafa9740230b125a4df26b884e3bf5bad26fc636a1566ab68438e
+Exact read-back matched and exact Fraction execution passed, exit 0.
+
+UPDATED LIVE POINTERS
+Worklist v0.31, I.50-I.52:
+4e4cc9e8dcdc0b911b7e456d43f85f29156c58d0
+Checkpoint Ledger:
+e68fec6bf73e63f8532baa18834cf32b8a934834
+Evidence Registry:
+74f8af78ed7282ff5fa08c1978311061a863e547
+Active Research Register:
+32abec7c76065853f55b93bef033d18e84c28abd
+Active State:
+868c8ef953eb17944871eea1103e6b391c4d633e
+Active State latest checkpoint is I.52.
+
+LIMITATION / NEXT BLOCKER
+The full constraint derivative is now uniformly bounded, but this
+does not by itself give a projection estimate for D_kappa.
+The earlier fixed-t coordinate reduction is not known to remain
+feasible throughout the low-kappa square. The projection must respect
+both:
+h(t)<=f4(x)
+and
+t<=x-r0-1/4.
+
+The candidate 50/3 remains NOT ESTABLISHED. No below-0.98
+value-function Lipschitz extension is claimed. The endpoint
+kappa=4*ln(2) remains separate.
+
+No second independent verifier implementation was run for I.50-I.52;
+all three statuses are PROVED, not INDEPENDENTLY VERIFIED.
+No M3.2, Frozen Core, Frozen Architecture, D2/D4-D6 or S8.12
+grouping architecture change.
+
+Next valid action: construct a projection/metric-regularity estimate
+that respects both constraints, then test 50/3. Do not assume that
+the partial_kappa g bound automatically supplies it.
+
+This session contains substantive checkpoints I.50-I.52.
+Do not clear this buffer in this chat. Preserve it until next chat's
+live recovery and read-back verification.
+======================================================================
