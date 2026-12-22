@@ -1,0 +1,233 @@
+OMEGA-ISOP
+RL-027 / S8.12
+FERRERS CRITERION FOR EXACT SORTED-MIRSKY / GROUPING COMPATIBILITY
+DATE: 2026-12-22
+VERSION: v0.1
+CLASSIFICATION: PROVED (combinatorial compatibility criterion)
+SCOPE: finite d,r; m=ceil(r/d); nonnegative sorted p,t
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+ARCHITECTURE INTEGRATION: NONE
+
+======================================================================
+1. PURPOSE AND STRICT SCOPE
+======================================================================
+
+The S8.12 candidate compression argument needs one coordinate
+assignment that simultaneously:
+(A) realizes a sorted Mirsky-optimal matching between b^0 and
+    p tensor t; and
+(B) allows the same column-grouping map to push b^0 to b padded
+    to d*m coordinates without collisions of positive entries.
+
+This audit gives an exact combinatorial criterion for when such
+a collision-free grouping exists for a fixed sorted Mirsky matching.
+
+It does NOT prove a quantitative L1 estimate for near-optimal
+grouping-compatible matchings. It does NOT restore the universal
+post-grouping 2*tau estimate or the candidate Phi compression
+inequality; those are independently REFUTED by the S812-12
+quantum-admissible counterexample.
+
+======================================================================
+2. DEFINITIONS
+======================================================================
+
+Let
+
+  p_1>=p_2>=...>=p_d>=0,
+  t_1>=t_2>=...>=t_r>=0,
+
+be probability vectors. Let
+
+  m=ceil(r/d).
+
+Consider the d-by-r product array
+
+  P_ij=p_i*t_j.
+
+A sorted Mirsky matching pairs the r positive coordinates of b^0
+with the r largest entries of P, and the remaining d*r-r zero
+coordinates of b^0 with the remaining product entries.
+
+Ties at the r-th product value may permit several optimal matchings.
+Choose a tie-breaking that makes the selected set S of r product
+cells an order ideal in the coordinatewise partial order:
+
+  (i',j') <= (i,j) iff i'<=i and j'<=j.
+
+Such a choice is always possible because P_ij is nonincreasing in
+each coordinate. A linear extension of this finite partial order,
+refined by decreasing product value, gives an optimal ordering whose
+first r cells form an order ideal.
+
+Every such S is a Ferrers diagram. Therefore there are integers
+
+  r>=n_1>=n_2>=...>=n_d>=0
+
+such that
+
+  S_i={j:(i,j) in S}={1,...,n_i}.
+
+The vector n=(n_1,...,n_d) is the row-occupancy profile of the
+positive support under this sorted Mirsky matching.
+
+A grouping is a partition
+
+  [r]=J_1 disjoint-union ... disjoint-union J_m
+
+with |J_g|<=d. Let g(j)=g when j in J_g and define
+
+  f(i,j)=(i,g(j)).
+
+The grouping is collision-free for S if, for every row i, the map
+g is injective on S_i. This is exactly the condition that no two
+positive b^0 coordinates are summed into the same output bin (i,g).
+
+======================================================================
+3. THEOREM A: ARBITRARY GROUPS
+======================================================================
+
+For a fixed Ferrers top-r set S with row profile n, a collision-free
+grouping into m groups of capacity at most d exists if and only if
+
+  n_1<=m.
+
+PROOF.
+
+Necessity:
+The first row contains the selected columns {1,...,n_1}.
+Collision-freeness requires g to be injective on these n_1 columns.
+There are only m possible group labels. By the pigeonhole principle,
+n_1<=m.
+
+Sufficiency:
+Assume n_1<=m. Assign the first n_1 columns to distinct groups.
+Each such group has one occupied slot and capacity d, while the
+remaining m-n_1 groups have capacity d.
+
+The total remaining capacity is
+
+  d*m-n_1 >= r-n_1,
+
+because d*m>=r. Hence the remaining r-n_1 columns can be assigned
+to the groups without exceeding capacity d. The resulting partition
+has m nonempty groups (there are enough remaining columns because
+r>=m).
+
+For every row i, S_i={1,...,n_i} is a subset of {1,...,n_1}.
+The first n_1 columns have distinct group labels, so g is injective
+on every S_i. Thus the grouping is collision-free.
+
+QED.
+
+======================================================================
+4. THEOREM B: CONSECUTIVE BLOCKS
+======================================================================
+
+If the grouping is additionally required to consist of m consecutive
+nonempty intervals J_1,...,J_m, each of size at most d, then a
+collision-free grouping exists if and only if
+
+  n_1<=m
+  and
+  r-n_1+1 <= d*(m-n_1+1).
+
+PROOF.
+
+Necessity:
+Injectivity on the prefix {1,...,n_1} forces each of the first
+n_1-1 consecutive blocks to be a singleton. Otherwise one of those
+blocks would contain two selected columns from the first row.
+The remaining tail {n_1,...,r}, of length r-n_1+1, must fit into
+the remaining m-n_1+1 blocks, each of capacity d. This gives
+
+  r-n_1+1 <= d*(m-n_1+1).
+
+Also n_1<=m because there are only m blocks.
+
+Sufficiency:
+Take the first n_1-1 blocks to be the singletons
+{1},...,{n_1-1}. Partition the remaining tail
+{n_1,...,r} into exactly m-n_1+1 consecutive nonempty intervals,
+each of size at most d. Such a partition exists precisely under the
+displayed capacity condition. The first n_1 columns then lie in
+distinct blocks, so every row prefix S_i is injectively grouped.
+
+QED.
+
+======================================================================
+5. QUANTUM COUNTEREXAMPLE DIAGNOSTIC
+======================================================================
+
+The independently verified S812-12 state has
+
+  d=2, r=4, m=2,
+  p=(0.9999,0.0001),
+  t=(0.9929,0.0040,0.0031).
+
+The product array is
+
+  row 1:
+  0.99280071, 0.00399960, 0.00309969
+
+  row 2:
+  0.00009929, 0.00000040, 0.00000031.
+
+The four largest entries occupy three cells in row 1 and one
+cell in row 2. Thus
+
+  n=(3,1), n_1=3>m=2.
+
+By Theorem A, no partition of the three selected first-row columns
+into only two groups can be collision-free. Hence no grouping map
+can preserve the exact sorted Mirsky assignment while pushing
+the positive b^0 support to b without collisions.
+
+The S812-12 independent audit proves the stronger quantitative
+statement for this state:
+
+  min_(pi,u in simplex_2) ||b-pi(p tensor u)||_1
+  >=0.0062
+  >2*tau=0.00000568.
+
+The Ferrers criterion explains the structural incompatibility of
+the exact sorted matching. The independent lower bound above,
+not this criterion alone, refutes the proposed quantitative
+post-grouping estimate.
+
+======================================================================
+6. EXACT LIMITATIONS
+======================================================================
+
+PROVED:
+- A sorted Mirsky-optimal matching can be chosen with a Ferrers
+  positive-support set.
+- For a fixed Ferrers set, arbitrary capacity-d grouping is
+  collision-free iff n_1<=m.
+- For consecutive blocks, the exact additional capacity condition
+  is r-n_1+1<=d*(m-n_1+1).
+
+NOT ESTABLISHED:
+- A quantitative L1 bound for a near-optimal grouping-compatible
+  matching when the exact sorted matching is incompatible.
+- A state-specific compatibility theorem for all states outside
+  the S812-12 counterexample.
+- Any universal post-grouping estimate.
+- Any replacement for the refuted candidate Phi inequality.
+- Any identification of delta_spec with delta_spec^(pad),
+  delta_bar or delta_full.
+- Any positive purity-gap theorem from the refuted compression route.
+
+The universal post-grouping 2*tau estimate and the candidate
+delta_spec<=Omega(epsilon)+4*sqrt(eta(epsilon)) inequality remain
+REFUTED. Universal impossibility of every state-specific grouping
+assignment remains NOT ESTABLISHED.
+
+No use of this lemma is authorized for the separate S812-10
+general-d finite-epsilon modulus line, whose governing handoff
+explicitly excludes the grouping/Mirsky route.
+
+No Frozen Core/Frozen Architecture change, no architecture
+integration, and no formal RL/CE/CE-V promotion.
+
+END OF AUDIT
