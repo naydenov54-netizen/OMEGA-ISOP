@@ -1,0 +1,254 @@
+OMEGA-ISOP
+RL-027 / S8.12 / N2-B.4
+ОДИТ НА ПРОИЗХОДА И СЪГЛАСУВАНЕТО НА ДЕФИНИЦИИТЕ
+ДАТА: 2026-12-22
+ВЕРСИЯ: v0.1
+КЛАСИФИКАЦИЯ: SOURCE CHAIN RECONCILED; NO MATHEMATICAL DISCREPANCY FOUND
+МАТЕМАТИЧЕСКИ CHECKPOINT: NONE
+WORKLIST REGISTRATION: NONE
+АРХИТЕКТУРНА ИНТЕГРАЦИЯ: NONE
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+
+1. ЦЕЛ И ИЗВОД
+
+Целта е да се установи дали N2-B.4 audit v0.1 използва дефиниции,
+съвместими с вече съществуващите контролиращи източници в OMEGA-ISOP,
+а не само с формули, въведени в самия нов audit.
+
+Извод:
+- x0(kappa), xmin(kappa) и точната функция r0(kappa) съвпадат с
+  дефинициите в N2-C.1 analytic endpoint reduction.
+- Целевата функция, entropy-purity envelope F3 и първоначалната
+  допустима област съвпадат с N2-B.3 d=4 target.
+- Фиксираната параметризация в квадрата (u,s) е пряко предоставена
+  от потребителя за отделната N2-B.4 линия.
+- N2-B.4 audit v0.1 не въвежда различна целева функция или различна
+  дефиниция на x0, xmin или r0.
+- Следователно source chain е съгласувана. Не е намерено математическо
+  несъответствие между използваните дефиниции и контролиращите източници.
+
+Няма самостоятелен файл с име N2-B.4, който да съдържа цялата
+параметризация. Това не е липсваща математическа дефиниция: линията
+е композиция от (i) потребителски предоставен chart, (ii) N2-C.1
+дефиниции на параметричните константи и (iii) N2-B.3 целева функция
+и допустим домейн. Тази provenance структура се фиксира тук изрично.
+
+2. ПРОИЗХОД НА x0(kappa) И xmin(kappa)
+
+Контролиращ източник:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-S8.12-S812-10-N2-C1-CONSTANTS-ENDPOINT-REDUCTION-2026-12-18-v0.1.txt
+Git Blob SHA-1:
+a80e1d2ace08eba5dad2535cff3534ce240f0eda
+
+Първичната дефиниция в N2-C.1 е:
+n=d-1
+s0=kappa/2
+s1=(s0+ln(d))/2
+f_d(x)=h(x)+(1-x)*ln(n)
+f_d(x_s)=s
+x0=x_(s0)
+xmin=x_(s1)
+
+За d=4 и n=3:
+f4(x0(kappa))=kappa/2
+f4(xmin(kappa))=(kappa/2+ln(4))/2
+                    =kappa/4+ln(4)/2.
+
+Това са точно двете root equations, използвани в N2-B.4
+exact-rational audit.
+
+Изпълнимата interval реализация е:
+RESEARCH/ACTIVE/RL-027/certificates/
+OI-RL-027-N2-C1-RATIONAL-INTERVAL-CORE-v0.3.py
+Git Blob SHA-1:
+dfe468027100844ce220c2d7ad406fc6b026c3f8
+
+Този source изолира същите x0 и xmin и включва неопределеността
+на ln(d) в s1. Той е числено/интервално средство за корените;
+аналитичната дефиниция идва от N2-C.1 checkpoint.
+
+3. ПРОИЗХОД НА r0(kappa)
+
+Същият N2-C.1 checkpoint дефинира:
+R(x)=n*x/(1-x)
+L(x)=ln(R(x))
+M(x)=R(x)-1-L(x)
+
+Lmax=L(x0)
+rho0=M(xmin)/(2*n*L(xmin))
+c0=(1-xmin)*M(xmin)/n
+C=2*(1+n*rho0)/n
+
+A=(xmin-1/d)/2
+B=c0/[2*(2*d/n+C*Lmax)]
+E=rho0^2*(1-x0)/(2*Lmax)
+
+r0=min(A,B,E).
+
+При d=4, n=3:
+R(x)=3*x/(1-x)
+rho0=M(xmin)/(6*L(xmin))
+c0=(1-xmin)*M(xmin)/3
+C=2*(1+3*rho0)/3
+A=(xmin-1/4)/2
+B=c0/[2*(8/3+C*Lmax)]
+E=rho0^2*(1-x0)/(2*Lmax).
+
+Това съвпада точно с параметричните дефиниции, използвани в
+N2-B.4 exact-rational derivative audit.
+
+Важно семантично разграничение:
+- r0(kappa) е точната математическа функция min(A,B,E).
+- r0_lower е консервативна рационална долна граница от interval
+  proof tuple, използвана в сертификатите за безопасно pruning.
+Тези величини не са взаимозаменяеми. N2-B.4 chart използва точната
+r0(kappa), а не произволно заместване с r0_lower.
+
+N2-B.4 exact-rational subaudit доказва равномерно за
+kappa in [0.99,1.01]:
+A-E>0 и B-E>0.
+Следователно:
+r0(kappa)=E(kappa)
+за целия разглеждан интервал, а не само при kappa=1.
+
+4. ПРОИЗХОД НА ЦЕЛЕВАТА ФУНКЦИЯ И F3
+
+Контролиращ N2-B.3 target:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-S812-10-N2-B3-EPSILON-FAR-D4-K1-CERTIFICATE-AND-INDEPENDENT-AUDIT-2026-12-19-v0.1.txt
+Git Blob SHA-1:
+5be41fcbdb77ff3767ecb3e3e7db8184035a7d11
+
+Там за d=4 са дефинирани:
+P4(x)=x^2+(1-x)^2/3
+f4(x)=h(x)+(1-x)*ln(3)
+v(x,t)=(f4(x)-h(t))/(1-t)
+G_tilde(x,t)=P4(x)-t^2-(1-t)^2*F3(v(x,t))
+
+Първоначалната допустима област е:
+xmin<=x<=x0
+1/4<=t<=x-r0
+h(t)<=f4(x)
+0<=v(x,t)<=ln(3).
+
+Същият източник дефинира:
+phi3(y)=h(y)+(1-y)*ln(2), 1/3<=y<=1
+F3(s)=y^2+(1-y)^2/2, когато phi3(y)=s.
+
+Това е същата F3, използвана в N2-B.4.
+Тя е d=3 entropy-purity envelope, приложена към остатъчния
+ентропиен аргумент v на d=4 задачата.
+
+N2-B.4 audit записва G без tilde върху допустимото множество.
+Това е еквивалентно на N2-B.3 G_tilde, защото на всяка допустима
+точка 0<=v<=ln(3). За сравнения извън допустимото множество
+N2-B.4 използва F3_tilde(z)=F3(clamp(z,0,ln(3))).
+Това продължение не променя нито една допустима стойност на G.
+
+5. ПРОИЗХОД НА ФИКСИРАНАТА ПАРАМЕТРИЗАЦИЯ
+
+Потребителски предоставената N2-B.4 параметризация е:
+x(kappa,u)=xmin(kappa)+u*(x0(kappa)-xmin(kappa))
+t(kappa,u,s)=1/4+s*(x(kappa,u)-r0(kappa)-1/4)
+0<=u<=1, 0<=s<=1.
+
+Тя е chart върху първоначалния N2-B.3 домейн:
+xmin(kappa)<=x<=x0(kappa)
+1/4<=t<=x-r0(kappa),
+при условие x-r0(kappa)-1/4>0.
+
+Това не променя физическата/математическата целева функция.
+То само параметризира правоъгълната обвивка на (x,t)-домейна
+чрез фиксирания квадрат [0,1]^2.
+
+Съвместимостта е точна:
+- u=0 дава x=xmin; u=1 дава x=x0.
+- s=0 дава t=1/4; s=1 дава t=x-r0.
+- вътрешните стойности покриват целия интервал t между тези
+  два края при фиксирано x.
+
+6. FEASIBLE-SET REDUCTION
+
+От chart-а:
+1/4<=t<=x-r0<x,
+ако x-r0-1/4>0.
+
+За x>=1/4:
+f4'(x)=ln((1-x)/(3*x))<=0.
+Следователно f4(x)<f4(t), понеже t<x.
+
+От:
+f4(t)=h(t)+(1-t)*ln(3)
+следва:
+f4(x)-h(t)<=(1-t)*ln(3),
+тоест v<=ln(3).
+
+Оставащото ограничение v>=0 е еквивалентно на:
+h(t)<=f4(x).
+
+Следователно:
+D_kappa={(u,s) in [0,1]^2:
+h(t(kappa,u,s))<=f4(x(kappa,u))}
+
+е точно pullback на първоначалната N2-B.3 допустима област
+през предоставения chart. Не е добавено или премахнато
+ограничение.
+
+7. СЪПОСТАВКА С N2-B.4 AUDIT v0.1
+
+Сравнени са:
+- root equations за x0 и xmin;
+- формулите за rho0, Lmax, c0, C, A, B, E и r0;
+- P4, f4, v и G;
+- F3 residual map и purity envelope;
+- constraints 1/4<=t<=x-r0, h(t)<=f4(x), 0<=v<=ln(3);
+- фиксираният chart и неговите краища.
+
+Резултат:
+NO DISCREPANCY FOUND.
+
+Предишната формулировка "няма отделен canonical N2-B.4 defining
+source file" остава фактически вярна, но вече не е математическа
+пречка: съставните контролиращи източници са идентифицирани,
+а chart-ът е изрично потребителски предоставен.
+
+8. ВРЪЗКА С ДОКАЗАНАТА VALUE-FUNCTION ЛЕМА
+
+Условната лема от:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-N2-B4-CONDITIONAL-MINIMIZER-FREE-VALUE-FUNCTION-CLOSURE-2026-12-22-v0.1.txt
+Git Blob SHA-1:
+12a13cd58fa37e987db75b5d2278976a09cf6880
+
+е приложима към source-reconciled N2-B.4 линия, защото всички
+нейни дефиниционни входове са съпоставени с контролиращите
+източници по-горе.
+
+Валидният обхват остава:
+kappa,kappa0 in [0.99,1.01]
+
+|m(kappa)-m(kappa0)|
+<=(253837/45000)*|kappa-kappa0|
+<5.65*|kappa-kappa0|.
+
+Това не е общо-kappa твърдение и не дава автоматично резултат
+за други d.
+
+9. СТАТУС И УПРАВЛЕНИЕ
+
+SOURCE CHAIN: RECONCILED.
+DEFINITIONAL DISCREPANCY: NONE FOUND.
+CONDITIONAL VALUE-FUNCTION LEMMA: APPLICABLE TO THE RECONCILED
+N2-B.4 LINE ON [0.99,1.01].
+MATHEMATICAL CHECKPOINT: NONE.
+WORKLIST REGISTRATION: NONE.
+ACTIVE RESEARCH REGISTER PROMOTION: NONE.
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED.
+ARCHITECTURE INTEGRATION: NONE.
+
+Този одит фиксира произхода и съгласуването на дефинициите.
+Той не е ново доказателство за value-function bound; това
+доказателство остава в отделния closure audit.
+
+END OF SOURCE RECONCILIATION AUDIT
