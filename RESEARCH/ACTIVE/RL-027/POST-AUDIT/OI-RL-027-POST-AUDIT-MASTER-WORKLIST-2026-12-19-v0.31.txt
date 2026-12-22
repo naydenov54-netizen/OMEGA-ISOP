@@ -5012,3 +5012,79 @@ derive a state-specific alternative bound. Do not seek to prove the
 refuted universal 2*tau/Phi estimates.
 
 END OF I.56
+
+
+======================================================================
+I.57 S8.12 — GROUPING-COMPATIBILITY PENALTY / CORRECTED BOUND
+DATE: 2026-12-22
+======================================================================
+
+STATUS: PROVED (diagnostic decomposition and conditional bound).
+SCOPE: finite d>=2, q=rank(beta_B), m=ceil(q/d).
+
+Define D_M as the unrestricted sorted Mirsky L1 cost between b^0
+and P=p tensor t'. Define C_grp as the minimum pre-pushforward L1
+cost over all allowed groupings and coordinate assignments whose
+positive b^0 support is collision-free under that grouping. Set
+
+  kappa_grp=C_grp-D_M>=0.
+
+Then kappa_grp=0 iff some unrestricted Mirsky-optimal matching is
+grouping-compatible. I.56 supplies the Ferrers criterion.
+
+For each compatible grouping, stochastic pushforward contracts
+L1 and maps P to p tensor u_g and b^0 to b padded to d*m. Hence
+
+  delta_spec^(pad)
+  <=min_pi||p-pi(alpha_kappa)||_1+C_grp.
+
+Using C_grp=D_M+kappa_grp, D_M<=2*tau and
+tau<=2*sqrt(eta(epsilon)) gives
+
+  delta_spec^(pad)
+  <=Omega_d,kappa(epsilon)
+    +4*sqrt(eta(epsilon))
+    +kappa_grp.
+
+This is the corrected candidate inequality with the missing
+state-specific compatibility penalty made explicit. The original
+Phi bound is recovered only when kappa_grp=0.
+
+For the S812-12 quantum counterexample:
+D_M=tau=0.00000284 and every grouped output has L1 defect at
+least 0.0062. Thus
+
+  C_grp>=0.0062
+  kappa_grp>=0.00619716.
+
+The proof and exact scope are recorded in:
+
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8-12-GROUPING-COMPATIBILITY-PENALTY-AND-CORRECTED-SPECTRAL-BOUND-2026-12-22-v0.1.txt
+Git blob SHA-1: d3f57d49c661d1f03bdc5e84c242d84676e01ea9
+SHA-256: 018c4d62467828e2e1185d61b9174f042d2163bbd149b6ef1de24f92aec7ba55
+Commit: d67fd081cfce008938aaf98db426a44d126bb460
+
+AUDIT:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8-12-GROUPING-COMPATIBILITY-PENALTY-AND-CORRECTED-SPECTRAL-BOUND-2026-12-22-v0.1.txt
+Git blob SHA-1: 44e1b187eafacd59395e2eff6adbea35a26cba4b
+SHA-256: 8abbfdf9f372b602720c6cc141db08c857e623662aabdb80f956cc0f8d25d1a5
+
+LIMITATIONS:
+- kappa_grp is diagnostic, not a canonical spectral defect.
+- No general upper bound on kappa_grp is established.
+- No proof that kappa_grp->0 as epsilon->0.
+- No replacement positive purity-gap modulus follows yet.
+- Universal 2*tau and candidate Phi inequalities remain REFUTED.
+- Universal impossibility of all state-specific grouping remains
+  NOT ESTABLISHED.
+- delta_spec, delta_spec^(pad), delta_bar and delta_full remain
+  distinct.
+- No S812-10 transfer, Frozen Core/Frozen Architecture change or
+  architecture integration.
+
+NEXT:
+Seek a state-specific upper bound or continuity modulus for
+kappa_grp in regimes where it can be controlled. Do not attempt
+to prove the refuted universal estimate.
+
+END OF I.57
