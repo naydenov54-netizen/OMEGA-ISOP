@@ -1,0 +1,150 @@
+OMEGA-ISOP
+RL-027 / S8.12 / N2-B.4
+WORKLIST REGISTRATION PROPOSAL — CONDITIONAL MINIMIZER-FREE VALUE-FUNCTION LEMMA
+DATE: 2026-12-22
+VERSION: v0.1
+CLASSIFICATION: PROVED MATHEMATICAL RESULT; PROPOSED WORKLIST ENTRY ONLY
+WORKLIST REGISTRATION: NOT PERFORMED
+ACTIVE RESEARCH REGISTER PROMOTION: NOT PERFORMED
+MATHEMATICAL CHECKPOINT: NONE
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+ARCHITECTURE INTEGRATION: NONE
+
+1. PURPOSE
+
+This document proposes a narrowly scoped additive Worklist entry for the already proved N2-B.4 conditional minimizer-free value-function estimate.
+
+It does not itself register the item, alter the current Worklist, promote the Active Research Register, create a mathematical checkpoint, or authorize architecture integration.
+
+2. PROPOSED WORKLIST TITLE
+
+N2-B.4 — SOURCE-RECONCILED CONDITIONAL MINIMIZER-FREE VALUE-FUNCTION STABILITY ON kappa IN [0.99,1.01]
+
+3. PROPOSED STATUS AND EXACT CLAIM
+
+Scientific status:
+PROVED
+
+For d=4, using the source-reconciled N2-B.4 parameterization and objective, for all
+kappa,kappa0 in [0.99,1.01]:
+
+|m(kappa)-m(kappa0)|
+<= (253837/45000)*|kappa-kappa0|
+< 5.65*|kappa-kappa0|.
+
+Here:
+x(kappa,u)=xmin(kappa)+u*(x0(kappa)-xmin(kappa))
+t(kappa,u,s)=1/4+s*(x(kappa,u)-r0(kappa)-1/4)
+(u,s) in [0,1]^2
+
+D_kappa={(u,s) in [0,1]^2:
+h(t(kappa,u,s))<=f4(x(kappa,u))}
+
+m(kappa)=min_{z in D_kappa} G(kappa,z),
+
+with the definitions of f4, P4, v, F3 and G fixed by the reconciled N2-C.1 / N2-B.3 source chain and the N2-B.4 chart recorded in the source-provenance audit.
+
+The theorem is minimizer-free: it assumes neither uniqueness nor differentiability nor continuous movement of a minimizing point.
+
+4. PRIMARY MATHEMATICAL ARTIFACTS
+
+A. Conditional minimizer-free proof:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B4-CONDITIONAL-MINIMIZER-FREE-VALUE-FUNCTION-CLOSURE-2026-12-22-v0.1.txt
+Git Blob SHA-1:
+12a13cd58fa37e987db75b5d2278976a09cf6880
+
+B. Source-provenance and definition reconciliation:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B4-SOURCE-PROVENANCE-AND-DEFINITION-RECONCILIATION-2026-12-22-v0.1.txt
+Git Blob SHA-1:
+[read-back verification required before final proposal adoption]
+
+C. Corrected exact-rational parameter verifier:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-EXACT-RATIONAL-DERIVATIVE-AUDIT-v0.2.py
+Git Blob SHA-1:
+38d06e5cb2d41bc5eb14d3bf9e8b88472f29e385
+SHA-256:
+b515143457af6382802f376b4ad7eb61bd7e6dbb0f0357f97a3294d350450c49
+
+D. Corrected verifier execution and parameter proof audit:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B4-CORRECTED-EXACT-RATIONAL-VERIFIER-EXECUTION-2026-12-22-v0.1.txt
+Git Blob SHA-1:
+11251abe83cf9b2b6dc3b95cb8da10a7ccafff51
+
+E. Scalar F3 clamp Lipschitz verifier:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-F3-CLAMP-LIPSCHITZ-VERIFIER-v0.1.py
+Git Blob SHA-1:
+8eecc70943731df7a1d100337371dd75a2f0f915
+SHA-256:
+56c57d85141d30a75e31ed622cbfa0cde1c9b43086b16416f0b8721925e5cd3d
+
+5. PROOF DEPENDENCY SUMMARY
+
+The proof chain is:
+
+(i) N2-C.1 source definitions fix x0(kappa), xmin(kappa), and r0(kappa)=min(A,B,E).
+
+(ii) The corrected exact-rational parameter verifier v0.2 establishes the required parameter and derivative enclosures uniformly on [0.99,1.01], including A>E and B>E, hence r0=E throughout the interval.
+
+(iii) N2-B.3 supplies the d=4 objective, entropy-purity envelope F3, and original feasible constraints. The N2-B.4 fixed-square chart is the explicitly supplied parameterization reconciled against these sources.
+
+(iv) The analytic F3 derivative inequality gives -3/4<=F3'(s)<=0. The clamp extension is globally 3/4-Lipschitz and agrees with F3 on every feasible point.
+
+(v) The exact scalar inequalities and parameter enclosures imply the stated objective derivative bounds and coordinate Lipschitz constant 2.53.
+
+(vi) The projection estimate gives the Hausdorff bound
+d_H,infinity(D_kappa,D_kappa0)
+<=(437/225)*|kappa-kappa0|.
+
+(vii) Compactness, nonemptiness and the standard minimum comparison then give the exact coefficient
+0.727+2.53*(437/225)=253837/45000<5.65.
+
+No differentiability or uniqueness of minimizers is used.
+
+6. CORRECTED VERIFIER STATUS
+
+The historical exact-rational verifier v0.1 remains NOT VERIFIED because its negative-exponent interval endpoint orientation was incorrect.
+
+The corrected v0.2 source reverses the endpoint order when multiplying the ln(2) interval by a negative binary exponent. The exact GitHub read-back bytes were hash-matched and executed in a Python subprocess; exit code 0 and all assertions passed.
+
+The corrected execution audit records the complete enclosures, strict A-E and B-E separation, r0=E and scalar comparisons. The v0.1 source must not be used as the controlling verifier.
+
+7. SCOPE LIMITATIONS
+
+The proposed item is limited to:
+- d=4;
+- kappa,kappa0 in [0.99,1.01];
+- the reconciled N2-B.4 chart, objective and feasible set;
+- the exact constant 253837/45000.
+
+It does not establish:
+- a general-kappa extension;
+- a result for other dimensions;
+- a new S8.12 global closure;
+- any transfer to D2 or D4-D6;
+- any change in Frozen Core or Frozen Architecture.
+
+The item must remain a separate N2-B.4 research line. It must not be merged into I.47 or used to alter the I.47 instance-specific result.
+
+8. PROPOSED WORKLIST ACTION TEXT
+
+Add a new additive item under the existing N2-B.4 research line, with the title in Section 2 and the following record:
+
+RESULT: Conditional minimizer-free value-function stability theorem.
+STATUS: PROVED.
+SCOPE: d=4, kappa,kappa0 in [0.99,1.01], source-reconciled N2-B.4 chart/objective/domain.
+BOUND: |m(kappa)-m(kappa0)| <= (253837/45000)|kappa-kappa0| < 5.65|kappa-kappa0|.
+PRIMARY PROOF: conditional closure audit v0.1.
+SOURCE RECONCILIATION: source-provenance audit v0.1.
+PARAMETER DEPENDENCY: corrected exact-rational verifier v0.2 and its execution audit.
+LIMITATION: no general-kappa or general-d result.
+NEXT RESEARCH QUESTION: investigate a separately formulated extension beyond [0.99,1.01], only after deriving and verifying the additional uniform parameter, derivative and feasibility estimates required. Do not presume such an extension exists.
+
+9. GOVERNANCE DECISION BOUNDARY
+
+This file is a proposal only. The existing Worklist and Active Research Register remain unchanged.
+
+Adopting the proposal requires a separate additive Worklist update under the repository's existing governance practice. It does not imply Active Research Register promotion, canonical acceptance, checkpoint creation, or architecture integration.
+
+No historical artifact is overwritten. No Frozen Architecture or Frozen Core document is changed.
+
+END OF WORKLIST REGISTRATION PROPOSAL
