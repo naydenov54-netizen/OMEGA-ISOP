@@ -1,0 +1,269 @@
+OMEGA-ISOP
+RL-027 / N2-B.4
+F3 ENVELOPE, CLAMP EXTENSION AND MINIMIZER-FREE VALUE-FUNCTION STABILITY
+DATE: 2026-12-22
+VERSION: v0.1
+CLASSIFICATION: PROVED CONDITIONAL LEMMA; SOURCE ADOPTION SCOPE PRESERVED
+MATHEMATICAL CHECKPOINT: NONE
+WORKLIST REGISTRATION: NONE
+ARCHITECTURE INTEGRATION: NONE
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+
+1. PRECISE CONDITIONAL CLAIM
+
+Assume the N2-B.4 definitions recorded in:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B4-FEASIBLE-SET-AND-VALUE-FUNCTION-STABILITY-AUDIT-2026-12-22-v0.1.txt
+Git Blob SHA-1: 25fce1bfd993bd6183c7f5751208eeedbdc89b16
+
+In particular:
+x(kappa,u)=xmin(kappa)+u*(x0(kappa)-xmin(kappa))
+t(kappa,u,s)=1/4+s*(x(kappa,u)-r0(kappa)-1/4)
+0<=u,s<=1
+
+P4(x)=x^2+(1-x)^2/3
+v(x,t)=(f4(x)-h(t))/(1-t)
+G(x,t)=P4(x)-t^2-(1-t)^2*F3(v(x,t))
+
+The feasible set is:
+D_kappa={(u,s) in [0,1]^2 : h(t(kappa,u,s))<=f4(x(kappa,u))}
+
+Define the comparison extension:
+F3_tilde(z)=F3(clamp(z,0,ln(3)))
+and use it in G only when comparing points outside the feasible set.
+
+Then, for every kappa,kappa0 in [0.99,1.01]:
+|m(kappa)-m(kappa0)| <= (253837/45000)*|kappa-kappa0|
+< 5.65*|kappa-kappa0|,
+where m(kappa)=min_{z in D_kappa} G(kappa,z).
+
+No differentiability, uniqueness, or continuous movement of a minimizing point is assumed.
+
+2. SOURCE DEPENDENCIES
+
+The entropy-purity envelope source:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-INDEPENDENT-AUDIT-3-PURITY-ENVELOPE-ARAKI-LIEB-2026-12-13-v0.1.txt
+Git Blob SHA-1: 7cf97f485393928ed0951a750715ababf5a24e7e
+
+For d=3, its established envelope definition is:
+s=h(y)+(1-y)*ln(2), y in [1/3,1]
+F3(s)=y^2+(1-y)^2/2.
+
+The N2-B.4 exact-rational parameter subaudit is:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B4-EXACT-RATIONAL-REVALIDATION-2026-12-22-v0.1.txt
+Git Blob SHA-1: 9fcdde0fcc301db53540f9e29c70be04dc39900f
+
+Its focused exact-rational verifier:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-EXACT-RATIONAL-DERIVATIVE-AUDIT-v0.1.py
+Git Blob SHA-1: a3407b809948acc84a7c15e0a6ef545875de3e41
+SHA-256: 6eced8cea40541fbd0994e38a94547f44c72cb81682f2ee464152674acc19488
+
+The scalar Lipschitz verifier:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-F3-CLAMP-LIPSCHITZ-VERIFIER-v0.1.py
+Git Blob SHA-1: 8eecc70943731df7a1d100337371dd75a2f0f915
+SHA-256: 56c57d85141d30a75e31ed622cbfa0cde1c9b43086b16416f0b8721925e5cd3d
+
+The scalar verifier was executed from the exact GitHub read-back bytes.
+Python exit code: 0. It uses 120-term atanh logarithm enclosures with
+explicit rational remainders and exact Fraction comparisons.
+
+3. ANALYTIC F3 DERIVATIVE BOUND
+
+For y in (1/3,1):
+dF3/ds=(3y-1)/ln((1-y)/(2y))
+      =-(3y-1)/ln(2y/(1-y)).
+
+Define:
+q(y)=3*ln(2y/(1-y))-4*(3y-1).
+
+Then:
+q(1/3)=0
+q'(y)=3*(2y-1)^2/(y*(1-y))>=0.
+
+Thus:
+ln(2y/(1-y)) >= (4/3)*(3y-1),
+and therefore:
+-3/4 <= F3'(s) <= 0.
+
+The endpoint limits are finite and lie in the same interval.
+Also, since F3 is increasing in y:
+1/3 <= F3(s) <= 1.
+
+For the clamp extension:
+F3_tilde(z)=F3(clamp(z,0,ln(3))).
+
+The clamp map is 1-Lipschitz. Hence F3_tilde is globally
+3/4-Lipschitz, takes values in [1/3,1], is absolutely continuous,
+and has derivative in [-3/4,0] almost everywhere.
+
+On every feasible point, 0<=v<=ln(3), so:
+F3_tilde(v)=F3(v).
+The extension therefore changes no feasible objective value. It is
+used only to define comparisons at off-feasible parameter/coordinate
+pairs.
+
+4. EXACT LOGARITHM INPUTS FOR THE OBJECTIVE DERIVATIVES
+
+The scalar verifier proves with exact rational atanh intervals:
+ln(22/3)<2
+ln(1323/59)<10/3
+ln(4)<7/5.
+
+Given:
+1/4<=t<0.88
+0.697<x<0.882
+
+these imply:
+|h'(t)|<2
+|f4'(x)|<10/3
+0<=f4(x)<=ln(4)<7/5.
+
+The first inequality follows from
+h'(t)=ln((1-t)/t), with endpoint ratios 3 and 3/22.
+The second follows from
+|f4'(x)|=ln(3x/(1-x)) and
+3x/(1-x)<1323/59.
+
+5. OBJECTIVE DERIVATIVE BOUNDS
+
+Use:
+G_x=P4'(x)-(1-t)*F3_tilde'(v)*f4'(x)
+G_t=-2t+2*(1-t)*F3_tilde(v)
+    -F3_tilde'(v)*(f4(x)+ln(t))
+
+and:
+P4'(x)=(8x-2)/3.
+
+The exact interval x bounds give:
+1.192<P4'(x)<632/375<1.686.
+
+Since:
+0<=1-t<=3/4,
+|F3_tilde'|<=3/4,
+|f4'|<10/3,
+the nonnegative product
+(1-t)*F3_tilde'(v)*f4'(x)
+is bounded above by:
+(3/4)*(3/4)*(10/3)=15/8.
+
+Therefore:
+-0.683<G_x<632/375<1.686,
+so |G_x|<1.686.
+
+For G_t, the first two terms satisfy:
+-1.68 <= -2t+2*(1-t)*F3_tilde(v) <= 1.
+Also:
+|f4(x)+ln(t)|<=ln(4)<1.4.
+Thus:
+|G_t|<1.68+(3/4)*1.4=2.73<2.736.
+
+From the exact-rational parameter audit:
+|x_kappa|<0.163
+|t_kappa|<0.165
+0.18<Delta=x0-xmin<0.182
+0.002<r0<0.003
+x0<0.882.
+
+The chain rule gives:
+|G_kappa|<1.686*0.163+2.736*0.165
+          =0.726258<0.727.
+
+Also:
+G_u=Delta*(G_x+s*G_t)
+G_s=(x-r0-1/4)*G_t.
+
+Hence:
+|G_u|<0.182*(1.686+2.736)
+     =0.804804<0.805,
+|G_s|<0.63*2.736
+     =1.72368<1.724.
+
+Along coordinate segments the clamped objective is absolutely
+continuous. Therefore in the l-infinity metric:
+|G(kappa,z)-G(kappa,z')|
+< (0.805+1.724)*||z-z'||_infinity
+<2.53*||z-z'||_infinity.
+
+The exact rational scalar verifier independently confirms:
+G_kappa bound = 363129/500000 < 727/1000
+G_u bound = 201201/250000 < 805/1000
+G_s bound = 10773/6250 < 1724/1000
+coordinate Lipschitz bound = 632121/250000 < 253/100.
+
+6. FEASIBILITY AND HAUSDORFF BOUND
+
+Set:
+g_kappa(u,s)=h(t(kappa,u,s))-f4(x(kappa,u)).
+
+The parameter derivative obeys:
+|partial_kappa g|
+<=2*0.165+(10/3)*0.163
+=131/150
+<0.874.
+
+The exact-rational projection subaudit establishes:
+dist_infinity(z,D_kappa)
+<=(20/9)*[g_kappa(z)]_+.
+
+Consequently, for any kappa,kappa0 in [0.99,1.01]:
+d_H,infinity(D_kappa,D_kappa0)
+<=(20/9)*0.874*|kappa-kappa0|
+=437/225*|kappa-kappa0|
+<1.943*|kappa-kappa0|.
+
+The feasible sets are compact because they are closed subsets of
+[0,1]^2. They are nonempty: at u=0, x=xmin and
+f4(xmin)=kappa/4+ln(2)>ln(2)>=h(t).
+
+7. MINIMIMIZER-FREE VALUE-FUNCTION COMPARISON
+
+For compact nonempty sets E,F and an L-Lipschitz function in z,
+the difference of the minima is bounded by L*d_H(E,F), provided the
+compared functions are defined on their union. F3_tilde supplies
+that continuous extension, while agreeing with F3 on every feasible
+point.
+
+Combining:
+|G(kappa,z)-G(kappa0,z)|<0.727*|kappa-kappa0|
+and:
+Lip_z(G)<2.53
+with the Hausdorff estimate gives:
+|m(kappa)-m(kappa0)|
+<=0.727*|kappa-kappa0|
+  +2.53*(437/225)*|kappa-kappa0|.
+
+The exact coefficient is:
+0.727+2.53*(437/225)=253837/45000
+=5.640822222... < 5.65.
+
+This proves the conditional minimizer-free estimate.
+
+8. CLASSIFICATION AND LIMITATIONS
+
+PROVED:
+- The F3 range and derivative envelope needed by this argument.
+- The global 3/4-Lipschitz clamp extension and exact agreement on
+  the feasible domain.
+- The objective derivative and coordinate Lipschitz bounds under
+  the parameter enclosures established by the exact-rational subaudit.
+- The Hausdorff feasible-set bound.
+- The minimizer-free value-function estimate with exact coefficient
+  253837/45000 < 5.65.
+
+CONDITIONAL SCOPE:
+The theorem is proved for the exact parameterization, objective and
+feasible set recorded in the N2-B.4 audit v0.1, on
+kappa in [0.99,1.01]. It does not assert a global-kappa result.
+
+SOURCE ADOPTION LIMITATION:
+The repository has no separate canonical N2-B.4 defining-source file.
+The conditional theorem is therefore pinned to the archived N2-B.4
+audit definitions and the established F3 envelope source. If another
+controlling N2-B.4 definition exists outside these records, it must
+be reconciled before treating this conditional result as the canonical
+N2-B.4 result.
+
+No checkpoint, Worklist registration, Active Research Register
+promotion, Frozen Core/Frozen Architecture change, or architecture
+integration is made.
+
+END OF CONDITIONAL N2-B.4 VALUE-FUNCTION LEMMA
