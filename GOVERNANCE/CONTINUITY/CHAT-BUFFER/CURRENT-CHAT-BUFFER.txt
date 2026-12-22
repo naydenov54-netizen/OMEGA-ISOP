@@ -1453,3 +1453,89 @@ Keep CURRENT-CHAT-BUFFER OPEN. Do not clear it until a later chat
 performs live HEAD recovery and read-back verification of all
 substantive results and governance dependencies.
 ======================================================================
+
+======================================================================
+CONTINUITY UPDATE — S8.12 I.59 USER-SUPPLIED REPAIR-LEMMA DERIVATION — 2026-12-22
+======================================================================
+
+PURPOSE
+Preserve the user's supplied proof fragment as working mathematical
+content. Do not restart or independently re-derive already supplied
+steps merely because the conversation changes.
+
+GROUPING REPAIR LEMMA — SUPPLIED DERIVATION
+The selected set S contains the q largest cells of P. The user states:
+
+  Gamma_grp(P) >= 0.
+
+The repair lemma gives:
+
+  0 <= kappa_grp <= 2*Gamma_grp(P).
+
+For every admissible T and bijection phi:A->B, the pointwise estimate is:
+
+  SUM_(a in A)
+    2*min(max(x_a-P_phi(a),0),P_a-P_phi(a))
+  <=
+  2*SUM_(a in A)(P_a-P_phi(a)).
+
+The mass difference is rewritten as:
+
+  SUM_(a in A)P_a - SUM_(c in B)P_c
+  =
+  SUM_(a in S)P_a - SUM_(c in T)P_c.
+
+Then minimize over admissible T to obtain the grouping-compatible
+upper bound. The user's message ended immediately after
+"Минимизираме по допустимите T и получаваме:" without supplying the
+displayed final line. Do not invent that missing line. Recover it
+from the primary repair-lemma source or ask for the exact continuation
+only if it is not present in the repository.
+
+RELATION TO THE PREVIOUS I.59 BUFFER ENTRY
+This is the proof mechanism underlying the previously recorded claim:
+
+  0 <= kappa_grp <= 2*Gamma_grp(P).
+
+For S812-12 the previously supplied values remain recorded:
+  P_T = 0.99690000
+  Gamma_grp(P) = 0.00309929
+  2*Gamma_grp(P) = 0.00619858
+  reported exact rational optimum kappa_grp = 0.00619858.
+
+The reported equality is example-specific. The epsilon-control
+questions remain open:
+- Gamma_grp(P) <= f(epsilon) is not proved.
+- No universal modulus kappa_grp -> 0 as epsilon -> 0 is proved.
+
+PROOF-STATUS DISCIPLINE
+Preserve the distinction between the user's supplied derivation,
+the general repair lemma claimed proved, and any source-based
+independent verification. Do not restart the derivation. Do not
+upgrade status based solely on this continuity entry.
+
+SESSION-HANDOFF RECONCILIATION
+A session handoff supplied in the current conversation reports older
+repository identifiers (including HEAD c14aaf... / continuity commit
+45e287...) and a CHAT BUFFER blob 1e9222.... Live GitHub read-back
+at this update instead confirms:
+  main HEAD: c9f121e609cac292e4fd53b23262a0842d0f2d98
+  CURRENT-CHAT-BUFFER blob before this append:
+  ce0a71604ce45e7160552eff6f1ebbb980ab26ba
+
+Therefore the supplied handoff identifiers are retained as
+user-supplied historical context, not treated as current live state.
+The live buffer already contains later S8.12 I.56-I.59 continuity
+records. Do not overwrite those records or roll the repository state
+back to the older handoff snapshot.
+
+NEXT ACTION
+Continue from the current live repository state and the I.59 repair
+lemma. First locate the primary source for the repair lemma and
+recover the exact final minimization line omitted from the chat
+fragment. Do not restart the pointwise estimate or mass-difference
+identity. Keep the epsilon-control problem separate.
+
+BUFFER POLICY
+CURRENT-CHAT-BUFFER remains OPEN. Preserve all prior records.
+======================================================================
