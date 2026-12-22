@@ -1671,3 +1671,71 @@ No Active Research Register phase promotion.
 No architecture integration.
 
 END OF I.54
+
+
+==================================================
+41. N2-B.4 UPPER-ENDPOINT LIPSCHITZ CLOSURE — I.55
+DATE: 2026-12-22
+==================================================
+
+The source-reconciled N2-B.4 value function is now PROVED Lipschitz
+through the upper endpoint for d=4:
+
+  |m(kappa)-m(kappa0)|<=C_*|kappa-kappa0|
+
+for kappa,kappa0 in [2*ln(2),4*ln(2)], with finite C_*=C3/2,
+and
+
+  m(4*ln(2))=0.
+
+The proof regularizes the collapsing chart by
+z=sqrt(4*ln(2)-kappa). Analytic factorizations of
+ln(4)-f4(1/4+q), L(1/4+q), and M(1/4+q) establish analytic
+extensions of the roots and branches A,B,E. Their minimum r0 is
+Lipschitz even at branch switches. On the fixed upper-branch square,
+the endpoint cancellations yield |G_z|<=C3*z, which integrates to
+the stated Lipschitz estimate in kappa.
+
+PRIMARY CHECKPOINT:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B4-ENDPOINT-LIPSCHITZ-CLOSURE-2026-12-22-v0.1.txt
+Git blob SHA-1: e7c44d2904191b6a96d10ac36e3028c2d14f3902
+SHA-256: 77c80a2c1b067229fb3f66f650b3d0fb803a1e03c35718bde225cff2dd902522
+Commit: 404353ffec76b645351215194ce0d8a585860065
+
+ANALYTIC AUDIT:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B4-ENDPOINT-ANALYTIC-REGULARIZATION-INDEPENDENT-AUDIT-2026-12-22-v0.2.txt
+Git blob SHA-1: 79b84d3921bff9cc225b43012dcb1ab8a45a12b4
+SHA-256: 9f23d9492b9af8372a94654480f351503540cc142d2f16fc2562a75f7eed2ae3
+
+COMBINED VALUE-FUNCTION RESULT:
+Together with I.48 and I.54, m is Lipschitz on (0,4*ln(2)] with
+finite constant
+
+  C_global=max(81613/11000,38307/200,C_*).
+
+The I.54 estimate also gives a unique continuous extension of m to
+kappa=0 as a real-valued function.
+
+LIMITATIONS:
+- C_* is finite and explicitly defined through compact-set suprema;
+  no numerical value or optimality is claimed.
+- The endpoint proof is analytic; no executable/exact-rational
+  verifier is claimed.
+- Classification is PROVED, not INDEPENDENTLY VERIFIED.
+- Scope is d=4 and the source-reconciled N2-B.4 line only.
+- No general-d, D2 or D4-D6 transfer.
+- No S8.12 grouping-map/Mirsky compatibility result.
+- Frozen Core/Frozen Architecture unchanged; no architecture
+  integration or formal RL/CE/CE-V promotion.
+
+Current Worklist v0.31 live blob after I.55:
+57620cac468ffa54801bdf28bc106939034d49df
+
+NEXT RESEARCH ACTION:
+Return to the separate S8.12 Mirsky-optimal matching / grouping-map
+compatibility blocker. N2-B.4 endpoint closure does not resolve it.
+
+No Active Research Register phase promotion.
+No architecture integration.
+
+END OF I.55
