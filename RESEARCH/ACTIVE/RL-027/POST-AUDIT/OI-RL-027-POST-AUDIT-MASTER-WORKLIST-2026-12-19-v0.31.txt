@@ -4660,3 +4660,96 @@ Frozen Core/Frozen Architecture: UNCHANGED. Architecture integration:
 NONE.
 
 END OF I.52
+
+
+======================================================================
+I.53 - N2-B.4 LOW-KAPPA PROJECTION / METRIC-REGULARITY CLOSURE
+DATE: 2026-12-22
+STATUS: PROVED
+======================================================================
+
+RESULT:
+
+For the source-reconciled N2-B.4 chart in d=4, throughout
+0<kappa<=0.98 and all z=(u,s) in [0,1]^2:
+
+dist_inf(z,D_kappa)
+<= (25/(3*ln(3)))*[g_kappa(z)]_+
+<= 8*[g_kappa(z)]_+.
+
+Therefore the requested C=10 projection estimate is proved.
+
+PRIMARY CHECKPOINT:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B4-LOW-KAPPA-PROJECTION-METRIC-REGULARITY-2026-12-22-v0.1.txt
+Git blob SHA-1: b6332f8e422016bdf9a9ccda82e13258b6549454
+SHA-256: 737d29d4cbd7264aa2225fd011fe098acf78148001bfdd5c3a10ca49cb7773a5
+Checkpoint commit: b5ce8c38b2a6cf2f85441bf8ae8157ee43142326
+
+EXACT-RATIONAL VERIFIER:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-LOW-KAPPA-PROJECTION-EXACT-RATIONAL-VERIFIER-v0.1.py
+Git blob SHA-1: 747d808a9cb19fd2000b1132d15c8a8bfa958f14
+SHA-256: f40da8e6e69d2d7874ee401fc29bdfad01b68cb842c46d9af77a9105fd3a46df
+Verifier commit: 67b20c1be44993045af4a28af3ee759066a5324f
+Exact GitHub read-back content executed with Python; exit code 0; all assertions passed.
+
+PROOF STRUCTURE:
+
+1. I.50 gives r0=E, A-E>36289/200000>0 and E<3211/200000.
+   From the exact definitions, E>0. Hence 0<r0<A and the
+   parameterized chart satisfies 1/4<=t<=x-r0<x<1.
+
+2. Since xmin>0.645>1/2, L(x)>ln(3) throughout the chart.
+   For t<=1/2, h'(t)>=0 and partial_x GEO>=L(x)>ln(3).
+   For t>1/2, s*h'(t)>=h'(t), while t<=x-r0<x and h'
+   is strictly decreasing. Thus:
+   partial_x GEO>L(x)+h'(x)=ln(3).
+
+3. Exact-rational scalar enclosures establish:
+   f4(0.95)>1/4,
+   f4(0.82)<ln(2),
+   f4(0.88)>0.49,
+   f4(0.76)<ln(2)+1/8.
+   Splitting at kappa=1/2 gives:
+   Delta>0.13 on (0,1/2],
+   Delta>0.12=3/25 on [1/2,0.98].
+   Therefore Delta>3/25 uniformly.
+
+4. For g_kappa(z)>0, fixing s and using strict monotonicity in x
+   gives a unique x' in (xmin,x) with GEO(x',s)=0.
+   The point z'=(u',s), u'=(x'-xmin)/Delta, satisfies the
+   complete N2-B.3 feasible set: 1/4<=t'<=x'-r0<x'<1,
+   h(t')=f4(x'), and v(x',t')=0.
+
+5. MVT and Delta>3/25 give:
+   dist_inf(z,D_kappa)
+   <(25/(3*ln(3)))*g_kappa(z).
+   The verifier proves 24*ln(3)>25, hence the coefficient
+   is less than 8. The already-feasible case g<=0 is exact.
+
+CORRECTIONS:
+The earlier candidate step t<x-1/4 is false; the valid relation
+is t<x, obtained from r0>0. The earlier uniform xmin<0.76
+claim on 0<kappa<=1/2 is also false; the corrected proof uses
+xmin<0.82 there and xmin<0.76 only for kappa>=1/2.
+
+LIMITATIONS:
+- d=4 and 0<kappa<=0.98 only.
+- No below-0.98 value-function Lipschitz bound is established.
+- No endpoint kappa=4*ln(2) closure.
+- No transfer to other dimensions, D2 or D4-D6.
+- No S8.12 grouping-map/Mirsky result.
+- No Frozen Core/Frozen Architecture change or architecture integration.
+- Classification is PROVED, not INDEPENDENTLY VERIFIED.
+
+NEXT:
+Use the projection estimate with the existing
+|partial_kappa g|<327/100 bound to prove Hausdorff stability
+of D_kappa below 0.98. Then derive objective spatial and parameter
+Lipschitz bounds for a minimizer-free value-function estimate.
+Keep kappa=4*ln(2) separate.
+
+GOVERNANCE:
+Checkpoint I.53 added. Active Research Register phase promotion: NONE.
+Frozen Core/Frozen Architecture: UNCHANGED. Architecture integration: NONE.
+
+END OF I.53
