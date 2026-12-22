@@ -284,3 +284,69 @@ Source-provenance reconciliation audit Blob SHA-1:
 a5da238b116525d9862db0af1152ffecd73ba306.
 
 Next governance action, if authorized: apply the proposal as an additive Worklist entry only, preserving all existing entries and the exact scope. This does not authorize Active Research Register promotion or architecture integration.
+
+
+======================================================================
+CURRENT OVERRIDE — N2-B.4 EXTENDED KAPPA CLOSURE — 2026-12-22
+======================================================================
+
+Latest substantive research commit before this continuity refresh:
+e6d4296442a64ec2a9034e15d64247040ab48386
+Repository: naydenov54-netizen/OMEGA-ISOP
+Branch: main
+
+NEW RESEARCH CHECKPOINT:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B4-EXTENDED-KAPPA-LOCAL-LIPSCHITZ-CLOSURE-2026-12-22-v0.1.txt
+Git blob SHA-1: 63690c82384382be744fd8c41a83fe83f71fd4cc
+Checkpoint commit: 700a8c076823d1692beed2f07840dbee213d62fb
+Status: PROVED.
+
+ANALYTIC AUDIT:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B4-EXTENDED-KAPPA-VALUE-FUNCTION-STABILITY-2026-12-22-v0.1.txt
+Git blob SHA-1: d61971cad28d3d0497b6d6f964f85d6ef4a4dbde
+
+EXACT-RATIONAL VERIFIER:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-EXTENDED-KAPPA-INTERVAL-VERIFIER-v0.1.py
+Git blob SHA-1: 7e76c0c40657c21e5a46e09b0dcd3f425011f95e
+SHA-256: ce3ca5090fd0f1626a7b7d576021e2dd39389592c18e7945eea23c8e6a15bd08
+UTF-8 bytes: 7074
+Exact GitHub read-back bytes reconstructed; Git blob identity matched; Python execution exit code 0; all assertions PASS.
+
+PROVED RESULT:
+For all kappa,kappa0 in [0.98,2*ln(2)]:
+|m(kappa)-m(kappa0)| <= (81613/11000)*|kappa-kappa0| < 7.42*|kappa-kappa0|.
+
+Also:
+- r0=E throughout [0.98,2*ln(2)].
+- 0.165<Delta<0.182.
+- A-E>0.19; B-E>0.023.
+- Constructive projection: dist_inf(z,D_kappa)<=(80/33)*[g_kappa(z)]_+.
+- For kappa>=2*ln(2), D_kappa=[0,1]^2.
+- For every K<4*ln(2), m is Lipschitz on [0.98,K].
+- Therefore m is locally Lipschitz on [0.98,4*ln(2)).
+
+NOT ESTABLISHED:
+- One uniform Lipschitz constant on all [0.98,4*ln(2)).
+- Lipschitz closure at 4*ln(2).
+- Extension below 0.98.
+- General-d, D2 or D4-D6 transfer.
+
+WORKLIST:
+RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-19-v0.31.txt
+Live blob SHA-1: 69eccbb0897562a9fe1923aa466ad2af3ad31840
+New section I.49 records the extended result and next actions.
+
+CONTINUITY REGISTRIES:
+- Checkpoint Ledger blob: ff349aad896243b9327ac11de3f4581c8743cb83
+- Evidence Registry blob: d5580c4c401cfa5c0795eba5cd4df2fbae17df7a
+- Active State blob: 1e6f7192765ebf0dfb773465120e1ff0cb0f4266
+Active State latest_checkpoint points to the new N2-B.4 checkpoint.
+Active Research Register remains unchanged; no formal RL promotion.
+Frozen Core/Frozen Architecture unchanged; no architecture integration.
+
+NEXT MATHEMATICAL WORK:
+1. Extend below kappa=0.98 by improving the projection geometry and exact-rational subdivision. 0.98 is only the present proof threshold.
+2. Analyze kappa=4*ln(2) directly. Chart degeneracy is not a proof of mathematical impossibility; determine whether m has a Lipschitz or weaker continuous extension.
+3. Then return to the S8.12 grouping-map/Mirsky compatibility blocker, preserving the established rank(beta_B)>d criterion and keeping delta_spec distinct from delta_spec^(pad).
+
+This section supersedes earlier N2-B.4 buffer notes that state the only proved interval is [0.99,1.01].
