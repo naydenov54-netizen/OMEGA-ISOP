@@ -1,0 +1,303 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10 / N2-B.4
+LOW-KAPPA UNIFORM LOGARITHMIC DERIVATIVE-PRODUCT BOUND
+DATE: 2026-12-22
+VERSION: v0.1
+CHECKPOINT SEQUENCE: I.51
+CLASSIFICATION: PROVED
+SCOPE: d=4, 0<kappa<=0.98, (u,s) in [0,1]^2
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+ARCHITECTURE INTEGRATION: NONE
+FORMAL RL REGISTRY / CE / CE-V PROMOTION: NONE
+
+======================================================================
+1. THEOREM
+======================================================================
+
+For the source-reconciled N2-B.4 chart and exact branch identity
+r0(kappa)=E(kappa) on 0<kappa<=0.98, the parameter derivative
+satisfies the uniform estimate:
+
+|h'(t(kappa,u,s))*t_kappa(kappa,u,s)|
+<61253/30000
+<2.05
+
+for every 0<kappa<=0.98 and every (u,s) in [0,1]^2.
+
+Here:
+x=xmin+u*(x0-xmin)
+t=1/4+s*(x-E-1/4)
+t_kappa=s*(x_kappa-E').
+
+This is a derivative-product bound only. It does not by itself
+establish a bound for partial_kappa g, a projection estimate, or
+a value-function Lipschitz extension.
+
+======================================================================
+2. DEPENDENCIES AND ROOT BOUNDS
+======================================================================
+
+The exact branch identity r0=E is proved in checkpoint I.50.
+
+Uniform bounds already established for 0<kappa<=0.98:
+x0>0.8107
+0.645<xmin<0.82
+L0=L(x0)>2.5
+Lm=L(xmin)>1.69
+b=1-x0<0.19
+1-xmin>0.18
+rho=rho0<0.65
+C<2.
+
+Implicit differentiation of:
+f4(x0)=kappa/2
+f4(xmin)=kappa/4+ln(2)
+with f4'=-L gives:
+x0'=-1/(2*L0)
+xmin'=-1/(4*Lm).
+
+Therefore:
+x_kappa=-(1-u)/(4*Lm)-u/(2*L0).
+
+Since 1/(4*Lm)<1/[4*(1.69)]<0.15 and
+1/(2*L0)<1/5, the convex combination gives:
+|x_kappa|<1/5.
+
+======================================================================
+3. DERIVATIVE OF rho AND E
+======================================================================
+
+For R>1:
+rho(R)=(R-1-ln(R))/(6*ln(R))
+rho_R'(R)=[ln(R)-1+1/R]/[6*(ln(R))^2].
+
+Since 0<ln(R)-1+1/R<ln(R):
+0<rho_R'(R)<1/(6*ln(R)).
+
+Also:
+|Rmin'|=3/[4*Lm*(1-xmin)^2].
+
+Thus:
+|rho'|<1/[8*Lm^2*(1-xmin)^2]
+<1/[8*(1.69)^2*(0.18)^2]
+<7/5.
+
+Put b=1-x0 and:
+E=rho^2*b/(2*L0).
+
+The exact derivative identities are:
+b'=1/(2*L0)
+L0'=-1/(2*x0*b*L0)
+
+E'=rho*rho'*b/L0
+   +rho^2/(4*L0^2)
+   +rho^2/(4*x0*L0^3).
+
+Using rho<0.65, |rho'|<1.4, b<0.19,
+L0>2.5 and x0>0.8107 gives:
+|E'|<
+(0.65*1.4*0.19/2.5)
++(0.65^2/(4*2.5^2))
++(0.65^2/(4*0.8107*2.5^3))
+<0.095.
+
+Hence:
+|t_kappa|<=s*(|x_kappa|+|E'|)
+<(0.2+0.095)*s.
+
+======================================================================
+4. CONTROL OF h'(t)
+======================================================================
+
+Let q=1-t. Since t>=1/4 and q<=3/4:
+|h'(t)|=|ln(q/t)|<=ln(3/q).
+Indeed, if q>=t then q/t<=3 and |ln(q/t)|<=ln(3/q);
+if q<t then |ln(q/t)|=ln(t/q)<=ln(1/q)<ln(3/q).
+
+The exact chart gives:
+q=(3/4)*(1-s)+s*(1-x+E).
+
+Case I: 0<=s<=1/2.
+
+Then q>=3/8, so:
+|h'(t)|<ln(8)<3.
+
+Consequently:
+|h'(t)*t_kappa|
+<(1/2)*(0.2+0.095)*3
+=177/400
+<9/20.
+
+Case II: 1/2<=s<=1.
+
+Since E>0:
+q>=s*(1-x+E)>=(1-x)/2.
+
+Define:
+D=ln(6/(1-x)).
+Then:
+|h'(t)|<=D.
+
+Also:
+1-x=(1-u)*(1-xmin)+u*b
+with 1-xmin>0.18 and b<0.19.
+
+======================================================================
+5. WEIGHTED CONTROL OF x_kappa*D
+======================================================================
+
+Using:
+|x_kappa|<=(1-u)/(4*Lm)+u/(2*L0),
+
+split the two weighted terms.
+
+For the first term, put w=1-u. Since:
+1-x>=0.18*w,
+D<=ln(100/(3*w)).
+
+Using:
+ln(100/3)<4
+w*ln(1/w)<=1/e<1/2,
+
+we get:
+w*D<4.5.
+
+Therefore:
+[(1-u)/(4*Lm)]*D
+<4.5/[4*1.69]
+<2/3.
+
+For the second term, when u>0:
+1-x>=u*b,
+D<=ln(6/u)+ln(1/b).
+
+Since:
+L0=ln(3*x0/b)>ln(1/b),
+L0>2.5,
+u*ln(6/u)<=ln(6)<2 for 0<u<=1,
+
+we obtain:
+[u/(2*L0)]*D
+<u/2+[u*ln(6/u)]/5
+<1/2+2/5
+=9/10.
+
+The u=0 endpoint follows directly because the second weighted
+term vanishes.
+
+Combining:
+|x_kappa|*D<2/3+9/10=47/30.
+
+======================================================================
+6. WEIGHTED CONTROL OF E'*D
+======================================================================
+
+From the exact E' formula and the bounds above:
+|E'|<
+(91/100)*(b/L0)
++(169/400)/(4*L0^2)
++(14/100)/L0^3.
+
+Split u into two subcases.
+
+If 0<=u<=1/2:
+1-x>=0.18*(1-u)>=0.09,
+so:
+D<ln(200/3)<5.
+
+Thus:
+(b/L0)*D<0.38
+D/L0^2<0.8
+D/L0^3<0.32.
+
+If 1/2<=u<=1:
+1-x>=u*b>=b/2,
+so:
+D<ln(12/b)=ln(1/b)+ln(12)<L0+2.5.
+
+Using L0>2.5 and b<0.19 again gives:
+(b/L0)*D<0.38
+D/L0^2<0.8
+D/L0^3<0.32.
+
+Therefore, uniformly:
+|E'|*D
+<(91/100)*(38/100)
+ +(169/400)/4*(4/5)
+ +(14/100)*(8/25)
+=4751/10000
+<0.48.
+
+======================================================================
+7. FINAL COMBINATION
+======================================================================
+
+For 1/2<=s<=1:
+|h'(t)*t_kappa|
+<=s*D*(|x_kappa|+|E'|)
+<47/30+4751/10000
+=61253/30000
+<41/20
+=2.05.
+
+For 0<=s<=1/2:
+|h'(t)*t_kappa|<177/400<9/20.
+
+Thus the uniform theorem follows on the full square.
+
+======================================================================
+8. EXACT-RATIONAL VERIFIER
+======================================================================
+
+Verifier:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-LOW-KAPPA-DERIVATIVE-LOG-PRODUCT-VERIFIER-v0.1.py
+
+Git blob SHA-1:
+e3741c52098bad391c61007198a0d20753ba06e3
+
+SHA-256:
+7b406738cdafb283e7d2caa7de3c57dc77643f8877bac18d7b841ce8671f4eaf
+
+The verifier uses exact Fraction arithmetic and 120 terms of the
+atanh logarithm series with an explicit positive rational remainder.
+It checks all scalar entropy/logarithm comparisons, the rho' and E'
+rational upper bounds, the weighted-product rational constants, and
+the final inequalities.
+
+Exact GitHub read-back content matched the authored source
+byte-for-byte. The exact source content was executed in Python;
+exit code 0 and all assertions passed.
+
+The verifier certifies scalar inequalities. The derivative identities,
+domain splits, weighted logarithmic estimates and final combination
+are analytic proof steps written explicitly above. No second
+independent verifier implementation is claimed.
+
+======================================================================
+9. STATUS AND LIMITATIONS
+======================================================================
+
+PROVED:
+- Uniform |rho'|<7/5.
+- Uniform |E'|<0.095.
+- Uniform |h'(t)*t_kappa|<61253/30000<2.05 on
+  d=4, 0<kappa<=0.98, (u,s) in [0,1]^2.
+
+NOT ESTABLISHED:
+- A uniform bound for the full partial_kappa g, because the separate
+  term f4'(x)*x_kappa still requires its own weighted analysis.
+- The candidate projection constant 50/3.
+- A below-0.98 minimizer-free Lipschitz extension for m.
+- Continuity or Lipschitz closure at kappa=4*ln(2).
+- General-d, D2 or D4-D6 transfer.
+
+No Frozen Core/Frozen Architecture change.
+No architecture integration.
+No S8.12 phase promotion.
+
+NEXT VALID ACTION:
+Derive a uniform bound for the remaining term
+|f4'(x)*x_kappa|=L(x)*|x_kappa|, with a matching coordinate
+projection estimate. Only then assess whether 50/3 is valid.
+
+END OF I.51
