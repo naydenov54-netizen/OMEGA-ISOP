@@ -1,0 +1,249 @@
+OMEGA-ISOP
+RL-027 / S8.12 / N2-B.4
+FEASIBLE-SET REDUCTION AND QUANTITATIVE VALUE-FUNCTION STABILITY
+DATE: 2026-12-22
+VERSION: v0.1
+CLASSIFICATION: CANDIDATE
+TYPE: MATHEMATICAL AUDIT / CONDITIONAL VALUE-FUNCTION ESTIMATE
+MATHEMATICAL CHECKPOINT: NONE
+WORKLIST REGISTRATION: NONE
+ARCHITECTURE INTEGRATION: NONE
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+
+1. PURPOSE AND SCOPE
+
+This audit develops a minimizer-free stability estimate for the separate
+N2-B.4 parameter line on kappa in [0.99,1.01]. It does not modify the
+registered I.47 checkpoint or the immediate Worklist I.47 action.
+
+Set
+h(y) = -y ln(y) - (1-y) ln(1-y),
+f4(y) = h(y) + (1-y) ln(3),
+P4(x) = x^2 + (1-x)^2/3,
+v(x,t) = (f4(x)-h(t))/(1-t),
+
+G(x,t) = P4(x)-t^2-(1-t)^2 F3(v(x,t)).
+
+For comparison away from the feasible set, use only the auxiliary
+extension F3_tilde(z)=F3(clamp(z,0,ln(3))). On the feasible set it
+coincides with the original F3 expression. This is a comparison device,
+not an architecture or definition change.
+
+The fixed-square parameterization is
+x(kappa,u)=xmin(kappa)+u*(x0(kappa)-xmin(kappa)),
+t(kappa,u,s)=1/4+s*(x(kappa,u)-r0(kappa)-1/4),
+0<=u<=1, 0<=s<=1.
+
+2. FEASIBLE-SET REDUCTION
+
+Let
+D_kappa = {(u,s) in [0,1]^2:
+           h(t(kappa,u,s)) <= f4(x(kappa,u))}.
+
+The original constraints also include
+1/4<=t<=x-r0,
+h(t)<=f4(x),
+0<=v<=ln(3).
+
+The first pair of t inequalities is automatic from the parameterization
+provided x-r0-1/4>0.
+
+The upper constraint v<=ln(3) is redundant. Indeed,
+f4'(y)=ln((1-y)/(3y))<=0 for y>=1/4.
+Since 1/4<=t<=x-r0<x, f4(x)<f4(t), and
+f4(t)=h(t)+(1-t)ln(3).
+Therefore
+f4(x)-h(t)<=(1-t)ln(3),
+so v<ln(3).
+
+The lower constraint v>=0 is exactly
+h(t)<=f4(x).
+Thus D_kappa is described by one nontrivial scalar inequality.
+
+Let xc be the unique root f4(xc)=ln(2). Since
+f4(xmin)=kappa/4+ln(4)/2>ln(2)
+and f4(x0)=kappa/2<ln(2) on the stated kappa interval,
+xmin<xc<x0.
+
+For x<=xc, f4(x)>=ln(2), so every t in the parameterized interval
+is feasible. For x>xc, the equation h(t)=f4(x) has two roots
+t_-(x)<=1/2<=t_+(x), and the feasible t-fibres are the intersection
+of [1/4,x-r0] with
+(-infinity,t_-(x)] union [t_+(x),infinity).
+This records the two-branch geometry; no smooth minimizer or single
+smooth feasible boundary is assumed.
+
+3. CARRIED-FORWARD PARAMETER ENCLOSURES
+
+The preceding N2-B.4 derivation supplied, for kappa in [0.99,1.01],
+-0.130 < xmin'(kappa) < -0.128,
+-0.163 < x0'(kappa) < -0.161,
+0.001094 < r0'(kappa) < 0.001948,
+with r0=E because the previously derived strict gaps A-E>0 and B-E>0.
+
+Together with the kappa=1 root enclosures, these imply the working
+uniform bounds used below:
+0.697 < xmin < x0 < 0.882,
+0.18 < Delta(kappa):=x0-xmin < 0.182,
+0.002 < r0 < 0.003,
+0.25<=t<=0.88,
+|x_kappa|<0.163,
+|t_kappa|<0.165.
+
+These input enclosures are carried forward from the preceding N2-B.4
+analysis and are not independently re-derived from the repository
+source in this audit. Their exact source-level/rational readback is
+therefore an outstanding dependency. The scalar inequalities
+f4(0.81)>ln(2), h(0.805)<0.495, and ln(243/19)>5/2 are also to be
+pinned by an exact rational logarithm enclosure in the source audit.
+
+4. DERIVATIVES OF THE OBJECTIVE
+
+On differentiability points of the clamped extension,
+h(t)+(1-t)h'(t)=-ln(t) gives the cancellation
+v_t=(f4(x)+ln(t))/(1-t)^2.
+
+Consequently
+G_x = P4'(x)-(1-t)F3_tilde'(v)f4'(x),
+G_t = -2t+2(1-t)F3_tilde(v)
+      -F3_tilde'(v)*(f4(x)+ln(t)).
+
+At fixed (u,s),
+G_kappa=G_x*x_kappa+G_t*t_kappa,
+G_u=Delta*(G_x+s*G_t),
+G_s=(x-r0-1/4)*G_t.
+
+Use the established envelope bounds
+1/3<=F3_tilde<=1,
+-3/4<=F3_tilde'<=0 almost everywhere,
+0<=f4(x)<=ln(4)<1.4.
+
+On 0.697<x<0.882 and 1/4<=t<0.88,
+|f4'(x)|<10/3,
+1.192<P4'(x)<1.686.
+It follows that
+|G_x|<1.686,
+|G_t|<2.736.
+
+Therefore the carried-forward parameter derivative bounds imply
+|G_kappa|<1.686*0.163+2.736*0.165
+          =0.726258<0.727.
+
+Also
+|G_u|<0.182*(1.686+2.736)
+     =0.804804<0.805,
+|G_s|<0.63*2.736
+     =1.72368<1.724.
+
+Thus, in the l-infinity metric on the fixed square,
+|G(kappa,z)-G(kappa,z')|<=2.53*||z-z'||_infinity,
+and at fixed z,
+|G(kappa,z)-G(kappa0,z)|<=0.727*|kappa-kappa0|,
+using absolute continuity across clamp junctions.
+
+5. EXPLICIT FEASIBILITY ERROR BOUND
+
+Write
+g_kappa(u,s)=h(t(kappa,u,s))-f4(x(kappa,u)).
+
+The carried-forward derivative bounds and
+|h'(t)|<2 on [1/4,0.88] give
+|partial_kappa g_kappa|<
+2*0.165+(10/3)*0.163
+=0.873333...<0.874.
+
+For any z=(u,s) in the square with g_kappa(z)>0, put
+x=x(kappa,u), t=t(kappa,u,s).
+Since f4(x)>=f4(x0)=kappa/2>=0.495,
+h(t)>0.495. The scalar enclosures listed in Section 3 imply
+t<0.805<xc-r0.
+
+Let x* be the unique solution of
+f4(x*)=h(t).
+Then xc<=x*<x<=x0, x*>xmin, and t<=x*-r0.
+Thus (x*,t) is feasible and is reached by changing x downward
+while keeping t fixed.
+
+Since
+|f4'(y)|=ln(3y/(1-y))>5/2
+for xc<=y<=x0, the mean-value theorem yields
+x-x* < (2/5)*g_kappa(u,s).
+
+Convert back to square coordinates:
+u*=(x*-xmin)/Delta,
+s*=(t-1/4)/(x*-r0-1/4).
+
+The uniform bounds in Section 3 give
+|u-u*|< (50/9)*(x-x*),
+|s-s*|< (50/9)*(x-x*).
+Hence
+dist_infinity(z,D_kappa)
+<= (20/9)*[g_kappa(z)]_+.
+
+This is the key explicit error bound. It uses movement in the x
+coordinate, not movement or differentiability of a minimizer.
+
+For any two parameters kappa,kappa0 in the interval, the bound
+|g_kappa(z)-g_kappa0(z)|<0.874*|kappa-kappa0|
+then implies
+d_H,infinity(D_kappa,D_kappa0)
+< (20/9)*0.874*|kappa-kappa0|
+< 1.943*|kappa-kappa0|.
+
+6. MINIMIZER-FREE VALUE-FUNCTION ESTIMATE
+
+Define
+m(kappa)=min_{z in D_kappa} G(kappa,z).
+
+Compactness and nonemptiness follow from the closed inequality and
+the feasible u=0 fibre, where f4(xmin)>ln(2)>=h(t).
+
+For compact nonempty sets E,F and a function L-Lipschitz in z,
+the minima differ by at most L*d_H(E,F), provided the compared
+functions are defined on their union. Combining this fact with the
+uniform parameter bound gives
+|m(kappa)-m(kappa0)|
+<=0.727*|kappa-kappa0|
+  +2.53*d_H,infinity(D_kappa,D_kappa0).
+
+Using Section 5:
+|m(kappa)-m(kappa0)|
+< [0.727+2.53*(20/9)*0.874]*|kappa-kappa0|
+=5.640822...*|kappa-kappa0|
+<5.65*|kappa-kappa0|.
+
+In particular, relative to kappa0=1,
+|m(kappa)-m(1)|<5.65*|kappa-1|
+for kappa in [0.99,1.01].
+
+No differentiability, uniqueness, or continuous motion of a minimizing
+point is used.
+
+7. STATUS AND OPEN DEPENDENCIES
+
+The algebraic redundancy v<=ln(3), the one-constraint description of
+the feasible set, the derivative identities, the Hausdorff comparison
+principle, and the conditional projection argument are established
+in this derivation.
+
+Overall classification remains CANDIDATE because:
+1. The carried-forward rational enclosures for xmin', x0', r0',
+   xmin, x0, Delta and r0 have not yet been re-read and independently
+   pinned to the exact N2-C1/N2-B.4 source bytes in this audit.
+2. The scalar logarithm/entropy inequalities in Sections 3 and 5
+   need exact rational enclosure certificates in the archived source.
+3. The clamped extension must be explicitly matched to the N2-B.4
+   objective convention before the bound is used as the official
+   value-function estimate.
+
+NEXT VALID STEP
+
+Re-read the exact N2-C1 v0.3 source and the N2-B.4 defining expressions.
+Recompute the carried-forward parameter enclosures and the three scalar
+logarithm/entropy comparisons with exact rational interval arithmetic.
+Then independently check the projection map and constants line by line.
+Do not register N2-B.4 as a Worklist I.47 task, do not change I.47,
+do not create a mathematical checkpoint, and do not integrate into the
+Frozen Architecture.
+
+END OF AUDIT
