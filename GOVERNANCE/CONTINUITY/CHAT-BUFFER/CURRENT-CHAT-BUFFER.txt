@@ -7,7 +7,7 @@ PURPOSE: Временна непрекъснатост за отделната �
 REPOSITORY
 Repository: naydenov54-netizen/OMEGA-ISOP
 Branch: main
-Last verified HEAD before continuity update: fff3bd58eaee06c849bc1e50aa992e7226ff0d38
+Last verified HEAD before this buffer refresh: a55e5ff373f973ed7fbf16af0ab0df465746b67b
 Canonical protocol:
 GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
 Live Git Blob SHA-1: c0d426ecfbbb8bfc2959b960e155705655ff15b7
@@ -53,5 +53,52 @@ UNRESOLVED DEPENDENCIES
 
 NEXT ACTION
 Perform source-based exact-rational revalidation of the N2-B.4 input enclosures and scalar inequalities. Keep N2-B.4 separate from Worklist I.47. Do not promote CANDIDATE, create a mathematical checkpoint, or integrate into Frozen Architecture until the dependencies are closed.
+
+
+N2-B.4 EXACT-RATIONAL REVALIDATION — 2026-12-22
+Focused verifier:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-EXACT-RATIONAL-DERIVATIVE-AUDIT-v0.1.py
+Git Blob SHA-1: a3407b809948acc84a7c15e0a6ef545875de3e41
+Verifier commit: 76459bd798428aa1d50b272e5b382771426ce19e
+Method: exact Fraction interval arithmetic; 120 atanh terms with rational remainder; 100 exact root-bisection steps; exit code 0.
+
+Subaudit:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-N2-B4-EXACT-RATIONAL-REVALIDATION-2026-12-22-v0.1.txt
+Git Blob SHA-1: 9fcdde0fcc301db53540f9e29c70be04dc39900f
+Audit commit: 1e19e16c2ba7f6c48237021aa0a5f9962f6906f7
+Evidence Registry commit: c3573c79d10aea3b13a0c638431f70f6d97411f3
+Active State commit: a55e5ff373f973ed7fbf16af0ab0df465746b67b
+
+EXACT-RATIONAL RESULTS:
+xmin in [0.697319366468,0.699897622787]
+x0 in [0.877974513203,0.881213658913]
+xmin' in [-0.129320764439,-0.128506777367]
+x0' in [-0.162760420770,-0.161155888546]
+Delta in [0.180655146734,0.181316036126]
+Delta' in [-0.034253643403,-0.031835124108]
+rho in [0.342981025864,0.347068183301]
+rho' in [-0.213030991174,-0.195824067749]
+A in [0.223659683234,0.224948811394]
+B in [0.029133373343,0.029702307669]
+E in [0.002251919565,0.002392373361]
+E' in [0.001264431227,0.001793719266]
+Strict gaps: A-E > 0.221267309873727; B-E > 0.026740999982570.
+Thus r0=min(A,B,E)=E uniformly; derivative bounds and carried-forward Delta/r0/x/t bounds are verified.
+
+Scalar comparisons PASS:
+f4(0.81)>ln(2)
+h(0.805)<0.495
+ln(243/19)>5/2
+
+Projection lemma rechecked:
+dist_inf(z,D_kappa) <= (20/9)*[g_kappa(z)]_+
+and therefore d_H,infinity(D_kappa,D_kappa0)<1.943*|kappa-kappa0|.
+
+OVERALL STATUS:
+The parameter/derivative and projection dependencies are closed by the exact-rational subaudit. The full value-function estimate remains CANDIDATE because the repository has no separate canonical N2-B.4 defining-source file and the F3 envelope/clamp-objective convention still requires source matching.
+No checkpoint, Worklist registration, Active Register promotion, or Frozen Architecture/Core change. I.47 remains the last research checkpoint and its optional CLI-wrapper task remains separate.
+
+NEXT:
+Reconcile the exact N2-B.4 objective/clamp convention and F3 envelope bounds against their controlling primary source; only then reassess the full 5.65 value-function estimate.
 
 END CURRENT CHAT BUFFER
