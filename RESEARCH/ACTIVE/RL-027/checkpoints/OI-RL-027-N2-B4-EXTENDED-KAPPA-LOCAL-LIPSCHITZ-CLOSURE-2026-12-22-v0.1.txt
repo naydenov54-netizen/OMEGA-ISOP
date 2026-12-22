@@ -1,0 +1,182 @@
+OMEGA-ISOP
+RL-027 / S8.12 / N2-B.4
+EXTENDED KAPPA INTERVAL AND LOCAL-LIPSCHITZ CLOSURE
+DATE: 2026-12-22
+VERSION: v0.1
+CHECKPOINT SEQUENCE: I.48
+CLASSIFICATION: PROVED
+SCOPE: d=4, source-reconciled N2-B.4 line
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+ARCHITECTURE INTEGRATION: NONE
+FORMAL RL REGISTRY / CE / CE-V PROMOTION: NONE
+
+======================================================================
+1. THEOREM
+======================================================================
+
+For the source-reconciled N2-B.4 parameterization, objective and
+feasible set, the minimizer-free value function
+
+m(kappa)=min_{z in D_kappa} G(kappa,z)
+
+satisfies:
+
+|m(kappa)-m(kappa0)|
+<= (81613/11000)*|kappa-kappa0|
+< 7.42*|kappa-kappa0|
+
+for all kappa,kappa0 in [0.98,2*ln(2)].
+
+Furthermore, for every K with 2*ln(2)<=K<4*ln(2), m is Lipschitz
+on [2*ln(2),K] with a finite K-dependent constant.
+
+Consequently m is locally Lipschitz on [0.98,4*ln(2)).
+
+No single uniform Lipschitz constant on the whole half-open interval
+and no Lipschitz closure at kappa=4*ln(2) are claimed.
+
+======================================================================
+2. EXACT-RATIONAL CERTIFICATE
+======================================================================
+
+Verifier:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-EXTENDED-KAPPA-INTERVAL-VERIFIER-v0.1.py
+
+Git blob SHA-1:
+7e76c0c40657c21e5a46e09b0dcd3f425011f95e
+
+SHA-256:
+ce3ca5090fd0f1626a7b7d576021e2dd39389592c18e7945eea23c8e6a15bd08
+
+UTF-8 bytes:
+7074
+
+Exact GitHub read-back bytes were reconstructed and the Git blob SHA-1
+matched the live blob. SHA-256 was recomputed from those exact bytes.
+Python execution exit code: 0. All assertions passed.
+
+The verifier uses exact Fraction interval arithmetic, 55 atanh terms
+with an explicit rational remainder, 55 exact bisection steps, and
+eight rational parameter slabs. The certified parameter slab
+[0.98,1.38629436112] contains [0.98,2*ln(2)].
+
+Verified enclosures include:
+
+0.810<x0<0.883
+0.645<xmin<0.702
+|x0'|<0.196
+|xmin'|<0.148
+E<0.0031
+|E'|<0.00241
+A-E>0.19
+B-E>0.023
+Delta'<0
+0.165<Delta<0.182
+
+Thus r0=min(A,B,E)=E on [0.98,2*ln(2)].
+
+Exact scalar inequalities used by the projection and derivative
+bounds are also asserted by the verifier:
+f4(0.8107)>ln(2)
+h(0.8076)<0.49
+ln(243/19)>5/2
+ln(883/39)<10/3
+ln(883/117)<2.03
+ln(22/3)<2
+ln(4)<1.4
+
+======================================================================
+3. PROOF DEPENDENCIES
+======================================================================
+
+The proof combines:
+1. N2-C.1 exact root and r0 definitions.
+2. N2-B.3 d=4 objective, F3 envelope and original feasible domain.
+3. N2-B.4 source-provenance reconciliation.
+4. The already proved global 3/4-Lipschitz clamp extension for F3.
+5. The new exact-rational parameter certificate above.
+6. The constructive x-coordinate projection map in the extended
+   kappa range.
+7. Compactness, nonemptiness and minimizer-free minimum comparison.
+
+The new projection estimate is:
+
+dist_infinity(z,D_kappa)
+<=(80/33)*[g_kappa(z)]_+,
+
+where:
+g_kappa(u,s)=h(t(kappa,u,s))-f4(x(kappa,u)).
+
+The uniform derivative estimates are:
+
+|x_kappa|<0.196
+|t_kappa|<0.199
+|partial_kappa g|<1.058
+
+|G_kappa|<0.879
+|G_u|<0.809
+|G_s|<1.741
+Lip_infinity(G)<2.55
+
+Hence:
+
+d_H,infinity(D_kappa,D_kappa0)
+<=(80/33)*1.058*|kappa-kappa0|
+
+and:
+
+|m(kappa)-m(kappa0)|
+< [0.879+2.55*(80/33)*1.058]*|kappa-kappa0|
+= (81613/11000)*|kappa-kappa0|.
+
+======================================================================
+4. UPPER BRANCH
+======================================================================
+
+For kappa>=2*ln(2):
+
+f4(x0)=kappa/2>=ln(2).
+
+Since f4 decreases and x<=x0:
+f4(x)>=ln(2)>=h(t).
+
+Thus:
+D_kappa=[0,1]^2.
+
+For every compact interval [2*ln(2),K] with K<4*ln(2),
+the roots x0,xmin are smooth, A,B,E are smooth and positive,
+r0=min(A,B,E) is Lipschitz, the chart remains nondegenerate,
+and G is uniformly Lipschitz in kappa on the fixed square.
+The minimum over the fixed compact square is therefore Lipschitz.
+
+For every K<4*ln(2):
+m is Lipschitz on [0.98,K].
+
+======================================================================
+5. LIMITATIONS
+======================================================================
+
+PROVED:
+- Explicit minimizer-free Lipschitz constant 81613/11000 on
+  [0.98,2*ln(2)].
+- r0=E on that interval.
+- D_kappa=[0,1]^2 for kappa>=2*ln(2).
+- Local Lipschitz continuity on [0.98,4*ln(2)).
+- Nondegeneracy of the chart for 0<kappa<4*ln(2).
+
+NOT ESTABLISHED:
+- A single uniform Lipschitz constant on [0.98,4*ln(2)).
+- Lipschitz closure at kappa=4*ln(2).
+- Extension below kappa=0.98.
+- A global-kappa theorem.
+- Transfer to other dimensions, D2 or D4-D6.
+
+The endpoint 4*ln(2) is the degeneracy boundary of this chart and
+of the present proof. It is not a proved impossibility boundary
+for the underlying mathematical value function.
+
+No Frozen Core/Frozen Architecture change.
+No architecture integration.
+No formal RL Registry, CE or CE-V promotion.
+
+END OF CHECKPOINT
