@@ -1539,3 +1539,42 @@ identity. Keep the epsilon-control problem separate.
 BUFFER POLICY
 CURRENT-CHAT-BUFFER remains OPEN. Preserve all prior records.
 ======================================================================
+
+
+======================================================================
+I.60 — EXACT DEFINITION OF GROUPING REPAIR GAP Gamma_grp
+DATE: 2026-12-22
+STATUS: CONTINUITY RECORD; NO ARCHITECTURE INTEGRATION
+======================================================================
+
+Потребителят предостави точната дефиниция:
+
+G_q = {T : |T|=q и T е grouping-съвместима}
+
+Gamma_grp(P)
+= SUM_(a in S) P_a - max_(T in G_q) SUM_(c in T) P_c.
+
+Тъй като S съдържа q-те най-големи клетки на P:
+Gamma_grp(P) >= 0.
+
+Еквивалентно, при непразно крайно G_q:
+Gamma_grp(P)
+= min_(T in G_q) [SUM_(a in S)P_a - SUM_(c in T)P_c].
+
+От ремонтната лема, за всяко допустимо T и биекция phi:A->B:
+SUM_(a in A) 2*min(max(x_a-P_phi(a),0),P_a-P_phi(a))
+<= 2*SUM_(a in A)(P_a-P_phi(a)).
+
+При установеното съответствие на сумите с S и T:
+SUM_(a in A)(P_a-P_phi(a))
+= SUM_(a in S)P_a - SUM_(c in T)P_c.
+
+Минимизиране по допустимите T дава общата крайна оценка:
+0 <= kappa_grp <= 2*Gamma_grp(P).
+
+КРИТИЧНО РАЗГРАНИЧЕНИЕ:
+Тази оценка използва grouping-съвместимите допустими съпоставяния и не изисква Mirsky-оптималното съпоставяне да е grouping-съвместимо. Не възстановява опроверганата обща grouping-compatible Mirsky compression и не доказва сама по себе си Gamma_grp(P)<=f(epsilon), нито универсален модул kappa_grp->0 при epsilon->0.
+
+Предходните числени данни за S812-12 остават отделно: P_T=0.99690000, Gamma_grp(P)=0.00309929, 2*Gamma_grp(P)=0.00619858; докладваната точна рационална оптимизация дава kappa_grp=0.00619858. Това е конкретен резултат и не е доказателство за обща epsilon-връзка.
+
+Няма checkpoint, status upgrade или архитектурна интеграция.
