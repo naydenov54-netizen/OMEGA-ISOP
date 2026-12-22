@@ -4753,3 +4753,107 @@ Checkpoint I.53 added. Active Research Register phase promotion: NONE.
 Frozen Core/Frozen Architecture: UNCHANGED. Architecture integration: NONE.
 
 END OF I.53
+
+
+======================================================================
+I.54 - N2-B.4 LOW-KAPPA HAUSDORFF / VALUE-FUNCTION LIPSCHITZ CLOSURE
+DATE: 2026-12-22
+STATUS: PROVED
+======================================================================
+
+RESULT:
+
+For d=4 and every kappa,kappa0 in (0,0.98]:
+
+d_H,inf(D_kappa,D_kappa0)
+<=(654/25)*|kappa-kappa0|,
+
+and for the source-reconciled N2-B.4 value function:
+m(kappa)=min_{z in D_kappa} G(kappa,z),
+
+|m(kappa)-m(kappa0)|
+<=(38307/200)*|kappa-kappa0|.
+
+Therefore m is uniformly Lipschitz on (0,0.98]. Together with
+the existing proved extended-kappa results on [0.98,2*ln(2)]
+and [2*ln(2),K] for every K<4*ln(2), m is locally Lipschitz
+on the complete interval (0,4*ln(2)). The endpoint 4*ln(2)
+remains excluded.
+
+PRIMARY CHECKPOINT:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-N2-B4-LOW-KAPPA-HAUSDORFF-AND-VALUE-FUNCTION-LIPSCHITZ-2026-12-22-v0.1.txt
+Git blob SHA-1: fcd691ffee11aead2c07914bc25f67d28106cc5e
+SHA-256: 6bd33c2a18802e4dabdd976d059ef706c70d7330d1a25900d5d43051a106bd6e
+Final corrected checkpoint commit: e63e9172b44f56969d753278013e9371d63118e2
+
+EXACT-RATIONAL VERIFIER:
+RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-N2-B4-LOW-KAPPA-OBJECTIVE-EXACT-RATIONAL-VERIFIER-v0.1.py
+Git blob SHA-1: 426ab6676be3c0ee4419cc844b83c5a4e7f2f6ef
+SHA-256: 20af440a0d11cf70aae1faa22b44b100243bca49e65c75d2cbbb8843a45332aa
+Verifier commit: ca97fc99a7e624f22e6565849053903f52008fa2
+Exact GitHub read-back content executed in Python; exit code 0.
+
+PROOF STRUCTURE:
+
+1. I.52 gives |partial_kappa g|<327/100. I.53 gives
+   dist_inf(z,D_kappa)<=8*[g_kappa(z)]_+.
+   Applying the parameter derivative estimate in both directions
+   yields:
+   d_H,inf(D_kappa,D_kappa0)<=(654/25)*|kappa-kappa0|.
+
+2. The d=3 envelope satisfies:
+   1/3<=F3<=1 and -3/4<=F3'<=0.
+   The clamp extension F3_tilde=F3(clamp(v,0,ln(3)))
+   is globally 3/4-Lipschitz and agrees with F3 on feasible points.
+
+3. A feasibility-aware split proves:
+   (1-t)*L(x)<4 whenever g_kappa(u,s)<=0.
+   For x<=19/20 use L(x)<=ln(57)<ln(60)<5.
+   For x>=19/20, the exact comparison
+   f4(19/20)<h(1/4) forces t>1/2. Writing p=1-t, q=1-x,
+   feasibility implies p<2q, hence
+   (1-t)*L(x)<2q*ln(3/q)<1/2.
+
+4. The clamped objective satisfies almost everywhere:
+   |G_x|<2,
+   |G_t|<5.
+   With Delta<1/2 and x-r0-1/4<3/4:
+   |G_u|<7/2,
+   |G_s|<15/4,
+   so Lip_z(G_tilde)<29/4.
+   I.51 gives |x_kappa|<1/5 and |t_kappa|<59/200,
+   so |G_kappa|<15/8.
+
+5. The minimizer-free comparison gives:
+   Lip(m)<=15/8+(29/4)*(654/25)=38307/200.
+
+DEPENDENCIES:
+- I.50: r0=E, 0<r0<A, xmin>0.645.
+- I.51: |x_kappa|<1/5, |E'|<19/200.
+- I.52: |partial_kappa g|<327/100.
+- I.53: projection estimate with C=8.
+- S8.12 d=3 F3 envelope and its analytic derivative bound.
+- N2-B.4 source provenance and objective reconciliation.
+
+LIMITATIONS:
+- d=4 and 0<kappa<=0.98 for the new explicit constants.
+- No single uniform Lipschitz constant on all (0,4*ln(2)).
+- No closure at kappa=4*ln(2).
+- No extension to kappa=0 without a separate endpoint argument.
+- No transfer to other dimensions, D2 or D4-D6.
+- No S8.12 grouping-map/Mirsky compatibility result.
+- No Frozen Core/Frozen Architecture change or architecture integration.
+- Classification is PROVED, not INDEPENDENTLY VERIFIED.
+
+NEXT:
+The below-0.98 N2-B.4 value-function line is closed.
+Next task is separate: audit kappa=4*ln(2), or return to the
+S8.12 grouping-map/Mirsky compatibility blocker. Do not merge
+these tasks.
+
+GOVERNANCE:
+Checkpoint I.54 added. I.53 next-action item is closed.
+Active Research Register phase promotion: NONE.
+Frozen Core/Frozen Architecture: UNCHANGED. Architecture integration: NONE.
+
+END OF I.54
