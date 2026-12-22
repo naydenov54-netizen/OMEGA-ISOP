@@ -1066,6 +1066,41 @@
         "Not INDEPENDENTLY VERIFIED.",
         "No general-d, D2/D4-D6 or S8.12 grouping-map/Mirsky transfer."
       ]
+    },
+    {
+      "id": "S812-FERRERS-GROUPING-AUDIT-V01-2026-12-22",
+      "path": "RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8-12-MIRSKY-GROUPING-FERRERS-COMPATIBILITY-CRITERION-2026-12-22-v0.1.txt",
+      "git_blob_sha1": "09c58501dd8439eebc2ef4039c61494981476f79",
+      "sha256": "ef09deea49fc8ddd361dc2a1deedfdea4e4656cd05626679a40eb4d9059b461b",
+      "sha256_status": "RECOMPUTED_FROM_EXACT_GITHUB_READBACK_BYTES",
+      "role": "Analytic proof of the Ferrers row-occupancy criterion for exact sorted-Mirsky/grouping compatibility",
+      "readback": "FETCHED_FROM_MAIN_EXACT",
+      "commit": "8bd0b927985f38ca9bb57979ba5a6613d4248167",
+      "classification": "PROVED",
+      "scope": "Finite d>=2, q=rank(beta_B), m=ceil(q/d), t' padded to q; arbitrary groups and consecutive blocks",
+      "limitations": [
+        "Exact sorted-Mirsky matching only; no quantitative near-optimal compatibility estimate.",
+        "State-specific compatibility outside S812-12 counterexample unresolved.",
+        "Not a universal grouping estimate."
+      ]
+    },
+    {
+      "id": "S812-FERRERS-GROUPING-CHECKPOINT-I56-2026-12-22",
+      "path": "RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8-12-MIRSKY-GROUPING-FERRERS-COMPATIBILITY-CRITERION-2026-12-22-v0.1.txt",
+      "git_blob_sha1": "ada379af70143447a93f233d8ddb1fd777a483c0",
+      "sha256": "a10ebd125aeecb9a5a1c2c4a80bec99ad97d655ed049500b188f3ee58b12bb0a",
+      "sha256_status": "RECOMPUTED_FROM_EXACT_GITHUB_READBACK_BYTES",
+      "role": "Research checkpoint I.56: exact Ferrers criterion for sorted Mirsky/grouping compatibility",
+      "readback": "FETCHED_FROM_MAIN_EXACT",
+      "commit": "722fabc67d9f64095b678519c61215fbdddb15a0",
+      "classification": "PROVED",
+      "scope": "Finite d>=2, q=rank(beta_B), m=ceil(q/d), sorted p and zero-padded t'",
+      "limitations": [
+        "No quantitative bound for near-optimal compatible matching.",
+        "No state-specific compatibility theorem beyond the criterion.",
+        "Universal post-grouping 2*tau and candidate Phi inequalities remain REFUTED.",
+        "No canonical defect identification or architecture integration."
+      ]
     }
   ],
   "verification_events": [
@@ -1502,6 +1537,20 @@
         "C_* is finite but no numerical value or optimality is claimed.",
         "No executable/exact-rational verifier.",
         "No general-d, D2/D4-D6 transfer, S8.12 grouping-map/Mirsky result, Frozen Core/Frozen Architecture change, or architecture integration."
+      ]
+    },
+    {
+      "id": "S812-FERRERS-GROUPING-CRITERION-I56-VERIFICATION-2026-12-22",
+      "artifact_id": "S812-FERRERS-GROUPING-CHECKPOINT-I56-2026-12-22",
+      "event_type": "COMBINATORIAL_SORTED_MIRSKY_GROUPING_COMPATIBILITY_CRITERION",
+      "status": "PROVED",
+      "details": "For sorted p and t' (padded to q=rank(beta_B)), the q largest product cells can be tie-broken as a Ferrers order ideal with row-prefix lengths n_1>=...>=n_d. A collision-free grouping into m=ceil(q/d) arbitrary groups of capacity d exists iff n_1<=m. If the groups must be consecutive nonempty intervals, the exact condition is n_1<=m and q-n_1+1<=d*(m-n_1+1). The S812-12 quantum counterexample has d=2,q=4,m=2 and profile n=(3,1), hence n_1>m. This explains incompatibility of the exact sorted Mirsky matching; the independent S812-12 audit separately supplies the quantitative refutation of the universal 2*tau/Phi estimates. Exact read-back SHA-256 values were recomputed for the audit and checkpoint.",
+      "limitations": [
+        "Exact criterion for sorted Mirsky matching only.",
+        "No quantitative estimate for near-optimal compatible matchings.",
+        "State-specific compatibility outside the S812-12 counterexample remains unresolved.",
+        "Universal post-grouping 2*tau and candidate Phi inequalities remain REFUTED; universal impossibility of all groupings remains NOT ESTABLISHED.",
+        "No delta_spec/delta_spec^(pad)/delta_bar/delta_full identification, no S812-10 transfer, no Frozen Core/Frozen Architecture change or integration."
       ]
     }
   ],
