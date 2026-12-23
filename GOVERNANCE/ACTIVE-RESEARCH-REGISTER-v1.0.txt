@@ -2014,3 +2014,53 @@ Architecture change or architecture integration.
 NEXT:
 Investigate the zero-gap rank-capacity mechanism for general d,q.
 ==================================================
+
+
+==================================================
+47. S8.12 GENERAL-d,q FIXED-kappa GROUPING-COMPATIBILITY MODULUS — I.63
+DATE: 2026-12-23
+==================================================
+
+STATUS: PROVED
+SCOPE: every finite d>=2, q>=1 and each fixed
+kappa in (0,2*ln(d)]; exact rank(beta_B)=q and I(A:B)>=kappa.
+
+The qualitative fixed-kappa grouping-compatibility modulus extends
+from d=2,q=4 to all finite d,q. There exists a bounded,
+nonnegative, nondecreasing f_{d,q,kappa}(epsilon) with
+
+  f_{d,q,kappa}(epsilon)->0,
+  0<=kappa_grp<=2*f_{d,q,kappa}(epsilon).
+
+The proof includes a general repair lemma
+0<=kappa_grp<=2*Gamma_grp, obtained by transporting the
+unrestricted optimal assignment from a top-q product-cell set
+to a grouping-compatible q-set. At a zero-gap compact-boundary
+point, entropy-purity equality forces rho_AE=rho_A tensor rho_E.
+Rank multiplication gives d*rank(rho_E)<=q. The positive support
+of P is a d-by-s rectangle, s<=floor(q/d). A grouping with these
+s columns in distinct groups exists; the remaining output bins
+supply enough distinct filler cells to extend the support to a
+compatible q-cell set of full mass. Hence Gamma_grp=0 at every
+zero-gap boundary point, including rank-loss limits. Fixed-ambient
+compactness gives the modulus.
+
+PRIMARY CHECKPOINT:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-GENERAL-DQ-FIXED-KAPPA-GROUPING-COMPATIBILITY-MODULUS-2026-12-23-v0.1.txt
+Git blob SHA-1: abc59a07ecbc75522e0aad3bc638593a0f0be911
+
+Under I.57 source conditions this gives
+
+  delta_spec^(pad)<=Omega+4*sqrt(eta)+2*f_{d,q,kappa}(epsilon).
+
+No explicit rate, no uniformity as kappa->0 or over d,q, and no
+universal finite-epsilon post-grouping estimate. The S812-12
+kappa-independent counterexample and refutation of universal
+2*tau/Phi estimates remain intact. delta_spec and delta_spec^(pad)
+remain distinct. No Frozen Core/Frozen Architecture change or
+architecture integration.
+
+Worklist: v0.34. I.63 is the latest mathematical checkpoint.
+NEXT: adversarially audit I.63 and investigate an explicit
+fixed-(d,q,kappa) rate without claiming kappa-uniformity.
+==================================================
