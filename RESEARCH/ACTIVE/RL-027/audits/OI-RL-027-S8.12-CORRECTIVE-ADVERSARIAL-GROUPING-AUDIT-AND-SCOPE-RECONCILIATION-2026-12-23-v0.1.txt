@@ -1,0 +1,161 @@
+OMEGA-ISOP | RL-027 / S8.12
+CORRECTIVE ADVERSARIAL GROUPING AUDIT AND SCOPE RECONCILIATION
+DATE: 2026-12-23
+STATUS: SUPPLEMENTAL AUDIT; NOT A RESEARCH CHECKPOINT
+
+PROVENANCE
+This document reconciles the corrective adversarial audit supplied
+by the user on 2026-12-23 with live I.56/I.57 and the Claude audit
+files dated 2026-12-22. Read-only GitHub recovery confirmed:
+HEAD ac7a9d3cc6bcd2a220fb373b265e8f24813a5412;
+I.56 checkpoint blob ada379af70143447a93f233d8ddb1fd777a483c0;
+I.57 checkpoint blob d3f57d49c661d1f03bdc5e84c242d84676e01ea9;
+Claude grouping audit blob 3f28dabcd8623ef0124d8c7e0f8163c3d27f8003;
+Claude fixed-kappa audit blob 72234666700aa8be7752e63e95ae7f81b81b8b40.
+ChatGPT checked repository provenance and logical consistency, but
+did not rerun the CE exact-rational verifier or independently
+rederive the entire compactness proof. No INDEPENDENTLY VERIFIED
+claim is made.
+
+1. I.56 / I.57 QUANTIFIER CORRECTION
+I.56 remains PROVED for its stated scope: a selected Ferrers top-q
+support with row lengths n_1>=...>=n_d is compatible with an
+arbitrary capacity-d grouping iff n_1<=m; consecutive blocks have
+the additional condition recorded in I.56.
+
+I.56 does NOT characterize every unrestricted Mirsky-optimal
+coordinate assignment. An incompatible selected Ferrers support
+does not imply that every optimal assignment is incompatible.
+
+The exact equality condition for I.57 is:
+kappa_grp=0 iff there exists at least one unrestricted
+Mirsky-optimal coordinate assignment compatible with at least one
+admissible grouping.
+
+This is existential over the full set of unrestricted minimizers.
+It is not equivalent to compatibility of the selected Ferrers
+top-q support. I.57's primary file remains unchanged; this is a
+supplemental interpretive correction.
+
+2. CE1–CE3 VECTOR DIAGNOSTICS
+
+CE1:
+p=(3/5,2/5)
+t'=(1/2,7/25,11/50,0)
+b=(1/2,11/50,9/50,1/10)
+P rows: (0.30,0.168,0.132,0);
+        (0.20,0.112,0.088,0).
+d=2,q=4,m=2; selected Ferrers profile n=(3,1), n_1>m.
+Free grouping J1={1,3}, J2={2,4},
+T={(1,1),(1,2),(2,1),(2,2)}:
+D_M=C_grp=58/125, kappa_grp=0.
+Consecutive groups {1,2},{3,4}:
+D_M=58/125, C_g=14/25, kappa_g=12/125.
+Thus n_1>m does not exclude another compatible optimum.
+Quantum caveat: associated state has tau=4/5, rho_AE is not
+product, and epsilon is approximately 0.22092022... to 0.22092023.
+It is not an extremal quantum state as epsilon tends to zero.
+
+CE2:
+p=(3/4,1/4), t=(1/2,1/2,0,0),
+b=(3/8,3/8,1/8,1/8).
+Consecutive groups {1,2},{3,4}: D_M=0,C_g=1,kappa_g=1.
+Free grouping: kappa_grp=0.
+This prevents transferring a free-grouping tail bound to arbitrary
+fixed groupings.
+
+CE3:
+p=(3/5,2/5), t'=(13/25,6/25,6/25,0),
+b=(13/25,6/25,4/25,2/25).
+P rows: (0.312,0.144,0.144,0);
+        (0.208,0.096,0.096,0).
+Unique top-q support profile n=(3,1), n_1>m.
+Consecutive groups {1,2},{3,4}:
+D_M=C_g=64/125, kappa_g=0.
+Again, n_1>m does not exclude every compatible optimum.
+
+CE1–CE3 are vector diagnostics. Exact-rational enumeration is
+NUMERICALLY CHECKED as reported by the supplied verifier; it was
+not rerun in this repository update.
+
+3. REPAIR LEMMA AND GAMMA BOUNDS
+For fixed grouping g and a global top-q set S, the reported repair
+lemma is 0<=kappa_g<=2*Gamma_g. The repair maps S to a compatible
+T by a bijection fixed on S intersect T; it does not assume the
+original Mirsky optimum is compatible. It uses
+F(x,P)=|x-P|-P, nonincreasing and 2-Lipschitz in P, and the
+top-q ordering of selected versus added cell masses.
+
+Minimizing over freely chosen groupings gives
+0<=kappa_grp<=2*Gamma_grp.
+
+The tail estimate Gamma_g<=SUM_{j>l}t'_j is only for a specially
+constructed grouping under free grouping optimization, not an
+arbitrary fixed grouping. CE2 consecutive groups have zero tail
+after l=2 but Gamma_g=1/2 and kappa_g=1.
+
+4. KAPPA-INDEPENDENT VS FIXED-KAPPA MODULUS
+No kappa-independent vanishing modulus exists in d=2,
+rank(beta_B)=4. The reported family has
+epsilon(a)->0, kappa(a)=I(A:B)->0,
+Gamma_grp(P(a))->0.0031, kappa_grp(a)->0.0062.
+
+Separately, Claude's second-pass compactness audit reports that for
+each fixed kappa in (0,2*ln(2)] and d=2, rank(beta_B)=4, there is
+a qualitative f_kappa(epsilon)->0 controlling Gamma_grp, hence
+kappa_grp<=2*f_kappa(epsilon)->0.
+
+Reported proof outline: compact closure on C^2 tensor C^4; common
+purification space C^8; continuity of t,t',P,Gamma_grp including
+rank-loss boundary; at epsilon=0, S(A)=kappa/2, I(A:B)=kappa,
+I(A:E)=0 and rho_AE=rho_A tensor rho_E; rank(beta_B)=
+rank(rho_A)*rank(rho_E), rank(rho_A)=2 and rank(beta_B)<=4,
+so rank(rho_E)<=2; an admissible grouping then carries all mass,
+giving Gamma_grp=0; sequential compactness yields the modulus.
+
+Scope limits: d=2, rank(beta_B)=4, fixed kappa in
+(0,2*ln(2)] only; qualitative, no explicit rate; not uniform as
+kappa->0; no transfer to other d,q; does not solve general
+simultaneous Mirsky/grouping compatibility.
+
+Claude reports this as PROVED in that exact scope. This record
+preserves the reported status but does not call it independently
+verified by ChatGPT.
+
+5. OPERATING CORRECTIONS
+- I.56: selected Ferrers top-q support only.
+- I.57 equality: existence of at least one compatible unrestricted
+  Mirsky-optimal assignment.
+- n_1>m does not prove kappa_grp>0.
+- 0<=kappa_g<=2*Gamma_g under top-q condition;
+  0<=kappa_grp<=2*Gamma_grp after free grouping minimization.
+- Tail estimate applies only to specially constructed free grouping.
+- No kappa-independent modulus; fixed-kappa modulus reported only
+  for d=2,q=4.
+- Keep delta_spec, delta_spec^(pad), delta_bar, delta_full distinct.
+- No S812-10 transfer, D2/D4-D6 transfer or architecture integration.
+
+6. NEXT ACTIONS
+1. Source-level rederive fixed-kappa compactness: compact closure,
+   common purification dimension, continuity of normalized t' and
+   Gamma_grp at rank loss, equality boundary, rank identity, and
+   nonemptiness of defining sets.
+2. Recover and rerun exact-rational CE1–CE3 verifier, including
+   unselected coordinate mass in full L1 costs.
+3. Only then assess extension beyond d=2,q=4.
+
+No restart of rank(beta_B)>d proof. No Frozen Core/Frozen
+Architecture changes. No mathematical phase/status promotion.
+No new research checkpoint.
+
+REPOSITORY CLASSIFICATION
+This is a supplemental audit in RESEARCH/ACTIVE/RL-027/audits/,
+not a checkpoint. I.56/I.57 and original Claude audits remain
+unchanged. Do not move current RL-027 dependencies to RESEARCH/ARCHIVE
+merely because an audit is complete.
+
+FROZEN CORE: UNCHANGED
+FROZEN ARCHITECTURE: UNCHANGED
+CHECKPOINT STATUS: UNCHANGED
+ARCHITECTURE INTEGRATION: NONE
+END OF AUDIT
