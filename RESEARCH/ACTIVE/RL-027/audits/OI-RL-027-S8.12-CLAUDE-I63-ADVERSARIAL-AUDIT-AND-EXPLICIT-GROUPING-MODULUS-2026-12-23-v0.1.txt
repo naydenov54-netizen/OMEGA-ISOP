@@ -1,0 +1,286 @@
+OMEGA-ISOP | RL-027 / S8.12
+CLAUDE I.63 ADVERSARIAL AUDIT AND EXPLICIT GROUPING-MODULUS FOLLOW-UP
+DATE: 2026-12-23
+TYPE: SUPPLEMENTAL MODEL AUDIT ARCHIVE; NOT A RESEARCH CHECKPOINT
+ARCHIVAL CLASSIFICATION: CLAUDE-REPORTED; QUANTITATIVE EXTENSION NOT VERIFIED
+BASE REPOSITORY HEAD: f6ebb9b572c2974d930957254f621257ea93c2ec
+PRIMARY CHECKPOINT:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-GENERAL-DQ-FIXED-KAPPA-GROUPING-COMPATIBILITY-MODULUS-2026-12-23-v0.1.txt
+PRIMARY CHECKPOINT GIT BLOB SHA-1: abc59a07ecbc75522e0aad3bc638593a0f0be911
+PRIMARY CHECKPOINT COMMIT: a049cb28c2af156f11ad30ce0883c9c2c75c1224
+
+PROVENANCE AND STATUS RULE
+This record consolidates the Claude audit findings supplied in the
+2026-12-23 conversation. It is an archival summary of the supplied
+reports, not a cryptographically authenticated Claude transcript.
+The repository source and checkpoint identity were recovered from
+live GitHub. Archiving an external-model audit does not establish
+mathematical validity and does not upgrade any scientific status.
+No SHA-256 was recomputed for the supplied report text or its
+reported numerical diagnostics. No independent mathematical
+rederivation or numerical rerun is claimed in this record.
+
+======================================================================
+1. CLAUDE ADVERSARIAL AUDIT OF I.63
+======================================================================
+
+CLAUDE-REPORTED VERDICT: A
+The supplied audit reports I.63 mathematically valid within its
+stated scope:
+finite d>=2, q>=1; fixed kappa in (0,2*ln(d)];
+exact rank(beta_B)=q; I(A:B)>=kappa; free grouping maps whose
+groups have size at most d.
+
+The reported audit found no invalid proof step or counterexample
+within that scope. This is a reported audit verdict, not an
+INDEPENDENTLY VERIFIED status. The report itself notes limited
+independence because parts of the repair-lemma and compactness
+arguments overlap with earlier Claude audits.
+
+1.1 Repair lemma
+The audit accepts the assignment-transport argument:
+  0 <= kappa_grp <= 2*Gamma_grp.
+For a top-q set S and compatible q-set T, a bijection S->T is
+chosen to fix S intersect T. With
+  F(x,y)=|x-y|-y,
+F is nonincreasing and 2-Lipschitz in y. Since every removed
+top-q cell has mass at least every added cell, transporting the
+assigned b-coordinate values yields
+  Cost(T)-D_M <= 2*(P(S)-P(T)).
+Compatibility depends on the target set T, so the transported
+assignment is compatible. Maximizing compatible mass gives the
+reported inequality.
+
+The reported sharp example is d=q=2:
+  p=(3/4,1/4),
+  t'=(3/5,2/5),
+  b=(1/2,1/2),
+  P=(9/20,3/10,3/20,1/10),
+  Gamma_grp=3/20,
+  kappa_grp=3/10=2*Gamma_grp.
+The audit reports this example quantum-realizable.
+
+1.2 Rank condition and zero-gap boundary
+The audit accepts the chain:
+  epsilon=0
+  => S(A)=kappa/2 and I(A:B)=kappa
+  => rho_A is the full-rank entropy-purity envelope maximizer
+  => I(A:E)=0 for a purification
+  => rho_AE=rho_A tensor rho_E
+  => rank(beta_B)=d*rank(rho_E)<=q
+in the compact closure rank(beta_B)<=q.
+
+Consequences recorded in the report:
+- q<d: no zero-gap boundary point.
+- d divides q: rank(rho_E)=q/d is possible at the boundary.
+- d does not divide q: rank(rho_E)<=floor(q/d); exact rank q
+  need not persist in the limit.
+- The endpoint kappa=2*ln(d) is included.
+
+1.3 Grouping-compatible q-cell construction
+The audit accepts the construction that places the s columns of
+the positive rectangular support R=[d]x[s] in distinct groups,
+seeds the remaining groups, distributes unused columns subject
+to capacity d, and adds q-d*s cells from unused output bins.
+It reports:
+  1<=s<=floor(q/d),
+  q-m<=m(d-1), m=ceil(q/d),
+  q-d*s<=d(m-s).
+The resulting compatible q-set contains R and has P-mass one,
+so Gamma_grp=0 at every zero-gap boundary point.
+
+No uniqueness of this construction is claimed or required. The
+target is existence of one valid construction under the free-group
+definition in I.63. This does not extend the result to fixed
+consecutive blocks or other grouping conventions.
+
+1.4 Compactness and continuity
+The audit accepts the fixed ambient purification dimension d*q,
+the bound Z_q>=1/d, continuity of the normalized truncated
+spectrum t', continuity of P and Gamma_grp, finiteness of the
+admissible grouping family, and the sequential compactness
+contradiction yielding
+  f_{d,q,kappa}(epsilon)->0,
+  0<=kappa_grp<=2*f_{d,q,kappa}(epsilon).
+
+The reported audit distinguishes this fixed-positive-kappa
+qualitative result from any kappa-uniform statement.
+
+======================================================================
+2. CLAUDE-REPORTED QUANTITATIVE GROUPING-MODULUS EXTENSION
+======================================================================
+
+The second supplied report claims a stronger, explicit estimate
+for the grouping penalty. This derivation is NEW relative to I.63
+and was described by Claude as not yet checked by a third party.
+
+Definitions:
+  s0=kappa/2,
+  F0=F_d(s0),
+  epsilon=F0-Tr(rho_A^2),
+  alpha=(x,a,...,a),
+  a_d=a=(1-x)/(d-1),
+  h(x)+(1-x)*ln(d-1)=s0,
+  p_d=min_i p_i,
+  tau=||rho_AE-rho_A tensor rho_E||_1,
+  q=d*l+r, 0<=r<d,
+  t'= (t_1,...,t_q)/Z_q,
+  Z_q=sum_{j<=q}t_j.
+
+2.1 Tail and grouping estimates reported in F1-F4
+The report claims a free-grouping construction T gives
+  Gamma_grp <= sum_{l<j<=q} t'_j.
+
+For Pi=supp(rho_AE), rank(Pi)=q, and
+sigma=rho_A tensor rho_E, trace-zero difference gives
+  Tr(Pi*(rho_AE-sigma)) <= tau/2.
+Ky Fan then gives
+  1-K_q <= tau/2,
+where K_q is the top-q mass of p tensor t.
+
+A top-q set chosen with consistent lexicographic tie-breaking is
+reported to be down-closed. Since d*(l+1)>q, it cannot contain
+a cell (d,j) with j>l. The report therefore obtains
+  p_d*sum_{j>l}t_j <= tau/2.
+
+The normalization step is explicitly distinguished from the
+invalid shortcut based only on Z_q>=1/d. Define
+  R=sum_{j>l}t_j,
+  T=sum_{j>q}t_j.
+Then
+  sum_{l<j<=q}t'_j=(R-T)/(1-T) <= R,
+because 0<=T<=1 and 0<=R<=1. Thus the reported conclusion is
+  p_d*sum_{l<j<=q}t'_j <= tau/2,
+  Gamma_grp <= tau/(2*p_d),
+  kappa_grp <= tau/p_d.
+
+2.2 Trace-distance and entropy estimates reported in F5/G1
+The report claims
+  ||t-t'||_1=2*T,
+  T<=tau/2,
+  D_M<=2*tau,
+and, using nats in quantum Pinsker,
+  tau^2<=2*I(A:E).
+Since
+  I(A:E)=2*S(A)-I(A:B)<=2*(S(A)-s0),
+the report obtains
+  tau<=2*sqrt(S(A)-s0).
+
+It further claims the entropy-purity envelope derivative bound
+  |F_d'(s)|>=2*a_d
+for s>=s0, yielding
+  S(A)-s0<=epsilon/(2*a_d),
+  tau<=sqrt(2*epsilon/a_d).
+
+2.3 Explicit lower bound p_d>=b_d reported in G3
+The report supplies a piecewise constant b_d=b_d(d,kappa)>0.
+
+CASE 1: s0>ln(d-1).
+This includes every d=2 and the high-entropy branch for d>=3.
+Let b_d be the smaller root, 0<b_d<=1/d, of
+  h(b_d)+(1-b_d)*ln(d-1)=s0.
+The report claims p_d>=b_d for every admissible state; set
+  epsilon_b=+infinity.
+
+CASE 2: s0<=ln(d-1), d>=3.
+Define
+  Delta0=F_d(s0)-F_{d-1}(s0)>0,
+and let s1 in (0,s0) solve
+  F_{d-1}(s1)=F_d(s0)-Delta0/2.
+Let b_d in (0,1/2] solve
+  h(b_d)=min(s0-s1,ln(2)).
+Set
+  epsilon_b=Delta0/2.
+The supplied proof merges the smallest coordinate y with a
+largest coordinate w-y, compares the entropy loss
+  H(p)-H(p_tilde)=w*h(y/w)<=h(y),
+and uses the (d-1)-dimensional purity envelope to contradict
+epsilon<=epsilon_b if y<b_d.
+
+The bound p_d>=b_d in CASE 2 is a substantive new lemma and is
+one of the priority items for independent rederivation.
+
+2.4 Claimed explicit rate
+Combining the reported estimates, for epsilon<=epsilon_b:
+  Gamma_grp <= sqrt(2*epsilon/a_d)/(2*b_d),
+  kappa_grp <= sqrt(2*epsilon/a_d)/b_d.
+
+Thus the claimed grouping penalty is O(sqrt(epsilon)) for each
+fixed d,kappa, with a constant independent of q. The report
+explicitly does not claim uniformity as kappa->0 or in d.
+
+2.5 Consequence claimed for spectral compression
+Under the existing I.57 source assumptions, the report claims
+  delta_spec^(pad)
+    <= Omega_{d,kappa}(epsilon)
+       +(2+1/b_d)*sqrt(2*epsilon/a_d),
+for epsilon<=epsilon_b.
+
+The Omega(epsilon) term remains qualitative. Therefore the
+full spectral stability modulus G(delta) is NOT made fully
+explicit by this result. If d divides q, the existing I.57
+identification with delta_spec applies; otherwise only the
+padded quantity is covered.
+
+======================================================================
+3. REPORTED NUMERICAL DIAGNOSTICS
+======================================================================
+
+Claude's supplied report lists:
+- 108,275 random probability-vector cases for the entropy
+  derivative inequality, zero reported violations.
+- 53,250 cases for the p_d lower-bound checks, zero reported
+  violations.
+- 7,200 quantum-state checks for the F2-F5/Pinsker chain,
+  d=2,3 and q=1,...,6, zero reported violations.
+- A reported maximum ratio p_d*sum(t'_tail)/(tau/2) of 0.42.
+
+These are recorded as Claude-reported diagnostics only.
+The source code and runs were not independently replayed here.
+They are not analytic proof and do not receive NUMERICALLY CHECKED
+status in this archival operation.
+
+======================================================================
+4. STATUS, SCOPE, AND NEXT VALID ACTION
+======================================================================
+
+I.63 remains the existing PROVED checkpoint as recorded in the
+repository. This archive does not alter that classification.
+
+The additional explicit rate
+  kappa_grp <= sqrt(2*epsilon/a_d)/b_d
+is recorded as NOT VERIFIED pending independent source-level
+rederivation. In particular, recheck:
+1. F1: the exact free-grouping construction for q=d*l+r,
+   including r=0, l=0 and group-capacity edge cases.
+2. F2-F4: support projection, Ky Fan tau/2 factor, down-closed
+   top-q tie-breaking, and the normalization identity
+   (R-T)/(1-T)<=R.
+3. F5: the relation T<=tau/2, ||t-t'||_1=2*T, and D_M<=2*tau.
+4. G1: derivative and entropy-gap constants.
+5. G3: both branches of b_d, especially the coordinate-merging
+   argument in CASE 2 and its epsilon_b threshold.
+6. The exact I.57 assumptions needed to pass from D_M and
+   kappa_grp to delta_spec^(pad).
+
+Scope restrictions:
+- Free groups of size at most d only.
+- No transfer to fixed consecutive blocks.
+- No kappa-uniform or d-uniform claim.
+- No universal finite-epsilon estimate beyond the displayed
+  fixed-(d,kappa) bound and its stated epsilon range.
+- delta_spec and delta_spec^(pad) remain distinct when d does
+  not divide q.
+- No uniqueness requirement for the grouping construction;
+  existence of one admissible construction is sufficient.
+- No Frozen Core/Frozen Architecture change, architecture
+  integration, RL/CE/CE-V promotion, or new axioms.
+
+NEXT ACTION:
+Independently rederive the explicit grouping-modulus extension
+from the live I.63 and I.57 sources. Do not repeat the already
+archived qualitative compactness proof unless a concrete defect
+requires it. Preserve all valid local claims if a stronger link
+fails.
+
+END OF SUPPLEMENTAL CLAUDE AUDIT ARCHIVE
