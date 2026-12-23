@@ -1,0 +1,374 @@
+OMEGA-ISOP
+RL-027 / S8.12
+OMEGA — EXPLICIT ENVELOPE-STABILITY MODULUS AND COMPOSITION
+WITH THE I.57 / I.65 PADDED SPECTRAL BOUND
+
+DOCUMENT_ID: OI-RL-027-S8.12-OMEGA-EXPLICIT-MODULUS-I57-I65-COMPOSITION
+DATE: 2026-12-23
+VERSION: 0.1
+TYPE: SUPPLEMENTAL SOURCE-RECONCILIATION AND COMPOSITION AUDIT
+STATUS: RESEARCH RESULTS ONLY; NOT A RESEARCH CHECKPOINT
+MATHEMATICAL CLASSIFICATION:
+  OMEGA MODULUS: EXISTING S812-10 RESULT, VERIFIED WITH CONDITIONS;
+  d=2 FORMULA: EXISTING INDEPENDENTLY VERIFIED RESULT;
+  I.65 GROUPING RATE: EXISTING PROVED-UNDER-STATED-CONDITIONS AUDIT;
+  COMPOSITE PADDED BOUND: VALID UNDER THE INTERSECTION OF SOURCE CONDITIONS.
+NO NEW CHECKPOINT. NO FROZEN ARCHITECTURE/CORE CHANGE.
+
+REPOSITORY: naydenov54-netizen/OMEGA-ISOP
+BRANCH: main
+BASE HEAD READ BEFORE THIS AUDIT: 6376ab29750d5ea611fcbd3ee87abfb09f2c70ee
+
+======================================================================
+0. PURPOSE AND STATUS RECONCILIATION
+======================================================================
+
+The Worklist v0.36 immediate task asks for an explicit quantitative
+bound on Omega_{d,kappa}(epsilon), keeping the independently
+re-derived grouping estimate fixed.
+
+The live Active State already classifies the general-d variational
+finite-epsilon S812-10 modulus as PROVED, and its legacy claim_status
+as VERIFIED WITH CONDITIONS. The controlling independent audit is
+the 2026-12-18 S812-10 audit listed below. This document therefore
+does not claim to discover or independently re-prove that result.
+It reconciles its exact formula and scope with I.57 and I.65, and
+records the resulting combined padded spectral estimate.
+
+No status upgrade to the underlying S812-10 result is made.
+No checkpoint is created. I.63 remains the latest mathematical
+checkpoint.
+
+======================================================================
+1. LIVE PRIMARY SOURCES
+======================================================================
+
+A. S812-10 effective-localization candidate:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-S812-10-EFFECTIVE-LOCALIZATION-CANDIDATE-2026-12-18-v0.1.txt
+Git blob SHA-1: 39ec1fe6383765f1db824f9b6a417c094cbe9fd7
+
+B. S812-10 independent mathematical audit:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-S812-10-INDEPENDENT-AUDIT-GPT6-2026-12-18-v0.1.txt
+Git blob SHA-1: b2851efbfca8967cd4ab69af6a2b857b7d072c63
+
+C. S812-10 local asymptotic modulus audit:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-S812-10-LOCAL-ASYMPTOTIC-MODULUS-2026-12-18-v0.1.txt
+Git blob SHA-1: fe366af801f0d25b3fd6325159d9058ff0f7da35
+
+D. d=2 explicit spectral modulus independent verification:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-D2-EXPLICIT-SPECTRAL-MODULUS-INDEPENDENT-VERIFICATION-2026-12-17-v0.1.txt
+Git blob SHA-1: eb703015698d5e2fcfc67199988f3947a4fcd53f
+
+E. I.57 grouping-compatibility penalty and corrected spectral bound:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8-12-GROUPING-COMPATIBILITY-PENALTY-AND-CORRECTED-SPECTRAL-BOUND-2026-12-22-v0.1.txt
+Git blob SHA-1: d3f57d49c661d1f03bdc5e84c242d84676e01ea9
+
+F. I.63 general finite-(d,q), fixed-kappa grouping-compatibility modulus:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-GENERAL-DQ-FIXED-KAPPA-GROUPING-COMPATIBILITY-MODULUS-2026-12-23-v0.1.txt
+Git blob SHA-1: abc59a07ecbc75522e0aad3bc638593a0f0be911
+
+G. I.65 independent explicit grouping-rate re-derivation:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-INDEPENDENT-REDERIVATION-EXPLICIT-GROUPING-RATE-2026-12-23-v0.1.txt
+Git blob SHA-1: 276ec38a1a4d7395ea333b666f7a6a97a692fea5
+
+All listed source files were fetched from live main for this
+reconciliation. Historical base HEADs inside those source files
+are not treated as the current repository HEAD.
+
+======================================================================
+2. EXACT OMEGA DEFINITION
+======================================================================
+
+Let:
+s0 = kappa/2,
+F0 = F_d(s0),
+alpha_kappa = alpha_{s0}.
+
+For a probability vector p in dimension d define:
+H(p) = -sum_i p_i*ln(p_i),
+Q(p) = sum_i p_i^2.
+
+The envelope-stability modulus is:
+Omega_{d,kappa}(epsilon)
+  = max min_pi ||p - pi(alpha_kappa)||_1
+
+over all p in the d-dimensional probability simplex satisfying:
+H(p) >= s0,
+Q(p) >= F_d(s0)-epsilon.
+
+The maximum is over a compact set. The minimum is over the
+finite permutation orbit of alpha_kappa.
+
+This is a spectral-vector stability modulus. It is not itself
+delta_spec, delta_spec^(pad), delta_bar or delta_full.
+
+======================================================================
+3. d=2: EXACT OMEGA FORMULA
+======================================================================
+
+Assume:
+d=2,
+0<kappa<2*ln(2).
+
+Let x0 in (1/2,1) solve:
+h(x0)=s0.
+
+Put:
+r=x0-1/2.
+
+Every sorted binary probability vector has the form:
+p=(1/2+z,1/2-z),
+0<=z<=1/2.
+
+The entropy condition H(p)>=s0 implies:
+0<=z<=r.
+
+Its purity is:
+Q(p)=1/2+2*z^2,
+while:
+F_2(s0)=1/2+2*r^2.
+
+The purity constraint Q(p)>=F_2(s0)-epsilon gives:
+z^2>=r^2-epsilon/2.
+
+The L1 distance to the permutation orbit of alpha_kappa is:
+2*(r-z).
+
+Therefore, over the full feasible epsilon range, the exact
+formula is:
+Omega_{2,kappa}(epsilon)
+  =2*(r-sqrt(max(0,r^2-epsilon/2))).
+
+The natural range is:
+0<=epsilon<=2*r^2.
+For epsilon>=2*r^2 the formula saturates at 2*r; the entropy
+constraint still bounds z below by zero.
+
+This is the Omega component only. It must not be confused with
+the larger d=2 delta_bar modulus Phi_kappa(epsilon) in the
+independent d=2 audit, which also includes the trace-distance
+and product-tail contribution.
+
+At kappa=2*ln(2), the entropy constraint forces p=(1/2,1/2);
+the endpoint is trivial with epsilon=0 and Omega=0.
+
+======================================================================
+4. d>=3: VARIATIONAL FINITE-EPSILON OMEGA BOUND
+======================================================================
+
+Assume:
+d>=3,
+0<kappa<2*ln(d),
+s0=kappa/2,
+n=d-1.
+
+Define x_s by:
+h(x_s)+(1-x_s)*ln(n)=s,
+x_s>1/d,
+
+and:
+y_s=(1-x_s)/n,
+alpha_s=(x_s,y_s,...,y_s),
+F_d(s)=x_s^2+(1-x_s)^2/n.
+
+Set:
+s1=(s0+ln(d))/2,
+I=[s0,s1],
+x0=x_(s0),
+xmin=x_(s1),
+L_s=ln(x_s/y_s),
+R_s=x_s/y_s,
+M_s=R_s-1-L_s.
+
+Define:
+rho0=min_(s in I) M_s/(2*n*L_s),
+C=2*(1+n*rho0)/n,
+Lmax=max_(s in I) L_s,
+Lmin=min_(s in I) L_s,
+c0=min_(s in I) y_s*M_s.
+
+Define:
+r0=min(
+  (xmin-1/d)/2,
+  c0/[2*(2*d/n+C*Lmax)],
+  rho0^2*(1-x0)/(2*Lmax)
+).
+
+All these constants are strictly positive for fixed d,kappa
+in the stated open range.
+
+For the far region define:
+v_s(t)=(s-h(t))/(1-t),
+
+K_far={
+  (s,t):
+  s in I,
+  1/d<=t<=x_s-r0,
+  h(t)<=s
+},
+
+G(s,t)=F_d(s)-t^2-(1-t)^2*F_n(v_s(t)).
+
+If K_far is nonempty:
+epsilon_far=min_((s,t) in K_far) G(s,t).
+If K_far is empty:
+epsilon_far=+infinity.
+
+The independent S812-10 audit verifies:
+- K_far is compact;
+- G is continuous on K_far, including v=0;
+- G(s,t)>0 throughout K_far by the equality characterization
+  of the entropy-purity envelope;
+- consequently epsilon_far>0 when K_far is nonempty.
+
+Set:
+epsilon_I=F_d(s0)-F_d(s1),
+epsilon_rank=c0*(1-x0)/(16*n^2*Lmax),
+epsilon0=min(epsilon_I,epsilon_far,epsilon_rank).
+
+For:
+0<=epsilon<epsilon0,
+
+define:
+eta(epsilon)=F_d^(-1)(F_d(s0)-epsilon)-s0.
+
+Then the verified finite-epsilon bound is:
+Omega_{d,kappa}(epsilon)
+<=
+  4*epsilon/c0
+  +sqrt(4*Lmax*epsilon/[c0*(1-x0)])
+  +2*eta(epsilon)/Lmin.
+
+This is an explicit variational modulus: every constant is
+specified by finite-dimensional extrema and one compact
+two-variable global minimum. It is not an elementary closed
+form. The S812-10 independent audit does not supply a certified
+numerical lower-bound algorithm or a numerical value for
+epsilon_far.
+
+At kappa=2*ln(d), the entropy constraint forces the uniform
+vector and epsilon=0; Omega=0 trivially.
+
+======================================================================
+5. COMPOSITION WITH I.57 AND I.65
+======================================================================
+
+I.57 proves, under its source assumptions:
+delta_spec^(pad)
+  <=Omega_{d,kappa}(epsilon)
+    +4*sqrt(eta(epsilon))
+    +kappa_grp.
+
+I.65 independently re-derives, for finite d>=2, q>=1,
+fixed kappa in (0,2*ln(d)], exact rank(beta_B)=q,
+I(A:B)>=kappa and FREE groups of size at most d:
+kappa_grp<=sqrt(2*epsilon/a_d)/b_d,
+for epsilon<=epsilon_b, with a_d,b_d,epsilon_b as defined
+in I.65. The grouping constants depend on d,kappa and are
+independent of q.
+
+Consequently, whenever both source domains apply:
+delta_spec^(pad)
+<=Omega_{d,kappa}(epsilon)
+  +4*sqrt(eta(epsilon))
+  +sqrt(2*epsilon/a_d)/b_d.
+
+For d>=3 and 0<=epsilon<min(epsilon0,epsilon_b), substitution
+of the explicit Omega bound gives:
+delta_spec^(pad)
+<=
+  4*epsilon/c0
+  +sqrt(4*Lmax*epsilon/[c0*(1-x0)])
+  +2*eta(epsilon)/Lmin
+  +4*sqrt(eta(epsilon))
+  +sqrt(2*epsilon/a_d)/b_d.
+
+For d=2, I.65 Case 1 gives:
+a_2=1-x0,
+b_2=1-x0,
+epsilon_b=+infinity.
+Thus for 0<=epsilon<=2*r^2:
+delta_spec^(pad)
+<=
+  2*(r-sqrt(max(0,r^2-epsilon/2)))
+  +4*sqrt(eta(epsilon))
+  +sqrt(2*epsilon/(1-x0))/(1-x0),
+where eta(epsilon) is the binary inverse-envelope increment
+on its natural domain. At epsilon beyond the maximum physically
+admissible purity gap, the actual admissible state family is
+empty; no stronger physical claim is needed.
+
+For the d=2 endpoint kappa=2*ln(2), the admissible A spectrum
+is uniform and epsilon=0. The spectral inequality is interpreted
+at that trivial endpoint separately.
+
+The composition uses I.57's padded defect. It does NOT prove
+delta_spec=delta_spec^(pad) when d does not divide q. That
+identification is made only under the existing I.57 condition
+d|q.
+
+======================================================================
+6. DEPENDENCY AND SCOPE AUDIT
+======================================================================
+
+The composite result depends on three distinct established
+components:
+1. S812-10: finite-epsilon Omega bound, variational for d>=3
+   and exact for d=2.
+2. I.57: corrected padded spectral inequality with explicit
+   compatibility penalty.
+3. I.65: explicit fixed-(d,kappa) grouping-compatibility rate.
+
+No new grouping proof is introduced. No grouping result is
+reopened. The grouping estimate remains restricted to FREE
+groups of size at most d. No uniqueness requirement is added.
+No transfer to fixed consecutive blocks is made.
+
+No uniformity as kappa->0 or over d is claimed.
+The d>=3 threshold epsilon0 includes epsilon_far, whose
+strict positivity is analytical but whose certified numerical
+evaluation is not provided.
+The d>=3 estimate is therefore variationally explicit, not
+elementary closed-form or numerically certified.
+The d=2 formula for Omega is exact and elementary.
+
+The d=2 and d>=3 routes remain separately justified. The d=2
+formula is not used as a proof of the general-d estimate.
+
+No new axioms, external problems, diagnostic-quantity
+integration, Frozen Core/Frozen Architecture modification,
+architecture integration, or formal RL/CE/CE-V promotion.
+
+======================================================================
+7. FINAL CLASSIFICATION
+======================================================================
+
+S812-10 Omega result:
+EXISTING RESULT, VERIFIED WITH CONDITIONS; scope unchanged.
+
+d=2 Omega formula:
+EXISTING RESULT, INDEPENDENTLY VERIFIED; exact within its
+stated scope.
+
+I.65 grouping rate:
+EXISTING SUPPLEMENTAL RESULT, PROVED UNDER STATED CONDITIONS;
+not a checkpoint.
+
+Composite I.57/I.65 padded spectral estimate:
+VALID UNDER THE INTERSECTION OF THE THREE SOURCE DOMAINS,
+with the explicit formulas and limitations in Sections 3-6.
+This audit is a source-reconciliation/composition audit, not a
+new independent proof of every source lemma.
+
+I.63 remains the latest mathematical checkpoint.
+No new checkpoint or status upgrade is made.
+
+NEXT:
+Perform an adversarial review of the composed padded estimate,
+with priority on domain intersection, endpoint conventions,
+and the exact eta/epsilon ranges. Separately assess whether a
+certified numerical lower bound for epsilon_far is required
+for the intended use. Do not reopen grouping absent a concrete
+defect.
+
+END OF SUPPLEMENTAL AUDIT
