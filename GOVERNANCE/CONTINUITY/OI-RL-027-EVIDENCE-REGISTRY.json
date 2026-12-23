@@ -1328,6 +1328,28 @@
       "readback": "FETCHED_FROM_MAIN_EXACT",
       "classification": "OPERATIONAL RESEARCH INDEX; NOT A MATHEMATICAL CHECKPOINT",
       "scope": "RL-027/S8.12 I.66."
+    },
+    {
+      "id": "S812-EPSILON-FAR-D4-K1-CERTIFICATE-EQUIVALENCE-RECONCILIATION-2026-12-23",
+      "path": "RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-S812-10-EPSILON-FAR-D4-K1-CERTIFICATE-EQUIVALENCE-RECONCILIATION-2026-12-23-v0.1.txt",
+      "git_blob_sha1": "0cba4fc98f8125ea626f3d0333c4a3478485d87f",
+      "sha256": null,
+      "sha256_status": "NOT_RECOMPUTED",
+      "role": "Supplemental source-level reconciliation mapping the existing I.47 d=4,kappa=1 independently verified N2-B.3 certificate to the S812-10 variational epsilon_far definition; not a checkpoint.",
+      "readback": "PENDING_COMMIT_READBACK",
+      "classification": "SOURCE-RECONCILIATION AUDIT; NOT A NEW MATHEMATICAL PROOF OR CHECKPOINT",
+      "scope": "d=4,kappa=1 only; epsilon_far>=913/500000 with retained exact feasible upper bound; no general parameter transfer."
+    },
+    {
+      "id": "WORKLIST-2026-12-23-038",
+      "path": "RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-23-v0.38.txt",
+      "git_blob_sha1": "a1da56e86f1d0f5c214b01faf84e6217899ec585",
+      "sha256": null,
+      "sha256_status": "NOT_RECOMPUTED",
+      "role": "Post-Audit Worklist v0.38; appends I.67 source-level reconciliation of the S812-10 epsilon_far(4,1) certificate.",
+      "readback": "PENDING_COMMIT_READBACK",
+      "classification": "OPERATIONAL RESEARCH INDEX; NOT A MATHEMATICAL CHECKPOINT",
+      "scope": "RL-027/S8.12 I.67."
     }
   ],
   "verification_events": [
@@ -1906,6 +1928,23 @@
       "worklist_path": "RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-23-v0.37.txt",
       "worklist_git_blob_sha1": "4485919c33bfa2ea82c11d6a839b89817865fb74",
       "based_on_head": "6376ab29750d5ea611fcbd3ee87abfb09f2c70ee"
+    },
+    {
+      "id": "S812-I67-EPSILON-FAR-D4-K1-CERTIFICATE-EQUIVALENCE-2026-12-23",
+      "artifact_id": "S812-EPSILON-FAR-D4-K1-CERTIFICATE-EQUIVALENCE-RECONCILIATION",
+      "event_type": "SUPPLEMENTAL_SOURCE_LEVEL_CERTIFICATE_EQUIVALENCE_RECONCILIATION",
+      "status": "SOURCE-RECONCILED; EXISTING INSTANCE CERTIFICATE APPLIES",
+      "details": "Mapped the S812-10 far-domain objective to the N2-B.3 d=4,kappa=1 objective under s=f4(x), checked exact objective identity and conservative-domain inclusion using r0_lower<=r0, and reconciled the existing I.47 lower bound epsilon_far(4,1)>=913/500000. The I.47 dual-verifier execution is relied upon as recorded and was not rerun.",
+      "limitations": [
+        "Fixed d=4,kappa=1 only; no general-(d,kappa) certificate.",
+        "Does not certify the complete min(epsilon0,epsilon_b) intersection threshold; epsilon_I, epsilon_rank and epsilon_b need separate certified enclosures.",
+        "Supplemental audit only; no new proof checkpoint or status upgrade.",
+        "No Frozen Core/Frozen Architecture change or integration."
+      ],
+      "audit_git_blob_sha1": "0cba4fc98f8125ea626f3d0333c4a3478485d87f",
+      "worklist_path": "RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-23-v0.38.txt",
+      "worklist_git_blob_sha1": "a1da56e86f1d0f5c214b01faf84e6217899ec585",
+      "based_on_head": "19b10253c0554a6de52b2142f555f6928f83dc0c"
     }
   ],
   "note": "SHA-256 стойностите, отбелязани като reported, са преписани от посочените GitHub източници и не се представят като независимо преизчислени при създаването на този регистър. Supplemental conditional Lipschitz audit added on 2026-12-21; no candidate status transfer. Supplemental I.46 source recovery: core v0.1 bytes recovered and SHA-256 recomputed; recorded tuple endpoints checked; candidate package linkage remains unverified.\nSupplemental I.47: exact targeted frontier refinement establishes epsilon_far(4,1)>=913/500000>73/40000 using a new 38067-token tree and two distinct fixed-point logarithm series verifiers. Original 28494-leaf package remains NOT VERIFIED and unreconstructed.\nSupplemental N2-B.4 exact-rational subaudit archived 2026-12-22: carried-forward parameter/derivative enclosures, A>E and B>E (thus r0=E), three scalar comparisons and projection constants passed a focused Fraction/atanh interval verifier. Overall N2-B.4 value-function estimate remains CANDIDATE pending F3-envelope and clamp/objective source reconciliation.\nSupplemental N2-B.4 conditional minimizer-free value-function lemma archived 2026-12-22: analytic F3 derivative envelope and clamp agreement on the feasible set, exact rational objective/feasibility Lipschitz constants, Hausdorff stability, and final coefficient 253837/45000<5.65 are proved for the exact definitions in the N2-B.4 v0.1 audit. Canonical-source adoption remains conditional; no checkpoint or architecture integration.\nN2-B.4 source provenance reconciled 2026-12-22: x0/xmin/r0 definitions match N2-C.1 endpoint reduction; objective/F3/domain match N2-B.3 d=4 target; fixed-square chart is the user's supplied parameterization. Exact r0 is distinguished from conservative r0_lower. No definitional discrepancy found; conditional value-function lemma applies to the reconciled N2-B.4 line on [0.99,1.01].\nN2-B.4 closure audit revised after source reconciliation: source chain matches N2-C.1 roots/r0, N2-B.3 objective/F3/domain, and the user-supplied fixed-square chart. The minimizer-free value-function lemma is applicable to the reconciled N2-B.4 line on [0.99,1.01].\nN2-B.4 verifier defect audit 2026-12-22: the v0.1 exact-rational parameter verifier pairs logarithm interval endpoints incorrectly when binary exponent k<0. The original verifier certification is NOT VERIFIED. A corrected exact-Fraction reimplementation with reversed endpoints for negative k reproduces the reported parameter enclosures and strict A-E/B-E margins; classification NUMERICALLY CHECKED pending pinned corrected source, exact read-back execution and source-level audit. The conditional value-function lemma's application remains CANDIDATE pending this proof-dependency repair.\nN2-B.4 corrected verifier v0.2 2026-12-22: negative-k interval orientation fixed; exact GitHub read-back source executed with exit code 0; Git blob identity matched; SHA-256 b515143457af6382802f376b4ad7eb61bd7e6dbb0f0357f97a3294d350450c49. Parameter/derivative enclosures, A>E, B>E, r0=E and scalar comparisons are PROVED for d=4, kappa in [0.99,1.01]. The prior v0.1 verifier remains NOT VERIFIED. Corrected execution audit: OI-RL-027-N2-B4-CORRECTED-EXACT-RATIONAL-VERIFIER-EXECUTION-2026-12-22-v0.1.txt. This restores the parameter dependency of the source-reconciled N2-B.4 conditional minimizer-free value-function proof on [0.99,1.01]; no checkpoint, Worklist/Active Register promotion or architecture integration.\nN2-B.4 low-kappa projection closure I.53 archived 2026-12-22: exact fixed-s projection yields dist_inf(z,D_kappa)<=(25/(3*ln(3)))[g_kappa(z)]_+<=8[g_kappa(z)]_+ for d=4, 0<kappa<=0.98. Corrected derivative lower bound partial_x GEO>ln(3), corrected Delta>3/25, and full feasible-set admissibility are proved analytically. Exact-rational read-back verifier passed. Status PROVED, not INDEPENDENTLY VERIFIED; no below-0.98 value-function Lipschitz closure yet.\nN2-B.4 I.54 archived: for d=4, 0<kappa,kappa0<=0.98, d_H,inf(D_kappa,D_kappa0)<=(654/25)|delta kappa| and |m(kappa)-m(kappa0)|<=(38307/200)|delta kappa|. Together with existing extended-kappa results, m is locally Lipschitz on (0,4*ln(2)); endpoint remains open. Status PROVED, not INDEPENDENTLY VERIFIED."

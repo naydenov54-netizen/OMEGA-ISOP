@@ -1,0 +1,255 @@
+OMEGA-ISOP / RL-027 / S8.12 / S812-10
+EPSILON_FAR D4,KAPPA=1 CERTIFICATE-EQUIVALENCE RECONCILIATION
+
+DATE: 2026-12-23
+VERSION: v0.1
+TYPE: SUPPLEMENTAL SOURCE-LEVEL RECONCILIATION AUDIT
+CLASSIFICATION:
+SOURCE-RECONCILED REUSE OF AN EXISTING INDEPENDENTLY VERIFIED
+INSTANCE-SPECIFIC CERTIFICATE.
+NOT A NEW MATHEMATICAL PROOF.
+NOT A RESEARCH CHECKPOINT.
+NOT A STATUS PROMOTION.
+
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+ARCHITECTURE INTEGRATION: NONE
+
+======================================================================
+1. QUESTION
+======================================================================
+
+I.66 records that the S812-10 quantity epsilon_far is analytically
+strictly positive for fixed d>=3 and 0<kappa<2*ln(d), while the
+S812-10 source audit does not itself provide a certified numerical
+lower-bound procedure or value.
+
+The present audit checks whether an already archived N2-B.3
+certificate for d=4,kappa=1 certifies that same variational
+epsilon_far, rather than merely a similarly named quantity.
+
+Conclusion: YES, for the single instance d=4,kappa=1. The
+certificate is source-equivalent after the change of variable
+s=f4(x), and its certified outer domain contains the exact
+S812-10 far domain.
+
+======================================================================
+2. PRIMARY SOURCES READ FROM LIVE MAIN
+======================================================================
+
+S812-10 mathematical audit:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-S812-10-INDEPENDENT-AUDIT-GPT6-2026-12-18-v0.1.txt
+
+N2-B.3 primary d=4,kappa=1 certificate:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-S812-10-N2-B3-EPSILON-FAR-D4-K1-CERTIFICATE-AND-INDEPENDENT-AUDIT-2026-12-19-v0.1.txt
+
+I.41 full independent rational interval verification:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-N2-B3-D4-K1-FULL-INDEPENDENT-RATIONAL-INTERVAL-VERIFICATION-2026-12-21-v0.1.txt
+
+I.47 targeted frontier refinement and dual-verifier checkpoint:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-N2-B3-D4-K1-TARGETED-FRONTIER-REFINEMENT-AND-DUAL-VERIFIER-2026-12-21-v0.1.txt
+
+I.47 verifier A:
+RESEARCH/ACTIVE/RL-027/certificates/
+OI-RL-027-N2-B3-D4-K1-TARGETED-REFINEMENT-VERIFIER-v0.1.mjs
+
+I.47 verifier B:
+RESEARCH/ACTIVE/RL-027/certificates/
+OI-RL-027-N2-B3-D4-K1-TARGETED-REFINEMENT-VERIFIER-POSITIVE-SERIES-v0.1.mjs
+
+S812-10 analytic endpoint-reduction checkpoint:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-S8.12-S812-10-N2-C1-CONSTANTS-ENDPOINT-REDUCTION-2026-12-18-v0.1.txt
+
+All listed files were fetched from live main for this reconciliation.
+The I.47 verifier executions are relied upon as recorded in their
+existing checkpoint; they were not rerun in this audit.
+
+======================================================================
+3. EXACT CHANGE-OF-VARIABLE IDENTITY
+======================================================================
+
+For d=4,kappa=1:
+s0=1/2,
+s1=(1/2+ln(4))/2,
+f4(x)=h(x)+(1-x)*ln(3).
+
+The S812-10 parameter x_s is the unique solution of
+f4(x_s)=s on the interval x>1/4. Since f4 is strictly decreasing,
+the bijection s<->x is:
+
+s=f4(x),  x=x_s.
+
+The endpoint correspondence is exact:
+s=s0 <-> x=x0,
+s=s1 <-> x=xmin,
+with the order reversed because f4 is decreasing.
+
+The S812-10 residual variable becomes:
+
+v_s(t)=(s-h(t))/(1-t)
+      =(f4(x)-h(t))/(1-t)
+      =v(x,t).
+
+The entropy-purity envelope becomes:
+
+F4(s)=x^2+(1-x)^2/3=P4(x).
+
+The S812-10 objective therefore becomes exactly:
+
+G(s,t)
+=F4(s)-t^2-(1-t)^2*F3(v_s(t))
+=P4(x)-t^2-(1-t)^2*F3(v(x,t))
+=G_tilde(x,t).
+
+The residual envelope F3 in N2-B.3 uses the corrected map:
+
+phi3(u)=h(u)+(1-u)*ln(2),
+F3(v)=u^2+(1-u)^2/2 where phi3(u)=v.
+
+This is the same residual map used by the S812-10 definition.
+The superseded ln(3) residual equation is not used.
+
+======================================================================
+4. DOMAIN INCLUSION AND CONSERVATIVE CONSTANTS
+======================================================================
+
+Under the change s=f4(x), the exact S812-10 far domain is:
+
+xmin<=x<=x0,
+1/4<=t<=x-r0,
+h(t)<=f4(x).
+
+The additional residual conditions 0<=v<=ln(3) used in N2-B.3
+are implied on this domain:
+- h(t)<=f4(x) gives v>=0;
+- t<=x-r0<x and monotonicity of f4 give
+  f4(x)-h(t)<=(1-t)*ln(3), hence v<ln(3).
+
+The N2-B.3 proof uses rational outward brackets
+xmin_lower<=xmin and x0<=x0_upper, and a jointly conservative
+r0_lower satisfying r0_lower<=r0.
+
+Its outer rectangle contains the complete exact feasible domain.
+The C1 pruning witness is:
+
+ta-xb+r0_lower>0.
+
+No point in the exact S812-10 domain can be removed by this
+pruning rule, because every such point satisfies:
+
+t-x+r0<=0,
+and therefore
+t-x+r0_lower<=0.
+
+The C2 pruning rule removes only boxes certified to satisfy
+h(t)>f4(x), which are outside the exact feasible domain.
+
+The interval objective uses outward enclosures and the corrected
+F3 residual grid. Consequently, a lower bound established over
+the certificate's conservative outer cover is also a lower bound
+for the exact S812-10 far domain.
+
+This is the critical inclusion direction. The certificate is not
+being transferred from a smaller or unrelated domain.
+
+======================================================================
+5. EXISTING CERTIFIED NUMERICAL RESULT
+======================================================================
+
+The I.47 targeted refinement checkpoint records:
+
+epsilon_far(4,1)>=L_new=913/500000=0.001826.
+
+It also retains the strictly feasible upper point and exact upper
+bound:
+
+U_cert=
+5575776813529250366465914079
+/
+2833419889721787128217600000000
+approximately 0.0019678611114982801428575968.
+
+Thus the instance-specific enclosure is:
+
+913/500000
+<=epsilon_far(4,1)
+<=5575776813529250366465914079
+  /2833419889721787128217600000000.
+
+The exact width is recorded in I.47 as less than 1/1000.
+The I.47 lower bound is stronger than the earlier I.41 lower
+bound 193616179537540285803/200000000000000000000000.
+
+I.47 records complete replay of a 38,067-character refinement
+tree, 19,033 midpoint splits and 19,034 terminal leaves, with
+all C1/C2/U/P witnesses checked. Two separate exact rational
+fixed-point verifiers use different logarithm series and scales:
+an atanh series at scale 10^40 and a positive series at scale
+10^30. Both full tree replays passed in fresh V8 contexts.
+
+The I.47 checkpoint classifies this fixed-instance certificate
+as INDEPENDENTLY VERIFIED. This audit reuses that existing
+classification and does not claim a new verifier execution.
+
+======================================================================
+6. CORRECTED INTERPRETATION OF I.66
+======================================================================
+
+I.66 is correct that:
+- analytical positivity does not require numerical certification;
+- a certified numerical evaluation is a separate task;
+- no general-d or arbitrary-(d,kappa) certified evaluation follows
+  from compactness alone;
+- no elementary closed form is supplied.
+
+The statement that the S812-10 source does not supply a certified
+numerical evaluation must, however, be scoped carefully:
+an existing independent instance certificate DOES supply one
+for d=4,kappa=1 after the source-equivalence and domain-inclusion
+checks above.
+
+Accordingly:
+- epsilon_far(4,1): CERTIFIED NUMERICALLY, INSTANCE-SPECIFIC;
+- epsilon_far(d,kappa) for arbitrary d>=3: no general certificate
+  is established by this reconciliation;
+- no general algorithmic complexity or termination theorem is
+  asserted;
+- no elementary closed form is asserted.
+
+This does not by itself numerically certify the full intersection
+threshold min(epsilon0,epsilon_b). The other components
+epsilon_I, epsilon_rank and epsilon_b must also be enclosed if a
+fully numerical admissible epsilon threshold is required for a
+specific parameter pair.
+
+======================================================================
+7. STATUS AND NON-IMPLICATIONS
+======================================================================
+
+- S812-10 analytic variational result: unchanged.
+- I.47 d=4,kappa=1 certificate: existing INDEPENDENTLY VERIFIED
+  result, now source-reconciled to the S812-10 epsilon_far
+  definition.
+- I.66 composition/domain verdict: unchanged.
+- I.63 remains the latest mathematical checkpoint.
+- No new mathematical checkpoint.
+- No status upgrade of S8.12.
+- No grouping proof reopened.
+- No change to delta_spec or delta_spec^(pad).
+- No Frozen Core/Frozen Architecture change.
+- No architecture integration or formal RL/CE/CE-V promotion.
+
+NEXT:
+If a concrete numerical use of the d=4,kappa=1 composite bound
+is required, certify a rational lower bound for the complete
+intersection threshold, including epsilon_I, epsilon_rank and
+epsilon_b, and compare it with the already certified
+epsilon_far(4,1)>=913/500000. Otherwise retain epsilon_far as
+analytically positive for general parameters and use the I.47
+instance certificate only at d=4,kappa=1.
+
+END OF SUPPLEMENTAL RECONCILIATION AUDIT
