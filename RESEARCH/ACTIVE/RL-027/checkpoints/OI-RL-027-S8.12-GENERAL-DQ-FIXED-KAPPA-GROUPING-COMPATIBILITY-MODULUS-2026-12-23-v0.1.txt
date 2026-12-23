@@ -1,0 +1,328 @@
+OMEGA-ISOP
+RL-027 / S8.12
+GENERAL-d,q FIXED-kappa GROUPING-COMPATIBILITY MODULUS
+DATE: 2026-12-23
+VERSION: v0.1
+CHECKPOINT SEQUENCE: I.63
+CLASSIFICATION: PROVED
+SCOPE: finite d>=2, q>=1; each fixed kappa in (0,2*ln(d)];
+       states with rank(beta_B)=q and I(A:B)>=kappa.
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+ARCHITECTURE INTEGRATION: NONE
+FORMAL RL REGISTRY / CE / CE-V PROMOTION: NONE
+
+======================================================================
+1. RESULT
+======================================================================
+
+The qualitative fixed-kappa grouping-compatibility modulus extends
+from d=2,q=4 to every finite pair d>=2,q>=1.
+
+For each fixed d,q,kappa in the stated scope, there exists a
+bounded, nonnegative, nondecreasing function
+f_{d,q,kappa}(epsilon) such that
+
+  f_{d,q,kappa}(epsilon) -> 0 as epsilon -> 0+,
+
+and every admissible state satisfies
+
+  0 <= kappa_grp <= 2*f_{d,q,kappa}(epsilon),
+
+where
+
+  epsilon=F_d(kappa/2)-Tr(rho_A^2).
+
+Here f is defined as the supremum of Gamma_grp over the exact-rank-q
+admissible family with gap at most epsilon; the supremum is set to
+zero when that family is empty.
+
+This is qualitative only. No explicit rate is obtained.
+
+======================================================================
+2. DEFINITIONS AND FIXED-AMBIENT CONTINUITY
+======================================================================
+
+Reduce supp(beta_B) to an ambient B=C^q. The compact ambient
+closure is the set of density matrices on C^d tensor C^q with
+rank(beta_B)<=q. Exact rank q is not closed.
+
+Let N=d*q. For a purification ABE, choose dim(E)=N; this is
+possible because rank(rho_AB)<=N. Let
+
+  t=(t_1,...,t_N)=spec(rho_E)=spec(rho_AB),
+
+sorted decreasing and padded with zeros, and let
+
+  Z_q(t)=SUM_{j=1}^q t_j,
+  t'_j=t_j/Z_q(t), j=1,...,q.
+
+The sum of the q largest entries of an N=d*q probability vector
+is at least q/N=1/d. Hence
+
+  Z_q(t)>=1/d,
+
+so t' is well-defined and continuous, including at rank loss.
+Let p=spec(rho_A), sorted, and set P=p tensor t', indexed by
+the d*q cells (i,j).
+
+Put m=ceil(q/d). Let G_{d,q} be the finite nonempty family of
+q-element subsets S of [d]x[q] for which there exists a partition
+
+  [q]=J_1 union ... union J_m,
+  J_g nonempty, |J_g|<=d,
+
+such that the map
+
+  f_g(i,j)=(i,g)
+
+is injective on S. Define
+
+  M_top(P)=max_{|S|=q} SUM_{(i,j) in S} P_ij,
+  M_grp(P)=max_{S in G_{d,q}} SUM_{(i,j) in S} P_ij,
+  Gamma_grp(P)=M_top(P)-M_grp(P).
+
+Both maxima are finite maxima of linear functions. Thus
+Gamma_grp is continuous on the compact ambient closure and
+0<=Gamma_grp<=1.
+
+For exact rank q, let b^0 be the q positive eigenvalues of beta_B
+padded to d*q coordinates. Let D_M be the unrestricted Mirsky L1
+cost and C_grp the minimum L1 cost over all grouping-compatible
+coordinate assignments, as in I.57. Then
+kappa_grp=C_grp-D_M.
+
+======================================================================
+3. REPAIR LEMMA: kappa_grp <= 2*Gamma_grp
+======================================================================
+
+This estimate is valid for every finite d,q and does not require
+the Mirsky-optimal assignment itself to be grouping-compatible.
+
+Let S be a top-q set of cells of P, so P_c>=P_d whenever
+c in S and d outside S. The unrestricted Mirsky optimum assigns
+the q entries of b^0 bijectively to S.
+
+For x,y>=0 define
+
+  F(x,y)=|x-y|-y.
+
+As a function of y, F is nonincreasing and 2-Lipschitz. For any
+grouping-compatible q-set T, choose a bijection from S to T that
+fixes S intersect T and pairs S\T with T\S. Keep the original
+b^0 assignment on S intersect T and transport the remaining
+assigned entries along this bijection.
+
+The full L1 cost of an assignment to a q-set U is
+
+  1 + SUM_{c in U} F(b_c,P_c),
+
+because the q assigned b entries sum to one and all unselected
+coordinates of b^0 are zero.
+
+For each paired c in S\T and d in T\S, P_c>=P_d, and therefore
+
+  0 <= F(b_c,P_d)-F(b_c,P_c)
+     <= 2*(P_c-P_d).
+
+Summing over the pairs gives a compatible assignment with cost
+at most
+
+  D_M + 2*(M_top(P)-SUM_{d in T}P_d).
+
+Choose T maximizing the compatible mass and minimize over
+groupings. This proves
+
+  0 <= kappa_grp <= 2*Gamma_grp.
+
+This supplies the repair estimate used in the fixed-kappa
+compactness argument; it is not an assumption of compatibility
+of the original Mirsky optimum.
+
+======================================================================
+4. ZERO-GAP BOUNDARY: RANK CAPACITY AND FULL-MASS GROUPING
+======================================================================
+
+Consider a point in the compact closure with
+
+  I(A:B)>=kappa,
+  epsilon=F_d(kappa/2)-Tr(rho_A^2)=0.
+
+The entropy-purity envelope and S(A)>=I(A:B)/2>=kappa/2,
+together with strict decrease of F_d, force
+
+  S(A)=kappa/2,
+  I(A:B)=kappa,
+  p=alpha_{kappa/2}.
+
+Since kappa>0, alpha_{kappa/2} has full rank d.
+
+For a purification ABE,
+
+  I(A:B)+I(A:E)=2*S(A).
+
+Thus I(A:E)=0 and
+
+  rho_AE=rho_A tensor rho_E.
+
+The pure-state complementary-spectrum identity gives
+
+  rank(beta_B)=rank(rho_AE)
+             =rank(rho_A)*rank(rho_E)
+             =d*s,
+
+where s=rank(rho_E). In the compact closure rank(beta_B)<=q,
+so
+
+  1<=s<=floor(q/d).
+
+In particular, if q<d there is no zero-gap boundary point.
+
+Because s<=q, the first q entries of t contain the full
+environment spectrum. Therefore t'=spec(rho_E), padded to q
+entries, and P=p tensor t' has all its mass on the rectangular
+support
+
+  R=[d]x[s],
+
+which contains d*s<=q cells.
+
+We now construct a grouping-compatible q-set containing R.
+
+Let m=ceil(q/d). Since s<=floor(q/d)<=m, assign each
+distinguished column j=1,...,s to a different group J_j.
+Seed each remaining group J_g, g=s+1,...,m, with one distinct
+remaining column. This is possible because q>=m. There remain
+q-m columns. Each of the m groups has d-1 free slots, for total
+capacity m(d-1), and
+
+  q-m<=m(d-1)
+
+because q<=d*m. Distribute the remaining columns among these
+slots. We obtain a partition into m nonempty groups of size at
+most d, with columns 1,...,s in distinct groups J_1,...,J_s.
+
+Every support cell (i,j) in R maps to the distinct output bin
+(i,j). For each unseeded group g>s choose one representative
+column j_g in J_g. The cells (i,j_g), over all i and g>s,
+map to the d(m-s) unused output bins. Since
+
+  q-d*s<=d*(m-s),
+
+we can add any q-d*s of these cells to R. The resulting set T
+has exactly q cells, is grouping-compatible, and contains the
+entire support R. Consequently
+
+  SUM_{(i,j) in T}P_ij=1,
+  M_grp(P)=M_top(P)=1,
+  Gamma_grp(P)=0.
+
+This also covers rank loss in the compact closure. No assumption
+that rank(beta_B) remains exactly q at the limit is used.
+
+======================================================================
+5. SEQUENTIAL COMPACTNESS AND THE MODULUS
+======================================================================
+
+For epsilon>=0 define
+
+  f_{d,q,kappa}(epsilon)
+    =sup Gamma_grp(P)
+
+over states satisfying
+
+  rank(beta_B)=q,
+  I(A:B)>=kappa,
+  F_d(kappa/2)-Tr(rho_A^2)<=epsilon.
+
+Set the supremum to zero if the admissible family is empty.
+Then f is bounded, nonnegative and nondecreasing.
+
+Suppose f does not tend to zero. There are epsilon_n->0 and
+admissible states rho_AB^(n) with Gamma_grp(P_n)>=c>0.
+After support reduction, these states lie in the compact
+finite-dimensional ambient space C^d tensor C^q. A subsequence
+converges to rho_AB^*. Continuity gives
+
+  I(A:B)_*>=kappa,
+  F_d(kappa/2)-Tr((rho_A^*)^2)=0,
+  rank(beta_B^*)<=q,
+  Gamma_grp(P_*)>=c.
+
+But Section 4 proves Gamma_grp(P_*)=0 at every such zero-gap
+boundary point. Contradiction. Hence
+
+  f_{d,q,kappa}(epsilon)->0.
+
+Combining this with the repair lemma gives, for every admissible
+exact-rank-q state,
+
+  0<=kappa_grp<=2*f_{d,q,kappa}(epsilon)->0.
+
+For q<d, the zero-gap boundary is empty by the rank inequality;
+the same compactness argument implies that the admissible family
+is empty for all sufficiently small epsilon (if it is nonempty
+at larger epsilon). No explicit threshold is obtained.
+
+======================================================================
+6. CONSEQUENCE FOR THE CORRECTED SPECTRAL BOUND
+======================================================================
+
+Under the existing I.57 source conditions,
+
+  delta_spec^(pad)
+    <=Omega_{d,kappa}(epsilon)
+      +4*sqrt(eta(epsilon))
+      +kappa_grp.
+
+Therefore the present theorem yields the qualitative fixed-
+(d,q,kappa) estimate
+
+  delta_spec^(pad)
+    <=Omega_{d,kappa}(epsilon)
+      +4*sqrt(eta(epsilon))
+      +2*f_{d,q,kappa}(epsilon).
+
+This is a padded-defect statement. If q is divisible by d,
+I.57's stated identification with delta_spec applies. If q is
+not divisible by d, no identification is made.
+
+The result does not restore the refuted universal 2*tau or
+candidate Phi estimates. It proves only that the compatibility
+penalty vanishes asymptotically at fixed positive kappa and fixed
+finite d,q. It supplies no explicit rate and no uniformity as
+kappa->0, d varies or q varies. The kappa-independent d=2,q=4
+counterexample is therefore unaffected because its kappa tends
+to zero.
+
+======================================================================
+7. STATUS AND NON-IMPLICATIONS
+======================================================================
+
+PROVED:
+- The repair lemma 0<=kappa_grp<=2*Gamma_grp for arbitrary
+  finite d,q, with its complete assignment-transport proof.
+- The zero-gap rank inequality d*rank(rho_E)<=q.
+- A full-mass grouping-compatible q-cell extension for every
+  zero-gap boundary point in the compact closure.
+- The qualitative fixed-kappa modulus f_{d,q,kappa}(epsilon)->0
+  for every finite d>=2,q>=1 and fixed kappa in (0,2*ln(d)].
+- The corresponding qualitative vanishing kappa_grp->0.
+
+NOT ESTABLISHED:
+- An explicit formula or rate for f_{d,q,kappa}.
+- Uniformity in kappa near zero, or uniformity over d,q.
+- A universal finite-epsilon post-grouping estimate.
+- Any restoration of the refuted universal 2*tau/Phi estimates.
+- Any identification of delta_spec with delta_spec^(pad) when
+  d does not divide q.
+- Any new result on the separate entropy-gap line or S8.12 D2,
+  D4-D6 lines.
+
+I.56 and I.57 remain unchanged historically. This checkpoint
+does not alter the exact rank(beta_B)>d attainability criterion,
+does not restart that proof, and does not change any canonical
+spectral definition. No Frozen Core/Frozen Architecture change,
+architecture integration, formal RL registration or CE/CE-V
+promotion is made.
+
+END OF CHECKPOINT I.63
