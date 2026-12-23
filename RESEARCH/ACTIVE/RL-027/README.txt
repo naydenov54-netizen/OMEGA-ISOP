@@ -54,14 +54,16 @@ Claude fixed-kappa audit 2026-12-22: reported qualitative modulus
 for fixed kappa, only d=2,q=4.
 Corrective audit 2026-12-23: equality quantifier, CE1-CE3,
 Gamma limits and next source-level checks.
-I.62: fixed-kappa compactness rederivation and exact-rational
+I.62: d=2,q=4 fixed-kappa compactness rederivation and exact-rational
 CE1-CE3 verifier.
+I.63: general finite-d,q fixed-kappa grouping-compatibility modulus.
 
 NON-NEGOTIABLE
 delta_spec != delta_spec^(pad); keep delta_bar/delta_full distinct.
 Do not use refuted universal post-grouping 2*tau/Phi estimates.
 Do not assume automatic Mirsky/grouping compatibility.
-Do not generalize fixed-kappa d=2,q=4 to other d,q.
+I.63 proves qualitative fixed-kappa extension to all finite d,q;
+no explicit rate or kappa-uniformity is established.
 Do not change Frozen Core/Frozen Architecture.
 Git commit != mathematical validity.
 END OF INDEX
