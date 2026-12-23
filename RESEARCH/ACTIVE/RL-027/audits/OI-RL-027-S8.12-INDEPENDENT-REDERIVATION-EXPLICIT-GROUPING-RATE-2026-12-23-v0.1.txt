@@ -1,0 +1,418 @@
+OMEGA-ISOP | RL-027 / S8.12
+INDEPENDENT SOURCE-LEVEL RE-DERIVATION OF THE EXPLICIT
+FIXED-(d,kappa) GROUPING-COMPATIBILITY RATE
+DATE: 2026-12-23
+TYPE: SUPPLEMENTAL MATHEMATICAL AUDIT; NOT A RESEARCH CHECKPOINT
+BASE HEAD: 55f52ea430eb629b22fc58d4570c6ce58144a983
+
+PRIMARY SOURCES READ FROM LIVE MAIN:
+I.63:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-GENERAL-DQ-FIXED-KAPPA-GROUPING-COMPATIBILITY-MODULUS-2026-12-23-v0.1.txt
+Git blob SHA-1: abc59a07ecbc75522e0aad3bc638593a0f0be911
+
+I.57:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8-12-GROUPING-COMPATIBILITY-PENALTY-AND-CORRECTED-SPECTRAL-BOUND-2026-12-22-v0.1.txt
+Git blob SHA-1: d3f57d49c661d1f03bdc5e84c242d84676e01ea9
+
+CLAUDE REPORT:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-CLAUDE-I63-ADVERSARIAL-AUDIT-AND-EXPLICIT-GROUPING-MODULUS-2026-12-23-v0.1.txt
+Git blob SHA-1: 6f76fb6884c836cd03750a577d1d84f588eb3bf7
+
+CLASSIFICATION:
+INDEPENDENT CHATGPT SOURCE-LEVEL MATHEMATICAL RE-DERIVATION
+OF THE EXPLICIT GROUPING RATE, UNDER THE CONDITIONS BELOW.
+SUPPLEMENTAL AUDIT ONLY. NOT A NEW CHECKPOINT.
+This is not a third-party/human peer review. The derivation below
+was reconstructed from the live I.63/I.57 definitions rather than
+accepted from Claude's verdict.
+
+======================================================================
+1. RESULT
+======================================================================
+
+The explicit grouping estimate reported in Claude's follow-up
+survives independent source-level re-derivation.
+
+For finite d>=2, q>=1, fixed kappa in (0,2*ln(d)], exact
+rank(beta_B)=q, I(A:B)>=kappa, and FREE groups of size at most d,
+put s0=kappa/2 and let
+
+  alpha=(x,a_d,...,a_d),
+  h(x)+(1-x)*ln(d-1)=s0,
+  a_d=(1-x)/(d-1).
+
+Define b_d and epsilon_b as in Section 6 below. Then for every
+admissible state with 0<=epsilon<=epsilon_b,
+
+  Gamma_grp <= sqrt(2*epsilon/a_d)/(2*b_d),
+
+  kappa_grp <= sqrt(2*epsilon/a_d)/b_d.
+
+The constants depend on d and kappa, but not on q.
+No uniformity as kappa->0 or as d varies is claimed.
+
+The corrected I.57 spectral inequality consequently gives
+
+  delta_spec^(pad)
+    <= Omega_{d,kappa}(epsilon)
+       +(2+1/b_d)*sqrt(2*epsilon/a_d),
+
+for epsilon<=epsilon_b and under I.57's source assumptions.
+Omega_{d,kappa}(epsilon) remains qualitative, so the complete
+spectral modulus is not fully explicit.
+
+No transfer to fixed consecutive blocks is valid.
+No uniqueness of the grouping construction is required.
+
+======================================================================
+2. F1: FREE-GROUPING TAIL CONSTRUCTION
+======================================================================
+
+Write
+
+  q=d*l+r,  0<=r<d,  m=ceil(q/d).
+
+If r=0, partition the q columns into l groups of d columns.
+If r>0, partition them into l groups of d columns and one final
+group of r columns. Arrange the partition so that columns
+1,...,l lie in distinct groups.
+
+For each of the first l columns select all d cells (i,j).
+If r>0, select r additional cells from the final group, using
+r distinct rows and its r distinct columns. This is possible
+because r<d. If r=0, no additional cells are needed.
+
+The selected set T has exactly dl+r=q cells. Within each group,
+no two selected cells have the same row, so the map
+f_g(i,j)=(i,g) is injective on T. Thus T is grouping-compatible.
+
+Since p is a probability vector,
+
+  P(T) >= sum_{j<=l} t'_j.
+
+As M_top(P)<=1,
+
+  Gamma_grp=M_top(P)-M_grp(P)
+            <= sum_{l<j<=q} t'_j.
+
+This includes l=0 (q<d) and r=0 (d divides q).
+Only existence of this one compatible set is used.
+
+======================================================================
+3. F2: SUPPORT PROJECTION AND KY FAN, WITH THE MISSING LEMMA
+======================================================================
+
+Let
+
+  sigma=rho_A tensor rho_E,
+  Delta=rho_AE-sigma,
+  tau=||Delta||_1,
+
+and let Pi be the support projection of rho_AE. Since
+rank(rho_AE)=rank(beta_B)=q,
+
+  Tr(Pi*rho_AE)=1,
+  Tr(Pi*Delta)=1-Tr(Pi*sigma)>=0.
+
+As Tr(Delta)=0, the positive part of Delta has trace tau/2.
+Therefore
+
+  1-Tr(Pi*sigma) <= tau/2.
+
+Let K_q be the sum of the q largest eigenvalues of sigma.
+Ky Fan gives Tr(Pi*sigma)<=K_q, hence
+
+  1-K_q<=tau/2.
+
+The Claude report used the further conclusion
+T=1-Z_q<=tau/2. The required intermediate inequality is:
+
+  K_q(p tensor t) <= Z_q(t),
+  Z_q(t)=sum_{j<=q}t_j.
+
+Proof: for any set A of q cells in the d-by-(d*q) product
+array, let A_i be the selected columns in row i. Then |A_i|<=q,
+so, because t is sorted and nonnegative,
+
+  sum_{j in A_i}t_j <= Z_q.
+
+Consequently
+
+  sum_{(i,j) in A}p_i*t_j
+    =sum_i p_i*sum_{j in A_i}t_j
+    <=sum_i p_i*Z_q
+    =Z_q.
+
+Maximizing over A proves K_q<=Z_q. Thus
+
+  T=1-Z_q <= 1-K_q <= tau/2.
+
+This lemma is valid for arbitrary finite d,q and does not require
+any additional quantum-state assumption.
+
+======================================================================
+4. F3-F4: DOWN-CLOSED TOP-q SET AND NORMALIZED TAIL
+======================================================================
+
+Choose a top-q set S for the product array p_i*t_j using a
+tie-breaking that makes S a down-set in the coordinatewise order.
+Such a choice exists because p and t are sorted nonincreasingly.
+
+Let l=floor(q/d). If (d,j) belonged to S for some j>l, its
+down-set would contain the full d-by-j rectangle, with at least
+
+  d*(l+1)>q
+
+cells. This is impossible. Therefore every cell (d,j), j>l,
+lies outside S. If K_q is the top-q mass,
+
+  p_d*sum_{j>l}t_j <= 1-K_q <= tau/2.
+
+Put
+
+  R=sum_{j>l}t_j,
+  T=sum_{j>q}t_j,
+  Z_q=1-T.
+
+Then
+
+  sum_{l<j<=q}t'_j=(R-T)/(1-T).
+
+Since 0<=T<=R<=1,
+
+  (R-T)/(1-T)<=R,
+
+because this inequality is equivalent to T*(R-1)<=0.
+Thus
+
+  p_d*sum_{l<j<=q}t'_j<=tau/2.
+
+Combining with F1 gives
+
+  Gamma_grp<=tau/(2*p_d).
+
+The I.63 repair lemma gives
+
+  kappa_grp<=2*Gamma_grp<=tau/p_d.
+
+The normalization step is therefore valid. The weaker estimate
+obtained by using only Z_q>=1/d is unnecessary.
+
+======================================================================
+5. F5: MIRSKY, TRUNCATION, AND PINSKER CONSTANTS
+======================================================================
+
+With t' padded by zeros to the full length d*q,
+
+  ||t-t'||_1=2*T<=tau.
+
+Since beta_B and rho_AE have the same nonzero spectrum, Mirsky's
+inequality and the triangle inequality give
+
+  D_M
+   <=||rho_AE-rho_A tensor diag(t')||_1
+   <=tau+||rho_E-diag(t')||_1
+   =tau+2*T
+   <=2*tau.
+
+For a purification ABE,
+
+  I(A:B)+I(A:E)=2*S(A).
+
+Since I(A:B)>=kappa=2*s0,
+
+  I(A:E)<=2*(S(A)-s0).
+
+Quantum Pinsker with natural logarithms gives
+
+  tau^2<=2*I(A:E),
+
+hence
+
+  tau<=2*sqrt(S(A)-s0).
+
+All constants agree with the stated trace-norm convention.
+
+======================================================================
+6. G1-G3: EXPLICIT LOWER BOUND ON p_d
+======================================================================
+
+G1. ENTROPY-PURITY DERIVATIVE
+
+For the envelope parameterization
+
+  s=h(x)+(1-x)*ln(d-1),
+  a(s)=(1-x)/(d-1),
+  F_d(s)=x^2+(d-1)*a(s)^2,
+
+implicit differentiation gives
+
+  |F'_d(s)|=2*(x-a)/ln(x/a).
+
+The quotient (x-a)/ln(x/a) is the logarithmic mean of x and a,
+hence is at least a. Since a(s) increases with s,
+
+  |F'_d(s)|>=2*a_d,  s>=s0.
+
+For an admissible p, H(p)>=s0 and
+Tr(p^2)<=F_d(H(p)). Therefore
+
+  epsilon=F_d(s0)-Tr(p^2)
+          >=F_d(s0)-F_d(H(p))
+          >=2*a_d*(H(p)-s0).
+
+Thus
+
+  H(p)-s0<=epsilon/(2*a_d),
+
+and
+
+  tau<=sqrt(2*epsilon/a_d).
+
+G2. CASE 1: s0>ln(d-1)
+
+Let b_d be the unique root in (0,1/d] of
+
+  h(b_d)+(1-b_d)*ln(d-1)=s0,
+
+and put epsilon_b=+infinity.
+
+If y=p_d<b_d, then, by maximizing entropy among the remaining
+d-1 coordinates,
+
+  H(p)<=h(y)+(1-y)*ln(d-1)<s0,
+
+contradicting H(p)>=s0. Hence p_d>=b_d for every admissible
+state in this branch.
+
+This includes d=2 and the endpoint s0=ln(d).
+
+G3. CASE 2: 0<s0<=ln(d-1), d>=3
+
+Set
+
+  Delta0=F_d(s0)-F_{d-1}(s0)>0.
+
+Strict positivity follows because the d-dimensional envelope
+maximizer at s0>0 has full rank, whereas an optimizer supported
+on d-1 coordinates cannot attain that d-dimensional maximum.
+
+Let s1 in (0,s0) solve
+
+  F_{d-1}(s1)=F_d(s0)-Delta0/2.
+
+Let b_d in (0,1/2] solve
+
+  h(b_d)=min(s0-s1,ln(2)),
+
+and put epsilon_b=Delta0/2.
+
+Suppose epsilon<=epsilon_b but y=p_d<b_d. Merge y with a
+largest coordinate p_1, producing a (d-1)-component vector
+p_tilde. Write w=p_1+y. The entropy loss is exactly
+
+  H(p)-H(p_tilde)=w*h(y/w)<=h(y)<h(b_d)<=s0-s1.
+
+Since H(p)>=s0,
+
+  H(p_tilde)>s1.
+
+Merging two coordinates increases purity, so
+
+  Tr(p^2)<=Tr(p_tilde^2)
+          <=F_{d-1}(H(p_tilde))
+          <F_{d-1}(s1)
+          =F_d(s0)-Delta0/2.
+
+But epsilon<=Delta0/2 implies
+
+  Tr(p^2)>=F_d(s0)-Delta0/2,
+
+a contradiction. Hence p_d>=b_d.
+
+The proof covers the branch boundary s0=ln(d-1). The two
+definitions of b_d are positive for every fixed kappa>0.
+
+======================================================================
+7. EXPLICIT GROUPING RATE AND I.57 CONSEQUENCE
+======================================================================
+
+From Sections 4-6,
+
+  kappa_grp<=tau/p_d
+             <=sqrt(2*epsilon/a_d)/b_d,
+
+and
+
+  Gamma_grp<=sqrt(2*epsilon/a_d)/(2*b_d),
+
+for 0<=epsilon<=epsilon_b.
+
+I.57 gives
+
+  delta_spec^(pad)<=Omega_{d,kappa}(epsilon)+D_M+kappa_grp.
+
+Using D_M<=2*tau and tau<=sqrt(2*epsilon/a_d),
+
+  delta_spec^(pad)
+    <=Omega_{d,kappa}(epsilon)
+      +(2+1/b_d)*sqrt(2*epsilon/a_d).
+
+Omega remains qualitative. Therefore the grouping contribution
+is now explicit, but the complete spectral stability modulus is
+not an elementary explicit function until Omega is quantitatively
+controlled.
+
+The distinction between delta_spec and delta_spec^(pad) is
+preserved. They are identified only when d divides q, under
+I.57's stated definition.
+
+======================================================================
+8. CHECKS, SCOPE, AND STATUS
+======================================================================
+
+ANALYTIC VERDICT:
+- F1 free-grouping construction: VALID.
+- F2 support projection and Ky Fan: VALID.
+- Missing K_q<=Z_q bridge: PROVED and supplied above.
+- F3 down-closed top-q argument: VALID.
+- F4 normalized-tail inequality: VALID.
+- F5 Mirsky/truncation/Pinsker constants: VALID.
+- G1 envelope derivative: VALID.
+- G2 Case 1 lower bound: VALID.
+- G3 Case 2 lower bound: VALID.
+- Explicit fixed-(d,kappa) grouping rate: PROVED UNDER STATED
+  CONDITIONS by this source-level re-derivation.
+- I.57 padded spectral consequence: VALID under I.57 conditions.
+
+NUMERICAL STATUS:
+No quantum-state verifier or Claude-supplied numerical diagnostic
+was rerun for this audit. No numerical claim is promoted.
+
+LIMITATIONS:
+- No uniformity as kappa->0 or in d.
+- The grouping constant is independent of q, but this is not a
+  universal estimate for arbitrary grouping conventions.
+- Fixed consecutive blocks are excluded.
+- Omega_{d,kappa}(epsilon) remains qualitative.
+- No identification of delta_spec and delta_spec^(pad) when
+  d does not divide q.
+- No uniqueness requirement for the grouping construction.
+- No Frozen Core/Frozen Architecture change, architecture
+  integration, new axioms, or formal RL/CE/CE-V promotion.
+
+CHECKPOINT STATUS:
+I.63 remains the latest mathematical checkpoint and remains
+PROVED for its original qualitative theorem.
+This supplemental audit does not create a new checkpoint.
+The explicit rate is independently re-derived under the stated
+conditions, but is not integrated into Frozen Architecture.
+
+NEXT MATHEMATICAL TASK:
+Derive an explicit quantitative bound for
+Omega_{d,kappa}(epsilon), the entropy-purity envelope stability
+modulus. Keep the grouping estimate established above fixed.
+Do not reopen the grouping construction unless a concrete
+counterexample or source inconsistency appears.
+
+END OF INDEPENDENT AUDIT
