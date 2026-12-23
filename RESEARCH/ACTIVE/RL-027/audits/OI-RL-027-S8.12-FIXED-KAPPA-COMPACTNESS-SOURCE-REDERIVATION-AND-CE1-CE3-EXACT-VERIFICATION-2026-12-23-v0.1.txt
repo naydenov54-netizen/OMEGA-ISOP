@@ -1,0 +1,122 @@
+OMEGA-ISOP | RL-027 / S8.12
+FIXED-KAPPA COMPACTNESS SOURCE-LEVEL REDERIVATION
+AND CE1-CE3 EXACT-RATIONAL VERIFICATION
+DATE: 2026-12-23
+TYPE: SUPPLEMENTAL AUDIT; NOT A RESEARCH CHECKPOINT
+
+A. FIXED-KAPPA RESULT
+
+PROVED for d=2, rank(beta_B)=4 and each fixed
+kappa in (0,2*ln(2)]:
+  f_kappa(epsilon)->0,
+  0<=kappa_grp<=2*f_kappa(epsilon)->0.
+
+No explicit rate, no uniformity as kappa->0 and no transfer to
+other d or q.
+
+B. SOURCE-LEVEL PROOF
+
+Reduce supp(beta_B) to B=C^4. The ambient density-matrix space
+on C^2 tensor C^4 is compact. The constraint I(A:B)>=kappa is
+closed by finite-dimensional continuity of entropy. Exact
+rank(beta_B)=4 is not closed; the compact argument uses its
+closure rank(beta_B)<=4.
+
+Every rho_AB has rank<=8, so purifications fit in a common
+E=C^8. Let t=spec(rho_E)=spec(rho_AB), sorted and padded to
+eight entries. Define T=sum_{j=5}^8 t_j and
+t'_j=t_j/(1-T), j=1,...,4.
+Since t is sorted and sums to one,
+sum_{j=1}^4 t_j>=sum_{j=5}^8 t_j, hence 1-T>=1/2.
+Thus t' is well-defined and continuous, including rank loss.
+The sorted p=spec(rho_A) and P=p tensor t' are continuous.
+
+For d=2,q=4, G_4 is a fixed finite family of grouping-compatible
+4-cell subsets of the 2-by-4 grid. Write
+M_top(P)=max_{|S|=4} SUM_{c in S}P_c,
+M_grp(P)=max_{T in G_4} SUM_{c in T}P_c,
+Gamma_grp(P)=M_top(P)-M_grp(P).
+Both maxima are finite maxima of linear functions, so Gamma_grp
+is continuous on the compact closure.
+
+At epsilon_kappa=F_2(kappa/2)-Tr(rho_A^2)=0, the entropy-purity
+envelope and strict decrease of F_2, together with
+S(A)>=I(A:B)/2>=kappa/2, force S(A)=kappa/2 and I(A:B)=kappa.
+For a purification ABE:
+I(A:B)+I(A:E)=2*S(A), so I(A:E)=0 and
+rho_AE=rho_A tensor rho_E.
+
+Across AE|B:
+rank(beta_B)=rank(rho_AE)=rank(rho_A)*rank(rho_E).
+Since kappa>0, rank(rho_A)=2. On the compact closure
+rank(beta_B)<=4, hence rank(rho_E)<=2. Therefore
+t=(t1,t2,0,...), t1+t2=1, and T=0.
+The four cells (1,1),(1,2),(2,1),(2,2) carry all mass of
+P=p tensor (t1,t2,0,0). The admissible grouping
+J1={1,3}, J2={2,4} sends them to four distinct output bins.
+Thus Gamma_grp=0 at every zero-gap boundary point.
+
+The defining exact-rank-four family is nonempty for every
+epsilon>=0: choose rho_A with spectrum alpha_(kappa/2), choose
+rho_E of rank two, and purify rho_A tensor rho_E across B.
+Then rank(beta_B)=4, I(A:B)=2*S(A)=kappa and epsilon=0.
+
+Define f_kappa(epsilon) as the supremum of Gamma_grp over
+exact-rank-four states with I(A:B)>=kappa and gap<=epsilon.
+It is bounded, nonnegative and nondecreasing. If it did not
+tend to zero, a sequence with gap->0 and Gamma_grp>=c>0 would
+have a convergent subsequence in the compact closure. Continuity
+would give a zero-gap limit with Gamma_grp>=c, contradicting
+the zero-gap boundary result. Therefore f_kappa(epsilon)->0.
+The I.57 repair inequality gives kappa_grp<=2*Gamma_grp.
+
+C. CE1-CE3 EXACT-RATIONAL VERIFICATION
+
+A separate Fraction-based verifier exhaustively enumerates:
+- all three partitions of four columns into two pairs;
+- all 16 compatible 4-cell subsets for each partition;
+- all 36 distinct compatible subsets in the union;
+- all 24 bijections of four positive b entries to each subset.
+
+Every pre-pushforward L1 cost includes selected-cell mismatch plus
+the full P mass on unselected cells. No floating-point arithmetic.
+
+Verifier: RESEARCH/ACTIVE/RL-027/certificates/OI-RL-027-S8.12-CE1-CE3-EXACT-RATIONAL-VERIFIER-v0.1.py
+Git blob SHA-1: 2721b2026fa212f14e3e9a407196bea0ff855f12
+SHA-256 of exact source bytes:
+d4f4967c0fec3e298c47ff8ee853edb6c3087afd6aa81d87fe1025727136e38d
+
+Exact outputs:
+CE1: D_M=58/125; C_grp=58/125; kappa_grp=0;
+     consecutive C_g=14/25; consecutive kappa_g=12/125;
+     Gamma_grp=1/50.
+CE2: D_M=0; C_grp=0; kappa_grp=0;
+     consecutive C_g=1; consecutive kappa_g=1;
+     Gamma_grp=0.
+CE3: D_M=64/125; C_grp=64/125; kappa_grp=0;
+     consecutive C_g=64/125; consecutive kappa_g=0;
+     Gamma_grp=6/125.
+
+All exact assertions passed. The finite vector diagnostics are
+INDEPENDENTLY VERIFIED in d=2,q=4 only. This does not verify
+associated quantum-state entropy numerics and does not upgrade
+I.57 or establish a general theorem.
+
+D. LIMITATIONS
+
+- No explicit f_kappa rate.
+- No kappa-uniform modulus; the kappa-independent counterexample
+  remains valid.
+- No general-d/q extension.
+- No general simultaneous Mirsky/grouping assignment theorem.
+- delta_spec, delta_spec^(pad), delta_bar and delta_full remain
+  distinct.
+- I.56/I.57 primary bytes unchanged; I.57 remains the latest
+  mathematical checkpoint.
+- No Frozen Core/Frozen Architecture modification or integration.
+
+NEXT:
+Investigate the zero-gap rank-capacity and grouping construction
+for general d,q. Derive the necessary rank inequality and construct
+a full-mass compatible grouping before claiming any extension.
+END OF AUDIT

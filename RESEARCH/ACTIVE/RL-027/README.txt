@@ -54,6 +54,8 @@ Claude fixed-kappa audit 2026-12-22: reported qualitative modulus
 for fixed kappa, only d=2,q=4.
 Corrective audit 2026-12-23: equality quantifier, CE1-CE3,
 Gamma limits and next source-level checks.
+I.62: fixed-kappa compactness rederivation and exact-rational
+CE1-CE3 verifier.
 
 NON-NEGOTIABLE
 delta_spec != delta_spec^(pad); keep delta_bar/delta_full distinct.
