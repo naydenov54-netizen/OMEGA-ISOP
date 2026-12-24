@@ -394,3 +394,197 @@ Architecture integration: NONE.
 ======================================================================
 END OF SUPPLEMENTAL DERIVATION
 ======================================================================
+
+
+======================================================================
+10. ADVERSARIAL COMPOSITION REVIEW — 2026-12-24
+======================================================================
+
+REVIEW TYPE:
+Source-level adversarial review of the composition and inversion.
+This is not a full re-proof of every lemma in I.57, I.65 or
+S8.12-10, and it is not a third-party/human peer review.
+
+A. DOMAIN INTERSECTION
+
+I.57:
+finite d>=2, q=rank(beta_B)>=1, with its exact-rank and
+finite-dimensional source conditions.
+
+I.65:
+finite d>=2, q>=1, fixed kappa in (0,2*ln(d)],
+I(A:B)>=kappa, exact rank(beta_B)=q, and
+epsilon<=epsilon_b.
+
+S8.12-10 Omega:
+d>=3, 0<kappa<2*ln(d), finite dimensions, and
+0<=epsilon<epsilon0, where
+epsilon0=min(epsilon_I,epsilon_far,epsilon_rank).
+
+The intersection used in this note is therefore correct:
+d>=3, q finite and positive, 0<kappa<2*ln(d),
+rank(beta_B)=q, I(A:B)>=kappa,
+0<=epsilon<epsilon0, epsilon<=epsilon_b.
+
+The endpoint kappa=2*ln(d) is not imported from I.65 into
+the S8.12-10 argument. The d=2 route is not imported either.
+
+B. NONNEGATIVITY OF epsilon
+
+I(A:B)>=kappa and I(A:B)<=2*S(A) imply S(A)>=kappa/2.
+The entropy-purity envelope gives
+Q_A<=F_d(S(A)).
+Since F_d is decreasing:
+Q_A<=F_d(kappa/2).
+Thus epsilon=F_d(kappa/2)-Q_A>=0.
+No extra assumption is needed.
+
+C. ETA DOMAIN AND LINEAR COEFFICIENT
+
+For epsilon<epsilon0<=epsilon_I:
+F_d(s0)-epsilon>F_d(s1).
+Therefore F_d^(-1)(F_d(s0)-epsilon) lies in [s0,s1],
+and eta is defined on the required interval.
+
+I.65 gives |F'_d(s)|>=2*a_d for s>=s0.
+Integrating from s0 to s0+eta yields:
+epsilon>=2*a_d*eta,
+hence eta<=epsilon/(2*a_d).
+
+Substitution into the Omega bound gives the linear coefficient:
+4/c0 + 1/(a_d*Lmin).
+The coefficient is correct.
+
+D. SQUARE-ROOT COEFFICIENT
+
+The Omega localization term contributes:
+sqrt(4*Lmax/[c0*(1-x0)])*sqrt(epsilon).
+
+The I.57 Mirsky term satisfies D_M<=2*tau.
+I.65 gives tau<=sqrt(2*epsilon/a_d).
+Therefore D_M contributes:
+2*sqrt(2/a_d)*sqrt(epsilon).
+
+The I.65 grouping penalty satisfies:
+kappa_grp<=tau/b_d
+<=sqrt(2/a_d)/b_d*sqrt(epsilon).
+
+Their sum is exactly:
+B_new*sqrt(epsilon),
+where
+B_new=sqrt(4*Lmax/[c0*(1-x0)])
+     +(2+1/b_d)*sqrt(2/a_d).
+
+No factor-of-two discrepancy was found.
+
+E. DIMENSION BOOKKEEPING
+
+The source dimensions are distinct and now explicitly separated:
+- Mirsky input: d*q coordinates, b^M and P=p tensor t';
+- grouped output: d*m coordinates, m=ceil(q/d), b^pad;
+- delta_spec^(pad) is defined using b^pad.
+
+The I.57 pushforward is a stochastic map from the d*q
+coordinates to d*m output bins. Its L1 contraction is applied
+before comparing with the grouped padded defect. No equality
+between b^M and b^pad is used.
+
+F. INVERSION
+
+For f(epsilon)=A_new*epsilon+B_new*sqrt(epsilon), A_new,B_new>0,
+the substitution y=sqrt(epsilon) gives a quadratic with the
+unique nonnegative root:
+y=2*delta/(B_new+sqrt(B_new^2+4*A_new*delta)).
+
+Thus R_new(delta)=f^(-1)(delta) is correct.
+
+The two-case argument is complete:
+- epsilon>=epsilon_* implies epsilon>=G_new(delta), since
+  G_new(delta)<=epsilon_*;
+- epsilon<epsilon_* lies inside both source thresholds, so
+  delta<=f(epsilon), hence epsilon>=R_new(delta)>=G_new(delta).
+
+This avoids applying the local composite estimate outside its
+domain. No inversion gap was found.
+
+G. FIXED-MARGINAL MAXIMUM
+
+For fixed finite-dimensional marginals and fixed beta_B,
+D_I={rho_AB: rho_B=beta_B, I(A:B)>=kappa} is closed in the
+compact density-operator space, because mutual information is
+continuous. If nonempty, it is compact.
+Q_A is continuous, so its maximum is attained.
+
+The relevant defect depends only on beta_B and the fixed
+parameters, not on the variable state rho_AB. The statewise
+lower bound therefore passes to the maximum.
+
+H. STRICT POSITIVITY OF THE DEFECT
+
+If d divides q, the argument requires delta_spec>0.
+It does not cover delta_spec=0.
+
+If d does not divide q, alpha_kappa has full support for
+0<kappa<2*ln(d). Every alpha_kappa tensor u has support size
+d*rank_+(u), divisible by d. The grouped padded beta spectrum
+has exactly q positive entries. Equality is impossible when
+d does not divide q.
+
+The simplex for u is compact and the permutation set is finite.
+The continuous minimum is therefore strictly positive.
+This proves positivity of delta_spec^(pad), not of a separately
+defined canonical delta_spec.
+
+I. D4,KAPPA=1 THRESHOLD
+
+The pinned exact-rational threshold audit establishes:
+epsilon_rank>1/10000,
+epsilon_I>1/10000,
+epsilon_far(4,1)>=913/500000>1/10000,
+epsilon_b>1/10000.
+
+Thus epsilon_*=1/10000 is strictly below epsilon0 and epsilon_b.
+The fixed-instance threshold is correctly stated.
+The source audit explicitly limits its checker to downstream
+rational comparisons from pinned upstream certificates.
+
+J. DOCUMENTATION DEFECT FOUND AND REPAIRED
+
+The first version of Section 2 listed the continuity buffer as a
+"current composite-domain and coefficient audit" source. A
+continuity buffer is an operational handoff, not mathematical
+evidence. That entry has been removed. The fixed-instance
+threshold audit remains the pinned source for the D4 threshold.
+
+This was a provenance/documentation defect, not a defect in the
+mathematical inequalities.
+
+K. FINAL ADVERSARIAL VERDICT
+
+No fatal mathematical defect was found in the scalar composition,
+domain intersection, coefficient arithmetic, inverse formula,
+compactness passage, or support-divisibility argument, under the
+stated source assumptions.
+
+The conclusion remains conditional on the correctness and exact
+scope of the source results I.57, I.65 and S8.12-10. This review
+does not independently re-prove every source lemma.
+
+Remaining limitations:
+- no general elementary numerical value of epsilon_far;
+- no general numerical evaluation of A_new, B_new or G_new;
+- no uniformity in d, q or kappa;
+- no positive gap in the d|q, delta_spec=0 sector;
+- no endpoint kappa=2*ln(d) or d=2 transfer through this route.
+
+CLASSIFICATION UNCHANGED:
+DERIVED UNDER THE COMPOSITE DOMAIN.
+Original S8.12 spectral-stability checkpoint remains
+INCOMPLETE / CANDIDATE PROOF.
+No checkpoint promotion, Active State or Worklist update,
+Frozen Core/Frozen Architecture change, or architecture
+integration.
+
+======================================================================
+END ADVERSARIAL COMPOSITION REVIEW
+======================================================================
