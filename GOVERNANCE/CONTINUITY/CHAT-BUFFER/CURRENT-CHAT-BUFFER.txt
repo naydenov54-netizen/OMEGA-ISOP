@@ -2578,3 +2578,287 @@ NEXT ANALYTICAL WORK
 
 CURRENT-CHAT-BUFFER REMAINS OPEN.
 ======================================================================
+
+
+======================================================================
+CONTINUITY UPDATE — FRESH INDEPENDENT RE-DERIVATION OF S812-10 OMEGA
+DATE: 2026-12-24
+STATUS: NEW SOURCE-LEVEL MATHEMATICAL RE-DERIVATION
+CLASSIFICATION: PROVED UNDER THE EXPLICIT CONDITIONS BELOW;
+NOT A CHECKPOINT; NOT AN ARCHITECTURE INTEGRATION
+======================================================================
+
+PURPOSE
+A fresh derivation of the d>=3 finite-epsilon spectrum-localization
+estimate was carried out from the entropy-purity envelope and scalar
+spectral decomposition. The proof below is written independently
+rather than adopting the prior S812-10 audit's line-by-line argument.
+The earlier candidate and audits were used only as source inventory
+and for later comparison, not as proof premises.
+
+SCOPE AND DEFINITIONS
+Fix d>=3 and 0<kappa<2*ln(d). Put n=d-1 and s0=kappa/2.
+Let a=(a_1,...,a_d) be a probability vector, interpreted as
+spec(rho_A), with entropy s=H(a) and purity Q(a)=sum_i a_i^2.
+Assume the S8.12 hypotheses giving s>=s0.
+Let F_d be the established entropy-purity envelope and define
+epsilon=F_d(s0)-Q(a).
+
+The envelope gives Q(a)<=F_d(s)<=F_d(s0), hence
+0<=Delta_s:=F_d(s)-Q(a)<=epsilon.
+
+For s in the compact interval
+I=[s0,s1], s1=(s0+ln(d))/2,
+write
+alpha_s=(x_s,y_s,...,y_s),
+y_s=(1-x_s)/n,
+h(x_s)+(1-x_s)*ln(n)=s,
+L_s=ln(x_s/y_s),
+R_s=x_s/y_s,
+M_s=R_s-1-L_s.
+
+Since 0<s0<s1<ln(d), one has x_s>1/d, y_s<1/d,
+L_s>0 and M_s>0 throughout I.
+
+Define the positive constants
+Lmax=max_(s in I)L_s,
+Lmin=min_(s in I)L_s,
+rho0=min_(s in I) M_s/(2*n*L_s),
+C=2*(1+n*rho0)/n,
+c0=min_(s in I) y_s*M_s.
+
+Define
+r0=min{
+ (x_(s1)-1/d)/2,
+ c0/[2*(2*d/n+C*Lmax)],
+ rho0^2*(1-x_(s0))/(2*Lmax)
+}.
+All constants are strictly positive by continuity and compactness.
+
+PART A — ONE-DIMENSIONAL REDUCTION
+
+Permute a so that t=max_i a_i. Then t>=1/d. Since s>=s0>0,
+t<1. Write
+a=(t,(1-t)z_1,...,(1-t)z_n),
+where z is a probability vector.
+
+Set
+f(v)=h(v)+(1-v)*ln(n).
+The entropy identity is
+s=h(t)+(1-t)*H(z)<=f(t).
+The function f is strictly decreasing on [1/d,1), and x_s is
+defined by f(x_s)=s. Therefore t<=x_s.
+
+Let
+delta_z=ln(n)-H(z)=D(z||u_n),
+u_n=(1/n,...,1/n).
+Using s=h(t)+(1-t)H(z) and f(x_s)=s:
+delta_z=[f(t)-f(x_s)]/(1-t).
+
+For v in [t,x_s], the function
+-f'(v)=ln(n*v/(1-v))
+is increasing and is bounded above by L_s. Consequently
+0<=delta_z<=L_s*(x_s-t)/(1-t).                 (A1)
+
+PART B — LOCAL CHI-SQUARE CONTROL
+
+Let e=z-u_n. If ||e||_1<=rho0, every coordinate on the segment
+u_n+theta*e is at most 1/n+rho0.
+For phi(z)=sum_i z_i*ln(n*z_i), the Hessian is diagonal
+with entries 1/z_i. Taylor's integral remainder, with
+sum_i e_i=0, therefore gives
+delta_z>=||e||_2^2/[2*(1/n+rho0)].
+Equivalently,
+||z-u_n||_2^2<=C*delta_z.                       (B1)
+
+The use of Pinsker is
+||z-u_n||_1^2<=2*delta_z.
+
+If t>=x_s-r0, then (A1), 1-t>=1-x_s>=1-x_(s0),
+and the third term in the definition of r0 imply
+delta_z<=Lmax*r0/(1-x_(s0))<=rho0^2/2.
+Thus ||z-u_n||_1<=rho0, so (B1) is justified in this local
+region. No lower bound on individual z_i is assumed here.
+
+PART C — LINEAR PURITY-DEFICIT CONTROL
+
+Put
+B(v)=v^2+(1-v)^2/n.
+Then
+F_d(s)=B(x_s),
+Q(a)=B(t)+(1-t)^2*||z-u_n||_2^2.
+
+In the local region, (A1) and (B1) imply
+(1-t)^2*||z-u_n||_2^2
+<=C*L_s*(1-t)*(x_s-t)
+<=C*L_s*(1-x_s+r0)*(x_s-t).
+
+Since B'(v)=2*(d*v-1)/n is increasing and
+t>=x_s-r0,
+B(x_s)-B(t)
+>=2*(d*(x_s-r0)-1)/n*(x_s-t).
+
+It follows that
+Delta_s>=c_s(r0)*(x_s-t),
+where
+c_s(r0)=2*(d*(x_s-r0)-1)/n
+        -C*L_s*(1-x_s+r0).
+
+At r0=0, using y_s=(1-x_s)/n and R_s=x_s/y_s,
+c_s(0)=2*y_s*[(R_s-1)-(1+n*rho0)*L_s].
+By definition n*rho0<=M_s/(2*L_s), so
+(R_s-1)-(1+n*rho0)*L_s
+>=M_s/2.
+Hence c_s(0)>=y_s*M_s>=c0.
+
+Also
+c_s(r0)=c_s(0)-(2*d/n+C*L_s)*r0.
+The second term in the definition of r0 gives
+c_s(r0)>=c0/2.
+
+Therefore, whenever t>=x_s-r0,
+Delta_s>=(c0/2)*(x_s-t),
+and since Delta_s<=epsilon,
+x_s-t<=2*epsilon/c0.                       (C1)
+
+PART D — STRICTLY POSITIVE FAR-REGION THRESHOLD
+
+Define the compact set
+K_far={(s,t):
+ s in I,
+ 1/d<=t<=x_s-r0,
+ h(t)<=s}.
+
+On this set put
+v_s(t)=(s-h(t))/(1-t).
+The defining inequalities imply 0<=v_s(t)<ln(n).
+The endpoint v=0 is allowed; the entropy-purity envelope F_n
+is continuous there.
+
+Define
+G(s,t)=F_d(s)-t^2-(1-t)^2*F_n(v_s(t)).
+
+The vector
+q_(s,t)=(t,(1-t)*alpha^(n)_(v_s(t)))
+has entropy exactly s and purity
+t^2+(1-t)^2*F_n(v_s(t)).
+It is not a permutation of alpha_s: on K_far,
+t<=x_s-r0<x_s and t>=1/d>y_s.
+By uniqueness of the entropy-purity maximizer,
+G(s,t)>0 at every point of K_far.
+
+G is continuous on K_far. Thus, if K_far is nonempty,
+epsilon_far=min_(s,t in K_far)G(s,t)>0.
+If K_far is empty, set epsilon_far=+infinity.
+
+For the actual z in the decomposition, the n-dimensional
+entropy-purity envelope gives
+Q(z)<=F_n(H(z))=F_n(v_s(t)).
+Therefore Delta_s>=G(s,t) whenever (s,t) is in K_far.
+Consequently epsilon<epsilon_far excludes the far region:
+t>x_s-r0.
+
+This proves analytical positivity of epsilon_far. It does not
+supply an elementary closed form or a certified numerical
+evaluation procedure for that variational constant.
+
+PART E — FINITE-EPSILON LOCALIZATION AND MINIMUM EIGENVALUE
+
+Define
+epsilon_I=F_d(s0)-F_d(s1)>0,
+epsilon_rank=c0*(1-x_(s0))/(16*n^2*Lmax)>0,
+epsilon0=min(epsilon_I,epsilon_far,epsilon_rank)>0.
+
+If 0<=epsilon<epsilon0, then s<s1: otherwise
+Q(a)<=F_d(s)<=F_d(s1), contradicting epsilon<epsilon_I.
+Thus s is in I. The far region is excluded, so (C1) applies.
+
+From (A1) and (C1):
+delta_z<=2*Lmax*epsilon/[c0*(1-x_(s0))].
+Pinsker yields
+||z-u_n||_1
+<=sqrt(4*Lmax*epsilon/[c0*(1-x_(s0))])
+<=1/(2*n),
+where the last inequality is exactly the epsilon_rank restriction.
+Hence every z_i>=1/(2*n).
+
+Since t<=x_s<=x_(s0),
+(1-t)*z_i>=(1-x_(s0))/(2*n)=y_(s0)/2.
+Also t>=1/d>y_(s0)/2 because x_(s0)>1/d.
+Therefore
+a_min>=y_(s0)/2.                              (E1)
+
+PART F — SPECTRUM DISTANCE TO alpha_kappa
+
+The decomposition and triangle inequality give
+||a-alpha_s||_1
+<=2*(x_s-t)+||z-u_n||_1.
+
+Using (C1) and the Pinsker estimate:
+||a-alpha_s||_1
+<=4*epsilon/c0
+ +sqrt(4*Lmax*epsilon/[c0*(1-x_(s0))]).
+
+Define
+eta(epsilon)=F_d^(-1)(F_d(s0)-epsilon)-s0.
+For epsilon<epsilon_I, the inverse lies in [s0,s1].
+Since Q(a)<=F_d(s), one has
+s-s0<=eta(epsilon).
+
+Implicit differentiation of
+h(x_s)+(1-x_s)*ln(n)=s
+gives dx_s/ds=-1/L_s. Hence
+||alpha_s-alpha_(s0)||_1=2*|x_s-x_(s0)|
+<=2*eta(epsilon)/Lmin.
+
+Combining:
+||a-alpha_kappa||_1
+<=4*epsilon/c0
+ +sqrt(4*Lmax*epsilon/[c0*(1-x_(s0))])
+ +2*eta(epsilon)/Lmin.                         (F1)
+
+This is the independently derived finite-epsilon Omega estimate
+for the spectrum-localization term.
+
+PART G — INDEPENDENT CHECK OF THE LINEAR eta INVERSION
+
+On I,
+|F_d'(s)|=2*(x_s-y_s)/ln(x_s/y_s).
+The logarithmic mean (x-y)/ln(x/y) is at least y for x>y.
+Since y_s>=y_(s0)=:a_d on I,
+|F_d'(s)|>=2*a_d.
+
+For epsilon<epsilon_I:
+epsilon=F_d(s0)-F_d(s0+eta)
+       =integral_(s0)^(s0+eta)|F_d'(s)|ds
+       >=2*a_d*eta.
+Thus
+eta(epsilon)<=epsilon/(2*a_d).
+
+This is a new elementary simplification of the inverse-envelope
+term and is independent of the historical E5/B+ formulas.
+
+CONCLUSIONS AND LIMITATIONS
+
+1. The finite-epsilon spectrum estimate (F1) is derived from
+   the entropy-purity envelope, the exact one-dimensional
+   reduction, local chi-square control, and far-region compactness.
+2. The proof is valid for fixed d>=3 and fixed
+   0<kappa<2*ln(d), under the S8.12 assumptions stated above.
+3. epsilon_far is strictly positive by compactness and uniqueness,
+   but is only variationally specified. No elementary closed form,
+   interval certificate, or certified numerical lower bound is
+   claimed.
+4. The proof gives no uniformity as kappa approaches 0 or as d varies.
+5. This establishes only the Omega spectrum-localization component.
+   It does not by itself prove the grouping penalty, the I.65 rate,
+   or the final padded spectral estimate.
+6. No d=2 extension is claimed; d=2 remains a separate line.
+7. No identification is made among delta_spec, delta_spec^(pad),
+   delta_bar or delta_full.
+8. No Frozen Core/Frozen Architecture change, checkpoint,
+   architecture integration, Active State update, or Worklist
+   update is authorized or performed.
+
+CURRENT-CHAT-BUFFER REMAINS OPEN.
+======================================================================
