@@ -1,0 +1,386 @@
+OMEGA-ISOP
+RL-027 / S8.12
+CONDITIONAL EXPLICIT PURITY-GAP INVERSION FROM THE COMPOSITE
+PADDED SPECTRAL-STABILITY ESTIMATE
+
+DOCUMENT_ID: OI-RL-027-S8.12-CONDITIONAL-EXPLICIT-PURITY-GAP-INVERSION
+DATE: 2026-12-24
+VERSION: 0.1
+TYPE: SUPPLEMENTAL MATHEMATICAL DERIVATION
+STATUS: RESEARCH RESULTS ONLY; NOT A RESEARCH CHECKPOINT
+MATHEMATICAL CLASSIFICATION: DERIVED UNDER THE COMPOSITE DOMAIN
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+ARCHITECTURE INTEGRATION: NONE
+
+REPOSITORY: naydenov54-netizen/OMEGA-ISOP
+BRANCH: main
+
+======================================================================
+1. PURPOSE AND NON-CLAIMS
+======================================================================
+
+This note isolates the quantitative inversion of the corrected
+I.57 + I.65 + S8.12-10 composite spectral estimate.
+
+It does not re-prove the source results. Its validity is conditional
+on the exact source assumptions and domain intersection recorded
+below.
+
+It does not:
+- identify delta_spec with delta_spec^(pad) when d does not divide q;
+- claim universal strict nonattainment for rank(beta_B)>d;
+- claim uniformity in q, d or kappa;
+- provide an elementary numerical value of A_new or B_new for
+  general d,kappa;
+- validate the separate historical E5/B+ or B+_low formulas;
+- modify Frozen Core, Frozen Architecture, Active State,
+  Worklist, Evidence Registry or Checkpoint Ledger.
+
+======================================================================
+2. SOURCE DEPENDENCIES
+======================================================================
+
+A. I.57 corrected grouping-compatibility decomposition:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-S8-12-GROUPING-COMPATIBILITY-PENALTY-AND-CORRECTED-SPECTRAL-BOUND-2026-12-22-v0.1.txt
+Git blob SHA-1:
+d3f57d49c661d1f03bdc5e84c242d84676e01ea9
+
+B. I.65 independent source-level explicit grouping-rate derivation:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-INDEPENDENT-REDERIVATION-EXPLICIT-GROUPING-RATE-2026-12-23-v0.1.txt
+Git blob SHA-1:
+276ec38a1a4d7395ea333b666f7a6a97a692fea5
+
+C. S8.12-10 Omega finite-epsilon estimate and I.57/I.65
+composition reconciliation:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-OMEGA-EXPLICIT-MODULUS-AND-I57-I65-COMPOSITION-AUDIT-2026-12-23-v0.1.txt
+Git blob SHA-1:
+c98d40b05972cf9e29a1d6b05866a85e24ce3b73
+
+D. Current composite-domain and coefficient audit:
+GOVERNANCE/CONTINUITY/CHAT-BUFFER/CURRENT-CHAT-BUFFER.txt
+Live Git blob SHA-1 at derivation:
+ec28f17f0f827657aee4392494f2ffc7c317356a
+
+E. Fixed instance d=4,kappa=1 threshold audit:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-S812-10-D4-K1-COMPOSITE-THRESHOLD-CERTIFICATION-2026-12-24-v0.1.txt
+Git blob SHA-1:
+d96c4b2f025aec8ef66d8cbb61cec04ff11a2b9
+
+The source roles are distinct:
+- I.57 supplies the corrected padded spectral inequality with
+  the separate grouping-compatibility penalty.
+- I.65 bounds that penalty for free groups of size at most d.
+- S8.12-10 bounds the envelope-stability term Omega.
+- The present note performs the scalar composition and inversion.
+
+======================================================================
+3. DEFINITIONS AND EXACT COMPOSITE DOMAIN
+======================================================================
+
+Fix:
+- integer d>=3;
+- finite q=rank(beta_B)>=1;
+- 0<kappa<2*ln(d);
+- fixed marginal beta_B;
+- finite-dimensional admissible bipartite states rho_AB
+  with rho_B=beta_B and I(A:B)>=kappa.
+
+Put:
+s0=kappa/2,
+F0=F_d(s0),
+epsilon=F0-Q_A,
+where Q_A=Tr(rho_A^2).
+
+The entropy-purity envelope and I(A:B)<=2*S(rho_A) imply
+epsilon>=0.
+
+Let:
+n=d-1,
+alpha_kappa=alpha_(s0),
+a_d=(1-x_(s0))/n,
+where h(x_(s0))+(1-x_(s0))*ln(n)=s0.
+
+Let b_d and epsilon_b be exactly those defined in I.65.
+In particular b_d>0 and epsilon_b>0 for every fixed
+d,kappa in the stated range.
+
+Let epsilon0=min(epsilon_I,epsilon_far,epsilon_rank), with
+the S8.12-10 definitions. The source audit establishes
+epsilon0>0. The domain for the composite estimate is:
+
+0<=epsilon<epsilon0,
+epsilon<=epsilon_b.
+
+The exact intersection is therefore:
+d>=3,
+q>=1 finite,
+0<kappa<2*ln(d),
+rank(beta_B)=q,
+I(A:B)>=kappa,
+0<=epsilon<epsilon0,
+epsilon<=epsilon_b.
+
+No kappa=2*ln(d) endpoint and no d=2 transfer are asserted here.
+
+Define m=ceil(q/d), and let b^0 be the q positive eigenvalues
+of beta_B padded with zeros to length d*m.
+
+If d divides q, the relevant defect is the canonical
+delta_spec, and I.57 identifies it with delta_spec^(pad).
+If d does not divide q, the relevant defect is only
+delta_spec^(pad). The two symbols remain distinct.
+
+======================================================================
+4. COMPOSITE SPECTRAL ESTIMATE
+======================================================================
+
+The S8.12-10 estimate is:
+
+Omega_(d,kappa)(epsilon)
+ <= 4*epsilon/c0
+    +sqrt(4*Lmax*epsilon/[c0*(1-x0)])
+    +2*eta(epsilon)/Lmin,
+
+where:
+eta(epsilon)=F_d^(-1)(F_d(s0)-epsilon)-s0.
+
+The source derivative estimate gives:
+eta(epsilon)<=epsilon/(2*a_d).
+
+The I.65 grouping estimate gives:
+tau<=sqrt(2*epsilon/a_d),
+D_M<=2*tau,
+kappa_grp<=tau/b_d.
+
+The corrected I.57 decomposition is:
+delta_spec^(pad)
+ <= Omega_(d,kappa)(epsilon)+D_M+kappa_grp.
+
+Combining these inequalities yields:
+
+delta_spec^(pad)
+ <= A_new*epsilon+B_new*sqrt(epsilon),
+
+where:
+
+A_new=4/c0+1/(a_d*Lmin),
+
+B_new=sqrt(4*Lmax/[c0*(1-x0)])
+     +(2+1/b_d)*sqrt(2/a_d).
+
+All constants are strictly positive for each fixed d,kappa
+in the stated open domain. They depend on d,kappa, not on q.
+No uniformity as d varies or kappa approaches zero is claimed.
+
+The coefficient audit is:
+- linear contribution: 4/c0 + 1/(a_d*Lmin);
+- square-root contribution from Omega's localization term:
+  sqrt(4*Lmax/[c0*(1-x0)]);
+- square-root contribution from Mirsky plus grouping:
+  (2+1/b_d)*sqrt(2/a_d).
+
+No simultaneous Mirsky-optimal/grouping-compatible assignment
+is assumed. The compatibility penalty is bounded separately.
+No fixed-consecutive-block estimate is used.
+
+======================================================================
+5. EXPLICIT INVERSION
+======================================================================
+
+For A_new>0, B_new>0, define:
+f(epsilon)=A_new*epsilon+B_new*sqrt(epsilon),
+epsilon>=0.
+
+The function f is continuous and strictly increasing, with
+f(0)=0 and f(epsilon)->infinity.
+
+Solving f(epsilon)=delta for delta>0:
+put y=sqrt(epsilon). Then
+A_new*y^2+B_new*y-delta=0.
+
+The nonnegative root is:
+y=2*delta/(B_new+sqrt(B_new^2+4*A_new*delta)).
+
+Therefore the exact inverse is:
+R_new(delta)=
+[2*delta/(B_new+sqrt(B_new^2+4*A_new*delta))]^2.
+
+Choose any epsilon_*>0 satisfying:
+epsilon_*<=epsilon_b,
+epsilon_*<=epsilon0.
+
+Because the composite domain uses epsilon<epsilon0, every
+epsilon<epsilon_* lies strictly inside the S8.12-10 domain
+and also satisfies epsilon<=epsilon_b.
+
+Define:
+G_new(delta)=min(epsilon_*,R_new(delta)).
+
+For every admissible state in the composite domain, if delta>0,
+then:
+epsilon>=G_new(delta)>0.
+
+Proof:
+Case 1: epsilon>=epsilon_*.
+Then epsilon>=G_new(delta) by the definition of the minimum.
+
+Case 2: epsilon<epsilon_*.
+The composite spectral estimate applies and gives
+delta<=f(epsilon).
+Since f is strictly increasing,
+epsilon>=f^(-1)(delta)=R_new(delta).
+Hence epsilon>=G_new(delta).
+
+This proves the inversion without assuming that epsilon itself
+lies in the composite domain when epsilon is large. Large epsilon
+is handled by Case 1.
+
+======================================================================
+6. PURITY-GAP CONSEQUENCE FOR THE MAXIMUM
+======================================================================
+
+Fix beta_B and the finite-dimensional admissible set:
+D_I={rho_AB:
+ rho_B=beta_B,
+ I(A:B)>=kappa}.
+
+Assume D_I is nonempty.
+
+The set D_I is compact: the finite-dimensional density-operator
+space is compact, the fixed-marginal condition is closed, and
+I(A:B) is continuous.
+
+The function Q_A=Tr(rho_A^2) is continuous. Therefore its
+maximum over D_I is attained.
+
+If the relevant fixed defect delta is positive, Section 5 gives,
+for every rho_AB in D_I:
+F_d(kappa/2)-Q_A>=G_new(delta).
+
+Taking the maximum of Q_A yields:
+F_d(kappa/2)-max_(rho_AB in D_I) Q_A
+>=G_new(delta)>0.
+
+Here:
+- delta=delta_spec if d divides q and delta_spec>0;
+- delta=delta_spec^(pad) if d does not divide q.
+
+This is a conditional, explicit analytic lower bound.
+It is variational in its constants for general d,kappa.
+It is not an exact formula for the maximizing state.
+
+If D_I is empty, the maximum statement is not invoked.
+
+======================================================================
+7. POSITIVITY OF THE RELEVANT DEFECT
+======================================================================
+
+Case A: d divides q.
+
+I.57 identifies delta_spec^(pad)=delta_spec.
+A positive gap follows from this argument only if
+delta_spec>0. The zero-defect sector is not covered.
+
+Case B: d does not divide q.
+
+For 0<kappa<2*ln(d), alpha_kappa has full support d.
+
+For any probability vector u:
+support(alpha_kappa tensor u)=d*rank_+(u),
+which is divisible by d.
+
+The padded vector b^0 has exactly q positive entries.
+If d does not divide q, it cannot equal any permutation of
+alpha_kappa tensor u.
+
+The minimization defining delta_spec^(pad) is over:
+- a compact probability simplex for u;
+- finitely many permutations.
+
+The objective is continuous. Since equality is impossible,
+the minimum is strictly positive:
+delta_spec^(pad)>0.
+
+Thus the padded-defect gap is positive in the nondivisible case.
+This does not identify delta_spec^(pad) with canonical delta_spec.
+
+======================================================================
+8. FIXED INSTANCE d=4, kappa=1
+======================================================================
+
+The pinned exact-rational downstream threshold audit establishes:
+
+epsilon0>1/10000,
+epsilon_b>1/10000.
+
+Therefore choose:
+epsilon_*=1/10000.
+
+For every finite q and every admissible fixed-marginal state
+in the d=4,kappa=1 composite domain, the bound is:
+
+G_new(delta)=min(
+  1/10000,
+  [2*delta/(B_new+sqrt(B_new^2+4*A_new*delta))]^2
+).
+
+The corresponding purity-gap conclusion is:
+F_4(1/2)-max(Q_A)>=G_new(delta)>0,
+for positive relevant defect and nonempty D_I.
+
+The exact-rational checker verifies downstream comparisons
+from pinned upstream certificates. It does not regenerate the
+I.41 roots, the F3 grid, or the I.47 branch-and-bound tree.
+No stronger provenance is claimed.
+
+A_new and B_new are explicit through the pinned source
+definitions, but this note does not supply their final decimal
+evaluations. Thus the formula is analytically explicit, while
+a numerical gap value for a chosen beta_B still requires
+evaluation of delta, A_new and B_new.
+
+======================================================================
+9. LIMITATIONS AND STATUS
+======================================================================
+
+ESTABLISHED IN THIS DERIVATION:
+- Correct intersection of the I.57, I.65 and S8.12-10 domains.
+- Composite coefficients A_new and B_new under that intersection.
+- Correct closed-form inverse of A_new*epsilon+B_new*sqrt(epsilon).
+- Positive variational gap for positive relevant defect.
+- Compactness passage from statewise bound to the attained maximum.
+- Strict positivity of delta_spec^(pad) when d does not divide q.
+- Fixed d=4,kappa=1 admissible threshold epsilon_*=1/10000.
+
+NOT ESTABLISHED:
+- A general elementary numerical lower bound for the gap.
+- Uniformity in q, d or kappa.
+- The endpoint kappa=2*ln(d).
+- A d=2 result from this d>=3 composite route.
+- Any theorem for the historical E5/B+ or B+_low expressions.
+- Any positive gap in the d|q, delta_spec=0 sector.
+
+CLASSIFICATION:
+Conditional variational purity-gap consequence:
+DERIVED UNDER THE COMPOSITE DOMAIN.
+
+General elementary numerical purity-gap constant:
+NOT ESTABLISHED.
+
+Original S8.12 spectral-stability checkpoint:
+INCOMPLETE / CANDIDATE PROOF.
+This supplemental derivation does not promote that checkpoint.
+
+I.57 / I.65 / S8.12-10 source statuses are unchanged.
+No Active State, Worklist, Evidence Registry or Checkpoint Ledger
+update is made by this note.
+Frozen Core / Frozen Architecture: UNCHANGED.
+Architecture integration: NONE.
+
+======================================================================
+END OF SUPPLEMENTAL DERIVATION
+======================================================================
