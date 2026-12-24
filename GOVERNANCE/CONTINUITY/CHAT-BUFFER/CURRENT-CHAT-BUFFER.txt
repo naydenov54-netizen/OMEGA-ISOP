@@ -3528,3 +3528,240 @@ Status:
 - No Frozen Core/Frozen Architecture change.
 - No architecture integration.
 - No delta_spec / delta_spec^(pad) identification.
+
+
+
+======================================================================
+S8.12 — ADVERSARIAL COMPOSITE BOUND / PURITY-GAP CONSEQUENCE
+DATE: 2026-12-24
+TYPE: SUPPLEMENTAL MATHEMATICAL AUDIT AND CONTINUITY ADDENDUM
+NOT A RESEARCH CHECKPOINT
+======================================================================
+
+1. SCOPE RECONCILIATION
+
+The user-authorized task is an adversarial audit of the corrected
+I.57 + I.63 + I.65 + S8.12-10 spectral estimate and its
+quantitative purity-gap consequence.
+
+The live CURRENT-CHAT-BUFFER already contains:
+- an independent source-level re-derivation of I.65;
+- the full-environment-dimension correction for its Ky Fan/down-set
+  argument;
+- the A_new/B_new composite adversarial audit;
+- the D4,kappa=1 exact-rational composite threshold result.
+
+These entries were re-read before this addendum. The present
+review does not overwrite or supersede them.
+
+2. MIRSKY DIMENSION BOOKKEEPING
+
+The apparent ambient-dimension mismatch is resolved by rank and
+zero-padding, not by identifying different spectral vectors.
+
+For a purification with dim(E)=N=d*q:
+- rho_AE acts on dimension d*N=d^2*q;
+- rank(rho_AE)=q;
+- the truncated product rho_A tensor diag(t') has rank at most d*q;
+- both eigenvalue lists can therefore be zero-padded to d*q
+  nonzero-spectrum coordinates for their L1 comparison, since
+  all remaining coordinates are common zeros.
+
+Equivalently, compare the full ambient spectral lists of length
+d^2*q and remove their common trailing zeros after sorting.
+The resulting L1 distance is unchanged and is the D_M quantity
+defined on d*q coordinates in I.57.
+
+Important precision:
+The grouping map of I.57 acts on its original d-by-q array.
+It is not necessary, and generally not valid under the same
+group-capacity constraint, to extend that partition to all N
+environment columns. The extra columns are discarded as common
+zero coordinates for the Mirsky comparison; the grouping
+contraction is applied only to the original d-by-q support array.
+
+The I.65 Ky Fan and down-set arguments use the full
+d-by-ell product array, ell=rank(rho_E), as corrected in the
+preceding buffer entry. The normalized top-q truncation t'
+used by I.57/I.65 is a separate q-coordinate vector.
+No dimension mismatch invalidates the inequalities once these
+two roles are kept distinct.
+
+3. COMPOSITE SPECTRAL BOUND
+
+Under the exact intersection of source domains recorded in the
+existing A_new/B_new audit:
+
+d>=3,
+q>=1 finite,
+0<kappa<2*ln(d),
+rank(beta_B)=q,
+I(A:B)>=kappa,
+0<=epsilon<epsilon0,
+epsilon<=epsilon_b,
+
+the source-level estimates combine as follows:
+
+Omega(epsilon)
+ <= 4*epsilon/c0
+    +sqrt(4*Lmax*epsilon/[c0*(1-x0)])
+    +2*eta(epsilon)/Lmin,
+
+eta(epsilon)<=epsilon/(2*a_d),
+
+D_M<=2*tau,
+kappa_grp<=tau/b_d,
+tau<=sqrt(2*epsilon/a_d).
+
+Using the I.57 corrected decomposition:
+
+delta_spec^(pad)<=Omega+D_M+kappa_grp,
+
+gives:
+
+delta_spec^(pad)<=A_new*epsilon+B_new*sqrt(epsilon),
+
+where:
+
+A_new=4/c0+1/(a_d*Lmin),
+
+B_new=sqrt(4*Lmax/[c0*(1-x0)])
+     +(2+1/b_d)*sqrt(2/a_d).
+
+No simultaneous Mirsky-optimal/grouping-compatible assignment
+is assumed. The grouping penalty is bounded separately.
+No fixed-consecutive-block estimate is claimed.
+
+The A_new/B_new algebra, constants, eta inversion, trace-norm
+convention and domain intersection were checked against the
+existing source-level audit. No fatal algebraic or domain defect
+was found under the stated assumptions.
+
+4. EXPLICIT VARIATIONAL PURITY-GAP INVERSION
+
+Let delta denote the relevant fixed spectral defect:
+- delta=delta_spec when d divides q;
+- delta=delta_spec^(pad) otherwise.
+
+Choose any epsilon_*>0 such that:
+epsilon_*<=epsilon_b
+and the entire interval [0,epsilon_*) lies in [0,epsilon0).
+
+For A_new>0, B_new>0, define:
+
+G_new(delta)=min(
+  epsilon_*,
+  [2*delta/(B_new+sqrt(B_new^2+4*A_new*delta))]^2
+).
+
+This is the positive inverse threshold for
+A_new*epsilon+B_new*sqrt(epsilon)=delta.
+
+If delta>0 and the state is in the composite domain, then:
+
+delta<=A_new*epsilon+B_new*sqrt(epsilon)
+
+implies:
+
+epsilon>=G_new(delta)>0.
+
+For a nonempty compact fixed-marginal admissible set, continuity
+of Q_A then gives:
+
+F_d(kappa/2)-max(Q_A)>=G_new(delta)>0.
+
+This is an explicit analytic variational purity-gap consequence.
+It is not a closed numerical value until A_new, B_new and an
+admissible epsilon_* are numerically certified for the chosen
+(d,kappa).
+
+5. POSITIVITY AND CANONICAL-DEFECT LIMITS
+
+For d|q:
+delta_spec^(pad)=delta_spec under I.57.
+The positive-gap conclusion applies when delta_spec>0.
+The delta_spec=0 sector is the exact-factorization/attainability
+sector and must not be assigned a positive gap by this argument.
+
+For d not dividing q:
+alpha_kappa has full support d for 0<kappa<2*ln(d).
+Every alpha_kappa tensor u has support size d*rank_+(u),
+which is divisible by d.
+The padded spectrum b^0 has exactly q positive entries.
+Thus equality b^0=pi(alpha_kappa tensor u) is impossible when
+d does not divide q.
+The minimization is over a compact simplex and finitely many
+permutations, so delta_spec^(pad)>0.
+This yields a positive gap for the padded-defect statement,
+without identifying it with canonical delta_spec.
+
+6. FIXED INSTANCE d=4, kappa=1
+
+The existing S812-10 exact-rational threshold audit proves:
+
+epsilon0>1/10000,
+epsilon_b>1/10000.
+
+Therefore one may choose:
+
+epsilon_*=1/10000.
+
+For every admissible fixed-q state in the certified intersection:
+
+0<=epsilon<1/10000,
+
+the explicit lower bound is:
+
+G_new(delta)=min(
+  1/10000,
+  [2*delta/(B_new+sqrt(B_new^2+4*A_new*delta))]^2
+).
+
+The rational threshold checker verifies downstream comparisons
+from pinned source certificates; it does not regenerate the
+I.41 roots, F3 grid or I.47 branch-and-bound tree.
+No stronger provenance is claimed.
+
+7. REMAINING LIMITATIONS
+
+- The theorem is for delta_spec^(pad); it reduces to canonical
+  delta_spec only when d divides q.
+- No uniformity in q, d or kappa is established.
+- No endpoint kappa=2*ln(d) is included in the S8.12-10
+  composite domain.
+- No extension to d=2 follows from the S8.12-10 Omega estimate.
+- The historical E5/B+ and B+_low derivation remains a separate
+  open line; this audit does not validate or replace it.
+- No elementary numerical values for general A_new, B_new or
+  epsilon0 are supplied.
+- This is not a new research checkpoint or formal promotion.
+
+8. CORRECTED STATUS
+
+I.57 corrected decomposition: PROVED UNDER CONDITIONS.
+I.63 fixed-(d,q,kappa) qualitative grouping modulus: PROVED
+  within its checkpoint scope.
+I.65 explicit fixed-(d,kappa) grouping rate: PROVED UNDER
+  STATED CONDITIONS by source-level re-derivation.
+S8.12-10 A_new/B_new composite spectral estimate:
+  PROVED UNDER STATED CONDITIONS as supplemental audit.
+D4,kappa=1 common rational threshold 1/10000:
+  DOWNSTREAM EXACT-RATIONAL COMPARISONS PASS, with pinned
+  upstream certificates.
+Variational positive purity gap for positive relevant defect:
+  DERIVED UNDER THE COMPOSITE DOMAIN.
+General elementary numerical purity-gap constant:
+  NOT ESTABLISHED.
+E5/B+ line:
+  OPEN / SEPARATE.
+Frozen Core / Frozen Architecture:
+  UNCHANGED.
+Architecture integration:
+  NONE.
+Research checkpoint / formal promotion:
+  NONE.
+Repository research artifacts:
+  UNCHANGED.
+
+CURRENT-CHAT-BUFFER REMAINS OPEN.
+======================================================================
