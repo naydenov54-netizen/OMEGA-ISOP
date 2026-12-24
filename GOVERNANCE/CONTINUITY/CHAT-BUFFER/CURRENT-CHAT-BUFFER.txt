@@ -3172,3 +3172,215 @@ keeps the proof valid for ell both below and above q.
 No inequality or constant changes. The proof's scope and
 classification are unchanged.
 ======================================================================
+
+
+======================================================================
+COMPOSITE A_NEW/B_NEW ADVERSARIAL AUDIT — 2026-12-24
+STATUS: INDEPENDENT ALGEBRAIC / DOMAIN / DIMENSION AUDIT
+CLASSIFICATION: NO FATAL DEFECT FOUND; PROVED UNDER STATED CONDITIONS
+NOT A CHECKPOINT; NOT ARCHITECTURE INTEGRATION
+======================================================================
+
+TARGET
+Fresh adversarial audit of the composite estimate
+
+  delta_spec^(pad) <= A_new*epsilon+B_new*sqrt(epsilon),
+
+with
+  A_new=4/c0+1/(a_d*Lmin),
+  B_new=sqrt(4*Lmax/[c0*(1-x0)])
+       +(2+1/b_d)*sqrt(2/a_d).
+
+PRIMARY LIVE SOURCES
+- S8.12 candidate checkpoint:
+  RESEARCH/ACTIVE/RL-027/checkpoints/
+  OI-RL-027-S8.12-SPECTRAL-STABILITY-COMPRESSION-AND-PURITY-GAP-CANDIDATE-2026-12-13-v0.1.txt
+  blob 5129a8f21ffc71d4ffd67da4ac813b697b502172
+- I.57:
+  RESEARCH/ACTIVE/RL-027/checkpoints/
+  OI-RL-027-S8-12-GROUPING-COMPATIBILITY-PENALTY-AND-CORRECTED-SPECTRAL-BOUND-2026-12-22-v0.1.txt
+  blob d3f57d49c661d1f03bdc5e84c242d84676e01ea9
+- I.63:
+  RESEARCH/ACTIVE/RL-027/checkpoints/
+  OI-RL-027-S8.12-GENERAL-DQ-FIXED-KAPPA-GROUPING-COMPATIBILITY-MODULUS-2026-12-23-v0.1.txt
+  blob abc59a07ecbc75522e0aad3bc638593a0f0be911
+- I.65 independent source-level audit:
+  RESEARCH/ACTIVE/RL-027/audits/
+  OI-RL-027-S8.12-INDEPENDENT-REDERIVATION-EXPLICIT-GROUPING-RATE-2026-12-23-v0.1.txt
+  blob 276ec38a1a4d7395ea333b666f7a6a97a692fea5
+
+1. EXACT DOMAIN INTERSECTION
+
+S8.12-10 Omega estimate:
+  d>=3,
+  0<kappa<2*ln(d),
+  fixed d,kappa,
+  epsilon in [0,epsilon0).
+
+I.65 grouping rate:
+  finite d>=2, q>=1,
+  exact rank(beta_B)=q,
+  I(A:B)>=kappa,
+  fixed kappa in (0,2*ln(d)],
+  epsilon in [0,epsilon_b].
+
+I.57 composition:
+  finite-dimensional source assumptions,
+  exact q=rank(beta_B),
+  padded spectral defect delta_spec^(pad).
+
+Exact composite intersection:
+  d>=3,
+  q>=1 finite,
+  fixed 0<kappa<2*ln(d),
+  exact rank(beta_B)=q,
+  I(A:B)>=kappa,
+  0<=epsilon<epsilon0,
+  epsilon<=epsilon_b.
+
+No kappa=2*ln(d) endpoint is inherited from I.65 because
+S8.12-10 uses the open endpoint. No d=2 extension is claimed.
+The d=2 Omega line remains separate.
+
+2. ENDPOINT AUDIT
+
+epsilon0=min(epsilon_I,epsilon_far,epsilon_rank), with
+epsilon_I>0, epsilon_rank>0, and epsilon_far>0 by compactness
+and uniqueness, or epsilon_far=+infinity when K_far is empty.
+Thus epsilon0>0.
+
+The strict condition epsilon<epsilon0 guarantees:
+- s<s1 and the inverse F_d^(-1)(F_d(s0)-epsilon) is in [s0,s1];
+- the far region is excluded;
+- the local chi-square estimate applies;
+- eta(epsilon) is defined and the linear inverse estimate holds.
+
+At epsilon=0:
+eta=0 and the right side is zero. All inequalities extend
+continuously; the zero-gap optimizer is the envelope optimizer.
+
+I.65 permits epsilon<=epsilon_b. In Case 1 epsilon_b=+infinity.
+In Case 2 epsilon_b=Delta0/2>0 and the contradiction at
+epsilon=epsilon_b remains strict because the assumed p_d<b_d
+gives a strict entropy/purity contradiction. Therefore the
+intersection convention is correctly:
+  0<=epsilon<epsilon0 AND epsilon<=epsilon_b.
+
+No use is made of eta at epsilon=epsilon_I; epsilon0's strict
+upper bound excludes that endpoint.
+
+3. CONSTANT AND COEFFICIENT AUDIT
+
+S8.12-10 gives:
+  Omega(epsilon)
+  <=4*epsilon/c0
+    +sqrt(4*Lmax*epsilon/[c0*(1-x0)])
+    +2*eta(epsilon)/Lmin.
+
+On [s0,s1],
+  |F'_d(s)|>=2*a_d,
+hence
+  eta(epsilon)<=epsilon/(2*a_d).
+
+Therefore
+  2*eta/Lmin<=epsilon/(a_d*Lmin).
+
+I.65 gives:
+  tau<=sqrt(2*epsilon/a_d),
+  D_M<=2*tau,
+  kappa_grp<=tau/b_d.
+
+I.57 gives:
+  delta_spec^(pad)<=Omega+D_M+kappa_grp.
+
+Thus the total square-root coefficient is exactly
+  sqrt(4*Lmax/[c0*(1-x0)])
+  +(2+1/b_d)*sqrt(2/a_d),
+
+and the linear coefficient is exactly
+  4/c0+1/(a_d*Lmin).
+
+No missing factor of 2 was found. The trace-norm convention
+and natural-log quantum Pinsker coefficient agree with I.65.
+The inequality direction in the eta inversion is correct because
+F_d is strictly decreasing.
+
+4. HIDDEN DIMENSION / RANK DEPENDENCE
+
+The grouping proof's Ky Fan and down-set argument must use the
+full product array [d] x [ell], ell=rank(rho_E), with zero
+padding to the fixed purification ambient dimension N=d*q
+from I.63. It must not silently truncate the array to d x q
+when ell>q.
+
+The bridge back to I.57 is a zero-extension:
+- t' is supported on its first q coordinates and is zero on
+  the remaining N-q coordinates;
+- p tensor t' on [d]x[N] is the I.57 vector P on [d]x[q]
+  plus d*(N-q) zero coordinates;
+- b^0 from I.57 is likewise extended by the same number of
+  zeros to the common spectral dimension d*N;
+- adding common zero coordinates leaves the sorted L1/Mirsky
+  distance unchanged.
+
+The grouping map on the first q columns is the I.57 map.
+It extends arbitrarily to the extra zero columns; those columns
+carry zero P-mass and zero b-padding, so the L1 contraction and
+the pushed-forward positive b entries are unchanged. This makes
+the dimension passage explicit.
+
+The constants a_d,b_d,c0,Lmin,Lmax,rho0,C,r0,epsilon_far,
+epsilon0,epsilon_b,A_new,B_new depend only on fixed d,kappa.
+They do not depend on q or ell=rank(rho_E). q and ell enter
+only the finite-dimensional combinatorial/spectral construction.
+There is no uniformity in d or as kappa->0.
+
+5. SELF-CONTAINEDNESS / VARIATIONAL RESIDUAL
+
+The local Omega derivation is source-level and self-contained
+apart from established entropy-purity envelope uniqueness and
+the elementary variational definition of epsilon_far.
+
+epsilon_far is strictly positive analytically:
+K_far is compact; G(s,t) is continuous; every vector
+(t,(1-t)*alpha^(d-1)_(v_s(t))) has entropy s but is not a
+permutation of the unique d-dimensional envelope optimizer.
+Therefore G>0 pointwise and its compact minimum is positive.
+
+What is NOT supplied:
+- elementary closed form for epsilon_far;
+- a certified rational interval lower bound for epsilon_far;
+- numerical evaluation certified over the full K_far.
+
+Consequently A_new,B_new are explicit in terms of defined
+positive constants, but epsilon0 is not yet a certified
+numerical threshold. This is a certification limitation, not
+a logical gap in positivity of epsilon_far.
+
+6. ADVERSARIAL VERDICT
+
+No fatal algebraic, endpoint, or constant error was found in
+A_new/B_new under the exact source assumptions above.
+
+The composite theorem is PROVED UNDER STATED CONDITIONS as a
+supplemental derivation only, for delta_spec^(pad).
+
+It does NOT prove:
+- the historical E5 or B+ / B+_low formulas;
+- a bound for delta_spec when d does not divide q;
+- uniformity in q,d or kappa;
+- a certified numerical value of epsilon_far or epsilon0;
+- a new architecture theorem or a new checkpoint.
+
+The earlier blocker concerning simultaneous Mirsky-optimal and
+grouping-compatible assignment remains correctly handled by
+I.57's separate kappa_grp penalty and I.65's independent bound.
+No automatic compatibility is assumed.
+
+NO Frozen Core/Frozen Architecture modification.
+NO architecture integration.
+NO Active State / Worklist / Checkpoint Ledger / Evidence Registry
+status change.
+NO scientific promotion based on this audit.
+CURRENT-CHAT-BUFFER REMAINS OPEN.
+======================================================================
