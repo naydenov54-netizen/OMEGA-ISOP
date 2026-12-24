@@ -2102,3 +2102,137 @@ Adversarially audit I.63; then investigate an explicit
 fixed-(d,q,kappa) rate, without claiming kappa-uniformity.
 CURRENT-CHAT-BUFFER remains OPEN.
 ======================================================================
+
+
+======================================================================
+CONTINUITY UPDATE — E5 SOURCE RECOVERY + USER-MANDATED EARLY RECORDING
+DATE: 2026-12-24
+STATUS: OPEN; NO MATHEMATICAL CHECKPOINT
+======================================================================
+
+USER INSTRUCTION — OPERATING REQUIREMENT
+The user explicitly requires that substantive results and intermediate
+research state be written to repository continuity storage as the work
+progresses, not deferred until a checkpoint or substantive research
+commit. The chat can fill and lose context; repository continuity is
+mandatory.
+
+Follow the active protocol:
+- Update this CURRENT-CHAT-BUFFER after every material derivation,
+  correction, blocker, and before ending a chat.
+- Preserve detailed session-level reports in
+  RESEARCH/ACTIVE/RL-027/sessions/ where appropriate.
+- A continuity-only commit is NOT a research checkpoint and does not
+  authorize clearing this buffer.
+- Clear only in a subsequent chat after a genuine checkpoint or
+  substantive research commit has been verified by GitHub read-back,
+  with the result and dependencies safely archived.
+- Never delete historical records, checkpoints, ledgers or evidence.
+- Do not modify Frozen Core / Frozen Architecture.
+
+STORAGE RECOVERY
+Read and confirmed:
+GOVERNANCE/CONTINUITY/CHAT-BUFFER/README.txt
+GOVERNANCE/CONTINUITY/OI-RL-027-CONTINUITY-MASTER-HANDOFF-v1.0.txt
+RESEARCH/ACTIVE/RL-027/README.txt
+GOVERNANCE/OMEGA-ISOP-STORAGE-POLICY-v1.3.txt
+GOVERNANCE/ARCHIVE/BRANCH-ARCHIVE-INDEX-2026-12-10.txt
+
+Existing live-main storage locations:
+- GOVERNANCE/CONTINUITY/CHAT-BUFFER/CURRENT-CHAT-BUFFER.txt
+- RESEARCH/ACTIVE/RL-027/sessions/
+- RESEARCH/ACTIVE/RL-027/HANDOFFS/
+No separate LIFE or LIFE-LOG directory was found in the live-main
+repository search. Do not invent one. The branch
+temp/91-6C-research-workspace is explicitly archived historical
+provenance and must not be modified or treated as an active workspace
+during routine RL-027 work.
+
+SESSION REPORT CREATED
+RESEARCH/ACTIVE/RL-027/sessions/OI-RL-027-SESSION-REPORT-2026-12-24-E5-RECOVERY-AND-CONTINUITY-PROTOCOL-v0.1.txt
+
+The report records:
+- user instruction for immediate continuity writes;
+- governance protocols inspected;
+- E5 GitHub source-recovery searches;
+- distinction between old Task E/F E5 and the current B+ E5;
+- E6/E7 lower-bound inputs and exact domains;
+- current B+ candidate expression;
+- all unresolved E5 dependencies and audit sequence;
+- no checkpoint, no status promotion, no architecture changes.
+
+E5 RECOVERY RESULT
+The new E5 primary derivation was not found on main.
+Found older Task E/F audit:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-TASK-E-F-INDEPENDENT-ANALYTIC-AUDIT-2026-12-19-v0.1.txt
+It concerns a different Pinsker/trace-norm E5 and is NOT the current B+ derivation.
+The S8.12 spectral compression candidate is also a different, earlier line.
+Do not conflate these sources.
+
+E6 + E7 INPUT
+E7:
+p_d >= beta_E7
+beta_E7 = 1/[32*(P+n)^4]
+P=(1+n/ln(n))^2
+n=d-1, d>=3
+0<=g<=1/[2*(P+n)^2]
+0<=epsilon<=1/[4*(P+n)^2]
+
+E6 supplies the left-side lower bound and the right-side root bound
+outside E7. Piecewise beta is available only in the exact domains
+recorded in the session report. Uniformity in d remains NOT VERIFIED.
+
+The isolated substitution
+(2+1/p_d)*C <= (2+1/beta)*C
+is valid if C>=0 and independent of p_d, in the relevant beta domain.
+This does NOT establish that all other E5 quantities are independent
+of p_d or b_d.
+
+CURRENT B+ CANDIDATE
+theta=sqrt(delta)
+phi=delta^(1/4)
+sigma1=kappa/4+n/(n+2)
+P0=1+2n/kappa
+P1=1+n/sigma1
+V0=P0^2
+V1=P1^2
+w=2*d*theta/(n+2)
+Lh0=min(P0,Rh0-1)
+lambda=Lh0/theta
+Z=lambda*(Rh0+n)*(Rh1+n)*K1
+
+B+ =
+4/(d*phi)*(Z/m+m)/2
++
+(2+1/beta)*(17/12)*(P0+n/(2*P0))
+
+B+_low is referenced but its exact formula/domain was not recovered.
+The optimization (Z/m+m)/2>=sqrt(Z) requires Z>0,m>0 and
+must not be treated as an E5 optimization until the actual admissible
+domain of m is checked.
+
+OPEN E5 AUDIT
+Must recover/rederive the primary inequality and definitions of
+Rh0, Rh1, K1, Lh0, lambda, Z, m and B+_low.
+Track hidden dependence on p_d and b_d through every expression
+and domain. Check all positivity, denominators, logs, square roots,
+CASE transitions and epsilon restrictions.
+Complete E5 / final B+ remains NOT VERIFIED.
+No numerical attack before analytic reconstruction.
+
+LIVE REPOSITORY SNAPSHOT BEFORE CONTINUITY WRITES
+main HEAD verified before these writes:
+03633d92ec54e371bea8833db8eef41f8afd8cb1
+The session report was created as a continuity artifact; it is not a
+mathematical checkpoint and does not change Active Research State.
+
+NEXT ACTION
+Continue independent reconstruction of E5 from the primary
+inequality and definitions. Append every material result to this
+buffer and the session report as work progresses. Do not wait for
+checkpoint/commit.
+
+No Worklist or Active Register promotion.
+No mathematical checkpoint.
+No Frozen Core / Frozen Architecture change.
+======================================================================
