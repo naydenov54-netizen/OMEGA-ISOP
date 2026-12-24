@@ -126,8 +126,18 @@ epsilon<=epsilon_b.
 
 No kappa=2*ln(d) endpoint and no d=2 transfer are asserted here.
 
-Define m=ceil(q/d), and let b^0 be the q positive eigenvalues
-of beta_B padded with zeros to length d*m.
+Define m=ceil(q/d).
+
+For the I.57 Mirsky comparison, write b^M for the q positive
+eigenvalues of beta_B padded with zeros to length d*q, matching
+P=p tensor t' on the d*q input cells.
+
+After grouping, write b^pad for the q positive eigenvalues
+padded with zeros to length d*m. The minimization defining
+delta_spec^(pad) uses b^pad, not b^M.
+
+These are different vectors in different dimensions and must
+not be identified.
 
 If d divides q, the relevant defect is the canonical
 delta_spec, and I.57 identifies it with delta_spec^(pad).
@@ -293,9 +303,9 @@ For any probability vector u:
 support(alpha_kappa tensor u)=d*rank_+(u),
 which is divisible by d.
 
-The padded vector b^0 has exactly q positive entries.
-If d does not divide q, it cannot equal any permutation of
-alpha_kappa tensor u.
+The grouped padded vector b^pad has exactly q positive
+entries. If d does not divide q, it cannot equal any permutation
+of alpha_kappa tensor u.
 
 The minimization defining delta_spec^(pad) is over:
 - a compact probability simplex for u;
