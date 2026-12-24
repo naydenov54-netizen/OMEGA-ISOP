@@ -2430,3 +2430,151 @@ reconstruction of the missing original E5.
 No checkpoint, status promotion, Worklist or Active State update.
 CURRENT-CHAT-BUFFER remains OPEN.
 ======================================================================
+
+
+
+======================================================================
+CONTINUITY UPDATE — NEW INDEPENDENT E5 ROUTE: ELEMENTARY A*epsilon+B*sqrt(epsilon)
+DATE: 2026-12-24
+STATUS: NEW DERIVATION / PROVED UNDER EXPLICIT SOURCE CONDITIONS
+NOT A RESEARCH CHECKPOINT; NOT A B+ SOURCE RECOVERY
+======================================================================
+
+PURPOSE
+The user has no copy of the missing E5 source and authorized a new,
+independent derivation rather than reconstruction of the old text.
+The derivation below is a fresh composition from the live S812-10,
+I.57 and I.65 results. It does NOT claim to recover the historical
+B+ formula involving P0,P1,Rh0,Rh1,K1,Lh0,lambda,Z,m or B+_low.
+Those expressions remain NOT VERIFIED.
+
+SCOPE
+Fix d>=3 and 0<kappa<2*ln(d).
+Set n=d-1, s0=kappa/2, x0=x_(s0),
+y0=(1-x0)/n, alpha_kappa=(x0,y0,...,y0).
+Use the S812-10 interval I=[s0,s1], s1=(s0+ln(d))/2,
+and its constants:
+Lmin=min_I L_s,
+Lmax=max_I L_s,
+c0=min_I y_s*M_s,
+epsilon_I=F_d(s0)-F_d(s1),
+epsilon_far as the exact compact far-region minimum,
+epsilon_rank=c0*(1-x0)/(16*n^2*Lmax),
+epsilon0=min(epsilon_I,epsilon_far,epsilon_rank).
+All are positive for fixed d,kappa under the S812-10 verified
+conditions; epsilon_far is variationally specified, not elementary.
+
+Let a_d=y0, and let b_d, epsilon_b be exactly the I.65 constants:
+CASE 1: s0>ln(d-1), b_d is the unique root in (0,1/d] of
+h(b_d)+(1-b_d)*ln(d-1)=s0; epsilon_b=+infinity.
+CASE 2: 0<s0<=ln(d-1), d>=3:
+Delta0=F_d(s0)-F_(d-1)(s0)>0;
+s1' solves F_(d-1)(s1')=F_d(s0)-Delta0/2;
+b_d solves h(b_d)=min(s0-s1',ln(2)), b_d in (0,1/2];
+epsilon_b=Delta0/2.
+(The symbol s1' here is the I.65 lower-dimensional root and is
+distinct from the S812-10 interval endpoint s1.)
+
+NEW LEMMA 1 — LINEAR INVERSION OF eta
+For s in [s0,s1], write
+F_d(s)=x_s^2+(1-x_s)^2/n,
+y_s=(1-x_s)/n,
+L_s=ln(x_s/y_s).
+Implicit differentiation gives
+|F_d'(s)|=2*(x_s-y_s)/ln(x_s/y_s).
+Since (x-y)/ln(x/y) is the logarithmic mean of x,y and is
+at least min(x,y)=y_s,
+|F_d'(s)|>=2*y_s.
+Also x_s decreases with s, hence y_s increases with s, so
+y_s>=y0=a_d on [s0,s1].
+Therefore
+|F_d'(s)|>=2*a_d.
+
+For 0<=epsilon<epsilon_I define
+eta(epsilon)=F_d^(-1)(F_d(s0)-epsilon)-s0.
+The definition of epsilon_I ensures s0+eta<=s1.
+By the fundamental theorem of calculus,
+epsilon=F_d(s0)-F_d(s0+eta)
+       =integral_(s0)^(s0+eta) |F_d'(s)| ds
+       >=2*a_d*eta.
+Consequently
+eta(epsilon)<=epsilon/(2*a_d).
+
+This is an elementary, explicit inverse-envelope estimate.
+It is separate from the missing historical E5 argument.
+
+NEW LEMMA 2 — COMPOSITION WITH I.57 AND I.65
+S812-10 gives, for 0<=epsilon<epsilon0,
+Omega_(d,kappa)(epsilon)
+<=4*epsilon/c0
+ +sqrt(4*Lmax*epsilon/[c0*(1-x0)])
+ +2*eta(epsilon)/Lmin.
+
+I.65 gives, for 0<=epsilon<=epsilon_b,
+tau<=sqrt(2*epsilon/a_d),
+D_M<=2*tau,
+kappa_grp<=tau/b_d.
+I.57 gives
+delta_spec^(pad)<=Omega+D_M+kappa_grp.
+
+Combining, on the intersection
+0<=epsilon<epsilon0 and epsilon<=epsilon_b:
+delta_spec^(pad)
+<=4*epsilon/c0
+ +sqrt(4*Lmax*epsilon/[c0*(1-x0)])
+ +2*eta/Lmin
+ +(2+1/b_d)*sqrt(2*epsilon/a_d).
+
+Use Lemma 1:
+2*eta/Lmin<=epsilon/(a_d*Lmin).
+
+Hence the NEW ELEMENTARY LINEAR-SQRT BOUND is
+delta_spec^(pad)<=A_new*epsilon+B_new*sqrt(epsilon),
+
+where
+A_new=4/c0+1/(a_d*Lmin),
+
+B_new=sqrt(4*Lmax/[c0*(1-x0)])
+     +(2+1/b_d)*sqrt(2/a_d),
+
+for
+0<=epsilon<epsilon0,
+epsilon<=epsilon_b,
+d>=3, fixed kappa in (0,2*ln(d)),
+and the exact source assumptions of S812-10, I.57 and I.65.
+
+This proof does not use a fixed-consecutive-block grouping.
+It uses only I.57's free-grouping compatibility penalty and
+I.65's rate under its stated conditions.
+It does not identify delta_spec with delta_spec^(pad) unless
+d divides q under the canonical I.57 convention.
+
+STATUS / LIMITATIONS
+- The algebraic A_new,B_new estimate is PROVED UNDER THE STATED
+  SOURCE CONDITIONS by the derivation above.
+- epsilon0 contains epsilon_far, whose positivity is analytic but
+  whose value is a compact variational minimum; no elementary
+  closed form or certified numerical lower bound is supplied here.
+- a_d and b_d depend on d,kappa; no uniformity in d or kappa->0.
+- The result is a fresh replacement bound, not a reconstruction
+  of the old E5 and not proof of the old B+ or B+_low formula.
+- d=2 has a separate exact Omega formula and must be treated
+  separately; do not silently extend the d>=3 constants.
+- No Frozen Core/Frozen Architecture change, no integration,
+  no Active State/Worklist change, no checkpoint or promotion.
+
+NEXT ANALYTICAL WORK
+1. Independently re-derive the S812-10 Omega estimate from its
+   one-dimensional reduction, local chi-square estimate and
+   far-region compactness argument, rather than merely composing
+   its audit result.
+2. Independently re-derive I.65's grouping estimate if a fully
+   self-contained proof artifact is desired.
+3. Investigate whether the constants can be sharpened to recover
+   the desired structural form without introducing unverified
+   hidden dependencies.
+4. Only after these steps, decide whether the new A_new,B_new
+   bound can serve as the replacement target for B+.
+
+CURRENT-CHAT-BUFFER REMAINS OPEN.
+======================================================================
