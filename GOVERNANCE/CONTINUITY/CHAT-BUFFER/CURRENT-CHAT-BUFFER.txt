@@ -3135,3 +3135,40 @@ I.63 remains the latest mathematical checkpoint.
 
 CURRENT-CHAT-BUFFER REMAINS OPEN.
 ======================================================================
+
+
+======================================================================
+CORRECTION — I.65 PRODUCT-ARRAY DIMENSION IN THE FRESH DERIVATION
+DATE: 2026-12-24
+======================================================================
+
+The fresh I.65 derivation above used the phrase "d-by-q padded
+product array" in Parts 2-3. This is too narrow when
+rank(rho_E)>q. The proof is valid, but the array must be stated
+with its full environment length ell=rank(rho_E), not truncated
+to q columns, for the Ky Fan top-q set.
+
+Correct formulation:
+- Let ell=rank(rho_E), and form the full d-by-ell array
+  (p_i*t_j)_{1<=i<=d,1<=j<=ell}.
+- For any q-cell subset A of this full array, each row section
+  A_i contains at most q columns. Since t is decreasing,
+  sum_{j in A_i}t_j<=Z_q=sum_{j<=q}t_j, where t is zero-padded
+  if ell<q.
+- Therefore every q-cell subset has product mass at most Z_q,
+  and K_q(p tensor t)<=Z_q.
+- Choose the top-q down-set S in this same full d-by-ell array.
+  If (d,j) is selected for j>l, the down-set contains the
+  d-by-j rectangle, with d*j>q cells. Contradiction.
+  Thus all row-d cells with j>l are omitted, and
+  p_d*sum_{j>l}t_j<=1-K_q.
+
+The normalized truncated vector t' used in the grouping objective
+remains the top-q truncation normalized by Z_q. It is not the
+array used to define K_q or the top-q set S in the two arguments
+above. This distinction removes the dimension ambiguity and
+keeps the proof valid for ell both below and above q.
+
+No inequality or constant changes. The proof's scope and
+classification are unchanged.
+======================================================================
