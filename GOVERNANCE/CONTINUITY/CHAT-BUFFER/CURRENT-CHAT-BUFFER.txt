@@ -3834,3 +3834,80 @@ integration.
 ======================================================================
 END S8.12 CONDITIONAL PURITY-GAP ADDENDUM
 ======================================================================
+
+
+======================================================================
+S8.12 ADVERSARIAL COMPOSITION REVIEW — 2026-12-24
+======================================================================
+
+Reviewed artifact:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-CONDITIONAL-EXPLICIT-PURITY-GAP-INVERSION-2026-12-24-v0.1.txt
+
+Final artifact Git blob SHA-1 after review:
+07a45d22fba0e4f0e50699f5681e41812cfcf18a
+
+Review commit:
+50c5509602b9b9d7ccc0870a4d8992f8bacfea86
+
+LIVE SOURCE BLOB SHAs CONFIRMED:
+I.57:
+d3f57d49c661d1f03bdc5e84c242d84676e01ea9
+
+I.65:
+276ec38a1a4d7395ea333b666f7a6a97a692fea5
+
+S8.12-10 independent audit:
+b2851efbfca8967cd4ab69af6a2b857b7d072c63
+
+Omega/I.57/I.65 composition audit:
+c98d40b05972cf9e29a1d6b05866a85e24ce3b73
+
+D4,kappa=1 threshold audit:
+d96c4b2f025aec8ef66d8cbb61cec04ff11a2b9a
+
+ADVERSARIAL FINDINGS:
+- Exact domain intersection is consistent:
+  d>=3, finite q>=1, 0<kappa<2*ln(d),
+  rank(beta_B)=q, I(A:B)>=kappa,
+  0<=epsilon<epsilon0, epsilon<=epsilon_b.
+- epsilon>=0 follows from I(A:B)<=2*S(A) and the
+  entropy-purity envelope.
+- eta is defined because epsilon<epsilon0<=epsilon_I;
+  eta<=epsilon/(2*a_d) follows from |F'_d|>=2*a_d.
+- A_new and B_new coefficients are correct; no factor-two
+  error found.
+- b^M (d*q Mirsky coordinates) and b^pad
+  (d*ceil(q/d) grouped coordinates) remain distinct.
+- Scalar inversion and its two-case domain argument are valid.
+- Compactness passes the statewise bound to the attained
+  fixed-marginal maximum when the admissible set is nonempty.
+- For d not dividing q, support-count obstruction proves
+  delta_spec^(pad)>0. It does not redefine delta_spec.
+- For d dividing q, positive gap still requires delta_spec>0.
+- D4,kappa=1 threshold epsilon_*=1/10000 is supported by
+  the pinned exact-rational threshold audit.
+
+DOCUMENTATION DEFECT FOUND AND FIXED:
+The first version cited the continuity buffer as a mathematical
+source. This was removed. The buffer is operational continuity,
+not mathematical evidence. The D4 threshold source remains
+the pinned audit.
+
+VERDICT:
+No fatal defect found in the composition/inversion under the
+stated source assumptions. This is not a full re-proof of all
+I.57, I.65 or S8.12-10 source lemmas.
+
+CLASSIFICATION:
+DERIVED UNDER THE COMPOSITE DOMAIN.
+General elementary numerical gap constant: NOT ESTABLISHED.
+Original S8.12 spectral-stability checkpoint remains
+INCOMPLETE / CANDIDATE PROOF.
+No checkpoint promotion, Active State/Worklist update,
+Frozen Core/Frozen Architecture change, or architecture
+integration.
+
+======================================================================
+END S8.12 ADVERSARIAL REVIEW ADDENDUM
+======================================================================
