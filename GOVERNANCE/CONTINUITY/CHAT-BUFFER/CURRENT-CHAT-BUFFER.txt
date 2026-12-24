@@ -2862,3 +2862,276 @@ CONCLUSIONS AND LIMITATIONS
 
 CURRENT-CHAT-BUFFER REMAINS OPEN.
 ======================================================================
+
+
+======================================================================
+CONTINUITY UPDATE — FRESH INDEPENDENT PROOF OF I.65 GROUPING RATE
+DATE: 2026-12-24
+STATUS: NEW SOURCE-LEVEL RE-DERIVATION
+CLASSIFICATION: PROVED UNDER STATED CONDITIONS; SUPPLEMENTAL AUDIT
+NOT A NEW CHECKPOINT; NOT ARCHITECTURE INTEGRATION
+======================================================================
+
+PURPOSE
+The user authorized continuing with an independent derivation of
+I.65. This proof is reconstructed from the definitions and the
+quantum-state identities, rather than taking the earlier I.65 audit
+as a premise. The live I.57 and I.63 checkpoint definitions are
+used only to identify Gamma_grp, kappa_grp and the repair lemma.
+The grouping-rate argument itself is derived below.
+
+SCOPE
+Finite d>=2, q>=1, fixed kappa in (0,2*ln(d)], exact
+rank(beta_B)=q, I(A:B)>=kappa. Groupings are FREE partitions of
+[q] into m=ceil(q/d) nonempty groups, each of size at most d.
+No fixed-consecutive-block conclusion is claimed.
+
+Put
+s0=kappa/2,
+p=spec(rho_A) sorted decreasing,
+t=spec(rho_E) sorted decreasing, padded with zeros as needed,
+sigma=rho_A tensor rho_E,
+tau=||rho_AE-sigma||_1,
+epsilon=F_d(s0)-Tr(p^2).
+
+Let
+alpha_(s0)=(x,a_d,...,a_d),
+h(x)+(1-x)*ln(d-1)=s0,
+a_d=(1-x)/(d-1).
+
+The entropy-purity envelope and I(A:B)<=2*S(A) imply
+H(p)>=s0 and epsilon>=0.
+
+PART 1 — A FREE GROUPING WITH LARGE PRODUCT MASS
+
+Write q=d*l+r, 0<=r<d, l=floor(q/d).
+
+If r=0, partition the q columns into l groups of d columns.
+If r>0, partition them into l groups of d columns and one final
+group of r columns. Arrange columns 1,...,l in distinct groups.
+
+Select all d cells in each of columns 1,...,l. If r>0, select
+r cells in the final group, using r distinct rows and its r
+distinct columns. This is possible because r<d.
+
+The selected set T has exactly dl+r=q cells. Within each group,
+no two selected cells have the same row. Thus T is compatible
+with the map (i,j)->(i,g(j)) for that grouping.
+
+Let t' be the normalized top-q truncation:
+Z_q=sum_(j<=q)t_j,
+t'_j=t_j/Z_q, j=1,...,q.
+The product array is P_ij=p_i*t'_j.
+
+The selected set contains all cells in columns 1,...,l, so
+P(T)>=sum_(j<=l)t'_j.
+Since the unrestricted top-q mass is at most one,
+Gamma_grp
+ = M_top(P)-M_grp(P)
+ <= 1-sum_(j<=l)t'_j
+ = sum_(l<j<=q)t'_j.                         (1)
+
+This includes l=0 and r=0.
+
+PART 2 — SUPPORT PROJECTION AND THE TAIL OF t
+
+Let Pi be the support projection of rho_AE. Since
+rank(rho_AE)=rank(beta_B)=q,
+Tr(Pi*rho_AE)=1.
+
+Write Delta=rho_AE-rho_A tensor rho_E. Since Tr(Delta)=0,
+the trace of its positive part is tau/2. Therefore
+1-Tr(Pi*sigma)=Tr(Pi*Delta)<=tau/2.
+
+Let K_q be the sum of the q largest eigenvalues of sigma.
+Ky Fan gives Tr(Pi*sigma)<=K_q, hence
+1-K_q<=tau/2.                                  (2)
+
+We need the elementary product-array inequality
+K_q(p tensor t)<=Z_q=sum_(j<=q)t_j.
+
+For any q selected cells A in the d-by-q padded product array,
+let A_i be the selected columns in row i. Since |A_i|<=q and t
+is decreasing,
+sum_(j in A_i)t_j<=Z_q.
+Multiplying by p_i and summing:
+sum_((i,j) in A)p_i*t_j
+ <=sum_i p_i*Z_q=Z_q.
+Maximizing over A proves K_q<=Z_q.
+
+Combining with (2), and writing T_q=sum_(j>q)t_j:
+T_q=1-Z_q<=tau/2.                              (3)
+
+PART 3 — DOWN-SET TOP-q SET CONTROLS THE UNNORMALIZED TAIL
+
+Choose a top-q set S for the decreasing product array p_i*t_j,
+with ties resolved so that S is a coordinatewise down-set.
+
+If (d,j) belonged to S for some j>l, the down-set property would
+force the whole d-by-j rectangle into S. But
+d*j>=d*(l+1)>dl+r=q,
+a contradiction. Thus (d,j) is omitted for every j>l.
+
+Let K_q be the top-q mass. The omitted cells in row d therefore
+give
+p_d*sum_(j>l)t_j<=1-K_q<=tau/2.                (4)
+
+Set R_l=sum_(j>l)t_j. Then
+sum_(l<j<=q)t'_j
+ =(R_l-T_q)/(1-T_q).
+
+Because 0<=T_q<=R_l<=1,
+(R_l-T_q)/(1-T_q)<=R_l.
+Indeed, after multiplication by 1-T_q, this is equivalent to
+T_q*(R_l-1)<=0.
+
+Consequently, from (1) and (4),
+Gamma_grp<=tau/(2*p_d),                      (5)
+whenever p_d>0. The lower bound on p_d is proved in Part 5.
+
+PART 4 — QUANTUM PINSKER AND THE PURITY DEFICIT
+
+For a purification ABE:
+I(A:B)+I(A:E)=2*S(A).
+Since I(A:B)>=kappa=2*s0,
+I(A:E)<=2*(S(A)-s0).
+
+Quantum Pinsker with natural logarithms gives
+||rho_AE-rho_A tensor rho_E||_1^2<=2*I(A:E).
+Thus
+tau<=2*sqrt(S(A)-s0).                          (6)
+
+For the envelope parameterization
+s=h(x_s)+(1-x_s)*ln(d-1),
+y_s=(1-x_s)/(d-1),
+F_d(s)=x_s^2+(d-1)*y_s^2,
+implicit differentiation gives
+|F'_d(s)|=2*(x_s-y_s)/ln(x_s/y_s).
+
+The quotient (x-y)/ln(x/y) is the logarithmic mean and is
+at least min(x,y)=y. Also y_s increases with s. Therefore
+|F'_d(s)|>=2*a_d for every s>=s0.
+
+Since H(p)>=s0 and Tr(p^2)<=F_d(H(p)),
+epsilon
+ =F_d(s0)-Tr(p^2)
+ >=F_d(s0)-F_d(H(p))
+ >=2*a_d*(H(p)-s0).
+
+Hence
+H(p)-s0<=epsilon/(2*a_d),
+and (6) yields
+tau<=sqrt(2*epsilon/a_d).                     (7)
+
+PART 5 — LOWER BOUND ON THE SMALLEST EIGENVALUE p_d
+
+CASE 1: s0>ln(d-1), valid for every d>=2.
+
+Let b_d be the unique number in (0,1/d] satisfying
+h(b_d)+(1-b_d)*ln(d-1)=s0.
+Existence and uniqueness follow because the left side is
+continuous and strictly increasing on [0,1/d], with endpoint
+values ln(d-1) and ln(d).
+
+If p_d<b_d, entropy maximization of the remaining d-1 entries
+at fixed p_d gives
+H(p)<=h(p_d)+(1-p_d)*ln(d-1)<s0,
+contradicting H(p)>=s0.
+Thus p_d>=b_d. In this case set epsilon_b=+infinity.
+
+CASE 2: 0<s0<=ln(d-1), necessarily d>=3.
+
+Define
+Delta0=F_d(s0)-F_(d-1)(s0)>0.
+Strict positivity follows because the d-dimensional envelope
+maximizer at s0>0 has d positive entries, while the
+(d-1)-dimensional envelope optimizes over a proper face of the
+d-dimensional simplex.
+
+Let s1' in (0,s0) be the unique solution of
+F_(d-1)(s1')=F_d(s0)-Delta0/2.
+This solution exists because the right side is strictly between
+F_(d-1)(s0) and 1=F_(d-1)(0).
+
+Define b_d in (0,1/2] by
+h(b_d)=min(s0-s1',ln(2)),
+and set epsilon_b=Delta0/2.
+
+Suppose epsilon<=epsilon_b and p_d=y<b_d.
+Merge y with a largest coordinate p_1, obtaining a
+(d-1)-component probability vector p_tilde. Put w=p_1+y.
+The entropy loss is exactly
+H(p)-H(p_tilde)=w*h(y/w)<=h(y)<h(b_d)<=s0-s1'.
+The inequality w*h(y/w)<=h(y) follows from w<=1 and
+the monotonicity of w*h(y/w) in w for fixed y.
+
+Thus H(p_tilde)>s1'.
+
+Merging two entries increases purity, so
+Tr(p^2)<=Tr(p_tilde^2)
+        <=F_(d-1)(H(p_tilde))
+        <F_(d-1)(s1')
+        =F_d(s0)-Delta0/2.
+
+But epsilon<=Delta0/2 means
+Tr(p^2)>=F_d(s0)-Delta0/2,
+a contradiction. Therefore p_d>=b_d.
+
+This includes the boundary s0=ln(d-1). The two cases give
+b_d>0 for every fixed d,kappa in the stated scope.
+
+PART 6 — EXPLICIT GROUPING RATE
+
+Substitute p_d>=b_d and (7) into (5):
+Gamma_grp<=sqrt(2*epsilon/a_d)/(2*b_d),
+for 0<=epsilon<=epsilon_b.
+
+The I.63 repair lemma is
+0<=kappa_grp<=2*Gamma_grp.
+Therefore
+kappa_grp<=sqrt(2*epsilon/a_d)/b_d,
+for 0<=epsilon<=epsilon_b.
+
+This proves the explicit fixed-(d,kappa) grouping rate.
+The constants depend on d,kappa but are independent of q.
+
+PART 7 — COMPOSITION WITH I.57
+
+I.57 gives, under its own definitions and assumptions,
+delta_spec^(pad)<=Omega_(d,kappa)(epsilon)+D_M+kappa_grp.
+
+The source-level Mirsky/truncation estimate is D_M<=2*tau.
+Using (7) and Part 6:
+delta_spec^(pad)
+<=Omega_(d,kappa)(epsilon)
+ +(2+1/b_d)*sqrt(2*epsilon/a_d),
+for epsilon<=epsilon_b.
+
+No equality or compatibility of the Mirsky-optimal assignment
+with the grouping map is assumed. The repair penalty is retained
+and bounded separately.
+
+SCOPE AND LIMITATIONS
+1. The proof applies to free groupings of at most d columns.
+   It does not prove a fixed-consecutive-block estimate.
+2. It applies for each fixed d,kappa; no uniformity as kappa->0
+   or over d is established.
+3. The estimate is for kappa_grp and delta_spec^(pad).
+   It does not identify delta_spec with delta_spec^(pad) when
+   d does not divide q.
+4. The d=2 case is covered by Case 1. Case 2 requires d>=3.
+5. The proof does not independently establish the Omega modulus;
+   it uses Omega only as the I.57 spectral-vector term.
+6. No numerical diagnostics are used as proof.
+7. No Frozen Core/Frozen Architecture change, architecture
+   integration, Active State/Worklist update, checkpoint or
+   formal status promotion is made.
+
+CLASSIFICATION
+The explicit I.65 grouping estimate is independently re-derived
+and PROVED UNDER THE STATED CONDITIONS in this supplemental
+continuity record. This is not a new research checkpoint.
+I.63 remains the latest mathematical checkpoint.
+
+CURRENT-CHAT-BUFFER REMAINS OPEN.
+======================================================================
