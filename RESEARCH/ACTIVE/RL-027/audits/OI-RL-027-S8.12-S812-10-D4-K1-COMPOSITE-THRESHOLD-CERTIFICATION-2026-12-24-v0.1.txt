@@ -1,0 +1,329 @@
+OMEGA-ISOP / RL-027 / S8.12 / S812-10
+D4,KAPPA=1 — COMPOSITE ADMISSIBILITY THRESHOLD CERTIFICATION
+
+DATE: 2026-12-24
+VERSION: v0.1
+TYPE: SUPPLEMENTAL EXACT-RATIONAL ARITHMETIC AUDIT
+STATUS: DOWNSTREAM RATIONAL COMPARISONS EXECUTED; SOURCE BRACKETS
+        INHERITED FROM PINNED, PREVIOUSLY VERIFIED CERTIFICATES
+CLAUDE ADVERSARIAL REVIEW: PENDING
+MATHEMATICAL CHECKPOINT: NONE
+ARCHITECTURE INTEGRATION: NONE
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+
+======================================================================
+1. PURPOSE
+======================================================================
+
+I.67 identifies the next controlled task: for d=4,kappa=1,
+certify the full numerical intersection threshold by enclosing
+epsilon_I, epsilon_rank and epsilon_b, and compare them with the
+already certified epsilon_far(4,1).
+
+This record completes that fixed-instance threshold comparison.
+It does not produce a new epsilon_far certificate, since I.47
+already supplies one and I.67 reconciles it to the S812-10
+variational definition.
+
+The target is the admissible intersection:
+
+  0 <= epsilon < epsilon0,
+  epsilon <= epsilon_b,
+
+where
+
+  epsilon0=min(epsilon_I,epsilon_far,epsilon_rank).
+
+======================================================================
+2. PINNED SOURCE INPUTS
+======================================================================
+
+A. I.41 full independent rational verification:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-N2-B3-D4-K1-FULL-INDEPENDENT-RATIONAL-INTERVAL-VERIFICATION-2026-12-21-v0.1.txt
+Git blob SHA-1:
+71969ba5999e352c94868e2ee2030a9e63cdc716
+
+This verifies the following root brackets:
+
+x0 lower:
+146148302004723560936504128278690581
+/
+166153499473114484112975882535043072
+
+x0 upper:
+292296604009447121873008256557381165
+/
+332306998946228968225951765070086144
+
+xmin lower:
+116076584258217047281870030358431739
+/
+166153499473114484112975882535043072
+
+xmin upper:
+232153168516434094563740060716863481
+/
+332306998946228968225951765070086144
+
+B. Primary N2-B.3 d=4,kappa=1 preprocessing tuple:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-S812-10-N2-B3-EPSILON-FAR-D4-K1-CERTIFICATE-AND-INDEPENDENT-AUDIT-2026-12-19-v0.1.txt
+Git blob SHA-1:
+5be41fcbdb77ff3767ecb3e3e7db8184035a7d11
+
+Conservative certified values:
+
+c0_lower =
+50414867169861759/125000000000000000
+
+Lmax_upper =
+617448409755531077/200000000000000000
+
+x0_upper =
+879598097350793751/1000000000000000000
+
+I.41 independently rechecked the conservativeness of
+c0_lower, Lmax_upper and x0_upper.
+
+C. F3 residual grid v0.4:
+RESEARCH/ACTIVE/RL-027/certificates/
+OI-RL-027-N2-B3-D4-K1-F3-RESIDUAL-ENVELOPE-GRID-v0.4.txt
+Git blob SHA-1:
+944cb4c9cd5df713bc11cb730da3e456c9789717
+
+At q=1/2, row 100 gives the certified root interval
+[u_lo,u_hi], with
+
+u_hi=86650753/100663296.
+
+D. I.47 targeted frontier refinement:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-N2-B3-D4-K1-TARGETED-FRONTIER-REFINEMENT-AND-DUAL-VERIFIER-2026-12-21-v0.1.txt
+Git blob SHA-1:
+1c351354987db4dbb8b8ab1e7365d9bb8561ee79
+
+I.47 establishes
+
+epsilon_far(4,1)>=913/500000.
+
+E. I.67 source-equivalence reconciliation:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-S812-10-EPSILON-FAR-D4-K1-CERTIFICATE-EQUIVALENCE-RECONCILIATION-2026-12-23-v0.1.txt
+Git blob SHA-1:
+0cba4fc98f8125ea626f3d0333c4a3478485d87f
+
+I.67 proves that the I.47 objective and conservative outer domain
+certify the same S812-10 epsilon_far(4,1).
+
+F. I.65 explicit grouping-rate re-derivation:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-INDEPENDENT-REDERIVATION-EXPLICIT-GROUPING-RATE-2026-12-23-v0.1.txt
+Git blob SHA-1:
+276ec38a1a4d7395ea333b666f7a6a97a692fea5
+
+For d=4,kappa=1, s0=1/2<ln(3), hence the applicable branch is
+Case 2, with
+
+epsilon_b=[F4(s0)-F3(s0)]/2.
+
+======================================================================
+3. EXACT RATIONAL LOWER BOUND FOR epsilon_rank
+======================================================================
+
+Here n=d-1=3 and
+
+epsilon_rank=c0*(1-x0)/(16*n^2*Lmax).
+
+Using only the conservative directions
+
+c0>=c0_lower,
+x0<=x0_upper,
+Lmax<=Lmax_upper,
+
+gives
+
+epsilon_rank >=
+c0_lower*(1-x0_upper)/(144*Lmax_upper).
+
+Exact rational evaluation:
+
+epsilon_rank_lower =
+2023348643019453223281605469643997
+/
+18523452292665932310000000000000000000
+
+and
+
+epsilon_rank_lower = 0.000109231724791418... > 1/10000.
+
+The exact difference is positive:
+
+epsilon_rank_lower-1/10000 =
+171003413752859992281605469643997
+/
+18523452292665932310000000000000000000
+>0.
+
+======================================================================
+4. EXACT RATIONAL LOWER BOUND FOR epsilon_I
+======================================================================
+
+The endpoint formula is
+
+epsilon_I=F4(s0)-F4(s1)
+         =P4(x0)-P4(xmin),
+
+where
+
+P4(x)=x^2+(1-x)^2/3.
+
+Since P4 is increasing for x>1/4, the I.41 root brackets give
+
+epsilon_I >= P4(x0_lower)-P4(xmin_upper).
+
+Exact rational evaluation:
+
+epsilon_I_lower =
+7183056261912019262349968584927121115448549350379510207683963082825617
+/
+27606985387162255149739023449108101809804435888681546220650096895197184
+
+and
+
+epsilon_I_lower = 0.260189809252127... > 1/10000.
+
+The inequality is an exact Fraction comparison.
+
+======================================================================
+5. EXACT RATIONAL LOWER BOUND FOR epsilon_b
+======================================================================
+
+For d=4,kappa=1:
+
+s0=1/2<=ln(3),
+
+Delta0=F4(1/2)-F3(1/2)>0,
+
+epsilon_b=Delta0/2.
+
+Write
+
+P3(u)=u^2+(1-u)^2/2,
+
+where phi3(u)=h(u)+(1-u)*ln(2) and
+F3(1/2)=P3(u3(1/2)).
+
+The v0.4 grid row q=1/2 gives a certified upper endpoint
+
+u3(1/2)<=u_hi=86650753/100663296.
+
+Since P3 is increasing for u>1/3,
+
+F3(1/2)<=P3(u_hi).
+
+Likewise, the I.41 x0 lower bracket and monotonicity of P4 give
+
+F4(1/2)>=P4(x0_lower).
+
+Therefore
+
+epsilon_b >= [P4(x0_lower)-P3(u_hi)]/2.
+
+Exact rational evaluation:
+
+epsilon_b_lower =
+192306081800235320407772984195293136599093477815932140114397910055571
+/
+13803492693581127574869511724554050904902217944340773110325048447598592
+
+and
+
+epsilon_b_lower = 0.013931697293516... > 1/10000.
+
+No numerical approximation is used in the comparison. The displayed
+decimal is only an orientation value; the exact Fraction inequality
+is the certificate.
+
+======================================================================
+6. COMPARISON WITH epsilon_far AND FINAL INTERSECTION
+======================================================================
+
+By I.47 and I.67:
+
+epsilon_far(4,1)>=913/500000=0.001826>1/10000.
+
+The four exact lower bounds therefore satisfy:
+
+epsilon_rank > 1/10000,
+epsilon_I > 1/10000,
+epsilon_far(4,1) > 1/10000,
+epsilon_b > 1/10000.
+
+Consequently:
+
+epsilon0=min(epsilon_I,epsilon_far,epsilon_rank)>1/10000,
+
+and
+
+epsilon_b>1/10000.
+
+Thus the complete fixed-instance intersection condition is
+certified on the simpler rational range:
+
+  0<=epsilon<1/10000.
+
+This is a sufficient certified interval. It is not claimed to be
+the optimal threshold, and the exact minimum among the three
+epsilon0 components is not needed for this conclusion.
+
+======================================================================
+7. EXECUTABLE EXACT-RATIONAL DOWNSTREAM CHECKER
+======================================================================
+
+Script:
+scripts/verify_s8_12_d4_kappa1_composite_threshold.py
+
+The script uses only fractions.Fraction. It recomputes all four
+downstream rational lower bounds from the pinned rational inputs
+and asserts that each is strictly greater than 1/10000.
+
+Execution result in an isolated Python runtime:
+
+PASS: exact-rational downstream comparisons.
+
+Scope limitation:
+The script does not regenerate the I.41 root brackets, the F3
+grid, or the I.47 B&B tree. Those are inherited pinned inputs
+whose independent verification is recorded in I.41, the v0.4
+grid audit and I.47. The script certifies only the exact rational
+arithmetic from those inputs to the common threshold.
+
+======================================================================
+8. CLASSIFICATION AND LIMITATIONS
+======================================================================
+
+RESULT:
+The full d=4,kappa=1 composite admissibility intersection is
+numerically certified on 0<=epsilon<1/10000.
+
+This closes the exact next action specified in I.67 for the
+fixed instance d=4,kappa=1.
+
+It does NOT:
+- provide a general-(d,kappa) numerical threshold;
+- prove an optimal or maximal threshold;
+- evaluate b_d itself or produce a new numerical value for the
+  full A_new/B_new coefficients;
+- alter the qualitative/general status of Omega;
+- identify delta_spec with delta_spec^(pad);
+- establish any new grouping/Mirsky compatibility theorem;
+- upgrade S8.12 phase status;
+- change Frozen Core/Frozen Architecture;
+- authorize architecture integration.
+
+Claude adversarial review is the next independent review stage
+for this supplemental audit and its exact-rational checker.
+No Claude verdict is presumed.
+
+END OF SUPPLEMENTAL AUDIT
