@@ -1,0 +1,157 @@
+OMEGA-ISOP / RL-027
+SESSION REPORT: E5 SOURCE RECOVERY AND CONTINUITY PRESERVATION
+DATE: 2026-12-24
+STATUS: OPEN RESEARCH CONTINUITY RECORD; NOT A CHECKPOINT
+BRANCH: main
+PRE-WRITE HEAD VERIFIED: 03633d92ec54e371bea8833db8eef41f8afd8cb1
+
+1. PURPOSE AND USER INSTRUCTION
+
+The user explicitly instructed that substantive results and intermediate research state must be recorded as work proceeds, not deferred until a mathematical checkpoint or substantive research commit. The user reports repeated loss of context when chats fill and requires the repository's temporary, buffer and live/continuity storage mechanisms to be used.
+
+Operational response:
+- Use the existing CHAT-BUFFER protocol and update CURRENT-CHAT-BUFFER after every material step/blocker and before ending a chat.
+- Preserve detailed session-level research records under RESEARCH/ACTIVE/RL-027/sessions/ where appropriate.
+- Do not wait for a research checkpoint.
+- A continuity-only write/commit is not a research checkpoint and must not trigger buffer clearing.
+- At a later genuine checkpoint/substantive research commit, verify the archived result and dependencies by GitHub read-back first; only then clear the current buffer in a subsequent chat, per CHAT-BUFFER/README.txt.
+- Never delete historical records, checkpoints, ledgers or evidence entries during cleanup.
+- Do not overwrite or invent a "life" or temporary folder. The live main tree contains GOVERNANCE/CONTINUITY/CHAT-BUFFER and RESEARCH/ACTIVE/RL-027/sessions and HANDOFFS. A repository search did not identify a separate LIFE or LIFE-LOG directory. The old branch temp/91-6C-research-workspace is explicitly archived and protected by GOVERNANCE/ARCHIVE/BRANCH-ARCHIVE-INDEX-2026-12-10.txt; do not use or modify it during routine RL-027 work. No branch reopening was requested.
+
+2. GOVERNANCE SOURCES READ
+
+- GOVERNANCE/CONTINUITY/CHAT-BUFFER/README.txt
+  Active protocol v1.0. Requires one current buffer, updates after every material step/blocker and before chat end, preservation until verified substantive archive, and no clearing on continuity-only commits.
+- GOVERNANCE/CONTINUITY/OI-RL-027-CONTINUITY-MASTER-HANDOFF-v1.0.txt
+  Permanent rules; live repository is source of truth; no static SHA replaces live recovery; preserve proof/status distinctions and Frozen Architecture.
+- RESEARCH/ACTIVE/RL-027/README.txt
+  Identifies sessions/ and HANDOFFS/ as session handoff locations; CURRENT-CHAT-BUFFER is for unfinished work.
+- GOVERNANCE/OMEGA-ISOP-STORAGE-POLICY-v1.3.txt
+  GitHub main is authoritative; temporary workspace or branch does not confer active status.
+- GOVERNANCE/ARCHIVE/BRANCH-ARCHIVE-INDEX-2026-12-10.txt
+  temp/91-6C-research-workspace is archived historical provenance; preserve it and do not routinely inspect or mutate.
+- GOVERNANCE/ACTIVE-RESEARCH-REGISTER-v1.0.txt
+  RL-027 is the sole active research line. Do not silently register E5 as the formal Active State task.
+
+3. CURRENT RESEARCH TASK: E5 INDEPENDENT RECONSTRUCTION
+
+The user authorized searching GitHub for the current E5 and, if unavailable, reconstructing it independently.
+
+Searches were performed on main for:
+E5, B+_low, Rh0, Rh1, K1, Lh0, lambda, Z, sigma1, beta_E7, B_piece, theta, P0, P1, and distinctive formula fragments.
+
+No complete source for the new E5 derivation was found.
+
+Files located:
+A. RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-TASK-E-F-INDEPENDENT-ANALYTIC-AUDIT-2026-12-19-v0.1.txt
+This is an older E5 concerning Pinsker / trace-norm normalization and Task F. It is not the current E5 producing B+.
+
+B. RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-SPECTRAL-STABILITY-COMPRESSION-AND-PURITY-GAP-CANDIDATE-2026-12-13-v0.1.txt
+This is the earlier spectral compression candidate. It records unresolved simultaneous Mirsky/grouping compatibility. It is not the new B+ E5.
+
+C. Historical master handoff v5.15 was searched. It does not contain the new E5 derivation.
+
+Conclusion:
+The exact original E5 source remains NOT RECOVERED. Do not substitute the older Task E/F E5 or the spectral compression candidate for it.
+
+4. E6 + E7 INPUTS AVAILABLE
+
+Definitions:
+d >= 3
+n = d-1
+P = (1+n/ln(n))^2
+
+E7 narrow-domain direct bound:
+p_d >= beta_E7
+beta_E7 = 1/[32*(P+n)^4]
+
+Conditions:
+0 <= g = s0-ln(n) <= 1/[2*(P+n)^2]
+0 <= epsilon <= 1/[4*(P+n)^2]
+
+This is a direct lower bound for the actual p_d. For the specific replacement step in an isolated factor (2+1/p_d)*C with C>=0 independent of p_d, it yields:
+(2+1/p_d)*C <= (2+1/beta_E7)*C.
+No extra epsilon<=epsilon_b is needed if epsilon_b was used only to establish an intermediate p_d>=b_d.
+
+E6 supplies the complementary left-side lower bound:
+if g<=0:
+beta_left_poly = 1/[8*(V0+n)^4], V0=(1+2n/kappa)^2.
+Under its additional small-kappa condition:
+beta_left_small = z_low/[2*(1+ln(1/z_low))].
+Use max of the two only where both have been proved.
+
+if g>0:
+beta_root = g/[2*(1+ln(1/g))].
+Within the E7 domain:
+beta_right = max(beta_root,beta_E7).
+Outside E7:
+beta_right = beta_root.
+
+Piecewise beta:
+beta=beta_left if g<=0;
+beta=beta_right if g>0.
+
+These bounds are available only in their exact domains. Uniformity in d is NOT VERIFIED.
+
+5. CURRENT E5 CANDIDATE EXPRESSION FROM PRIOR HANDOFF
+
+theta = sqrt(delta)
+phi = delta^(1/4)
+sigma1 = kappa/4+n/(n+2)
+P0 = 1+2n/kappa
+P1 = 1+n/sigma1
+V0=P0^2
+V1=P1^2
+w=2*d*theta/(n+2)
+
+Lh0=min(P0,Rh0-1)
+lambda=Lh0/theta
+Z=lambda*(Rh0+n)*(Rh1+n)*K1
+
+Candidate:
+B+ =
+4/(d*phi)*(Z/m+m)/2
++
+(2+1/beta)*(17/12)*(P0+n/(2*P0))
+
+A prior note states a separate B+_low is used for small kappa. Its exact formula and domain are NOT AVAILABLE in the recovered source.
+
+The inequality (Z/m+m)/2 >= sqrt(Z) for Z>0,m>0 is elementary, with equality at m=sqrt(Z). It cannot be used as an optimized E5 bound until the actual admissible domain of m and compatibility with other constraints are checked.
+
+6. CRITICAL OPEN AUDIT
+
+The main unresolved issue is whether p_d enters E5 only through the explicit factor (2+1/p_d), or also through any of:
+Rh0, Rh1, K1, Lh0, lambda, Z, m, B+_low, or their admissible domains.
+
+A valid replacement in the explicit factor does not establish a valid replacement in the complete E5 expression if any other term depends on p_d or b_d.
+
+Full E5 derivation is required from its primary inequality through every intermediate estimate and final B+ / B+_low. Since it was not recovered, reconstruct independently from primary inequalities and definitions, without guessing missing definitions.
+
+Audit sequence:
+1. Recover the primary inequality that generates B+.
+2. Derive/define Rh0, Rh1, K1.
+3. Track dependence on p_d and b_d in every definition.
+4. Derive Lh0, lambda, Z and m with exact domains.
+5. Verify all positivity, denominators, logarithm and square-root domains.
+6. Verify CASE 1 / CASE 2 / small-kappa transitions.
+7. Audit B+_low separately.
+8. Verify epsilon restrictions and the final piecewise union.
+9. Only then substitute the piecewise beta.
+
+7. CLASSIFICATION AT THIS RECORD
+
+E6+E7 local lower-bound transition for the minimum coordinate: available from the supplied derivations in their stated domains.
+Explicit isolated-factor substitution: valid conditionally as stated.
+Complete E5 dependency audit: NOT VERIFIED.
+Complete B+ after beta substitution: NOT VERIFIED.
+B+_low: NOT RECOVERED / NOT VERIFIED.
+Uniformity in d: NOT VERIFIED.
+No numerical attack is authorized or useful before primary E5 reconstruction.
+No checkpoint or mathematical status promotion.
+No Active Research Register / Worklist / Active State promotion.
+No Frozen Core or Frozen Architecture modification.
+No architecture integration.
+
+8. NEXT ACTION
+
+Continue independent source recovery/reconstruction of E5 from the primary inequality and definitions. Record every material derivation and blocker immediately in the session record and CURRENT-CHAT-BUFFER. Do not wait for a checkpoint or substantive research commit.
