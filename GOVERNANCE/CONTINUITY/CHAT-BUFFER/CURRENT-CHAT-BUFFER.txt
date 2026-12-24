@@ -3454,3 +3454,77 @@ candidate only; exploratory floating-point values are not proof.
 No checkpoint/status upgrade, no architecture integration,
 no Frozen Core/Frozen Architecture changes, and no change to
 canonical definitions.
+
+
+======================================================================
+D4,KAPPA=1 COMPOSITE ADMISSIBILITY THRESHOLD — 2026-12-24
+======================================================================
+
+I.67's controlled next task has been completed for the fixed instance
+d=4,kappa=1: certify the full intersection threshold involving
+epsilon_I, epsilon_far and epsilon_rank, together with epsilon_b.
+
+New supplemental audit:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-S812-10-D4-K1-COMPOSITE-THRESHOLD-CERTIFICATION-2026-12-24-v0.1.txt
+Git blob SHA-1: d96c4b2f025aec8ef66d8cbb61cec04ff11a2b9a
+
+Exact-rational downstream checker:
+scripts/verify_s8_12_d4_kappa1_composite_threshold.py
+Git blob SHA-1: 398b1dfb3f82b970e3035a483cb517da3774aa8c
+
+Pinned inputs:
+- I.41 root brackets and independent rational verification:
+  71969ba5999e352c94868e2ee2030a9e63cdc716
+- N2-B.3 certified preprocessing tuple:
+  5be41fcbdb77ff3767ecb3e3e7db8184035a7d11
+- F3 residual grid v0.4:
+  944cb4c9cd5df713bc11cb730da3e456c9789717
+- I.47 epsilon_far(4,1) targeted refinement:
+  1c351354987db4dbb8b8ab1e7365d9bb8561ee79
+- I.67 source-equivalence reconciliation to S812-10 epsilon_far:
+  0cba4fc98f8125ea626f3d0333c4a3478485d87f
+- I.65 explicit grouping-rate derivation defining epsilon_b:
+  276ec38a1a4d7395ea333b666f7a6a97a692fea5
+
+Exact rational lower bounds computed from the pinned rational inputs:
+
+epsilon_rank_lower =
+2023348643019453223281605469643997
+/
+18523452292665932310000000000000000000
+> 1/10000.
+
+epsilon_I_lower =
+7183056261912019262349968584927121115448549350379510207683963082825617
+/
+27606985387162255149739023449108101809804435888681546220650096895197184
+> 1/10000.
+
+epsilon_b_lower =
+192306081800235320407772984195293136599093477815932140114397910055571
+/
+13803492693581127574869511724554050904902217944340773110325048447598592
+> 1/10000.
+
+epsilon_far(4,1)>=913/500000>1/10000.
+
+Therefore:
+epsilon0=min(epsilon_I,epsilon_far,epsilon_rank)>1/10000,
+epsilon_b>1/10000,
+so the full fixed-instance intersection is certified on
+0<=epsilon<1/10000.
+
+Checker result before archival:
+PASS: exact-rational downstream comparisons.
+Only standard-library Fraction arithmetic is used. The checker
+does not regenerate source root brackets, F3 grid, or I.47 B&B tree;
+those remain pinned source dependencies and are not falsely claimed
+as rerun by this script.
+
+Status:
+- Supplemental audit only; not a new research checkpoint.
+- Claude adversarial review is the next independent review stage.
+- No S8.12 phase promotion.
+- No Frozen Core/Frozen Architecture change.
+- No architecture integration.
+- No delta_spec / delta_spec^(pad) identification.
