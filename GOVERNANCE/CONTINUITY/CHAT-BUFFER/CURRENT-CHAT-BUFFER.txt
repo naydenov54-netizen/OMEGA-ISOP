@@ -3384,3 +3384,73 @@ status change.
 NO scientific promotion based on this audit.
 CURRENT-CHAT-BUFFER REMAINS OPEN.
 ======================================================================
+
+
+======================================================================
+N2 PREPROCESSING EXTREMUM REDUCTION — 2026-12-24
+======================================================================
+
+Scope:
+Independent preprocessing audit of N2-B.1/B.2 before interval
+implementation. No numerical epsilon_far certificate is claimed.
+
+For fixed d>=3, n=d-1, s0=kappa/2, s1=(s0+ln(d))/2,
+let x_s solve
+  h(x_s)+(1-x_s)*ln(n)=s,
+and define
+  R_s=n*x_s/(1-x_s),
+  L_s=ln(R_s),
+  M_s=R_s-1-ln(R_s).
+
+Since x_s decreases with s, R_s decreases with s.
+
+1. L extrema:
+  Lmax=L_(s0),
+  Lmin=L_(s1).
+
+2. rho0 extremum:
+  rho0=min_I M_s/(2*n*L_s)
+       =M_(s1)/(2*n*L_(s1)).
+Proof: q(R)=M(R)/ln(R) is strictly increasing for R>1, since
+  q'(R)=[R*ln(R)-R+1]/[R*ln(R)^2]>0.
+The numerator is positive because g(R)=R*ln(R)-R+1,
+g(1)=0 and g'(R)=ln(R)>0.
+
+3. c0 extremum:
+  c0=min_I y_s*M_s
+     =M_(s1)/(R_(s1)+n),
+because x=R/(R+n), y=(1-x)/n=1/(R+n), and
+  d/dR [M(R)/(R+n)]
+   =[n-n/R+ln(R)]/(R+n)^2>0
+for R>1.
+
+Thus no one-dimensional optimization is required for
+rho0, Lmax, Lmin or c0. They reduce to x0=x_(s0) and
+x_min=x_(s1), followed by outward-rounded elementary interval
+operations. The remaining constants are then obtained in order:
+  C=2*(1+n*rho0)/n,
+  r0=min{
+    (x_min-1/d)/2,
+    c0/[2*(2*d/n+C*Lmax)],
+    rho0^2*(1-x0)/(2*Lmax)
+  }.
+
+Certified root enclosure:
+- x0 is the unique root of phi_d(x)=s0.
+- x_min is the unique root of phi_d(x)=s1.
+For rational kappa, s0 is rational. Since s1 contains ln(d),
+first enclose s1 by rational endpoints [s1_lo,s1_hi], isolate
+the roots for both rational targets separately using N2-B.2,
+then combine them by monotonicity:
+  x_(s1_hi) <= x_min <= x_(s1_lo).
+All endpoint logarithms and arithmetic must remain outward-rounded.
+
+This closes the preprocessing optimization layer analytically.
+It does NOT implement N2-B.2, certify the interval extension
+over the two-dimensional domain, or provide L_cert/U_cert for
+epsilon_far. The d=3,kappa=1 numerical work remains a pilot
+candidate only; exploratory floating-point values are not proof.
+
+No checkpoint/status upgrade, no architecture integration,
+no Frozen Core/Frozen Architecture changes, and no change to
+canonical definitions.
