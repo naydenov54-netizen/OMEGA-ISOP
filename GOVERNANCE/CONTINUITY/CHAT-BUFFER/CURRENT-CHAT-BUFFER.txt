@@ -3765,3 +3765,72 @@ Repository research artifacts:
 
 CURRENT-CHAT-BUFFER REMAINS OPEN.
 ======================================================================
+
+
+======================================================================
+S8.12 CONDITIONAL EXPLICIT PURITY-GAP INVERSION — 2026-12-24
+======================================================================
+
+A standalone supplemental derivation was added:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-CONDITIONAL-EXPLICIT-PURITY-GAP-INVERSION-2026-12-24-v0.1.txt
+
+Initial artifact commit:
+35bfc9609a3eb04cb6b9047347576fe703c5191f
+
+A source-dimension distinction was corrected immediately after
+read-back:
+- b^M: q positive beta_B eigenvalues padded to d*q coordinates
+  for the I.57 Mirsky comparison against P=p tensor t' on d*q cells;
+- b^pad: q positive beta_B eigenvalues padded to d*ceil(q/d)
+  coordinates after grouping, used in delta_spec^(pad).
+
+These are distinct vectors and dimensions. The artifact was
+updated and read back.
+
+Current artifact Git blob SHA-1:
+07e379d4ad12206479329de0e41a320de636c956
+
+Current correction commit:
+d5619b8a4d67769cef0eef06ca3b6d77f1fb4957
+
+Read-back confirmed:
+- exact composite domain d>=3, q finite, 0<kappa<2*ln(d),
+  0<=epsilon<epsilon0 and epsilon<=epsilon_b;
+- A_new=4/c0+1/(a_d*Lmin);
+- B_new=sqrt(4*Lmax/[c0*(1-x0)])
+  +(2+1/b_d)*sqrt(2/a_d);
+- R_new(delta)=[2*delta/(B_new+sqrt(B_new^2+4*A_new*delta))]^2;
+- G_new(delta)=min(epsilon_*,R_new(delta));
+- statewise epsilon>=G_new(delta)>0 for positive relevant defect;
+- compactness transfers this to the attained fixed-marginal
+  maximum;
+- when d does not divide q, delta_spec^(pad)>0 by support-count
+  obstruction; it is not identified with canonical delta_spec;
+- for d=4,kappa=1, epsilon0>1/10000 and epsilon_b>1/10000,
+  so epsilon_*=1/10000 is admissible.
+
+Adversarial review of the derivation:
+- scalar inversion is algebraically correct;
+- the large-epsilon / in-domain case split is complete;
+- compactness argument is valid in finite dimension;
+- support-divisibility argument is valid for 0<kappa<2*ln(d);
+- source domains and coefficient composition match I.57, I.65
+  and S8.12-10.
+No fatal defect found in the supplemental derivation under
+its stated source assumptions.
+
+CLASSIFICATION:
+Conditional variational purity-gap consequence:
+DERIVED UNDER THE COMPOSITE DOMAIN.
+General elementary numerical purity-gap constant:
+NOT ESTABLISHED.
+Original S8.12 spectral-stability checkpoint remains
+INCOMPLETE / CANDIDATE PROOF.
+No checkpoint promotion, Worklist or Active State update,
+Frozen Core/Frozen Architecture change, or architecture
+integration.
+
+======================================================================
+END S8.12 CONDITIONAL PURITY-GAP ADDENDUM
+======================================================================
