@@ -1,0 +1,144 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10 / I.68
+DIMENSION-INDEPENDENT PINSKER–PURITY REDUCTION
+DATE: 2026-12-25
+VERSION: v0.1
+CLASSIFICATION: SUPPLEMENTAL PROVED LEMMA; NOT A CHECKPOINT
+STATUS: PROVED UNDER STATED CONDITIONS
+
+======================================================================
+1. SCOPE
+======================================================================
+
+This note remains entirely inside the existing RL-027 / S8.12 /
+S812-10 / I.68 research line.
+
+It does not create a new research line, register, axiom, or
+architecture component. It does not modify Frozen Core or Frozen
+Architecture. It does not promote the general I.68 status.
+
+Purpose:
+generalize the binary Pinsker-to-purity step used in the fixed
+d=3, kappa=3ln(2) global K_far proof.
+
+======================================================================
+2. DIMENSION-INDEPENDENT KL–PURITY LEMMA
+======================================================================
+
+Let n>=2 and let z=(z_1,...,z_n) be a probability vector.
+Let u_n=(1/n,...,1/n), and define:
+
+D(z||u_n)=SUM_i z_i*ln(n*z_i)
+        =ln(n)-H(z).
+
+Then:
+
+SUM_i (z_i-1/n)^2 <= D(z||u_n).                 (2.1)
+
+PROOF.
+
+Set e_i=z_i-1/n. Then SUM_i e_i=0.
+Let A=SUM_{e_i>0} e_i=SUM_{e_i<0}(-e_i)
+ =||e||_1/2.
+
+Since the sum of squares of nonnegative numbers is at most
+the square of their sum, separately on the positive and negative
+coordinates:
+
+SUM_i e_i^2
+ <= A^2+A^2
+ =2*A^2
+ =||e||_1^2/2.
+
+Pinsker's inequality with natural logarithms gives:
+
+D(z||u_n)>=||z-u_n||_1^2/2.
+
+Combining:
+
+D(z||u_n)>=||z-u_n||_2^2
+          =SUM_i(z_i-1/n)^2.
+
+This proves (2.1). Boundary coordinates follow by continuity.
+
+For n=2, (2.1) is precisely the binary Pinsker-to-purity
+coefficient used in the earlier fixed-instance proof.
+
+======================================================================
+3. GENERAL I.68 RESIDUAL REDUCTION
+======================================================================
+
+Put:
+d=n+1,
+f(u)=h(u)+(1-u)*ln(n),
+f(x_s)=s,
+g_n(u)=ln(n*u/(1-u)),
+delta=x_s-t.
+
+Let z be the normalized tail in:
+a=(t,(1-t)z_1,...,(1-t)z_n),
+so that:
+s=h(t)+(1-t)*H(z).
+
+The entropy identity is:
+
+(1-t)*D(z||u_n)
+ =f(t)-f(x_s)
+ =integral_t^x_s g_n(u)du.
+
+The purity decomposition is exact:
+
+F_d(s)-[t^2+(1-t)^2*SUM_i z_i^2]
+ =delta*((n+1)*(x_s+t)-2)/n
+  -(1-t)^2*SUM_i(z_i-1/n)^2.
+
+Applying (2.1) yields:
+
+G(s,t)>=delta*((n+1)*(x_s+t)-2)/n
+ -(1-t)*integral_t^x_s ln(n*u/(1-u))du.       (3.1)
+
+This is valid for every n>=2 and every admissible I.68 pair
+for which the displayed normalized-tail identities hold.
+
+For n=2, (3.1) recovers the binary Pinsker residual estimate.
+
+======================================================================
+4. LIMITATION: NOT A GLOBAL CLOSURE
+======================================================================
+
+Inequality (3.1) is not by itself proved positive on the full
+general K_far for arbitrary d and kappa.
+
+It is a valid reduction, not a global lower-bound certificate.
+The sign of its right-hand side must still be controlled using
+the exact K_far constraints and, where needed, the sharper
+entropy-purity or capped-tail envelope.
+
+No universal strict positive constant L(d,kappa) is claimed here.
+
+The fixed-instance result:
+epsilon_far(3,3ln(2))>=1/16,200,000
+remains separately proved and unchanged.
+
+======================================================================
+5. STATUS AND GOVERNANCE
+======================================================================
+
+PROVED:
+- For every n>=2, D(z||u_n)>=||z-u_n||_2^2.
+- The exact general-dimensional residual identity.
+- The general-dimensional lower estimate (3.1).
+- Recovery of the binary estimate at n=2.
+
+OPEN:
+- Positivity of (3.1) on the full general K_far.
+- A sharper dimension-dependent or capped-tail estimate sufficient
+  for a quantitative general-d closure.
+- Explicit general L(d,kappa).
+
+No checkpoint.
+No scientific status promotion.
+No new research line or register.
+No new axiom.
+No Frozen Core/Frozen Architecture modification.
+No architecture integration.
