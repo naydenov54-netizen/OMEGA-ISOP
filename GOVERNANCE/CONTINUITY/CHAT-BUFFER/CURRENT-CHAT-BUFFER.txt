@@ -534,3 +534,79 @@ GOVERNANCE/CONTINUITY/OI-RL-027-CONTINUITY-MASTER-HANDOFF-v1.0.txt
 Не е създаден научен checkpoint и не е повишен научен статус.
 Това е административна консолидация на оперативния протокол по изрично искане на потребителя.
 ------------------------------------------------------------
+
+
+------------------------------------------------------------
+I.68 — SESSION CONTINUATION: BINARY-KL REFINEMENT OF THE FAR GAP
+DATE: 2026-12-25
+STATUS: PROVED POINTWISE LOWER ESTIMATE / GLOBAL POSITIVITY OPEN
+------------------------------------------------------------
+
+Continue from the exact S8.12-10 far-region objective:
+K_far={(s,t): s in [s0,s1], 1/d<=t<=x_s-r0, h(t)<=s},
+G(s,t)=F_d(s)-t^2-(1-t)^2*F_(d-1)(v_s(t)),
+where x=x_s, n=d-1, delta=x-t, and
+L=ln((n-1)*x/(1-x)).
+
+For the comparison vector q=(t,(1-t)z), with H(q)=s and
+z chosen as the entropy-purity extremizer in dimension n,
+the exact KL identity and chain rule give:
+D(q||alpha_s)=delta*L
+             =D_Bern(t||x)+(1-t)*D(z||u_n).
+
+By binary Pinsker (natural logarithms):
+D_Bern(t||x)>=2*delta^2.
+Hence:
+D(z||u_n)<=(delta*L-2*delta^2)/(1-t).
+
+By Pinsker again:
+||z-u_n||_2^2<=2*D(z||u_n).
+
+Using the exact purity-gap decomposition
+G(s,t)=B(x)-B(t)-(1-t)^2*||z-u_n||_2^2,
+B(v)=v^2+(1-v)^2/n,
+and
+B(x)-B(t)=delta*(d*(x+t)-2)/n,
+we obtain the proved pointwise estimate:
+G(s,t)>=delta*Psi_d(x,delta),
+
+where
+Psi_d(x,delta)=
+(d*(2*x-delta)-2)/(d-1)
+-2*(1-x+delta)*L
++4*(1-x+delta)*delta.
+
+For fixed x this is a strictly convex quadratic in delta:
+Psi_d(x,delta)=C0(x)+C1(x)*delta+4*delta^2,
+C0(x)=(2*d*x-2)/(d-1)-2*(1-x)*L,
+C1(x)=-d/(d-1)-2*L+4*(1-x).
+Its unconstrained vertex is delta_v=-C1(x)/8.
+
+This is a genuine strengthening of the earlier crude Pinsker route:
+the positive binary relative-entropy term is retained instead of
+being discarded. It is an analytic inequality, not a numerical
+observation.
+
+LIMITATION:
+The new estimate does not yet prove Psi_d>0 on the entire K_far.
+Therefore it does not yet yield epsilon_far(d,kappa)>=L(d,kappa)>0
+on the full parameter domain. No elementary global lower bound,
+no strongest closed subdomain classification, and no scientific
+status upgrade are claimed.
+
+NEXT EXACT OPERATION:
+Use the exact K_far constraints and the quadratic vertex formula
+to determine the maximal parameter subdomain on which
+inf_{(s,t) in K_far} Psi_d(x_s,x_s-t)>0 can be certified by
+elementary endpoint bounds. Explicitly track x_s, r0, s0, s1 and
+the entropy feasibility h(t)<=s. If Psi_d can be nonpositive on
+an admissible portion, isolate that portion and do not claim the
+pointwise estimate closes it.
+
+No rerun of I.57/I.63/I.65/I.66/I.67.
+No reopening of grouping/Mirsky compatibility.
+No rerun of the fixed d=4,kappa=1 certificate.
+No identification of delta_spec with delta_spec^(pad).
+No Frozen Core/Frozen Architecture change or integration.
+No checkpoint or status promotion.
+------------------------------------------------------------
