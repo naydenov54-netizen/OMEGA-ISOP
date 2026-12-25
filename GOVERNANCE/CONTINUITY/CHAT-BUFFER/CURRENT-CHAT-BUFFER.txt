@@ -417,3 +417,91 @@ unconstrained tail envelope has been established.
 No explicit L(d,kappa)>0 has been proved.
 No checkpoint, status promotion, or architecture change.
 ------------------------------------------------------------
+
+
+------------------------------------------------------------
+I.68 — SESSION CONTINUATION: CURVATURE ANALYSIS AND FAILED GLOBAL BOUND
+DATE: 2026-12-25
+STATUS: CURVATURE RESULT PROVED; ELEMENTARY epsilon_far OPEN
+------------------------------------------------------------
+
+This session continued the explicit elementary lower-bound task I.68.
+No research checkpoint or scientific status promotion was created.
+
+For n>=2, define
+y=(1-x)/(n-1),
+L=ln((n-1)*x/(1-x)),
+A=(n*x-1)/(n-1),
+v=h(x)+(1-x)*ln(n-1),
+F_n(v)=x^2+(1-x)^2/(n-1).
+
+The derivative identities are:
+dx/dv=-1/L,
+F_n'(v)=-2*A/L,
+F_n''(v)=2*(A'*L-A*L')/L^3,
+A'=n/(n-1),
+L'=1/[x*(1-x)].
+
+Equivalently:
+F_n''(v)
+=2*[n*L-(n*x-1)/(x*(1-x))]/[(n-1)*L^3].
+
+Define:
+T_n(x)=n*x*(1-x)*L-(n*x-1).
+Then sign(F_n''(v))=sign(T_n(x)).
+
+Derivative:
+T_n'(x)=n*(1-2*x)*L.
+
+For n=2, x in (1/2,1): T_2 is strictly decreasing from 0 and hence negative; F_2''(v)<0 throughout the interior.
+
+For n>=3:
+T_n(1/n)=0;
+T_n'(x)>0 on (1/n,1/2);
+T_n'(x)<0 on (1/2,1);
+T_n(1/2)>0;
+lim[x->1]T_n(x)=-(n-1)<0.
+Therefore there is exactly one x_c(n) in (1/2,1) solving
+n*x_c*(1-x_c)*ln((n-1)*x_c/(1-x_c))=n*x_c-1.
+The curvature signs are:
+F_n''(v)<0 when x>x_c(n);
+F_n''(v)=0 when x=x_c(n);
+F_n''(v)>0 when 1/n<x<x_c(n).
+Since x decreases as v increases, F_n is concave for v<v_c and convex for v>v_c, where v_c=h(x_c)+(1-x_c)*ln(n-1).
+
+This proves a unique inflection point for n>=3. It disproves global concavity for n>=3. For n=2 global strict concavity holds in the interior.
+
+A valid piecewise upper envelope can be formed using:
+- the tangent at v_c on the concave interval [0,v_c];
+- the chord joining (v_c,F_n(v_c)) to (ln(n),1/n) on the convex interval [v_c,ln(n)].
+This is analytically justified but depends on the implicit transcendental root x_c(n), so it is not yet the requested elementary closed expression. It has NOT yet been inserted and proven positive on the full K_far.
+
+FAILED CANDIDATE — DO NOT REUSE:
+The proposed inequality F_n(v)<=exp(-v) is false. Shannon/Renyi-2 gives
+H(z)>=-ln(sum_i z_i^2),
+hence sum_i z_i^2>=exp(-H(z)), so the correct direction for the envelope is
+F_n(v)>=exp(-v).
+This is a lower bound, not an upper bound, and cannot be substituted into G(s,t) to prove a positive lower bound. The earlier global tangent proposal
+F_n(v)<=1/n+(2/n)*(ln(n)-v)
+was also already refuted by n=3, x=1/2 and must not be reused.
+
+Current I.68 status:
+- Exact far-region compactness positivity: PROVED in S812-10 under its stated setup, but only variationally explicit.
+- Unique-curvature-change result above: PROVED analytically.
+- Implicit-root piecewise upper envelope: PROVED as an envelope construction, but not an elementary closed-form bound.
+- Explicit elementary L(d,kappa)>0 for general d>=3 and 0<kappa<2*ln(d): NOT ESTABLISHED.
+- Positivity of the lower residual after substituting the piecewise envelope into G over all K_far: NOT ESTABLISHED.
+
+Exact blocker:
+Find an elementary explicit upper bound for F_n(v) whose substitution into
+G(s,t)=F_d(s)-t^2-(1-t)^2*F_n(v_s(t))
+leaves a strictly positive explicit residual over the entire original K_far, or prove a strongest exact subdomain where this succeeds.
+
+Next valid action:
+Seek a root-free elementary piecewise upper envelope for F_n(v), prove its direction and domain analytically, then test the resulting residual symbolically on the exact K_far constraints. Do not rely on numerical optimization as proof and do not claim a positive epsilon_far bound until the full residual is proved.
+
+No repository research checkpoint, no scientific status promotion, no Frozen Core/Frozen Architecture change, no architecture integration. This is a continuity-only update.
+------------------------------------------------------------
+
+SESSION-CLOSE PROTOCOL CLARIFICATION:
+The permanent Master Handoff and CHAT-BUFFER README now contain a mandatory dual-channel session-close rule: update and read back CURRENT-CHAT-BUFFER.txt at every session end, and provide a standalone Android-copyable SESSION HANDOFF block in every final session response. A continuity-only commit is not a research checkpoint.
