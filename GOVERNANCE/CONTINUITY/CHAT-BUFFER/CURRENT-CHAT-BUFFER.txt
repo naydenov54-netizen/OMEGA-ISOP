@@ -1565,3 +1565,59 @@ No checkpoint or status promotion.
 No Frozen Architecture/Core modification.
 No architecture integration.
 ------------------------------------------------------------
+
+
+------------------------------------------------------------
+I.68 — ANALYTIC LOWER BOUND FOR A_n AND RATIO-BRANCH MONOTONICITY
+DATE: 2026-12-25
+STATUS: CONDITIONAL BRANCH MONOTONICITY LEMMA PROVED;
+        GENERAL CAPPED GAP OPEN
+------------------------------------------------------------
+
+Let n>=2 and 1/(n+1)<=X<=1/2. Set y=n*X/(1-X), so
+1<=y<=n. Then:
+A_n(X)=((n+1)*X-1)/(n*ln(n*X/(1-X)))
+     =(y-1)/((n+y)*ln(y)).
+
+The derivative has the sign of:
+phi(y)=(n+1)*ln(y)-(y-1)*(n+y)/y.
+Since:
+phi(1)=0,
+phi'(y)=-(y-1)*(y-n)/y^2>=0 on [1,n],
+A_n is increasing and:
+A_n(X)>=1/(n+1)=1/d,
+strictly for X>1/d.
+
+Combining with the existing q_m bounds gives the sufficient
+whole-branch condition:
+(1-t)*M*C_m<1/d,
+where C_1=1/2 and C_m=1/ln(m+1) for m>=2.
+Under X in [1/d,1/2], this implies R_r>0 throughout the
+interior ratio branch.
+
+APPLICATIONS:
+1. d=3, n=2, kappa=3*ln(2): the exact domain has X>2/5.
+The only two-free-value interior pattern is (k,m)=(0,1).
+Its existence requires 1<2*c, hence c>1/2. Therefore:
+(1-t)*M*q_1(r)=q_1(r)/(1+c)<(1/2)*(2/3)=1/3,
+while A_2(X)>1/3. Thus R_r>0 on the entire interior branch.
+At c=1/2 the branch degenerates to r=1.
+This is a ratio-branch closure for the fixed d=3 instance,
+not a new general K_far theorem.
+
+2. d=4, n=3, pattern (k,m)=(1,1): interior existence
+requires 1-c<2*c, i.e. c>1/3. Hence:
+(1-t)*M=(1-c)/(1+c)<1/2,
+so (1-t)*M*q_1(r)<1/4. Thus R_r>0 on this branch
+whenever X>1/4.
+
+UNRESOLVED:
+For d=4, patterns (k,m)=(0,1) and (0,2) are not closed
+by this estimate. No sign is asserted for them. The generic
+condition is sufficient, not necessary. Full K_far capped
+positivity and general d/arbitrary kappa remain OPEN.
+
+No checkpoint, status promotion, new line/register/axiom,
+Frozen Architecture/Core modification, or architecture
+integration.
+------------------------------------------------------------
