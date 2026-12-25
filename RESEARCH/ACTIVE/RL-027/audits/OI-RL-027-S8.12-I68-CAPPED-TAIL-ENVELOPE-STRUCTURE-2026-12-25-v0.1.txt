@@ -1,0 +1,224 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10 / I.68
+CAPPED-TAIL ENTROPY-PURITY ENVELOPE: FEASIBILITY, EXTREMIZER STRUCTURE,
+AND EXACT d=3 POINTWISE CLOSURE
+DATE: 2026-12-25
+VERSION: v0.1
+CLASSIFICATION: SUPPLEMENTAL MATHEMATICAL RESULT; NOT A CHECKPOINT
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+ARCHITECTURE INTEGRATION: NONE
+
+======================================================================
+1. EXACT CAPPED ENVELOPE
+======================================================================
+
+For n>=2 and c>=1/n, define:
+Delta_(n,c)={z in [0,c]^n : SUM_i z_i=1}.
+
+For every feasible entropy v, define:
+F_n_cap(v,c)=max{SUM_i z_i^2 :
+                  z in Delta_(n,c), H(z)=v}.
+
+This is an exact constrained maximum, not an approximation.
+Compactness guarantees that the maximum is attained whenever
+the entropy level set is nonempty.
+
+Put:
+c_eff=min(c,1),
+k=floor(1/c_eff),
+r=1-k*c_eff.
+
+The vector
+w=(c_eff repeated k times, r, then zeros)
+majorizes every vector in Delta_(n,c). Therefore it has
+minimum entropy. The uniform vector is feasible because
+c>=1/n and has maximum entropy ln(n).
+
+Since Delta_(n,c) is compact and connected and H is continuous,
+its entropy image is the full interval:
+[H_min(n,c), ln(n)], where
+H_min(n,c)=-k*c_eff*ln(c_eff)-r*ln(r),
+with 0*ln(0)=0.
+
+Consequently:
+F_n_cap(v,c) is defined iff
+H_min(n,c)<=v<=ln(n).
+
+This is the exact nonempty-domain condition.
+
+======================================================================
+2. STRUCTURE OF A MAXIMIZER
+======================================================================
+
+Claim:
+At a maximizer of F_n_cap(v,c), the free positive coordinates
+(strictly between 0 and c) have at most two distinct values.
+If there are two, the larger value occurs at most once.
+
+Proof:
+Fix the support and the set of coordinates at the cap c.
+If all remaining free coordinates are equal, the claim holds.
+
+Otherwise the gradients of the two equality constraints
+SUM z_i=1 and H(z)=v are independent on the free coordinates.
+Lagrange multipliers for maximizing P(z)=SUM z_i^2 give:
+2*z_i + lambda*ln(z_i) + C = 0
+for every free coordinate.
+
+The scalar function
+g(u)=2*u+lambda*ln(u)+C
+has at most two positive roots:
+if lambda>=0 it is strictly increasing;
+if lambda<0 it is strictly convex, with one turning point.
+
+If two roots x<y occur, then lambda<0 and
+g'(y)=2+lambda/y>0.
+
+The Hessian of the Lagrangian P-lambda*H-mu*(SUM z_i-1)
+on a free coordinate is 2+lambda/z_i.
+If y occurred in two free coordinates i,j, the direction
+e_i-e_j would be tangent to both equality constraints:
+its sum is zero and the entropy derivative cancels because
+z_i=z_j=y.
+
+The second variation in this direction would be:
+2*(2+lambda/y)>0,
+contradicting the second-order necessary condition for a
+constrained local maximum.
+
+Thus y occurs at most once.
+
+The argument applies on every fixed support/cap face.
+Boundary coordinates are recorded as zero or c.
+
+======================================================================
+3. FINITE PATTERN REDUCTION
+======================================================================
+
+Every maximizer is therefore represented by one of the
+following finite patterns:
+(c repeated k times, y optionally once,
+ x repeated m times, zeros completing dimension n),
+
+where:
+0<x<y<c when both x and y occur,
+and the all-equal-free case is represented without y.
+
+For the two-free-value pattern the scalar equations are:
+k*c + m*x + y = 1,
+-k*c*ln(c)-m*x*ln(x)-y*ln(y)=v,
+with objective:
+P=k*c^2+m*x^2+y^2.
+
+For the one-free-value pattern:
+k*c+m*x=1,
+-k*c*ln(c)-m*x*ln(x)=v,
+with objective:
+P=k*c^2+m*x^2.
+
+The integer multiplicities k,m and the number of zeros range
+over finitely many possibilities for fixed n.
+Thus F_n_cap reduces to a finite comparison of one-dimensional
+implicit candidate branches, plus endpoint cases.
+
+This is an exact structural reduction. It is NOT a closed
+root-free formula for arbitrary n,c,v.
+
+======================================================================
+4. EXACT BINARY CASE AT THE REALIZABLE OBSTRUCTION
+======================================================================
+
+Take:
+d=3, n=2,
+kappa=3*ln(2),
+s=(3/2)*ln(2),
+t=5/12,
+c=t/(1-t)=5/7.
+
+The tail entropy is:
+v=(12/7)*[(3/2)*ln(2)-h(5/12)].
+
+Certified intervals:
+0.6180471<v<0.6180472,
+0.61749106<h(692/1000)<0.61749107,
+0.61829820<h(691/1000)<0.61829821,
+0.5982695<h(5/7)<0.5982696.
+
+They imply:
+h(692/1000)<v<h(691/1000),
+and h(5/7)<v<ln(2).
+
+Since h is strictly decreasing on [1/2,1], there is a unique
+q in (691/1000,692/1000) with h(q)=v.
+
+For n=2 every probability vector of entropy v is a permutation
+of (q,1-q). Since q<692/1000<5/7=c, the cap is inactive.
+Therefore the exact capped maximum is:
+F_2_cap(v,5/7)=q^2+(1-q)^2.
+
+The displayed logarithm/entropy intervals can be certified
+using:
+ln(u)=2*SUM_{j=0}^{N-1} z^(2j+1)/(2j+1)+R_N,
+z=(u-1)/(u+1),
+|R_N|<=2*|z|^(2N+1)/[(2N+1)*(1-z^2)],
+with rational interval arithmetic (for example N=40).
+
+======================================================================
+5. POSITIVE POINTWISE GAP AT THE OLD OBSTRUCTION
+======================================================================
+
+Since q<692/1000=173/250 and q>1/2,
+q^2+(1-q)^2 is increasing in q, so:
+F_2_cap(v,5/7)
+<(173/250)^2+(77/250)^2
+=17929/31250.
+
+Also:
+F_3(s)=3/8.
+
+Hence the capped-tail residual at this exact point satisfies:
+F_3(s)-t^2-(1-t)^2*F_2_cap(v,5/7)
+>
+3/8-(5/12)^2-(7/12)^2*(17929/31250)
+=3081/500000
+>0.
+
+Thus the old Cauchy-Jensen residual was negative at this point,
+but the exact capped entropy-purity envelope gives a strictly
+positive pointwise gap, with the explicit rational lower bound
+3081/500000.
+
+This is a pointwise closure only. It does NOT prove a uniform
+positive lower bound over the full K_far or for general d.
+
+======================================================================
+6. STATUS AND NEXT ACTION
+======================================================================
+
+PROVED:
+- Exact feasibility interval for F_n_cap(v,c).
+- Majorization characterization of the minimum-entropy
+  capped vector.
+- At most two distinct free positive values at a maximizer.
+- If two free values occur, the larger occurs at most once.
+- Finite pattern / one-dimensional implicit reduction.
+- Exact binary F_2_cap at d=3 obstruction point.
+- Strict pointwise gap >3081/500000 at that point.
+
+OPEN:
+- A root-free closed upper envelope valid for all n,c,v.
+- A uniform positive residual over the entire exact K_far.
+- General-d explicit L(d,kappa)>0.
+- Efficient analytic comparison of all capped candidate
+  branches over the full parameter domain.
+
+IMPORTANT LIMITATION:
+The cap is inactive at the d=3 point t=5/12, because
+q<0.692<5/7. The improvement there comes from the exact
+binary entropy-purity relation, not from cap activation.
+Do not claim that the cap alone repairs the residual.
+
+No checkpoint.
+No scientific status promotion.
+No Frozen Core/Frozen Architecture modification.
+No architecture integration.
