@@ -1,0 +1,253 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10 / I.68
+D=3 GLOBAL K_far EXPLICIT GAP FOR kappa=3*ln(2)
+DATE: 2026-12-25
+VERSION: v0.1
+CLASSIFICATION: SUPPLEMENTAL MATHEMATICAL RESULT; NOT A CHECKPOINT
+STATUS: FIXED-INSTANCE GLOBAL ANALYTIC LOWER BOUND PROVED
+
+======================================================================
+1. SCOPE AND EXACT OBJECTIVE
+======================================================================
+
+Fix:
+d=3, n=2, kappa=3*ln(2),
+s0=kappa/2=3/2*ln(2),
+s1=(s0+ln(3))/2,
+I=[s0,s1].
+
+For s in I, let x=x_s be the unique solution of
+f(x)=s,
+f(x)=h(x)+(1-x)*ln(2),
+with 1/3<x<=1/2.
+Write:
+F3(s)=x^2+(1-x)^2/2.
+
+The exact far set is:
+K_far={(s,t):
+ s in I,
+ 1/3<=t<=x_s-r0,
+ h(t)<=s
+}.
+
+For (s,t) in K_far define:
+v=(s-h(t))/(1-t),
+G(s,t)=F3(s)-t^2-(1-t)^2*F2(v).
+
+The K_far constraints imply 0<=v<=ln(2). Let q in [1/2,1]
+be the unique solution h(q)=v. Then:
+F2(v)=q^2+(1-q)^2.
+
+We prove the explicit fixed-instance bound:
+G(s,t)>1/16,200,000
+for every (s,t) in the exact K_far.
+Consequently:
+epsilon_far(3,3*ln(2))>=1/16,200,000.
+
+No claim is made for general d or general kappa.
+
+======================================================================
+2. UNIFORM RANGE FOR x_s AND THE LOCALIZATION CONSTANT r0
+======================================================================
+
+At s=s0:
+f(1/2)=3/2*ln(2), hence x_(s0)=1/2.
+
+The function f is strictly decreasing on (1/3,1), because
+f'(x)=ln((1-x)/(2*x))<0 for x>1/3.
+
+We show x_min:=x_(s1)>2/5.
+It is enough to show f(2/5)>s1, equivalently:
+h(2/5)>(3/20)*ln(2)+(1/2)*ln(3).
+
+Certified coarse rational intervals:
+h(2/5)>0.673,
+ln(2)<0.694,
+ln(3)<1.099.
+Thus the right side is less than
+(3/20)*0.694+(1/2)*1.099=0.6536<0.673.
+These intervals follow from the positive atanh logarithm series
+ln(q)=2*SUM_{j=0}^{N-1} z^(2j+1)/(2j+1)+R_N,
+z=(q-1)/(q+1),
+0<R_N<2*z^(2N+1)/((2N+1)*(1-z^2)),
+for q>1, with rational arithmetic (N=20 suffices for the
+displayed coarse bounds).
+
+Therefore:
+2/5<x_min<=x_s<=1/2.
+
+Put:
+R_s=2*x_s/(1-x_s),
+L_s=ln(R_s),
+M_s=R_s-1-L_s,
+y_s=(1-x_s)/2.
+
+Then:
+4/3<R_s<=2,
+ln(4/3)<L_s<=ln(2),
+M_s>=4/3-1-ln(4/3)>1/3-0.288=9/200,
+y_s>=1/4.
+
+The function M(R)/ln(R) is increasing for R>1:
+d/dR[(R-1-ln(R))/ln(R)]
+=[R*ln(R)-R+1]/[R*(ln(R))^2]>0.
+Hence, using ln(2)>2/3:
+M_s/L_s <=(1-ln(2))/ln(2)<1/2.
+
+The exact localization definitions from the S8.12-10 source are:
+rho0=min_(s in I) M_s/(4*L_s),
+C=1+2*rho0,
+Lmax=max_(s in I) L_s=ln(2),
+c0=min_(s in I) y_s*M_s,
+r0=min{
+ (x_min-1/3)/2,
+ c0/[2*(3+C*Lmax)],
+ rho0^2*(1-x_(s0))/(2*Lmax)
+}.
+
+The preceding rational bounds imply:
+rho0>(9/200)/(4*0.694)=45/2776>1/63,
+rho0<1/8,
+C<5/4,
+c0>(1/4)*(9/200)=9/800.
+
+Therefore the three entries in the minimum defining r0 satisfy:
+
+(1) (x_min-1/3)/2>1/30.
+
+(2) c0/[2*(3+C*Lmax)]
+   >(9/800)/[2*(3+(5/4)*0.694)]
+   >9/6400
+   >1/12000.
+
+(3) rho0^2*(1-x_(s0))/(2*Lmax)
+   >(1/63)^2*(1/2)/(2*0.694)
+   =125/1,377,243
+   >1/12000.
+
+Thus:
+r0>1/12000.
+
+For every (s,t) in K_far, with x=x_s:
+1/3<=t<=x-r0<x<=1/2.
+Set:
+delta=x-t,
+X=x-1/3,
+T=t-1/3.
+Then:
+delta>=r0,
+X>1/15,
+0<=T<1/6.
+
+======================================================================
+3. EXACT BINARY ENTROPY REDUCTION
+======================================================================
+
+Since h(q)=v:
+s=h(t)+(1-t)*h(q)
+ =h(x)+(1-x)*ln(2).
+
+Rearranging:
+(1-t)*(ln(2)-h(q))
+ =h(t)-h(x)+(x-t)*ln(2)
+ =integral from t to x of g(u) du,
+where:
+g(u)=ln(2*u/(1-u)).
+
+For q in [1/2,1], binary relative entropy gives:
+D(q||1/2)=ln(2)-h(q)>=2*(q-1/2)^2
+by Pinsker's inequality (natural logarithms).
+
+Consequently:
+2*(1-t)^2*(q-1/2)^2
+ <=(1-t)*integral_t^x g(u)du.
+
+The exact purity gap is:
+G(s,t)
+ =x^2+(1-x)^2/2
+  -t^2-(1-t)^2*(q^2+(1-q)^2).
+
+Using q^2+(1-q)^2=1/2+2*(q-1/2)^2, direct algebra gives:
+G(s,t)
+ =delta*(3*(x+t)/2-1)
+  -2*(1-t)^2*(q-1/2)^2.
+
+Hence:
+G(s,t)>=delta*(3*(x+t)/2-1)
+ -(1-t)*integral_t^x g(u)du.                 (3.1)
+
+======================================================================
+4. SHARP ENOUGH ELEMENTARY INTEGRAL ESTIMATE
+======================================================================
+
+For 1/3<=u<=1/2, put w=u-1/3 in [0,1/6].
+Then:
+u*(1-u)=2/9+w/3-w^2,
+g'(u)=1/[u*(1-u)].
+
+The rational identity:
+(9/2-2*w)*(2/9+w/3-w^2)-1
+ =w*(36*w^2-93*w+19)/18
+shows that:
+g'(u)<=9/2-2*w,
+because 36*w^2-93*w+19>0 on [0,1/6].
+Since g(1/3)=0, integration yields:
+g(u)<=(9/2)*(u-1/3)-(u-1/3)^2.             (4.1)
+
+Integrating (4.1) from t to x:
+integral_t^x g(u)du
+ <=delta*[(9/4)*(X+T)
+          -(1/3)*(X^2+X*T+T^2)].
+
+Also:
+3*(x+t)/2-1=3*(X+T)/2,
+1-t=2/3-T.
+
+Substituting in (3.1) and simplifying exactly:
+G(s,t)>=delta*[
+ (9/4)*T*(X+T)
+ +(1/3)*(2/3-T)*(X^2+X*T+T^2)
+].
+
+Every term in the bracket is nonnegative. Moreover:
+2/3-T>1/2,
+X^2+X*T+T^2>=X^2,
+so:
+G(s,t)>=delta*X^2/6.
+
+Using delta>=r0 and X>1/15:
+G(s,t)>r0/1350>1/(12000*1350).
+
+Therefore:
+G(s,t)>1/16,200,000
+uniformly on the exact K_far.
+
+======================================================================
+5. RESULT AND LIMITATIONS
+======================================================================
+
+PROVED:
+- For d=3 and kappa=3*ln(2), the exact binary tail envelope
+  yields a direct analytic lower bound on the true variational
+  residual throughout the full exact K_far.
+- The bound is:
+  epsilon_far(3,3*ln(2))>=1/16,200,000.
+- The proof uses the exact localization r0 already defined in
+  S8.12-10 and establishes the rational lower estimate
+  r0>1/12000.
+- The proof does not use the capped-tail restriction; it closes
+  the full formal K_far for this fixed parameter pair.
+
+NOT PROVED:
+- No extension to d>=4.
+- No extension to arbitrary kappa.
+- No general elementary L(d,kappa)>0.
+- No change to the original S8.12-10 definitions or assumptions.
+
+This is a supplemental fixed-instance mathematical result only.
+It is not a checkpoint and does not upgrade the scientific status
+of the general I.68 task.
+
+No Frozen Core/Frozen Architecture change.
+No architecture integration.
+======================================================================
