@@ -1,0 +1,619 @@
+OMEGA-ISOP
+RL-027 / S8.12
+INDEPENDENT ADVERSARIAL AUDIT OF PRIMARY PROOFS:
+I.57, I.65 AND S8.12-10
+
+DOCUMENT_ID: OI-RL-027-S8.12-INDEPENDENT-PRIMARY-PROOF-ADVERSARIAL-AUDIT
+DATE: 2026-12-25
+VERSION: v0.1
+TYPE: SUPPLEMENTAL MATHEMATICAL AUDIT
+CLASSIFICATION: NO FATAL MATHEMATICAL DEFECT FOUND UNDER STATED CONDITIONS;
+ONE DIMENSIONAL-PRESENTATION CORRECTION RECORDED
+NOT A RESEARCH CHECKPOINT
+NOT A STATUS PROMOTION
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+ARCHITECTURE INTEGRATION: NONE
+
+REPOSITORY: naydenov54-netizen/OMEGA-ISOP
+BRANCH: main
+LIVE BASE HEAD BEFORE THIS AUDIT: dfc417be8462c5ecf542c2cd3fa80749f4e88d70
+
+======================================================================
+0. PURPOSE, METHOD AND SCOPE
+======================================================================
+
+This audit independently challenges the primary proof chains used
+in the corrected S8.12 composition. It does not merely repeat the
+scalar inversion review from 2026-12-24.
+
+The audit checks:
+- I.57: compatibility penalty, assignment definitions, grouping
+  pushforward, L1 contraction and dimension bookkeeping;
+- I.65: free-grouping construction, support projection, Ky Fan
+  bridge, down-set tail, normalized truncation, Pinsker and
+  lower bound on p_d;
+- S8.12-10: entropy-purity localization, local chi-square estimate,
+  far-region positivity, finite-epsilon Omega bound and the
+  product-tail / truncation / Mirsky transfer;
+- the exact intersection of source domains and the coefficient
+  composition used by the conditional purity-gap inversion.
+
+The review uses the live source artifacts listed in Section 1.
+The I.65 full-environment-dimension correction is written
+explicitly in Section 4. It is not treated as a change to the
+frozen definitions.
+
+This is a source-level mathematical audit. It does not claim
+fresh execution of the I.47 branch-and-bound certificate or
+its two pinned verifier programs. Their certified result is
+reused only at the fixed instance d=4, kappa=1.
+
+======================================================================
+1. LIVE SOURCES AND PINNED BLOB IDENTITIES
+======================================================================
+
+I.57 corrected grouping-compatibility decomposition:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-S8-12-GROUPING-COMPATIBILITY-PENALTY-AND-CORRECTED-SPECTRAL-BOUND-2026-12-22-v0.1.txt
+BLOB SHA-1:
+d3f57d49c661d1f03bdc5e84c242d84676e01ea9
+
+I.63 repair lemma and qualitative fixed-kappa grouping modulus:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-S8.12-GENERAL-DQ-FIXED-KAPPA-GROUPING-COMPATIBILITY-MODULUS-2026-12-23-v0.1.txt
+BLOB SHA-1:
+abc59a07ecbc75522e0aad3bc638593a0f0be911
+
+I.65 independent explicit grouping-rate re-derivation:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-INDEPENDENT-REDERIVATION-EXPLICIT-GROUPING-RATE-2026-12-23-v0.1.txt
+BLOB SHA-1:
+276ec38a1a4d7395ea333b666f7a6a97a692fea5
+
+S8.12-10 effective-localization candidate:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-S812-10-EFFECTIVE-LOCALIZATION-CANDIDATE-2026-12-18-v0.1.txt
+BLOB SHA-1:
+39ec1fe6383765f1db824f9b6a417c094cbe9fd7
+
+S8.12-10 independent mathematical audit:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-S812-10-INDEPENDENT-AUDIT-GPT6-2026-12-18-v0.1.txt
+BLOB SHA-1:
+b2851efbfca8967cd4ab69af6a2b857b7d072c63
+
+S8.12-10 local asymptotic modulus audit:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-S812-10-LOCAL-ASYMPTOTIC-MODULUS-2026-12-18-v0.1.txt
+BLOB SHA-1:
+fe366af801f0d25b3fd6325159d9058ff0f7da35
+
+I.57 / I.65 / Omega composition audit:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-OMEGA-EXPLICIT-MODULUS-AND-I57-I65-COMPOSITION-AUDIT-2026-12-23-v0.1.txt
+BLOB SHA-1:
+c98d40b05972cf9e29a1d6b05866a85e24ce3b73
+
+Conditional explicit purity-gap inversion:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-CONDITIONAL-EXPLICIT-PURITY-GAP-INVERSION-2026-12-24-v0.1.txt
+BLOB SHA-1:
+07a45d22fba0e4f0e50699f5681e41812cfcf18a
+
+D4, kappa=1 exact-rational composite threshold:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-S812-10-D4-K1-COMPOSITE-THRESHOLD-CERTIFICATION-2026-12-24-v0.1.txt
+BLOB SHA-1:
+d96c4b2f025aec8ef66d8cbb61cec04ff11a2b9a
+
+I.67 source-equivalence reconciliation for epsilon_far(4,1):
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-S812-10-EPSILON-FAR-D4-K1-CERTIFICATE-EQUIVALENCE-RECONCILIATION-2026-12-23-v0.1.txt
+BLOB SHA-1:
+0cba4fc98f8125ea626f3d0333c4a3478485d87f
+
+I.47 targeted frontier refinement:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-N2-B3-D4-K1-TARGETED-FRONTIER-REFINEMENT-AND-DUAL-VERIFIER-2026-12-21-v0.1.txt
+BLOB SHA-1:
+1c351354987db4dbb8b8ab1e7365d9bb8561ee79
+
+All listed source artifacts were fetched from live main during
+the recovery/audit sequence. Their historical BASE HEAD fields
+are not treated as the current repository HEAD.
+
+======================================================================
+2. I.57 — COMPATIBILITY PENALTY AND PUSHFORWARD
+======================================================================
+
+Let q=rank(beta_B), m=ceil(q/d), p=spec(rho_A), and t' be the
+normalized top-q truncation of the environment spectrum. Pad t'
+with zeros to q coordinates. Define P=p tensor t' on the d*q
+input cells. Let b^0 be the q positive eigenvalues of beta_B,
+padded with zeros to d*q coordinates.
+
+For a partition g of [q] into m nonempty groups J_g with
+|J_g|<=d, the deterministic map is
+
+  f_g(i,j)=(i,g(j)).
+
+A compatible assignment places the q positive b-coordinates
+in distinct output bins. Thus its pushforward is b^pad,
+the q positive eigenvalues padded to d*m coordinates.
+
+The two costs are:
+
+  D_M=min_pi ||pi(b^0)-P||_1,
+
+  C_grp=min_{g, pi compatible} ||pi(b^0)-P||_1,
+
+  kappa_grp=C_grp-D_M.
+
+The compatible assignment set is nonempty: q<=d*m, and the
+q positive coordinates can be placed in distinct output bins.
+It is a finite subset of all coordinate permutations. Hence
+
+  C_grp>=D_M,
+  kappa_grp>=0.
+
+For a fixed grouping,
+
+  f_g(P)=p tensor u_g,
+
+where u_g consists of the sums of t' over the groups J_g.
+The map is a deterministic stochastic pushforward. L1 contraction
+therefore gives
+
+  ||b^pad-p tensor u_g||_1
+  <=||pi(b^0)-P||_1
+
+for every compatible assignment. Minimizing and using
+
+  ||p tensor u_g-alpha_kappa tensor u_g||_1
+  =||p-alpha_kappa||_1
+
+gives
+
+  delta_spec^(pad)
+  <=Omega_d,kappa(epsilon)+C_grp
+  =Omega_d,kappa(epsilon)+D_M+kappa_grp.
+
+This step does not require the unrestricted Mirsky optimizer
+to be grouping-compatible. The compatibility loss is retained
+as a separate term.
+
+The source estimates used downstream are
+
+  D_M<=2*tau,
+  tau<=2*sqrt(eta(epsilon)),
+
+so the corrected I.57 bound is
+
+  delta_spec^(pad)
+  <=Omega_d,kappa(epsilon)
+    +4*sqrt(eta(epsilon))
+    +kappa_grp.
+
+I.57's equality/Ferrers criterion is a characterization of
+when kappa_grp=0. It is not a quantitative estimate of kappa_grp.
+No universal compatibility is inferred.
+
+Dimension check:
+- Mirsky input P and b^0: d*q coordinates.
+- Grouped output p tensor u_g and b^pad: d*m coordinates.
+- The stochastic map acts from the first space to the second.
+- delta_spec and delta_spec^(pad) are identified only under
+  the stated divisibility condition d|q.
+
+No dimension or contraction defect was found in I.57's corrected
+inequality under its stated source assumptions.
+
+======================================================================
+3. I.63 REPAIR LEMMA — WHY THE PENALTY CAN BE CONTROLLED
+======================================================================
+
+The I.63 repair lemma is needed to convert the grouping-mass
+deficit Gamma_grp into the I.57 assignment penalty.
+
+For a top-q set S of P, the unrestricted Mirsky optimum assigns
+the q positive b entries bijectively to S. For a grouping-
+compatible q-set T, pair S\T with T\S and keep the assignment
+on S intersect T.
+
+For x,y>=0 define
+
+  F(x,y)=|x-y|-y.
+
+As a function of y, F is nonincreasing and 2-Lipschitz.
+The cost of assigning b to a q-set U can be written
+
+  1+SUM_{c in U} F(b_c,P_c).
+
+Since P_c>=P_d for c in S\T and d in T\S, the transport
+cost increase is at most twice the lost product mass.
+Maximizing compatible mass yields
+
+  0<=kappa_grp<=2*Gamma_grp.
+
+The assignment transport argument is valid. It does not claim
+the original Mirsky-optimal assignment itself is compatible.
+
+======================================================================
+4. I.65 — EXPLICIT FREE-GROUPING RATE
+======================================================================
+
+Write
+
+  q=d*l+r, 0<=r<d, l=floor(q/d).
+
+Partition the q columns into l groups of d and, if r>0,
+one final group of r. Arrange columns 1,...,l in distinct
+groups. Select all d cells in each of these l columns.
+If r>0, select r cells in the final group using distinct rows
+and distinct columns.
+
+The selected set has q cells and is injective under
+(i,j)->(i,g(j)): within each full group only one selected
+column is used, and in the final group all selected rows and
+columns are distinct. This proves existence of a compatible
+q-set T.
+
+Let t be the full decreasing spectrum of rho_E, and put
+
+  Z_q=SUM_{j<=q}t_j,
+  t'_j=t_j/Z_q, j=1,...,q.
+
+The selected compatible mass is at least
+SUM_{j<=l}t'_j. Since unrestricted top-q mass is at most one,
+
+  Gamma_grp<=SUM_{l<j<=q}t'_j.
+
+Now let ell=rank(rho_E), and form the FULL product array
+
+  (p_i*t_j)_{1<=i<=d, 1<=j<=ell}.
+
+This full dimension is essential. For any q-cell subset A,
+each row section A_i contains at most q columns, so
+
+  SUM_{j in A_i}t_j<=Z_q,
+
+with zero padding of t if ell<q. Consequently
+
+  K_q(p tensor t)<=Z_q,
+
+where K_q is the sum of the q largest product eigenvalues.
+If Pi is the support projection of rho_AE, then
+rank(rho_AE)=q and trace-distance duality gives
+
+  1-Tr(Pi*rho_A tensor rho_E)<=tau/2.
+
+Ky Fan therefore yields
+
+  1-K_q<=tau/2,
+  T_q:=SUM_{j>q}t_j=1-Z_q<=tau/2.
+
+Choose a top-q set S in the SAME full d-by-ell array, with
+ties resolved to make S a coordinatewise down-set. If (d,j)
+were in S for j>l, the down-set would contain the full d-by-j
+rectangle, which has more than q cells. Hence every (d,j)
+with j>l is omitted, and
+
+  p_d*SUM_{j>l}t_j<=1-K_q<=tau/2.
+
+Put R_l=SUM_{j>l}t_j. The normalized tail in t' is
+
+  SUM_{l<j<=q}t'_j=(R_l-T_q)/(1-T_q)<=R_l,
+
+because 0<=T_q<=R_l<=1. Thus
+
+  Gamma_grp<=tau/(2*p_d).
+
+The normalization inequality is correct; it does not require
+the weaker lower bound Z_q>=1/d.
+
+For the quantum state,
+
+  I(A:B)+I(A:E)=2*S(A),
+
+and I(A:B)>=kappa=2*s0. Quantum Pinsker with natural logarithms
+gives
+
+  tau<=2*sqrt(S(A)-s0).
+
+The entropy-purity derivative satisfies
+
+  |F'_d(s)|=2*(x-a)/ln(x/a)>=2*a_d,
+
+where a=(1-x)/(d-1) is the smallest component of alpha_s.
+Therefore
+
+  S(A)-s0<=epsilon/(2*a_d),
+  tau<=sqrt(2*epsilon/a_d).
+
+The lower bound p_d>=b_d is established in two cases.
+
+Case 1: s0>ln(d-1).
+Let b_d solve
+h(b_d)+(1-b_d)*ln(d-1)=s0 in (0,1/d].
+If p_d<b_d, the maximum entropy compatible with that smallest
+coordinate is strictly below s0, contradiction. Here
+epsilon_b=+infinity.
+
+Case 2: 0<s0<=ln(d-1), d>=3.
+Let Delta0=F_d(s0)-F_(d-1)(s0)>0. Choose s1'<s0 with
+F_(d-1)(s1')=F_d(s0)-Delta0/2, and b_d in (0,1/2] such that
+
+  h(b_d)=min(s0-s1',ln(2)).
+
+For epsilon<=epsilon_b=Delta0/2, assuming p_d<b_d and merging
+p_d with a largest coordinate gives a (d-1)-component vector
+whose entropy is greater than s1' while its purity is at least
+that of p. The (d-1)-dimensional entropy-purity envelope then
+forces Tr(p^2)<F_d(s0)-Delta0/2, contradicting
+epsilon<=Delta0/2. The strict inequality p_d<b_d supplies
+the contradiction also at epsilon=epsilon_b.
+
+Thus p_d>=b_d and
+
+  Gamma_grp<=sqrt(2*epsilon/a_d)/(2*b_d),
+  kappa_grp<=tau/p_d
+             <=sqrt(2*epsilon/a_d)/b_d.
+
+The resulting I.57 contribution is
+
+  delta_spec^(pad)
+  <=Omega_d,kappa(epsilon)
+    +(2+1/b_d)*sqrt(2*epsilon/a_d).
+
+This estimate is for FREE groups of size at most d.
+It does not prove a fixed-consecutive-block estimate.
+
+DIMENSIONAL PRESENTATION CORRECTION:
+The standalone I.65 audit's compressed phrase referring to a
+d-by-(d*q) product array must be read with the full-dimension
+formulation above. The Ky Fan top-q set and the down-set live
+in [d]x[ell], ell=rank(rho_E). The normalized top-q vector t'
+is a separate q-coordinate object used in the grouping objective.
+These two roles must not be conflated. The corrected full-array
+formulation works for ell<q and ell>q, with zero padding where
+needed. It changes no inequality or constant, but it is required
+for exact dimension bookkeeping.
+
+======================================================================
+5. S8.12-10 — FINITE-EPSILON OMEGA LOCALIZATION
+======================================================================
+
+Fix d>=3 and 0<kappa<2*ln(d), and put s0=kappa/2.
+For a=spec(rho_A), s=S(rho_A), Q=Tr(rho_A^2), the envelope
+and I(A:B)>=kappa imply
+
+  s>=s0,
+  0<=Delta_s:=F_d(s)-Q<=epsilon,
+  epsilon:=F_d(s0)-Q>=0.
+
+After sorting, write
+
+  a=(t,(1-t)z_1,...,(1-t)z_(d-1)),
+  f(v)=h(v)+(1-v)*ln(d-1).
+
+The exact entropy identity gives
+
+  Delta_z:=ln(d-1)-H(z)
+          =[f(t)-f(x_s)]/(1-t),
+
+where f(x_s)=s. Since f is decreasing on [1/d,1),
+t<=x_s. The monotonicity of -f' gives
+
+  0<=Delta_z<=L_s*(x_s-t)/(1-t).
+
+In the local region t>=x_s-r0, Pinsker first ensures
+||z-u||_1<=rho0. The Hessian of
+D(z||u)=SUM z_i*ln((d-1)z_i)
+has diagonal entries 1/z_i. Along the segment to the uniform
+vector, z_i<=1/(d-1)+rho0. Taylor's integral remainder gives
+
+  SUM_i(z_i-1/(d-1))^2<=C*Delta_z.
+
+Combining this chi-square estimate with the purity decomposition
+Q=t^2+(1-t)^2*SUM z_i^2 and the derivative of
+B(t)=t^2+(1-t)^2/(d-1), the chosen constants give
+
+  Delta_s>=(c0/2)*(x_s-t),
+  x_s-t<=2*epsilon/c0.
+
+The far region is the compact set
+
+  K_far={(s,t):
+    s in [s0,s1],
+    1/d<=t<=x_s-r0,
+    h(t)<=s
+  }.
+
+For each point define v_s(t)=(s-h(t))/(1-t) and
+
+  G(s,t)=F_d(s)-t^2-(1-t)^2*F_(d-1)(v_s(t)).
+
+The comparison vector
+(t,(1-t)*alpha^(d-1)_(v_s(t))) has entropy s.
+It cannot be a permutation of alpha_s: t<x_s and t>=1/d,
+whereas the tail entries of alpha_s are strictly below 1/d.
+The equality characterization of the entropy-purity envelope
+therefore gives G(s,t)>0. Continuity and compactness imply
+epsilon_far=min_Kfar G>0 when K_far is nonempty; otherwise
+epsilon_far=+infinity.
+
+With
+
+  epsilon_I=F_d(s0)-F_d(s1),
+  epsilon_rank=c0*(1-x0)/(16*(d-1)^2*Lmax),
+  epsilon0=min(epsilon_I,epsilon_far,epsilon_rank),
+
+the condition epsilon<epsilon0 excludes the far region,
+keeps s in [s0,s1], and yields
+
+  a_min>=(1-x0)/(2*(d-1)).
+
+The finite-epsilon spectral-vector bound is
+
+  Omega_d,kappa(epsilon)
+  <=4*epsilon/c0
+    +sqrt(4*Lmax*epsilon/[c0*(1-x0)])
+    +2*eta(epsilon)/Lmin,
+
+where
+
+  eta(epsilon)=F_d^(-1)(F_d(s0)-epsilon)-s0.
+
+The inverse is defined because epsilon<epsilon_I.
+The proof gives a variationally explicit finite-epsilon modulus,
+not an elementary closed-form value of epsilon_far.
+
+The separate product-tail lemma is dimension-independent under
+a_min>0. If q=d*k+s with 0<=s<d, the omitted mass R_q among
+the q largest products satisfies
+
+  R_q>=a_min*(1-T_k),
+  T_k=SUM_{j<=k}t_j.
+
+This follows by counting partial tail columns and compensating
+fully selected tail columns with omitted cells in the first k
+columns. Ky Fan and support projection give R_q<=tau/2.
+Truncating t after m=ceil(q/d), normalizing, and applying
+Mirsky in a common ambient dimension gives the required
+direct spectral-tail bound. This route does not use a grouping
+map and does not assume Mirsky/grouping compatibility.
+
+The S8.12-10 audit's scope is d>=3 and the open interval
+0<kappa<2*ln(d). The d=2 formula is a separate proof line.
+
+======================================================================
+6. COMPOSITION AND FIXED-INSTANCE THRESHOLD
+======================================================================
+
+On the exact intersection
+
+  d>=3,
+  q finite and q>=1,
+  0<kappa<2*ln(d),
+  rank(beta_B)=q,
+  I(A:B)>=kappa,
+  0<=epsilon<epsilon0,
+  epsilon<=epsilon_b,
+
+the three source estimates combine to
+
+  delta_spec^(pad)
+  <=A_new*epsilon+B_new*sqrt(epsilon),
+
+where
+
+  A_new=4/c0+1/(a_d*Lmin),
+
+  B_new=sqrt(4*Lmax/[c0*(1-x0)])
+       +(2+1/b_d)*sqrt(2/a_d).
+
+The coefficient arithmetic and eta bound
+eta(epsilon)<=epsilon/(2*a_d) are consistent.
+No factor-of-two error was found. The grouping penalty is bounded
+separately; no simultaneous Mirsky/grouping optimum is assumed.
+
+For d=4, kappa=1, the pinned exact-rational threshold audit
+establishes
+
+  epsilon_rank>1/10000,
+  epsilon_I>1/10000,
+  epsilon_far(4,1)>=913/500000>1/10000,
+  epsilon_b>1/10000.
+
+Therefore epsilon_*=1/10000 is admissible for the conditional
+purity-gap inversion. This audit rechecked the source-equivalence
+and downstream rational comparisons. It did NOT rerun the I.47
+tree or either I.47 verifier. The fixed-instance numerical
+certificate is inherited from the pinned I.47 source.
+
+The scalar inverse remains
+
+  R_new(delta)
+  =[2*delta/(B_new+sqrt(B_new^2+4*A_new*delta))]^2,
+
+  G_new(delta)=min(epsilon_*,R_new(delta)).
+
+The two-case argument is complete: epsilon>=epsilon_* is
+immediate; epsilon<epsilon_* lies inside the composite domain
+and the monotone scalar estimate gives epsilon>=R_new(delta).
+Compactness transfers the statewise inequality to the attained
+fixed-marginal maximum when the admissible set is nonempty.
+
+For d|q, positive gap requires delta_spec>0.
+For d not dividing q, support-count obstruction gives
+delta_spec^(pad)>0. These defects remain distinct.
+
+======================================================================
+7. ADVERSARIAL FINDINGS AND LIMITATIONS
+======================================================================
+
+NO FATAL MATHEMATICAL DEFECT FOUND in the reviewed I.57,
+I.63 repair, I.65 and S8.12-10 proof chains under their stated
+conditions.
+
+CORRECTION / PRESENTATION REQUIREMENT:
+The I.65 Ky Fan and down-set argument must explicitly use the
+full [d]x[ell] array, ell=rank(rho_E). The q-coordinate t'
+used by I.57 grouping is separate. This is a dimension-
+presentation correction; no inequality or constant changes.
+
+LIMITATIONS:
+- I.65 is for free groupings, not fixed consecutive blocks.
+- No uniformity as kappa approaches zero or as d varies.
+- The general-d Omega modulus remains variational, not elementary.
+- No general numerical epsilon_far certificate is established.
+- No general numerical A_new, B_new or G_new is supplied.
+- The d=2 Omega result remains separate from the d>=3 route.
+- The d=4,kappa=1 threshold is fixed-instance only.
+- No positive gap follows in the d|q, delta_spec=0 sector.
+- No endpoint kappa=2*ln(d) or d=2 transfer through the
+  d>=3 composite route.
+- Historical E5/B+ and B+_low formulas remain separate and
+  unvalidated by this audit.
+
+The present review is not a full fresh execution of every
+numerical certificate and is not a third-party/human peer review.
+Its mathematical verdict is conditional on the pinned source
+results and exact stated domains.
+
+======================================================================
+8. FINAL CLASSIFICATION
+======================================================================
+
+I.57 corrected decomposition:
+PROVED UNDER STATED CONDITIONS.
+
+I.63 repair lemma:
+PROVED within its finite d,q scope.
+
+I.65 explicit fixed-(d,kappa) grouping rate:
+PROVED UNDER STATED CONDITIONS; supplemental derivation only.
+
+S8.12-10 finite-epsilon Omega:
+VERIFIED WITH CONDITIONS for d>=3 and
+0<kappa<2*ln(d); variational epsilon_far.
+
+Composite padded spectral estimate:
+VALID UNDER THE INTERSECTION OF SOURCE CONDITIONS.
+
+Conditional explicit purity-gap inversion:
+DERIVED UNDER THE COMPOSITE DOMAIN.
+
+General elementary numerical purity-gap constant:
+NOT ESTABLISHED.
+
+Original S8.12 spectral-stability checkpoint:
+INCOMPLETE / CANDIDATE PROOF.
+
+No checkpoint promotion.
+No Worklist or Active State change.
+No Frozen Core / Frozen Architecture change.
+No architecture integration.
+No identification of delta_spec with delta_spec^(pad).
+
+END OF SUPPLEMENTAL AUDIT
