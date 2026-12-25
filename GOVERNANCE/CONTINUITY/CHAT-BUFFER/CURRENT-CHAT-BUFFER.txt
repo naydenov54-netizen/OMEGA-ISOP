@@ -359,3 +359,61 @@ zeros; its entropy is ln(k) (with c=1/k) and its purity is
 k*c^2=1/k. This covers boundary cases such as c=1 and v=0.
 The previous m=0 case covers exactly one uncapped interior
 coordinate; it does not replace this cap-only case.
+
+
+------------------------------------------------------------
+I.68 — SCALAR BRANCH MONOTONICITY FOR F_n_cap
+DATE: 2026-12-25
+STATUS: PROVED STRUCTURAL CONSEQUENCE / ELEMENTARY GAP OPEN
+------------------------------------------------------------
+
+For a fixed feasible branch (k,m), m>=1, of the capped-tail
+maximizer enumeration, write
+x(y)=1-k*c-m*y and
+E_(k,m)(y)=
+-k*c*ln(c)-x(y)*ln(x(y))-m*y*ln(y)-v.
+
+On the branch domain 0<y<=x(y)<c, direct differentiation gives
+
+E'_(k,m)(y)=m*ln(x(y)/y)>=0,
+
+with strict inequality whenever y<x(y).
+
+The branch purity objective is
+P_(k,m)(y)=k*c^2+x(y)^2+m*y^2,
+and
+P'_(k,m)(y)=2*m*(y-x(y))<=0,
+
+with strict inequality whenever y<x(y).
+
+Consequences:
+1. For each fixed (k,m), the scalar entropy equation
+   E_(k,m)(y)=0 has at most one admissible root on the branch.
+2. Along that branch, entropy is nondecreasing with y, while
+   purity is nonincreasing with y.
+3. Any analytically certified bracket y_-<=y_*<=y_+ for a
+   feasible root gives the ordered purity enclosure
+   P_(k,m)(y_+)<=P_(k,m)(y_*)<=P_(k,m)(y_-).
+4. This supplies a monotone one-dimensional root-isolation
+   structure for the exact finite-branch representation of
+   F_n_cap. It does not by itself give an elementary closed
+   formula for the root or for F_n_cap.
+
+The m=0 branch remains a single fixed candidate:
+x=1-k*c, with its entropy equality checked directly.
+The cap-only boundary case k*c=1 remains a separate candidate
+with entropy ln(k) and purity 1/k.
+
+Proof of derivatives:
+x'(y)=-m.
+Differentiating -x ln x - m*y ln y gives
+m*(ln(x)+1)-m*(ln(y)+1)=m*ln(x/y).
+Differentiating x^2+m*y^2 gives
+-2*m*x+2*m*y=2*m*(y-x).
+
+No implication is claimed for the original unconstrained
+epsilon_far until a valid transfer from F_n_cap to its
+unconstrained tail envelope has been established.
+No explicit L(d,kappa)>0 has been proved.
+No checkpoint, status promotion, or architecture change.
+------------------------------------------------------------
