@@ -62,3 +62,35 @@ END OF PROTOCOL
 
 CANONICAL PROTOCOL ALIGNMENT
 The operative protocol is GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt, including its M3.2 CONSOLIDATION ADDENDUM. At each new chat, verify the live canonical file and its Git Blob SHA directly in GitHub. Historical reference identifiers are provenance markers, not a substitute for live verification. The CHAT-BUFFER is a continuity aid and does not replace the canonical protocol or repository registers.
+
+
+MANDATORY SESSION-CLOSE ADDENDUM — VERSION 1.1
+
+При приключване на ВСЯКА сесия асистентът задължително актуализира
+CURRENT-CHAT-BUFFER.txt с основното от сесията, извършва GitHub
+read-back и проверява съдържанието. Това важи и когато няма нов
+research checkpoint или substantive research commit.
+
+В същия финален отговор асистентът задължително предоставя отделен,
+самостоятелен PLAIN TEXT SESSION HANDOFF блок, готов за копиране
+от Android. Той е втора, независима точка за възстановяване при
+запълване на контекста, срив или недостъпност на GitHub.
+
+Буферът пази постоянния repository запис. Копируемият handoff
+пренася същото съществено състояние извън repository. Нито един
+канал не се представя за успешно завършен без проверка:
+- buffer: GitHub write + read-back;
+- handoff: реално включен в потребителския финален отговор.
+
+При прекъсване преди финалния handoff се възстановява от последния
+потвърден buffer и от най-новия handoff, който потребителят
+действително е копирал/предоставил. При разминаване се проверява
+live repository; не се измисля липсващо съдържание.
+
+Минималният session update включва: установеното, статуса и обхвата,
+оттеглените грешни кандидати, blocker, следващ ход, точни пътища и
+проверени SHA, както и неизвършените операции. Continuity записът
+не е научен checkpoint и не променя научния статус.
+
+Ако repository write/read-back не успее, това се заявява изрично,
+но Android SESSION HANDOFF пак се предоставя.
