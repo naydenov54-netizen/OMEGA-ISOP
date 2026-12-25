@@ -108,9 +108,15 @@ fixed-entropy simplex, Lagrange multipliers give:
 2*z_i+lambda*(ln(z_i)+1)+mu=0.
 
 The scalar equation has at most two positive roots.
-The larger root cannot occur twice at a local maximum, since
-the tangent variation (epsilon,-epsilon,0) between two equal
-larger coordinates has positive second variation.
+If the two roots are a>b, subtracting their stationarity
+equations gives:
+lambda=-2*(a-b)/ln(a/b)<0.
+At the larger root:
+2+lambda/a=2*[1-(a-b)/(a*ln(a/b))]>0,
+because ln(a/b)>(a-b)/a.
+Thus the tangent variation (epsilon,-epsilon,0) between two
+equal larger coordinates has positive second variation.
+The larger root cannot occur twice at a local maximum.
 Therefore every interior local maximum is the unconstrained
 envelope vector (p,(1-p)/2,(1-p)/2), which violates the cap.
 
