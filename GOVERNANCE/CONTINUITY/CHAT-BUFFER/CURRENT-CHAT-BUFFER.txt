@@ -1621,3 +1621,179 @@ No checkpoint, status promotion, new line/register/axiom,
 Frozen Architecture/Core modification, or architecture
 integration.
 ------------------------------------------------------------
+
+
+------------------------------------------------------------
+I.68 — d=4, (k,m)=(0,2): LOCAL BOUNDARY ANALYSIS NEAR (c,r)=(1/3,1)
+DATE: 2026-12-25
+STATUS: PRELIMINARY LOCAL ASYMPTOTIC RESULT;
+        UNIFORM IMPLICIT-FUNCTION CERTIFICATION PENDING
+------------------------------------------------------------
+
+PURPOSE AND SCOPE
+
+This entry records the local analysis developed in the current
+session for the already-open d=4, n=3, (k,m)=(0,2) ratio
+branch. It is a continuation of I.68 only. It does not create
+a new research line, theorem claim, checkpoint, status
+promotion, or architecture integration.
+
+The result concerns the sign of R_r close to the branch
+boundary c=1/3, r=1. It does not establish global monotonicity
+on the full (0,2) branch, positivity of R on full d=4 K_far,
+or a full d=4 epsilon_far lower bound.
+
+1. EXACT BRANCH FEASIBILITY
+
+For k=0, m=2:
+M=1,
+u=1/(2+r),
+w=r/(2+r),
+c=t/(1-t).
+
+The strict cap condition w<c is equivalent to:
+r<2*c/(1-c).
+
+The interior branch exists for c>1/3. Set:
+c=1/3+a,
+r=1+L*a,
+a>0.
+
+Then the exact feasibility condition gives:
+0<L<L_max(a),
+L_max(a)=[2*c/(1-c)-1]/a
+        =9/(2-3*a).
+
+Consequently:
+L_max(a)=9/2+(27/4)*a+O(a^2).
+
+Thus, for sufficiently small a>0, all feasible L lie in a
+fixed compact interval, for example 0<=L<=9/2+delta, with
+any fixed delta>0 chosen small enough and a correspondingly
+small. The lower endpoint L=0 is included only for taking the
+closure; the strict interior has L>0.
+
+2. ENTROPY BRANCH EXPANSION
+
+For m=2:
+V_2(r)=ln(2+r)-r*ln(r)/(2+r).
+
+With r=1+L*a:
+V_2(1+L*a)
+ =ln(3)-(L^2/9)*a^2+O(a^3).
+
+Also:
+t=c/(1+c)
+ =1/4+(9/16)*a+O(a^2).
+
+The entropy equation determining X is:
+f(X)=h(t)+(1-t)*V_2(r),
+where:
+f(X)=h(X)+(1-X)*ln(3).
+
+At a=0, X=1/4 solves f(X)=ln(3), and:
+f'(1/4)=0,
+f''(1/4)=-16/3.
+
+The positive branch has the formal expansion:
+X=1/4+K(L)*a+O(a^2),
+where:
+K(L)=sqrt(81+8*L^2)/16.
+
+In particular:
+K(L)>=9/16.
+
+3. DERIVATIVE SIGN EXPANSION
+
+For n=3:
+A_3(X)=((4*X)-1)/(3*ln(3*X/(1-X))),
+q_2(r)=(r-1)/((2+r)*ln(r)).
+
+Since 1-t=1/(1+c), the bracket controlling R_r is:
+D(a,L)=A_3(X)-q_2(r)/(1+c).
+
+The formal first-order expansion is:
+A_3(X)
+ =1/4+(K(L)/3)*a+O(a^2),
+
+q_2(1+L*a)/(1+c)
+ =1/4+(L/24-3/16)*a+O(a^2).
+
+Therefore:
+D(a,L)
+ =a*[K(L)/3-L/24+3/16]+O(a^2).
+
+For 0<=L<=9/2:
+K(L)/3-L/24+3/16
+ >=3/16-3/16+3/16
+ =3/16>0.
+
+Because the exact feasibility upper endpoint is
+L_max(a)=9/2+O(a), the leading coefficient remains bounded
+strictly above zero on a fixed compact enlargement of the
+limiting feasible L interval.
+
+The exact derivative identity is:
+R_r=
+2*(1-t)*M*m*ln(r)/(m+r)^2
+*[A_3(X)-(1-t)*M*q_2(r)].
+
+Here M=1 and m=2. All factors outside the square bracket
+are positive for a>0 and L>0. Hence a rigorous uniform
+remainder estimate would imply R_r>0 throughout a sufficiently
+small feasible boundary neighborhood.
+
+4. PRECISE CERTIFICATION GAP
+
+The preceding coefficient calculation is an asymptotic
+candidate, not yet a completed uniform proof. The missing
+step is to establish a smooth extension and a uniform
+remainder bound for the positive entropy root.
+
+A suitable route is to put:
+X=1/4+a*K
+and define the entropy residual:
+E(a,L,K)=
+ f(1/4+a*K)
+ -h(t(a))
+ -(1-t(a))*V_2(1+L*a).
+
+Then prove that E(a,L,K)/a^2 extends smoothly to a=0 on a
+compact set of (L,K), with its limiting equation having the
+positive root:
+K(0,L)=sqrt(81+8*L^2)/16.
+
+The derivative of the limiting residual with respect to K
+must be shown nonzero and uniformly bounded away from zero
+on the chosen compact L interval. A uniform implicit-function
+argument would then provide a smooth K(a,L), and the
+composed function D(a,L)/a would also extend continuously
+(or smoothly) to a=0.
+
+Its limiting value is:
+D(a,L)/a -> K(0,L)/3-L/24+3/16,
+which is at least 3/16 for 0<=L<=9/2. Compactness would then
+give D(a,L)>0 uniformly for all sufficiently small a>0 and
+all feasible L.
+
+This uniform extension/implicit-function argument has NOT
+yet been written out with all derivative and compactness
+bounds. Therefore the strict local conclusion R_r>0 is
+recorded as a preliminary asymptotic result, pending that
+formal certification.
+
+5. LIMITATIONS AND NEXT ACTION
+
+- No global sign of R_r on the full (k,m)=(0,2) branch.
+- No proof of R>0 on full d=4 K_far.
+- No full d=4 epsilon_far bound.
+- No inference to other dimensions or kappa values.
+- No checkpoint, status promotion, or architecture integration.
+- Frozen Core and Frozen Architecture unchanged.
+
+Next action: complete the uniform implicit-function/remainder
+argument exactly as specified above. Only after that, test
+the remaining nonlocal part of this same (0,2) branch. Do not
+generalize to other branches or parameter regimes before
+this local result is certified.
+------------------------------------------------------------
