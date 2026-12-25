@@ -1797,3 +1797,202 @@ the remaining nonlocal part of this same (0,2) branch. Do not
 generalize to other branches or parameter regimes before
 this local result is certified.
 ------------------------------------------------------------
+
+
+------------------------------------------------------------
+I.68 — d=4, (k,m)=(0,2): UNIFORM LOCAL IMPLICIT-FUNCTION
+CERTIFICATION AND STRICT LOCAL SIGN OF R_r
+DATE: 2026-12-25
+STATUS: LOCAL BRANCH MONOTONICITY PROVED
+        GLOBAL d=4 CAPPED GAP REMAINS OPEN
+------------------------------------------------------------
+
+This entry completes the uniform local certification that was
+left pending in the immediately preceding I.68 entry. It
+applies only to d=4, n=3, (k,m)=(0,2), near c=1/3, r=1.
+
+1. EXACT FEASIBILITY AND COMPACT PARAMETER RANGE
+
+For this branch:
+M=1,
+u=1/(2+r),
+w=r/(2+r),
+c=t/(1-t).
+
+The strict cap condition w<c is equivalent to:
+r<2*c/(1-c).
+
+Set:
+c=1/3+a,
+r=1+L*a,
+a>0.
+
+Then:
+0<L<L_max(a),
+L_max(a)=9/(2-3*a).
+
+For 0<a<4/33:
+L_max(a)<11/2.
+Thus every feasible L belongs to the fixed compact interval
+0<=L<=11/2, with L=0 included only in the closure.
+
+2. SMOOTH REMOVAL OF THE ENTROPY-ROOT SINGULARITY
+
+Define:
+t(a)=(1+3*a)/(4+3*a),
+1-t(a)=3/(4+3*a),
+
+V(r)=ln(2+r)-r*ln(r)/(2+r),
+f(X)=h(X)+(1-X)*ln(3).
+
+The entropy equation is:
+f(X)=h(t(a))+(1-t(a))*V(1+L*a).
+
+At a=0:
+X=1/4,
+f(1/4)=ln(3),
+f'(1/4)=0,
+f''(1/4)=-16/3.
+
+Put:
+X=1/4+a*K.
+
+Define:
+E(a,L,K)=
+f(1/4+a*K)-h(t(a))-(1-t(a))*V(1+L*a).
+
+Direct differentiation at a=0 gives:
+E(0,L,K)=0,
+E_a(0,L,K)=0
+for every bounded L,K.
+
+All functions are analytic in a neighborhood of the compact
+parameter set under consideration. By the smooth Hadamard
+lemma:
+E(a,L,K)=a^2*E2(a,L,K),
+where E2 has a smooth (indeed analytic) extension to a=0.
+
+The limiting equation is:
+E2(0,L,K)=
+-8*K^2/3+27/32+L^2/12.
+
+Its positive root is:
+K0(L)=sqrt(81+8*L^2)/16,
+K0(L)>=9/16.
+
+At that root:
+dE2/dK(0,L,K0(L))=-16*K0(L)/3,
+so:
+abs(dE2/dK)>=3
+uniformly for 0<=L<=11/2.
+
+The positive root K0(L) lies in a compact interval and is
+simple. The parameter-dependent implicit-function theorem,
+applied on the compact L interval (using a finite subcover
+of local IFT neighborhoods), gives a common a0>0 and a
+smooth positive solution K(a,L) for:
+0<=a<a0,
+0<=L<=11/2,
+with:
+E2(a,L,K(a,L))=0,
+K(0,L)=K0(L).
+
+Since f is strictly decreasing for X>1/4, the resulting
+X=1/4+a*K(a,L)>1/4 is the unique positive entropy branch
+for sufficiently small a>0.
+
+3. SMOOTH EXTENSION OF THE DERIVATIVE BRACKET
+
+Define the removable extensions:
+A_3(1/4)=1/4,
+q_2(1)=1/3,
+
+where:
+A_3(X)=(4*X-1)/(3*ln(3*X/(1-X))),
+q_2(r)=(r-1)/((2+r)*ln(r)).
+
+After these removable singularities are filled in, both
+functions are analytic near their respective boundary points.
+
+Define:
+D(a,L)=
+A_3(1/4+a*K(a,L))
+-q_2(1+L*a)/(1+c(a)),
+c(a)=1/3+a.
+
+Then D is smooth and:
+D(0,L)=0.
+
+By the Hadamard lemma:
+D(a,L)=a*D1(a,L),
+where D1 is smooth on a neighborhood of the compact
+parameter set.
+
+Its boundary value is:
+D1(0,L)=K0(L)/3-L/24+3/16.
+
+For 0<=L<=11/2:
+D1(0,L)>=
+3/16-11/48+3/16
+=7/48.
+
+Uniform continuity on the compact interval therefore gives
+a1>0 such that:
+D1(a,L)>7/96
+for 0<=a<a1 and 0<=L<=11/2.
+
+Consequently:
+D(a,L)>(7/96)*a>0
+for 0<a<a1 and 0<=L<=11/2.
+
+4. STRICT SIGN OF R_r
+
+The exact derivative identity is:
+R_r=
+2*(1-t)*M*m*ln(r)/(m+r)^2
+*
+[A_3(X)-(1-t)*M*q_2(r)].
+
+On this branch:
+M=1,
+m=2,
+1-t=1/(1+c),
+r=1+L*a.
+
+The bracket is exactly D(a,L). For every interior feasible
+point, a>0 and L>0, so ln(r)>0. All prefactors are
+strictly positive.
+
+Choose:
+0<a<min(a0,a1,4/33),
+0<L<L_max(a).
+
+Then:
+R_r>0.
+
+This proves strict local monotonicity in r throughout the
+feasible boundary neighborhood c=1/3+a, r=1+L*a.
+
+5. SCOPE AND NON-CLAIMS
+
+PROVED:
+- Uniform smooth entropy-root parametrization near the
+  boundary for the d=4, (k,m)=(0,2) branch.
+- Uniform positive derivative bracket D(a,L).
+- Strict R_r>0 throughout a sufficiently small feasible
+  boundary neighborhood of this branch.
+
+NOT PROVED:
+- R_r>0 on the entire (0,2) branch.
+- R>0 on the full d=4 K_far domain.
+- A full d=4 epsilon_far lower bound.
+- Any extension to other dimensions, kappa values, or
+  different branches.
+
+This is a stable local mathematical result, not a global
+closure. It does not modify Frozen Architecture/Core and
+does not authorize architecture integration. No new line,
+register, axiom, or checkpoint is created. Scientific
+status is upgraded only for this local branch lemma; the
+global capped-gap task remains open.
+------------------------------------------------------------
