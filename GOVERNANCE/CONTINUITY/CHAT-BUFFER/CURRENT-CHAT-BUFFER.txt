@@ -203,3 +203,55 @@ Current mathematical position:
 Continuity-only record. No scientific status or architecture
 change.
 ------------------------------------------------------------
+
+
+------------------------------------------------------------
+I.68 — SESSION CONTINUATION: TAIL CAP AND CONSTRAINED ENVELOPE
+DATE: 2026-12-25
+STATUS: EXACT BOUND PROVED / GENERAL ELEMENTARY epsilon_far OPEN
+------------------------------------------------------------
+
+For the actual spectral decomposition
+a=(t,(1-t)z), with t=max_i a_i, one has
+z_i<=t/(1-t). This cap applies to the actual tail z.
+
+It does NOT automatically apply to the unconstrained
+entropy-purity maximizer alpha_n(v_s(t)) used in
+F_n(v_s(t)). Therefore the cap cannot be inserted directly
+into the original G(s,t). Doing so would silently assume
+that the tail envelope maximizer is compatible with the
+largest-coordinate constraint.
+
+A valid constrained-envelope route is:
+F_n_cap(v,c)=max{sum_i z_i^2:
+ z in Delta_n, H(z)=v, max_i z_i<=c},
+c=t/(1-t).
+
+Then, for the actual spectrum:
+Q(a)<=t^2+(1-t)^2*F_n_cap(v_s(t),c),
+and F_n_cap(v,c)<=min{F_n(v),c}, since
+sum_i z_i^2<=c*sum_i z_i=c.
+
+Consequently the exact elementary estimate is:
+Delta_s>=max{G(s,t), F_d(s)-t}.
+
+In particular, on any far subdomain satisfying
+t<=F_d(s)-eta with eta>0:
+Delta_s>=eta.
+
+This is a valid bound for the actual spectral purity deficit.
+It does NOT prove a lower bound for the original
+epsilon_far=min_Kfar G, because epsilon_far is defined using
+the unconstrained tail envelope. The full K_far need not lie
+in t<=F_d(s)-eta.
+
+Open analytical task:
+derive an explicit lower bound for the constrained envelope
+or prove a useful exact formula for F_n_cap(v,c), and check
+whether it closes the remaining far strip
+F_d(s)<t<=x_s-r0. Otherwise isolate a strongest exact
+subdomain and retain the original epsilon_far status.
+
+No scientific status upgrade, checkpoint, or architecture
+change. Continuity-only record.
+------------------------------------------------------------
