@@ -2366,3 +2366,114 @@ checkpoint, global S812-10 status promotion, new line,
 register, axiom, Frozen Core/Architecture modification,
 or architecture integration.
 ------------------------------------------------------------
+
+
+------------------------------------------------------------
+I.68 — d=4, (k,m)=(0,2): FAR-BOUNDARY REDUCTION AND
+DERIVATIVE-PROOF GAP AUDIT
+DATE: 2026-12-25
+STATUS: EXACT CONDITIONAL REDUCTION PROVED;
+        GLOBAL R_r PROOF REQUIRES REPAIR;
+        UNIFORM FAR LOWER BOUND OPEN
+------------------------------------------------------------
+
+1. EXACT FAR-BOUNDARY REDUCTION (CONDITIONAL)
+
+For d=4, n=3, (k,m)=(0,2), retain:
+V2(r)=ln(2+r)-r*ln(r)/(2+r),
+P2(r)=(2+r^2)/(2+r)^2,
+f(X)=h(X)+(1-X)*ln(3),
+B4(X)=X^2+(1-X)^2/3.
+
+The branch equation is:
+f(X)=h(t)+(1-t)*V2(r).
+
+For r>1:
+V2'(r)=-2*ln(r)/(2+r)^2<0.
+Since f'(X)=-g3(X)<0 for X>1/4, X is strictly
+increasing in r at fixed t.
+
+The far condition is:
+X-t>=r0,
+where r0 is the S8.12-10 localization radius, not the
+ratio variable r.
+
+For fixed t, define r_far(t)>1, whenever it exists, by:
+h(t)+(1-t)*V2(r_far(t))=f(t+r0).
+
+Equivalently:
+V2(r_far(t))=[f(t+r0)-h(t)]/(1-t).
+
+Because V2 is strictly decreasing, this solution is unique
+whenever the right-hand side lies in (0,ln(3)).
+The branch cap condition must also hold:
+r_far(t)<2*c/(1-c), c=t/(1-t).
+
+If the global sign R_r>0 is established, then:
+R(t,r)>=R(t,r_far(t))
+for every feasible far point on this branch.
+
+Thus the branch far infimum reduces to the one-variable
+boundary function:
+R_far(t)=
+B4(t+r0)-t^2
+-(1-t)^2*P2(r_far(t)).
+
+The exact candidate uniform threshold is:
+L_02=inf_{t in T} R_far(t),
+where T is the exact projection of the feasible far branch,
+including s in [s0,s1], h(t)<=s, and the cap condition.
+
+This is an exact reduction, not yet an elementary lower bound.
+Strict positivity of L_02 still requires a proof on the
+closed projected domain and an explicit lower estimate.
+No value of L_02 is asserted.
+
+2. DERIVATIVE-PROOF GAP
+
+The recorded global R_r proof for the case X>=1/2 used:
+A3(X)>(1-X)/2 >=(1-t)*q2(r),
+with the explanation X>=t and q2(r)<1/2.
+
+The second inequality does not follow from those premises:
+X>=t gives 1-X<=1-t, not 1-X>=1-t.
+The two stated bounds alone do not compare (1-X)/2 with
+(1-t)*q2(r).
+
+A feasible numerical diagnostic is:
+t=12/25, r=17,
+c=12/13, w=17/19<c,
+X approximately 0.7176927553543472.
+At this point:
+(1-X)/2 approximately 0.1411536223,
+(1-t)*q2(r) approximately 0.1545576290,
+while:
+A3(X)-(1-t)*q2(r) approximately 0.1523790632>0.
+
+This diagnostic shows that the intermediate comparison used
+in the written proof is false at a feasible point, although
+the derivative bracket itself is positive there. It does NOT
+refute R_r>0. It identifies a genuine gap in the recorded
+case-X>=1/2 argument.
+
+Therefore the global branch derivative sign must be treated
+as NOT YET CERTIFIED until this case is repaired by a valid
+inequality. The local boundary result remains proved.
+The case 1/4<X<1/2 proof is not changed by this correction.
+
+3. EXACT NEXT OPERATION
+
+Stay only on d=4, (k,m)=(0,2):
+(a) repair the X>=1/2 derivative-bracket proof, or replace
+    the global monotonicity route with a direct far-region bound;
+(b) establish a rigorous positive lower bound for R_far(t)
+    over the exact projected t-domain;
+(c) make the bound explicit in the existing S8.12-10
+    parameters, without numerical optimization as proof.
+
+No general-d extension.
+No other (k,m) branch.
+No checkpoint or global S8.12-10 status promotion.
+No Frozen Core/Frozen Architecture modification.
+No architecture integration.
+------------------------------------------------------------
