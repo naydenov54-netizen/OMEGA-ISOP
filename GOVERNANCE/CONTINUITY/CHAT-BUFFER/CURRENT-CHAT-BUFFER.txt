@@ -1082,3 +1082,63 @@ LIMITATIONS:
 
 The global I.68 task remains OPEN outside this fixed instance.
 ------------------------------------------------------------
+
+
+------------------------------------------------------------
+I.68 — DIMENSION-INDEPENDENT PINSKER–PURITY REDUCTION
+DATE: 2026-12-25
+STATUS: SUPPLEMENTAL PROVED LEMMA; NOT A CHECKPOINT
+------------------------------------------------------------
+
+Audit:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-I68-DIMENSION-INDEPENDENT-PINSKER-PURITY-REDUCTION-2026-12-25-v0.1.txt
+
+Audit Git blob SHA-1:
+da525ee996dfb2934f918f08cbed53dbedabf9c9
+
+For every n>=2 and probability vector z, with u_n=(1/n,...,1/n):
+D(z||u_n)=SUM_i z_i*ln(n*z_i).
+
+Let e=z-u_n. Since SUM_i e_i=0, positive deviations sum to
+A=||e||_1/2 and negative absolute deviations also sum to A.
+Therefore:
+SUM_i e_i^2<=A^2+A^2=||e||_1^2/2.
+
+Pinsker (natural logarithms):
+D(z||u_n)>=||z-u_n||_1^2/2.
+
+Hence the dimension-independent inequality:
+SUM_i(z_i-1/n)^2<=D(z||u_n).
+
+For n=d-1, f(u)=h(u)+(1-u)ln(n), f(x_s)=s, and
+a=(t,(1-t)z), the exact entropy identity is:
+(1-t)*D(z||u_n)
+ =f(t)-f(x_s)
+ =integral_t^x_s ln(n*u/(1-u))du.
+
+The exact purity decomposition gives:
+G(s,t)
+ = (x_s-t)*((n+1)*(x_s+t)-2)/n
+  -(1-t)^2*SUM_i(z_i-1/n)^2.
+
+Consequently:
+G(s,t)>=
+ (x_s-t)*((n+1)*(x_s+t)-2)/n
+ -(1-t)*integral_t^x_s ln(n*u/(1-u))du.
+
+This recovers the binary Pinsker residual estimate at n=2
+and is valid in every tail dimension n>=2.
+
+LIMITATION:
+The new right-hand side is not proved positive on full general
+K_far for arbitrary d,kappa. It is a valid reduction, not a
+general quantitative closure. The exact entropy-purity/capped-tail
+envelope route remains necessary where this scalar bound is weak.
+
+No new register or research line.
+No new axiom.
+No checkpoint or status promotion.
+No Frozen Core/Frozen Architecture modification.
+No architecture integration.
+------------------------------------------------------------
