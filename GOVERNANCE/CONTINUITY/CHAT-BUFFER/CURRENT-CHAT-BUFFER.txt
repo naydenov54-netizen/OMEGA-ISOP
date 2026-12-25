@@ -1363,3 +1363,205 @@ No checkpoint, status upgrade, new research line/register/axiom,
 Frozen Architecture/Core modification, or architecture
 integration.
 ------------------------------------------------------------
+
+------------------------------------------------------------
+I.68 — RATIO PARAMETERIZATION OF TWO-FREE-VALUE CAP BRANCHES
+DATE: 2026-12-25
+STATUS: EXACT ANALYTIC IDENTITIES PROVED; GLOBAL CAPPED GAP OPEN
+------------------------------------------------------------
+
+SOURCE RECONCILIATION DURING THIS SESSION
+
+The live Active State points to supplemental I.68 records not
+summarized in the short Android handoff. They were read directly:
+
+1. I.68 Occam audit:
+   - Cauchy-Jensen envelope
+     U_n(v)=1-[(n-1)/(n*(ln n)^2)]*v^2
+     is PROVED.
+   - Its residual is negative on the formal K_far at
+     d=3, kappa=3*ln(2), s=3/2*ln(2), t=1/3.
+   - The necessary realizability condition t>=exp(-s) is PROVED,
+     but it is insufficient to repair the residual.
+
+2. I.68 realizable residual obstruction:
+   - At d=3, kappa=3*ln(2), s=3/2*ln(2), t=5/12,
+     an actual spectrum a=(t,(1-t)q,(1-t)(1-q)) exists
+     with h(q)=(s-h(t))/(1-t), q in (1/2,5/7).
+   - This point belongs to the exact K_far, satisfies
+     t>=exp(-s), and satisfies the tail cap.
+   - Nevertheless the Cauchy-Jensen residual is strictly
+     negative. Thus R_quad is refuted as a global certificate
+     even on the realizable capped domain.
+   - This does NOT imply G<=0; the exact entropy-purity gap
+     remains strictly positive.
+
+3. I.68 d=3 fixed-instance global proof:
+   - For d=3, kappa=3*ln(2), the exact binary envelope gives
+     G(s,t)>1/16,200,000 throughout the full exact K_far.
+   - Hence epsilon_far(3,3*ln(2))>=1/16,200,000.
+   - Fixed-instance result only; no general-d or arbitrary-kappa
+     inference.
+
+4. I.68 d=4 pointwise capped stress test:
+   - At x=3/10, t=27/100, exact K_far membership and capped
+     entropy feasibility are proved.
+   - G_cap>1967/9375000.
+   - Pointwise only; no full d=4 closure.
+
+RATIO PARAMETERIZATION
+
+Fix n=d-1, cap c=t/(1-t), and a two-free-value maximizer
+pattern:
+z=(c repeated k times, u repeated m times, w once, zeros),
+0<u<w<c,
+k+m+1<=n.
+
+Put:
+M=1-k*c,
+r=w/u>1.
+
+Then:
+u=M/(m+r),
+w=M*r/(m+r).
+
+The exact tail entropy branch is:
+V_(k,m)(r,c)=
+-k*c*ln(c)-M*ln(M)+M*ln(m+r)
+-M*r*ln(r)/(m+r).
+
+The purity branch is:
+P_(k,m)(r,c)=
+k*c^2+M^2*(m+r^2)/(m+r)^2.
+
+Exact derivatives:
+V_r=-M*m*ln(r)/(m+r)^2<0 for r>1,
+P_r=2*M^2*m*(r-1)/(m+r)^3>0 for r>1.
+
+Thus for fixed (k,m,c), the entropy level determines at most
+one r on the interior branch. This removes direct root solving
+for u and w separately.
+
+BRANCH DOMAIN
+
+The strict cap condition w<c is equivalent to:
+(M-c)*r<c*m.
+
+An interior r>1 branch exists exactly when:
+M<(m+1)*c.
+
+If M<=c, every finite r>1 satisfies w<c.
+If M>c, then:
+1<r<c*m/(M-c).
+
+Boundary strata:
+- r=1: all m+1 free coordinates coincide;
+- w=c: one more coordinate joins the cap;
+- r->infinity when allowed: u->0 and support reduces;
+- M=0: all coordinates are at the cap;
+- one-free-value and cap-only patterns must be compared
+  explicitly.
+For c>=1 the cap is inactive and k=0 suffices.
+For c<1, k ranges over the admissible integers
+0<=k<=floor(1/c), subject to the pattern dimension.
+
+RESIDUAL DERIVATIVE ALONG r
+
+Let X=x_s be determined by:
+f(X)=h(t)+(1-t)*V_(k,m)(r,c),
+f(X)=h(X)+(1-X)*ln(n),
+g_n(X)=ln(n*X/(1-X)),
+B(X)=X^2+(1-X)^2/n.
+
+For X>1/(n+1):
+f'(X)=-g_n(X)<0.
+
+Then:
+X_r=(1-t)*M*m*ln(r)/[(m+r)^2*g_n(X)].
+
+Define:
+A_n(X)=((n+1)*X-1)/(n*g_n(X)),
+q_m(r)=(r-1)/((m+r)*ln(r)).
+
+For:
+R_(k,m)=B(X)-t^2-(1-t)^2*P_(k,m),
+the exact derivative is:
+R_r=
+2*(1-t)*M*m*ln(r)/(m+r)^2
+*[A_n(X)-(1-t)*M*q_m(r)].
+
+Therefore every interior stationary point along r satisfies:
+A_n(X)=(1-t)*M*q_m(r).
+
+A useful exact bound:
+q_1(r)<=1/2.
+For m>=2:
+q_m(r)<=1/ln(m+1).
+
+The latter follows because
+F(r)=(m+r)*ln(r)-(r-1)*ln(m+1)
+has F(1)=0 and
+F'(r)=ln(r)+1+m/r-ln(m+1)>0:
+the minimum of F' occurs at r=m and equals
+2-ln(1+1/m)>0.
+
+Consequently, a sufficient condition for strict increase of
+R along an entire branch is:
+A_n(X)>(1-t)*M*C_m
+throughout that branch, where:
+C_1=1/2,
+C_m=1/ln(m+1) for m>=2.
+This is a conditional criterion, not a universal sign claim.
+
+SECOND PARAMETER DERIVATIVE
+
+Let:
+E_m(r)=ln(m+r)-r*ln(r)/(m+r),
+Atilde_m(r)=(m+r^2)/(m+r)^2.
+
+At fixed r:
+V_c=k*[ln(M/c)-E_m(r)],
+P_c=2*k*[c-M*Atilde_m(r)].
+
+Since c=t/(1-t), the entropy s=h(t)+(1-t)V satisfies:
+s_t=-ln(c)-V+V_c/(1-t).
+
+Hence:
+X_t=-s_t/g_n(X).
+
+The exact derivative at fixed r is:
+R_t=
+B'(X)*X_t-2*t+2*(1-t)*P-P_c,
+where:
+B'(X)=2*((n+1)*X-1)/n.
+
+Thus interior critical points in the (t,r) chart satisfy
+the pair R_r=0 and R_t=0, with all feasibility inequalities
+and branch boundaries retained.
+
+INTERPRETATION / NEXT OPERATION
+
+This ratio chart is an exact reparameterization of the
+already-proved finite-pattern structure. It is not a new
+maximizer theorem and gives no global positive lower bound yet.
+
+Next:
+1. Stratify by cap multiplicity J=floor(1/c).
+2. For every admissible (k,m), use the exact r-domain above.
+3. Certify the sign of R_r on parameter cells using bounds
+   on A_n(X) and q_m(r).
+4. Where monotonicity fails, isolate all solutions of
+   R_r=0 and R_t=0 with certified interval arithmetic.
+5. Check r=1, w=c, support-loss, cap-only and entropy-endpoint
+   strata separately.
+6. Compare every candidate branch; prove a positive global
+   lower bound or produce a rigorous obstruction.
+
+The d=3 fixed-instance global bound and d=4 pointwise result
+remain separate. No general-d or arbitrary-kappa closure.
+
+No new research line/register/axiom.
+No checkpoint or status promotion.
+No Frozen Architecture/Core modification.
+No architecture integration.
+------------------------------------------------------------
