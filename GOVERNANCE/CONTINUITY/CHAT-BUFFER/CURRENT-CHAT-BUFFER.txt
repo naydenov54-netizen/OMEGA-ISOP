@@ -610,3 +610,39 @@ No identification of delta_spec with delta_spec^(pad).
 No Frozen Core/Frozen Architecture change or integration.
 No checkpoint or status promotion.
 ------------------------------------------------------------
+
+
+I.68 ADDENDUM — EXPLICIT ELIMINATION OF THE DELTA MINIMIZATION
+
+For fixed x=x_s, the exact K_far constraints imply
+delta=x-t in [r0, x-1/d].
+The additional constraint h(t)<=s only shrinks this interval.
+Therefore minimizing Psi over the larger interval gives a
+valid lower estimate for every admissible far-region point.
+
+Define, when x-1/d>=r0:
+delta_*(x)=clamp(-C1(x)/8, r0, x-1/d),
+m_d(x)=C0(x)+C1(x)*delta_*(x)+4*delta_*(x)^2.
+
+Then:
+Psi_d(x,delta)>=m_d(x)
+for every delta in [r0,x-1/d], and hence
+G(s,t)>=r0*m_d(x_s).
+
+Consequently, if one proves
+m_d(x)>0 for every x in
+X=[x(s1),x(s0)] intersect [1/d+r0,1],
+then the explicit conditional bound follows:
+epsilon_far(d,kappa)
+>=r0*inf_{x in X} m_d(x)>0.
+
+The reduction is exact as a sufficient criterion. It deliberately
+drops h(t)<=s, so failure of m_d(x)>0 does not imply failure
+of the original G bound; it only means this enlarged-interval
+certificate is inconclusive. The remaining analytic task is now
+one-dimensional: establish positivity and an elementary lower
+bound for m_d(x) over the exact x-interval, or exploit h(t)<=s
+to sharpen the admissible delta interval.
+
+No general positivity of m_d has yet been proved. No elementary
+global L(d,kappa) is claimed. Status remains OPEN for I.68.
