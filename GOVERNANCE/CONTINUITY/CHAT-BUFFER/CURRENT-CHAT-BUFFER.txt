@@ -646,3 +646,136 @@ to sharpen the admissible delta interval.
 
 No general positivity of m_d has yet been proved. No elementary
 global L(d,kappa) is claimed. Status remains OPEN for I.68.
+
+
+------------------------------------------------------------
+I.68 — ROOT-FREE ENTROPY-PURITY UPPER ENVELOPE VIA CAUCHY-JENSEN
+DATE: 2026-12-25
+STATUS: PROVED UNIVERSAL ENVELOPE / FAR-GAP RESIDUAL INSUFFICIENT
+------------------------------------------------------------
+
+A new root-free upper envelope for the entropy-purity function
+F_n(v) has been proved.
+
+LEMMA:
+For every probability vector p=(p_1,...,p_n), n>=2,
+with H(p)=-sum_i p_i*ln(p_i) and P(p)=sum_i p_i^2,
+
+P(p) <= 1 - [(n-1)/(n*(ln n)^2)]*H(p)^2.
+
+Therefore, for the entropy-purity envelope:
+F_n(v) <= U_n(v)
+:= 1 - [(n-1)/(n*(ln n)^2)]*v^2,
+0<=v<=ln(n).
+
+PROOF:
+Define
+phi(u)=u*(ln u)^2/(1-u), 0<u<1,
+with continuous endpoint values phi(0)=phi(1)=0.
+
+Direct differentiation gives
+phi''(u)
+=2*(u-ln(u)-1)*(u*ln(u)-u+1)/
+  [u*(u-1)^3] < 0.
+
+Indeed, for 0<u<1:
+u-ln(u)-1>0,
+u*ln(u)-u+1>0,
+u*(u-1)^3<0.
+Thus phi is concave.
+
+For p_i in (0,1), Cauchy-Schwarz yields
+H(p)^2
+= [sum_i sqrt(p_i*(1-p_i)) *
+          sqrt(p_i/(1-p_i))*ln(1/p_i)]^2
+<= [sum_i p_i*(1-p_i)] *
+   [sum_i p_i*ln(1/p_i)^2/(1-p_i)].
+
+The first factor is 1-P(p). The second factor is
+sum_i phi(p_i), and Jensen gives
+sum_i phi(p_i)<=n*phi(1/n)
+              =n*(ln n)^2/(n-1).
+
+Hence
+H(p)^2 <= (1-P(p))*n*(ln n)^2/(n-1),
+which is the claimed inequality. Boundary coordinates follow
+by continuity; the pure-vector case is immediate.
+
+SUBSTITUTION INTO S812-10:
+Let n=d-1, s=h(x_s)+(1-x_s)*ln(n), and
+v_s(t)=(s-h(t))/(1-t).
+Then
+G(s,t)=F_d(s)-t^2-(1-t)^2*F_n(v_s(t))
+satisfies the proved lower estimate
+G(s,t)>=R_quad(s,t), where
+R_quad(s,t)
+=B_d(x_s)-t^2-(1-t)^2
+ +[(n-1)/(n*(ln n)^2)]*(s-h(t))^2,
+B_d(x)=x^2+(1-x)^2/n.
+
+This is a root-free elementary estimate, valid on the full
+domain where v_s(t) is defined.
+
+EXACT OBSTRUCTION — THIS ENVELOPE DOES NOT CLOSE K_far:
+Take
+d=3, n=2, kappa=3*ln(2),
+s0=kappa/2=3/2*ln(2),
+s=s0,
+x_s=1/2,
+t=1/3.
+
+Then s belongs to I=[s0,(s0+ln(3))/2],
+h(1/3)<=s, and t=1/d.
+
+For this parameter, the localization definitions give
+x0=1/2, Lmax=ln(2),
+rho0<= (1-ln(2))/(4*ln(2)),
+and
+r0<=rho0^2/(4*ln(2))
+   <=(1-ln(2))^2/[64*(ln(2))^3]
+   <1/8<1/6=x_s-t.
+Thus (s,t) belongs to the exact K_far.
+
+At this point the new residual is exactly
+R_quad
+=-13/72 + (1/2)*(13/6-log_2(3))^2.
+
+The integer inequalities
+2^47<3^30 and 3^5<2^8
+give
+47/30<log_2(3)<8/5,
+hence
+0<13/6-log_2(3)<3/5.
+Consequently
+R_quad < -13/72 + 9/50 = -1/1800 < 0.
+
+Therefore this root-free Cauchy-Jensen envelope, despite being
+a valid universal upper bound for F_n, does NOT yield a positive
+lower residual throughout K_far. This does not contradict
+G(s,t)>0 or the established compactness positivity of epsilon_far;
+it only refutes this particular quantitative certificate.
+
+RELATION TO OTHER I.68 ROUTES:
+- The binary-KL/Psi_d estimate remains a valid pointwise lower
+  bound, but its global positivity has not been established.
+- The scalar m_d(x) reduction remains a sufficient criterion,
+  not a proved positive bound.
+- The curvature-change and implicit tangent/chord construction
+  remain valid, but the root-free residual is still open.
+- The earlier false claims F_n(v)<=exp(-v) and
+  F_n(v)<=1/n+(2/n)*(ln(n)-v) remain rejected.
+
+NEXT EXACT TASK:
+Construct a sharper root-free upper envelope for F_n(v) that
+retains sufficient endpoint contact near v=ln(n), and test its
+residual on the exact K_far. Any proposed envelope must have
+its direction proved analytically and must be checked against
+the exact admissible point above before being accepted.
+A candidate that only gives a negative residual at that point
+is insufficient for the full-domain target.
+
+No general elementary L(d,kappa)>0 is proved.
+No scientific status upgrade or checkpoint.
+No Frozen Core/Frozen Architecture change.
+No architecture integration.
+------------------------------------------------------------
