@@ -1008,3 +1008,77 @@ No checkpoint. No scientific status promotion.
 No Frozen Core/Architecture modification.
 No architecture integration.
 ------------------------------------------------------------
+
+
+------------------------------------------------------------
+I.68 — FIXED d=3 GLOBAL K_far EXPLICIT GAP
+DATE: 2026-12-25
+STATUS: FIXED-INSTANCE GLOBAL ANALYTIC LOWER BOUND PROVED
+------------------------------------------------------------
+
+Supplemental audit:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-I68-D3-GLOBAL-KFAR-EXPLICIT-GAP-2026-12-25-v0.1.txt
+
+Audit Git blob SHA-1:
+d4ba34ac787191e4acdf557428e634441019dea2
+
+For d=3, kappa=3ln(2), n=2, s0=3ln(2)/2,
+s1=(s0+ln(3))/2, and the exact S8.12-10 K_far:
+
+K_far={(s,t): s in [s0,s1],
+  1/3<=t<=x_s-r0,
+  h(t)<=s},
+
+the exact binary tail relation gives q in [1/2,1] with
+h(q)=v=(s-h(t))/(1-t) and F2(v)=q^2+(1-q)^2.
+
+Put:
+x=x_s,
+delta=x-t,
+X=x-1/3,
+T=t-1/3,
+g(u)=ln(2u/(1-u)).
+
+Entropy identity:
+(1-t)*(ln(2)-h(q))
+ = integral_t^x g(u)du.
+
+Pinsker and the exact purity identity yield:
+G(s,t)>=delta*(3*(x+t)/2-1)
+ -(1-t)*integral_t^x g(u)du.
+
+For 1/3<=u<=1/2:
+g(u)<=(9/2)*(u-1/3)-(u-1/3)^2.
+After integration and exact simplification:
+G(s,t)>=delta*[
+ (9/4)*T*(X+T)
+ +(1/3)*(2/3-T)*(X^2+X*T+T^2)
+]
+>=delta*X^2/6.
+
+Certified parameter bounds:
+x_min=x_(s1)>2/5, x_(s0)=1/2;
+0<=T<1/6, X>1/15.
+The exact localization definitions give:
+rho0>1/63, rho0<1/8, c0>9/800,
+C<5/4, and r0>1/12000.
+Since delta>=r0:
+G(s,t)>r0/1350>1/16,200,000
+throughout the full exact K_far.
+
+Therefore:
+epsilon_far(3,3ln(2))>=1/16,200,000.
+
+This proof does not use the capped-tail restriction. It closes
+the full formal K_far for this one fixed parameter pair.
+
+LIMITATIONS:
+- No extension to d>=4.
+- No extension to arbitrary kappa.
+- No general elementary L(d,kappa)>0.
+- No checkpoint, status promotion, or architecture integration.
+- Frozen Core/Frozen Architecture unchanged.
+
+The global I.68 task remains OPEN outside this fixed instance.
+------------------------------------------------------------
