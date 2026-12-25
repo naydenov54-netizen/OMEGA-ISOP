@@ -1,0 +1,200 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10 / I.68
+D=4 CAPPED-TAIL EXACT K_far POINTWISE STRESS TEST
+DATE: 2026-12-25
+VERSION: v0.1
+CLASSIFICATION: POINTWISE ANALYTIC RESULT; NOT A CHECKPOINT
+STATUS: PROVED UNDER STATED CONDITIONS
+
+======================================================================
+1. EXACT PARAMETERS AND K_far MEMBERSHIP
+======================================================================
+
+Set:
+d=4,
+n=3,
+x=3/10,
+t=27/100,
+s=h(3/10)+(7/10)*ln(3),
+s0=2*s-ln(4),
+s1=(s0+ln(4))/2=s,
+kappa=2*s0.
+
+The logarithmic interval bounds below imply:
+1.37349<s0<1.37350,
+0<s0<ln(4),
+so 0<kappa<2ln(4) and s belongs to I=[s0,s1].
+
+Since:
+f(u)=h(u)+(1-u)*ln(3),
+f(3/10)=s,
+and f is strictly decreasing on (1/4,1),
+the envelope root at s=s1 is:
+x_s=x_min=3/10.
+
+The exact S8.12-10 localization definition includes:
+r0<= (x_min-1/d)/2
+   =(3/10-1/4)/2
+   =1/40.
+
+Hence:
+x_s-r0>=3/10-1/40=11/40=0.275>t=0.27.
+
+Also:
+t=27/100>1/4=1/d,
+h(t)<0.584<s.
+Therefore (s,t) belongs to the exact formal K_far.
+
+======================================================================
+2. CAPPED-TAIL FEASIBILITY
+======================================================================
+
+The cap is:
+c=t/(1-t)=27/73.
+
+For n=3:
+floor(1/c)=2,
+r=1-2c=19/73.
+
+Thus the exact minimum capped entropy is:
+H_min(3,c)
+ =-2*(27/73)*ln(27/73)
+  -(19/73)*ln(19/73).
+
+Define:
+v=(s-h(t))/(1-t).
+
+Certified rational intervals:
+1.37989290<s<1.37989291,
+0.58325883<h(27/100)<0.58325885,
+1.08608229<H_min(3,27/73)<1.08608231,
+1.0912795<v<1.0912796,
+1.0986122<ln(3)<1.0986124.
+
+Consequently:
+H_min(3,c)<v<ln(3).
+
+The capped entropy-level set is nonempty.
+
+All displayed logarithmic intervals can be certified by rational
+arithmetic using:
+ln(q)=2*SUM_{j=0}^{N-1} z^(2j+1)/(2j+1)+R_N,
+z=(q-1)/(q+1),
+|R_N|<=2*|z|^(2N+1)/((2N+1)*(1-z^2)).
+N=30 is sufficient for the stated decimal intervals.
+
+======================================================================
+3. EXACT STRUCTURE OF THE CAPPED MAXIMIZER
+======================================================================
+
+Let p be the unconstrained n=3 entropy-purity envelope root:
+h(p)+(1-p)*ln(2)=v,
+1/3<p<1.
+
+The following certified intervals hold:
+0.6588827<h(27/73)<0.6588828,
+1.0956604<h(27/73)+(46/73)*ln(2)<1.0956605.
+
+Since:
+h(27/73)+(46/73)*ln(2)>v
+and u -> h(u)+(1-u)*ln(2) is strictly decreasing for u>1/3,
+we have:
+p>27/73=c.
+
+Thus the unconstrained entropy-purity maximizer violates the cap.
+
+For an interior stationary point of purity on the n=3
+fixed-entropy simplex, Lagrange multipliers give:
+2*z_i+lambda*(ln(z_i)+1)+mu=0.
+
+The scalar equation has at most two positive roots.
+The larger root cannot occur twice at a local maximum, since
+the tangent variation (epsilon,-epsilon,0) between two equal
+larger coordinates has positive second variation.
+Therefore every interior local maximum is the unconstrained
+envelope vector (p,(1-p)/2,(1-p)/2), which violates the cap.
+
+The capped maximum must therefore lie on the boundary z_i=c.
+The remaining two coordinates sum to 1-c and their normalized
+binary entropy is:
+w=(v-h(c))/(1-c).
+
+Certified intervals:
+0.6588827<h(c)<0.6588828,
+0.6861949<w<0.6861950,
+0.6859297<h(14/25)<0.6859299,
+ln(2)>0.6931471.
+
+Hence:
+h(14/25)<w<ln(2).
+
+Since binary entropy is strictly decreasing on [1/2,1],
+there is a unique q with:
+h(q)=w,
+1/2<q<14/25.
+
+Also:
+14/25=0.56<27/46=c/(1-c),
+so both remaining coordinates are below c.
+The capped maximizer, up to permutation, is exactly:
+z=(c,(1-c)*q,(1-c)*(1-q)).
+
+Its purity is:
+F_3_cap(v,c)=c^2+(1-c)^2*(q^2+(1-q)^2).
+
+======================================================================
+4. RATIONAL POSITIVE GAP
+======================================================================
+
+The function q^2+(1-q)^2 is increasing for q>1/2.
+Since q<14/25:
+F_3_cap(v,c)
+ <(27/73)^2
+  +(46/73)^2*((14/25)^2+(11/25)^2)
+ =1126397/3330625.
+
+The d=4 entropy-purity envelope at x=3/10 is:
+F_4(s)=x^2+(1-x)^2/3.
+
+Therefore:
+G_cap
+ =F_4(s)-t^2-(1-t)^2*F_3_cap(v,c)
+
+> (3/10)^2+(7/10)^2/3
+  -(27/100)^2
+  -(73/100)^2*(1126397/3330625)
+
+=1967/9375000
+>0.
+
+Thus the exact capped-tail residual at this point satisfies:
+G_cap>1967/9375000.
+
+======================================================================
+5. INTERPRETATION AND LIMITATIONS
+======================================================================
+
+PROVED:
+- The selected point belongs to the exact formal K_far.
+- The capped entropy-level set is nonempty.
+- The capped maximum has the exact boundary form stated above.
+- The pointwise capped-tail residual has the rational lower bound:
+  G_cap>1967/9375000.
+
+This is a pointwise d=4 stress-test result only.
+
+NOT PROVED:
+- Positivity on the full d=4 K_far.
+- Positivity for arbitrary d or kappa.
+- A uniform explicit L(d,kappa).
+- General closure of I.68.
+
+The dimension-independent Pinsker-purity scalar reduction remains
+valid, but its right-hand side need not be positive everywhere.
+The exact capped-tail envelope is strictly sharper at this test point.
+
+No new research line or register.
+No new axiom.
+No checkpoint or scientific status promotion.
+No Frozen Core/Frozen Architecture modification.
+No architecture integration.
