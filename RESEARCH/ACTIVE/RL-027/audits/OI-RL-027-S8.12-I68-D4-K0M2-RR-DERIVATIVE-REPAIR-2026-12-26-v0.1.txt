@@ -1,0 +1,167 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10 / I.68
+AUDIT: D4 (k,m)=(0,2) GLOBAL RATIO-DERIVATIVE REPAIR
+DATE: 2026-12-26
+CLASSIFICATION: ANALYTIC PROOF OF R_r>0 ON THE FULL
+                 FEASIBLE INTERIOR OF THIS BRANCH
+SCOPE: d=4, n=3, (k,m)=(0,2) ONLY
+
+1. SETUP
+
+Let
+  c=t/(1-t),  r>1,  w=r/(r+2),
+  w<c,
+  V2(r)=ln(2+r)-r*ln(r)/(2+r),
+  f(X)=h(X)+(1-X)*ln(3).
+
+The entropy equation is
+  f(X)=h(t)+(1-t)*V2(r).
+
+The exact derivative identity is
+  R_r = 4*(1-t)*ln(r)/(2+r)^2 * D(X,t,r),
+where
+  D(X,t,r)=A3(X)-(1-t)*q2(r),
+  A3(X)=(4*X-1)/(3*ln(3*X/(1-X))),
+  q2(r)=(r-1)/((r+2)*ln(r)).
+
+All prefactors are strictly positive. It suffices to prove D>0.
+
+The cap condition w<c is equivalent to
+  1-t < (r+2)/(2*(r+1)).
+Also, for r>1,
+  ln(r)>2*(r-1)/(r+1),
+because the difference has derivative
+  (r-1)^2/(r*(r+1)^2)>0
+and vanishes at r=1.
+Consequently
+  (1-t)*q2(r)
+  < (r-1)/(2*(r+1)*ln(r))
+  < 1/4.                                      (1)
+
+2. SUBCASE 1/2 <= X <= 5/6
+
+We prove A3(X)>1/4. This is equivalent to
+  J(X):=16*X-4-3*ln(3*X/(1-X))>0.
+
+Its derivative is
+  J'(X)=16-3/(X*(1-X)).
+On [1/2,5/6], J' is positive up to X=3/4 and
+negative after X=3/4. Thus J has no interior minimum;
+its minimum is at an endpoint.
+
+At X=1/2:
+  J(1/2)=4-3*ln(3)>0.
+
+At X=5/6:
+  J(5/6)=28/3-3*ln(15)>0,
+using ln(15)<ln(16)=4*ln(2)<14/5.
+
+Therefore A3(X)>1/4. Combining with (1):
+  D(X,t,r)>0.
+
+3. SUBCASE X >= 5/6
+
+First prove t>1/2.
+
+Suppose instead t<1/2. Then c<1 and w<c gives
+  r < 2*c/(1-c).
+Since V2 is strictly decreasing,
+  V2(r)>V2(2*c/(1-c))
+       =h(c)+(1-c)*ln(2).
+
+Hence
+  f(X)=h(t)+(1-t)*V2(r)
+       >h(t)+(1-t)*h(c)+(1-2*t)*ln(2)
+       =h(2*t)+ln(2)
+       >=ln(2).
+If t=1/2, directly f(X)=ln(2)+(1/2)*V2(r)>ln(2).
+But X>=5/6 and f is decreasing imply
+  f(X)<=f(5/6)<ln(2),
+a contradiction. The strict inequality f(5/6)<ln(2)
+is exact: it is equivalent to
+  6^6*3 < 5^5*2^6,
+i.e. 139968<200000.
+Thus t>1/2.
+
+Put y=1-X in (0,1/6] and T=ln(3/y).
+Then
+  L:=ln(3*X/y)<=T,
+  4*X-1>=7/3.
+
+Also, using -(1-y)*ln(1-y)<=y,
+  f(X)=h(y)+y*ln(3)
+      <= y*(ln(3/y)+1)
+      = y*(T+1).
+
+It follows that
+  A3(X)>=(7)/(9*T).
+
+We claim
+  y*T*(T+1)<(28/9)*ln(2).                     (2)
+Indeed, T>=ln(18)>2. The function
+  U(y)=y*ln(3/y)*(ln(3/y)+1)
+has derivative with the sign of T^2-T-1, hence is
+strictly increasing for 0<y<=1/6. Therefore
+  U(y)<=U(1/6)=ln(18)*(ln(18)+1)/6<2,
+using ln(18)<3. On the other hand,
+  (28/9)*ln(2)>56/27>2,
+using ln(2)>2/3. This proves (2).
+
+From (2),
+  7/(9*T) > y*(T+1)/(4*ln(2))
+           >= f(X)/(4*ln(2)).
+Since t>1/2, h(t)=h(1-t). Concavity of binary entropy
+on [0,1/2] gives
+  h(1-t)>=2*(1-t)*ln(2).
+The entropy equation and V2(r)>0 imply h(t)<f(X).
+Thus
+  1-t < f(X)/(2*ln(2)).
+
+Finally q2(r)<1/2, by (1)'s logarithmic inequality, so
+  (1-t)*q2(r)
+  < (1-t)/2
+  < f(X)/(4*ln(2))
+  < A3(X).
+Therefore D>0 also for X>=5/6.
+
+4. CONCLUSION
+
+The two subcases prove
+  A3(X)-(1-t)*q2(r)>0
+for every feasible interior point with X>=1/2.
+
+The previously recorded comparison
+  (1-X)/2 >= (1-t)*q2(r)
+is unnecessary and remains invalid in general. It is
+replaced by the cap estimate (1) on [1/2,5/6], and by
+the entropy-forced t>1/2 estimate for X>=5/6.
+
+The existing separate proof for 1/4<X<1/2 is retained:
+the cap gives t>r/(2*(r+1)); monotonicity of A3 on
+[1/4,1/2], followed by
+  (r+2)^3>27*r
+gives the strict bracket inequality there.
+
+Hence, combining the repaired X>=1/2 case with the
+independently checked 1/4<X<1/2 case:
+  R_r>0
+on the entire feasible interior of the d=4, (k,m)=(0,2)
+ratio branch.
+
+At r=1 the residual is zero; for feasible r>1 it is
+strictly positive by monotonicity.
+
+LIMITATIONS
+
+- This closes the ratio-derivative proof for this branch only.
+- It does not close the other d=4 capped-tail branches.
+- It does not identify the capped residual with the
+  unconstrained epsilon_far objective.
+- The compactified L_02 transfer is now unconditional
+  within the exact feasible (0,2) far branch and its
+  stated domain restrictions.
+- An elementary or rational explicit lower estimate for
+  L_02 is still open.
+- No checkpoint, status promotion, general-d extension,
+  Frozen Core/Architecture change, or architecture
+  integration is asserted.
