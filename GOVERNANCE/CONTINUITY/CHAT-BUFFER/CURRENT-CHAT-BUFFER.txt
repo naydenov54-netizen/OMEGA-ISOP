@@ -118,3 +118,45 @@ Do not clear this buffer until a later verified archival transfer satisfies the 
 
 NEXT ACTION:
 Fetch and inspect the exact S8.12-10 far-region definition and objective from its primary source, isolate the far-region constraints in original variables, and begin the analytic lower-bound derivation for I.68.
+
+
+------------------------------------------------------------
+I.68 — SESSION CONTINUATION: EXACT KL IDENTITY
+DATE: 2026-12-25
+STATUS: PROVED IDENTITY / OPEN QUANTITATIVE TRANSFER
+------------------------------------------------------------
+
+For fixed s in I=[s0,s1], let
+alpha_s=(x_s,y_s,...,y_s), y_s=(1-x_s)/(d-1),
+and let q=(t,(1-t)z_1,...,(1-t)z_n) be any probability
+vector with H(q)=s, where n=d-1 and t is its distinguished
+first coordinate.
+
+Then the exact identity is:
+D(q||alpha_s)=(x_s-t)*L_s,
+L_s=ln(x_s/y_s).
+
+Proof:
+D(q||alpha_s)
+= sum_i q_i ln(q_i/(alpha_s)_i)
+= -s-t*ln(x_s)-(1-t)*ln(y_s).
+Using
+s=-x_s*ln(x_s)-(1-x_s)*ln(y_s),
+we obtain
+D(q||alpha_s)=(x_s-t)*ln(x_s/y_s).
+
+Therefore on the far region t<=x_s-r0:
+D(q||alpha_s)>=r0*L_s>=r0*Lmin>0,
+where Lmin=min_{s in I} L_s>0.
+
+This is an exact relative-entropy separation from the
+entropy-purity extremal spectrum. It does NOT yet imply an
+explicit lower bound for
+G(s,t)=F_d(s)-t^2-(1-t)^2*F_n(v_s(t)).
+The quantitative transfer from this KL separation to the
+purity deficit remains OPEN. Do not claim epsilon_far>=
+r0*Lmin or any other unproved conversion.
+
+No change to scientific status, checkpoint status, or
+Frozen Architecture. This is a continuity-only record.
+------------------------------------------------------------
