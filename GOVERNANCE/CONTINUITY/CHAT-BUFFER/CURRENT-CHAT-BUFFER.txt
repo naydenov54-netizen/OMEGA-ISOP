@@ -1216,3 +1216,150 @@ LIMITATIONS:
 - Frozen Core/Frozen Architecture unchanged.
 - No architecture integration.
 ------------------------------------------------------------
+
+------------------------------------------------------------
+I.68 — FINITE-PATTERN PARAMETERIZATION AND BRANCH DERIVATIVES
+DATE: 2026-12-25
+STATUS: EXACT STRUCTURAL/DIFFERENTIAL IDENTITIES PROVED; GLOBAL LOWER BOUND OPEN
+------------------------------------------------------------
+
+This session continued the existing I.68 task only. No new line,
+register, axiom, checkpoint, status promotion, or architecture
+integration was created.
+
+1. PARAMETERIZATION OF THE EXACT FAR DOMAIN
+
+Use X=x_s as the entropy coordinate:
+s=f(X), f(X)=h(X)+(1-X)*ln(n),
+X in [x_min,x_0].
+
+The formal far domain is:
+x_min<=X<=x_0,
+1/d<=t<=X-r0,
+h(t)<=f(X).
+
+Set:
+c=t/(1-t),
+v(X,t)=[f(X)-h(t)]/(1-t).
+
+For an actual normalized spectral tail, the cap z_i<=c is
+necessary. Its capped entropy level is nonempty exactly when:
+H_min(n,c)<=v<=ln(n),
+where:
+c_eff=min(c,1),
+J=floor(1/c_eff),
+r_c=1-J*c_eff,
+H_min(n,c)=-J*c_eff*ln(c_eff)-r_c*ln(r_c),
+with 0*ln(0)=0.
+
+Thus capped estimates apply on the realizable subset of K_far,
+not automatically on every formal point of K_far. Also:
+F_n_cap(v,c)<=F_n(v), hence G_cap>=G. A positive G_cap bound
+controls the actual spectral purity deficit but does not, by
+itself, lower-bound the original unconstrained epsilon_far.
+
+2. CAP-MULTIPLICITY SUBDIVISION
+
+For t<1/2, J=floor((1-t)/t) is constant on:
+1/(J+2)<t<=1/(J+1), J=1,...,n-1,
+intersected with t>=1/d.
+For t>=1/2 the cap is inactive.
+
+The integer J controlling the minimum-entropy capped vector is
+distinct from k, the number of cap-saturated coordinates in a
+maximizer. For fixed J, candidate maximizers have k=0,...,J.
+
+3. CONSISTENT FINITE-PATTERN NOTATION
+
+Two-free-value candidates can be written:
+z=(c repeated k times, u repeated m times, w once, zeros),
+0<u<w<c,
+w=1-k*c-m*u,
+k+m+1<=n.
+
+Their entropy equation is:
+E_(k,m)(u;c,v)=
+-k*c*ln(c)-m*u*ln(u)-w*ln(w)-v=0.
+
+Their purity is:
+P_(k,m)=k*c^2+m*u^2+w^2.
+
+One-free-value candidates:
+z=(c repeated k times, u repeated m times, zeros),
+u=(1-k*c)/m,
+with entropy checked directly.
+
+Cap-only and all-equal-free boundary cases remain separately
+included. This notation is equivalent to the previously
+recorded convention with the unique larger free value named x.
+
+4. EXACT BRANCH DERIVATIVES
+
+For an interior two-free-value branch:
+partial_u E=m*ln(w/u)>0,
+partial_c E=k*ln(w/c)<0.
+
+Implicit differentiation gives:
+partial_v u=1/[m*ln(w/u)]>0,
+partial_c u=k*ln(c/w)/[m*ln(w/u)]>0.
+
+For P=k*c^2+m*u^2+w^2:
+partial_v P=-2*(w-u)/ln(w/u)<0,
+partial_c P=
+2*k*((c-w)-(w-u)*ln(c/w)/ln(w/u)).
+
+Therefore, for:
+R_(k,m)=B(X)-t^2-(1-t)^2*P,
+with B(X)=X^2+(1-X)^2/n,
+the exact fixed-(c,t) derivative is:
+partial_v R_(k,m)=2*(1-t)^2*(w-u)/ln(w/u)>0.
+
+The parameter derivatives are:
+v_X=-ln(n*X/(1-X))/(1-t),
+v_t=(v+ln(c))/(1-t),
+
+partial_X R_(k,m)=
+2*((n+1)*X-1)/n
+-2*(1-t)*ln(n*X/(1-X))*(w-u)/ln(w/u),
+
+partial_t R_(k,m)=
+-2*t+2*(1-t)*P-partial_c(P)
+-(1-t)*partial_v(P)*(v+ln(c)).
+
+These formulas apply to the interior of a fixed branch. Boundary
+strata (u=0, u=w, w=c), one-free-value candidates and cap-only
+candidates must be treated separately.
+
+5. CERTIFICATION CONSEQUENCE
+
+For fixed (k,m), E is strictly increasing in u. A certified
+root bracket can therefore be obtained by proving the endpoint
+signs of E. Since R is strictly increasing in u along the branch,
+the lower endpoint of a valid root bracket supplies the
+conservative branch-residual endpoint, with the remaining
+parameter dependencies enclosed separately.
+
+For fixed J and each candidate branch, a finite interval
+subdivision in (X,t), together with certified logarithm and
+root enclosures, can in principle certify a lower bound or
+isolate a counterexample. No such full-domain interval
+certificate has yet been constructed.
+
+6. CURRENT BLOCKER AND NEXT ACTION
+
+The signs of partial_X R and partial_t R are not globally
+established; the fixed-v monotonicity alone does not close the
+two-dimensional minimum. The full realizable K_far capped
+residual remains OPEN. The original unconstrained epsilon_far
+must remain distinct from the capped residual.
+
+Next: construct the J-stratified interval domain, include all
+candidate and boundary branches, and certify each branch on
+the entire feasible parameter region, or find a rigorous
+pointwise obstruction. Preserve all domain and cap-feasibility
+conditions.
+
+No checkpoint, status upgrade, new research line/register/axiom,
+Frozen Architecture/Core modification, or architecture
+integration.
+------------------------------------------------------------
