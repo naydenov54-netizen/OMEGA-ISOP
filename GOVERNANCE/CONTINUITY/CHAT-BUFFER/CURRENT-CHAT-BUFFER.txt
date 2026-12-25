@@ -830,3 +830,83 @@ Evidence Registry е актуализиран с audit artifact/event.
 няма промяна на Frozen Core/Frozen Architecture и няма
 архитектурна интеграция.
 ------------------------------------------------------------
+
+
+------------------------------------------------------------
+I.68 — REALIZABLE OBSTRUCTION TO RESTRICTED CAUCHY-JENSEN RESIDUAL
+DATE: 2026-12-25
+STATUS: REALIZABLE COUNTEREXAMPLE PROVED; NEW ENVELOPE OPEN
+------------------------------------------------------------
+
+Follow-up audit:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-I68-REALIZABLE-RESIDUAL-OBSTRUCTION-2026-12-25-v0.1.txt
+
+Final audit blob SHA-1:
+992940661b1a411143a4947f8e4be7ef51a533a6
+
+The prior proposed restriction t>=exp(-s) is necessary but
+insufficient. A stronger, genuinely realizable obstruction
+has been proved.
+
+Choose:
+d=3, n=2, kappa=3ln(2),
+s=s0=(3/2)ln(2), x_s=1/2, t=5/12.
+
+Set:
+v=(12/7)*[(3/2)ln(2)-h(5/12)].
+
+Certified rational logarithm bounds give:
+h(5/7)<v<ln(2).
+By continuity and strict decrease of binary entropy on [1/2,1],
+there is q in (1/2,5/7) with h(q)=v.
+
+Then:
+a=(5/12,(7/12)q,(7/12)(1-q))
+is an actual probability spectrum satisfying:
+H(a)=s,
+max_i a_i=t,
+and z_i<=t/(1-t)=5/7.
+
+It also satisfies:
+t=5/12>exp(-s)=1/(2sqrt(2)).
+
+Exact K_far membership:
+s=s0 is in I;
+1/3<t;
+h(t)<ln(2)<s;
+the established localization estimates give r0<1/12,
+so t=5/12<1/2-r0=x_s-r0.
+
+For this point:
+R_quad
+=3/8-37/72+[s-h(5/12)]^2/[2ln(2)^2]
+=-5/36+delta^2/[2ln(2)^2] < 0,
+where delta=s-h(5/12).
+The strict sign follows from the rational bounds
+delta<0.361 and ln(2)>0.693:
+18*(0.361)^2 < 5*(0.693)^2.
+
+Consequences:
+- t>=exp(-s) does NOT make R_quad positive on the
+  realizable subset of K_far.
+- The previous formal obstruction at t=1/3 is superseded
+  by this actual-spectrum obstruction at t=5/12.
+- The constructed point also satisfies the capped-tail cap.
+  Therefore merely adding z_i<=t/(1-t) as a feasibility
+  condition does not repair the old residual.
+- This does NOT imply G(s,t)<=0. The actual purity gap
+  remains strictly positive by uniqueness of the entropy-purity
+  maximizer; only this quantitative certificate fails.
+
+Next valid route:
+Derive and prove a sharper upper envelope F_n_cap(v,c)
+on its nonempty capped entropy-level domain, and test its
+residual at this exact realizable point and over the full
+exact far-region feasible domain. Do not claim positivity
+from the cap alone.
+
+Evidence Registry now contains the realizable obstruction event.
+No checkpoint. No status promotion. No Frozen Core/Architecture
+change. No architecture integration.
+------------------------------------------------------------
