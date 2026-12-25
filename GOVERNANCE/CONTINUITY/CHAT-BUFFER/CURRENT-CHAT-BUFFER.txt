@@ -264,3 +264,88 @@ spectral tail guarantees nonemptiness for an actual admissible
 spectrum, but not for every formal pair in the larger K_far.
 Also, when c>=1 the cap is vacuous. These qualifications must
 be retained in any proof using F_n_cap.
+
+
+------------------------------------------------------------
+I.68 — SESSION CONTINUATION: STRUCTURE OF THE CAPPED TAIL MAXIMIZER
+DATE: 2026-12-25
+STATUS: STRUCTURAL LEMMA PROVED / EXPLICIT GENERAL epsilon_far OPEN
+------------------------------------------------------------
+
+Define
+F_n_cap(v,c)=max{sum_i z_i^2:
+ z_i>=0, sum_i z_i=1, H(z)=v, z_i<=c},
+whenever the feasible set is nonempty.
+
+The feasible set is compact, so a maximizer exists.
+
+Let k coordinates of a maximizer be at the cap c, let its
+positive interior coordinates be the remaining coordinates
+strictly between 0 and c, and let zero coordinates be omitted.
+
+On the interior coordinates, if they are not all equal, the
+two constraints sum z_i=1 and H(z)=v have independent
+gradients. Lagrange stationarity gives
+2*z_i-lambda+mu*(ln(z_i)+1)=0.
+With theta=-mu, each interior coordinate solves
+g(z_i)=constant, where
+g(z)=2*z-theta*ln(z).
+
+If theta<=0, g is strictly increasing, so all interior
+coordinates are equal.
+
+If theta>0, g is strictly convex, so there are at most two
+interior values y<x. The larger value x can occur at most once:
+if it occurred twice, the tangent variation (epsilon,-epsilon)
+preserves both constraints to first order, while the second
+variation of the Lagrangian is
+2*g'(x)*epsilon^2>0 because x>theta/2.
+This contradicts the second-order necessary condition for a
+local maximum.
+
+Thus a maximizer has the form
+(c repeated k times, x once, y repeated m times, zeros),
+where 0<y<=x<c, with m>=1, or the m=0 one-interior-coordinate
+case. The all-equal interior case is included by x=y.
+If there is only one interior coordinate, use m=0.
+
+For m>=1:
+x=1-k*c-m*y,
+-k*c*ln(c)-x*ln(x)-m*y*ln(y)=v,
+0<y<=x<c,
+k+m+1<=n,
+and the objective is
+k*c^2+x^2+m*y^2.
+
+Equivalently y is a root of the scalar equation
+E_(k,m)(y)=
+-k*c*ln(c)
+-(1-k*c-m*y)*ln(1-k*c-m*y)
+-m*y*ln(y)-v=0,
+on the stated domain.
+
+For m=0:
+x=1-k*c, 0<x<c, k+1<=n, and
+-k*c*ln(c)-x*ln(x)=v;
+the objective is k*c^2+x^2.
+
+Therefore F_n_cap(v,c) is exactly the largest objective value
+among these feasible scalar-root candidates. This is an exact
+finite-index / one-scalar-variable reduction, not yet an
+elementary closed formula.
+
+The Lagrange argument is applied only on the relative interior
+of the positive, uncapped coordinates. If all such coordinates
+are equal, that singular case is already included as x=y.
+Zeros and cap-saturated coordinates are treated as fixed active
+constraints.
+
+NEXT:
+Use the scalar-root characterization and the original
+S8.12-10 K_far constraints to seek a uniform explicit lower
+bound. In particular, determine whether the candidate branches
+can be bounded analytically without solving their roots.
+
+No claim that epsilon_far(d,kappa)>=L(d,kappa) has been proved.
+No scientific status upgrade, checkpoint, or architecture change.
+------------------------------------------------------------
