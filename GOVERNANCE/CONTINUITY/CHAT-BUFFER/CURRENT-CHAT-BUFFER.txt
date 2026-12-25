@@ -910,3 +910,101 @@ Evidence Registry now contains the realizable obstruction event.
 No checkpoint. No status promotion. No Frozen Core/Architecture
 change. No architecture integration.
 ------------------------------------------------------------
+
+
+------------------------------------------------------------
+I.68 — CAPPED-TAIL ENVELOPE STRUCTURE AND d=3 POINTWISE CLOSURE
+DATE: 2026-12-25
+STATUS: STRUCTURAL THEOREM + POINTWISE BOUND PROVED;
+        FULL K_far CLOSURE OPEN
+------------------------------------------------------------
+
+Audit:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-I68-CAPPED-TAIL-ENVELOPE-STRUCTURE-2026-12-25-v0.1.txt
+
+Audit blob SHA-1:
+4a4ac2381cc03b338abfc83abaaa575701499662
+
+Exact capped envelope:
+Delta_(n,c)={z in [0,c]^n : SUM z_i=1}
+F_n_cap(v,c)=max{SUM z_i^2 : z in Delta_(n,c), H(z)=v}.
+
+Let:
+c_eff=min(c,1),
+k=floor(1/c_eff),
+r=1-k*c_eff.
+The cap-saturated vector (c_eff repeated k times, r, zeros)
+majorizes every capped probability vector. Therefore:
+H_min(n,c)=-k*c_eff*ln(c_eff)-r*ln(r).
+The capped entropy level set is nonempty iff:
+H_min(n,c)<=v<=ln(n).
+Compactness and connectedness give the full interval.
+
+KKT/second-variation structure:
+At a maximizer, free positive coordinates (strictly between
+0 and c) have at most two distinct values. If two occur,
+the larger value occurs at most once.
+For nonconstant free coordinates, stationarity gives:
+2*z_i+lambda*ln(z_i)+C=0.
+This scalar equation has at most two positive roots.
+At the larger root y, 2+lambda/y>0; two y-coordinates
+would admit tangent direction e_i-e_j with positive second
+variation, contradicting maximality.
+
+Thus maximizers have finite pattern:
+(c repeated k times, y optionally once,
+ x repeated m times, zeros),
+reducing the envelope to finitely many one-dimensional
+implicit candidate branches. This is not yet a root-free
+closed formula for general n,c,v.
+
+Exact d=3 pointwise closure:
+d=3, n=2, kappa=3ln(2),
+s=3ln(2)/2, t=5/12, c=5/7,
+v=(12/7)*[(3/2)ln(2)-h(5/12)].
+
+Certified intervals:
+0.6180471<v<0.6180472,
+0.61749106<h(0.692)<0.61749107,
+0.61829820<h(0.691)<0.61829821.
+Thus unique q with h(q)=v satisfies:
+0.691<q<0.692.
+Also h(5/7)<v<ln(2), so the binary capped entropy level
+is nonempty. Since q<0.692<5/7, the cap is inactive and:
+F_2_cap(v,5/7)=q^2+(1-q)^2.
+
+Then:
+F_2_cap(v,5/7)<(173/250)^2+(77/250)^2
+              =17929/31250.
+
+Since F_3(s)=3/8:
+F_3(s)-t^2-(1-t)^2*F_2_cap(v,5/7)
+> 3/8-(5/12)^2-(7/12)^2*(17929/31250)
+= 3081/500000 > 0.
+
+Therefore the exact capped-tail envelope gives a positive
+pointwise quantitative gap at the old realizable obstruction,
+even though the earlier Cauchy-Jensen residual was negative.
+
+Important:
+The cap is inactive at this point. The improvement comes from
+the exact binary entropy-purity relation, not from cap
+activation. This is NOT a uniform result on full K_far.
+
+PROVED:
+- Exact capped entropy-level feasibility interval.
+- KKT extremizer structure and finite pattern reduction.
+- Exact binary F_2_cap at the d=3 point.
+- Pointwise residual >3081/500000.
+
+OPEN:
+- Root-free general F_n_cap formula.
+- Uniform positive residual over full exact K_far.
+- General-d explicit L(d,kappa)>0.
+
+Evidence Registry updated with this result.
+No checkpoint. No scientific status promotion.
+No Frozen Core/Architecture modification.
+No architecture integration.
+------------------------------------------------------------
