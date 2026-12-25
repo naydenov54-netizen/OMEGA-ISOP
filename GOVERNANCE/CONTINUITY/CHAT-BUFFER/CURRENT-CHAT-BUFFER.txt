@@ -1142,3 +1142,77 @@ No checkpoint or status promotion.
 No Frozen Core/Frozen Architecture modification.
 No architecture integration.
 ------------------------------------------------------------
+
+
+------------------------------------------------------------
+I.68 — d=4 CAPPED-TAIL EXACT K_far POINTWISE STRESS TEST
+DATE: 2026-12-25
+STATUS: POINTWISE ANALYTIC RESULT; NOT A CHECKPOINT
+------------------------------------------------------------
+
+Audit:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-I68-D4-CAPPED-TAIL-KFAR-POINT-2026-12-25-v0.1.txt
+
+Audit Git blob SHA-1:
+8593fc581c54f9b5d5d7bfabacb7f1f010f7dad9
+
+Exact choice:
+d=4, n=3,
+x=3/10,
+t=27/100,
+s=h(3/10)+(7/10)ln(3),
+s0=2s-ln(4),
+s1=s,
+kappa=2s0.
+
+Then x_s=x_min=3/10. Since the existing S8.12-10 definition
+has r0<=(x_min-1/d)/2=1/40:
+x_s-r0>=0.275>t.
+Also t>1/d and h(t)<s.
+Thus (s,t) is in the exact formal K_far.
+
+Tail cap:
+c=t/(1-t)=27/73.
+v=(s-h(t))/(1-t).
+Certified intervals:
+1.08608229<H_min(3,c)<1.08608231,
+1.0912795<v<1.0912796<ln(3).
+Thus the capped entropy-level set is nonempty.
+
+The unconstrained n=3 envelope root p satisfies p>c, because:
+h(c)+(1-c)ln(2)>v.
+KKT plus second variation shows an interior capped maximizer
+would have to be the unconstrained envelope vector, which violates
+the cap. Hence a capped maximizer lies on z_i=c.
+The remaining two coordinates are determined by:
+h(q)=(v-h(c))/(1-c),
+with:
+1/2<q<14/25<c/(1-c)=27/46.
+
+Thus the exact capped maximizer, up to permutation, is:
+z=(c,(1-c)q,(1-c)(1-q)).
+
+Since q<14/25:
+F_3_cap(v,c)
+ <(27/73)^2
+  +(46/73)^2*((14/25)^2+(11/25)^2)
+ =1126397/3330625.
+
+Consequently:
+G_cap
+ =F_4(s)-t^2-(1-t)^2*F_3_cap(v,c)
+ >1967/9375000.
+
+This is a proved pointwise positive capped-tail gap inside the
+exact d=4 K_far. It is not a full-domain result.
+
+LIMITATIONS:
+- No positivity on full d=4 K_far.
+- No arbitrary-d or arbitrary-kappa closure.
+- No general L(d,kappa).
+- No checkpoint/status promotion.
+- No new research line/register/axiom.
+- Frozen Core/Frozen Architecture unchanged.
+- No architecture integration.
+------------------------------------------------------------
