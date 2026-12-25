@@ -2709,3 +2709,54 @@ far-slice argument. Only after a valid proof may L_02 be transferred
 to the full far branch. Elementary evaluation of L_02 remains a
 separate task.
 ------------------------------------------------------------
+
+
+------------------------------------------------------------
+I.68 — D4 (k,m)=(0,2): GLOBAL RATIO-DERIVATIVE REPAIR
+DATE: 2026-12-26
+STATUS: ANALYTIC PROOF ESTABLISHED ON FULL FEASIBLE
+        INTERIOR OF THIS BRANCH
+------------------------------------------------------------
+
+New audit artifact:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-I68-D4-K0M2-RR-DERIVATIVE-REPAIR-2026-12-26-v0.1.txt
+Commit: cf37606b451ce7be90ee7634c6f3747430aa1d46
+Blob SHA-1: undefined
+
+The invalid comparison
+  (1-X)/2 >= (1-t)*q2(r)
+was removed from the X>=1/2 proof.
+
+For all feasible points, the strict cap w<c gives
+  1-t < (r+2)/(2*(r+1)),
+and ln(r)>2*(r-1)/(r+1) gives
+  (1-t)*q2(r)<1/4.
+
+For 1/2<=X<=5/6, the endpoint/derivative argument for
+J(X)=16X-4-3ln(3X/(1-X)) proves A3(X)>1/4.
+
+For X>=5/6, the branch entropy equation plus the cap show
+t>1/2. With y=1-X and T=ln(3/y), the estimates
+f(X)<=y(T+1), A3(X)>=7/(9T), and
+ y*T*(T+1)<(28/9)ln(2)
+prove A3(X)>f(X)/(4ln(2))>(1-t)*q2(r).
+
+The separate 1/4<X<1/2 argument was independently
+checked: cap implies t>r/(2(r+1)); monotonicity of A3
+and (r+2)^3>27r prove the bracket positive.
+
+Therefore R_r>0 on the entire feasible interior of the
+specific d=4, (k,m)=(0,2) branch. The prior derivative
+proof gap is repaired. Consequently the previously proved
+compact far-boundary minimum L_02 transfers to the complete
+far slice of this branch, under its exact domain conditions.
+
+Still OPEN:
+- elementary/rational explicit estimate for L_02;
+- other d=4 capped-tail branches;
+- full d=4 K_far and original unconstrained epsilon_far.
+
+No checkpoint, Evidence Registry event, Worklist change,
+scientific promotion beyond this branch-level lemma, or
+architecture integration. Frozen Core/Architecture unchanged.
+------------------------------------------------------------
