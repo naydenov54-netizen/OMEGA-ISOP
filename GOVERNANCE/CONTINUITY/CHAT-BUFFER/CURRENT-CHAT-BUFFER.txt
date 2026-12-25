@@ -2022,3 +2022,176 @@ and the uniform lower bound D1(0,L)>=7/48 on 0<=L<=11/2.
 The local implicit-function proof is therefore unchanged
 after this correction. No global branch or full K_far claim
 is added.
+
+
+------------------------------------------------------------
+I.68 — d=4, (k,m)=(0,2): GLOBAL MONOTONICITY IN THE RATIO VARIABLE
+DATE: 2026-12-25
+STATUS: GLOBAL BRANCH DERIVATIVE SIGN PROVED;
+        FULL K_far / epsilon_far STILL OPEN
+------------------------------------------------------------
+
+SCOPE
+
+This entry proves R_r>0 on the entire feasible interior of the
+d=4, n=3, (k,m)=(0,2) capped-tail ratio branch. It strengthens
+the preceding local boundary result. It does not close the
+other capped-tail branches, the full d=4 capped K_far, or the
+original unconstrained epsilon_far.
+
+BRANCH DATA
+
+M=1,
+u=1/(2+r),
+w=r/(2+r),
+c=t/(1-t),
+r>1,
+w<c.
+
+The strict cap condition is:
+r/(r+2)<c.
+
+Let X=x_s be determined by:
+f(X)=h(t)+(1-t)*V_2(r),
+f(X)=h(X)+(1-X)*ln(3),
+V_2(r)=ln(2+r)-r*ln(r)/(2+r).
+
+The exact derivative identity is:
+R_r=
+2*(1-t)*2*ln(r)/(2+r)^2
+*
+[A_3(X)-(1-t)*q_2(r)],
+where:
+A_3(X)=(4*X-1)/(3*ln(3*X/(1-X))),
+q_2(r)=(r-1)/((r+2)*ln(r)).
+
+FIRST FACT: X>=t
+
+Since V_2(r)<=ln(3), with strict inequality for r>1:
+f(X)<=h(t)+(1-t)*ln(3)=f(t).
+
+For t>1/4, f is strictly decreasing. Hence:
+X>=t,
+and in fact X>t for r>1.
+
+CASE 1: X>=1/2
+
+First prove:
+q_2(r)<1/2.
+
+This is equivalent to:
+(r+2)*ln(r)>2*(r-1).
+Let g(r)=(r+2)*ln(r)-2*(r-1).
+Then g(1)=0 and:
+g'(r)=ln(r)-1+2/r.
+The derivative has its minimum at r=2, where it equals ln(2)>0.
+Thus g(r)>0 for r>1.
+
+Next prove:
+A_3(X)>(1-X)/2 for X>=1/2.
+
+After multiplication by positive denominators, this is:
+H(X):=2*(4*X-1)
+      -3*(1-X)*ln(3*X/(1-X))>0.
+
+At X=1/2:
+H(1/2)=2-(3/2)*ln(3)>0.
+
+Moreover:
+H'(X)=8+3*ln(3*X/(1-X))-3/X.
+For X>=1/2:
+H'(X)>=2+3*ln(3)>0.
+
+Therefore:
+A_3(X)>(1-X)/2
+             >=(1-t)*q_2(r),
+because X>=t and q_2(r)<1/2.
+
+CASE 2: 1/4<X<1/2
+
+Here t<=X<1/2, so c<1. The strict cap condition gives:
+c>r/(r+2).
+
+Consequently:
+t=c/(1+c)>r/[2*(r+1)],
+and:
+1-t=1/(1+c)<(r+2)/[2*(r+1)].
+
+The function A_3 is strictly increasing on [1/4,1/2].
+This is the already-proved n=3 instance of the general A_n
+monotonicity lemma. Therefore:
+A_3(X)>=A_3(t)>A_3(r/[2*(r+1)]).
+
+Direct substitution gives:
+A_3(r/[2*(r+1)])
+=(r-1)/[3*(r+1)*ln(3*r/(r+2))].
+
+Also:
+(1-t)*q_2(r)
+<(r-1)/[2*(r+1)*ln(r)].
+
+The required strict comparison is therefore equivalent to:
+2*ln(r)>3*ln(3*r/(r+2)),
+or:
+(r+2)^3>27*r.
+
+The last inequality follows from:
+(r+2)^3-27*r
+=r^3+6*r^2-15*r+8.
+
+This polynomial is zero at r=1 and has derivative:
+3*(r-1)*(r+5)>0 for r>1.
+
+Thus:
+A_3(X)>(1-t)*q_2(r).
+
+GLOBAL CONSEQUENCE
+
+Both cases prove:
+A_3(X)-(1-t)*q_2(r)>0
+for every feasible interior point of this (0,2) branch.
+
+All prefactors in R_r are strictly positive. Hence:
+R_r>0
+throughout the entire feasible interior branch.
+
+At r=1:
+V_2(1)=ln(3),
+P_(0,2)(1,c)=1/3,
+X=t,
+and:
+R_(0,2)(1,c)=0.
+
+Therefore, for every feasible r>1:
+R_(0,2)(r,c)>0.
+
+By monotonicity, any finite support-loss limit r->infinity,
+when admissible, cannot decrease this residual below its
+positive value at any fixed feasible finite r>1. At the cap
+boundary w=c, the same strict positivity follows by continuity
+from the interior whenever the boundary point has r>1.
+
+STATUS AND LIMITATIONS
+
+PROVED:
+- X>=t on the full entropy branch.
+- The derivative bracket is strictly positive in both
+  parameter regimes X<1/2 and X>=1/2.
+- R_r>0 on the full feasible interior of d=4, (0,2).
+- R>0 for every feasible interior point with r>1.
+
+NOT PROVED:
+- A closed elementary uniform lower bound for R over the
+  K_far slice of this branch.
+- Positivity or monotonicity on the d=4 (0,1) branch.
+- Full d=4 capped K_far positivity across all patterns.
+- A lower bound for the original unconstrained epsilon_far.
+  The capped residual and the unconstrained tail envelope
+  remain distinct; F_3_cap<=F_3 does not transfer a lower
+  bound for the capped residual to the unconstrained G.
+- Any general-d or arbitrary-kappa extension.
+
+No checkpoint, status promotion, new line/register/axiom,
+Frozen Core/Frozen Architecture modification, or architecture
+integration.
+------------------------------------------------------------
