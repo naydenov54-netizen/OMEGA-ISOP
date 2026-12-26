@@ -33,8 +33,10 @@ RESEARCH/ACTIVE/RL-027/
   audits/ — independent, adversarial, source-level and corrective
             audits. Audit is not a checkpoint.
   certificates/ — verifier sources, exact payloads and reproducibility.
-                RESULTS/ — curated, human-readable records of certified
-                            results; canonical proofs remain in checkpoints/audits.
+                RESULTS/ — curated records of certified results.
+  OPEN/ — current unresolved task register; starts at INDEX.txt.
+  CLOSED/ — completed-scope register, including refuted claims;
+            canonical sources remain in their original directories.
   POST-AUDIT/ — versioned Master Worklist; create additive versions,
                 never overwrite previous versions.
   HANDOFFS/ and sessions/ — session handoffs, not replacements for
