@@ -3036,3 +3036,169 @@ SCOPE:
 - No checkpoint, no ledger change, no Worklist promotion,
   no overall scientific-status promotion, no architecture integration.
 ------------------------------------------------------------
+
+
+------------------------------------------------------------
+I.68 — 2026-12-26 SESSION RESULT:
+D4, (k,m)=(1,1) GLOBAL RATIO MONOTONICITY
+AND COMPACT FAR-BOUNDARY REDUCTION
+STATUS: BRANCH R_r>0 PROVED;
+        QUALITATIVE COMPACT L_11>0 PROVED;
+        ELEMENTARY EXPLICIT L_11 BOUND OPEN
+------------------------------------------------------------
+
+LIVE REPOSITORY RECONCILIATION
+Repository: naydenov54-netizen/OMEGA-ISOP
+Branch: main
+HEAD before this session's audit write:
+981cf7c66e56c5d3755be3d36ac2820b0914c39c
+Latest mathematical checkpoint remains I.63, PROVED in its
+stated scope. I.68 remains a research task, not a checkpoint.
+
+BRANCH PARAMETERIZATION
+For d=4, n=3, (k,m)=(1,1):
+p(t,q)=(t,t,(1-2*t)*q,(1-2*t)*(1-q)),
+1/4<t<1/2, 0<q<1/2.
+r=(1-q)/q>1,
+c=t/(1-t),
+M=1-c,
+(1-t)*M=1-2*t.
+
+Entropy:
+s=h(2*t)+2*t*ln(2)+(1-2*t)*h(q).
+
+Purity:
+Q=2*t^2+(1-2*t)^2*(q^2+(1-q)^2).
+
+Cap:
+(1-2*t)*(1-q)<=t.
+
+X is determined by:
+f(X)=s,
+f(X)=h(X)+(1-X)*ln(3).
+
+GLOBAL ENTROPY LOCALIZATION
+G(t)=h(2*t)+2*t*ln(2), 1/4<=t<=1/2.
+G'(t)=2*ln((1-2*t)/t), so G increases to t=1/3
+and decreases thereafter. Its minimum is ln(2), attained
+at t=1/2 (the other endpoint gives 3*ln(2)/2).
+
+Since h(q)>0 and 1-2*t>0 in the strict interior:
+s>ln(2).
+
+Also:
+f(5/6)-ln(2)=(1/6)*ln(139968/200000)<0.
+Since f is strictly decreasing for X>1/4:
+1/4<X<5/6.
+
+A_3 LOWER BOUND
+A_3(X)=(4*X-1)/(3*ln(3*X/(1-X))).
+
+On [1/4,1/2], the established A_n monotonicity lemma
+gives strict increase from A_3(1/4)=1/4.
+
+On [1/2,5/6], define:
+J(X)=16*X-4-3*ln(3*X/(1-X)).
+J' changes sign from nonnegative to nonpositive at 3/4,
+so the minimum is at an endpoint.
+J(1/2)=4-3*ln(3)>0.
+J(5/6)=28/3-3*ln(15)>0.
+Therefore A_3(X)>1/4 on the whole interval
+1/4<X<5/6.
+
+GLOBAL RATIO DERIVATIVE
+q_1(r)=(r-1)/((1+r)*ln(r))<1/2 for r>1,
+because ln(r)>2*(r-1)/(r+1).
+
+Also:
+(1-t)*M=1-2*t<1/2.
+
+Exact derivative:
+R_r=
+2*(1-t)*M*ln(r)/(1+r)^2
+*
+[A_3(X)-(1-t)*M*q_1(r)].
+
+The bracket is strictly greater than 1/4-1/4=0.
+All outer factors are positive for the strict interior.
+Hence:
+R_r>0
+on the entire feasible strict interior of d=4,(k,m)=(1,1).
+
+BOUNDARY STRATA
+- r=1: derivative prefactor vanishes; branch boundary.
+- t=1/2: tail mass vanishes; support-loss stratum.
+  Do not divide by 1-2*t.
+- t=1/4: cap closure forces q=1/2; uniform boundary.
+These are handled in the compact far-boundary formulation.
+
+COMPACT FAR-BOUNDARY REDUCTION
+Use q=1/(1+r) in the compact interval [0,1/2].
+The endpoints q=1/2 and q=0 represent r=1 and r=infinity.
+
+At the far boundary X=t+r0, define:
+T_11={(t,q):
+  1/4<=t<=1/2,
+  0<=q<=1/2,
+  X=t+r0 in [x_min,x0],
+  s0<=f(X)<=s1,
+  f(X)=h(2*t)+2*t*ln(2)+(1-2*t)*h(q),
+  (1-2*t)*(1-q)<=t
+}.
+
+T_11 is closed in a compact rectangle, hence compact.
+This avoids division by 1-2*t and includes the support-loss
+endpoint t=1/2 whenever the entropy equation permits it.
+
+Boundary residual:
+R_far,11(t,q)=
+B_4(t+r0)-2*t^2
+-(1-2*t)^2*(q^2+(1-q)^2).
+
+The associated probability vector has largest coordinate t
+by the cap, whereas the unique alpha_4(s) optimizer has
+largest coordinate X=t+r0>t. It is not the optimizer, so
+R_far,11(t,q)>0.
+
+If T_11 is nonempty:
+L_11=min_{(t,q) in T_11} R_far,11(t,q)>0
+by continuity and compactness.
+Since R_r>0, this is a lower bound for the complete feasible
+far slice of this branch. If T_11 is empty, the far slice
+is empty.
+
+IMPORTANT LIMITATION
+L_11 is an exact compact variational constant. No elementary
+closed-form lower estimate or rational numerical certificate
+has been derived. Do not call compactness positivity an
+explicit elementary bound.
+
+AUDIT
+Path:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-I68-D4-K1M1-GLOBAL-RATIO-MONOTONICITY-AND-FAR-BOUNDARY-REDUCTION-2026-12-26-v0.1.txt
+Audit commit:
+74d514b6a59b3f24bc137491dcadab0ad6d5fcf9
+Audit blob:
+86f19fbd8b4788fd00cc632e83af3b8407789352
+
+Evidence Registry update:
+GOVERNANCE/CONTINUITY/OI-RL-027-EVIDENCE-REGISTRY.json
+Commit:
+a64de08740d97938b44ee50152490b772e1d316e
+
+SCOPE / GOVERNANCE
+- Only d=4,(k,m)=(1,1).
+- No transfer to (0,1),(0,2), other d, or arbitrary kappa.
+- Full d=4 K_far and original unconstrained epsilon_far remain open.
+- No checkpoint or Checkpoint Ledger change.
+- No Worklist promotion or overall scientific-status promotion.
+- Frozen Core/Frozen Architecture unchanged.
+- No architecture integration.
+
+NEXT EXACT ACTION
+Derive an elementary parameter-explicit lower estimate for
+L_11 on T_11, or a fixed-instance rational certificate from
+already pinned localization inputs. Keep the (0,1) and (0,2)
+branches separate. Do not infer full d=4 closure.
+------------------------------------------------------------
