@@ -18,10 +18,10 @@
       "directory": "GOVERNANCE/CONTINUITY/CHAT-BUFFER/",
       "current_buffer": "GOVERNANCE/CONTINUITY/CHAT-BUFFER/CURRENT-CHAT-BUFFER.txt",
       "protocol": "GOVERNANCE/CONTINUITY/CHAT-BUFFER/README.txt",
-      "rule": "CURRENT-CHAT-BUFFER.txt is the primary working handoff. At every session close, append substantive session state, GitHub read it back, and provide a standalone Android-copyable SESSION HANDOFF in the final response. Permanent Handoff Protocol v1.2 is a stable instruction and is not edited during ordinary sessions. Synchronize Active State when required; continuity-only commits do not change scientific status.",
+      "rule": "CURRENT-CHAT-BUFFER.txt is the primary working handoff. At every session close, append substantive session state, GitHub read it back, and provide a standalone Android-copyable SESSION HANDOFF in the final response. Permanent Handoff Protocol v1.2 is a stable instruction and is not edited during ordinary sessions. Synchronize Active State when required; continuity-only commits do not change scientific status. Repository entry README.md must prominently show OPEN/, CLOSED/, certificates/, and the primary working buffer. At every new session, verify live main HEAD, then read the entire CURRENT-CHAT-BUFFER.txt before other registers; next review OPEN, CLOSED and certificates indexes.",
       "status": "ACTIVE",
-      "last_verified_commit": "4ef3f8ba3f73e83e8b1db9346c6044a7f20d7c8c",
-      "last_verified_blob_sha1": "31b744138d5f9cec86b9ae9264974c2b3177d336"
+      "last_verified_commit": "52491891563b917d0e4232f9f20e39d6f157e17a",
+      "last_verified_blob_sha1": "76eaee1b122fec2cefe9480638b139ef8d6ec366"
     },
     "metadata_corrections": {
       "date": "2026-12-22",
@@ -1063,5 +1063,26 @@
     "closed_index": "RESEARCH/ACTIVE/RL-027/CLOSED/INDEX.txt",
     "certificate_results_index": "RESEARCH/ACTIVE/RL-027/certificates/RESULTS/INDEX.txt",
     "rule": "OPEN/CLOSED are navigation registers only. Canonical source files remain in checkpoints/, audits/, certificates/ and POST-AUDIT/. Partial results may be listed in CLOSED at their exact scope while the parent task remains OPEN. Refuted claims are recorded as closed negative results, not positive theorems."
+  },
+  "repository_entry": {
+    "landing_page": "README.md",
+    "required_visible_directories": [
+      "RESEARCH/ACTIVE/RL-027/OPEN/",
+      "RESEARCH/ACTIVE/RL-027/CLOSED/",
+      "RESEARCH/ACTIVE/RL-027/certificates/"
+    ],
+    "first_working_document": "GOVERNANCE/CONTINUITY/CHAT-BUFFER/CURRENT-CHAT-BUFFER.txt",
+    "session_order": [
+      "verify live main HEAD",
+      "read entire CURRENT-CHAT-BUFFER.txt",
+      "review OPEN/INDEX.txt",
+      "review CLOSED/INDEX.txt",
+      "review certificates/RESULTS/INDEX.txt",
+      "review governance and current worklist",
+      "inspect relevant primary evidence"
+    ],
+    "result_lifecycle": "OPEN -> PROOF AUDIT -> CLOSED -> CERTIFICATE",
+    "scope_rule": "CLOSED and CERTIFICATE apply only to the exact scope supported by checked evidence; partial-domain results do not close a broader task.",
+    "architecture_change": false
   }
 }
