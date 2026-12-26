@@ -1,0 +1,156 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10 / I.68
+D=4, (k,m)=(0,2), KAPPA=1
+RATIONAL INSTANCE CERTIFICATE FOR L_02
+DATE: 2026-12-26
+VERSION: v0.1
+CLASSIFICATION: SUPPLEMENTAL EXACT-RATIONAL CERTIFICATE
+NOT A CHECKPOINT; NO STATUS PROMOTION
+
+1. SCOPE
+
+This record instantiates the previously proved parameter-explicit
+bound for the d=4,(0,2) far-boundary branch at the existing fixed
+benchmark kappa=1.
+
+It does not rerun or replace the existing N2-B.3 epsilon_far
+certificate, does not alter its result, and does not infer anything
+for other kappa values or other d=4 branches.
+
+2. EXACT LOWER-BOUND FORMULA ALREADY PROVED
+
+The I.68 analytic audit establishes:
+L_02>=r0*min{
+  (2/15)*(2*x_min-1/2)^3,
+  1/540
+}.
+
+Here x_min and r0 are the S8.12-10 localization constants:
+n=3, s0=kappa/2, s1=(s0+ln(4))/2,
+f4(x_min)=s1,
+f4(x0)=s0,
+f4(x)=h(x)+(1-x)*ln(3),
+and
+r0=min{
+  (x_min-1/4)/2,
+  c0/[2*(8/3+C*Lmax)],
+  rho0^2*(1-x0)/(2*Lmax)
+}.
+The definitions of rho0,C,c0,Lmax are those of the pinned N2-C.1
+endpoint-reduction source. No alternative or modified constants
+are introduced.
+
+3. PINNED EXACT-RATIONAL INPUTS
+
+A. Independently verified root lower enclosure, I.41:
+xmin_lower =
+116076584258217047281870030358431739
+/
+166153499473114484112975882535043072.
+
+Source:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-N2-B3-D4-K1-FULL-INDEPENDENT-RATIONAL-INTERVAL-VERIFICATION-2026-12-21-v0.1.txt
+Git blob SHA-1:
+71969ba5999e352c94868e2ee2030a9e63cdc716
+
+The independent verifier reports all 14 preprocessing checks
+passed, including conservativeness of xmin_lower and r0_lower,
+exact identities for A_lower, B_lower, E_lower, and
+r0_lower=min(A_lower,B_lower,E_lower).
+
+B. Joint conservative localization tuple, original d=4,kappa=1
+N2-B.3 certificate:
+r0_lower =
+76236955158166453401403100984114799576865696254863
+/
+32843000518911227500000000000000000000000000000000000.
+
+Source:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-S812-10-N2-B3-EPSILON-FAR-D4-K1-CERTIFICATE-AND-INDEPENDENT-AUDIT-2026-12-19-v0.1.txt
+Git blob SHA-1:
+5be41fcbdb77ff3767ecb3e3e7db8184035a7d11
+
+The I.41 full independent verification pins this preprocessing
+tuple and independently rechecks its conservative directions.
+
+4. EXACT COARSE RATIONAL COMPARISONS
+
+The root enclosure implies:
+xmin_lower > 69/100.
+
+This is verified by exact integer cross-multiplication:
+100*116076584258217047281870030358431739
+>
+69*166153499473114484112975882535043072.
+
+The localization-radius enclosure implies:
+r0_lower > 27/12500.
+
+Exact integer cross-multiplication:
+12500*76236955158166453401403100984114799576865696254863
+>
+27*32843000518911227500000000000000000000000000000000000.
+
+No decimal rounding is used in either comparison.
+
+5. TAIL FACTOR
+
+Since x_min>69/100:
+2*x_min-1/2 > 2*(69/100)-1/2 = 22/25.
+
+Therefore:
+(2/15)*(2*x_min-1/2)^3
+>
+(2/15)*(22/25)^3
+=21296/234375
+>1/540.
+
+The final rational comparison is immediate by cross multiplication:
+540*21296 > 234375.
+
+Thus:
+min{(2/15)*(2*x_min-1/2)^3,1/540}=1/540
+for the lower-bound evaluation, and the certified lower estimate is
+at least r0_lower/540.
+
+6. FINAL EXACT-RATIONAL CERTIFICATE
+
+Combining the exact inequalities:
+L_02
+>=r0*min{(2/15)*(2*x_min-1/2)^3,1/540}
+> (27/12500)*(1/540)
+=1/250000.
+
+Hence the concrete fixed-instance result is:
+  L_02(d=4,kappa=1,(k,m)=(0,2)) > 1/250000.
+
+The decimal equivalent 0.000004 is only a display value;
+the certificate itself is the exact rational inequality above.
+
+7. INDEPENDENCE / PROVENANCE / LIMITATIONS
+
+This is an exact-rational postprocessing of:
+- the proved analytic I.68 L_02 inequality;
+- the I.41 independently verified d=4,kappa=1 root and
+  preprocessing enclosures;
+- the pinned N2-B.3 d=4,kappa=1 conservative localization tuple.
+
+It does not claim a new independent rerun of the full I.41 verifier.
+It uses the verifier's recorded independently checked outputs.
+
+It does not certify:
+- other values of kappa;
+- other (k,m) branches;
+- the full d=4 K_far;
+- the original unconstrained epsilon_far(d,kappa);
+- any general-d extension.
+
+Governance:
+No checkpoint created.
+No Checkpoint Ledger change.
+No Worklist promotion.
+No overall scientific-status promotion.
+No Frozen Core/Frozen Architecture change.
+No architecture integration.
