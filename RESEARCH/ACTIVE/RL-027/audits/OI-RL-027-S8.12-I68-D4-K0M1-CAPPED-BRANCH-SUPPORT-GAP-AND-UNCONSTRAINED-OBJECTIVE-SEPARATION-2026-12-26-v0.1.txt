@@ -1,0 +1,196 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10 / I.68
+D4, (k,m)=(0,1): CAPPED-BRANCH SUPPORT GAP,
+RATIO-MONOTONICITY COUNTER-SEQUENCE, AND OBJECTIVE SEPARATION
+DATE: 2026-12-26
+VERSION: v0.1
+CLASSIFICATION: CAPPED-BRANCH RESIDUAL PROVED UNDER STATED CONDITIONS;
+                GLOBAL RATIO MONOTONICITY REFUTED;
+                TRANSFER TO ORIGINAL epsilon_far NOT PROVED
+SCOPE: d=4, n=3, (k,m)=(0,1) ONLY
+
+1. EXACT BRANCH AND DOMAIN
+
+For d=4, n=3, k=0, m=1, the normalized capped-tail candidate is
+z=(u,w,0), where
+u=1/(1+r),
+w=r/(1+r),
+r>1,
+c=t/(1-t).
+
+Its strict cap condition is w<c, equivalently
+r<c/(1-c).
+
+Since w>1/2 for r>1, the branch is feasible only if c>1/2.
+Conversely, if c>1/2, values r>1 sufficiently close to 1
+satisfy the strict cap. Thus the strict interior branch exists
+exactly for c>1/2.
+
+The full four-component probability vector is
+q=(t,(1-t)/(1+r),(1-t)*r/(1+r),0).
+
+Its entropy and purity are
+s=h(t)+(1-t)*V_1(r),
+V_1(r)=ln(1+r)-r*ln(r)/(1+r),
+P_01(r)=(1+r^2)/(1+r)^2,
+Q(q)=t^2+(1-t)^2*P_01(r).
+
+Define X by
+f_4(X)=s,
+f_4(X)=h(X)+(1-X)*ln(3),
+B_4(X)=X^2+(1-X)^2/3=F_4(s).
+
+The capped-branch residual is
+R_01=F_4(s)-Q(q)
+    =B_4(X)-t^2-(1-t)^2*P_01(r).
+
+2. GLOBAL MONOTONICITY IN r IS FALSE
+
+The exact derivative is
+R_r=
+2*(1-t)*ln(r)/(1+r)^2
+*
+[A_3(X)-(1-t)*q_1(r)],
+where
+A_3(X)=(4*X-1)/(3*ln(3*X/(1-X))),
+q_1(r)=(r-1)/((1+r)*ln(r)),
+q_1(1)=1/2 by continuous extension.
+
+Consider the branch-boundary limit c->1/2 and r->1.
+Then t=c/(1+c)->1/3,
+V_1(r)->ln(2),
+s->h(1/3)+(2/3)*ln(2)=ln(3).
+
+Let X_* be the unique solution in (1/4,1) of
+f_4(X_*)=ln(3).
+Since f_4(1/4)=ln(4)>ln(3) and f_4 is strictly decreasing
+on (1/4,1), X_*>1/4.
+
+For every X>1/4,
+A_3(X)<1/3.
+Indeed, this is equivalent to
+ln(3*X/(1-X))>4*X-1.
+Set
+g(X)=ln(3*X/(1-X))-(4*X-1).
+Then g(1/4)=0 and
+g'(X)=1/[X*(1-X)]-4>=0,
+with equality only at X=1/2.
+Therefore g(X)>0 for X>1/4.
+
+At the boundary limit,
+A_3(X_*)-(1-t)*q_1(r)
+->A_3(X_*)-1/3<0.
+
+This negative limit is realized by feasible interior points.
+For any fixed 0<L<4, set
+c=1/2+a,
+r=1+L*a,
+with a>0 sufficiently small.
+Since
+c/(1-c)=1+4*a+O(a^2),
+the strict cap r<c/(1-c) holds for all sufficiently small a.
+By continuity the derivative bracket remains negative.
+Hence R_r<0 at feasible interior points arbitrarily close
+to (c,r)=(1/2,1).
+
+Conclusion:
+R_r>0 is false as a global claim on this branch.
+No global monotonicity-in-r reduction is valid.
+
+3. POSITIVE GAP FOR THE CAPPED-BRANCH RESIDUAL
+
+The vector q has at most three positive components and entropy s.
+For 0<s<=ln(3), the dimension-three entropy-purity envelope gives
+Q(q)<=F_3(s).
+
+For every 0<s<=ln(3),
+F_4(s)>F_3(s).
+
+Proof:
+Embed the dimension-three entropy-purity optimizer alpha_3(s)
+into dimension four by adjoining one zero. This is a feasible
+four-dimensional vector with entropy s and purity F_3(s),
+so F_4(s)>=F_3(s).
+If equality held, the embedded vector would be a
+four-dimensional entropy-purity maximizer. But for s>0,
+the unique four-dimensional optimizer alpha_4(s), up to
+permutation, has full support. The embedded vector has a zero
+coordinate. Equality is impossible.
+
+Let
+s0=kappa/2,
+s1=(s0+ln(4))/2,
+I=[s0,s1].
+
+The branch vector has support at most three, hence s<=ln(3).
+If s0>=ln(3), the strict branch is empty: c>1/2 implies
+t>1/3, whereas entropy ln(3) for a three-component vector
+requires all three positive entries to equal 1/3.
+
+If s0<ln(3), define the compact interval
+J=[s0,min(s1,ln(3))].
+Since s0>0 and F_4(s)-F_3(s) is continuous and strictly
+positive on J, the exact variational constant
+g_43(s0,s1)=min_{s in J}[F_4(s)-F_3(s)]
+is strictly positive.
+
+Therefore every feasible point of this capped (0,1) branch
+with s in I satisfies
+R_01>=F_4(s)-F_3(s)>=g_43(s0,s1)>0.
+
+The bound is independent of the far restriction on t.
+It is an exact one-dimensional compact variational constant,
+not an elementary closed-form expression or a certified
+numerical rational lower bound.
+
+4. CRITICAL OBJECTIVE-SEPARATION CORRECTION
+
+The preceding support-dimension argument proves a lower bound
+for R_01=F_4(s)-Q(q), where q has a zero coordinate.
+It does NOT prove a lower bound for the original S8.12-10
+unconstrained far objective
+G(s,t)=F_4(s)-t^2-(1-t)^2*F_3(v_s(t)),
+v_s(t)=(s-h(t))/(1-t).
+
+The reason is exact:
+G uses the unconstrained three-dimensional tail envelope F_3(v_s(t)).
+Its optimizer alpha_3(v_s(t)) generally has three positive
+coordinates, so the associated four-vector generally has
+four positive coordinates. It is not the vector q above,
+which has support at most three.
+
+For the capped envelope,
+F_3_cap(v,c)<=F_3(v), and therefore
+G_cap(s,t)=F_4(s)-t^2-(1-t)^2*F_3_cap(v,c)>=G(s,t).
+A positive lower bound for G_cap or for one capped candidate
+does not lower-bound G. The inequality has the wrong direction
+for that inference.
+
+Accordingly, any earlier wording that says the R_01 support
+gap also lower-bounds the original unconstrained G on a
+"(0,1) portion of K_far" must be read only as referring to
+the capped-branch residual. It is false if interpreted as
+a bound for the original G(s,t).
+
+5. FINAL CLASSIFICATION
+
+PROVED UNDER STATED CONDITIONS:
+- Exact (0,1) capped-tail parameterization and strict feasibility
+  condition c>1/2.
+- Global monotonicity R_r>0 is refuted by a feasible sequence.
+- The capped-branch residual satisfies
+  R_01>=g_43(s0,s1)>0 whenever the branch is nonempty.
+- If s0>=ln(3), the strict (0,1) branch is empty.
+
+NOT PROVED:
+- An elementary closed form or rational numerical lower bound
+  for g_43(s0,s1).
+- A lower bound for the original unconstrained G(s,t)
+  or epsilon_far from this support-dimension argument.
+- Full d=4 capped K_far positivity.
+- Full d=4 K_far closure, general-d closure, or arbitrary-kappa
+  uniformity.
+
+No checkpoint, Worklist promotion, overall I.68/S8.12 status
+promotion, Frozen Core/Frozen Architecture change, or
+architecture integration is made.
