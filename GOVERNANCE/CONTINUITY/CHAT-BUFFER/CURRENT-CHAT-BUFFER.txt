@@ -3202,3 +3202,86 @@ L_11 on T_11, or a fixed-instance rational certificate from
 already pinned localization inputs. Keep the (0,1) and (0,2)
 branches separate. Do not infer full d=4 closure.
 ------------------------------------------------------------
+
+
+------------------------------------------------------------
+I.68 — 2026-12-26 SESSION CONTINUATION:
+D4 (k,m)=(1,1) BINARY-PINSKER RESIDUAL REDUCTION
+STATUS: ANALYTIC LOWER REDUCTION PROVED;
+        EXPLICIT POSITIVE L_11 BOUND STILL OPEN
+------------------------------------------------------------
+
+Starting from the exact boundary residual
+R_far,11(t,q)=B_4(X)-2*t^2-(1-2*t)^2*P(q),
+where
+P(q)=q^2+(1-q)^2,
+X=t+r0,
+and
+f(X)=h(2*t)+2*t*ln(2)+(1-2*t)*h(q),
+
+the binary Pinsker inequality with natural logarithms gives:
+ln(2)-h(q)>=2*(q-1/2)^2=P(q)-1/2.
+Therefore:
+P(q)<=1/2+ln(2)-h(q).
+
+Substitution and use of the exact entropy equation yield:
+R_far,11(t,q)>=K_11(t,X),
+where
+K_11(t,X)=
+B_4(X)-2*t^2-(1-2*t)^2/2
+-(1-2*t)*(h(2*t)+ln(2)-f(X)),
+B_4(X)=X^2+(1-X)^2/3,
+f(X)=h(X)+(1-X)*ln(3).
+
+Differentiation gives the exact identity:
+partial_X K_11(t,X)
+=2*(4*X-1)/3
+ -(1-2*t)*ln(3*X/(1-X))
+=ln(3*X/(1-X))*(2*A_3(X)-(1-2*t)),
+where
+A_3(X)=(4*X-1)/(3*ln(3*X/(1-X))).
+
+On the already established branch domain
+1/4<X<5/6 and 1/4<t<1/2,
+the proved inequality A_3(X)>1/4 gives
+2*A_3(X)>1/2>1-2*t.
+Thus:
+partial_X K_11(t,X)>0
+throughout the strict interior of this branch.
+
+The exact entropy equation and h(q)<=ln(2) also imply:
+f(X)<=h(2*t)+ln(2).
+
+Consequently, for each feasible t, let X_*(t) be the unique
+solution on the decreasing branch of f to
+f(X_*(t))=h(2*t)+ln(2).
+Every feasible X then satisfies X>=X_*(t), and monotonicity gives:
+K_11(t,X)>=K_11(t,X_*(t)).
+
+At q=1/2 the Pinsker inequality is equality. The boundary
+vector is (t,t,(1-2*t)/2,(1-2*t)/2), whose largest coordinate
+is t<X_*(t). It is not the unique alpha_4 entropy-purity
+optimizer at entropy f(X_*(t)). Hence, by the already established
+uniqueness theorem:
+K_11(t,X_*(t))>0.
+
+This supplies a one-dimensional boundary reduction of the
+positive lower estimate:
+R_far,11(t,q)>=H_11(t):=K_11(t,X_*(t))>0
+for feasible strict-interior points, with the endpoint strata
+still governed by their separately stated closure conventions.
+
+PRECISE LIMITATION:
+The positivity of H_11(t) here is qualitative. No elementary
+closed lower estimate for min H_11(t) over the exact projected
+T_11 domain has been established. In particular, this does not
+yet produce a parameter-explicit numerical L_11. The exact
+projection/domain endpoints and an elementary lower bound for
+H_11 remain the next task.
+
+This reduction uses no new axiom, no new research line, and no
+architecture change. It does not transfer to (0,1), (0,2),
+other dimensions, full d=4 K_far, or original unconstrained
+epsilon_far. I.68 remains OPEN globally; no checkpoint or
+scientific-status promotion.
+------------------------------------------------------------
