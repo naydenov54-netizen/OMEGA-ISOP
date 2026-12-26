@@ -3478,3 +3478,171 @@ Continue within I.68 only, with the remaining d=4,(0,1)
 branch under its own exact assumptions. Keep (0,2) and (1,1)
 results separate. Do not claim full d=4 K_far closure.
 ------------------------------------------------------------
+
+
+
+------------------------------------------------------------
+I.68 — 2026-12-26 SESSION AUDIT:
+D4, (k,m)=(0,1) CAPPED-BRANCH SUPPORT GAP
+AND SEPARATION FROM ORIGINAL epsilon_far
+STATUS: CAPPED-BRANCH GAP PROVED UNDER STATED CONDITIONS;
+        GLOBAL R_r MONOTONICITY REFUTED;
+        ORIGINAL UNCONSTRAINED G / epsilon_far NOT CLOSED
+------------------------------------------------------------
+
+SOURCE-LEVEL AUDIT:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-I68-D4-K0M1-CAPPED-BRANCH-SUPPORT-GAP-AND-UNCONSTRAINED-OBJECTIVE-SEPARATION-2026-12-26-v0.1.txt
+
+Audit commit:
+14c64480b22111d7275d6b8bb18bee0f88b651a4
+Audit blob:
+a380924d313acadfb15db2d6380ca3f26ea1cb1b
+
+EVIDENCE REGISTRY:
+Commit:
+e702c8118de7f9d6ff1ac642d66572cdd01a3e6d
+Blob:
+61ea67652482398ca95ea182c032d85cec19d6f8
+
+1. EXACT CAPPED BRANCH
+
+For d=4,n=3,(k,m)=(0,1):
+z=(u,w,0),
+u=1/(1+r),
+w=r/(1+r),
+r>1,
+c=t/(1-t).
+
+Strict cap w<c is equivalent to r<c/(1-c).
+The strict interior branch exists exactly when c>1/2.
+
+Full vector:
+q=(t,(1-t)/(1+r),(1-t)*r/(1+r),0).
+
+Entropy:
+s=h(t)+(1-t)*V_1(r),
+V_1(r)=ln(1+r)-r*ln(r)/(1+r).
+
+Tail purity:
+P_01(r)=(1+r^2)/(1+r)^2.
+
+Capped-branch residual:
+R_01=F_4(s)-Q(q)
+    =B_4(X)-t^2-(1-t)^2*P_01(r),
+where f_4(X)=s and B_4(X)=F_4(s).
+
+2. GLOBAL RATIO MONOTONICITY IS REFUTED
+
+Exact derivative:
+R_r=
+2*(1-t)*ln(r)/(1+r)^2
+*
+[A_3(X)-(1-t)*q_1(r)],
+A_3(X)=(4*X-1)/(3*ln(3*X/(1-X))),
+q_1(r)=(r-1)/((1+r)*ln(r)),
+q_1(1)=1/2.
+
+At c->1/2,r->1:
+t->1/3,
+s->ln(3),
+X->X_* where f_4(X_*)=ln(3), X_*>1/4.
+
+For every X>1/4:
+A_3(X)<1/3,
+because ln(3*X/(1-X))>4*X-1.
+Thus the derivative bracket tends to A_3(X_*)-1/3<0.
+
+Feasible sequence:
+c=1/2+a,
+r=1+L*a,
+a>0 small, fixed 0<L<4.
+Since c/(1-c)=1+4*a+O(a^2), the strict cap holds.
+Therefore R_r<0 at feasible interior points sufficiently
+close to the boundary. Do not use global R_r>0 on (0,1).
+
+3. POSITIVE CAPPED-BRANCH SUPPORT GAP
+
+The full vector q has at most three positive entries, so:
+Q(q)<=F_3(s).
+
+For 0<s<=ln(3):
+F_4(s)>F_3(s).
+Proof: embed alpha_3(s) into dimension four by adjoining zero,
+giving F_4(s)>=F_3(s). Equality would make this embedded
+vector a four-dimensional maximizer, contradicting uniqueness
+and full support of alpha_4(s) for s>0.
+
+Let:
+s0=kappa/2,
+s1=(s0+ln(4))/2,
+J=[s0,min(s1,ln(3))].
+
+If s0<ln(3), J is compact and:
+g_43(s0,s1)=min_(s in J)[F_4(s)-F_3(s)]>0.
+
+Hence every feasible point of the capped (0,1) branch with
+s in I satisfies:
+R_01>=F_4(s)-F_3(s)>=g_43(s0,s1)>0.
+
+If s0>=ln(3), the strict branch is empty: c>1/2 implies
+t>1/3, whereas entropy ln(3) on a three-component vector
+requires all three entries equal 1/3.
+
+The bound g_43 is an exact one-dimensional compact
+variational constant. No elementary formula or rational
+numerical lower certificate is established.
+
+4. CRITICAL CORRECTION TO PRIOR WORDING
+
+The previous buffer sentence saying that the support-dimension
+bound "also holds on the (0,1) portion of K_far" is superseded
+and must not be interpreted as a bound for the original
+unconstrained S8.12-10 objective.
+
+Original objective:
+G(s,t)=F_4(s)-t^2-(1-t)^2*F_3(v_s(t)),
+v_s(t)=(s-h(t))/(1-t).
+
+G uses the unconstrained three-dimensional tail envelope.
+Its optimizer alpha_3(v_s(t)) generally has three positive
+coordinates, so the associated four-vector generally has
+four positive coordinates. It is not the capped-branch vector
+q with one zero coordinate.
+
+Since:
+F_3_cap(v,c)<=F_3(v),
+we have:
+G_cap(s,t)>=G(s,t).
+
+Therefore a positive lower bound for G_cap or for the
+(0,1) capped candidate does not lower-bound G. The inequality
+direction prevents that transfer.
+
+5. EXACT CURRENT POSITION
+
+PROVED UNDER STATED CONDITIONS:
+- (0,1) capped-branch feasibility condition c>1/2.
+- R_r global monotonicity is false, with feasible counter-sequence.
+- Capped-branch residual R_01>=g_43(s0,s1)>0 when nonempty.
+- The strict branch is empty when s0>=ln(3).
+
+NOT PROVED:
+- Elementary or rational evaluation of g_43.
+- Any lower bound for original G(s,t) or epsilon_far from
+  this capped-branch argument.
+- Full d=4 capped K_far, full d=4 K_far, or general I.68 closure.
+
+NEXT:
+Continue only within existing I.68: seek a direct lower bound
+for the original unconstrained G on its exact K_far, or isolate
+the precise obstruction. Do not transfer capped-tail positivity
+to G. Keep (0,1),(0,2),(1,1) branch results distinct.
+
+GOVERNANCE:
+No checkpoint or Checkpoint Ledger change.
+No Worklist promotion.
+No overall I.68/S8.12 status promotion.
+Frozen Core/Frozen Architecture unchanged.
+No architecture integration.
+------------------------------------------------------------
