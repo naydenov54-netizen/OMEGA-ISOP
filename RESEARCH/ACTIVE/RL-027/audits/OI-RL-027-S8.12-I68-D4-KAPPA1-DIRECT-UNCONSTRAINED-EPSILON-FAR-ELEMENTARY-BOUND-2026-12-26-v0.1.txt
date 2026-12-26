@@ -1,0 +1,314 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10 / I.68
+D=4, KAPPA=1: DIRECT ELEMENTARY LOWER BOUND
+FOR THE ORIGINAL UNCONSTRAINED epsilon_far
+DATE: 2026-12-26
+VERSION: v0.1
+CLASSIFICATION: PROVED UNDER STATED CONDITIONS;
+                EXACT ANALYTIC RATIONAL LOWER BOUND
+SCOPE: d=4, kappa=1 ONLY
+
+1. TARGET AND PINNED DOMAIN
+
+For d=4, n=3, kappa=1:
+s0=1/2,
+s1=(1/2+ln(4))/2,
+I=[s0,s1].
+
+Let f(X)=h(X)+(1-X)*ln(3), with
+h(X)=-X*ln(X)-(1-X)*ln(1-X).
+For s in I, X=x_s is the unique solution f(X)=s.
+Write:
+x0=x_(s0),
+xmin=x_(s1).
+
+The original S8.12-10 far set is:
+K_far={(s,t):
+ s in I,
+ 1/4<=t<=x_s-r0,
+ h(t)<=s
+}.
+The original, unconstrained objective is:
+G(s,t)=F_4(s)-t^2-(1-t)^2*F_3(v),
+v=(s-h(t))/(1-t).
+
+Here:
+F_4(s)=B_4(X),
+B_4(X)=X^2+(1-X)^2/3,
+F_3(v) is the unrestricted three-dimensional entropy-purity envelope.
+
+Pinned exact rational enclosures from the existing I.41/N2-B.3
+verification are:
+x0 >=
+146148302004723560936504128278690581
+/
+166153499473114484112975882535043072
+>87/100,
+
+xmin >=
+116076584258217047281870030358431739
+/
+166153499473114484112975882535043072
+>69/100,
+
+xmin <=
+232153168516434094563740060716863481
+/
+332306998946228968225951765070086144
+<7/10,
+
+r0 >=
+76236955158166453401403100984114799576865696254863
+/
+32843000518911227500000000000000000000000000000000000
+>27/12500.
+
+The root intervals and conservative r0 tuple were independently
+rationally verified in the cited I.41/N2-B.3 records. No numerical
+optimization is used below.
+
+2. DIMENSION-THREE TAIL-PURITY INEQUALITY
+
+For v in [0,ln(3)], write the entropy-purity optimizer as
+alpha_3(v)=((1+2*xi)/3,(1-xi)/3,(1-xi)/3),
+0<=xi<=1.
+
+Then:
+F_3(v)=1/3+(2/3)*xi^2,
+
+and:
+ln(3)-v
+=
+[2*(1-xi)*ln(1-xi)+(1+2*xi)*ln(1+2*xi)]/3
+=:D(xi).
+
+Differentiation gives:
+D'(xi)=(2/3)*ln((1+2*xi)/(1-xi)),
+
+d/dxi ln((1+2*xi)/(1-xi))
+=3/[(1+2*xi)*(1-xi)].
+
+Since:
+(1+2*xi)*(1-xi)=1+xi-2*xi^2<=9/8
+for 0<=xi<=1, integration from zero yields:
+ln((1+2*xi)/(1-xi))>=(8/3)*xi,
+D(xi)>=(8/9)*xi^2.
+
+Therefore the exact global tail inequality is:
+F_3(v)<=1/3+(3/4)*(ln(3)-v).                 (2.1)
+
+This applies to the unrestricted F_3(v) in the original G,
+not merely to a capped-tail candidate.
+
+3. DIRECT REDUCTION OF THE ORIGINAL G
+
+For (s,t) in K_far, put X=x_s, so s=f(X), and define:
+g(u)=ln(3*u/(1-u)),
+A(t,X)=(1/(X-t))*integral_t^X g(u)du,
+
+K(t,X)=(4*(X+t)-2)/3-(3/4)*(1-t)*A(t,X).
+
+The exact entropy identity is:
+ln(3)-v=[f(t)-f(X)]/(1-t).
+
+Using (2.1):
+G(s,t)
+>=B_4(X)-t^2-(1-t)^2/3
+  -(3/4)*(1-t)*(f(t)-f(X)).
+
+The first difference factors:
+B_4(X)-t^2-(1-t)^2/3
+=(X-t)*(4*(X+t)-2)/3.
+
+Also:
+f(t)-f(X)=(X-t)*A(t,X).
+
+Consequently:
+G(s,t)>=(X-t)*K(t,X).                         (3.1)
+
+This is a lower bound for the original unconstrained G(s,t).
+
+4. K IS STRICTLY INCREASING IN t ON THE PINNED RECTANGLE
+
+Let Delta=X-t. Since f'=-g:
+A_t=(A-g(t))/Delta
+    =(1/Delta^2)*integral_t^X (X-u)*g'(u)du,
+g'(u)=1/[u*(1-u)].
+
+Differentiating K and using A=g(t)+Delta*A_t gives:
+K_t=4/3+(3/4)*(g(t)-(1-X)*A_t).             (4.1)
+
+Because u<=X:
+(1-X)/(1-u)<=1.
+After the substitution z=(u-t)/Delta:
+(1-X)*A_t
+<=integral_0^1 (1-z)/[t+(X-t)*z] dz.
+
+On K_far:
+t>=1/4,
+X>=xmin>69/100.
+Thus:
+t+(X-t)*z=t*(1-z)+X*z
+>= (1/4)*(1-z)+(69/100)*z.
+
+The last integral is therefore at most:
+I0=integral_0^1 (1-z)/[1/4+(11/25)*z] dz
+  =(69/100)/(11/25)^2 * ln(69/25)-25/11.
+
+A finite exponential series gives:
+exp(21/20)>
+1+21/20+(21/20)^2/2+(21/20)^3/6
+=44707/16000
+>69/25.
+Hence ln(69/25)<21/20, and exact rational arithmetic gives:
+I0<2845/1936<3/2.
+
+Also g(t)>=0 for t>=1/4. Equation (4.1) yields:
+K_t>4/3-(3/4)*(3/2)=5/24>0.             (4.2)
+
+Therefore:
+K(t,X)>=K(1/4,X)
+throughout the relevant domain.
+
+5. LOWER BOUND FOR K(1/4,X) ON [xmin,x0]
+
+Put:
+K0(X)=K(1/4,X)
+=(4*X-1)/3-(9/16)*A(1/4,X).
+
+First establish the shape of K0.
+
+For fixed t=1/4:
+A_X=(g(X)-A)/(X-t)
+   =(1/(X-t)^2)*integral_t^X (u-t)*g'(u)du.
+
+Define:
+N(X)=(X-t)^2*g'(X)
+      -2*integral_t^X (u-t)*g'(u)du.
+
+Then:
+A_XX=N(X)/(X-t)^3,
+N'(X)=(X-t)^2*g''(X),
+g''(X)=(2*X-1)/[X^2*(1-X)^2].
+
+At t=1/4:
+N(1/4)=0;
+N is strictly decreasing on (1/4,1/2);
+N is strictly increasing on (1/2,1);
+and N(X)->+infinity as X->1.
+Thus N has exactly one zero in (1/2,1).
+Consequently A_X first decreases and then increases, so
+K0_X=4/3-(9/16)*A_X first increases and then decreases.
+
+We next show K0_X(xmin)>0.
+
+Let:
+Delta=xmin-1/4,
+C=ln(4)-s1=ln(2)-1/4.
+
+Then:
+A_X(1/4,xmin)=(g(xmin)*Delta-C)/Delta^2.
+
+Since xmin<7/10:
+g(xmin)<ln(7)<2.
+Also the positive atanh series for ln(2) gives:
+ln(2)>2*(1/3+1/81+1/1215)=842/1215,
+so:
+C>2153/4860.
+
+Therefore:
+A_X(1/4,xmin)
+<(2*Delta-C)/Delta^2
+<=1/C
+<4860/2153
+<64/27.
+
+It follows that:
+K0_X(xmin)
+=4/3-(9/16)*A_X(1/4,xmin)>0.
+
+Since K0_X first increases and then decreases, and
+K0_X(X)->-infinity as X->1, it has exactly one zero
+after xmin. Thus K0 increases and then decreases on
+[xmin,x0]. Its minimum on this interval is attained
+at one of the two endpoints.
+
+Endpoint xmin:
+C=ln(2)-1/4<7/10-1/4=9/20,
+xmin-1/4>69/100-1/4=11/25,
+and (4*xmin-1)/3>44/75.
+Hence:
+K0(xmin)
+>44/75-(9/16)*(45/44)
+=601/52800
+>1/100.                                         (5.1)
+
+Endpoint x0:
+ln(4)-1/2<7/5-1/2=9/10,
+x0-1/4>87/100-1/4=31/50,
+and (4*x0-1)/3>62/75.
+Hence:
+K0(x0)
+>62/75-(9/16)*(45/31)
+=377/37200
+>1/100.                                         (5.2)
+
+The elementary bound ln(2)<7/10 used above follows from:
+exp(7/10)>
+1+7/10+(7/10)^2/2+(7/10)^3/6
+=12013/6000>2.
+Also ln(7)<2 follows from exp(2)>7.
+
+Combining the endpoint shape and (5.1)-(5.2):
+K0(X)>1/100 for every X in [xmin,x0].
+
+By (4.2):
+K(t,X)>1/100
+throughout the exact K_far domain.              (5.3)
+
+6. FINAL LOWER BOUND FOR THE ORIGINAL epsilon_far
+
+For every (s,t) in K_far:
+X-t>=r0>27/12500.
+
+Using (3.1) and (5.3):
+G(s,t)
+>=(X-t)*K(t,X)
+>(27/12500)*(1/100)
+=27/1250000.
+
+Therefore, if K_far is nonempty:
+epsilon_far(4,1)=min_Kfar G
+>=27/1250000.
+
+If K_far is empty, the established convention is
+epsilon_far(4,1)=+infinity, so the same lower bound holds.
+
+FINAL RESULT:
+epsilon_far(4,1)>=27/1250000
+by an elementary analytic argument on the original
+unconstrained S8.12-10 objective.
+
+7. RELATION TO EXISTING RESULTS AND LIMITATIONS
+
+This proof does not rerun, replace, or weaken the existing
+I.67 fixed-instance rational interval certificate:
+epsilon_far(4,1)>=913/500000.
+The new elementary lower bound is weaker numerically, but it
+is a direct analytic estimate for the original unconstrained G.
+
+The separate d=4,(0,1) capped-tail support-gap audit remains
+distinct. No capped residual is substituted for G here.
+
+NOT CLAIMED:
+- Any arbitrary-kappa or general-d extension.
+- Full d=4 K_far closure by branch decomposition.
+- A uniform elementary lower bound over a parameter slab.
+- Overall I.68 or S8.12 closure.
+- Any checkpoint or architecture integration.
+
+No Checkpoint Ledger change.
+No Worklist promotion.
+No overall scientific-status promotion.
+Frozen Core/Frozen Architecture unchanged.
+No architecture integration.
