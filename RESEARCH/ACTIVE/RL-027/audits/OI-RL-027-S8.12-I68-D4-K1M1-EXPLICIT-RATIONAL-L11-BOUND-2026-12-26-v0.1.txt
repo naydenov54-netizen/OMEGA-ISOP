@@ -1,0 +1,413 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10 / I.68
+D4, KAPPA=1, (k,m)=(1,1):
+EXPLICIT RATIONAL LOWER BOUND FOR L_11
+DATE: 2026-12-26
+VERSION: v0.1
+CLASSIFICATION: PROVED UNDER STATED CONDITIONS;
+                EXACT ANALYTIC RATIONAL LOWER CERTIFICATE
+TYPE: SUPPLEMENTAL MATHEMATICAL AUDIT; NOT A CHECKPOINT
+FROZEN CORE / FROZEN ARCHITECTURE: UNCHANGED
+ARCHITECTURE INTEGRATION: NONE
+
+======================================================================
+1. SCOPE AND RESULT
+======================================================================
+
+This audit concerns only the existing d=4, n=3, kappa=1,
+(k,m)=(1,1) branch and its exact compact far-boundary set T_11.
+
+The result is:
+L_11 := min_(t,q in T_11) R_far,11(t,q)
+       >= 32/125000000000
+       = 0.000000000256,
+whenever T_11 is nonempty.
+
+If T_11 is empty, the branch has no feasible far-boundary points
+and the conclusion is vacuous.
+
+This is an analytic rational lower bound. It is not a floating-point
+estimate or a numerical optimization result.
+
+No conclusion is made for:
+- d=4, (k,m)=(0,1) or (0,2);
+- full d=4 K_far;
+- original unconstrained epsilon_far;
+- other dimensions or arbitrary kappa.
+
+No checkpoint, Worklist promotion, overall I.68/S8.12 status
+promotion, or architecture integration is made.
+
+======================================================================
+2. PINNED LOCALIZATION INPUTS AND EXACT COARSE BOUNDS
+======================================================================
+
+The exact localization definition is the N2-C.1 endpoint formula:
+r0=min{
+  (x_min-1/4)/2,
+  c0/[2*(8/3+C*Lmax)],
+  rho0^2*(1-x0)/(2*Lmax)
+},
+rho0 = ((R-1)/ln(R)-1)/6,
+R = 3*x_min/(1-x_min),
+Lmax = ln(3*x0/(1-x0)).
+
+The pinned independently verified d=4,kappa=1 root enclosures
+in the N2-B.3 / I.41 verification imply:
+x0 > 87/100,
+x_min < 7/10.
+
+The independently verified conservative localization tuple gives:
+r0_lower =
+76236955158166453401403100984114799576865696254863
+/
+32843000518911227500000000000000000000000000000000000
+> 27/12500.
+
+The last comparison is exact integer cross-multiplication:
+12500*numerator - 27*denominator > 0.
+
+We also need an upper bound r0<1/100. It follows analytically
+from the same exact endpoint definitions and pinned root bounds.
+
+Since x_min<7/10:
+R=3*x_min/(1-x_min)<7.
+The function
+q(R)=(R-1)/ln(R)-1
+is increasing for R>1. Also ln(7)>3/2, because
+e^(3/2)<3^(3/2)=sqrt(27)<7.
+Thus:
+q(R)<q(7)=6/ln(7)-1<3,
+so:
+rho0=q(R)/6<1/2.
+
+Since x0>87/100:
+1-x0<13/100,
+and:
+3*x0/(1-x0) > 261/13 > 16.
+Moreover e^(5/2)<3^(5/2)<16, so:
+Lmax=ln(3*x0/(1-x0))>5/2.
+
+Using r0 no greater than its third defining term:
+r0 <= rho0^2*(1-x0)/(2*Lmax)
+   < (1/4)*(13/100)/5
+   = 13/2000
+   < 1/100.
+
+Therefore the fixed d=4,kappa=1 localization radius satisfies:
+27/12500 < r0 < 1/100.
+
+The root enclosures and conservative tuple are used only in this
+fixed-instance scope. Their status is not transferred to other
+parameters.
+
+======================================================================
+3. EXACT FAR-BOUNDARY EQUATIONS
+======================================================================
+
+For the (1,1) branch:
+p(t,q)=(t,t,(1-2*t)*q,(1-2*t)*(1-q)),
+1/4<=t<=1/2,
+0<=q<=1/2.
+
+The cap is:
+(1-2*t)*(1-q)<=t.
+
+The entropy equation on T_11 is:
+f(X)=h(2*t)+2*t*ln(2)+(1-2*t)*h(q),
+X=t+r0,
+f(X)=h(X)+(1-X)*ln(3).
+
+The boundary residual is:
+R_far,11(t,q)=
+B_4(X)-2*t^2-(1-2*t)^2*(q^2+(1-q)^2),
+B_4(X)=X^2+(1-X)^2/3.
+
+All arguments below include the compact boundary convention.
+No division by 1-2*t is used.
+
+======================================================================
+4. QUANTITATIVE SEPARATION FROM t=1/4
+======================================================================
+
+Put:
+delta=t-1/4.
+
+We prove:
+delta > 3/5000.
+
+First suppose 0<=delta<=1/20. The cap gives:
+q >= q_cap(delta)
+  := (1-12*delta)/(2-8*delta).
+
+On this interval:
+q_cap(delta)>=1/4,
+1/2-q <= 1/2-q_cap(delta)
+        = 4*delta/(1-4*delta)
+        <= 5*delta.
+
+For q in [1/4,1/2], h''(q)=-1/[q*(1-q)]>=-16/3.
+Taylor's theorem at 1/2 gives:
+h(q)>=ln(2)-(8/3)*(1/2-q)^2
+     >=ln(2)-(200/3)*delta^2.
+
+Also 2*t=1/2+2*delta lies in [1/2,3/5].
+On this interval h''>=-25/6, hence:
+h(2*t)>=ln(2)-(25/3)*delta^2.
+
+Using 1-2*t<=1/2 in the exact entropy equation:
+s=f(X)
+ >= ln(4)-(125/3)*delta^2.
+
+On the other hand:
+f(1/4)=ln(4),
+f'(1/4)=0,
+f''(x)=-1/[x*(1-x)]<=-4.
+Therefore:
+f(X)<=ln(4)-2*(X-1/4)^2
+     =ln(4)-2*(delta+r0)^2.
+
+Comparison yields:
+2*(delta+r0)^2 <= (125/3)*delta^2,
+so:
+delta >= r0/(sqrt(125/6)-1).
+
+Since:
+sqrt(125/6)-1 < 18/5,
+and:
+r0>27/12500,
+we obtain:
+delta > (5/18)*(27/12500)=3/5000.
+
+If delta>1/20, the same final bound is immediate.
+Thus every point of T_11 satisfies:
+t > 1/4+3/5000.
+
+In particular, the endpoint t=1/4 is not feasible in T_11.
+This explicitly repairs the apparent degeneracy of the auxiliary
+quantity H_11 at t=1/4.
+
+======================================================================
+5. UPPER BOUND t<3/8
+======================================================================
+
+Define:
+E(t)=f(t+r0)-h(2*t)-ln(2).
+
+Feasibility and h(q)<=ln(2) imply:
+E(t)<=0.
+
+We show E(t)>0 for every t>=3/8, a contradiction.
+
+For t in [3/8,1/2), set X=t+r0. Since r0<1/100:
+X<51/100.
+Differentiation gives:
+E'(t)=ln(A/B^2),
+A=(1-X)/(3*X),
+B=(1-2*t)/(2*t).
+
+Now:
+A>49/153,
+0<=B<=1/3,
+so:
+A>49/153>1/9>=B^2.
+Therefore E'(t)>0.
+
+At t=3/8, X=3/8+r0<77/200.
+Since f is decreasing and h is increasing on [0,1/2]:
+E(3/8)
+ > h(3/8)+(123/200)*ln(3)-h(3/4)-ln(2)
+ = (99/100)*ln(3)-(5/8)*ln(5)
+ > 0.
+
+The final strict inequality is exact:
+(99/100)*ln(3)>(5/8)*ln(5)
+iff 3^198>5^125.
+Indeed:
+3^198/5^125
+=(3^8/5^5)^24*(3^6/5^5)
+>2^24*(729/3125)>1,
+because 3^8=6561>6250=2*5^5.
+
+Thus E(t)>0 for t>=3/8, contradicting feasibility.
+Consequently:
+t<3/8.
+
+======================================================================
+6. LOCATION OF X_*(t)
+======================================================================
+
+For each feasible t, define X_*(t) by:
+f(X_*(t))=h(2*t)+ln(2).
+
+The function f is strictly decreasing on (1/4,1), so this
+solution is unique.
+
+Since t>1/4:
+D(t):=f(t)-h(2*t)-ln(2)>0,
+as follows also from D''>0 and D(1/4)=D'(1/4)=0.
+Hence:
+X_*(t)>t.
+
+Since t<3/8:
+h(2*t)>=h(3/4).
+Moreover:
+h(3/4)=2*ln(2)-(3/4)*ln(3) > (1/2)*ln(3),
+because 2^8=256>243=3^5.
+
+Therefore:
+h(2*t)+ln(2)>f(1/2).
+As f is decreasing:
+X_*(t)<1/2.
+
+We have proved the strict ordering:
+1/4<t<X_*(t)<1/2.
+
+======================================================================
+7. EXPLICIT LOWER BOUND FOR H_11
+======================================================================
+
+Put:
+D(t)=f(t)-h(2*t)-ln(2),
+delta=t-1/4,
+Delta=X_*(t)-t.
+
+Direct differentiation gives:
+D(1/4)=0,
+D'(1/4)=0,
+D''(t)=1/[t*(1-t)*(1-2*t)].
+
+Let:
+g(t)=t*(1-t)*(1-2*t).
+Then:
+g'(t)=1-6*t+6*t^2<0,
+g''(t)=12*t-6<=0
+on [1/4,1/2).
+
+Since:
+D'''=-g'/g^2,
+D''''=-g''/g^2+2*(g')^2/g^3>0,
+D''' is strictly increasing.
+
+At t=1/4:
+D''(1/4)=32/3,
+D'''(1/4)=128/9.
+
+Thus:
+D''(t)>=32/3+(128/9)*(t-1/4).
+
+Integrating twice:
+D(t)>=(16/3)*delta^2+(64/27)*delta^3.
+
+Because:
+1/4<t<X_*(t)<1/2,
+and:
+-f'(x)=ln(3*x/(1-x)),
+with derivative:
+d/dx[-f'(x)]=1/[x*(1-x)]<=16/3
+on [1/4,1/2],
+we have:
+-f'(x)<=(16/3)*(x-1/4).
+
+Therefore:
+D(t)=f(t)-f(X_*(t))
+ <=(8/3)*[(delta+Delta)^2-delta^2].
+
+Combining the lower and upper estimates for D:
+(delta+Delta)^2-delta^2
+ >=2*delta^2+(8/9)*delta^3.
+
+The exact purity-gap identity is:
+H_11(t)
+:=K_11(t,X_*(t))
+=B_4(X_*(t))
+ -2*t^2
+ -(1-2*t)^2/2
+=(4/3)*[(delta+Delta)^2-delta^2]
+ -(8/3)*delta^2.
+
+Hence:
+H_11(t)>=(32/27)*delta^3.
+
+Using delta>3/5000:
+H_11(t)
+ >= (32/27)*(3/5000)^3
+ = 32/125000000000.
+
+======================================================================
+8. TRANSFER TO THE EXACT RESIDUAL
+======================================================================
+
+Binary Pinsker with natural logarithms gives:
+ln(2)-h(q)>=2*(q-1/2)^2
+           =q^2+(1-q)^2-1/2.
+
+Substitution into the exact residual and use of the entropy
+equation give:
+R_far,11(t,q)>=K_11(t,X),
+
+where:
+K_11(t,X)=
+B_4(X)-2*t^2-(1-2*t)^2/2
+-(1-2*t)*(h(2*t)+ln(2)-f(X)).
+
+The exact derivative identity is:
+partial_X K_11(t,X)
+=ln(3*X/(1-X))*(2*A_3(X)-(1-2*t)),
+A_3(X)=(4*X-1)/(3*ln(3*X/(1-X))).
+
+The established branch lemma gives:
+A_3(X)>1/4 on 1/4<X<5/6.
+
+For T_11:
+s=f(X)>=ln(2), so X<5/6;
+also X=t+r0>1/4.
+Since t>1/4:
+2*A_3(X)>1/2>1-2*t.
+Thus:
+partial_X K_11(t,X)>0.
+
+The exact entropy equation and h(q)<=ln(2) imply:
+f(X)<=h(2*t)+ln(2)=f(X_*).
+Since f is decreasing:
+X>=X_*.
+
+Consequently:
+R_far,11(t,q)
+ >=K_11(t,X)
+ >=K_11(t,X_*)
+ =H_11(t)
+ >=32/125000000000.
+
+Taking the minimum over the compact T_11:
+L_11>=32/125000000000.
+
+This completes the explicit rational lower-bound proof.
+
+======================================================================
+9. CLASSIFICATION AND LIMITATIONS
+======================================================================
+
+PROVED UNDER STATED CONDITIONS:
+- Fixed d=4,kappa=1,(k,m)=(1,1).
+- Exact localization radius from the pinned N2-C.1 definitions.
+- Independently verified d=4,kappa=1 localization inputs.
+- Exact compact far-boundary set T_11.
+- Exact branch monotonicity R_r>0 from the preceding I.68 audit.
+- Binary-Pinsker residual reduction.
+- Explicit rational lower bound:
+  L_11>=32/125000000000.
+
+This result does NOT prove:
+- d=4,(0,1) or (0,2) closure;
+- full d=4 K_far closure;
+- original unconstrained epsilon_far closure;
+- arbitrary kappa or other dimensions;
+- an overall I.68 or S8.12 status promotion.
+
+No checkpoint is created by this audit.
+No Checkpoint Ledger or Worklist change.
+No Frozen Core/Frozen Architecture modification.
+No architecture integration.
+
+END OF AUDIT
