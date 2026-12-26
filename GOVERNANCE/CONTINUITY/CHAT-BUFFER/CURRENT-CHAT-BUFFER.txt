@@ -3285,3 +3285,196 @@ other dimensions, full d=4 K_far, or original unconstrained
 epsilon_far. I.68 remains OPEN globally; no checkpoint or
 scientific-status promotion.
 ------------------------------------------------------------
+
+
+------------------------------------------------------------
+I.68 — 2026-12-26 SESSION RESULT:
+D4, KAPPA=1, (k,m)=(1,1)
+EXPLICIT RATIONAL FAR-BOUNDARY LOWER CERTIFICATE
+STATUS: PROVED UNDER STATED CONDITIONS
+------------------------------------------------------------
+
+NEW AUDIT:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-I68-D4-K1M1-EXPLICIT-RATIONAL-L11-BOUND-2026-12-26-v0.1.txt
+
+Audit commit:
+2f64508403c03b3bed5761a3386f7396b370322e
+
+Audit blob:
+715b3b088a7d8659889bfe5d83ff673a086a2e89
+
+MAIN RESULT:
+For the exact compact far-boundary set T_11 of the fixed
+d=4,kappa=1,(k,m)=(1,1) branch:
+L_11=min_T11 R_far,11 >= 32/125000000000.
+
+This is an exact analytic rational lower bound, not a floating-point
+estimate or numerical optimization.
+
+LOCALIZATION INPUT RECONCILIATION:
+N2-C.1 exact endpoint definition:
+r0=min{
+ (x_min-1/4)/2,
+ c0/[2*(8/3+C*Lmax)],
+ rho0^2*(1-x0)/(2*Lmax)
+},
+rho0=((R-1)/ln(R)-1)/6,
+R=3*x_min/(1-x_min),
+Lmax=ln(3*x0/(1-x0)).
+
+The pinned independently verified d=4,kappa=1 root bounds give:
+x0>87/100,
+x_min<7/10.
+The pinned conservative N2-B.3 tuple gives:
+r0_lower=
+76236955158166453401403100984114799576865696254863
+/
+32843000518911227500000000000000000000000000000000000
+>27/12500
+by exact cross multiplication.
+
+An analytic upper bound follows from the same exact definitions:
+x_min<7/10 implies R<7.
+q(R)=(R-1)/ln(R)-1 is increasing and ln(7)>3/2,
+so q(R)<3 and rho0<1/2.
+x0>87/100 gives 1-x0<13/100 and
+Lmax>5/2, since 3*x0/(1-x0)>261/13>16>exp(5/2).
+Thus:
+r0<=rho0^2*(1-x0)/(2*Lmax)
+   <13/2000<1/100.
+Therefore:
+27/12500<r0<1/100.
+
+KEY LEMMAS:
+
+1. Quantitative separation from t=1/4:
+For delta=t-1/4, the cap gives, when delta<=1/20,
+q>=(1-12*delta)/(2-8*delta)>=1/4,
+and 1/2-q<=5*delta.
+Entropy curvature gives:
+h(q)>=ln(2)-(200/3)*delta^2,
+h(2*t)>=ln(2)-(25/3)*delta^2.
+Hence:
+s>=ln(4)-(125/3)*delta^2.
+Since f(1/4)=ln(4), f'(1/4)=0, f''<=-4:
+f(t+r0)<=ln(4)-2*(delta+r0)^2.
+Comparison with s=f(t+r0) yields:
+delta>=r0/(sqrt(125/6)-1)>3/5000.
+For delta>1/20 the last bound is immediate.
+Thus every point in T_11 satisfies:
+t>1/4+3/5000.
+The compact endpoint t=1/4 is infeasible.
+
+2. Upper bound t<3/8:
+Set E(t)=f(t+r0)-h(2*t)-ln(2).
+Feasibility implies E(t)<=0.
+For t>=3/8, r0<1/100 gives t+r0<51/100 and
+E'(t)=ln(A/B^2)>0,
+A=(1-t-r0)/(3*(t+r0))>49/153,
+B=(1-2*t)/(2*t)<=1/3.
+At t=3/8:
+E(3/8)>
+(99/100)*ln(3)-(5/8)*ln(5)>0,
+where the last inequality is equivalent to 3^198>5^125.
+Therefore E(t)>0 for t>=3/8, contradiction.
+Hence:
+t<3/8.
+
+3. Location of the envelope root:
+Define X_*(t) by:
+f(X_*)=h(2*t)+ln(2).
+Since D(t)=f(t)-h(2*t)-ln(2)>0 for t>1/4:
+X_*>t.
+Since t<3/8 and
+h(3/4)=2*ln(2)-(3/4)*ln(3)>(1/2)*ln(3),
+we get:
+X_*<1/2.
+Thus:
+1/4<t<X_*<1/2.
+
+4. Explicit H_11 bound:
+D(t)=f(t)-h(2*t)-ln(2),
+D(1/4)=D'(1/4)=0,
+D''(t)=1/[t*(1-t)*(1-2*t)].
+
+Writing g=t*(1-t)*(1-2*t):
+g'<0, g''<=0 on [1/4,1/2),
+so D''''=-g''/g^2+2*(g')^2/g^3>0.
+At t=1/4:
+D''=32/3,
+D'''=128/9.
+Therefore:
+D''(t)>=32/3+(128/9)*(t-1/4),
+and:
+D(t)>=(16/3)*delta^2+(64/27)*delta^3.
+
+Because t<X_*<1/2:
+-f'(x)<= (16/3)*(x-1/4)
+on [t,X_*].
+Thus:
+D(t)<= (8/3)*[(delta+Delta)^2-delta^2],
+Delta=X_*-t.
+
+Combining:
+(delta+Delta)^2-delta^2
+>=2*delta^2+(8/9)*delta^3.
+
+The exact purity-gap identity is:
+H_11(t)=K_11(t,X_*)
+=(4/3)*[(delta+Delta)^2-delta^2]-(8/3)*delta^2.
+Consequently:
+H_11(t)>=(32/27)*delta^3
+       >=32/125000000000.
+
+5. Transfer to R_far,11:
+Binary Pinsker gives:
+R_far,11(t,q)>=K_11(t,X).
+The already proved derivative identity and A_3(X)>1/4 give:
+partial_X K_11(t,X)>0 on the exact branch domain.
+The entropy equation and h(q)<=ln(2) imply:
+f(X)<=f(X_*), hence X>=X_*.
+Therefore:
+R_far,11(t,q)>=K_11(t,X)>=K_11(t,X_*)=H_11(t)
+>=32/125000000000.
+
+FINAL FIXED-BRANCH RESULT:
+L_11>=32/125000000000
+for d=4,kappa=1,(k,m)=(1,1), whenever T_11 is nonempty.
+
+IMPORTANT CORRECTION / CLARIFICATION:
+The auxiliary H_11 has H_11(1/4)=0 on the formal closed
+extension. This does not invalidate the T_11 result because
+the exact cap, entropy equation and r0>0 quantitatively exclude
+t=1/4; in fact t>1/4+3/5000 on T_11.
+The earlier qualitative argument's endpoint exclusion is now
+explicitly proved rather than left implicit.
+
+EVIDENCE REGISTRY:
+Artifact:
+S812-I68-D4-K1M1-EXPLICIT-RATIONAL-L11-BOUND-2026-12-26
+Audit commit:
+2f64508403c03b3bed5761a3386f7396b370322e
+Audit blob:
+715b3b088a7d8659889bfe5d83ff673a086a2e89
+Registry commit:
+c8d0c91ae7e2b1ea412dd43cd1452ff162e3b4c5
+Registry blob:
+56186237c4617c09dee7a819d8d084e7958c198c
+
+SCOPE / GOVERNANCE:
+- Only d=4,kappa=1,(k,m)=(1,1).
+- Does not close (0,1), (0,2), full d=4 K_far or original
+  unconstrained epsilon_far.
+- No arbitrary-kappa or other-dimension inference.
+- No checkpoint or Checkpoint Ledger change.
+- No Worklist promotion.
+- No overall I.68/S8.12 status promotion.
+- Frozen Core/Frozen Architecture unchanged.
+- No architecture integration.
+
+NEXT EXISTING TASK:
+Continue within I.68 only, with the remaining d=4,(0,1)
+branch under its own exact assumptions. Keep (0,2) and (1,1)
+results separate. Do not claim full d=4 K_far closure.
+------------------------------------------------------------
