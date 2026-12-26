@@ -3822,3 +3822,176 @@ nontrivial parameter domain, or isolate the exact remaining
 obstruction. Do not infer generality from d=4,kappa=1.
 
 ------------------------------------------------------------
+
+
+------------------------------------------------------------
+I.68 — 2026-12-26 SESSION RESULT:
+D3 UNIFORM EXPLICIT epsilon_far BOUND ON A KAPPA SLAB
+STATUS: PROVED UNDER STATED CONDITIONS
+------------------------------------------------------------
+
+NEW AUDIT:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-I68-D3-UNIFORM-KAPPA-SLAB-EXPLICIT-EPSILON-FAR-BOUND-2026-12-26-v0.1.txt
+
+Audit commit:
+9bea0b5e8ddf04dce31fe2376b8ea26025bb5f15
+Audit blob:
+da630358a25ae88139ef3b7b2c651c6a88d80567
+
+EVIDENCE REGISTRY:
+Commit:
+a44e02eed1b96aaa60cabd7c4417a80941aa1d41
+Blob:
+05d16f1b7ae2cb42a7ff9d0920ad02919261ea77
+
+1. PARAMETER SLAB AND MAIN RESULT
+
+For d=3, define:
+f(u)=h(u)+(1-u)*ln(2),
+kappa_*=4*f(2/5)-2*ln(3).
+
+The proved closed slab is:
+3*ln(2)<=kappa<=kappa_*.
+
+It is nonempty:
+h(2/5)>(3/20)*ln(2)+(1/2)*ln(3)
+implies kappa_*>3*ln(2).
+Also f(2/5)<f(1/3)=ln(3), so kappa_*<2*ln(3).
+
+For every kappa in this slab, the exact S8.12-10 objective
+satisfies:
+epsilon_far(3,kappa)>=1/16200000.
+
+This is a uniform elementary bound for the ORIGINAL
+unconstrained G(s,t), not a capped-tail residual.
+
+2. UNIFORM ROOT LOCALIZATION
+
+With:
+s0=kappa/2,
+s1=(s0+ln(3))/2,
+f(x_s)=s,
+x0=x_(s0),
+xmin=x_(s1),
+
+monotonicity of f and the slab endpoints give:
+2/5<=xmin<=x_s<=x0<=1/2.
+
+The exact source-defined localization quantities are:
+R_s=2*x_s/(1-x_s),
+L_s=ln(R_s),
+M_s=R_s-1-L_s,
+y_s=(1-x_s)/2,
+
+rho0=min_I M_s/(4*L_s),
+C=1+2*rho0,
+c0=min_I y_s*M_s,
+Lmax=max_I L_s,
+
+r0(kappa)=min{
+ (xmin-1/3)/2,
+ c0/[2*(3+C*Lmax)],
+ rho0^2*(1-x0)/(2*Lmax)
+}.
+
+On the entire slab:
+4/3<=R_s<=2,
+L_s<ln(2)<347/500,
+M_s>9/200.
+
+The ratio (R-1-ln R)/ln R is increasing, so:
+rho0>45/2776>1/63,
+rho0<1/8,
+C<5/4,
+c0>9/800.
+
+The three exact entries defining r0 are each >1/12000:
+- (xmin-1/3)/2 >=1/30;
+- c0/[2*(3+C*Lmax)] >9/6188>9/6400>1/12000;
+- rho0^2*(1-x0)/(2*Lmax)
+  >125/1377243>1/12000.
+
+Therefore:
+r0(kappa)>1/12000
+uniformly on the closed slab.
+
+3. ORIGINAL FAR-REGION GAP
+
+For any (s,t) in the exact K_far:
+x=x_s,
+delta=x-t,
+X=x-1/3,
+T=t-1/3.
+
+Then:
+delta>=r0>1/12000,
+X>=xmin-1/3>=1/15,
+0<=T<1/6.
+
+The binary tail q is defined by h(q)=v, q in [1/2,1].
+The exact entropy identity is:
+(1-t)*(ln(2)-h(q))
+=integral_t^x ln(2*u/(1-u))du.
+
+Binary Pinsker gives:
+2*(1-t)^2*(q-1/2)^2
+<=(1-t)*integral_t^x ln(2*u/(1-u))du.
+
+The exact purity gap then yields:
+G(s,t)>=
+delta*(3*(x+t)/2-1)
+-(1-t)*integral_t^x ln(2*u/(1-u))du.
+
+For u=1/3+w, 0<=w<=1/6:
+1/[u*(1-u)]<=9/2-2*w,
+because:
+(9/2-2*w)*(2/9+w/3-w^2)-1
+=w*(36*w^2-93*w+19)/18>=0.
+
+Thus:
+ln(2*u/(1-u))
+<=(9/2)*(u-1/3)-(u-1/3)^2.
+
+After integration and exact simplification:
+G(s,t)>=delta*[
+ (9/4)*T*(X+T)
+ +(1/3)*(2/3-T)*(X^2+X*T+T^2)
+]
+>=delta*X^2/6.
+
+Consequently:
+G(s,t)>
+(1/12000)*(1/15^2)/6
+=1/16200000.
+
+If K_far is empty, epsilon_far=+infinity by the source convention.
+
+4. SCOPE AND NEXT TASK
+
+This proves a nontrivial parameter-uniform result:
+- d=3 only;
+- kappa in [3*ln(2), 4*f(2/5)-2*ln(3)];
+- original unconstrained S8.12-10 epsilon_far;
+- uniform lower bound 1/16200000.
+
+It does NOT prove:
+- all kappa for d=3;
+- any d>=4 transfer;
+- general L(d,kappa);
+- global I.68 or S8.12 closure.
+
+The previous d=3,kappa=3*ln(2) fixed-instance result is recovered
+as the left endpoint of this slab result.
+
+NEXT:
+Try to extend the d=3 binary-tail argument to the adjacent
+uncovered kappa range, preserving the exact K_far and the
+source-defined r0. Do not infer d>=4 from this result.
+
+No checkpoint or Checkpoint Ledger change.
+No Worklist promotion.
+No overall I.68/S8.12 status promotion.
+Frozen Core/Frozen Architecture unchanged.
+No architecture integration.
+------------------------------------------------------------
