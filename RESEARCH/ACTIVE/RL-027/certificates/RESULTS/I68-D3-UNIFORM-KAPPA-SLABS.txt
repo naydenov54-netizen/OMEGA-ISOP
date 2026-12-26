@@ -1,0 +1,60 @@
+OMEGA-ISOP / RL-027 / S8.12 / S812-10 / I.68
+RESULT RECORD: D=3 UNIFORM epsilon_far BOUNDS ON TWO KAPPA SLABS
+DATE: 2026-12-26
+CLASSIFICATION: PROVED UNDER STATED CONDITIONS
+TYPE: TWO SUPPLEMENTAL ANALYTIC RESULTS; NOT CHECKPOINTS
+
+DEFINITIONS
+h(x)=-x*ln(x)-(1-x)*ln(1-x)
+f(x)=h(x)+(1-x)*ln(2)
+kappa_* = 4*f(2/5)-2*ln(3)
+
+RESULT A: STRONGER BOUND ON THE NARROWER SLAB
+For:
+3*ln(2) <= kappa <= kappa_*,
+the original unconstrained S8.12-10 objective satisfies:
+epsilon_far(3,kappa) >= 1/16200000.
+
+The exact source-defined localization radius satisfies:
+r0(kappa)>1/12000 uniformly on this slab.
+
+Canonical source:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-I68-D3-UNIFORM-KAPPA-SLAB-EXPLICIT-EPSILON-FAR-BOUND-2026-12-26-v0.1.txt
+Blob: da630358a25ae88139ef3b7b2c651c6a88d80567
+
+RESULT B: WIDER BOUND ON THE EXTENDED SLAB
+For:
+2*f(3/5) <= kappa <= kappa_*,
+the original unconstrained S8.12-10 objective satisfies:
+epsilon_far(3,kappa) >= 1/185625000.
+
+The exact source-defined localization radius satisfies:
+r0(kappa)>1/55000 uniformly on this wider slab.
+
+Canonical source:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-I68-D3-LOWER-KAPPA-EXTENDED-SLAB-EXPLICIT-EPSILON-FAR-BOUND-2026-12-26-v0.1.txt
+Blob: 3fa3d9abc928178a636fdf91a82682cc19b99ef3
+
+RELATION
+Result B extends the lower endpoint of the covered kappa range.
+It is weaker numerically than Result A. Result A remains valid and
+stronger on its original slab. Neither result replaces the other.
+
+PROOF FEATURES
+- Exact original K_far and unconstrained G are used.
+- Exact source-defined r0 is retained.
+- The binary-tail entropy identity and Pinsker reduction are used.
+- No capped-tail substitution.
+- No numerical optimization.
+- No d>=4 transfer.
+
+LIMITATIONS
+- d=3 only.
+- No kappa below 2*f(3/5).
+- No transfer to d>=4.
+- No general L(d,kappa) over the full domain.
+- No global I.68 or S8.12 closure.
+
+END

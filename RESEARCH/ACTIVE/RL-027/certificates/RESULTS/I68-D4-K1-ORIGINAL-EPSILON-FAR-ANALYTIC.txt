@@ -1,0 +1,48 @@
+OMEGA-ISOP / RL-027 / S8.12 / S812-10 / I.68
+RESULT RECORD: D=4, KAPPA=1 DIRECT ANALYTIC epsilon_far BOUND
+DATE: 2026-12-26
+CLASSIFICATION: PROVED UNDER STATED CONDITIONS
+TYPE: SUPPLEMENTAL ELEMENTARY ANALYTIC RESULT; NOT A CHECKPOINT
+
+CLAIM
+For the original unconstrained S8.12-10 far-region objective:
+epsilon_far(4,1) >= 27/1250000.
+
+This is a direct analytic lower bound for the original G(s,t).
+It is not a capped-tail residual estimate.
+
+CORE PROOF ROUTE
+1. For the unrestricted three-dimensional entropy-purity envelope,
+   derive F_3(v)<=1/3+(3/4)*(ln(3)-v).
+2. Substitute this inequality into the original G(s,t) to obtain
+   G(s,t)>=(X-t)*K(t,X).
+3. On the pinned d=4,kappa=1 far domain, prove K_t>5/24 and
+   K(1/4,X)>1/100.
+4. Use the exact source localization bound r0>27/12500 to conclude
+   G(s,t)>27/1250000 throughout K_far.
+5. If K_far is empty, the source convention gives epsilon_far=+infinity.
+
+CANONICAL SOURCE
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-I68-D4-KAPPA1-DIRECT-UNCONSTRAINED-EPSILON-FAR-ELEMENTARY-BOUND-2026-12-26-v0.1.txt
+Git blob SHA-1: 43df6d8c08cf7675915f570b507b042911bddb34
+
+DEPENDENCIES
+The proof uses pinned rational localization bounds from:
+- I.41 full independent rational verification:
+  RESEARCH/ACTIVE/RL-027/checkpoints/
+  OI-RL-027-N2-B3-D4-K1-FULL-INDEPENDENT-RATIONAL-INTERVAL-VERIFICATION-2026-12-21-v0.1.txt
+  Blob: 71969ba5999e352c94868e2ee2030a9e63cdc716
+- N2-B.3 d=4,kappa=1 certificate:
+  RESEARCH/ACTIVE/RL-027/checkpoints/
+  OI-RL-027-S812-10-N2-B3-EPSILON-FAR-D4-K1-CERTIFICATE-AND-INDEPENDENT-AUDIT-2026-12-19-v0.1.txt
+  Blob: 5be41fcbdb77ff3767ecb3e3e7db8184035a7d11
+
+LIMITATIONS
+- Fixed d=4,kappa=1 only.
+- The lower bound is weaker than I.67's 913/500000 certificate.
+  I.67 was not rerun or replaced.
+- No arbitrary-kappa/general-d transfer.
+- No full d=4 K_far closure and no overall I.68/S8.12 closure.
+
+END

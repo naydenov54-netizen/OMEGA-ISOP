@@ -32,7 +32,9 @@ RESEARCH/ACTIVE/RL-027/
   checkpoints/ — durable mathematical/logical results.
   audits/ — independent, adversarial, source-level and corrective
             audits. Audit is not a checkpoint.
-  certificates/ — verifiers, certificates, scripts and reproducibility.
+  certificates/ — verifier sources, exact payloads and reproducibility.
+                RESULTS/ — curated, human-readable records of certified
+                            results; canonical proofs remain in checkpoints/audits.
   POST-AUDIT/ — versioned Master Worklist; create additive versions,
                 never overwrite previous versions.
   HANDOFFS/ and sessions/ — session handoffs, not replacements for

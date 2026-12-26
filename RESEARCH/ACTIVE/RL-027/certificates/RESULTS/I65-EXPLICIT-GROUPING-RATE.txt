@@ -1,0 +1,56 @@
+OMEGA-ISOP / RL-027 / S8.12
+RESULT RECORD: I.65 EXPLICIT FIXED-(d,kappa) GROUPING RATE
+DATE: 2026-12-26
+CLASSIFICATION: PROVED UNDER STATED CONDITIONS
+TYPE: SUPPLEMENTAL SOURCE-LEVEL MATHEMATICAL AUDIT; NOT A CHECKPOINT
+
+CLAIM
+For finite d>=2, q>=1, fixed kappa in (0,2*ln(d)], exact
+rank(beta_B)=q, I(A:B)>=kappa, and FREE groups of size at most d,
+the independently re-derived grouping estimates are:
+
+Gamma_grp <= sqrt(2*epsilon/a_d)/(2*b_d),
+
+kappa_grp <= sqrt(2*epsilon/a_d)/b_d,
+
+for 0<=epsilon<=epsilon_b.
+
+Here alpha=(x,a_d,...,a_d),
+h(x)+(1-x)*ln(d-1)=kappa/2,
+a_d=(1-x)/(d-1), and b_d and epsilon_b are exactly as defined
+in Section 6 of the canonical audit below.
+
+The corrected I.57 consequence, under I.57 source assumptions, is:
+
+delta_spec^(pad)
+ <= Omega_{d,kappa}(epsilon)
+    +(2+1/b_d)*sqrt(2*epsilon/a_d).
+
+CANONICAL SOURCE
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-INDEPENDENT-REDERIVATION-EXPLICIT-GROUPING-RATE-2026-12-23-v0.1.txt
+Git blob SHA-1: 276ec38a1a4d7395ea333b666f7a6a97a692fea5
+
+DEPENDENCIES
+I.63 checkpoint:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-S8.12-GENERAL-DQ-FIXED-KAPPA-GROUPING-COMPATIBILITY-MODULUS-2026-12-23-v0.1.txt
+Blob: abc59a07ecbc75522e0aad3bc638593a0f0be911
+
+I.57 corrected spectral bound:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-S8-12-GROUPING-COMPATIBILITY-PENALTY-AND-CORRECTED-SPECTRAL-BOUND-2026-12-22-v0.1.txt
+Blob: d3f57d49c661d1f03bdc5e84c242d84676e01ea9
+
+LIMITATIONS
+- This is a free-grouping result; no transfer to fixed consecutive
+  blocks is established.
+- The constants depend on d and kappa. No uniformity as kappa->0
+  or as d varies is claimed.
+- Omega_{d,kappa} remains qualitative, so the complete spectral
+  modulus is not fully explicit.
+- No uniqueness of the grouping construction is required.
+- This is a supplemental source-level re-derivation, not a new
+  checkpoint or third-party/human peer review.
+
+END
