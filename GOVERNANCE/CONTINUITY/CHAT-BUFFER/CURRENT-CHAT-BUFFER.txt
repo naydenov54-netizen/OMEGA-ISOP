@@ -3995,3 +3995,177 @@ No overall I.68/S8.12 status promotion.
 Frozen Core/Frozen Architecture unchanged.
 No architecture integration.
 ------------------------------------------------------------
+
+
+
+------------------------------------------------------------
+I.68 — 2026-12-26 SESSION RESULT:
+D3 EXTENSION TO THE ADJACENT LOWER-kappa RANGE
+UNIFORM ORIGINAL epsilon_far BOUND
+STATUS: PROVED UNDER STATED CONDITIONS
+------------------------------------------------------------
+
+NEW AUDIT:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-I68-D3-LOWER-KAPPA-EXTENDED-SLAB-EXPLICIT-EPSILON-FAR-BOUND-2026-12-26-v0.1.txt
+
+Audit commit:
+bfb9ea983b831a94ac85c0705d7c02756ee90e55
+
+Audit blob:
+3fa3d9abc928178a636fdf91a82682cc19b99ef3
+
+EVIDENCE REGISTRY:
+Commit:
+9c0adf45023ca61a0e0f72ccb6b97fec951e39d8
+
+Blob:
+e3d6fb4cd988da3283129370f8573ab869a4e40c
+
+MAIN RESULT:
+
+For:
+h(x)=-x*ln(x)-(1-x)*ln(1-x),
+f(x)=h(x)+(1-x)*ln(2),
+kappa_*=4*f(2/5)-2*ln(3),
+
+the extended closed slab is:
+2*f(3/5)<=kappa<=kappa_*.
+
+On this entire slab, the ORIGINAL unconstrained S8.12-10
+objective satisfies:
+epsilon_far(3,kappa)>=1/185625000.
+
+This extends the previous D3 slab downward from 3*ln(2)
+to 2*f(3/5), approximately 1.90054. The approximate value
+is descriptive only; the exact endpoint is 2*f(3/5).
+
+EXACT ROOT LOCALIZATION:
+
+With the unchanged definitions:
+s0=kappa/2,
+s1=(s0+ln(3))/2,
+I=[s0,s1],
+x0=x_(s0),
+xmin=x_(s1),
+f(x_s)=s,
+
+monotonicity of f and the slab endpoints give:
+2/5<=xmin<=x_s<=x0<=3/5.
+
+The exact S8.12-10 K_far and the exact source-defined r0
+are unchanged.
+
+UNIFORM LOCALIZATION ESTIMATE:
+
+R_s=2*x_s/(1-x_s) lies in [4/3,3].
+L_s=ln(R_s)<ln(3)<11/10.
+M_s=R_s-1-L_s>9/200.
+y_s=(1-x_s)/2>=1/5.
+
+For m(R)=(R-1-ln(R))/ln(R), m is increasing:
+m'(R)=[R*ln(R)-R+1]/[R*(ln(R))^2]>0.
+
+The exact source definitions yield:
+rho0>9/880>1/100,
+rho0<1/4,
+C=1+2*rho0<3/2,
+c0>9/1000,
+Lmax<11/10.
+
+Each of the three exact entries defining r0 is >1/55000:
+(xmin-1/3)/2>=1/30;
+c0/[2*(3+C*Lmax)]>3/3100;
+rho0^2*(1-x0)/(2*Lmax)>1/55000.
+
+Therefore:
+r0(kappa)>1/55000
+uniformly on the extended slab.
+
+NEW INTEGRAL MAJORIZATION:
+
+For u=1/3+w, 0<=w<=4/15:
+u*(1-u)=2/9+w/3-w^2.
+
+The exact identity:
+(9/2-w)*(2/9+w/3-w^2)-1
+=w*(18*w^2-87*w+23)/18
+
+and monotonicity of the quadratic on [0,4/15], with
+its minimum Q(4/15)=27/25>0, prove:
+g'(u)<=9/2-w,
+where g(u)=ln(2*u/(1-u)).
+
+Hence:
+g(u)<=(9/2)*(u-1/3)-(1/2)*(u-1/3)^2.
+
+For delta=x-t, X=x-1/3, T=t-1/3, the unchanged
+binary entropy identity and Pinsker reduction give:
+G(s,t)>=delta*[
+ (9/4)*T*(X+T)
+ +(1/6)*(2/3-T)*(X^2+X*T+T^2)
+].
+
+Since 0<=T<X<=4/15:
+G(s,t)>=delta*X^2/15.
+
+Using:
+delta>=r0>1/55000,
+X>=1/15,
+
+we obtain:
+G(s,t)>1/185625000
+on the exact original K_far. If K_far is empty,
+epsilon_far=+infinity by the source convention.
+
+The proof uses the original unconstrained F_2(v) tail envelope.
+No capped-tail substitution, no numerical optimization,
+and no d>=4 transfer.
+
+PREVIOUS RESULT PRESERVED:
+
+On the previous slab:
+3*ln(2)<=kappa<=kappa_*,
+
+the stronger bound remains:
+epsilon_far(3,kappa)>=1/16200000.
+
+The new bound is weaker but applies on the wider slab.
+No earlier result is weakened or replaced.
+
+CLASSIFICATION / GOVERNANCE:
+
+PROVED UNDER STATED CONDITIONS:
+- d=3 only;
+- kappa in [2*f(3/5), 4*f(2/5)-2*ln(3)];
+- exact source-defined r0(kappa)>1/55000 uniformly;
+- original unconstrained epsilon_far(3,kappa)>=1/185625000.
+
+NOT CLAIMED:
+- any extension below 2*f(3/5);
+- any extension to d>=4 or general d;
+- global I.68 or S8.12 closure.
+
+No checkpoint or Checkpoint Ledger change.
+No Worklist promotion.
+No overall I.68/S8.12 status promotion.
+Frozen Core/Frozen Architecture unchanged.
+No architecture integration.
+
+NEXT EXACT TASK:
+
+Continue I.68 only. Investigate extension to the next lower-kappa
+range by enlarging the proven x_s upper cap from 3/5 to 61/100.
+First verify the derivative majorant on
+0<=w<=61/100-1/3=83/300, then rederive uniform bounds
+for the exact source-defined rho0, C, c0, Lmax and r0.
+Do not claim the extension until every constant and endpoint
+restriction is closed analytically.
+
+Repository operations in this session:
+- Created and read back the supplemental D3 extended-slab audit.
+- Updated and read back Evidence Registry.
+- No checkpoint, Ledger, Worklist or Frozen Architecture changes.
+- Chat Buffer update is being made in this session; its read-back
+  must be recorded only after the actual GitHub fetch succeeds.
+------------------------------------------------------------
