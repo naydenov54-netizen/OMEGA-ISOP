@@ -94,3 +94,17 @@ live repository; не се измисля липсващо съдържание.
 
 Ако repository write/read-back не успее, това се заявява изрично,
 но Android SESSION HANDOFF пак се предоставя.
+
+
+
+SESSION ENTRY PRIORITY ADDENDUM — 2026-12-26
+При нова сесия: провери live HEAD на main, след което прочети
+ЦЕЛИЯ CURRENT-CHAT-BUFFER.txt преди останалите регистри и доказателства.
+След това прегледай OPEN/INDEX.txt, CLOSED/INDEX.txt и
+certificates/RESULTS/INDEX.txt. README.md в repository root е
+входната карта и трябва да показва тези три директории и BUFFER.
+
+Жизнен цикъл на резултатите:
+OPEN -> PROOF AUDIT -> CLOSED -> CERTIFICATE
+Статусът CLOSED и сертификатът са ограничени до точно доказания
+обхват. Това правило не променя Frozen Architecture/Frozen Core.
