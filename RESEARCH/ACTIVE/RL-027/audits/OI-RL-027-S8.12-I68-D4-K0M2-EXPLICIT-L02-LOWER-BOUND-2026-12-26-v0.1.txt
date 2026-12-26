@@ -1,0 +1,253 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10 / I.68
+D=4, (k,m)=(0,2): EXPLICIT ANALYTIC LOWER BOUND FOR L_02
+DATE: 2026-12-26
+VERSION: v0.1
+CLASSIFICATION: PROVED ANALYTIC LOWER BOUND, PARAMETER-EXPLICIT
+SCOPE: d=4, n=3, (k,m)=(0,2) ONLY
+
+1. PURPOSE AND INPUT LEMMA
+
+The preceding I.68 audit established, on the exact (0,2) branch:
+- R_r>0 on the full feasible interior;
+- the far-slice minimum transfers to X=t+r0;
+- the boundary residual has the form
+    R_far(t)=(X-t)*K(t,X), X=t+r0;
+- the cap-dependent tail-purity coefficient is
+    C(t)=3*t*(1-2*t)/(1-t)^2, 1/4<=t<=1/3,
+    C(t)=3/4,                 1/3<=t<1.
+
+The boundary scalar is
+  g(u)=ln(3*u/(1-u)),
+  A(t,X)=(1/(X-t))*integral_t^X g(u)du,
+  K(t,X)=(4*(X+t)-2)/3-C(t)*(1-t)*A(t,X).
+
+The exact projected domain T_02 satisfies
+  x_min-r0<=t<=x0-r0,
+  X=t+r0,
+  1/4<t<X<1,
+and the localization definition gives
+  r0<=(x_min-1/4)/2,
+  x_min>1/4.
+
+The goal is an explicit positive lower bound for K, hence L_02.
+
+2. UNIMODALITY OF K(t,X) IN X
+
+Fix t in (1/4,1), and write
+  D=C(t)*(1-t)>0,
+  A=A(t,X).
+
+Since g'(u)=1/[u*(1-u)] and B4(u)=u^2+(1-u)^2/3,
+  K(t,X)=[B4(X)-B4(t)]/(X-t)-D*A(t,X).
+Because B4' is affine, differentiation gives
+  K_X=4/3-D*A_X.
+
+The exact derivative of the logarithmic average is
+  A_X=(g(X)-A)/(X-t)
+     =(1/(X-t)^2)*integral_t^X (u-t)*g'(u)du.
+
+Put
+  N(X)=(X-t)^2*g'(X)
+       -2*integral_t^X (u-t)*g'(u)du.
+Then
+  A_XX=N(X)/(X-t)^3,
+  N'(X)=(X-t)^2*g''(X),
+  g''(X)=(2*X-1)/[X^2*(1-X)^2].
+
+Also N(t)=0.
+
+If t<1/2, N is strictly decreasing on (t,1/2), hence negative there; on (1/2,1), N is strictly increasing and crosses zero at most once. It does cross, since N(X)->+infinity as X->1. Thus A_X first decreases and then increases.
+
+If t>=1/2, N is strictly positive for X>t, so A_X strictly increases.
+
+Consequently K_X=4/3-D*A_X first increases and then decreases, or decreases throughout. Its initial value is positive:
+  A_X(t,t+)=g'(t)/2,
+  K_X(t,t+)=4/3-C(t)/(2*t)>0.
+
+For 1/4<t<=1/3 this last inequality is equivalent to
+  8*t^2+2*t-1>0,
+which holds strictly for t>1/4.
+For t>=1/3,
+  C(t)/(2*t)=3/(8*t)<=9/8<4/3.
+
+Finally A_X->+infinity as X->1, so K_X->-infinity.
+It follows that K_X has exactly one zero: K(t,X) first increases and then decreases. Therefore
+  K(t,X)>=min{K(t,t),K(t,1)}.                  (2.1)
+
+The endpoint values are interpreted by continuous limits.
+
+3. LEFT-ENDPOINT LOWER BOUND
+
+Let
+  z=3*t/(1-t)>1.
+
+The elementary inequality
+  ln(z)<=(z-1)/sqrt(z)
+follows by writing y=(ln z)/2 and using sinh(y)>=y.
+
+For 1/4<t<=1/3, one has 1<z<=3/2 and
+  B4'(t)=2*(z-1)/(z+3),
+  D=z*(3-z)/(z+3).
+Hence
+  K(t,t)
+   =[2*(z-1)-z*(3-z)*ln(z)]/(z+3)
+   >=(z-1)*[2-sqrt(z)*(3-z)]/(z+3).
+
+Define phi(z)=2-sqrt(z)*(3-z). Then
+  phi(1)=0,
+  phi'(z)=3*(z-1)/(2*sqrt(z)).
+On [1,3/2], sqrt(z)<5/4, so
+  phi'(z)>=(6/5)*(z-1),
+  phi(z)>=(3/5)*(z-1)^2.
+
+Also z+3<=9/2 and z-1=(4*t-1)/(1-t)>=4*t-1.
+Therefore
+  K(t,t)>=(2/15)*(4*t-1)^3,
+  1/4<t<=1/3.                                  (3.1)
+
+For t>=1/3, z>=3/2 and
+  D=9/[4*(z+3)].
+Thus
+  K(t,t)
+   =[2*(z-1)-(9/4)*ln(z)]/(z+3)
+   >=(z-1)*(2-9/(4*sqrt(z)))/(z+3).
+
+Since sqrt(z)>=sqrt(3/2)>6/5,
+  2-9/(4*sqrt(z))>1/8.
+Since (z-1)/(z+3)>=1/9 for z>=3/2,
+  K(t,t)>1/72,
+  t>=1/3.                                      (3.2)
+
+4. RIGHT-ENDPOINT LOWER BOUND
+
+Let
+  H(t)=integral_t^1 g(u)du.
+Then H is decreasing on [1/4,1), and
+  H(t)<=H(1/4)=ln(4)<7/5.
+The endpoint is
+  K(t,1)=(4*t+2)/3-C(t)*H(t).
+
+The function C is increasing on [1/4,1/3], because
+  C'(t)=3*(3*t-1)/(t-1)^3>0,
+and C(t)=3/4 for t>=1/3.
+
+Split the t-domain into four intervals:
+
+(a) 1/4<=t<=7/25:
+  C(t)<=C(7/25)=77/108,
+  (4*t+2)/3>=1,
+so
+  K(t,1)>1-(77/108)*(7/5)=1/540.
+
+(b) 7/25<=t<=3/10:
+  C(t)<=C(3/10)=36/49,
+  (4*t+2)/3>=26/25,
+so
+  K(t,1)>26/25-36/35=2/175>1/540.
+
+(c) 3/10<=t<=1/3:
+  C(t)<=3/4,
+  (4*t+2)/3>=16/15,
+so
+  K(t,1)>16/15-21/20=1/60>1/540.
+
+(d) 1/3<=t<1:
+  C(t)=3/4,
+  (4*t+2)/3>=10/9,
+so
+  K(t,1)>10/9-21/20=11/180>1/540.
+
+The bound ln(4)<7/5 is certified, for example, by
+  exp(7/5)>sum_(j=0)^5 (7/5)^j/j!
+           =189479/46875>4.
+
+Consequently, uniformly:
+  K(t,1)>1/540.                                 (4.1)
+
+5. GLOBAL EXPLICIT LOWER BOUND FOR K
+
+Combining (2.1), (3.1), (3.2), and (4.1):
+  K(t,X)>=min{
+    (2/15)*(4*t-1)^3,
+    1/72,
+    1/540
+  }.
+
+On T_02,
+  t>=t_*:=x_min-r0.
+The localization constraint
+  r0<=(x_min-1/4)/2
+implies
+  t_*>= (x_min+1/4)/2,
+and hence
+  4*t-1>=4*t_*-1>=2*x_min-1/2>0.
+
+Therefore throughout the exact boundary domain:
+  K(t,t+r0)>=kappa_02,
+where
+  kappa_02=min{
+    (2/15)*(2*x_min-1/2)^3,
+    1/540
+  }>0.                                          (5.1)
+
+6. EXPLICIT LOWER BOUND FOR L_02
+
+Since X-t=r0 on the far boundary,
+  R_far(t)=(X-t)*K(t,X)=r0*K(t,t+r0).
+
+Thus
+  R_far(t)>=r0*kappa_02
+for every t in T_02. Taking the minimum:
+  L_02>=r0*min{
+    (2/15)*(2*x_min-1/2)^3,
+    1/540
+  }>0.                                          (6.1)
+
+This is an analytic, explicit, parameter-dependent positive
+lower bound. It uses only the already-defined localization
+constants r0 and x_min. It is not a universal numerical
+constant independent of kappa.
+
+7. RATIONAL CERTIFICATE CONVERSION
+
+For any fixed input instance, suppose compatible certified
+rational intervals provide
+  r0>=r_L>0,
+  x_min>=x_L>1/4.
+
+Then (6.1) immediately yields the rational certificate
+  L_02>=r_L*min{
+    (2/15)*(2*x_L-1/2)^3,
+    1/540
+  }.
+
+No numerical values for r_L or x_L are asserted in this
+document because the present task statement does not supply
+a numerical kappa instance or its certified interval tuple.
+The formula specifies exactly what an interval-arithmetic
+certificate must verify.
+
+8. STATUS / LIMITATIONS
+
+PROVED:
+- K(t,X) is unimodal in X for every fixed 1/4<t<1.
+- K(t,X)>=min{K(t,t),K(t,1)}.
+- Explicit left-endpoint lower bounds (3.1)-(3.2).
+- Uniform right-endpoint lower bound K(t,1)>1/540.
+- Explicit global lower bound (5.1) on the exact T_02.
+- Explicit positive lower bound (6.1) for L_02.
+- Rational-certificate conversion formula (Section 7).
+
+NOT CLAIMED:
+- A numerical rational value for arbitrary unspecified kappa.
+- Closure of other d=4 branches.
+- Closure of full d=4 K_far.
+- Closure of the original unconstrained epsilon_far.
+- General-d extension.
+
+Governance:
+No checkpoint or scientific-status promotion is implied.
+No Worklist promotion.
+No Frozen Core/Frozen Architecture change.
+No architecture integration.
