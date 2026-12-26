@@ -3646,3 +3646,179 @@ No overall I.68/S8.12 status promotion.
 Frozen Core/Frozen Architecture unchanged.
 No architecture integration.
 ------------------------------------------------------------
+
+
+
+------------------------------------------------------------
+I.68 — 2026-12-26 SESSION RESULT:
+DIRECT ELEMENTARY LOWER BOUND FOR THE ORIGINAL
+UNCONSTRAINED epsilon_far AT d=4, kappa=1
+STATUS: PROVED UNDER STATED CONDITIONS
+------------------------------------------------------------
+
+NEW AUDIT:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-I68-D4-KAPPA1-DIRECT-UNCONSTRAINED-EPSILON-FAR-ELEMENTARY-BOUND-2026-12-26-v0.1.txt
+
+Audit commit:
+5b268ed775410e4e7483d31718b711b36b925178
+Audit blob:
+43df6d8c08cf7675915f570b507b042911bddb34
+
+EVIDENCE REGISTRY:
+Commit:
+6cd44108aa6e97f2b25c6ff8fe752e3bc8d799c1
+Blob:
+13e2d39449cb67f6511749536bf4463a35cf5402
+
+MAIN RESULT:
+epsilon_far(4,1)>=27/1250000.
+
+This is an elementary analytic lower bound for the original
+unconstrained S8.12-10 objective G(s,t), not for a capped
+replacement.
+
+1. DIMENSION-THREE TAIL INEQUALITY
+
+Write:
+alpha_3(v)=((1+2*xi)/3,(1-xi)/3,(1-xi)/3),
+0<=xi<=1.
+
+Then:
+F_3(v)=1/3+(2/3)*xi^2,
+D(xi)=ln(3)-v
+=[2*(1-xi)*ln(1-xi)+(1+2*xi)*ln(1+2*xi)]/3.
+
+Since:
+D'(xi)=(2/3)*ln((1+2*xi)/(1-xi)),
+d/dxi ln((1+2*xi)/(1-xi))
+=3/[(1+2*xi)*(1-xi)]>=8/3,
+we obtain:
+D(xi)>=8*xi^2/9.
+
+Therefore:
+F_3(v)<=1/3+(3/4)*(ln(3)-v).
+
+2. DIRECT ORIGINAL-G REDUCTION
+
+For X=x_s, s=f(X), f(X)=h(X)+(1-X)*ln(3), define:
+g(u)=ln(3*u/(1-u)),
+A(t,X)=(1/(X-t))*integral_t^X g(u)du,
+
+K(t,X)=(4*(X+t)-2)/3-(3/4)*(1-t)*A(t,X).
+
+The exact identity:
+ln(3)-v=[f(t)-f(X)]/(1-t)
+and the tail inequality give:
+G(s,t)>=(X-t)*K(t,X).
+
+3. MONOTONICITY IN t
+
+With Delta=X-t:
+A_t=(1/Delta^2)*integral_t^X (X-u)*g'(u)du,
+g'(u)=1/[u*(1-u)].
+
+Thus:
+K_t=4/3+(3/4)*(g(t)-(1-X)*A_t).
+
+For t>=1/4 and X>=69/100:
+(1-X)*A_t
+<=integral_0^1 (1-z)/[t+(X-t)*z] dz
+<=integral_0^1 (1-z)/[1/4+(11/25)*z] dz
+=(69/100)/(11/25)^2*ln(69/25)-25/11
+<2845/1936<3/2.
+
+The logarithm bound follows from:
+exp(21/20)>44707/16000>69/25.
+
+Since g(t)>=0:
+K_t>4/3-(3/4)*(3/2)=5/24.
+Hence:
+K(t,X)>=K(1/4,X).
+
+4. LOWER BOUND AT t=1/4
+
+Let K0(X)=K(1/4,X).
+For t=1/4, the derivative A_X has one minimum:
+A_XX=N(X)/(X-1/4)^3,
+N'(X)=(X-1/4)^2*g''(X),
+g''(X)=(2*X-1)/[X^2*(1-X)^2].
+N decreases on (1/4,1/2), then increases to +infinity.
+Thus K0_X increases and then decreases.
+
+At X=xmin:
+A_X=(g(xmin)*Delta-C)/Delta^2,
+Delta=xmin-1/4,
+C=ln(2)-1/4.
+Using xmin<7/10, ln(7)<2, and
+ln(2)>842/1215 gives:
+A_X<1/C<4860/2153<64/27.
+Therefore K0_X(xmin)>0.
+As K0_X tends to -infinity at X->1, K0 has one maximum
+on [xmin,x0]; its minimum is at xmin or x0.
+
+Pinned rational bounds:
+x0>87/100,
+69/100<xmin<7/10,
+r0>27/12500.
+
+Using ln(2)<7/10:
+K0(xmin)
+>44/75-(9/16)*(45/44)
+=601/52800>1/100.
+
+Also:
+K0(x0)
+>62/75-(9/16)*(45/31)
+=377/37200>1/100.
+
+Hence:
+K(t,X)>1/100
+throughout the exact K_far domain.
+
+5. TRANSFER
+
+Since X-t>=r0>27/12500:
+G(s,t)>27/1250000
+for every (s,t) in K_far.
+
+If K_far is empty, epsilon_far=+infinity by definition.
+Therefore:
+epsilon_far(4,1)>=27/1250000.
+
+SOURCE ROOT / LOCALIZATION INPUTS:
+I.41 full independent rational verification:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-N2-B3-D4-K1-FULL-INDEPENDENT-RATIONAL-INTERVAL-VERIFICATION-2026-12-21-v0.1.txt
+Blob: 71969ba5999e352c94868e2ee2030a9e63cdc716.
+
+N2-B.3 d=4,kappa=1:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-S812-10-N2-B3-EPSILON-FAR-D4-K1-CERTIFICATE-AND-INDEPENDENT-AUDIT-2026-12-19-v0.1.txt
+Blob: 5be41fcbdb77ff3767ecb3e3e7db8184035a7d11.
+
+RELATION TO I.67:
+The existing I.67 interval certificate:
+epsilon_far(4,1)>=913/500000
+is stronger numerically. It was not rerun, replaced or weakened.
+The new result supplies a separate elementary analytic proof.
+
+SCOPE:
+- Fixed d=4,kappa=1 only.
+- No arbitrary-kappa or general-d transfer.
+- No parameter-slab uniformity.
+- Does not close overall I.68 or S8.12.
+- The separate (0,1) capped-branch result remains distinct.
+- No checkpoint, Checkpoint Ledger change or Worklist promotion.
+- No overall scientific-status promotion.
+- Frozen Core/Frozen Architecture unchanged.
+- No architecture integration.
+
+NEXT:
+Continue the existing I.68 target outside this fixed instance:
+derive a parameter-explicit lower bound for the original
+unconstrained epsilon_far(d,kappa) on a rigorously stated
+nontrivial parameter domain, or isolate the exact remaining
+obstruction. Do not infer generality from d=4,kappa=1.
+
+------------------------------------------------------------
