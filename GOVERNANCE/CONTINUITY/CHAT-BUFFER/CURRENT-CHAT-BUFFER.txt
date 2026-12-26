@@ -2954,3 +2954,86 @@ No Worklist promotion.
 No Frozen Core/Frozen Architecture change.
 No architecture integration.
 ------------------------------------------------------------
+
+
+------------------------------------------------------------
+I.68 — 2026-12-26 FIXED-INSTANCE RATIONAL CERTIFICATE:
+D4, KAPPA=1, (k,m)=(0,2)
+STATUS: EXACT-RATIONAL POSTPROCESSING PROVED
+------------------------------------------------------------
+
+NEW CONCRETE RESULT
+The parameter-explicit I.68 inequality is:
+L_02>=r0*min{
+  (2/15)*(2*x_min-1/2)^3,
+  1/540
+}.
+
+For the existing d=4,kappa=1 N2-B.3 instance, pinned inputs
+from the I.41 full independent rational verification and the
+N2-B.3 conservative preprocessing tuple give:
+
+xmin_lower =
+116076584258217047281870030358431739
+/
+166153499473114484112975882535043072
+>69/100.
+
+r0_lower =
+76236955158166453401403100984114799576865696254863
+/
+32843000518911227500000000000000000000000000000000000
+>27/12500.
+
+Both comparisons are exact integer cross-multiplications.
+The I.41 verifier independently checked all 14 preprocessing
+conditions, including conservativeness of xmin_lower and
+r0_lower and the exact min(A_lower,B_lower,E_lower) identity.
+
+Since:
+(2/15)*(2*x_min-1/2)^3
+>(2/15)*(22/25)^3
+=21296/234375
+>1/540,
+
+we obtain:
+L_02
+>=r0*min{(2/15)*(2*x_min-1/2)^3,1/540}
+> (27/12500)*(1/540)
+=1/250000.
+
+FINAL FIXED-INSTANCE CERTIFICATE:
+L_02(d=4,kappa=1,(k,m)=(0,2)) > 1/250000.
+
+SOURCE INPUTS:
+I.41 full independent rational verification:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-N2-B3-D4-K1-FULL-INDEPENDENT-RATIONAL-INTERVAL-VERIFICATION-2026-12-21-v0.1.txt
+Blob: 71969ba5999e352b8b8b1e3? (see source file; exact current blob is
+71969ba5999e352b8b8b1e? DO NOT USE THIS ABBREVIATED PLACEHOLDER.)
+N2-B.3 d=4,kappa=1 preprocessing:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-S812-10-N2-B3-EPSILON-FAR-D4-K1-CERTIFICATE-AND-INDEPENDENT-AUDIT-2026-12-19-v0.1.txt
+Blob: 5be41fcbdb77ff3767ecb3e3e7db8184035a7d11.
+
+NEW AUDIT:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-I68-D4-K0M2-KAPPA1-RATIONAL-L02-CERTIFICATE-2026-12-26-v0.1.txt
+Commit:
+356010486a2df74cda7bba8974daad80c9ac1612
+Blob:
+5bce8be1738e952f02ff51efdb98c7ce8865e3ad
+
+EVIDENCE REGISTRY UPDATED:
+Commit:
+a23b2b4fca6773302420027b6069842d57832346
+Blob:
+a238aa75cfad7d4e2ff0417ddad018ffce7ebb5a
+
+SCOPE:
+- Fixed d=4,kappa=1,(0,2) only.
+- No other kappa or branch transfer.
+- Full d=4 K_far and original unconstrained epsilon_far remain open.
+- No checkpoint, no ledger change, no Worklist promotion,
+  no overall scientific-status promotion, no architecture integration.
+------------------------------------------------------------
