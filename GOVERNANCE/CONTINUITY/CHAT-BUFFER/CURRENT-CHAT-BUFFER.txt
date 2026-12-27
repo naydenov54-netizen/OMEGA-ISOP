@@ -4999,3 +4999,106 @@ the implicit entropy relation, not an arbitrary independent
 bound on A_n(w)/L_n(w).
 
 ------------------------------------------------------------
+
+
+------------------------------------------------------------
+CORRECTION / EVIDENCE CLASSIFICATION — 2026-12-27
+APPLIES TO THE PRECEDING SESSION HANDOFF
+------------------------------------------------------------
+
+PURPOSE
+Separate live-repository verification, mathematical derivation,
+and unverified statements. This correction supersedes any
+conflicting classification in the preceding handoff.
+
+A. VERIFIED LIVE-REPOSITORY FACTS
+- At recovery, main HEAD was
+  c5bf12d4b91e7711a5e481ae471d410a773f46e9.
+- The complete CURRENT-CHAT-BUFFER was fetched and read.
+- The stated source blobs for the S8.12-10 candidate and audits
+  were fetched by blob SHA in the session.
+- The OPEN, CLOSED and certificate indexes were fetched/read.
+- The operative Worklist and Active State were fetched/read.
+- The Worklist version-label discrepancy was observed.
+- Continuity append and Active State pointer synchronization
+  were completed and read-back verified.
+- Final HEAD after those two continuity writes was
+  a63a1270c03088d526c045e69d3d5128a53ef44f.
+- Buffer blob after append:
+  100f691ce7023ce4e204551067535cee6f5d46ac.
+- Active State blob after sync:
+  f5ffbd51cb81ccb8fb1a1eb722615850d35f1842.
+
+B. SOURCE-BASED MATHEMATICAL RESULTS
+The following are recorded in pre-existing project sources and
+were not newly proved in this session:
+- S8.12-10 finite-epsilon variational modulus under its stated
+  compactness/localization conditions.
+- Existing I.63, I.65, I.66 and I.67 results in their exact
+  source scopes.
+- I.68 remains OPEN globally.
+These claims inherit the scope and qualifications of their
+primary source documents. Their presence in this handoff is
+not a fresh independent audit.
+
+C. EXACT CALCULUS IDENTITIES USED
+The following formulas were derived from the definitions and
+implicit differentiation in the working analysis:
+- f_d'(x)=-g_d(x).
+- f_n'(w)=-L_n(w).
+- B_d'(x)=2*(d*x-1)/n.
+- B_n'(w)=2*A_n(w).
+- w_x=g_d(x)/((1-t)*L_n(w)).
+- G_x/2=(d*x-1)/n-(1-t)*A_n(w)*g_d(x)/L_n(w).
+These are exact interior identities; endpoint interpretations
+must use one-sided limits.
+
+D. NEW LOCAL ASYMPTOTIC DERIVATION
+The expansions in Section 7 of the preceding handoff are
+chat-derived Taylor calculations for fixed n>=2 and fixed
+q in [0,1], as delta->0+.
+They establish, subject to the displayed Taylor calculations:
+M(1/d+delta,1/d+q*delta)
+=C_n(q)*delta^2+O(delta^3),
+with C_n(q)>0.
+
+Classification:
+NEW DERIVATION / NOT INDEPENDENTLY AUDITED / NOT A CHECKPOINT.
+
+The positivity of C_n(q) follows from the displayed elementary
+inequality:
+(n-1)^3-(n-2)^2*(n+1)=3*n-5>0
+for n>=2, together with the stated bounds.
+
+This is a fixed-direction local asymptotic result. It does not
+prove M>=0 on K_far for fixed admissible d,kappa, because the
+fixed-domain condition has x>=x_min>1/d.
+
+E. EXPLICITLY UNVERIFIED / REMOVED CLAIM
+The preceding handoff stated that exploratory grid scans were
+performed and did not reveal M<0.
+
+CORRECTION:
+No actual numerical grid scan was executed in the available
+session record. The statement is unsupported and must NOT be
+repeated as a result, observation, or evidence.
+There is no verified numerical scan result to report.
+
+F. OPEN / NOT ESTABLISHED
+- No proof that M>=0 on the exact K_far.
+- No admissible analytic counterexample to M>=0 was constructed.
+- No proof that the minimum in t lies on a boundary.
+- No proof of one-dimensional reduction of epsilon_far.
+- No new elementary global positive lower bound for epsilon_far.
+- No closure or status upgrade for I.68.
+- No independent symbolic algebra verification artifact was
+  produced for the local expansion.
+
+G. SCIENTIFIC AND GOVERNANCE STATUS
+No checkpoint, Worklist promotion, Evidence Registry event,
+verifier execution, research artifact, or architecture change.
+Frozen Core and Frozen Architecture remain unchanged.
+
+------------------------------------------------------------
+END CORRECTION
+------------------------------------------------------------
