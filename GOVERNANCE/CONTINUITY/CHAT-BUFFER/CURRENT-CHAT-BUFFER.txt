@@ -5822,3 +5822,143 @@ verifier execution, or research artifact.
 No Active State change.
 Frozen Core and Frozen Architecture unchanged.
 ------------------------------------------------------------
+
+------------------------------------------------------------
+I.68 — ENTROPY-ITERATION BOUND FOR THE UPPER HALF w>=1/2
+DATE: 2026-12-27
+CLASSIFICATION: PROVED FINITE-ITERATION BOUND;
+NO GLOBAL M SIGN OR epsilon_far CLOSURE
+------------------------------------------------------------
+
+Let n>=3, w>=1/2 and q=1-w in (0,1/2].
+Then:
+v=f_n(w)=h(q)+q*ln(n-1).
+
+The elementary inequality:
+-ln(1-q)>=q
+implies:
+h(q)=q*ln(1/q)-(1-q)*ln(1-q)
+    >=q*ln(1/q)+q*(1-q)
+    >=q*[ln(1/q)+1/2].
+
+Therefore:
+v>=q*[ln((n-1)/q)+1/2].
+
+Define the finite recursive upper bounds:
+Q_0=1/2,
+Q_(j+1)=min{
+  1/2,
+  v/[ln((n-1)/Q_j)+1/2]
+}.
+
+Then q<=Q_j for every integer j>=0.
+
+Proof by induction:
+q<=Q_0.
+If q<=Q_j, then
+ln((n-1)/q)>=ln((n-1)/Q_j),
+so:
+v>=q*[ln((n-1)/Q_j)+1/2].
+Thus:
+q<=v/[ln((n-1)/Q_j)+1/2],
+and also q<=1/2. Hence q<=Q_(j+1).
+
+Now:
+L_n(w)=ln((n-1)*(1-q)/q)
+      >=ln((n-1)/(2*q))
+      >=ln((n-1)/(2*Q_j)).
+
+Since A_n(w)<=1:
+A_n(w)/L_n(w)
+<=1/ln((n-1)/(2*Q_j)).
+
+Combining with the earlier global cap:
+A_n(w)/L_n(w)
+<=min{
+  n/[4*(n-1)],
+  1/ln((n-1)/(2*Q_j))
+},
+for every finite j>=0.
+
+This is a proved entropy-dependent bound on the upper half
+w>=1/2. It retains v=f_n(w), rather than treating w as an
+independent variable. Larger j can sharpen the bound when v
+is small; if v is near f_n(1/2), the recursion may remain
+at Q_j=1/2 and the cap need not improve.
+
+LIMITATION
+No proof has been given that substituting this bound into M
+produces a nonnegative expression on the full upper-half
+portion of K_far. It does not repair the lower-half near
+obstruction and does not establish M>=0 globally.
+
+CURRENT MATHEMATICAL POSITION
+- Exact C_far test from the constant cap: refuted as a
+  universal sufficient condition by the feasible d=4 point
+  recorded immediately above.
+- R_n monotonicity on [1/n,1/2]: proved.
+- Sharper near-regime bound: proved, global positivity open.
+- Finite-iteration upper-half entropy cap: proved, global
+  positivity open.
+- I.68 remains OPEN globally.
+
+------------------------------------------------------------
+LIVE SOURCE / CONTINUITY RECONCILIATION AT THIS UPDATE
+DATE: 2026-12-27
+
+Repository: naydenov54-netizen/OMEGA-ISOP
+Branch used for writes/reads: main.
+
+Latest verified continuity commit before this append:
+243586df0289a1e16bf0b842f08ada60e3b7fcb9.
+Its exact diff changed only CURRENT-CHAT-BUFFER.txt.
+
+Buffer blob before this append:
+7608abd1429423b810a03c937baf7a3a6e050c39.
+
+Active State live fetch at ref main:
+GOVERNANCE/CONTINUITY/OI-RL-027-ACTIVE-STATE.json
+blob 2cc45c05c6ee32b604d1c2a81c4a30f94d88127b.
+The buffer's older embedded snapshot points to Active State blob
+7c9b9ee2df8df3234832777d375ff4b43637d0c8. This mismatch is
+observed and deliberately not repaired in this continuity-only
+append.
+
+Other live source blobs read in this session:
+- Chat Buffer README:
+  GOVERNANCE/CONTINUITY/CHAT-BUFFER/README.txt
+  be05e1eb8e71d288eadce387446bc3401e4a67c8.
+- Canonical Governance Protocol:
+  GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
+  c0d426ecfbbb8bfc2959b960e155705655ff15b7.
+- Active Research Register:
+  GOVERNANCE/ACTIVE-RESEARCH-REGISTER-v1.0.txt
+  9f1c02094c94e29a6bcbeaaef5d2592b55a64cc3.
+- OPEN index:
+  RESEARCH/ACTIVE/RL-027/OPEN/INDEX.txt
+  a491f3f62a486381a5b1871e6b7673739e4467e7.
+- CLOSED index:
+  RESEARCH/ACTIVE/RL-027/CLOSED/INDEX.txt
+  1f508a15835708f0e8ed7e9c34ee06cdd141cd03.
+- certificates/RESULTS index:
+  RESEARCH/ACTIVE/RL-027/certificates/RESULTS/INDEX.txt
+  b91a2a72ee71c0c31695b66c26040d5efaab6285.
+- Worklist v0.39 filename:
+  RESEARCH/ACTIVE/RL-027/POST-AUDIT/
+  OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-25-v0.39.txt
+  blob 4b0f3923a338f82645afeced6f541c3a8d5eca77.
+
+Known metadata discrepancy preserved:
+Worklist filename/pointers say v0.39 while its internal header
+says VERSION 0.36. No repair.
+
+Latest mathematical checkpoint remains I.63, blob:
+abc59a07ecbc75522e0aad3bc638593a0f0be911.
+It is not an I.68 checkpoint.
+
+The current session has not changed Active State, Worklist,
+OPEN/CLOSED indexes, Checkpoint Ledger, Evidence Registry,
+scientific status, or architecture. No verifier was run.
+No research artifact was created.
+Frozen Core and Frozen Architecture remain unchanged.
+------------------------------------------------------------
