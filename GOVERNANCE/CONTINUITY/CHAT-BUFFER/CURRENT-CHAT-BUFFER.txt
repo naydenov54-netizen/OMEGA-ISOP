@@ -6210,3 +6210,271 @@ I.68. It only classifies when the newly derived ratio cap
 can be strictly sharper in the lower-half far regime.
 
 ------------------------------------------------------------
+
+------------------------------------------------------------
+I.68 — NONEMPTY IMPROVED LOWER-HALF FAR BRANCH
+AND A LARGE-D POSITIVITY SUBDOMAIN
+DATE: 2026-12-27
+CLASSIFICATION:
+(1) PROVED NONEMPTINESS FOR EACH FIXED n>=9 AT SMALL kappa;
+(2) PROVED SUFFICIENT-BOUND POSITIVITY FOR ln(n)>=8
+    AT SMALL kappa.
+NO GLOBAL M SIGN OR epsilon_far CLOSURE.
+------------------------------------------------------------
+
+SETUP
+
+n=d-1>=3.
+D_half=ln(n/(2*sqrt(n-1))).
+D_crit=ln(n)-[1+ln(2*(n-1))]/2.
+C_n=1+ln(2*(n-1)).
+D_bar(x,t)=min{
+ D_half,
+ (x-t)*g_d(x)/(1-t)
+}.
+W_bar=min{1/2,1-(ln(n)-D_bar)/C_n}.
+R_n(w)=A_n(w)/L_n(w).
+
+The previously proved threshold gives:
+D_crit>D_* >0 for n>=9.
+
+Also:
+D_half-D_crit=(1-ln(2))/2>0.
+
+A. EXACT FEASIBLE POINT IN K_far
+
+For each fixed d>=10 (n>=9), take:
+s=s1=(s0+ln(d))/2,
+x=x_min=x_(s1),
+t=x_min-r0.
+
+By the source definition:
+r0<=(x_min-1/d)/2.
+Therefore:
+t>1/d,
+t=x_min-r0.
+
+Moreover:
+s1>=ln(d)/2>ln(2),
+so:
+h(t)<=ln(2)<s1.
+Thus this point belongs to the exact source-defined K_far,
+including the original entropy and far-coordinate constraints.
+
+B. LIMIT AS kappa->0+
+
+For fixed d>=10:
+s0=kappa/2 ->0,
+s1 -> ln(d)/2.
+
+Let x_d* be the unique solution:
+f_d(x_d*)=ln(d)/2,
+where:
+f_d(x)=h(x)+(1-x)*ln(n).
+
+Then:
+x_min -> x_d*,
+with:
+1/d<x_d*<1.
+
+Also:
+x0 ->1,
+Lmax=L_d(x0) ->infinity.
+
+The definition of rho0 gives the upper bound obtained by
+evaluating its minimum at s=s1:
+rho0<=M_(s1)/(2*n*L_(s1)).
+The right-hand side remains bounded because
+x_min -> x_d*<1.
+
+Using the third term in the definition of r0:
+0<r0<=rho0^2*(1-x0)/(2*Lmax).
+Hence:
+r0 ->0.
+
+At the selected K_far point:
+(x-t)*g_d(x)/(1-t)
+=
+r0*g_d(x_min)/(1-x_min+r0)
+->0.
+
+Since D_half>0:
+D_bar(x_min,x_min-r0)->0.
+
+Because D_crit>0 for n>=9, it follows that for every fixed
+d>=10 there exists kappa_*(d)>0 such that:
+
+0<kappa<kappa_*(d)
+=>
+D_bar(x_min,x_min-r0)<D_crit.
+
+Therefore the improved branch is genuinely nonempty on the
+exact K_far for every fixed d>=10 and all sufficiently small
+positive kappa.
+
+This is an existence result. It does not yet give an explicit
+elementary formula for kappa_*(d).
+
+C. LIMITING FORM OF THE SUFFICIENT M-POSITIVITY TEST
+
+At the selected point, as kappa->0+:
+D_bar->0.
+
+Put:
+c_n=1+ln(2*(n-1)/n).
+Then:
+C_n=ln(n)+c_n,
+W0=lim W_bar=c_n/C_n.
+
+For n>=9:
+1/n<W0<1/2,
+so R_n(W0) is in its proved lower-half domain.
+
+The limiting sufficient inequality is:
+
+(n+1)*x_d*-1
+>
+n*(1-x_d*)*g_d(x_d*)*R_n(W0).
+
+We now prove this strict inequality under the explicit
+large-d condition:
+
+ln(n)>=8.
+
+First, the defining equation:
+h(x_d*)+(1-x_d*)*ln(n)=ln(n+1)/2
+and monotonicity of f_d imply:
+1/2<x_d*<3/4 for n>=9.
+
+For the lower endpoint:
+f_d(1/2)=ln(2)+ln(n)/2>ln(n+1)/2.
+
+For the upper endpoint:
+f_d(3/4)<ln(n+1)/2 follows from
+ln((n+1)/sqrt(n))>2*h(3/4);
+the left side is increasing for n>1 and at n=9:
+ln(10/3)>2*h(3/4),
+equivalently 10*3*sqrt(3)>16*sqrt(2), which follows
+after squaring from 2700>512.
+
+Thus:
+x_d*/(1-x_d*)<3,
+and:
+g_d(x_d*)<ln(3*n)<=2*ln(n).
+
+Next:
+3/2<c_n<17/10
+for n>=9.
+
+Since:
+A_n(w)<=w for 0<w<=1,
+we have:
+R_n(W0)<=W0/L_n(W0).
+
+Now:
+W0=c_n/(ln(n)+c_n),
+1-W0=ln(n)/(ln(n)+c_n),
+
+so:
+L_n(W0)=ln((n-1)*c_n/ln(n)).
+
+For n>=9:
+L_n(W0)>=ln(sqrt(n))=(1/2)*ln(n).
+
+Indeed it is enough that:
+(3/2)*(n-1)>=sqrt(n)*ln(n).
+The function:
+(n-1)/(sqrt(n)*ln(n))
+is increasing for n>=9, since its logarithmic derivative
+has the sign of:
+ln(n)-2*(n-1)/(n+1)>0.
+The inequality holds at n=9.
+
+Consequently:
+W0<=(17/10)/ln(n),
+R_n(W0)<=(17/5)/(ln(n)^2).
+
+Combining:
+g_d(x_d*)*R_n(W0)
+<
+(34/5)/ln(n).
+
+Since:
+1-x_d*<1/2,
+we obtain:
+(1-x_d*)*g_d(x_d*)*R_n(W0)
+<
+(17/5)/ln(n).
+
+If ln(n)>=8:
+(17/5)/ln(n)<=17/40<4/9.
+
+On the other hand:
+[(n+1)*x_d*-1]/n
+>
+(n-1)/(2*n)
+>=4/9
+for n>=9.
+
+Therefore:
+(n+1)*x_d*-1
+>
+n*(1-x_d*)*g_d(x_d*)*R_n(W0).
+
+This proves strict positivity of the limiting sufficient
+lower bound for M whenever ln(n)>=8.
+
+By continuity of x_min, r0, D_bar, W_bar and R_n at this
+strict limiting point, for each fixed integer n>=ceil(exp(8))
+there exists a positive threshold kappa_pos(d) such that,
+for all:
+0<kappa<kappa_pos(d),
+the exact K_far boundary point
+(s1,x_min-r0) satisfies both:
+
+D_bar<D_crit
+
+and
+
+d*x_min-1
+>
+n*(1-(x_min-r0))*g_d(x_min)*
+R_n(W_bar(x_min,x_min-r0)).
+
+Thus the proved entropy-dependent lower bound for M is
+strictly positive at this point and, by continuity, on a
+relative neighborhood of it inside K_far.
+
+D. EXACT SCOPE AND LIMITATIONS
+
+PROVED:
+1. For every fixed d>=10, the strict-improvement branch
+   D_bar<D_crit is nonempty on exact K_far for all
+   sufficiently small positive kappa.
+2. For every integer n>=ceil(exp(8)), equivalently d=n+1,
+   the improved sufficient lower bound for M is strictly
+   positive at the selected exact K_far boundary point
+   for all sufficiently small positive kappa.
+3. By continuity, this positivity holds on a relative
+   neighborhood of that point inside K_far.
+
+NOT PROVED:
+1. No explicit elementary value of kappa_*(d) or
+   kappa_pos(d) has been derived.
+2. No positivity result on the whole lower-half far region.
+3. No result for the full upper-half far region.
+4. No global M>=0 on K_far.
+5. No positive lower bound for the full epsilon_far follows
+   from positivity on only a neighborhood.
+6. No global I.68 closure.
+
+The large-d cutoff ln(n)>=8 is deliberately conservative.
+It is an exact sufficient condition, not an optimal threshold.
+
+No numerical scan or numerical optimization is used.
+
+No checkpoint, Worklist promotion, Evidence Registry event,
+verifier execution, or architecture integration.
+I.68 remains OPEN globally.
+Frozen Core and Frozen Architecture unchanged.
+------------------------------------------------------------
