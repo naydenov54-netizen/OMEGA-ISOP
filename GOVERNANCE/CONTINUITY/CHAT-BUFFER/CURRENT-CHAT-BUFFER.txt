@@ -5983,3 +5983,146 @@ will remain aligned at session close.
 No mathematical status, Worklist entry, checkpoint, Evidence
 Registry record, or architecture field is to be changed.
 ------------------------------------------------------------
+
+------------------------------------------------------------
+I.68 — NEW ENTROPY-DEPENDENT CAP FOR THE LOWER HALF
+DATE: 2026-12-27
+CLASSIFICATION: PROVED ANALYTIC BOUND;
+NO GLOBAL M SIGN OR I.68 CLOSURE
+------------------------------------------------------------
+
+This result sharpens the lower-half ratio estimate by using
+both the exact entropy relation and an upper bound on I_n(x,t).
+
+Assume:
+n>=3,
+1/n<=w<=1/2,
+1/d<=t<x<1,
+d=n+1.
+
+Recall:
+v=f_n(w)=h(w)+(1-w)*ln(n-1)
+D=ln(n)-v
+D=I_n(x,t)/(1-t)
+I_n(x,t)=integral_t^x g_d(u)du
+g_d(u)=ln(n*u/(1-u)).
+
+Define:
+D_half=ln(n)-f_n(1/2)
+      =ln(n/(2*sqrt(n-1))).
+
+Since f_n is decreasing on [1/n,1], the assumption
+w<=1/2 implies:
+D<=D_half.
+
+Since g_d is increasing on (0,1), and t>=1/d gives
+g_d(t)>=0:
+I_n(x,t)<= (x-t)*g_d(x).
+
+Therefore define the exact-data upper bound:
+D_bar(x,t)=min{
+  D_half,
+  (x-t)*g_d(x)/(1-t)
+}.
+
+Then:
+D<=D_bar.
+
+Now put:
+C_n=1+ln(2*(n-1))
+V_bar=ln(n)-D_bar
+q_bar=V_bar/C_n
+W_bar=min{1/2,1-q_bar}.
+
+Let q=1-w. Since 0<q<=1/2:
+h(q)=q*ln(1/q)-(1-q)*ln(1-q)
+    <=q*ln(1/q)+q.
+
+Hence:
+v=h(q)+q*ln(n-1)
+ <=q*[ln((n-1)/q)+1]
+ <=q*[ln(2*(n-1))+1]
+ =q*C_n.
+
+But D<=D_bar implies:
+v=ln(n)-D>=ln(n)-D_bar=V_bar.
+
+Consequently:
+q>=V_bar/C_n=q_bar,
+and therefore:
+w<=1-q_bar.
+
+Together with w<=1/2:
+w<=W_bar.
+
+The previously proved monotonicity:
+R_n(w)=A_n(w)/L_n(w)
+is increasing on [1/n,1/2].
+Therefore:
+R_n(w)<=R_n(W_bar).
+
+This yields the proved lower bound:
+
+M(x,t)>=
+ (d*x-1)/n
+ -(1-t)*g_d(x)*R_n(W_bar),
+
+where:
+R_n(z)=
+ [(n*z-1)/(n-1)] /
+ ln((n-1)*z/(1-z)),
+with continuous value R_n(1/n)=1/n.
+
+If W_bar=1/2, this reduces to the endpoint cap:
+R_n(w)<=
+ (n-2)/(2*(n-1)*ln(n-1)).
+
+If W_bar<1/2, it is strictly sharper.
+
+The improvement condition is exactly:
+D_bar<D_crit,
+where:
+D_crit=ln(n)-C_n/2
+      =ln(n)-[1+ln(2*(n-1))]/2.
+
+In the far regime:
+D>=D_*=(n-2)^2/(2*n^2),
+and D<=D_bar.
+Thus the improved branch can occur only if:
+D_*<D_crit
+and
+D_bar<D_crit.
+
+This is an explicit analytic criterion, not a numerical
+classification. As n grows:
+D_crit=(1/2)*ln(n)-(1/2)*(1+ln(2))+o(1),
+while D_* tends to 1/2.
+Hence D_*<D_crit holds for all sufficiently large n.
+
+LIMITATIONS:
+1. No proof is given that the resulting lower bound for M
+   is nonnegative on the full lower-half far regime.
+2. The condition D_bar<D_crit is only the condition for
+   strict improvement over the endpoint cap.
+3. No exact nonempty subdomain of K_far satisfying the
+   resulting M-positivity inequality has yet been certified.
+4. This does not establish M>=0 globally.
+5. This does not establish an elementary positive lower
+   bound for epsilon_far.
+6. No numerical scan or numerical optimization is used.
+
+NEXT ACTION:
+Study the explicit sufficient inequality:
+d*x-1 >
+ n*(1-t)*g_d(x)*R_n(W_bar)
+on the exact K_far, with D_bar as defined above.
+First determine whether the inequality follows from the
+exact K_far constraints on a nonempty uniform parameter
+subdomain. If not, isolate the exact residual obstruction
+without weakening or altering K_far.
+
+No checkpoint, Worklist promotion, Evidence Registry event,
+verifier execution, or architecture integration.
+I.68 remains OPEN globally.
+Frozen Core and Frozen Architecture unchanged.
+------------------------------------------------------------
