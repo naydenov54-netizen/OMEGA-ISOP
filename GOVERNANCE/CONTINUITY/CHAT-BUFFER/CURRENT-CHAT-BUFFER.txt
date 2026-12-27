@@ -7148,3 +7148,279 @@ LIMITATIONS
 This is a continuity record of a new analytic derivation,
 not a research checkpoint or independent verifier report.
 ------------------------------------------------------------
+
+
+------------------------------------------------------------
+I.68 — GENERAL-D STRUCTURAL COMPARISON AT THE TWO-COMPONENT
+AGGREGATE S; EXACT TRANSFER LOSS ISOLATION
+DATE: 2026-12-27
+CLASSIFICATION:
+ANALYTIC STRUCTURAL LEMMAS WITH COMPLETE CHAT-DERIVATIONS;
+NOT INDEPENDENTLY AUDITED;
+NO GENERAL-D SIGN OF M OR epsilon_far CLOSURE.
+------------------------------------------------------------
+
+SOURCE-BOUND SETUP
+
+Let n=d-1>=2 and define:
+f_d(x)=h(x)+(1-x)*ln(n)
+f_n(w)=h(w)+(1-w)*ln(n-1)
+
+For an exact entropy-feasible pair:
+f_d(x)=h(t)+(1-t)*f_n(w),
+
+with:
+t>=1/(n+1)
+w>=1/n.
+
+Put:
+a=1-t
+S=t+(1-t)*w=t+a*w.
+
+Define:
+g_d(u)=ln(n*u/(1-u))
+L_n(w)=ln((n-1)*w/(1-w))
+A_n(w)=(n*w-1)/(n-1)
+
+H_d(u)=(d*u-1)/(n*g_d(u))
+H_n(w)=A_n(w)/L_n(w),
+
+using continuous limiting values at the uniform endpoints.
+
+The exact derivative residual is:
+M(x,t)=H_d(x)-(1-t)*H_n(w).
+
+LEMMA 1 — STRICT ENTROPY AGGREGATE ORDER
+
+For every:
+n>=2,
+t>=1/(n+1),
+1/n<=w<1,
+
+one has:
+h(t)+(1-t)*f_n(w)>f_d(S).
+
+Consequently, because f_d is strictly decreasing:
+x<S=t+(1-t)*w.
+
+PROOF
+
+Let:
+u=t/S.
+
+The entropy chain rule gives:
+h(t)+(1-t)*f_n(w)
+=h(S)+S*h(u)+(1-S)*ln(n-1).
+
+Since:
+f_d(S)=h(S)+(1-S)*ln(n),
+
+the desired inequality is equivalent to:
+h(u)/(1-u)>
+[(1-w)/w]*ln(n/(n-1)).
+
+For fixed w, u=t/[t+(1-t)w] is strictly increasing in t.
+Also:
+d/du [h(u)/(1-u)]=-ln(u)/(1-u)^2>0.
+
+It is therefore enough to take t=1/(n+1).
+
+Put z=1/w, so 1<=z<=n. At this endpoint:
+u=z/(z+n).
+
+The required difference becomes:
+F_n(z)=
+(z/n)*ln(1+n/z)
++ln(1+z/n)
+-(z-1)*ln(n/(n-1)).
+
+Direct differentiation gives:
+F_n''(z)=-1/[z*(z+n)]<0.
+
+Thus F_n is concave on [1,n] and is bounded below by
+the smaller of its endpoint values.
+
+At z=1:
+F_n(1)=(1/n)*ln(n+1)+ln(1+1/n)>0.
+
+At z=n:
+F_n(n)=2*ln(2)-(n-1)*ln(n/(n-1))
+>2*ln(2)-1>0,
+
+using ln(1+r)<r and ln(2)>1/2.
+
+Therefore F_n(z)>0 throughout [1,n].
+Strict entropy aggregate order follows, hence x<S.
+
+LEMMA 2 — POSITIVE S-POINT SLOPE COMPARISON
+
+Define:
+phi(z)=(z-1)/ln(z), phi(1)=1.
+
+Let:
+z=(n-1)*w/(1-w)
+Z_S=n*S/(1-S).
+
+Then:
+H_d(S)=phi(Z_S)/(Z_S+n)
+H_n(w)=phi(z)/(z+n-1).
+
+For every n>=2, t>=1/(n+1), 1/n<w<1:
+H_d(S)>(1-t)*H_n(w).
+
+PROOF
+
+The exact algebraic identity:
+(1-t)*(Z_S+n)/(z+n-1)=n/(n-1)
+
+shows that it suffices to prove:
+phi(Z_S)/phi(z)>=n/(n-1).
+
+Since t>=1/(n+1):
+Z_S>=1+[(n+1)/(n-1)]*z.
+
+Put:
+m=n-1
+k=1+1/m=n/(n-1)
+c=1+2/m=(n+1)/(n-1).
+
+For u>1 define the logarithmic elasticity:
+E(u)=u*phi'(u)/phi(u)
+=u/(u-1)-1/ln(u).
+
+The logarithmic inequality:
+ln(u)>=2*(u-1)/(u+1)
+gives:
+E(u)>=1/2.
+
+Furthermore:
+E'(u)=1/[u*(ln(u))^2]-1/(u-1)^2>0,
+
+because:
+(u-1)/sqrt(u)>ln(u),
+which follows from 2*sinh(ln(u)/2)>ln(u).
+
+Therefore:
+phi(Z_S)/phi(z)
+>= (Z_S/z)^(E(z)).
+
+Case 1: 1<=z<=m^2.
+
+Then:
+Z_S/z>=c+1/z
+>=c+1/m^2
+=(1+1/m)^2=k^2.
+
+Using E(z)>=1/2:
+phi(Z_S)/phi(z)>=k.
+
+Case 2: z>=m^2.
+
+We need:
+E(m^2)>=ln(k)/ln(c).
+
+For m>=3:
+k^3<=c^2, hence ln(k)/ln(c)<=2/3.
+
+Also:
+E(m^2)>=E(9)=9/8-1/ln(9)>2/3.
+
+The last inequality is equivalent to ln(9)>24/11.
+For example:
+ln(3)=2*atanh(1/2)
+>2*(1/2+1/24+1/160)
+=263/240,
+which gives ln(9)>263/120>24/11.
+
+For m=2:
+ln(3/2)/ln(2)<3/5,
+because (3/2)^5<2^3.
+
+Also:
+E(4)=4/3-1/ln(4)>3/5,
+because ln(4)>15/11.
+The latter follows, for example, from:
+ln(2)=2*atanh(1/3)>56/81>15/22.
+
+Thus in every case:
+E(z)>=ln(k)/ln(c).
+
+Since Z_S/z>=c:
+phi(Z_S)/phi(z)>=c^(ln(k)/ln(c))=k.
+
+This proves:
+H_d(S)>(1-t)*H_n(w).
+
+The strict form follows from the strict inequalities in the
+interior; uniform-endpoint cases are interpreted by continuity.
+
+EXACT REDUCTION OF THE REMAINING DERIVATIVE BLOCKER
+
+Combining the two lemmas:
+x<S
+and
+H_d(S)>(1-t)*H_n(w).
+
+However, this does NOT yet imply:
+H_d(x)>(1-t)*H_n(w),
+
+because H_d is not globally monotone in its argument.
+
+The exact residual decomposition is:
+M(x,t)=
+[H_d(S)-(1-t)*H_n(w)]
+-
+[H_d(S)-H_d(x)].
+
+The first bracket is now proved strictly positive.
+The second bracket is the exact transfer loss from S to x.
+It can have either sign because H_d is not globally monotone.
+
+NEXT PRECISE TARGET
+
+Prove, on the exact source-defined feasible domain:
+H_d(S)-H_d(x)
+<
+H_d(S)-(1-t)*H_n(w).
+
+Equivalently, prove:
+H_d(x)>(1-t)*H_n(w).
+
+The new structural lemmas reduce the task to controlling
+the transfer loss, but do not yet bound it sufficiently.
+
+Do not infer M>0 from x<S or from the positive S-point
+comparison alone.
+
+SCOPE AND LIMITATIONS
+
+PROVED IN THIS CHAT-DERIVATION:
+1. Exact entropy aggregate identity.
+2. Strict inequality x<S.
+3. Positive slope comparison H_d(S)>(1-t)*H_n(w).
+4. Exact transfer-loss decomposition of M.
+
+NOT PROVED:
+1. M>0 for all n>=3 on exact K_far.
+2. M>0 on a complete general-d parameter slice.
+3. General-d one-dimensional reduction of epsilon_far.
+4. Any new positive lower bound for epsilon_far.
+5. Global closure of I.68.
+
+The derivations have not been independently audited or
+verified by a separate symbolic/rational verifier.
+
+Exploratory numerical sampling was used privately only to test
+candidate inequalities and locate proof bottlenecks.
+No numerical output is used as proof or as a scientific result.
+
+No Worklist change.
+No OPEN/CLOSED/RESULTS index change.
+No Checkpoint Ledger or Evidence Registry change.
+No verifier execution.
+No scientific status promotion.
+No Frozen Core or Frozen Architecture change.
+No architecture integration.
+
+I.68 remains OPEN globally.
+------------------------------------------------------------
