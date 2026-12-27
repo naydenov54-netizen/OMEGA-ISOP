@@ -5444,3 +5444,152 @@ unjustified independent bound.
 
 No general-d conclusion is inferred from the d=3 theorem.
 ------------------------------------------------------------
+
+------------------------------------------------------------
+I.68 — SESSION CONTINUATION: TWO-REGIME DERIVATIVE BOUND
+DATE: 2026-12-27
+STATUS: TWO ANALYTIC RATIO BOUNDS PROVED;
+        GLOBAL SIGN OF M ON K_far NOT ESTABLISHED
+CLASSIFICATION: WORKING DERIVATION / CONTINUITY ONLY
+------------------------------------------------------------
+
+PURPOSE
+
+Continue the exact derivative-sign investigation for n=d-1>=3.
+No change to the original S8.12-10 definitions or K_far.
+No inference from d=3 to general d.
+
+DEFINITIONS
+
+f_d(x)=h(x)+(1-x)*ln(n)
+f_n(w)=h(w)+(1-w)*ln(n-1)
+g_d(x)=ln(n*x/(1-x))
+A_n(w)=(n*w-1)/(n-1)
+L_n(w)=ln((n-1)*w/(1-w))
+v=(f_d(x)-h(t))/(1-t)
+f_n(w)=v
+
+M(x,t)=(d*x-1)/n
+       -(1-t)*(A_n(w)/L_n(w))*g_d(x).
+
+The exact identity used is:
+
+D_n(w)=ln(n)-f_n(w)
+      =I_n(x,t)/(1-t),
+
+I_n(x,t)=integral_t^x g_d(u)du
+        =J_n(x)-J_n(t),
+
+J_n(u)=u*ln(n*u)+(1-u)*ln(1-u).
+
+PROVED RATIO BOUNDS
+
+For n>=2, the elementary logarithmic-ratio estimate gives:
+
+A_n(w)/L_n(w)
+<=1/n+(n-2)/(2*(n-1))*(w-1/n).
+
+Pinsker for the probability vector
+(w,(1-w)/(n-1),...,(1-w)/(n-1))
+against the uniform vector gives:
+
+D_n(w)>=2*(w-1/n)^2.
+
+Hence:
+
+A_n(w)/L_n(w)
+<=1/n+(n-2)/(2*(n-1))*sqrt(D_n(w)/2).
+
+A second bound follows from L_n'(w)=1/[w*(1-w)]>=4
+and L_n(1/n)=0:
+
+L_n(w)>=4*(w-1/n),
+
+therefore:
+
+A_n(w)/L_n(w)<=n/[4*(n-1)].
+
+Combining:
+
+A_n(w)/L_n(w)
+<=min(
+  1/n+(n-2)/(2*(n-1))*sqrt(D_n(w)/2),
+  n/[4*(n-1)]
+).
+
+Using the exact integral identity:
+
+A_n(w)/L_n(w)
+<=min(
+  1/n+(n-2)/(2*(n-1))
+       *sqrt(I_n(x,t)/(2*(1-t))),
+  n/[4*(n-1)]
+).
+
+The two right-hand expressions cross at:
+
+D_*=(n-2)^2/(2*n^2).
+
+Thus the Pinsker-based expression is the smaller cap when
+D_n(w)<=D_*, and the constant cap is the smaller one when
+D_n(w)>=D_*.
+For n=2 the two estimates coincide.
+
+RESULTING TWO-REGIME SUFFICIENT CONDITIONS
+
+Near-uniform regime D_n(w)<=D_*:
+
+M(x,t)>=
+ (d*x-1)/n
+ -(1-t)*g_d(x)/n
+ -[(n-2)/(2*(n-1))]
+   *g_d(x)*sqrt((1-t)*I_n(x,t)/2).
+
+A sufficient condition for strict positivity is:
+
+d*x-1 >
+ (1-t)*g_d(x)
+ +[n*(n-2)/(2*sqrt(2)*(n-1))]
+  *g_d(x)*sqrt((1-t)*I_n(x,t)).
+
+Far-from-uniform regime D_n(w)>=D_*:
+
+M(x,t)>=
+ (d*x-1)/n
+ -n*(1-t)*g_d(x)/[4*(n-1)].
+
+A sufficient condition for strict positivity is:
+
+4*(n-1)*(d*x-1)
+ > n^2*(1-t)*g_d(x).
+
+CLASSIFICATION AND LIMITATIONS
+
+1. The two ratio bounds and their combined minimum are proved.
+2. The crossover value D_* is exact.
+3. The displayed lower bounds for M are proved consequences.
+4. Neither sufficient condition has been proved on its full
+   corresponding portion of the exact K_far for general n>=3.
+5. Therefore M>=0 on general-d K_far remains UNPROVED.
+6. No global derivative sign, one-dimensional reduction for
+   n>=3, or elementary positive lower bound for epsilon_far
+   follows from this step.
+7. This does not alter the proved d=3 derivative result.
+8. No numerical scan or optimization is used as proof.
+
+NEXT ACTION
+
+Use the exact K_far constraints and the implicit relation
+f_n(w)=v(x,t) to prove or refute the near-regime and far-regime
+sufficient inequalities separately. If either estimate fails
+to close, seek a sharper bound that retains the implicit
+entropy relation rather than treating w as independent.
+
+GOVERNANCE
+
+Continuity-only append to CURRENT-CHAT-BUFFER.
+No checkpoint, Worklist promotion, Evidence Registry event,
+verifier execution, research artifact, or Active-State change.
+I.68 remains OPEN globally.
+Frozen Core and Frozen Architecture remain unchanged.
+------------------------------------------------------------
