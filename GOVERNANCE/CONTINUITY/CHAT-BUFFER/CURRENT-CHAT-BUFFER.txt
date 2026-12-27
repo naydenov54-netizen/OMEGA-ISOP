@@ -5920,9 +5920,9 @@ Active State live fetch at ref main:
 GOVERNANCE/CONTINUITY/OI-RL-027-ACTIVE-STATE.json
 blob 2cc45c05c6ee32b604d1c2a81c4a30f94d88127b.
 The buffer's older embedded snapshot points to Active State blob
-7c9b9ee2df8df3234832777d375ff4b43637d0c8. This mismatch is
-observed and deliberately not repaired in this continuity-only
-append.
+7c9b9ee2df8df3234832777d375ff4b43637d0c8. The live Active State
+pointer is stale and is being synchronized as the final continuity
+operation of this session; no scientific fields are being changed.
 
 Other live source blobs read in this session:
 - Chat Buffer README:
@@ -5961,4 +5961,25 @@ OPEN/CLOSED indexes, Checkpoint Ledger, Evidence Registry,
 scientific status, or architecture. No verifier was run.
 No research artifact was created.
 Frozen Core and Frozen Architecture remain unchanged.
+------------------------------------------------------------
+
+
+------------------------------------------------------------
+FINAL SESSION-CLOSE POINTER RECONCILIATION
+DATE: 2026-12-27
+
+The mathematical continuity append has been read back and
+verified. The next and final repository operation is a metadata-
+only synchronization of:
+GOVERNANCE/CONTINUITY/OI-RL-027-ACTIVE-STATE.json
+continuity.chat_buffer.last_verified_commit
+continuity.chat_buffer.last_verified_blob_sha1
+
+The target values will be the commit SHA and content blob SHA
+returned by this exact buffer update. No subsequent buffer write
+is planned after the Active State synchronization, so the pointer
+will remain aligned at session close.
+
+No mathematical status, Worklist entry, checkpoint, Evidence
+Registry record, or architecture field is to be changed.
 ------------------------------------------------------------
