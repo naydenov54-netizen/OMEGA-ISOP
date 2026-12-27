@@ -6126,3 +6126,87 @@ verifier execution, or architecture integration.
 I.68 remains OPEN globally.
 Frozen Core and Frozen Architecture unchanged.
 ------------------------------------------------------------
+
+------------------------------------------------------------
+I.68 — EXACT INTEGER THRESHOLD FOR THE LOWER-HALF CAP IMPROVEMENT
+DATE: 2026-12-27
+CLASSIFICATION: PROVED THRESHOLD LEMMA
+------------------------------------------------------------
+
+Recall:
+D_*=(n-2)^2/(2*n^2)
+D_crit=ln(n)-[1+ln(2*(n-1))]/2.
+
+The entropy-dependent lower-half cap can improve strictly
+over the endpoint w=1/2 cap only if:
+D_*<D_crit.
+
+Define:
+H(n)=2*(D_crit-D_*)
+    =ln(n^2/(2*(n-1)))-2+4/n-4/n^2.
+
+Differentiation gives:
+H'(n)=(n-2)^3/[n^3*(n-1)]>0
+for every real n>2.
+
+Thus H is strictly increasing.
+
+At n=8:
+H(8)=ln(32/7)-25/16<0.
+
+A rational atanh-series upper certificate is:
+ln(32/7)
+<
+2702501793438917442181777707101075
+/
+1778162884252754981587523921779776
+<
+38/25
+<
+25/16.
+
+The first strict inequality follows by taking k=0,...,8 in:
+ln(a)=2*SUM_{k>=0} z^(2k+1)/(2*k+1),
+z=(a-1)/(a+1),
+and bounding the positive tail by:
+2*z^(19)/[19*(1-z^2)]
+for a=32/7, z=25/39.
+
+At n=9:
+H(9)=ln(81/16)-130/81>0.
+
+A rational atanh-series lower certificate is:
+ln(81/16)
+>
+2137033280/1317718857
+>
+130/81.
+
+This follows from the first four terms k=0,...,3 of:
+ln(81/16)=4*SUM_{k>=0}(5/13)^(2*k+1)/(2*k+1).
+
+Since H is strictly increasing and the integer n satisfies
+n>=3, it follows exactly that:
+
+D_*<D_crit iff n>=9.
+
+Equivalently, the strict improvement branch
+W_bar<1/2 in the preceding lower-half entropy-dependent cap
+is possible only for n>=9, and its parameter condition is:
+
+D_bar<D_crit.
+
+For 3<=n<=8, the far-regime condition D>=D_* and the
+upper bound D<=D_bar force:
+D_bar>=D_*> =D_crit,
+so the new cap cannot improve on the endpoint cap there.
+
+For n>=9, this comparison no longer blocks improvement,
+but nonemptiness of the exact K_far subdomain satisfying
+D_bar<D_crit is not yet established.
+
+This threshold lemma does not prove M>=0 and does not close
+I.68. It only classifies when the newly derived ratio cap
+can be strictly sharper in the lower-half far regime.
+
+------------------------------------------------------------
