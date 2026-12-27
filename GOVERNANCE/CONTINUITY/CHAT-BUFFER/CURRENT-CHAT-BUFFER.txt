@@ -5102,3 +5102,345 @@ Frozen Core and Frozen Architecture remain unchanged.
 ------------------------------------------------------------
 END CORRECTION
 ------------------------------------------------------------
+
+
+
+------------------------------------------------------------
+I.68 — D=3 EXACT DERIVATIVE POSITIVITY AND ONE-DIMENSIONAL
+REDUCTION OF THE ORIGINAL FAR-REGION MINIMUM
+DATE: 2026-12-27
+CLASSIFICATION: PROVED IN CURRENT SESSION; SUPPLEMENTAL RESULT;
+NOT A RESEARCH CHECKPOINT
+------------------------------------------------------------
+
+SCOPE
+
+This result is restricted to d=3, n=2, and every fixed
+0<kappa<2*ln(3), with the exact S8.12-10 definitions and
+the original unconstrained far-region objective.
+
+It does not close I.68 for general d>=3.
+
+DEFINITIONS
+
+h(u)=-u*ln(u)-(1-u)*ln(1-u)
+f(x)=h(x)+(1-x)*ln(2)
+g(x)=ln(2*x/(1-x))
+
+For x in the source-defined interval [x_min,x0] and t in the
+exact K_far, define:
+v(x,t)=(f(x)-h(t))/(1-t).
+
+Let w in [1/2,1] be the unique solution:
+h(w)=v(x,t).
+
+The original objective in x-coordinates is:
+G_3(x,t)=x^2+(1-x)^2/2-t^2
+         -(1-t)^2*(w^2+(1-w)^2).
+
+The exact derivative identity is:
+G_3,x(x,t)=2*M_3(x,t),
+
+where:
+M_3(x,t)=(3*x-1)/2
+ -(1-t)*[(2*w-1)/ln(w/(1-w))]*g(x).
+
+LEMMA 1 — BINARY ENVELOPE-SLOPE BOUND
+
+For w in (1/2,1):
+ln(w/(1-w))>=2*(2*w-1).
+
+Proof:
+d/dw ln(w/(1-w))=1/[w*(1-w)]>=4.
+Integrate from 1/2 to w.
+
+Therefore:
+(2*w-1)/ln(w/(1-w))<=1/2.
+
+At w=1/2 use the continuous limiting ratio 1/2.
+At w=1 use the limiting ratio 0.
+
+LEMMA 2 — FEASIBLE ENTROPY-COORDINATE INEQUALITY
+
+For every:
+x in (1/3,1),
+t>=1/3,
+h(t)<=f(x),
+
+one has:
+(1-t)*g(x)<=3*x-1.
+
+Proof:
+
+Since f'(x)=-g(x)<0 on (1/3,1), there is a unique
+x_* in (1/3,1) satisfying:
+f(x_*)=h(1/3).
+
+The following rational logarithm bounds are certified by:
+S_N(q)=2*SUM_{j=0}^{N-1} z^(2*j+1)/(2*j+1),
+z=(q-1)/(q+1),
+0<ln(q)-S_N(q)
+ <2*z^(2*N+1)/[(2*N+1)*(1-z^2)],
+with N=20:
+
+ln(2)>693/1000
+ln(2)<694/1000
+ln(3)>1098/1000
+ln(3)<1099/1000
+ln(5)>1609/1000
+ln(5/4)>223/1000
+ln(162/19)<429/200
+ln(200/19)<12/5.
+
+First:
+f(4/5)
+=(1/5)*ln(5)+(4/5)*ln(5/4)+(1/5)*ln(2)
+>0.6388,
+
+whereas:
+h(1/3)=ln(3)-(2/3)*ln(2)<0.637.
+
+Thus f(4/5)>h(1/3).
+
+For y=19/100, the elementary inequality:
+-(1-y)*ln(1-y)<=y-y^2/2
+gives:
+f(81/100)
+< (19/100)*(1+ln(200/19))-(19/100)^2/2
+<0.62795.
+
+Also:
+h(1/3)>1098/1000-(2/3)*(694/1000)
+=953/1500
+>0.635.
+
+Thus:
+f(81/100)<h(1/3).
+
+Since f is strictly decreasing:
+4/5<x_*<81/100.
+
+Case A: 1/3<x<=x_*.
+
+Define:
+phi(x)=(3/2)*(3*x-1)-g(x).
+
+Then:
+phi(1/3)=0,
+phi(81/100)>0,
+because:
+g(81/100)=ln(162/19)<429/200
+=(3/2)*(3*(81/100)-1).
+
+Moreover:
+phi'(x)=9/2-1/[x*(1-x)].
+
+On [1/3,1/2], phi' is nonnegative.
+On [1/2,81/100], phi' is strictly decreasing.
+Hence phi has no interior minimum on [1/3,81/100];
+its minimum is at an endpoint. Therefore:
+g(x)<=(3/2)*(3*x-1)
+for x in [1/3,81/100].
+
+Since t>=1/3:
+1-t<=2/3.
+
+Consequently:
+(1-t)*g(x)<=3*x-1.
+
+Case B: x_*<x<=81/100.
+
+Here:
+f(x)<h(1/3).
+
+If t<=1/2, then t in [1/3,1/2] and monotonicity of h
+on that interval gives:
+h(t)>=h(1/3)>f(x),
+contradicting h(t)<=f(x).
+
+Thus t>1/2 and 1-t<1/2.
+
+Since g is increasing:
+g(x)<=g(81/100)<429/200.
+
+Also x>x_*>4/5, so:
+3*x-1>7/5.
+
+Therefore:
+(1-t)*g(x)<(1/2)*(429/200)
+=429/400
+<7/5
+<3*x-1.
+
+Case C: 81/100<=x<1.
+
+Again t>1/2. Put:
+y=1-x, so 0<y<=19/100,
+L=ln(2/y).
+
+Concavity of binary entropy gives:
+h(r)>=2*r*ln(2), for 0<=r<=1/2.
+
+Taking r=1-t and using h(t)<=f(x):
+1-t<=f(x)/(2*ln(2)).
+
+Also:
+g(x)=ln(2*x/y)<=L.
+
+The inequality:
+-(1-y)*ln(1-y)<=y-y^2/2
+implies:
+f(x)<y*(1+L).
+
+Hence:
+f(x)*g(x)<y*L*(1+L).
+
+For y<=19/100:
+L>=ln(200/19)>2.
+The derivative of:
+psi(y)=y*L*(1+L)
+is:
+psi'(y)=L^2-L-1>0.
+
+Therefore:
+y*L*(1+L)
+<= (19/100)*ln(200/19)*(1+ln(200/19))
+< (19/100)*(12/5)*(17/5)
+=1.5504.
+
+On the other hand:
+2*ln(2)*(3*x-1)
+>=2*ln(2)*(143/100)
+>2*(69/100)*(143/100)
+=1.9734.
+
+Thus:
+f(x)*g(x)<2*ln(2)*(3*x-1).
+
+Together with:
+1-t<=f(x)/(2*ln(2)),
+we obtain:
+(1-t)*g(x)<=3*x-1.
+
+This completes all three cases and proves Lemma 2.
+
+THEOREM — STRICT POSITIVITY OF M_3 ON THE EXACT K_far
+
+For every exact S8.12-10 feasible pair in d=3:
+x in [x_min,x0],
+1/3<=t<=x-r0,
+h(t)<=f(x),
+
+the implicit entropy relation gives w in [1/2,1].
+Lemma 1 and Lemma 2 imply:
+M_3(x,t)
+>=(3*x-1)/2-(1-t)*g(x)/2
+>=0.
+
+Since x>1/3 for every fixed 0<kappa<2*ln(3), the
+inequality is strict:
+M_3(x,t)>0.
+
+Therefore:
+G_3,x(x,t)>0
+throughout the exact formal K_far for d=3.
+
+This is a proof of the derivative sign, not merely a local
+asymptotic statement.
+
+ONE-DIMENSIONAL REDUCTION — FEASIBILITY CHECKED
+
+Let:
+s0=kappa/2,
+s1=(s0+ln(3))/2,
+f(x0)=s0,
+f(x_min)=s1.
+
+Because f is strictly decreasing on (1/3,1):
+s in [s0,s1] iff x in [x_min,x0].
+
+For each t in [1/3,x0-r0], define x_t uniquely by:
+f(x_t)=h(t).
+
+This root exists because:
+0<=h(t)<=ln(2)<ln(3)=f(1/3),
+and f decreases continuously to 0 at x=1.
+
+The exact feasible x-section at fixed t is:
+max(x_min,t+r0)<=x<=min(x0,x_t).
+
+Indeed:
+- x>=x_min and x<=x0 are exactly s in [s0,s1];
+- x>=t+r0 is exactly t<=x-r0;
+- h(t)<=f(x) is exactly x<=x_t.
+
+Define the exact one-dimensional feasible set:
+T={t in [1/3,x0-r0]:
+     h(t)<=s1,
+     h(t)<=f(t+r0)}.
+
+Equivalently, T consists exactly of those t for which
+the displayed x-section is nonempty.
+
+T is closed in a compact interval, hence compact.
+
+For t in T define:
+x_low(t)=max(x_min,t+r0),
+x_high(t)=min(x0,x_t).
+
+The feasibility conditions defining T guarantee:
+x_low(t)<=x_high(t).
+Thus the lower x-boundary is genuinely feasible for every
+t in T.
+
+Since G_3,x>0, the minimum over each fixed-t section is
+attained at x=x_low(t). Therefore the exact reduction is:
+
+If T is nonempty:
+epsilon_far(3,kappa)
+=min_{t in T} G_3(x_low(t),t).
+
+If T is empty:
+K_far is empty and the existing convention gives:
+epsilon_far(3,kappa)=+infinity.
+
+This proves the minimizing-boundary feasibility separately;
+no unsupported boundary substitution is made.
+
+LIMITATIONS
+
+1. The derivative positivity and one-dimensional reduction
+   are proved only for d=3.
+2. The one-dimensional minimum is still an implicit
+   variational quantity; no new elementary positive
+   lower bound for all 0<kappa<2*ln(3) is claimed.
+3. No extension to n>=3 has been proved.
+4. I.68 remains OPEN globally for general d>=3.
+5. The existing d=3 explicit slabs remain valid and are not
+   reopened or replaced.
+6. No numerical grid scan was performed or used.
+7. No checkpoint, Worklist promotion, Evidence Registry
+   scientific event, verifier execution, or research artifact
+   was created in this result.
+8. Frozen Core and Frozen Architecture remain unchanged.
+
+NEXT MATHEMATICAL ACTION
+
+Extend the exact derivative comparison:
+(1-t)*A_n(w)/L_n(w) <= (d*x-1)/(n*g_d(x))
+to n>=3 using the implicit entropy relation.
+
+A useful elementary bound already available from:
+ln(z)>=2*(z-1)/(z+1),
+z=(n-1)*w/(1-w),
+is:
+A_n(w)/L_n(w)
+<=[1+(n-2)*w]/[2*(n-1)].
+
+The remaining obstruction is to control w through:
+(1-t)*D_n(w||1/n)=integral_t^x g_d(u)du,
+without replacing the exact implicit relation by an
+unjustified independent bound.
+
+No general-d conclusion is inferred from the d=3 theorem.
+------------------------------------------------------------
