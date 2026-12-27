@@ -6478,3 +6478,481 @@ verifier execution, or architecture integration.
 I.68 remains OPEN globally.
 Frozen Core and Frozen Architecture unchanged.
 ------------------------------------------------------------
+
+------------------------------------------------------------
+I.68 — EXPLICIT ELEMENTARY LOCALIZATION BOUNDS
+AND EXPLICIT SMALL-KAPPA THRESHOLD
+DATE: 2026-12-27
+CLASSIFICATION:
+PROVED ELEMENTARY BOUNDS;
+PROVED EXPLICIT NONEMPTY IMPROVED BRANCH;
+PROVED EXPLICIT LOCAL M-POSITIVITY FOR ln(n)>=18.
+NO GLOBAL M SIGN OR epsilon_far CLOSURE.
+------------------------------------------------------------
+
+SOURCE RECONCILIATION
+
+The endpoint formulas below are taken from the source-level
+independent audit recorded in the active Worklist:
+
+Lmax=L(x0)
+rho0=M(x_min)/(2*n*L(x_min))
+c0=(1-x_min)*M(x_min)/n
+
+where:
+
+L(x)=ln(n*x/(1-x))
+M(x)=n*x/(1-x)-1-L(x).
+
+The source localization radius is:
+
+r0=min{
+ (x_min-1/d)/2,
+ c0/[2*(2*d/n+C*Lmax)],
+ rho0^2*(1-x0)/(2*Lmax)
+}
+
+C=2/n+2*rho0.
+
+No change to the source definition is made.
+
+A. EXPLICIT ENDPOINT BOUNDS
+
+Put:
+
+n=d-1
+s0=kappa/2
+s1=(s0+ln(d))/2
+q0=1-x0
+qmin=1-x_min
+m_n=n-1-ln(n).
+
+The entropy equation in q-coordinates is:
+
+f(q)=h(q)+q*ln(n).
+
+For 0<q<n/d:
+
+f'(q)=ln(n*(1-q)/q)>0.
+
+Also:
+
+q*ln(n)<=f(q)<=q*ln(e*n/q).
+
+The lower inequality follows from h(q)>=0.
+The upper inequality follows from:
+h(q)<=q*ln(1/q)+q.
+
+A1. Lower bound for q0.
+
+Let:
+L0=ln(2*e*n/kappa)=ln(e*n/s0).
+
+Since kappa<2*ln(d) and n=d-1>ln(d):
+L0>1.
+
+Set:
+a0=kappa/(4*L0)=s0/(2*L0).
+
+Then:
+a0*ln(e*n/a0)
+=(s0/(2*L0))*(L0+ln(2*L0))
+<=s0,
+because ln(2*L0)<=L0 for L0>=1.
+
+If q0<a0, monotonicity of q*ln(e*n/q) on (0,1)
+would imply:
+s0=f(q0)<=q0*ln(e*n/q0)
+<a0*ln(e*n/a0)<=s0,
+a contradiction.
+
+Therefore:
+q0>=kappa/[4*ln(2*e*n/kappa)].
+
+A2. Upper bound for q0.
+
+Since:
+s0=f(q0)>=q0*ln(n),
+
+we have:
+q0<=kappa/[2*ln(n)].
+
+Thus, for 0<kappa<ln(n):
+q0<1/2.
+
+A3. Lower bound for qmin.
+
+Since:
+s1>=ln(d)/2,
+
+and:
+f(1/(4*d))
+<=[1/(4*d)]*ln(4*e*d*n)
+<ln(d)/2,
+
+strict monotonicity of f gives:
+
+qmin>1/(4*d).
+
+The strict elementary comparison used here is:
+4*e*d*n<4*e*d^2<12*d^2<d^(2*d)
+for d>=3.
+
+A4. Bounds for x_min.
+
+Define:
+K_d=ln(16*n^2/d^2)>0.
+
+If:
+0<kappa<K_d,
+
+then:
+f_d(1/2)=ln(2)+(1/2)*ln(n)>s1.
+
+Since f_d(x) is decreasing in x:
+x_min>1/2.
+
+For n>=9:
+f_d(3/4)<(1/2)*ln(d)<=s1,
+so:
+x_min<3/4.
+
+Hence, for n>=9 and kappa<K_d:
+1/2<x_min<3/4.
+
+A5. Bounds for L and M.
+
+Let:
+R_min=n*x_min/qmin.
+
+Since x_min>1/2 and qmin<1/2:
+R_min>n.
+
+Since qmin>1/(4*d) and x_min<1:
+R_min<4*d*n.
+
+The function:
+M(R)=R-1-ln(R)
+is strictly increasing for R>1.
+
+Therefore:
+m_n=n-1-ln(n)<=M(x_min)<4*d*n.
+
+Also:
+ln(n)<L(x_min)<ln(4*d*n).
+
+A6. Explicit rho0 and c0 bounds.
+
+Using:
+rho0=M(x_min)/(2*n*L(x_min)),
+
+we obtain:
+
+rho_L=m_n/[2*n*ln(4*d*n)]
+rho0>=rho_L.
+
+Using M(x_min)<4*d*n and L(x_min)>ln(n):
+
+rho0<2*d/ln(n).
+
+Thus:
+rho_L<=rho0<=rho_U,
+
+where:
+rho_U=2*d/ln(n).
+
+Also:
+c0=qmin*M(x_min)/n
+>=m_n/(4*d*n).
+
+A7. Explicit Lmax bound.
+
+From A1:
+q0>=kappa/(4*L0).
+
+Since:
+Lmax=ln(n*(1-q0)/q0)<=ln(n/q0),
+
+we get:
+
+Lmax<=L_U,
+
+where:
+
+L_U=ln(4*n*L0/kappa)
+   =ln(4*n*ln(2*e*n/kappa)/kappa).
+
+For 0<kappa<ln(n), this is positive.
+
+B. EXPLICIT LOWER BOUND FOR THE SOURCE r0
+
+Since:
+C=2/n+2*rho0,
+
+the upper estimate for rho0 gives:
+
+C<=C_U,
+
+C_U=2/n+4*d/ln(n).
+
+The three terms in the exact minimum defining r0 now have
+the following explicit lower bounds.
+
+First term, when kappa<K_d:
+
+(x_min-1/d)/2
+>(d-2)/(4*d).
+
+Second term:
+
+c0/[2*(2*d/n+C*Lmax)]
+
+>=
+[m_n/(4*d*n)]/
+[2*(2*d/n+C_U*L_U)].
+
+Third term:
+
+rho0^2*q0/(2*Lmax)
+
+>=
+rho_L^2*kappa/(8*L0*L_U).
+
+Therefore:
+
+r0>=r_L(d,kappa),
+
+where:
+
+r_L(d,kappa)=min{
+ (d-2)/(4*d),
+
+ [m_n/(4*d*n)]/
+ [2*(2*d/n+C_U*L_U)],
+
+ rho_L^2*kappa/(8*L0*L_U)
+}.
+
+All terms are explicit elementary functions of d and kappa.
+
+This is a proved positive lower bound for the exact source
+localization radius, under:
+d>=3,
+0<kappa<min{ln(n),K_d}.
+
+C. EXPLICIT UPPER BOUND FOR r0 AND D_bar
+
+For the selected exact K_far boundary point:
+
+x=x_min
+t=x_min-r0,
+
+we use the third term in the exact definition of r0:
+
+r0<=rho0^2*q0/(2*Lmax).
+
+Under kappa<ln(n), A2 gives q0<1/2 and:
+
+Lmax
+=ln(n*(1-q0)/q0)
+>=ln(n/(2*q0))
+>=ln(n*ln(n)/kappa)
+>1.
+
+Using:
+rho0<=2*d/ln(n)
+and:
+q0<=kappa/(2*ln(n)),
+
+we obtain:
+
+r0<=d^2*kappa/ln(n)^3.
+
+At the selected point:
+1-t=qmin+r0>=qmin>1/(4*d).
+
+Also:
+g_d(x_min)=ln(n*x_min/qmin)<ln(4*d*n).
+
+Since:
+D_bar<=r0*g_d(x_min)/(1-t),
+
+we conclude:
+
+D_bar
+<=4*d^3*kappa*ln(4*d*n)/ln(n)^3.
+
+This is an explicit upper bound.
+
+D. EXPLICIT KAPPA THRESHOLD FOR THE IMPROVED BRANCH
+
+For n>=9 define:
+
+D_crit=ln(n)-[1+ln(2*n)]/2.
+
+The previously proved threshold lemma gives:
+D_crit>D_*>0.
+
+Define:
+
+kappa_exp(d)=min{
+ ln(n),
+ K_d,
+ min{D_crit,1}*ln(n)^3/[8*d^3*ln(4*d*n)]
+}.
+
+Then kappa_exp(d)>0.
+
+For every:
+
+0<kappa<kappa_exp(d),
+
+the exact selected point belongs to K_far and:
+
+D_bar<
+min{D_crit,1}/2.
+
+In particular:
+D_bar<D_crit.
+
+Thus the improved lower-half cap is explicitly activated
+on the exact K_far for every fixed d>=10 throughout the
+explicit interval:
+
+0<kappa<kappa_exp(d).
+
+This replaces the previous purely existential threshold
+kappa_*(d) by an explicit elementary expression.
+
+E. EXPLICIT LOCAL M-POSITIVITY ON A LARGE-D SUBDOMAIN
+
+We now give a fully explicit sufficient dimension cutoff
+and kappa interval.
+
+Assume:
+
+n>=ceil(exp(18)),
+0<kappa<kappa_exp(d).
+
+Then n>=9 and:
+
+1/2<x_min<3/4.
+
+Put:
+c_n=1+ln(2*n/n?) 
+
+Correct definition:
+c_n=1+ln(2*(n-1)/n).
+
+Then:
+C_n=ln(n)+c_n,
+W0=c_n/C_n,
+W_bar=(c_n+D_bar)/C_n.
+
+For n>=9:
+3/2<c_n<17/10.
+
+Since:
+D_bar<1/2,
+
+we have:
+W_bar<=(17/10+1/2)/ln(n)
+     =11/[5*ln(n)].
+
+Also:
+W_bar>=W0.
+
+The previously proved lower-half monotonicity of L_n and
+the endpoint estimate give:
+
+L_n(W_bar)>=L_n(W0)>=(1/2)*ln(n).
+
+Since:
+A_n(w)<=w,
+
+we obtain:
+
+R_n(W_bar)
+<=W_bar/L_n(W_bar)
+<=22/[5*ln(n)^2].
+
+Moreover:
+x_min<3/4 implies:
+g_d(x_min)<ln(3*n)<=2*ln(n).
+
+The exact radius satisfies:
+r0<=(x_min-1/d)/2<3/8.
+
+Since:
+1-t=1-x_min+r0<1/2+3/8=7/8,
+
+we obtain:
+
+(1-t)*g_d(x_min)*R_n(W_bar)
+<
+(7/8)*2*ln(n)*22/[5*ln(n)^2]
+=
+77/[10*ln(n)].
+
+For ln(n)>=18:
+
+77/[10*ln(n)]<=77/180<4/9.
+
+On the other hand:
+
+(d*x_min-1)/n
+>
+(n-1)/(2*n)
+>=4/9
+for n>=9.
+
+Therefore:
+
+d*x_min-1
+>
+n*(1-t)*g_d(x_min)*R_n(W_bar).
+
+Hence the proved entropy-dependent lower bound for M is
+strictly positive at the exact K_far boundary point.
+
+All inequalities are strict, so by continuity the same
+positivity holds on a relative neighborhood of that point
+inside K_far.
+
+This proves an explicit local positivity result under:
+
+n>=ceil(exp(18)),
+0<kappa<kappa_exp(d).
+
+The cutoff is conservative and not claimed optimal.
+
+F. STATUS AND LIMITATIONS
+
+PROVED:
+1. Explicit lower and upper bounds for q0.
+2. Explicit lower bound for qmin.
+3. Explicit bounds for x_min on the stated domain.
+4. Explicit two-sided bounds for rho0.
+5. Explicit lower bound for c0.
+6. Explicit upper bound for Lmax.
+7. Explicit positive lower bound r_L(d,kappa) for the
+   exact source radius r0.
+8. Explicit upper bound for r0.
+9. Explicit upper bound for D_bar at the selected point.
+10. Explicit kappa_exp(d)>0 activating D_bar<D_crit
+    on the exact K_far for every fixed d>=10.
+11. Explicit local positivity of the sufficient M-bound
+    when n>=ceil(exp(18)) and 0<kappa<kappa_exp(d).
+
+NOT PROVED:
+1. Positivity of M over the entire K_far.
+2. Positivity over a complete parameter slice.
+3. A positive lower bound for the global minimum
+   epsilon_far(d,kappa).
+4. Global closure of I.68.
+
+No numerical scan or numerical optimization was used.
+No research checkpoint, status promotion, or architecture
+integration.
+Frozen Core and Frozen Architecture unchanged.
+------------------------------------------------------------
