@@ -7649,3 +7649,257 @@ No checkpoint, Worklist promotion, Evidence Registry event,
 scientific status promotion, or architecture integration.
 Frozen Core and Frozen Architecture unchanged.
 ------------------------------------------------------------
+
+
+
+------------------------------------------------------------
+I.68 — EXPLICIT QUANTITATIVE LOCAL CLOSURE FOR D_n
+DATE: 2026-12-27
+CLASSIFICATION:
+PROVED LOCAL RESULT WITH EXPLICIT POSITIVE RADIUS;
+NO GLOBAL D_n OR epsilon_far CLOSURE.
+------------------------------------------------------------
+
+DOMAIN AND DEFINITIONS
+
+n>=2
+t0=1/(n+1)
+w0=1/n
+x0=1/(n+1)
+
+delta=t-t0>=0
+epsilon=w-w0>=0
+r=sqrt(delta^2+epsilon^2)
+
+x is determined by:
+f_d(x)=h(t)+(1-t)*f_n(w)
+
+where:
+f_d(u)=h(u)+(1-u)*ln(n)
+f_n(u)=h(u)+(1-u)*ln(n-1)
+
+D_n(t,w)=H_d(x)-(1-t)*H_n(w)
+
+alpha_n=n^2/sqrt((n+1)^3*(n-1))
+c_n=(n-1)/(2*n)
+b_n=n*(n-2)/(2*(n+1)*(n-1))
+q_n=n/(n+1)
+beta_n=n^2/(2*(n-1))
+
+Define:
+A_n=2*(n+1)^4/(3*n^2)
+B_n=2*n^4/(3*(n-1)^2)
+C_Q=max(A_n,beta_n+q_n*B_n)
+C_x=2*n*C_Q/(n+1)^2
+
+L_m=384*m^2+128*m
+C_H=(n*L_(n+1)+L_n)/2
+
+gamma_n=min(1/n,c_n*alpha_n-b_n)
+
+All these constants are explicit and positive for n>=2.
+In particular:
+c_n*alpha_n-b_n>0
+because its positivity is equivalent to:
+(n-1)^3>(n+1)*(n-2)^2
+whose difference is 3*n-5>0.
+
+EXPLICIT RADIUS
+
+Define:
+rho_n=min(
+  1/(2*(n+1)),
+  alpha_n^2/(2*C_x),
+  gamma_n/(2*(c_n*C_x/alpha_n+C_H))
+).
+
+Then rho_n>0.
+
+CLAIM
+
+For every entropy-feasible pair satisfying:
+delta>=0
+epsilon>=0
+0<r<rho_n
+
+the exact residual satisfies:
+D_n(t,w)>=gamma_n*r/2>0.
+
+PROOF
+
+1. Exact entropy-deficit identity.
+
+Let:
+Q=f_d(x0)-f_d(x)
+A=f_d(t0)-f_d(t)
+B=f_n(w0)-f_n(w).
+
+The entropy equation gives exactly:
+Q=A+(1-t)*B.
+
+2. Explicit upper bound for x-x0.
+
+For m>=2:
+f_m''(u)=-1/[u*(1-u)]
+and f_m'(1/m)=0.
+
+If rho<=1/(2*(n+1)), then on the t and w intervals:
+1/[t*(1-t)]<=2*(n+1)
+1/[w*(1-w)]<=4*n.
+
+Taylor's integral remainder gives:
+A<=(n+1)*delta^2
+B<=2*n*epsilon^2.
+
+Since 0<=1-t<=1:
+Q<=2*n*r^2.
+
+Also -f_d''(u)>=4, so:
+Q>=2*(x-x0)^2.
+
+Consequently:
+0<=x-x0<=sqrt(n)*r.
+
+The radius condition rho<=1/(2*(n+1)) then implies:
+x<=(n+2)/(2*(n+1)).
+
+3. Explicit lower Taylor estimate for Q.
+
+For general m:
+f_m'''(u)=(1-2*u)/(u^2*(1-u)^2).
+
+On the relevant intervals around u=1/m:
+|f_m'''(u)|<=4*m^4/(m-1)^2.
+
+Taylor's theorem therefore gives:
+A>=((n+1)^2/(2*n))*delta^2-A_n*delta^3
+B>=beta_n*epsilon^2-B_n*epsilon^3.
+
+Since 1-t=q_n-delta and delta,epsilon<=rho:
+Q>=
+((n+1)^2/(2*n))*delta^2
++q_n*beta_n*epsilon^2
+-C_Q*rho*r^2.
+
+4. Convert Q into a lower bound for x-x0.
+
+On:
+1/(n+1)<=u<=(n+2)/(2*(n+1))
+we have:
+1/[u*(1-u)]<=(n+1)^2/n.
+
+Thus:
+Q<=(n+1)^2/(2*n)*(x-x0)^2.
+
+Combining with the preceding lower bound:
+(x-x0)^2>=
+delta^2+alpha_n^2*epsilon^2-C_x*rho*r^2.
+
+Put:
+y=sqrt(delta^2+alpha_n^2*epsilon^2).
+
+Since 0<alpha_n<1:
+y>=alpha_n*r.
+
+The radius condition rho<=alpha_n^2/(2*C_x) implies:
+x-x0>=y-(C_x/alpha_n)*rho*r.
+
+5. Explicit second derivative bound for H_m.
+
+For:
+v=(m-1)*u/(1-u)
+
+we have:
+H_m(u)=(v-1)/((v+m-1)*ln(v))
+      =integral_0^1 v^s/(v+m-1) ds.
+
+For 1<=v<=m+1 and 0<=s<=1:
+0<=v^s/(v+m-1)<=1
+|d/dv[v^s/(v+m-1)]<=2
+|d^2/dv^2[v^s/(v+m-1)]<=6.
+
+Also:
+|dv/du|<=8*m
+|d^2v/du^2|<=64*m.
+
+Hence:
+|H_m''(u)|<=384*m^2+128*m=L_m.
+
+At u=1/m:
+H_m(1/m)=1/m
+H_m'(1/m)=(m-2)/(2*(m-1)).
+
+Taylor's theorem gives:
+H_d(x)>=
+1/(n+1)+c_n*(x-x0)
+-L_(n+1)*(x-x0)^2/2
+
+and:
+H_n(w)<=
+1/n+(n-2)*epsilon/(2*(n-1))
++L_n*epsilon^2/2.
+
+6. Residual lower bound.
+
+Use:
+x-x0<=sqrt(n)*r
+and:
+1-t=q_n-delta.
+
+The constant terms combine exactly to delta/n.
+The linear epsilon coefficient is at least -b_n*epsilon,
+because the omitted term c_(n-1)*delta*epsilon is nonnegative.
+
+Therefore:
+D_n(t,w)>=
+delta/n+c_n*(x-x0)-b_n*epsilon-C_H*r^2.
+
+Insert the lower estimate for x-x0:
+D_n(t,w)>=
+delta/n+c_n*y-b_n*epsilon
+-c_n*(C_x/alpha_n)*rho*r-C_H*r^2.
+
+Since:
+y>=alpha_n*epsilon,
+
+we obtain:
+delta/n+c_n*y-b_n*epsilon
+>=delta/n+(c_n*alpha_n-b_n)*epsilon
+>=gamma_n*(delta+epsilon)
+>=gamma_n*r.
+
+Finally r<rho_n and the definition of rho_n imply:
+[c_n*C_x/alpha_n+C_H]*rho_n<=gamma_n/2.
+
+Thus:
+D_n(t,w)>=gamma_n*r/2>0.
+
+This proves the claim.
+
+SCOPE AND LIMITATIONS
+
+PROVED:
+1. An explicit positive radius rho_n for every fixed n>=2.
+2. Strict positivity D_n(t,w)>0 on the punctured relative
+   neighborhood r<rho_n in the stated entropy-feasible quadrant.
+3. Explicit linear lower bound D_n>=gamma_n*r/2 there.
+
+NOT PROVED:
+1. D_n>0 on the entire entropy-feasible domain.
+2. The local positive region intersects K_far for arbitrary
+   fixed (d,kappa).
+3. A positive lower bound for the full unconstrained
+   epsilon_far(d,kappa).
+4. Global closure of I.68.
+
+The uniform point has entropy ln(d), whereas for fixed
+kappa<2*ln(d), the S8.12-10 far-region interval has
+s1<ln(d). The local result therefore does not automatically
+yield a result on K_far.
+
+No numerical optimization was used in this proof.
+No independent verifier was run.
+No scientific checkpoint, Worklist promotion, Evidence Registry
+event, or architecture integration was created.
+Frozen Core and Frozen Architecture remain unchanged.
+------------------------------------------------------------
