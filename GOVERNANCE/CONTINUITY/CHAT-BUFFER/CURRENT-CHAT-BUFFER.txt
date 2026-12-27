@@ -5593,3 +5593,232 @@ verifier execution, research artifact, or Active-State change.
 I.68 remains OPEN globally.
 Frozen Core and Frozen Architecture remain unchanged.
 ------------------------------------------------------------
+
+------------------------------------------------------------
+I.68 — REFUTATION OF THE COARSE FAR-REGIME SUFFICIENT TEST;
+MONOTONICITY OF THE ENTROPY-SLOPE RATIO ON THE LOWER HALF
+DATE: 2026-12-27
+CLASSIFICATION: EXACT ANALYTIC COUNTEREXAMPLE TO A SUFFICIENT
+TEST ONLY + PROVED RATIO MONOTONICITY LEMMA.
+NOT A COUNTEREXAMPLE TO M>=0. NOT A CHECKPOINT.
+------------------------------------------------------------
+
+A. EXACT K_far COUNTEREXAMPLE TO THE COARSE C_far TEST
+
+Recall the proposed far-regime sufficient condition:
+
+C_far:
+4*(n-1)*(d*x-1) > n^2*(1-t)*g_d(x).
+
+This condition came from the coarse cap
+A_n(w)/L_n(w)<=n/[4*(n-1)].
+It is NOT valid throughout the exact K_far.
+
+Take:
+d=4, n=3,
+x=6/7,
+t=1/4,
+s=f_4(6/7),
+kappa=2*s.
+
+Then x=x0 because s=s0. Also 0<s<ln(4), so
+0<kappa<2*ln(4), and s belongs to [s0,s1].
+
+The exact entropy feasibility h(t)<=s is verified by:
+
+E=f_4(6/7)-h(1/4)
+ =ln(7/4)-(6/7)*ln(2)+(1/28)*ln(3)
+ =(1/28)*ln(3*7^28/2^80)>0,
+
+because:
+3*7^28-2^80
+=171033790019590708224227>0.
+
+The far-coordinate constraint is also satisfied:
+x-t=17/28.
+
+By the source definition:
+r0<=(x_min-1/4)/2
+    <(x0-1/4)/2
+    =(17/28)/2
+    =17/56
+    <17/28=x-t.
+
+Thus:
+1/4<=x-r0,
+and (s,t) is an exact feasible point of K_far.
+
+Now:
+D_n(w)=ln(3)-v
+      =ln(3)-(4/3)*E.
+
+The elementary bounds:
+ln(7/4)<3/5,
+ln(2)>2/3,
+ln(3)<2
+give:
+E<3/5-4/7+1/14=1/10.
+
+Also:
+ln(3)>1,
+so:
+D_n(w)>1-2/15=13/15>1/18.
+
+For n=3:
+D_*=(n-2)^2/(2*n^2)=1/18.
+Therefore this point is strictly in the far-from-uniform regime.
+
+At this point the C_far inequality becomes:
+
+LHS=4*(2)*(4*(6/7)-1)=136/7.
+
+RHS=9*(3/4)*ln(18)=(27/4)*ln(18).
+
+The logarithm series:
+ln(q)=2*SUM_{j>=0} z^(2*j+1)/(2*j+1),
+z=(q-1)/(q+1),
+gives the strict rational lower bounds:
+
+ln(2)>842/1215>693/1000,
+ln(3)>7379/6720>1098/1000.
+
+Hence:
+ln(18)=ln(2)+2*ln(3)>2889/1000.
+
+Consequently:
+RHS>(27/4)*(2889/1000)
+   =78003/4000
+   >136/7
+   =LHS.
+
+Thus C_far is false at an exactly feasible point of K_far
+in its declared far regime.
+
+CLASSIFICATION:
+- The cap A_n/L_n<=n/[4*(n-1)] remains a proved bound.
+- The resulting lower bound for M remains a proved bound.
+- The proposed sufficient inequality C_far is REFUTED as a
+  universal claim on the far part of K_far.
+- This does NOT refute M>=0 at this point or globally.
+- No quantum or spectral counterexample to the original
+  objective has been produced.
+
+B. NEW PROVED MONOTONICITY LEMMA FOR R_n(w)
+
+Define:
+R_n(w)=A_n(w)/L_n(w)
+      =[(n*w-1)/(n-1)]/
+        ln((n-1)*w/(1-w)).
+
+For n>=3 and 1/n<w<=1/2:
+R_n(w) is strictly increasing.
+
+Proof:
+
+Set:
+z=(n-1)*w/(1-w).
+Then z belongs to (1,n-1].
+
+Differentiation gives:
+sign(R_n'(w))
+=sign(n*z*ln(z)-(z-1)*(z+n-1)).
+
+Define:
+F_n(z)=(z-1)*(z+n-1)-n*z*ln(z).
+
+Then:
+F_n(1)=0,
+F_n'(z)=2*(z-1)-n*ln(z).
+
+For 1<=z<=n-1, use:
+ln(z)>=2*(z-1)/(z+1).
+
+It follows:
+F_n'(z)
+<=2*(z-1)*(1-n/(z+1))
+<=0.
+
+Therefore:
+F_n(z)<=0,
+and hence:
+R_n'(w)>=0.
+
+The endpoint value at w=1/2 is:
+R_n(1/2)=(n-2)/(2*(n-1)*ln(n-1)).
+
+Thus the exact proved cap on the lower half is:
+A_n(w)/L_n(w)
+<=(n-2)/(2*(n-1)*ln(n-1)),
+for 1/n<=w<=1/2, with the continuous limit 1/n at w=1/n.
+
+This is strictly sharper than n/[4*(n-1)] for n>=3,
+because:
+n*ln(n-1)>2*(n-2).
+
+C. SHARPER NEAR-REGIME BOUND USING PINSKER + MONOTONICITY
+
+Recall:
+D_n(w)=ln(n)-f_n(w)=I_n(x,t)/(1-t),
+D_*=(n-2)^2/(2*n^2).
+
+If D_n(w)<=D_*, Pinsker gives:
+w-1/n<=sqrt(D_n(w)/2)
+       <=(n-2)/(2*n)
+       =1/2-1/n.
+
+Therefore:
+w<=w_D,
+where:
+w_D=1/n+sqrt(I_n(x,t)/(2*(1-t)))<=1/2.
+
+By the monotonicity lemma:
+A_n(w)/L_n(w)<=R_n(w_D).
+
+Consequently, on the exact near regime:
+M(x,t)>=
+ (d*x-1)/n
+ -(1-t)*g_d(x)*
+ R_n(1/n+sqrt(I_n(x,t)/(2*(1-t)))).
+
+A sufficient condition for strict positivity is therefore:
+
+d*x-1 >
+ n*(1-t)*g_d(x)*
+ R_n(1/n+sqrt(I_n(x,t)/(2*(1-t)))).
+
+This is a proved sharper sufficient condition than the
+previous Pinsker-linear C_near test. Its positivity on the
+entire near part of K_far has NOT been proved.
+
+D. STATUS AND NEXT ACTION
+
+1. The coarse C_far sufficient condition is refuted by an
+   exact feasible point. Do not reuse it as a universal claim.
+2. The ratio monotonicity on [1/n,1/2] is proved.
+3. The sharper near-regime bound is proved.
+4. No global sign of M on K_far is established for n>=3.
+5. The d=3 exact derivative theorem is unchanged.
+6. No conclusion is inferred from numerical diagnostics.
+7. No explicit general-d lower bound for epsilon_far follows.
+8. I.68 remains OPEN globally.
+
+NEXT MATHEMATICAL ACTION
+
+Use the exact monotonicity of R_n(w) on the lower half together
+with the exact inverse entropy relation D_n(w)=I/(1-t).
+For the near regime, seek an analytic proof of the sharper
+sufficient inequality in C.
+
+For the far regime, do not use the refuted C_far condition.
+Split the remaining analysis according to w<=1/2 and w>=1/2.
+On w>=1/2, derive a sharper entropy-dependent upper bound
+for A_n(w)/L_n(w) that remains useful when v=f_n(w) is small.
+On w<=1/2, retain the exact D constraint rather than replacing
+R_n(w) by its endpoint cap without checking the resulting
+K_far inequality.
+
+No checkpoint, Worklist promotion, Evidence Registry event,
+verifier execution, or research artifact.
+No Active State change.
+Frozen Core and Frozen Architecture unchanged.
+------------------------------------------------------------
