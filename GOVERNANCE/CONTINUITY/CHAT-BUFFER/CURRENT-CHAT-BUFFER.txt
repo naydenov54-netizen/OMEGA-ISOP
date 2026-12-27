@@ -6953,3 +6953,198 @@ No research checkpoint, status promotion, or architecture
 integration.
 Frozen Core and Frozen Architecture unchanged.
 ------------------------------------------------------------
+
+
+------------------------------------------------------------
+I.68 — EXPLICIT DIMENSION-CUTOFF REDUCTION WITH A TIGHTER
+EXPLICIT SMALL-KAPPA THRESHOLD
+DATE: 2026-12-27
+CLASSIFICATION:
+ANALYTIC SUFFICIENT-BOUND REFINEMENT;
+LOCAL M-POSITIVITY AT THE EXACT K_far BOUNDARY POINT;
+NO GLOBAL K_far OR epsilon_far CLOSURE.
+------------------------------------------------------------
+
+SOURCE BASIS
+
+This derivation uses the exact source-defined localization quantities
+and the already recorded endpoint estimates in this buffer.
+No source definition, feasible set, or objective is changed.
+
+Retain:
+n=d-1
+K_d=ln(16*n^2/d^2)
+D_crit=ln(n)-[1+ln(2*(n-1))]/2
+
+The existing explicit D_bar estimate is:
+D_bar<=4*d^3*kappa*ln(4*d*n)/ln(n)^3.
+
+The already proved lower-half cap has:
+C_n=ln(n)+c_n
+c_n=1+ln(2*(n-1)/n)
+W0=c_n/C_n
+W_bar=(c_n+D_bar)/C_n
+
+For n>=9:
+c_n<17/10
+L_n(W0)>=(1/2)*ln(n)
+L_n is increasing on the relevant lower-half interval
+A_n(w)<=w
+g_d(x_min)<ln(3*n).
+
+NEW EXPLICIT THRESHOLD
+
+Define:
+kappa_exp_13(d)=min{
+ ln(n),
+ K_d,
+ ln(n)^3/[52*d^3*ln(4*d*n)]
+}.
+
+Assume:
+n>=ceil(exp(8))=2981
+d>=2982
+0<kappa<kappa_exp_13(d).
+
+Then:
+D_bar<1/13.
+
+Also, for ln(n)>=8:
+D_crit
+> [ln(n)-1-ln(2)]/2
+>= [8-1-ln(2)]/2
+>1.
+
+Consequently:
+D_bar<D_crit,
+so the improved lower-half cap is active and W_bar is in its
+strict lower-half regime.
+
+REFINED RATIO BOUND
+
+Since C_n>ln(n):
+W_bar=(c_n+D_bar)/C_n
+<(17/10+1/13)/ln(n)
+=231/[130*ln(n)].
+
+By monotonicity of L_n:
+L_n(W_bar)>=L_n(W0)>=(1/2)*ln(n).
+
+Using A_n(w)<=w:
+R_n(W_bar)=A_n(W_bar)/L_n(W_bar)
+<231/[65*ln(n)^2].
+
+REFINED GEOMETRIC BOUNDS
+
+At the selected exact K_far boundary point:
+x=x_min
+t=x_min-r0.
+
+The exact source radius gives:
+r0<=(x_min-1/d)/2.
+
+Since x_min>1/2:
+1-t
+=1-x_min+r0
+<=1-x_min+(x_min-1/d)/2
+=1-x_min/2-1/(2*d)
+<3/4.
+
+Since x_min<3/4 and q_min=1-x_min>1/4:
+g_d(x_min)=ln(n*x_min/q_min)<ln(3*n).
+
+For n>=9:
+ln(3*n)<=3*ln(n)/2.
+
+Therefore:
+(1-t)*g_d(x_min)*R_n(W_bar)
+<
+(3/4)*(3*ln(n)/2)*231/[65*ln(n)^2]
+=2079/[520*ln(n)].
+
+For ln(n)>=8:
+2079/[520*ln(n)]<=2079/4160.
+
+COMPARISON WITH THE POSITIVE TERM
+
+Since x_min>1/2 and d=n+1:
+(d*x_min-1)/n>(n-1)/(2*n).
+
+For n>=2981:
+(n-1)/(2*n)>2079/4160,
+because this comparison is equivalent to n>2080.
+
+Hence:
+(d*x_min-1)/n
+>
+(1-t)*g_d(x_min)*R_n(W_bar).
+
+Equivalently:
+d*x_min-1
+>
+n*(1-t)*g_d(x_min)*R_n(W_bar).
+
+Thus the already established sufficient lower bound for M is
+strictly positive at the selected exact K_far boundary point.
+By continuity it remains positive on a relative neighborhood
+of that point inside K_far.
+
+RESULT
+
+The previous explicit dimension cutoff:
+ln(n)>=18
+is reduced to:
+ln(n)>=8.
+
+Exact integer cutoff:
+n>=2981
+d>=2982.
+
+The new explicit small-kappa interval is:
+0<kappa<kappa_exp_13(d),
+
+where:
+kappa_exp_13(d)=min{
+ ln(n),
+ ln(16*n^2/d^2),
+ ln(n)^3/[52*d^3*ln(4*d*n)]
+}.
+
+The explicit lower bound r_L(d,kappa) for the exact source radius r0
+is unchanged. The explicit upper bound for D_bar is unchanged.
+Only the allowed D_bar cap is tightened from 1/2 to 1/13,
+which permits the smaller dimension cutoff.
+
+TRADEOFF / ALTERNATIVE
+
+If the earlier, wider threshold kappa_exp(d) is retained, so that
+only D_bar<1/2 is known, the same improved geometric estimates give:
+(1-t)*g_d(x_min)*R_n(W_bar)<99/[20*ln(n)].
+
+This is already sufficient for:
+ln(n)>=10,
+n>=22027,
+d>=22028.
+
+Thus there are two explicit options:
+A. Wider kappa interval: ln(n)>=10, d>=22028.
+B. Smaller dimension cutoff: ln(n)>=8, d>=2982, with
+   kappa_exp_13(d), whose third threshold term is 1/6.5
+   of the earlier one.
+
+LIMITATIONS
+
+1. Positivity is local at the selected exact K_far boundary point.
+2. No positivity on the entire K_far is proved.
+3. No positivity on a complete parameter slice is proved.
+4. No positive lower bound for the global minimum epsilon_far
+   follows from this local result.
+5. I.68 remains OPEN globally.
+6. No numerical scan or numerical optimization was used.
+7. No checkpoint, scientific-status promotion, Evidence Registry
+   event, Worklist promotion, or architecture integration.
+8. Frozen Core and Frozen Architecture remain unchanged.
+
+This is a continuity record of a new analytic derivation,
+not a research checkpoint or independent verifier report.
+------------------------------------------------------------
