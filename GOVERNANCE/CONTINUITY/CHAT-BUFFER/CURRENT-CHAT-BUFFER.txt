@@ -7505,3 +7505,147 @@ GitHub operational state:
 - No mathematical checkpoint, verifier execution, Worklist promotion, evidence registry update, or Frozen Architecture/Core change in this session.
 - This append records chat continuity only; it is not a scientific status change.
 ================================================================================
+
+
+
+------------------------------------------------------------
+I.68 — LOCAL ASYMPTOTIC EXPANSION OF THE DIRECT RESIDUAL D_n
+DATE: 2026-12-27
+CLASSIFICATION:
+PROVED LOCAL ASYMPTOTIC RESULT ON THE FULL ENTROPY-FEASIBLE DOMAIN;
+NOT INDEPENDENTLY AUDITED;
+NO GLOBAL D_n OR epsilon_far CLOSURE.
+------------------------------------------------------------
+
+SETUP
+
+Let n=d-1>=2 and:
+t0=1/(n+1)
+w0=1/n
+x0=1/(n+1)
+
+Let x=x(t,w)>=x0 be determined by:
+f_d(x)=h(t)+(1-t)*f_n(w),
+
+where:
+f_d(u)=h(u)+(1-u)*ln(n)
+f_n(u)=h(u)+(1-u)*ln(n-1).
+
+Define:
+D_n(t,w)=H_d(x)-(1-t)*H_n(w).
+
+Write:
+delta=t-t0>=0
+epsilon=w-w0>=0
+r=sqrt(delta^2+epsilon^2).
+
+Define:
+alpha_n=n^2/sqrt((n+1)^3*(n-1))
+c_n=(n-1)/(2*n)
+c_(n-1)=(n-2)/(2*(n-1))
+b_n=n*(n-2)/(2*(n+1)*(n-1)).
+
+LOCAL ENTROPY EXPANSION
+
+Put xi=x-x0>=0.
+
+At the uniform point:
+f_d(x0)=ln(n+1)
+f_d'(x0)=0
+f_d''(x0)=-(n+1)^2/n.
+
+Also:
+h'(t0)=ln(n)
+h''(t0)=-(n+1)^2/n
+f_n(w0)=ln(n)
+f_n'(w0)=0
+f_n''(w0)=-n^2/(n-1).
+
+Taylor expansion of the exact entropy equation gives:
+xi^2=delta^2+alpha_n^2*epsilon^2+O_n(r^3).
+
+Since xi and sqrt(delta^2+alpha_n^2*epsilon^2) are both comparable to r:
+xi=sqrt(delta^2+alpha_n^2*epsilon^2)+O_n(r^2).
+
+LOCAL EXPANSION OF H-FUNCTIONS
+
+The removable endpoint extensions of H_d and H_n are analytic
+near x0 and w0. Their first derivatives are:
+H_d'(x0)=c_n
+H_n'(w0)=c_(n-1).
+
+Therefore:
+H_d(x)=1/(n+1)+c_n*xi+O_n(r^2)
+H_n(w)=1/n+c_(n-1)*epsilon+O_n(r^2).
+
+Using:
+1-t=n/(n+1)-delta,
+
+we obtain the exact first-order asymptotic form:
+D_n(t,w)
+=c_n*sqrt(delta^2+alpha_n^2*epsilon^2)
+ +delta/n
+ -b_n*epsilon
+ +O_n(r^2).
+
+STRICT POSITIVITY OF THE FIRST-ORDER TERM
+
+Since:
+sqrt(delta^2+alpha_n^2*epsilon^2)>=alpha_n*epsilon,
+
+we have:
+D_n(t,w)>=delta/n+(c_n*alpha_n-b_n)*epsilon-O_n(r^2).
+
+The coefficient is strictly positive:
+c_n*alpha_n-b_n
+=(n/2)*[
+ sqrt(n-1)/(n+1)^(3/2)
+ -(n-2)/((n+1)*(n-1))
+]>0.
+
+Indeed, the bracket is positive iff:
+(n-1)^3>(n+1)*(n-2)^2,
+which reduces to:
+3*n-5>0.
+This holds for every n>=2. For n=2, b_n=0.
+
+Consequently, for every fixed n>=2 there exist constants
+rho_n>0 and gamma_n>0 such that:
+0<sqrt(delta^2+epsilon^2)<rho_n,
+delta>=0, epsilon>=0
+implies:
+D_n(t,w)>=gamma_n*sqrt(delta^2+epsilon^2)>0.
+
+Thus D_n is strictly positive in a punctured relative
+neighborhood of the uniform boundary point, on the stated
+entropy-feasible side. At the boundary itself D_n=0.
+
+SCOPE LIMITATIONS
+
+PROVED:
+1. The quadratic entropy relation for x-x0.
+2. The exact first-order asymptotic expansion of D_n.
+3. Strict positivity of the leading homogeneous term in every
+   nonzero direction delta>=0, epsilon>=0.
+4. Local strict positivity of D_n for each fixed n>=2.
+
+NOT PROVED:
+1. D_n>0 on the entire entropy-feasible domain.
+2. An explicit formula for rho_n or a dimension-uniform radius.
+3. That the local neighborhood intersects the exact S8.12-10
+   K_far for a given (d,kappa).
+4. Any positive lower bound for the full epsilon_far(d,kappa).
+5. Global closure of I.68.
+
+The uniform boundary point has entropy ln(d), whereas the
+S8.12-10 far set uses s in [s0,s1] with s1<ln(d) for each
+fixed kappa<2*ln(d). Therefore this local result cannot by
+itself be transferred to K_far; a separate overlap/transfer
+argument is required.
+
+This is a continuity-only mathematical derivation.
+No independent verifier was run.
+No checkpoint, Worklist promotion, Evidence Registry event,
+scientific status promotion, or architecture integration.
+Frozen Core and Frozen Architecture unchanged.
+------------------------------------------------------------
