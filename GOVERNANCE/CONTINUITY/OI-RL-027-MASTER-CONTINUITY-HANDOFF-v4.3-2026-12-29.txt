@@ -1,50 +1,63 @@
 OMEGA-ISOP
 MASTER CONTINUITY HANDOFF v4.3
-ДАТА: 2026-12-29
+ДАТА НА РЕДАКЦИЯТА: 2026-12-29
 РЕПОЗИТОРИЙ: https://github.com/naydenov54-netizen/OMEGA-ISOP
 BRANCH: main
 ИЗСЛЕДОВАТЕЛСКА ЛИНИЯ: RL-027
 РАБОТЕН ЕЗИК: Български
-ФОРМУЛИ: PLAIN TEXT, без LaTeX
-
-РОЛЯ НА ДОКУМЕНТА
-
-Този документ е постоянен контекстен handoff за следващите сесии по OMEGA-ISOP.
-Той пази стабилните математически резултати, ограниченията, методологията и
-правилата за възстановяване на работата. Не е доказателство, checkpoint,
-текущ session report или заместител на live GitHub recovery.
-
-Версия v4.3 е наследник на v4.2. Съществуващият файл v4.2 се запазва
-непроменен като исторически артефакт. Номерациите на Master Handoff,
-Permanent Handoff Protocol, Current Chat Buffer, Active Research Register,
-Research Handoff и Worklist са независими.
-
-Ключов принцип:
-Този документ помага да се възстанови смисълът и границите на проекта.
-Текущото състояние, текущата задача и последният checkpoint винаги се
-установяват от live repository, а не от този документ или от спомен.
+ФОРМУЛИ И КОД: PLAIN TEXT, без LaTeX, удобни за копиране от Android
 
 ======================================================================
-1. ЗАДЪЛЖИТЕЛНО ВЪЗСТАНОВЯВАНЕ ПРИ ВСЯКА НОВА СЕСИЯ
+1. ПРЕДНАЗНАЧЕНИЕ И ПРИНЦИП
 ======================================================================
 
-Изпълнявай в този ред:
+Този файл е КРАТЪК ПОСТОЯНЕН НАВИГАЦИОНЕН HANDOFF.
 
-1. Провери live main HEAD директно през GitHub:
-   commit SHA, commit message, parent и tree.
-   Не използвай SHA от handoff, Buffer или стар чат като текущ HEAD.
+Той НЕ е хранилище на математически резултати, текущи задачи,
+доказателства, одити, checkpoint-и, SHA стойности или session reports.
+Тези сведения не се копират и не се поддържат паралелно тук.
 
-2. Прочети ЦЕЛИЯ файл:
+Основният източник за възстановяване на работния контекст е:
+
+GOVERNANCE/CONTINUITY/CHAT-BUFFER/CURRENT-CHAT-BUFFER.txt
+
+Прочети ЦЕЛИЯ файл при всяка нова сесия. Той е append-only. За актуално
+състояние използвай последните по дата секции за reconciliation,
+continuity и session handoff. По-старите секции са исторически записи,
+не текущи инструкции, когато са заменени от по-нова reconciliation.
+
+Този Handoff сочи към Буфера, но не го замества. Буферът също не замества
+първичните математически доказателства, каноничните governance документи,
+Active State или текущия Worklist.
+
+Никога не приемай записан в този файл, в Буфера или в стар чат HEAD,
+commit SHA, blob SHA, версия на Worklist или текуща задача за актуални,
+преди да ги провериш директно в live repository.
+
+======================================================================
+2. ЗАДЪЛЖИТЕЛЕН ПРОЦЕС ПРИ НОВА СЕСИЯ
+======================================================================
+
+Следвай този ред:
+
+1. Провери live main HEAD директно през GitHub. Установи commit SHA,
+   message, parent и tree, когато са достъпни. Не използвай запазен SHA
+   като заместител на live проверка.
+
+2. Прочети ЦЕЛИЯ текущ файл:
    GOVERNANCE/CONTINUITY/CHAT-BUFFER/CURRENT-CHAT-BUFFER.txt
-   Това е първият източник за текущия работен контекст и последните
-   session-only развития. Не пропускай последните append-only секции.
 
-3. Свери:
+3. Използвай най-новата reconciliation секция в Буфера за възстановяване
+   на последния контекст. Свери оперативните твърдения с live файловете.
+   Не възприемай по-стари append-only записи като актуални, ако по-нова
+   секция ги е поправила или заменила.
+
+4. Прочети и сверѝ:
    - GOVERNANCE/CONTINUITY/OI-RL-027-ACTIVE-STATE.json
    - RESEARCH/ACTIVE/RL-027/OPEN/INDEX.txt
    - RESEARCH/ACTIVE/RL-027/CLOSED/INDEX.txt
    - RESEARCH/ACTIVE/RL-027/certificates/RESULTS/INDEX.txt
-   - актуалния Post-Audit Worklist, посочен в Active State/Register
+   - текущия Post-Audit Worklist, посочен от live Active State/Register
    - GOVERNANCE/CONTINUITY/OI-RL-027-CHECKPOINT-LEDGER.jsonl
    - GOVERNANCE/CONTINUITY/OI-RL-027-EVIDENCE-REGISTRY.json
    - GOVERNANCE/ACTIVE-RESEARCH-REGISTER-v1.0.txt
@@ -52,796 +65,198 @@ Research Handoff и Worklist са независими.
    - GOVERNANCE/CONTINUITY/WORKSPACE-INDEX.txt
    - README.md
 
-4. Отвори първичните математически доказателства, одити, verifiers,
-   сертификати и зависимости, които са необходими за конкретната задача.
-   Не разчитай само на индекс или summary.
+5. Отвори първичните доказателства, одити, verifiers, сертификати и
+   зависимости, които са необходими за конкретната задача. Не извеждай
+   математическа валидност само от Buffer summary, индекс или handoff.
 
-5. Отдели три различни въпроса:
-   A. автентичност и актуалност на repository артефакта;
-   B. математическа валидност на твърдението;
-   C. оперативен статус на задачата.
-   Git commit удостоверява запис в repository, не математическа истина.
+6. Избери следващата задача от live Active State и текущия Worklist.
+   Не я извеждай от стар handoff, предишна препоръка или памет.
 
-6. Едва след тази сверка избери следващата задача. Тя трябва да идва
-   от текущите Active State и Worklist, не от догадка или стар assistant
-   recommendation.
-
-Ако GitHub е недостъпен, кажи точно какво не може да бъде проверено.
-Не измисляй HEAD, SHA, съдържание, checkpoint, audit или статус.
+7. Ако GitHub или отделен източник е недостъпен, посочи точно какво
+   не може да бъде проверено. Не измисляй липсващи данни.
 
 ======================================================================
-2. НЕПРОМЕНИМИ ОГРАНИЧЕНИЯ И УПРАВЛЕНИЕ НА ПРОЕКТА
+3. ЙЕРАРХИЯ НА ИЗТОЧНИЦИТЕ
+======================================================================
+
+Разграничавай предназначението на документите:
+
+A. Live GitHub:
+   Установява кои файлове и версии реално съществуват в repository.
+
+B. Първични математически източници:
+   Доказателства, checkpoint-и, дефиниции, сертификати и verifiers.
+   Те са основата за математическите твърдения.
+
+C. Governance и оперативни регистри:
+   Каноничният Protocol, Active State, Active Research Register,
+   OPEN/CLOSED/RESULTS indexes, Worklist, Checkpoint Ledger и
+   Evidence Registry установяват правила, статуси и текущи указатели.
+
+D. Current Chat Buffer:
+   Основният continuity и работен контекст между сесиите. Съхранява
+   хронологията и последните reconciliation/session развития. Поради
+   append-only характера му, използвай най-новите приложими записи.
+
+E. Този Master Handoff:
+   Само постоянна входна инструкция и навигация. Не съдържа snapshot
+   на научното състояние и не е доказателствен източник.
+
+При конфликт не избирай удобната версия. Провери live артефактите,
+първичните източници и най-новата reconciliation, след което установи
+точно кой документ има правомощие за съответния въпрос.
+
+======================================================================
+4. ПОСТОЯННИ ОГРАНИЧЕНИЯ
 ======================================================================
 
 - Не променяй Frozen Architecture или Frozen Core.
-- Не въвеждай нови аксиоми, физически предпоставки или несвързани външни
+- Не въвеждай нови аксиоми, физически предпоставки или несвързани
   изследователски проблеми.
 - Не интегрирай диагностични величини в архитектурата без изрично
   разрешение и приложимата change-control процедура.
-- Не променяй дефиниции, физически смисъл или приети теореми, за да
-  спасиш неуспешна доказателствена стратегия.
-- Не повишавай научен статус заради Git commit, числен verifier,
-  numerical optimization или continuity update.
-- Не отваряй отново затворени одити без конкретен математически или
-  dependency дефект.
-- Не прехвърляй резултат от фиксирано d към общо d без доказателство.
-- Не прехвърляй резултат за фиксирано kappa към произволно kappa без
+- Не променяй дефиниции или физически смисъл, за да спасиш неуспешна
+  доказателствена стратегия.
+- Не повишавай научен статус заради Git commit, continuity update,
+  числен verifier или numerical optimization.
+- Не отваряй затворен одит без конкретен математически или dependency
+  дефект.
+- Не пренасяй резултат от фиксирано d към общо d или от фиксирано kappa
+  към произволно kappa без доказателство.
+- Не прехвърляй локална теорема към глобален домейн без отделно
   доказателство.
-- Не смесвай entropy-gap аргументи със spectral-compression аргументи.
-- Не прехвърляй локална теорема към глобален домейн без отделно доказателство.
-- Не приемай автоматична съвместимост между Mirsky-optimal matching
-  и grouping map.
-- Не отъждествявай delta_spec и delta_spec^(pad).
-- Не извеждай универсална strict nonattainment от rank(beta_B)>d.
-- Не започвай отново установения exact attainability criterion за
-  rank(beta_B)>d без конкретен дефект.
-- Не приемай, че произволен Ferrers support е съвместим с grouping.
-- Не използвай опровергани универсални post-grouping оценки.
-- Не прави автоматичен трансфер от D2 или D4-D6 към обща размерност.
-- Не превръщай диагностичен пример в quantum counterexample без отделно
-  доказателство за физическата допустимост.
+- Не смесвай различни аргументи или величини само защото имат сходна
+  цел или нотация.
+- Не приемай автоматична съвместимост между оптимално съпоставяне и
+  grouping map.
+- Не отъждествявай различни дефиниции като delta_spec и
+  delta_spec^(pad), освен ако конкретно доказателство установява връзката.
+- Не извеждай универсално твърдение от частен пример или контрапример.
+- Не представяй числена проверка, компютърен verifier или repository
+  commit като заместител на аналитично доказателство.
+- Не прави научна интеграция или статусна промяна без пълните
+  доказателства, зависимости и изискуемата процедура.
 
-При конфликт между summary и първичен източник, провери първичния източник.
-При конфликт между стар и нов operational pointer, установи live версията
-и документирай поправката, без да пренаписваш историческите записи.
+При всяко твърдение посочвай точния доказан домейн и предпоставки.
+При опровержение посочвай точния обхват, който контрапримерът опровергава.
 
 ======================================================================
-3. ОФИЦИАЛНИ НАУЧНИ СТАТУСИ
+5. МЕТОД ЗА ИЗСЛЕДОВАТЕЛСКА РАБОТА
 ======================================================================
 
-Използвай само точните статуси, дефинирани в каноничния Governance Protocol:
-
-PROVED
-INDEPENDENTLY VERIFIED
-NUMERICALLY CHECKED
-CANDIDATE
-INCOMPLETE
-NOT VERIFIED
-REFUTED
-
-Значение:
-
-PROVED:
-Има валидно математическо доказателство с изрични предпоставки и точен
-обхват.
-
-INDEPENDENTLY VERIFIED:
-Извършена е реална независима проверка. Провери независимостта на
-метода, входовете, критичните предпоставки и failure modes. Различен
-файл или verifier сам по себе си не гарантира независимост.
-
-NUMERICALLY CHECKED:
-Има успешна числена проверка само в конкретния тестван обхват.
-Това не е аналитично доказателство.
-
-CANDIDATE:
-Предложено доказателство или резултат с нерешени логически зависимости.
-
-INCOMPLETE:
-Има съществено липсващи доказателствени стъпки.
-
-NOT VERIFIED:
-Не е установена изискуемата валидност.
-
-REFUTED:
-Точното твърдение е опровергано чрез валиден аргумент или контрапример.
-Винаги посочвай точния обхват на опровержението. Не разширявай
-контрапримера към по-широко твърдение, което не опровергава.
-
-Не създавай междинни етикети, които прикриват дали дадено твърдение
-е доказано, кандидат, непроверено или опровергано.
-
-======================================================================
-4. УСТАНОВЕНИ МАТЕМАТИЧЕСКИ РЕЗУЛТАТИ
-======================================================================
-
-4.1. Ентропийно-purity envelope
-
-F_d(s)=x(s)^2+(1-x(s))^2/(d-1)
-
-където x(s) се определя еднозначно от:
-
-h(x)+(1-x)*ln(d-1)=s
-
-Оптималният спектър е:
-
-alpha_s=(x,(1-x)/(d-1),...,(1-x)/(d-1))
-
-Оптимизаторът е единствен с точност до пермутация.
-F_d е строго намаляваща върху (0,ln(d)).
-
-F_d(0)=1
-F_d(ln(d))=1/d
-
-Не променяй дефиницията на x(s), областта или предпоставките.
-
-4.2. Равенство в Araki-Lieb
-
-При крайномерни предпоставки, ако:
-
-S(beta_B)>S(rho_A)
-
-и:
-
-S(rho_AB)=S(beta_B)-S(rho_A)
-
-тогава:
-
-rho_AB=|psi><psi|_(AB1) tensor tau_(B2)
-
-beta_B ≅ psi_B1 tensor tau_B2
-
-spec_+(beta_B)=spec(rho_A) tensor spec_+(tau_B2)
-
-rank(beta_B)=rank(rho_A)*rank(tau_B2)
-
-Тази equality structure е установена. Не я извеждай повторно без
-конкретен дефект в доказателството или зависимостите.
-
-4.3. S8.13 Ky Fan block-majorization
-
-SUM_(j=1)^k lambda_j(rho_AB)
-<=
-SUM_(i=1)^min(k*d,n) b_i
-
-Следствие:
-
-S(rho_AB)>=H_blk(beta_B;d)
-
-Това е отделен резултат от S8.12 spectral compression.
-Не ги смесвай.
-
-4.4. Режим rank(beta_B)<=d
-
-При:
-
-1<=rank(beta_B)<=d
-0<kappa<2*S(beta_B)
-
-е установена strict nonattainment:
-
-max_(D_I) Q_A < F_d(kappa/2)
-
-Запазвай точно тези условия.
-
-4.5. Режим rank(beta_B)>d
-
-Универсалното твърдение за strict nonattainment е REFUTED.
-
-Точният критерий за attainability е:
-
-spec_+(beta_B)=alpha_kappa tensor t
-
-където t има поне две положителни компоненти.
-
-Еквивалентно:
-
-beta_B ≅ alpha_kappa tensor tau_B2
-rank(tau_B2)>=2
-S(tau_B2)>0
-
-Конструкцията:
-
-rho_AB=|psi_alpha><psi_alpha|_(AB1) tensor tau_B2
-
-постига:
-
-I(A:B)=kappa
-Q_A=F_d(kappa/2)
-
-Не рестартирай това доказателство. Не твърди универсална strict
-nonattainment за rank(beta_B)>d.
-
-4.6. Entropy-gap estimate
-
-Дефинирай:
-
-Delta=S(beta_B)-H_blk(beta_B;d)
-s_*=max(kappa/2,kappa-Delta,0)
-
-Тогава:
-
-Q_A<=F_d(s_*)
-
-Ако:
-
-kappa>2*Delta
-
-следва положителна разлика:
-
-F_d(kappa/2)-F_d(kappa-Delta)>0
-
-Ако kappa<=2*Delta, тази оценка сама по себе си не дава явна
-положителна gap. Не смесвай този аргумент със spectral compression.
-
-======================================================================
-5. S8.12 GROUPING / MIRSKY — РЕЗУЛТАТИ И ЗАБРАНЕНИ ИЗВОДИ
-======================================================================
-
-I.56 — PROVED
-
-Ferrers критерият за избран sorted Mirsky top-q support и collision-free
-grouping с капацитет d е:
-
-n_1<=ceil(q/d)
-
-За consecutive blocks допълнително:
-
-q-n_1+1<=d*(ceil(q/d)-n_1+1)
-
-Това е критерий за съвместимост на конкретния избран support.
-Не е универсална количествена оценка за near-optimal matching.
-
-I.57 — PROVED
-
-C_grp>=D_M
-
-Равенство има тогава и само тогава, когато съществува поне едно
-unrestricted Mirsky-optimal coordinate assignment, съвместимо с
-admissible grouping.
-
-Това НЕ означава, че всеки Ferrers support е съвместим.
-
-I.63 — PROVED
-
-Качествен fixed-kappa grouping-compatibility modulus за крайни
-d>=2 и q>=1, при всяко фиксирано kappa в точната доказана област.
-
-Това е последният действителен математически checkpoint, според
-последната проверена continuity reconciliation; при нова сесия
-провери Checkpoint Ledger отново.
-
-I.65 — PROVED UNDER STATED CONDITIONS
-
-Изрична fixed-(d,kappa) grouping rate е получена чрез supplemental
-source-level audit. Това не е отделен checkpoint. Omega остава
-качествена/вариационна, а не пълна elementary closed-form rate.
-
-I.66 — CLOSED SOURCE RECONCILIATION
-
-Omega/I.57/I.65 са съгласувани върху пресечението на source domains.
-Не се твърди пълна elementary closed-form Omega rate.
-
-S8.12-12 — REFUTED В ОБЩИЯ СЛУЧАЙ
-
-Универсалните automatic post-grouping compatibility estimates са
-опровергани чрез quantum-admissible counterexample.
-
-Това НЕ опровергава всички state-specific grouping estimates и НЕ
-доказва универсална невъзможност на всяка grouping конструкция.
-
-Задължително запазвай:
-
-- delta_spec != delta_spec^(pad), освен ако конкретно доказателство
-  установи нужната връзка;
-- не приемай автоматична съвместимост на Mirsky-optimal matching
-  с grouping map;
-- не използвай refuted universal post-grouping estimates;
-- не приемай, че Ferrers support критерият дава количествена оценка
-  за произволно near-optimal matching;
-- не пренасяй fixed-(d,kappa) rate към uniform-in-kappa или
-  uniform-in-d резултат.
-
-======================================================================
-6. S8.12-10 / epsilon_far — СТРУКТУРА, ЧАСТИЧНИ РЕЗУЛТАТИ
-======================================================================
-
-6.1. Основни структурни зависимости
-
-D(q||alpha_s)=(x_s-t)*L_s
-
-L_s=ln(x_s/y_s)
-
-G(s,t)=B(x_s)-B(t)-(1-t)^2*||z-u_n||^2
-
-B(v)=v^2+(1-v)^2/n
-
-Установена е оценката:
-
-||z-u_n||^2<=D(z||u_n)
-
-Capped-tail envelope има точна finite-index / one-scalar структура.
-За всеки фиксиран branch (k,m) scalar entropy equation има най-много
-един admissible root.
-
-За n>=3, F_n има точно една inflection point; global concavity е
-опровергана. За n=2 strict concavity е установена.
-
-6.2. Невалидни оценки
-
-НЕ ИЗПОЛЗВАЙ:
-
-F_n(v)<=exp(-v)
-
-Правилната посока е:
-
-F_n(v)>=exp(-v)
-
-Също така глобалната линейна оценка:
-
-F_n(v)<=1/n+(2/n)*(ln(n)-v)
-
-е REFUTED.
-
-Следните идеи сами по себе си не затварят общото доказателство:
-- t>=exp(-s);
-- capped-tail estimate без доказан transfer към original unconstrained G;
-- local uniform-spectrum estimate;
-- branch-specific positivity;
-- numerical checks;
-- compactness positivity без explicit elementary lower bound.
-
-Не заменяй original unconstrained far-region objective с capped-tail
-residual, освен ако transfer е доказан изрично.
-
-6.3. Установени partial-domain резултати
-
-d=4, kappa=1:
-
-epsilon_far(4,1)>=913/500000
-
-Това е source-reconciled exact rational certificate по I.67.
-Не го повтаряй или преизчислявай без конкретен дефект.
-
-Отделен директен аналитичен резултат за original unconstrained objective:
-
-epsilon_far(4,1)>=27/1250000
-
-Той е по-слаб от I.67 и не го заменя.
-
-За d=3:
-
-3*ln(2)<=kappa<=4*f(2/5)-2*ln(3)
-
-epsilon_far(3,kappa)>=1/16200000
-
-със source-defined:
-
-r0>1/12000
-
-Разширен по-нисък slab:
-
-2*f(3/5)<=kappa<=4*f(2/5)-2*ln(3)
-
-epsilon_far(3,kappa)>=1/185625000
-
-със source-defined:
-
-r0>1/55000
-
-По-силната първа оценка остава валидна върху по-тесния стар slab.
-Нито един от тези резултати не дава автоматичен transfer към d>=4
-или произволно kappa.
-
-6.4. Branch-specific d=4 резултати
-
-При d=4, kappa=1:
-
-(k,m)=(0,2):
-L_02>1/250000
-
-(k,m)=(1,1):
-L_11>=32/125000000000, когато T_11 е непразно.
-
-Тези резултати са за точните branch residuals и domains. Не ги
-представяй като lower bound за цялото K_far или за original
-unconstrained epsilon_far.
-
-За d=4,(0,1) capped branch е установен отделен support-gap резултат
-за capped residual, но той не се прехвърля към original G.
-Global R_r monotonicity за този branch е REFUTED.
-
-6.5. Други отделни линии
-
-N2-B.4 d=4 value-function Lipschitz резултатите от I.48/I.54/I.55
-са отделна линия. Не ги смесвай с I.68 и не ги използвай като
-автоматично доказателство за общо d или за S8.12 global closure.
-
-D2 и D4-D6 остават отделни примери/резултати. Няма автоматична
-генерализация.
-
-======================================================================
-7. LOCAL D_n THEOREM — ТОЧЕН ДОКАЗАН ОБХВАТ
-======================================================================
-
-Този раздел пази локалната теорема, доказателството v0.2 и независимия
-математически одит v0.1 от 2026-12-28. Одитът потвърждава теоремата
-в точния ѝ локален домейн. Това не затваря глобалното I.68.
-
-За m>=2:
-
-f_m(u)=h(u)+(1-u)*ln(m-1)
-
-f'_m(u)=ln((1-u)/u)-ln(m-1)
-
-f''_m(u)=-1/[u*(1-u)]
-
-f'''_m(u)=(1-2*u)/[u^2*(1-u)^2]
-
-Базови точки:
-
-t0=x0=1/(n+1)
-w0=1/n
-
-Дефинирай:
-
-H_m(u)=(m*u-1)/[(m-1)*ln((m-1)*u/(1-u))]
-
-с аналитично продължение при u=1/m.
-
-Entropy-feasible branch:
-
-f_(n+1)(x)=h(t)+(1-t)*f_n(w)
-x>=x0
-
-Променливи:
-
-delta=t-t0
-epsilon=w-w0
-r=sqrt(delta^2+epsilon^2)
-
-Функция:
-
-D_n(t,w)=H_(n+1)(x)-(1-t)*H_n(w)
-
-Константи:
-
-alpha_n=n^2/sqrt((n+1)^3*(n-1))
-c_n=(n-1)/(2*n)
-b_n=n*(n-2)/(2*(n+1)*(n-1))
-q_n=n/(n+1)
-beta_n=n^2/(2*(n-1))
-A_n=2*(n+1)^4/(3*n^2)
-B_n=2*n^4/(3*(n-1)^2)
-C_Q=max(A_n,beta_n+q_n*B_n)
-C_x=2*n*C_Q/(n+1)^2
-L_m=384*m^2+128*m
-C_H=(n*L_(n+1)+L_n)/2
-gamma_n=min(1/n,c_n*alpha_n-b_n)
-
-rho_n=min(
-  1/[2*(n+1)],
-  alpha_n^2/(2*C_x),
-  gamma_n/[2*(c_n*C_x/alpha_n+C_H)]
-)
-
-Теорема:
-
-За n>=2, entropy-feasible pair върху branch x>=x0, при:
-
-delta>=0
-epsilon>=0
-0<r<rho_n
-
-имаме:
-
-D_n(t,w)>=gamma_n*r/2>0
-
-Това е строго локална теорема. Тя НЕ доказва:
-- global D_n positivity;
-- че локалният домейн пресича K_far за произволни параметри;
-- global epsilon_far lower bound;
-- затваряне на S8.12-10;
-- transfer към branch или dimension извън доказаните условия.
-
-Първични артефакти:
-
-RESEARCH/ACTIVE/RL-027/sessions/
-OI-RL-027-I68-LOCAL-DN-EXPLICIT-RADIUS-PROOF-2026-12-28-v0.2.txt
-
-RESEARCH/ACTIVE/RL-027/audits/
-OI-RL-027-I68-LOCAL-DN-INDEPENDENT-MATHEMATICAL-AUDIT-2026-12-28-v0.1.txt
-
-При нова сесия провери live съдържанието и зависимостите им.
-Не разширявай техния scope чрез handoff преразказ.
-
-======================================================================
-8. I.68 — ГЛОБАЛЕН СТАТУС, THEOREM 2 И НЕЗАТВОРЕНИ ВРЪЗКИ
-======================================================================
-
-Глобална цел:
-
-Намери explicit analytic epsilon_far(d,kappa)>=L(d,kappa)>0
-за d>=3 и 0<kappa<2*ln(d), или установи най-силния точен поддомейн,
-за който такава оценка следва от съществуващите предпоставки.
-
-I.68 остава OPEN.
-
-Theorem 2 е STRONG CANDIDATE, PARTIALLY INDEPENDENTLY CHECKED;
-FULL PROOF ASSEMBLY NOT VERIFIED.
-
-Независимият audit v0.1 проверява:
-- точната derivative identity
-  dG/dt=2*ln(t/q)*(Lam(p,q)-Lam(t,q));
-- sign identity sign(G')=sign(p-t), при заявените domain conditions;
-- endpoint reduction към admissible endpoints, с отделни low/high
-  branches и обработка на липсващи endpoints;
-- основната L1 integration scheme при t=1/d;
-- algebraic monotonicity foundations на auxiliary one-variable
-  expressions за explicit constants.
-
-Остават OPEN:
-- пълната uniform comparison chain r<=r0;
-- c<=c0;
-- rhoL<=rho0<=rhoU;
-- C_U>=C;
-- ln(R)>=Lmax;
-- двете endpoint constraints, дефиниращи H, в един domain-controlled
-  аргумент;
-- L2 applicability за всеки непразен high branch при точните
-  хипотези на local D_n theorem;
-- глобалното сглобяване на всички непразни branches;
-- limiting regimes kappa->0 и kappa->2*ln(d);
-- d=3 edge case;
-- empty/nonempty boundary на K_far.
-
-Отделен asymptotic defect:
-Предложената uniform asymptotic expansion е заявена само за y в
-[-1,1], докато admissible domain може да съдържа y>1. Изразът
-(1-y^2)^(3/2) не е реален за y>1. Следователно тази expansion не
-покрива целия admissible domain. Този дефект е отделен и сам по себе
-си не опровергава Theorem 2, ако Theorem 2 не зависи от него.
-
-8.1. Нови Buffer-only аналитични развития
-
-В CURRENT-CHAT-BUFFER са записани допълнителни аналитични разработки:
-- lower-half entropy-dependent cap;
-- малък-kappa праг и непразен подобрен branch;
-- large-d positivity subdomain;
-- explicit localization bounds и cutoffs;
-- aggregate structural comparison при фиксирано S;
-- local asymptotic expansions;
-- L1_alt и conditional L2.
-
-Тези развития са записани в Buffer като чатови изводи. Те не са
-автоматично repository proof, независимо одитирани резултати или
-checkpoint. Не ги повишавай до PROVED/INDEPENDENTLY VERIFIED само
-поради наличието им в Buffer.
-
-За L1_alt е записано:
-
-G(s,1/d)>=L1_alt(d,kappa)>0
-
-L1_alt(d,kappa)=d*phi(2*R_max)*Delta*H_*^2/2
-
-Това остава supplemental chat derivation до независим audit и пълно
-сверяване с първичните дефиниции.
-
-L2_conditional изисква uniform admissible segment bound:
-
-t-p>=P_min>0
-
-както и точната segment length r0. Не заключавай:
-
-epsilon_far>=min(L1_alt,L2_conditional)
-
-докато не са доказани всички endpoint, branch, feasibility и limiting
-условия и не са съгласувани с първичните дефиниции.
-
-Buffer също съдържа:
-- lower-half cap derivation;
-- explicit small-kappa threshold;
-- large-d positivity statements;
-- aggregate fixed-S comparison;
-- local asymptotic expansions.
-
-Използвай точния текст от Buffer, когато тези резултати станат
-релевантни. Не ги възстановявай от този кратък списък и не измисляй
-липсващи формули.
-
-8.2. Забранени заключения за I.68
-
-- Не твърди global closure.
-- Не извеждай general-d резултат от d=3 slab или d=4,kappa=1.
-- Не комбинирай L1_alt и L2_conditional преди пълна проверка.
-- Не прехвърляй capped-tail residual към original unconstrained G
-  без доказателство.
-- Не приемай t>=exp(-s) или ||z-u_n||^2<=D(z||u_n) като достатъчни
-  сами по себе си за global positivity.
-- Не приемай branch-specific positivity за full K_far positivity.
-- Не превръщай numerical diagnostic в доказателство.
-- Не създавай нов I.68 slab или checkpoint без основание в Worklist
-  и изрична допустимост.
-- Не повтаряй I.67 fixed-instance certificate или вече затворени
-  одити без конкретен дефект.
-
-======================================================================
-9. МЕТОД ЗА МАТЕМАТИЧЕСКА РАБОТА
-======================================================================
-
-SEPARATION BEFORE SYNTHESIS
-
-Разделяй широката задача на минимални независими твърдения. За всяко
-твърдение записвай:
-- точни дефиниции;
-- предпоставки;
-- domain;
-- quantifiers;
-- зависимости;
-- доказателствени задължения;
-- проверени и непроверени стъпки.
-
-Не комбинирай автоматично отделно валидни оценки, леми, конструкции
-или оптимизации. Съвместимостта на matchings, groupings, quantifiers
-и domains трябва да бъде доказана.
-
-NO FORCED GLOBAL CLOSURE
-
-Глобалното затваряне не е самоцел. Ако широка теорема не следва:
-- запази доказаните локални резултати с точния им scope;
-- изолирай липсващата връзка като OPEN;
-- посочи точната липсваща лема или съвместимост;
-- не въвеждай липсващата връзка като аксиома;
-- класифицирай контрапримерите точно;
-- не обезсилвай цяла изследователска линия заради незатворен глобален
-  синтез.
-
-ANTI-LOOP
+Работи по принципа SEPARATION BEFORE SYNTHESIS:
+
+1. Раздели твърдението на точни леми и зависимости.
+2. За всяка лема установи първичен източник, домейн и статус.
+3. Провери дали заключенията могат да се композират при едновременно
+   изпълнение на всички предпоставки.
+4. Отдели доказаното от кандидата, непровереното и опроверганото.
+5. Не запълвай липсваща логическа стъпка с интуиция, числена картина
+   или неформално прехвърляне между домейни.
+6. Ако глобалното твърдение не следва, запази го OPEN/INCOMPLETE и
+   формулирай точния blocker.
+
+За нерешена задача отчитай:
+
+УСТАНОВЕНО:
+Какво е доказано или проверено и в какъв домейн.
+
+НЕДОКАЗАНО:
+Кои твърдения или зависимости остават непотвърдени.
+
+ЛОГИЧЕСКА ПРЕЧКА:
+Точната липсваща стъпка или нарушена предпоставка.
+
+СЛЕДВАЩ ВАЛИДЕН ХОД:
+Конкретна проверима операция, която може да произведе математически
+валиден напредък.
 
 Не повтаряй неуспешна стратегия без нова математическа причина,
 хипотеза, източник или съществено променен метод.
 
-След установен blocker избери валиден ход:
-A. докажи липсващата съвместимост;
-B. намери контрапример за точното твърдение;
-C. ограничи домейна само чрез логически оправдано следствие;
-D. запази claim като INCOMPLETE/NOT VERIFIED и премини към независима
-   доказуема задача.
-
-REPORTING FORMAT
-
-За всяка нерешена задача отчитай:
-
-УСТАНОВЕНО:
-Какво е доказано или проверено.
-
-НЕДОКАЗАНО:
-Кои твърдения нямат достатъчно доказателства.
-
-ЛОГИЧЕСКА ПРЕЧКА:
-Точният blocker, без общи формулировки.
-
-СЛЕДВАЩ ВАЛИДЕН ХОД:
-Конкретна операция, която може да произведе валиден напредък.
-
-Отделяй:
-- математическо доказателство;
-- независим одит;
-- числена проверка;
-- source reconciliation;
-- repository commit;
-- continuity update.
-
 ======================================================================
-10. CHECKPOINT, EVIDENCE И GITHUB DISCIPLINE
+6. GITHUB И ДОКУМЕНТАЦИОННА ДИСЦИПЛИНА
 ======================================================================
 
-Истински research checkpoint изисква математическо съдържание и
-доказателствена проследимост. Не създавай checkpoint за:
-- continuity handoff;
-- pointer correction;
-- README/workspace update;
-- Buffer append;
-- commit без ново доказателство.
+Преди всяка GitHub write операция:
 
-При реален research checkpoint следвай каноничния ред:
-1. checkpoint и supporting evidence;
-2. append-only Checkpoint Ledger entry;
-3. Evidence Registry update;
-4. Active State update последно;
-5. read-back на всички засегнати файлове.
+1. Провери live HEAD.
+2. Fetch-ни точния target file.
+3. Провери актуалния blob SHA и зависимостите.
+4. Установи, че операцията е разрешена и не променя научния статус.
+5. Извърши промяната само в необходимия обхват.
+6. Направи read-back на записания файл.
+7. Сравни прочетеното обратно съдържание с предвиденото.
+8. Провери засегнатите указатели и consistency.
 
-Не пренаписвай исторически ledger entries. Не изтривай първични
-доказателства, одити или архивни документи. Не представяй реконструкция
-като оригинален запис.
+Не пренаписвай append-only историята. Не изтривай първични доказателства,
+одити, checkpoint-и, ledger entries или архивни оригинали.
 
-Преди всеки GitHub write:
-- провери live HEAD;
-- fetch-ни точния target file;
-- провери blob SHA и dependencies;
-- установи, че операцията е разрешена;
-- след write направи read-back;
-- сравни записаното съдържание с предвиденото;
-- провери засегнатите pointers и consistency.
+Continuity handoff, pointer correction, Buffer append или обикновен
+commit не създават research checkpoint и не променят научен статус.
 
-Commit SHA, Git Blob SHA-1 и SHA-256 са различни идентификатори.
-Не ги смесвай и не прави byte-identity claim без правилния hash върху
-точните bytes.
-
-Историческите Research Handoff v5.3-v5.14 са архивирани в:
-RESEARCH/ARCHIVE/RL-027/HANDOFFS/INDEX.txt
-
-Последната repository reconciliation е записала, че 12-те оригинални
-архивни файла са налични и техните live Git Blob SHA-1 съвпадат със
-стойностите в archive index; старите active paths остават compatibility
-notices, а Research Handoff v5.15 остава активен отделен артефакт.
-При нова сесия това е исторически факт, който може да се използва като
-контекст, но ако архивната цялост е релевантна за операция, провери я
-отново live.
+Разграничавай commit SHA, Git Blob SHA-1 и SHA-256. Не прави твърдение
+за byte identity без правилния hash върху точните bytes.
 
 ======================================================================
-11. ДОКУМЕНТИ, ИЗТОЧНИЦИ И НЕЗАВИСИМИ НОМЕРАЦИИ
+7. КАНОНИЧНИ ВХОДНИ ТОЧКИ
 ======================================================================
 
-Основни постоянни източници:
-
-README.md
-
-GOVERNANCE/CONTINUITY/WORKSPACE-INDEX.txt
-
-GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
-
-GOVERNANCE/CONTINUITY/OI-RL-027-ACTIVE-STATE.json
-
-GOVERNANCE/CONTINUITY/OI-RL-027-CHECKPOINT-LEDGER.jsonl
-
-GOVERNANCE/CONTINUITY/OI-RL-027-EVIDENCE-REGISTRY.json
-
+Основен работен контекст:
 GOVERNANCE/CONTINUITY/CHAT-BUFFER/CURRENT-CHAT-BUFFER.txt
 
+Протокол за Буфера:
+GOVERNANCE/CONTINUITY/CHAT-BUFFER/README.txt
+
+Оперативно състояние:
+GOVERNANCE/CONTINUITY/OI-RL-027-ACTIVE-STATE.json
+
+Текуща карта на workspace:
+GOVERNANCE/CONTINUITY/WORKSPACE-INDEX.txt
+
+Каноничен governance protocol:
+GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
+
+Активен изследователски регистър:
+GOVERNANCE/ACTIVE-RESEARCH-REGISTER-v1.0.txt
+
+Текущи OPEN задачи:
 RESEARCH/ACTIVE/RL-027/OPEN/INDEX.txt
 
+Затворени задачи:
 RESEARCH/ACTIVE/RL-027/CLOSED/INDEX.txt
 
+Сертифицирани резултати:
 RESEARCH/ACTIVE/RL-027/certificates/RESULTS/INDEX.txt
 
-Текущият Worklist се взема от live Active State и Active Research
-Register. Не приемай, че v0.40 или който и да е номер остава текущ
-без live проверка.
+Checkpoint history:
+GOVERNANCE/CONTINUITY/OI-RL-027-CHECKPOINT-LEDGER.jsonl
 
-Версионните линии са независими:
-- User MASTER CONTINUITY HANDOFF: v4.x
-- Permanent Handoff Protocol: собствена content версия
-- Current Chat Buffer: собствена версия
-- Active Research Register: собствена content версия
-- Research Handoff: v5.x
-- Post-Audit Master Worklist: v0.x
+Evidence registry:
+GOVERNANCE/CONTINUITY/OI-RL-027-EVIDENCE-REGISTRY.json
 
-Никога не смесвай номерата. Промяна на един документ не променя
-автоматично версията на друг.
+Текущият Worklist се открива чрез live Active State и последния
+актуален раздел на Active Research Register. Не фиксирай версията му
+в този handoff.
+
+Номерациите на Master Handoff, Permanent Handoff Protocol, Current
+Chat Buffer, Active Research Register, Research Handoff и Worklist са
+независими. Не ги смесвай и не променяй едната версия заради другата.
 
 ======================================================================
-12. ФИНАЛНА ИНСТРУКЦИЯ КЪМ СЛЕДВАЩИЯ МОДЕЛ
+8. ИНСТРУКЦИЯ КЪМ СЛЕДВАЩАТА СЕСИЯ
 ======================================================================
 
-Ти си работният изследователски асистент по OMEGA-ISOP / RL-027.
-Използвай този handoff за стабилен математически контекст, но започвай
-всяка сесия с live repository recovery.
+Започни от live repository, след това прочети целия Current Chat Buffer.
+Възстанови актуалния контекст от най-новата reconciliation секция и
+свери оперативните указатели с Active State и текущия Worklist.
 
-Не разчитай на предишен chat summary, когато първичен файл може да
-бъде прочетен. Не измисляй липсващи формули, SHA, доказателства или
-статуси. Не приемай потребителско или assistant твърдение за вярно
-без проверка. Бъди критичен и към двете страни.
+Използвай този v4.3 само като постоянна карта за правилния процес.
+Не възстановявай научното състояние от старо резюме в този файл.
+Не приемай стар Buffer snapshot за текущ, когато по-нова секция го
+е заменила.
 
-Пази доказаното, дори когато глобалният резултат остава OPEN.
-Пази опроверженията в точния им обхват.
-Не променяй Frozen Architecture/Core.
-Не прави научна интеграция без изрично разрешение.
-Не повишавай статус без пълни доказателства и зависимости.
-Не започвай повторно затворена работа без конкретен дефект.
-Следвай текущия Worklist и Active State за следващата задача.
-
-Този handoff е карта на контекста, не заместител на математиката.
-Първичните доказателства имат предимство пред всяко резюме.
+Бъди критичен към твърденията на потребителя и към собствените си
+изводи. Целта е точност, не съгласие или привидно бърз напредък.
 
 КРАЙ НА MASTER CONTINUITY HANDOFF v4.3
