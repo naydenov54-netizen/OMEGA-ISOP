@@ -1,0 +1,1714 @@
+OMEGA-ISOP
+MASTER RESEARCH AND OPERATIONAL HANDOFF
+VERSION: 5.11
+STATUS: ACTIVE
+TYPE: CROSS-SESSION MASTER WORKING PROTOCOL
+DATE: 2026-12-18
+PROJECT: OMEGA-ISOP
+REPOSITORY: https://github.com/naydenov54-netizen/OMEGA-ISOP
+DEFAULT BRANCH: main
+ACTIVE REGISTER: RL-027
+LANGUAGE: Bulgarian
+
+======================================================================
+0. MASTER OBJECTIVE
+======================================================================
+
+PRIMARY OBJECTIVE:
+COMPLETE THE POST-AUDIT MATHEMATICAL VERIFICATION OF THE ORIGINAL
+S8.12 FIXED-BETA PURITY-GAP RESULT WITHOUT EXPANDING THE THEORY.
+
+Работата е ограничена до първоначалната количествена purity-gap
+задача и вече формулираните доказателствени задължения.
+
+Основен принцип:
+CLOSE THE EXISTING PROBLEM. DO NOT EXPAND THE THEORY.
+
+Не се разрешават:
+- нови изследователски направления;
+- нови аксиоми;
+- разширяване на размерностния обхват;
+- промяна на първоначалната математическа цел;
+- автоматично обобщаване на частни резултати;
+- архитектурна интеграция без отделно доказателство и разрешение.
+
+ACTIVE RESEARCH LINE:
+S8.12 - QUANTITATIVE PURITY GAP AND SPECTRAL STABILITY
+
+ACTIVE TASK:
+Phase 0 е CLOSED, а Phase 1 е CLOSED за S8.12 core в точния
+обхват на Worklist v0.18.
+Phase 2 е ACTIVE.
+S812-10 general-d finite-epsilon variational modulus е
+VERIFIED WITH CONDITIONS при приемане на epsilon_far като
+точен минимум на изрично зададена непрекъсната функция върху
+компактния K_far и при изрично общо zero-padding в Mirsky
+сравнението. Елементарна затворена формула и изпълнен числен
+сертификат за epsilon_far не са установени.
+N2 числената подзадача остава OPEN.
+Независимият S812-12 одит установи квантово допустим
+контрапример, който REFUTES универсалната post-grouping
+оценка и кандидатното delta_spec<=Omega(epsilon)+4*sqrt(eta)
+неравенство.
+Това не доказва универсална невъзможност на всички grouping
+конструкции. Отделният d=2 модул от Critical Audit §3.5 остава
+различен и VERIFIED WITH CONDITIONS.
+Не се отваря нова математическа цел и не се разширява теорията.
+
+======================================================================
+1. DOCUMENT GOVERNANCE - PERMANENT MASTER
+======================================================================
+
+Този документ е постоянният MASTER HANDOFF за RL-027 / S8.12.
+Версия 5.9 е нов reconciled master handoff. Тя запазва v5.8 като исторически файл и актуализира само текущите S812-10 класификация, работни указатели и следваща задача според candidate, пълния математически audit и Worklist v0.21.
+Версии v5.6, v5.7 и v5.8 се запазват непроменени като исторически източници.
+
+Той съдържа:
+- основната математическа цел;
+- каноничните дефиниции;
+- установените резултати и техните точни ограничения;
+- доказателствените зависимости;
+- Frozen Architecture ограниченията;
+- правилата за независим математически одит;
+- правилата за GitHub и checkpoint управление.
+
+Този документ НЕ е дневник на всяка изследователска сесия.
+
+ЗАДЪЛЖИТЕЛНО ПРАВИЛО:
+Не се създава нова версия на MASTER HANDOFF след всяко изследване.
+
+Рутинният напредък се записва в отделни checkpoint-и.
+
+MASTER HANDOFF се актуализира само ако:
+1. Нов независимо проверен резултат променя математическата класификация.
+2. Съществена грешка налага корекция на установен резултат.
+3. Съществена доказателствена зависимост е затворена или опровергана.
+4. Променя се първоначалната задача по изрично решение на потребителя.
+5. Променя се постоянен оперативен или архитектурен протокол.
+6. Нова информация прави съществена част от MASTER невярна.
+
+Всички останали промени остават в checkpoint-и.
+
+MASTER VERSION се увеличава само при съществена промяна на
+постоянния протокол или математическата класификация.
+
+Не се увеличава при:
+- нов commit;
+- нова числена проверка;
+- обикновена корекция на означение;
+- добавяне на междинна лема;
+- ново описание на вече записан резултат;
+- промяна само на repository HEAD.
+
+======================================================================
+2. VERSION AND STATE SEPARATION
+======================================================================
+
+Разделят се три независими слоя.
+
+A. MASTER HANDOFF
+
+Постоянен документ. Не се променя при всяка сесия.
+
+B. RESEARCH CHECKPOINTS
+
+Съдържат конкретното изследване, дефиниции, доказателства,
+контрапримери, изчисления, ограничения, статус и отворени
+зависимости.
+
+C. CURRENT REPOSITORY SNAPSHOT
+
+Съдържа текущ branch, последен проверен HEAD, commit, blob SHA,
+readback статус и последен checkpoint.
+
+Repository snapshot е оперативна информация. Той не е основание
+за нова версия на MASTER HANDOFF.
+
+При нова сесия първо се проверява актуалното състояние на GitHub.
+Не се приема, че старият HEAD продължава да бъде актуален.
+
+======================================================================
+3. CURRENT REPOSITORY REFERENCE
+======================================================================
+
+REPOSITORY:
+naydenov54-netizen/OMEGA-ISOP
+
+BRANCH:
+main
+
+LIVE SNAPSHOT VERIFIED BEFORE v5.8 CREATION:
+HEAD:
+fe5ca8e17173adeeb7d67b84c59ff31bea34e4b1
+
+LATEST COMMIT:
+RL-027: refresh active register pointer to corrected v5.7 handoff
+
+LATEST COMMIT SHA:
+fe5ca8e17173adeeb7d67b84c59ff31bea34e4b1
+
+PREVIOUS MASTER HANDOFF:
+RESEARCH/ACTIVE/RL-027/OI-RL-027-MASTER-RESEARCH-AND-OPERATIONAL-HANDOFF-v5.7-2026-12-18.txt
+BLOB SHA:
+1b93e7984c064897eac70561fe842bef4a38e453
+
+CURRENT MASTER WORKLIST:
+RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-18-v0.18.txt
+BLOB SHA:
+aecf7ace7d3156fad58b20c1c821098c9ceeaedf
+
+CURRENT ACTIVE RESEARCH REGISTER:
+GOVERNANCE/ACTIVE-RESEARCH-REGISTER-v1.0.txt
+CONTENT VERSION:
+3.7
+BLOB SHA:
+920acfd3c2e9cb18ced2305e23bfe25097c86f9b
+
+GOVERNING MASTER PROTOCOL:
+GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
+BLOB SHA:
+6aa5507df05fd6af2bdb0535287fb9627354849c
+
+KEY S8.12 EVIDENCE:
+DIRECT COMPACTNESS / FIXED-BETA CLOSURE:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-DIRECT-COMPACTNESS-GAMMA-ALL-D-AND-FIXED-BETA-CLOSURE-2026-12-15-v0.1.txt
+BLOB SHA:
+52fd4ea863c01a2de39f846ea3c292f9e9541738
+
+INDEPENDENT DIRECT-COMPACTNESS AUDIT:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-DIRECT-COMPACTNESS-INDEPENDENT-VERIFICATION-AND-R-LT-D-REPAIR-2026-12-17-v0.1.txt
+BLOB SHA:
+960cf1921f4ae591338d043edc0c75052fc1f4ad
+
+S812-12 QUANTUM COUNTEREXAMPLE AUDIT:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-S812-12-QUANTUM-GROUPING-COUNTEREXAMPLE-INDEPENDENT-VERIFICATION-2026-12-18-v0.1.txt
+BLOB SHA:
+fccb72f2404168539897ba924de9ca6595be2951
+
+READBACK / SNAPSHOT RULE:
+The HEAD above is the verified pre-v5.8-creation HEAD. The commit
+that creates v5.8 necessarily changes the live HEAD. The post-commit
+HEAD must be read from GitHub after creation and must not be
+misrepresented by this pre-commit snapshot.
+
+The v5.7 file remains unchanged. This v5.8 file is a new path and
+does not overwrite historical handoff records.
+
+======================================================================
+4. PRESERVED ESTABLISHED MATHEMATICAL RESULTS
+======================================================================
+
+4.1. ENTROPY-PURITY ENVELOPE
+
+STATUS: ESTABLISHED.
+
+За d-мерен оператор на плътност:
+
+F_d(s)=x(s)^2+(1-x(s))^2/(d-1)
+
+където:
+
+h(x)+(1-x)*ln(d-1)=s
+
+Оптимален спектър:
+
+alpha_s=(x,(1-x)/(d-1),...,(1-x)/(d-1))
+
+Оптимизаторът е единствен с точност до пермутация в установения
+домейн.
+
+F_d е строго намаляваща върху (0,ln(d)).
+
+Гранични стойности:
+
+F_d(0)=1
+F_d(ln(d))=1/d
+
+4.2. ARAKI-LIEB EQUALITY STRUCTURE
+
+STATUS: ESTABLISHED UNDER FINITE-DIMENSIONAL CONDITIONS.
+
+При:
+
+S(beta_B)>S(rho_A)
+
+и:
+
+S(rho_AB)=S(beta_B)-S(rho_A)
+
+следва:
+
+rho_AB=|psi><psi|_(AB1) tensor tau_(B2)
+
+Consequently:
+
+beta_B=psi_B1 tensor tau_B2
+
+spec_+(beta_B)=spec(rho_A) tensor spec_+(tau_B2)
+
+rank(beta_B)=rank(rho_A)*rank(tau_B2)
+
+4.3. KY FAN BLOCK-MAJORIZATION
+
+STATUS: ESTABLISHED.
+
+За подредените спектри:
+
+SUM_(j=1)^k lambda_j(rho_AB)
+<=
+SUM_(i=1)^min(k*d,n) b_i
+
+Следствие:
+
+S(rho_AB)>=H_blk(beta_B;d)
+
+4.4. STRICT NONATTAINMENT FOR rank(beta_B)<=d
+
+STATUS: PROVED UNDER CONDITIONS.
+
+Установен резултат:
+
+max_D_I Q_A < F_d(kappa/2)
+
+при предварително установените домейн условия.
+
+Checkpoint:
+OI-RL-027-S8.12-STRICT-NONATTAINMENT-RANK-AT-MOST-D-2026-12-12-v0.1.txt
+
+4.5. EXACT ATTAINABILITY FOR rank(beta_B)>d
+
+STATUS: PROVED UNDER CONDITIONS.
+
+Точен критерий:
+
+F_d(kappa/2) is attained iff
+
+spec_+(beta_B)=alpha_kappa tensor t
+
+където t е вероятностен вектор с поне две строго положителни
+компоненти.
+
+Еквивалентна реализация:
+
+beta_B ≅ alpha_kappa tensor tau_B2
+
+с:
+
+rank(tau_B2)>=2
+S(tau_B2)>0
+
+Универсална строга ненастигаемост при rank(beta_B)>d:
+
+REFUTED.
+
+Това доказателство не се започва отново.
+Критерият не се променя.
+
+======================================================================
+5. ENTROPY GAP RESULT
+======================================================================
+
+STATUS: PROVED UNDER CONDITIONS.
+
+Дефинираме:
+
+Delta=S(beta_B)-H_blk(beta_B;d)
+
+s_*=max(kappa/2,kappa-Delta,0)
+
+Тогава:
+
+S(rho_A)>=s_*
+Q_A<=F_d(s_*)
+
+Когато:
+
+kappa>2*Delta
+
+следва:
+
+s_*=kappa-Delta>kappa/2
+
+и:
+
+F_d(kappa/2)-max_D_I Q_A
+>=
+F_d(kappa/2)-F_d(kappa-Delta)>0
+
+Когато:
+
+kappa<=2*Delta
+
+този entropy estimate самостоятелно не установява експлицитна
+положителна граница.
+
+Този механизъм остава независим от spectral compression.
+
+======================================================================
+6. SPECTRAL COMPRESSION - FINAL CLASSIFICATION
+======================================================================
+
+ORIGINAL CHECKPOINT:
+OI-RL-027-S8.12-SPECTRAL-STABILITY-COMPRESSION-AND-PURITY-GAP-CANDIDATE-2026-12-13-v0.1.txt
+
+STATUS:
+INCOMPLETE / CANDIDATE PROOF.
+
+6.1. ESTABLISHED COMPONENTS
+
+Ентропийна стабилност:
+
+epsilon=F_d(kappa/2)-Q_A
+s0=kappa/2
+F0=F_d(s0)
+
+eta(epsilon)=F_d^(-1)(F0-epsilon)-s0
+
+Кандидатната оценка:
+
+S(rho_A)-s0<=eta(epsilon)
+
+Подкрепящите support и Ky Fan tail оценки са установени
+при посочените условия.
+
+Truncation и normalization оценките са установени при
+посочените условия.
+
+Unrestricted sorted Mirsky comparison:
+
+||sort(b^0)-sort(p tensor t')||_1<=2*tau
+
+Тази оценка не се пренася автоматично през произволно grouping.
+
+6.2. GROUPING / MIRSKY COMPATIBILITY
+
+STATUS:
+REFUTED for the universal quantitative compression estimates;
+NOT ESTABLISHED as a universal impossibility theorem for every
+state-specific grouping construction.
+
+The independent S812-12 audit verifies a genuine quantum state
+for d=2 and rank(beta_B)=4. For this state:
+- unrestricted sorted Mirsky distance is exactly tau=0.00000284;
+- every u in simplex_2 and every permutation satisfy
+  ||b-pi(p tensor u)||_1>=0.0062;
+- 2*tau=0.00000568;
+- delta_spec>0.0062;
+- Omega(epsilon)+4*sqrt(eta(epsilon))<0.0026.
+
+Therefore the universal post-grouping estimate with right side
+2*tau and the candidate delta_spec<=Phi_candidate inequality
+are REFUTED in general.
+
+The proof is recorded in:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-S812-12-QUANTUM-GROUPING-COUNTEREXAMPLE-INDEPENDENT-VERIFICATION-2026-12-18-v0.1.txt
+BLOB SHA: fccb72f2404168539897ba924de9ca6595be2951
+
+The earlier arbitrary-vector diagnostic remains only a diagnostic:
+d=2, r=2, m=1,
+p=(0.8,0.2), t'=(0.7,0.3), b=(0.8,0.2).
+It is NOT the quantum counterexample.
+
+The distinct quantum construction is in the historical checkpoint
+Section 5 and has now been independently verified analytically.
+Do not infer that every grouping assignment fails for every
+quantum state. Only the stated universal estimates are refuted.
+
+Do not identify the candidate
+Phi_candidate=Omega(epsilon)+4*sqrt(eta(epsilon))
+with the separate d=2 formula in Critical Audit §3.5.
+The latter remains VERIFIED WITH CONDITIONS and is not refuted.
+
+The candidate G lower bound depending on the refuted compression
+inequality must not be used.
+
+======================================================================
+7. SPECTRAL DEFECT DEFINITIONS
+======================================================================
+
+КАНОНИЧНИТЕ ДЕФИНИЦИИ ОСТАВАТ НЕПРОМЕНЕНИ.
+
+При:
+
+rank(beta_B)=d*m
+
+дефинираме:
+
+delta_spec=
+min_pi min_(u in simplex_m)
+||b-pi(alpha_kappa tensor u)||_1
+
+където b съдържа ненулевия спектър според оригиналната
+рангова конвенция.
+
+При rank(beta_B), неделим на d:
+
+m=ceil(rank(beta_B)/d)
+
+b^0 се допълва с нули до d*m компонента.
+
+Отделно дефинираме:
+
+delta_spec^(pad)=
+min_pi min_(u in simplex_m)
+||b^0-pi(alpha_kappa tensor u)||_1
+
+ВАЖНО:
+
+delta_spec и delta_spec^(pad) не се отъждествяват.
+
+Допълнителната диагностична величина:
+
+delta_full
+
+не е оригиналният delta_spec.
+
+Нито една от тези величини не се предефинира или интегрира
+в Frozen Architecture без изрично разрешение.
+
+======================================================================
+8. DIRECT COMPACTNESS GAMMA
+======================================================================
+
+INDEPENDENTLY VERIFIED WITH CONDITIONS:
+ALL-d FIXED-AMBIENT COMPACTNESS THEOREM.
+POST-AUDIT PHASE 1: CLOSED FOR S8.12 CORE.
+
+Independent audit:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-DIRECT-COMPACTNESS-INDEPENDENT-VERIFICATION-AND-R-LT-D-REPAIR-2026-12-17-v0.1.txt
+BLOB SHA: 960cf1921f4ae591338d043edc0c75052fc1f4ad
+
+The audit repairs the r<d case by a direct rank contradiction.
+S812-03 and S812-04 remain VERIFIED WITH CONDITIONS in their
+stated finite-dimensional interior domains.
+
+Този маршрут не използва:
+- reverse Araki-Lieb equality;
+- Mirsky;
+- Pinsker;
+- truncation;
+- grouping;
+- rank preservation at the compactness limit.
+
+8.1. FIXED-AMBIENT DEFECT
+
+За фиксирани d, ambient dimension r и kappa:
+
+m=ceil(r/d).
+
+Нека b_full(beta) е пълният r-компонентен спектър върху C^r,
+включително нулевите собствени стойности. Допълва се с нули
+до точно d*m компонента.
+
+delta_bar_(d,r,kappa)(beta)=
+min_pi min_(u in simplex_m)
+||b_full^0(beta)-pi(alpha_kappa tensor u)||_1.
+
+delta_bar е auxiliary fixed-ambient функция. Тя не заменя
+и не променя delta_spec, delta_spec^(pad) или delta_full.
+
+8.2. LIPSCHITZ PROPERTY
+
+За фиксирани d,r,kappa:
+
+|delta_bar(beta)-delta_bar(beta')|
+<=||beta-beta'||_1.
+
+STATUS: PROVED.
+
+Това важи върху всички състояния на C^r, включително
+при промяна и спадане на ранга.
+
+8.3. FIXED-AMBIENT GAMMA
+
+Gamma_bar(delta;d,r,kappa)=inf epsilon(rho_AB), където:
+- beta е състояние върху C^r;
+- rho_AB е състояние върху C^d tensor C^r;
+- Tr_A(rho_AB)=beta;
+- I(A:B)>=kappa;
+- delta_bar_(d,r,kappa)(beta)>=delta.
+
+При празно допустимо множество:
+Gamma_bar=+infinity.
+
+Не се изисква rank(beta)=r.
+
+8.4. COMPACTNESS THEOREM — ALL d>=2
+
+За всяко:
+d>=2,
+фиксирано крайно r,
+0<kappa<2*ln(d),
+delta>0,
+
+ако допустимото множество е непразно, тогава:
+
+Gamma_bar(delta;d,r,kappa)>0.
+
+Доказателството е пряко:
+1. Допустимото множество от двойки (beta,rho_AB) е компактно.
+2. Ако Gamma_bar=0, компактност дава допустима пределна двойка
+   с epsilon=0 и delta_bar>=delta.
+3. I(A:B)>=kappa и I(A:B)<=2*S(A) дават S(A)>=kappa/2.
+4. Равенството на purity envelope налага
+   spec(rho_A)=alpha_kappa и I(A:B)=2*S(A)=kappa.
+5. За чиста пурификация ABE:
+   I(A:B)+I(A:E)=2*S(A),
+   следователно I(A:E)=0 и rho_AE=rho_A tensor rho_E.
+6. Чистотата дава:
+   spec_+(beta_B)=alpha_kappa tensor spec_+(rho_E).
+7. alpha_kappa има пълен ранг d и
+   rank(beta_B)=d*rank(rho_E), докато beta_B действа върху C^r
+   и следователно rank(beta_B)<=r.
+
+8. ЗАДЪЛЖИТЕЛНО РАЗДЕЛЯНЕ НА СЛУЧАИТЕ:
+
+   A. Ако r<d:
+   rho_E е състояние, следователно rank(rho_E)>=1.
+   Значи rank(beta_B)=d*rank(rho_E)>=d>r,
+   което противоречи на rank(beta_B)<=r.
+   Следователно epsilon=0 е невъзможно.
+
+   B. Ако r>=d:
+   rank(rho_E)<=floor(r/d)<=ceil(r/d)=m.
+   Допълваме спектъра на rho_E с нули до m компонента.
+   Тогава пълният ambient спектър b_full^0(beta_B) е,
+   до пермутация, точно alpha_kappa tensor u.
+   Следователно delta_bar(beta_B)=0, противоречие
+   с delta_bar>=delta>0.
+
+В двата случая epsilon=0 е невъзможно; компактният минимум
+е строго положителен.
+Това е поправката, проверена в независимия Phase 1 audit.
+Доказателството не използва reverse Araki-Lieb equality от audit-3.
+
+ПЪЛЕН ДОКАЗАТЕЛСТВЕН ЗАПИС:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-DIRECT-COMPACTNESS-GAMMA-ALL-D-AND-FIXED-BETA-CLOSURE-2026-12-15-v0.1.txt
+
+8.5. RELATION TO ORIGINAL RANK-DEPENDENT DEFECTS
+
+За конкретно beta_B с q=rank(beta_B), редуцираме B до
+supp(beta_B). Това е допустимо поради:
+Tr[(I_A tensor P_perp)rho_AB]=Tr(P_perp beta_B)=0
+и rho_AB>=0.
+
+В редуцираното пространство beta_B има пълен ранг q.
+
+Ако d дели q:
+delta_bar_(d,q,kappa)(beta_B)=delta_spec(beta_B).
+
+Ако d не дели q:
+delta_bar_(d,q,kappa)(beta_B)=delta_spec^(pad)(beta_B).
+
+Това са отделни case-specific идентичности след support reduction.
+Никъде delta_spec и delta_spec^(pad) не се отъждествяват.
+
+8.6. FIXED-BETA PURITY-GAP CONSEQUENCE
+
+Ако D_I(kappa;beta_B,0) е непразно и съответният canonical
+defect delta_B е положителен, тогава:
+
+F_d(kappa/2)-max_{rho_AB in D_I(kappa;beta_B,0)}
+Tr(rho_A^2)
+>=Gamma_bar(delta_B;d,q,kappa)>0.
+
+Записаната fixed-beta purity-gap последица покрива всяко d>=2
+във finite-dimensional interior domain 0<kappa<2*ln(d), при
+непразно D_I и положителен съответен canonical defect.
+Окончателната post-audit класификация зависи от независимата
+проверка на всяка стъпка от direct compactness доказателството.
+
+8.7. SEPARATE RANK-CAPACITY ROUTE
+
+Rank-capacity/Omega_d е отделен аналитичен метод:
+PROVED UNDER ITS STATED CONDITIONS FOR d>2.
+
+Той не е необходим за all-d compactness theorem.
+Не смесвай неговите локални константи с Gamma_bar.
+
+======================================================================
+9. SECTION 17 - ANALYTIC GAMMA DEGENERATION
+======================================================================
+
+SOURCE:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-QUANTUM-GROUPING-COUNTERMODEL-AND-COMPACTNESS-MODULUS-2026-12-14-v0.1.txt
+Sections 17 and 18.
+
+9.1. MAIN FAMILY — PROVED
+
+For:
+d=2,
+ambient r=4,
+A=0.9929,
+u=0.004,
+v=0.0031,
+0<eta<=0.0002,
+
+the independently audited analytic construction establishes:
+- positivity, orthogonality, normalization, marginals and full rank;
+- exact mutual-information identity;
+- kappa(eta)>16*eta;
+- IVT existence of eta for every 0<kappa<=0.0032;
+- sorted spectral matching in both exhaustive cases;
+- delta_spec(beta_B)>0.0062-eta>=0.006;
+- 0<epsilon<2*eta<kappa/8.
+
+For the fixed-ambient functional:
+0<=Gamma_bar(0.006;2,4,kappa)<kappa/8
+for 0<kappa<=0.0032,
+and:
+Gamma_bar(0.006;2,4,kappa)->0 as kappa->0+.
+
+The independent line-by-line audit is recorded in GitHub
+Issue #2, comment 7723559853.
+
+This refutes a uniform positive lower bound in this particular
+d=2,r=4 regime as kappa approaches zero. It does not refute
+pointwise positivity for every fixed kappa>0.
+
+9.2. SECOND FAMILY AND GENERAL PARAMETER EXTENSION
+
+The special case u=v=0.3 is PROVED in the audited record.
+
+The general parameter extension is PROVED UNDER EXPLICIT
+eta0 CONDITIONS only:
+
+0<v<=u,
+A=1-u-v>u,
+0<delta<2*v,
+
+eta0<min(v,A-u,(2*v-delta)/2,1/2),
+
+2*ln(1/eta0)-(eta0/A+ln(1/A))>16.
+
+No claim is made outside these conditions.
+No automatic extension to arbitrary d,m is allowed.
+
+9.3. LIMITATION
+
+Section 17 is a degeneration example for the stated d=2,r=4
+fixed-ambient regime. It is not a universal theorem over
+arbitrary d,m.
+
+======================================================================
+10. SECTION 18 - GAMMA DOMAIN RESOLUTION
+======================================================================
+
+10.1. FIXED-AMBIENT CORRECTION
+
+The rank-dependent delta_spec cannot be used as one fixed
+continuous function on all states in C^r when rank varies.
+The auxiliary delta_bar_(d,r,kappa) resolves this domain issue.
+
+It does not replace or redefine:
+delta_spec,
+delta_spec^(pad),
+delta_full.
+
+10.2. RECORDED DIRECT COMPACTNESS RESULTS
+
+The source checkpoint records:
+- delta_bar is 1-Lipschitz on the full fixed ambient state space;
+- compactness Gamma theorem for every d>=2, fixed finite r,
+  0<kappa<2*ln(d), delta>0, whenever the admissible set is nonempty;
+- rank loss at the compactness limit is allowed;
+- rank(beta_*)=r is not required;
+- direct equality contradiction via purification and
+  rho_AE=rho_A tensor rho_E;
+- support reduction and the case-specific mapping
+  to delta_spec or delta_spec^(pad);
+- fixed-beta purity-gap consequence for all d>=2 when the
+  corresponding canonical defect is positive.
+
+SOURCE STATUS: recorded proof result.
+POST-AUDIT STATUS: VERIFIED WITH CONDITIONS.
+POST-AUDIT PHASE 1: CLOSED FOR THE S8.12 CORE.
+
+Independent verification and the r<d repair are recorded in:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-DIRECT-COMPACTNESS-INDEPENDENT-VERIFICATION-AND-R-LT-D-REPAIR-2026-12-17-v0.1.txt
+BLOB SHA: 960cf1921f4ae591338d043edc0c75052fc1f4ad
+
+The direct proof is stated not to require reverse Araki-Lieb equality.
+
+PROVED UNDER CONDITIONS:
+- separate rank-capacity/Omega_d route for d>2;
+- D3 explicit G lower bound at d=3,kappa=1, finite dimensions,
+  nonempty admissible domain and positive canonical defect;
+- Section 17.9 general parameter extension under the explicit
+  eta0 conditions listed in Section 9.2.
+
+NOT ESTABLISHED / NOT REQUIRED FOR THE ORIGINAL TARGET:
+- elementary closed form for Gamma_bar;
+- exact maximum purity in every nonfactorizable fixed-beta sector;
+- endpoint kappa=2*ln(d);
+- arbitrary d,m extension of Section 17;
+- original finite-grid C_N certificate.
+
+10.3. NON-IDENTIFICATIONS
+
+Do not infer:
+delta_bar=delta_spec under arbitrary rank loss;
+delta_bar=delta_spec^(pad) under arbitrary rank loss;
+delta_spec=delta_spec^(pad);
+or that delta_full is a canonical replacement.
+
+After support reduction to q=rank(beta_B), beta_B has full rank
+on C^q, and only then:
+d|q => delta_bar=delta_spec;
+d does not divide q => delta_bar=delta_spec^(pad).
+
+10.4. FINITE-GRID STATUS
+
+The original Colab source has been recovered.
+The original finite-grid certificate is NOT ESTABLISHED:
+the recovered live namespace did not contain certificate,
+N_star or C_N_star, and no certified positive C_N is available.
+
+For the fixed D=3,kappa=1 local positivity input, the
+analytic g-positivity proof plus rational interval certificate
+establishes:
+MIN_[a,b] g(z)>0.0000056304,
+epsilon_loc=0.0000028.
+Thus the finite-grid search is unnecessary for that local
+positivity obligation. This does not turn the historical
+finite-grid audit into a successful certificate.
+
+10.5. D3 EXPLICIT LOWER BOUND
+
+For d=3,kappa=1, finite dimensions, nonempty D_I and
+positive corresponding canonical defect:
+
+G_3,1(delta)>=min(
+  0.0000006187,
+  [2*delta/(107+sqrt(11449+13*delta))]^2
+).
+
+The detailed combined proof and assumptions are in:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-D3-KAPPA1-EXPLICIT-G-LOWER-BOUND-CERTIFICATION-2026-12-15-v0.1.txt
+
+This is a fixed-instance explicit bound, not a general
+formula for arbitrary d or kappa.
+
+======================================================================
+11. FINAL AUDIT PRIORITIES
+======================================================================
+
+ORIGINAL S8.12 FIXED-BETA PURITY-GAP TARGET:
+PHASE 1 CLOSED FOR THE S8.12 CORE, VERIFIED WITH CONDITIONS.
+
+Declared domain:
+d>=2,
+0<kappa<2*ln(d),
+D_I(kappa;beta_B,0) nonempty,
+corresponding canonical defect >0.
+
+The route is direct fixed-ambient compactness plus support
+reduction. It does not require grouping or rank-capacity.
+
+RECORDED / AUDITED ROUTES:
+- direct compactness Gamma, all d>=2: VERIFIED WITH CONDITIONS;
+- fixed-beta purity-gap consequence: VERIFIED WITH CONDITIONS;
+- Section 17 main d=2,r=4 family: independently audited in stated domain;
+- d=2 explicit modulus from Critical Audit §3.5:
+  independently verified, VERIFIED WITH CONDITIONS;
+- D3,kappa=1 local analytic positivity and rational interval cap:
+  source proof recorded; independent replay pending;
+- D3,kappa=1 explicit G lower bound: under stated conditions;
+  independent interval replay pending.
+
+GROUPING / MIRSKY ROUTE:
+- universal post-grouping 2*tau estimate: REFUTED by the S812-12
+  quantum-admissible counterexample;
+- candidate delta_spec<=Omega(epsilon)+4*sqrt(eta(epsilon)):
+  REFUTED in general by the same state;
+- universal impossibility of all grouping assignments:
+  NOT ESTABLISHED;
+- any G bound depending on the refuted candidate inequality
+  must not be used.
+The arbitrary-vector diagnostic is not the quantum counterexample.
+
+SEPARATE METHOD:
+- rank-capacity/Omega_d route for d>2, under its stated conditions.
+
+PHASE 2 REMAINS ACTIVE.
+
+CURRENT S812-10 CLASSIFICATION:
+General d>=3 finite-epsilon variational modulus:
+VERIFIED WITH CONDITIONS.
+The exact variational definition of epsilon_far is accepted as
+meeting the explicitness target. The proof establishes the local
+control of ||a-alpha_kappa||_1, derives a_min>=y0/2, and gives
+Psi(epsilon) and the saturated-inverse Gamma_bar lower bound.
+The common-dimension zero-padding step in Mirsky is mandatory.
+No grouping/Mirsky compatibility route is used.
+
+OPEN SUBTASK:
+N2 numerical evaluation / certified epsilon_far remains OPEN.
+No elementary closed form, executed interval implementation,
+or certified numerical lower-bound certificate is claimed.
+
+The separate d=2 Critical Audit §3.5 formula remains VERIFIED WITH
+CONDITIONS and must not be conflated with the refuted candidate
+Omega+4*sqrt(eta) expression.
+
+REMAINING NON-GOALS OR SECONDARY QUESTIONS:
+- elementary closed form for Gamma_bar;
+- exact max purity in every nonfactorizable sector;
+- endpoint kappa=2*ln(d), outside the original target;
+- broader Section 17 family beyond its explicit eta0 conditions;
+- the historical finite-grid certificate, which is not established
+  and is not needed for the D3 local positivity proof.
+
+Phase 0 is CLOSED. Phase 1 is CLOSED for the S8.12 core.
+Phase 2 is ACTIVE. No new mathematical target or expansion.
+
+======================================================================
+12. MATHEMATICAL AUDIT STANDARD L1-L9
+======================================================================
+
+Всяко съществено твърдение минава през:
+
+L1 EXACT TARGET
+Точно заключение, домейн, предпоставки и квантори.
+
+L2 PREMISES
+Дефиниции, аксиоми и установени зависимости.
+
+L3 CIRCULARITY
+Няма заключение, скрито в предпоставките.
+
+L4 INDEPENDENT PROOF
+Аналитично доказателство, не числена подмяна.
+
+L5 COUNTERMODEL
+Проверка на допустими обекти, удовлетворяващи предпоставките.
+
+L6 PREMISE REMOVAL
+Кои предпоставки са необходими и кои могат да се отслабят.
+
+L7 DOMAIN AUDIT
+Размерности, рангове, гранични случаи и реализуемост.
+
+L8 CLASSIFICATION
+
+ESTABLISHED
+PROVED
+PROVED UNDER CONDITIONS
+CONDITIONAL
+COMPUTATIONALLY TESTED
+HYPOTHESIS
+UNRESOLVED
+REFUTED
+INCOMPLETE
+
+L9 NON-IMPLICATIONS
+Изрично посочване какво не е доказано.
+
+======================================================================
+13. FROZEN ARCHITECTURE
+======================================================================
+
+PROTECTED:
+
+Frozen Core.
+Frozen Architecture.
+Canonical Volumes.
+CE / CE-V.
+RL Registry.
+OMEGA Realization Bridge.
+ISOP-Lambda-SPINE.
+Integration Records.
+Normative Records.
+
+No architectural integration.
+
+No diagnostic quantity promotion.
+
+No changes to:
+
+delta_spec
+delta_spec^(pad)
+delta_full
+delta_bar
+
+FROZEN != CLOSED.
+
+Математическата коректност има предимство пред запазването
+на потенциално неправилна формулировка.
+
+Всяка корекция трябва да бъде минимална и формално обоснована.
+
+======================================================================
+14. GITHUB AND CHECKPOINT PROTOCOL
+======================================================================
+
+АВТОНОМНО ДЕЛЕГИРАНЕ — RL-027
+
+Потребителят делегира на асистента оперативна преценка за
+рутинните изследователски checkpoint-и и commit-и в repository
+naydenov54-netizen/OMEGA-ISOP, branch main.
+
+Следователно:
+- Асистентът МОЖЕ самостоятелно да създава, актуализира и commit-ва
+  изследователски checkpoint-и, audit записи, session records и
+  навигационни/статусни документи, когато има стабилен и проверен
+  резултат или реална нужда от continuity.
+- Не се изисква отделно разрешение за всеки checkpoint, commit,
+  обикновена корекция или routine archival write.
+- Асистентът сам преценява кога резултатът е достатъчно стабилен
+  за checkpoint и кога е по-подходящо да остане работна бележка.
+- Не се създават излишни checkpoint-и за всяка междинна мисъл,
+  числена проба или непроверена хипотеза.
+- Всеки запис трябва ясно да различава PROVED, PROVED UNDER
+  CONDITIONS, COMPUTATIONALLY TESTED, HYPOTHESIS, UNRESOLVED,
+  REFUTED и INCOMPLETE.
+- При съмнение за математическа валидност се записва ограничен
+  статус, а не се повишава доказателственият клас.
+
+Това делегиране НЕ разрешава:
+- промени във Frozen Core или Frozen Architecture;
+- промяна на канонични дефиниции или теоретични означения;
+- архитектурна интеграция, promotion на диагностични величини,
+  промени в CE/CE-V, Registry или Canonical Volumes;
+- нови аксиоми, нова математическа цел или разширяване на обхвата;
+- force push, изтриване на исторически доказателствени записи,
+  презаписване на canonical proof record или destructive rewrite;
+- промени извън repository/branch и типовете записи, посочени тук.
+
+Тези защитени действия продължават да изискват отделно изрично
+разрешение и приложим формален процес.
+
+При конфликт с по-стар RL-027 continuity/navigation protocol,
+този MASTER HANDOFF v5.8 има предимство относно рутинните
+checkpoint-и и commit-и. Съответният Library protocol трябва
+да бъде синхронизиран с това правило.
+
+Преди всяка GitHub операция:
+
+1. Провери repository.
+2. Провери branch.
+3. Провери действителния HEAD.
+4. Провери target path.
+5. Прочети действителното съдържание.
+6. Провери за дублиране.
+7. Потвърди точната промяна.
+
+След всеки commit:
+
+1. Прочети обратно commit-а.
+2. Провери съдържанието на променения файл.
+3. Провери blob SHA.
+4. Провери запазените секции.
+5. Провери липсата на непредвидени промени.
+6. Провери актуалния HEAD.
+
+Checkpoint се създава само при:
+- нов доказан резултат;
+- валидно опровержение;
+- завършена математическа класификация;
+- съществено намаляване на нерешените зависимости;
+- устойчив изследователски резултат.
+
+Всеки изследователски checkpoint:
+
+STATUS: RESEARCH RESULTS ONLY.
+
+Няма автоматична архитектурна интеграция.
+
+Архивиране се счита за успешно само след:
+COMMIT -> READBACK -> CONTENT VERIFICATION.
+
+======================================================================
+15. SESSION REPORTING PROTOCOL
+======================================================================
+
+Всяка съществена изследователска сесия отчита:
+
+WORK_COMPLETED
+ACTIVE_TASK
+RESULT
+EVIDENCE
+CLOSED_CHECKS
+FILES
+CHECKPOINT
+COMMIT
+READBACK
+CONTENT_VERIFICATION
+LIMITATIONS
+OPEN_DEPENDENCIES
+NEXT_STEP
+NEW_HANDOFF_NOTES
+
+Не се отчита планирана работа като завършена.
+Не се измисля липсващо доказателство.
+Не се повтаря целият MASTER HANDOFF в session report.
+
+======================================================================
+16. SEPARATE RESEARCH LINES
+======================================================================
+
+D2:
+SEPARATE.
+NO AUTOMATIC RESTART.
+
+D3:
+SEPARATE FIXED-INSTANCE LINE.
+d=3, kappa=1.
+No automatic generalization.
+
+D4-D6:
+SEPARATE.
+NO MIXING WITH S8.12.
+
+Existing checkpoint:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-D4-D6-INDEPENDENT-AUDIT-CHECKPOINT-2026-12-12-v0.3.txt
+
+S7:
+SEPARATE PROVENANCE AND IMPLEMENTATION AUDIT.
+
+S8.13:
+SEPARATE GENERAL M_d(beta) LINE.
+
+S8.14:
+SEPARATE FINITE-DELTA REALIZABILITY AND OMEGA BRIDGE LINE.
+
+Няма разширяване или интеграция.
+
+======================================================================
+17. NEXT SESSION INSTRUCTIONS
+======================================================================
+
+PRIMARY STATE:
+Phase 0 is CLOSED.
+Phase 1 is CLOSED for the S8.12 core, with S812-03 and S812-04
+VERIFIED WITH CONDITIONS.
+Phase 2 is ACTIVE.
+The S812-12 independent audit has REFUTED the universal
+post-grouping 2*tau estimate and the candidate
+delta_spec<=Omega(epsilon)+4*sqrt(eta(epsilon)) inequality
+using a quantum-admissible state.
+It has NOT proved universal impossibility of all grouping
+assignments.
+
+Startup sequence:
+1. Check live repository, branch and HEAD.
+2. Read GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt.
+3. Read this MASTER HANDOFF v5.11.
+4. Read POST-AUDIT COMPLETION PLAN.
+5. Read the current POST-AUDIT MASTER WORKLIST v0.23.
+6. Read the current ACTIVE-RESEARCH-REGISTER v3.10.
+7. For the active Phase 2 line, start from claim S812-10 and read
+   its exact source and dependencies before continuing.
+
+Do not restart completed source proofs without a specific
+identified defect or dependency.
+Do not use the arbitrary-vector diagnostic as a quantum countermodel.
+Do not infer universal impossibility of every grouping construction.
+Do not use the refuted candidate Phi compression inequality or
+the G bound depending on it.
+Keep the separate Critical Audit §3.5 d=2 formula distinct.
+Do not use numerical tests as substitutes for analytic proof.
+
+CURRENT PRIORITY:
+Phase 2 remains active. S812-10 is VERIFIED WITH CONDITIONS
+for the variational finite-epsilon modulus under the conditions
+recorded in the S812-10 audit and status-reconciliation checkpoint.
+Do not restart its proof absent a specific defect.
+Continue with the separate N2 numerical subtask. N2-A.6 has been
+independently audited and its d=3 mean-value step corrected by a
+separate erratum. N2-B.2 has been audited as a mathematically sound
+algorithmic specification with conditions. Do not repeat those
+audits absent a specific defect. The next task is the independent
+audit of certified enclosures for rho0, Lmax, c0 and r0, including
+all one-dimensional extrema and root-isolation dependencies.
+Only after that audit should interval software be implemented.
+No numerical certificate for epsilon_far exists yet.
+Do not use the refuted grouping/Mirsky compression route.
+Do not expand the original S8.12 target.
+
+No architecture integration.
+No Frozen Core or Frozen Architecture changes.
+No new axiom, no new mathematical target, no automatic
+generalization of Section 17.
+
+======================================================================
+18. MASTER RESEARCH PRINCIPLE
+======================================================================
+
+THE OBJECTIVE IS CLOSURE OF THE ORIGINAL S8.12 PROBLEM.
+
+NO EXPANSIONS.
+
+NO NEW AXIOMS.
+
+NO UNNECESSARY GENERALIZATIONS.
+
+NO RESTART OF COMPLETED PROOFS.
+
+NO IDENTIFICATION OF:
+
+delta_spec
+delta_spec^(pad)
+delta_bar
+delta_full
+
+NO ASSUMPTION OF UNIVERSAL STRICT NONATTAINMENT.
+
+NO AUTOMATIC MIRSKY/GROUPING COMPATIBILITY.
+
+NO UNSUPPORTED STATUS UPGRADES.
+
+NO ARCHITECTURE INTEGRATION.
+
+NO MASTER VERSION CHANGE AFTER ROUTINE RESEARCH.
+
+THE EXACT ORIGINAL MATHEMATICAL TARGET MUST BE PRESERVED.
+
+Първо се затварят съществуващите доказателствени задължения.
+След това се класифицира точно теоремата.
+Едва след пълна проверка може да се повиши статусът.
+
+19. 2026-12-15 CONSOLIDATED STATUS AUTHORITY
+======================================================================
+
+For S8.12, this MASTER HANDOFF v5.8 and the cited mathematical sources
+supersede the earlier v5.3/v5.5 operational wording.
+
+ALL-d COMPACTNESS / FIXED-BETA CLOSURE:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-DIRECT-COMPACTNESS-GAMMA-ALL-D-AND-FIXED-BETA-CLOSURE-2026-12-15-v0.1.txt
+BLOB SHA: 52fd4ea863c01a2de39f846ea3c292f9e9541738
+
+D3 EXPLICIT G CERTIFICATION:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-D3-KAPPA1-EXPLICIT-G-LOWER-BOUND-CERTIFICATION-2026-12-15-v0.1.txt
+BLOB SHA: 56d0d98c8ae79451d60aa51bad30178d608dc32a
+
+ACTIVE RESEARCH REGISTER:
+GOVERNANCE/ACTIVE-RESEARCH-REGISTER-v1.0.txt
+CONTENT VERSION: 3.7
+PRE-v5.8 BLOB SHA: 920acfd3c2e9cb18ced2305e23bfe25097c86f9b
+
+The live register contains the authoritative pointer to this
+MASTER HANDOFF and its current blob SHA.
+
+Authority order:
+1. Mathematical checkpoint/audit source files for proof content.
+2. This MASTER HANDOFF for current operational classification.
+3. ACTIVE-RESEARCH-REGISTER for project-wide navigation.
+4. Library RL-027 index/protocol for cross-chat navigation only.
+5. GitHub Issue #2 for temporary discussion and audit trail, not
+   as a substitute for the durable checkpoint.
+
+The earlier Section 18.6 "PROVED UNDER CONDITIONS" for d>2 is
+superseded by the direct all-d proof. The older rank-capacity
+route remains PROVED UNDER CONDITIONS for d>2 as a separate method.
+
+The Section 17 main family is independently audited PROVED.
+Section 17.9 is PROVED UNDER EXPLICIT eta0 CONDITIONS only.
+
+The original finite-grid certificate remains NOT ESTABLISHED;
+the D3 local positivity obligation is instead closed analytically
+with the rational interval certificate.
+
+No Frozen Architecture/Core, canonical definition, registry,
+volume, CE/CE-V or dependency-architecture change is made.
+
+======================================================================
+
+======================================================================
+20. POST-AUDIT PHASE 0.3 - SOURCE-BASED FINDINGS
+======================================================================
+
+ACTIVE PLAN:
+RESEARCH/ACTIVE/RL-027/POST-AUDIT/
+OI-RL-027-POST-AUDIT-COMPLETION-PLAN-2026-12-17-v0.1.txt
+
+ACTIVE WORKLIST:
+RESEARCH/ACTIVE/RL-027/POST-AUDIT/
+OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-18-v0.18.txt
+
+WORKLIST BLOB SHA:
+aecf7ace7d3156fad58b20c1c821098c9ceeaedf
+
+PHASE 0 STATUS:
+CLOSED according to the complete claim-level inventory in Worklist
+v0.18. The source inventory and required variants have been reconciled
+within the declared Phase 0 scope.
+
+20.1. S8.14.2
+
+The independent abstract mu_R theorem was checked within its declared
+domain. It is NOT identified with the historical mu*.
+The original S8.14.2 source and historical mu* were not fully recovered.
+The primary S8.14.7 checkpoint was not found in the repository.
+OMEGA-specific Phi_Q and admissible image remain NOT ESTABLISHED.
+
+20.2. S8.14.9
+
+Full source SHA:
+43936ddf09e34b0518adee1ecda7af0f32da535c
+
+Parent S8.14.8 source SHA:
+c8b1bc55f8ec836b868a6b3a95c8358b3cdc4408
+
+The independent algebraic check of S8.14.8 §§2-4 and S8.14.9 §§3-8
+passed under the stated hypotheses. Classification:
+PROVED UNDER STATED CONDITIONS for the checked inequalities only.
+The missing S8.14.7 parent source remains a provenance boundary.
+This does not prove full finite-delta residual realizability,
+OMEGA-specific admissibility, or mu_R=mu*.
+
+20.3. D3, kappa=1
+
+Analytic g-positivity and rational interval certificate sources exist.
+The source claims are stronger than numerical-only evidence, but an
+independent replay of the rational interval certificates remains
+pending. Scope remains d=3, kappa=1 and the exact stated hypotheses.
+No generalization to arbitrary d or kappa is allowed.
+
+20.4. D4-D6
+
+Latest independent audit checkpoint v0.3 SHA:
+df3604872f11915ffcf0bc128390434cfb1c4309
+
+A/B are established conditionally on the exact reconstructed
+RL-027 Omega/envelope/FM specification.
+C/D remain INCOMPLETE.
+E, canonical OMEGA-ISOP domain correspondence, is NOT ESTABLISHED.
+The claimed 8,800 rational dual certificates across 50 support-cell
+closures still require independent replay, provenance and manifest
+verification. The reported runtime is not independently reproduced.
+Do not generalize beyond reconstructed d=4 and target rows
+{1,2,3,4,5,8,10}.
+
+20.5. S7
+
+The available Python code is an independent reconstruction, not the
+recovered original implementation. The original 62 failures remain
+unresolved. Original implementation correctness is NOT ESTABLISHED
+until original functions, p/eta definitions, inputs, environment and
+outputs are recovered or the limitation is explicitly retained.
+
+20.6. RL REGISTRY
+
+An authoritative RL Registry file/state was not established in the
+inspected repository locations. An archived RL_REGISTERED label in a
+controlled copy is not authoritative confirmation.
+Classification: AUTHORITATIVE REGISTRY STATE NOT ESTABLISHED.
+
+20.7. GOVERNANCE CONSEQUENCE
+
+These findings do not authorize Frozen Core, Frozen Architecture,
+CE-V, Canonical Volumes, RL Registry or OMEGA Realization Bridge
+changes. They do not upgrade any mathematical status beyond the
+exact checked scope.
+
+======================================================================
+21. 2026-12-18 S812-12 QUANTUM COUNTEREXAMPLE VERIFICATION
+======================================================================
+
+INDEPENDENT AUDIT:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-S812-12-QUANTUM-GROUPING-COUNTEREXAMPLE-INDEPENDENT-VERIFICATION-2026-12-18-v0.1.txt
+BLOB SHA: fccb72f2404168539897ba924de9ca6595be2951
+
+ACTIVE WORKLIST:
+RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-18-v0.18.txt
+BLOB SHA: aecf7ace7d3156fad58b20c1c821098c9ceeaedf
+
+ACTIVE RESEARCH REGISTER AT HANDOFF CREATION:
+GOVERNANCE/ACTIVE-RESEARCH-REGISTER-v1.0.txt
+CONTENT VERSION: 3.5
+BLOB SHA: ae38e570b1c91240009eeaaebf8761ddf2fe8aaf
+
+HEAD IMMEDIATELY AFTER INITIAL v5.7 CREATION:
+7ebaf6feab62b72a9b1e3277a83a269fd5f4bf74
+
+The historical Section 5 construction dated 2026-12-14 is a
+genuine quantum-admissible counterexample. It is not the separate
+arbitrary-vector diagnostic in Section 6 of that historical file.
+
+Exact verified data:
+p=(0.9999,0.0001)
+t=(0.9929,0.0040,0.0031)
+b=(0.9928,0.0040,0.0031,0.0001)
+tau=0.00000284
+rank(beta_B)=4 and d=2.
+
+For every u in simplex_2 and every permutation:
+||b-pi(p tensor u)||_1>=0.0062>2*tau.
+
+For alpha_kappa=(1-c,c), the entropy identity gives c<0.0001,
+and hence:
+delta_spec>0.0062.
+
+The exact chi-square upper bound gives:
+Omega(epsilon)<0.0002,
+4*sqrt(eta(epsilon))<0.0024.
+
+Therefore:
+delta_spec>0.0062>
+Omega(epsilon)+4*sqrt(eta(epsilon)).
+
+Correct classification:
+- universal post-grouping 2*tau estimate: REFUTED;
+- candidate delta_spec<=Omega+4*sqrt(eta): REFUTED IN GENERAL;
+- universal impossibility of all grouping assignments: NOT ESTABLISHED;
+- state-specific compatibility outside this state: UNRESOLVED.
+
+This does not refute the separate d=2 formula in Critical Audit §3.5.
+That formula remains distinct and VERIFIED WITH CONDITIONS.
+The direct Gamma_bar theorem and fixed-beta purity-gap consequence
+are unaffected.
+No Frozen Core, Frozen Architecture, CE/CE-V, Canonical Volume,
+RL Registry, or OMEGA Realization Bridge integration is authorized.
+
+This Section 21 supersedes conflicting grouping/Mirsky status
+language in v5.6, including the statement that no quantum
+countermodel had been established for the universal estimates
+above. The arbitrary-vector diagnostic remains non-quantum.
+
+
+
+======================================================================
+22. CURRENT POINTER AND PRIORITY RECONCILIATION — 2026-12-18
+======================================================================
+
+VERSION LINEAGE AND RECONCILIATION:
+- User-supplied v5.6 is preserved as the source baseline for this
+  handoff update.
+- Repository v5.7 was read and reconciled as the intervening
+  repository version. It is retained unchanged.
+- This v5.8 is a new file, not an overwrite or silent rewrite of v5.7.
+- Current mathematical classifications are taken from the verified
+  Worklist v0.18, Active Register v3.7, cited proof/audit sources,
+  and the live Master Protocol.
+- No mathematical claim is upgraded merely by this documentation
+  reconciliation.
+
+LIVE REPOSITORY SNAPSHOT VERIFIED BEFORE v5.8 CREATION:
+REPOSITORY: naydenov54-netizen/OMEGA-ISOP
+BRANCH: main
+PRE-CREATION HEAD:
+fe5ca8e17173adeeb7d67b84c59ff31bea34e4b1
+LATEST COMMIT:
+RL-027: refresh active register pointer to corrected v5.7 handoff
+
+CURRENT PREDECESSOR HANDOFF:
+RESEARCH/ACTIVE/RL-027/OI-RL-027-MASTER-RESEARCH-AND-OPERATIONAL-HANDOFF-v5.7-2026-12-18.txt
+BLOB SHA: 1b93e7984c064897eac70561fe842bef4a38e453
+
+CURRENT MASTER WORKLIST:
+RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-18-v0.18.txt
+BLOB SHA: aecf7ace7d3156fad58b20c1c821098c9ceeaedf
+
+CURRENT ACTIVE RESEARCH REGISTER:
+GOVERNANCE/ACTIVE-RESEARCH-REGISTER-v1.0.txt
+CONTENT VERSION: 3.7
+PRE-CREATION BLOB SHA: 920acfd3c2e9cb18ced2305e23bfe25097c86f9b
+
+CURRENT MASTER PROTOCOL:
+GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
+BLOB SHA: 6aa5507df05fd6af2bdb0535287fb9627354849c
+
+HISTORICAL v5.8 POST-AUDIT STATE AT HANDOFF CREATION:
+- Phase 0: CLOSED.
+- Phase 1: CLOSED for the S8.12 core, VERIFIED WITH CONDITIONS.
+- Phase 2: ACTIVE.
+- S812-09: d=2 explicit modulus VERIFIED WITH CONDITIONS.
+- S812-10: general d>=3 explicit quantitative modulus INCOMPLETE.
+- S812-12: universal post-grouping 2*tau estimate and candidate
+  delta_spec<=Omega(epsilon)+4*sqrt(eta(epsilon)) REFUTED by the
+  independently verified quantum-admissible counterexample.
+- Universal impossibility of every state-specific grouping
+  construction remains NOT ESTABLISHED.
+
+S812-10 REMAINING CHECK:
+Prove an explicit quantitative bound for d>=3, or record the
+precise limitation of the current direct spectral route.
+No unproved estimate for ||a-alpha_kappa||_1 or a_min may be used.
+No grouping/Mirsky compatibility route may be used.
+The separate d=2 Critical Audit §3.5 modulus remains distinct.
+The local Hessian exploration is not a closed proof result and
+does not change S812-10 status. It must not be used as a global
+modulus without a rigorous local radius, remainder estimate and
+the missing global control.
+
+HISTORICAL SNAPSHOT RULE:
+Sections 20 and 21 retain historical creation-time data where
+explicitly labelled as such. The status in this section is a
+historical v5.8 snapshot; the active S812-10 classification and
+current pointers are governed by Section 23 and Worklist v0.21.
+The HEAD above is the pre-v5.8-creation HEAD. Read the actual
+post-commit HEAD from GitHub; do not infer it from this document.
+
+No mathematical status is upgraded by this pointer reconciliation.
+No Frozen Core, Frozen Architecture, canonical definition, registry,
+CE/CE-V or OMEGA Realization Bridge integration is authorized.
+
+======================================================================
+END OF OMEGA-ISOP MASTER RESEARCH AND OPERATIONAL HANDOFF v5.11
+======================================================================
+
+
+======================================================================
+23. S812-10 VARIATIONAL MODULUS RECONCILIATION — 2026-12-18
+======================================================================
+
+AUTHORITATIVE CURRENT CLAIM-LEVEL CLASSIFICATION:
+S812-10 GENERAL-D FINITE-EPSILON VARIATIONAL MODULUS:
+VERIFIED WITH CONDITIONS.
+
+SCOPE DECISION:
+For the original S812-10 explicit quantitative-modulus claim,
+an exact variational constant defined as the minimum of an
+explicitly specified continuous function over an explicitly
+specified compact set is accepted as explicit.
+
+The accepted constant is:
+epsilon_far=min_(s,t in K_far) G(s,t)>0,
+with epsilon_far=+infinity if K_far is empty.
+
+This does NOT mean:
+- an elementary closed-form value is known;
+- a numerical lower-bound certificate has been computed;
+- an interval-arithmetic implementation has been executed;
+- the result is uniformly numerical over d and kappa.
+
+MANDATORY PROOF CONDITIONS:
+1. Use the full S812-10 candidate and audit, not the superseded
+   grouping/Mirsky compatibility route.
+2. State the common zero-padding dimension explicitly in Mirsky:
+   if ell=rank(rho_E), q=rank(rho_AE), and m=ceil(q/d),
+   compare spec(rho_AE), spec(beta_B), a tensor t and a tensor u
+   after padding to the common length d*ell. Only afterwards
+   reduce/pad to the ambient length d*ceil(r/d).
+3. The product-tail estimate uses a_min=min_i a_i over all d
+   eigenvalues, with a_min>=y0/2 proved by localization first.
+4. Keep delta_spec, delta_spec^(pad), delta_bar and delta_full
+   distinct.
+5. No grouping map or simultaneous grouping/Mirsky compatibility
+   is introduced.
+
+PRIMARY SOURCES:
+Candidate:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-S812-10-EFFECTIVE-LOCALIZATION-CANDIDATE-2026-12-18-v0.1.txt
+BLOB SHA: 39ec1fe6383765f1db824f9b6a417c094cbe9fd7
+
+Full mathematical audit:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-S812-10-INDEPENDENT-AUDIT-GPT6-2026-12-18-v0.1.txt
+BLOB SHA: b2851efbfca8967cd4ab69af6a2b857b7d072c63
+
+Claim-level worklist:
+RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-18-v0.21.txt
+BLOB SHA: afe828a573c313a9d455f5c5bb690e477e910297
+
+Status-reconciliation checkpoint:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-S812-10-VARIATIONAL-MODULUS-STATUS-RECONCILIATION-2026-12-18-v0.1.txt
+BLOB SHA: 41aaa5c8e5b64bfa17963e648271d1f65febb521
+
+Active Research Register:
+GOVERNANCE/ACTIVE-RESEARCH-REGISTER-v1.0.txt
+CONTENT VERSION: 3.8
+BLOB SHA AFTER RECONCILIATION: 7b133503a81a2730f090e2daf3529871ba6489e9
+
+N2 NUMERICAL SUBTASK:
+OPEN.
+
+N2-B.2:
+Algorithmic specification only; not implemented or executed.
+It corrects the residual entropy map to:
+phi_n(u)=h(u)+(1-u)*ln(n-1).
+It does not constitute a global numerical certificate for
+epsilon_far.
+
+NEXT ACTION:
+Audit N2-A.6, then implement and independently validate the
+N2-B.2 interval evaluation and global-minimum certification
+procedure for a selected concrete (d,kappa), if a numerical
+certificate is required.
+
+AUDIT NATURE:
+The full S812-10 audit is an internal GPT-6 mathematical audit,
+not external human certification. The classification is
+VERIFIED WITH CONDITIONS and is not upgraded to unconditional
+VERIFIED on that basis.
+
+NO CHANGE:
+Frozen Core, Frozen Architecture, canonical definitions,
+CE/CE-V, formal RL Registry, Canonical Volumes and
+OMEGA Realization Bridge remain unchanged.
+No architecture integration is authorized or performed.
+
+This section supersedes earlier S812-10 INCOMPLETE statements
+in this handoff only under the variational explicitness convention
+defined above. It does not close the separate N2 numerical task
+or alter any other research line.
+
+======================================================================
+END OF SECTION 23
+======================================================================
+
+
+======================================================================
+24. N2-A.6 / N2-B.2 AUDIT RECONCILIATION — 2026-12-18
+======================================================================
+
+CURRENT CLAIM-LEVEL STATUS:
+
+S812-10 GENERAL-D VARIATIONAL FINITE-EPSILON MODULUS:
+VERIFIED WITH CONDITIONS. Unchanged.
+
+N2-A.6 UNIVERSAL NONEMPTINESS OF K_far:
+VERIFIED AFTER LOCAL PROOF CORRECTION.
+
+The d=3 proof had one false identity:
+L=ln(2*x/(1-x)) does not equal ln(x/(1-x)).
+The exact relation is:
+ln(x/(1-x))=L-ln(2).
+
+For beta<xi<x, the logit is positive and increasing:
+0<ln(xi/(1-xi))
+ <ln(x/(1-x))
+ =L-ln(2)
+ <L.
+Therefore the mean-value estimate required by the proof follows
+with a strict inequality. The corrected argument is recorded in
+the N2-A.6 proof erratum. No new assumptions or parameter
+definitions are introduced.
+
+N2-B.2 CERTIFIED ENVELOPE SPECIFICATION:
+VERIFIED AS A MATHEMATICALLY SOUND ALGORITHMIC SPECIFICATION
+WITH CONDITIONS.
+
+The residual inverse equation for F_n is:
+phi_n(u)=h(u)+(1-u)*ln(n-1).
+The older ln(n) equation in N2-B.1 is superseded.
+
+The audit supports the monotone envelope range, endpoint handling,
+derivative-free root isolation, interval entropy enclosure and
+conditional termination argument. Correctness requires sound
+arbitrary-precision outward rounding, certified constants,
+complete box coverage, and a certified strictly feasible rational
+upper-bound point.
+
+AUDIT AND ERRATUM:
+Independent audit:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-S812-10-N2-A6-AND-N2-B2-INDEPENDENT-MATHEMATICAL-AUDIT-GPT6-2026-12-18-v0.1.txt
+BLOB SHA: 4d9a1597809e66096c2615bc0b86a1404826a806
+
+N2-A.6 proof erratum:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-S812-10-N2-A6-PROOF-ERRATUM-2026-12-18-v0.1.txt
+BLOB SHA: 40d219f4a7c6174b91c15d035e3488e773f526aa
+
+CURRENT WORKLIST:
+RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-18-v0.22.txt
+
+CURRENT REGISTER:
+GOVERNANCE/ACTIVE-RESEARCH-REGISTER-v1.0.txt
+CONTENT VERSION: 3.9
+
+STILL OPEN:
+1. Certified enclosures of rho0, Lmax, c0 and r0.
+2. Certified one-dimensional extrema and root-isolation dependencies
+   used in those constants.
+3. Implementation of arbitrary-precision outward-rounded interval
+   arithmetic and the two-dimensional global branch-and-bound.
+4. A numerical interval [L_cert,U_cert] for epsilon_far at a
+   specified concrete (d,kappa).
+5. Independent rerun or verification of the numerical certificate.
+
+No executable interval implementation, processed-box log,
+numerical L_cert/U_cert, or independent code rerun is available.
+No elementary closed form for epsilon_far is established.
+
+NEXT TASK:
+Audit the certified enclosures of rho0, Lmax, c0 and r0,
+including all one-dimensional extrema and root-isolation
+dependencies. Then implement the interval engine and global
+branch-and-bound for a selected concrete (d,kappa).
+
+The GPT-6 audit is an internal AI mathematical audit, not external
+human certification. N2-A.6 is verified after the stated correction;
+N2-B.2 is verified as a specification only. Neither classification
+constitutes numerical implementation or a numerical certificate.
+
+No change to Frozen Core, Frozen Architecture, canonical definitions,
+CE/CE-V, formal RL Registry, Canonical Volumes or
+OMEGA Realization Bridge. No architecture integration.
+
+This section supersedes earlier N2-A.6 / N2-B.2 pending-audit
+statements in this handoff. It does not close numerical N2.
+
+======================================================================
+END OF SECTION 24
+======================================================================
+
+
+======================================================================
+25. N2-C.1 LOCALIZATION CONSTANTS ENDPOINT REDUCTION — 2026-12-18
+======================================================================
+
+ANALYTIC RESULT:
+The one-dimensional extrema defining rho0, Lmax and c0 reduce
+to endpoint evaluations for every d>=3 and
+0<kappa<2*ln(d).
+
+With:
+R(x)=n*x/(1-x),
+L(x)=ln(R(x)),
+M(x)=R(x)-1-L(x),
+g(x)=(1-x)*M(x)/n,
+
+the exact identities are:
+x0=x_(s0)
+x_min=x_(s1)
+Lmax=L(x0)
+rho0=M(x_min)/(2*n*L(x_min))
+c0=g(x_min)=(1-x_min)*M(x_min)/n.
+
+The derivative:
+g'(x)=(d+L(x)-1/x)/n>0
+for x>1/d establishes the c0 endpoint formula.
+The monotonicity of (R-1)/ln(R)-1 establishes rho0 at s1.
+Lmax is at s0 because L_s decreases with s.
+
+No one-dimensional branch-and-bound is required for these
+three constants.
+
+CHECKPOINT:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-S812-10-N2-C1-CONSTANTS-ENDPOINT-REDUCTION-2026-12-18-v0.1.txt
+BLOB SHA: a80e1d2ace08eba5dad2535cff3534ce240f0eda
+
+CURRENT WORKLIST:
+RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-18-v0.23.txt
+
+CURRENT REGISTER:
+GOVERNANCE/ACTIVE-RESEARCH-REGISTER-v1.0.txt
+CONTENT VERSION: 3.10
+
+OPEN IMPLEMENTATION:
+1. General-d arbitrary-precision outward-rounded root isolation
+   for x0 and x_min.
+2. Outward-rounded evaluation of rho0, C, Lmax, c0 and r0.
+3. Export and verification of a jointly conservative rational tuple.
+4. Benchmark against the archived d=3,kappa=1 intervals.
+5. Then implement two-dimensional branch-and-bound for epsilon_far.
+
+The archived N2-B.3 numerical audit remains limited to d=3,kappa=1.
+It does not certify epsilon_far and does not establish general-d
+software correctness.
+
+No numerical epsilon_far certificate exists.
+No elementary closed form for epsilon_far is established.
+
+No architecture integration. No Frozen Core/Architecture change.
+No canonical definition change. No grouping/Mirsky compatibility
+argument. S812-10 remains VERIFIED WITH CONDITIONS; numerical N2
+remains OPEN.
+
+This section supersedes earlier handoff instructions to audit
+rho0, Lmax and c0 as one-dimensional extrema. Those extrema
+are now analytically reduced to endpoints.
+
+======================================================================
+END OF SECTION 25
+======================================================================
