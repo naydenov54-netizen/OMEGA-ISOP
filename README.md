@@ -3,66 +3,59 @@ REPOSITORY ENTRY / SESSION START
 BRANCH: main
 LANGUAGE: Bulgarian
 
-ПЪРВО ПРОЧЕТИ РАБОТНИЯ BUFFER. НЕ ЗАПОЧВАЙ ОТ СТАРИ CHAT SUMMARY.
+PURPOSE
+Това е кратката входна точка към repository. За пълния ред на
+възстановяване използвай GOVERNANCE/CONTINUITY/WORKSPACE-INDEX.txt
+и Master Continuity Handoff v4.4.
 
-1. WORKING BUFFER — ПЪРВИ ПРИОРИТЕТ
+PRIMARY WORKING BUFFER
 GOVERNANCE/CONTINUITY/CHAT-BUFFER/CURRENT-CHAT-BUFFER.txt
-Прочети ЦЕЛИЯ файл. Това е първият работен документ за възстановяване
-на текущата задача, последните решения, blocker-и и следващото действие.
-Винаги сверявай съдържанието с live GitHub. Буферът не замества
-първичните математически доказателства.
+Прочети ЦЕЛИЯ файл след live HEAD проверката. Той е append-only
+и носи последната работна reconciliation. Не е математически източник.
 
-2. ТРИТЕ ОСНОВНИ РАБОТНИ ПАПКИ
+MAIN RESEARCH REGISTERS
+OPEN
+RESEARCH/ACTIVE/RL-027/OPEN/INDEX.txt
+Текущи нерешени задачи и указател към Worklist.
 
-OPEN/
-RESEARCH/ACTIVE/RL-027/OPEN/
-Текущи нерешени задачи. Започни от OPEN/INDEX.txt.
+CLOSED
+RESEARCH/ACTIVE/RL-027/CLOSED/INDEX.txt
+Затворени/опровергани твърдения в точно определения им обхват.
 
-CLOSED/
-RESEARCH/ACTIVE/RL-027/CLOSED/
-Задачи, затворени в точно определения им обхват. Започни от CLOSED/INDEX.txt.
-CLOSED не означава, че цялата изследователска линия е приключила.
-
-CERTIFICATES/
+CERTIFICATES
 RESEARCH/ACTIVE/RL-027/certificates/
-Сертификатни данни, verifiers и възпроизводими артефакти.
-Човешкият каталог е certificates/RESULTS/INDEX.txt.
-Сертификатът удостоверява само твърдението, условията и обхвата,
+Човешки каталог: certificates/RESULTS/INDEX.txt.
+Сертификатът удостоверява само твърдението и условията,
 подкрепени от каноничните доказателства.
 
-3. ЗАДЪЛЖИТЕЛЕН РЕД ПРИ НОВА СЕСИЯ
-a. Проверка на live HEAD на main чрез GitHub.
-b. Пълно прочитане на CURRENT-CHAT-BUFFER.txt.
-c. Преглед на OPEN, CLOSED и certificates индексите.
-d. Проверка на Governance, Active State, актуалния Worklist,
-   Checkpoint Ledger и Evidence Registry.
-e. Прочитане на първичните доказателства и одити, нужни за задачата.
+MANDATORY SESSION ORDER
+1. Провери live main HEAD чрез GitHub.
+2. Прочети целия CURRENT-CHAT-BUFFER.txt.
+3. Прегледай OPEN, CLOSED и certificates/RESULTS indexes.
+4. Свери Active State, Active Research Register и текущия Worklist.
+5. Провери Checkpoint Ledger, Evidence Registry и каноничния Protocol.
+6. Отвори първичните доказателства, одити и verifiers за задачата.
 
-4. СТАНДАРТЕН ЖИЗНЕН ЦИКЪЛ НА РЕЗУЛТАТ
+STANDARD RESULT LIFECYCLE
 OPEN -> PROOF AUDIT -> CLOSED -> CERTIFICATE
+Статусът CLOSED и сертификатът са ограничени до доказания обхват.
+Частичен резултат не затваря автоматично общата задача.
 
-Преминаване към CLOSED се допуска само след проверка на доказателствата
-и затваряне на задачата в точния ѝ обхват. Сертификат се издава само
-за доказаното. Частичен резултат не затваря автоматично общата задача.
-
-5. НЕПРОМЕНИМИ ОГРАНИЧЕНИЯ
-- Не променяй Frozen Architecture или Frozen Core без изрично разрешение.
+NON-NEGOTIABLE CONSTRAINTS
+- Не променяй Frozen Architecture или Frozen Core без разрешение.
 - Не мести канонични доказателства при промяна на статус.
 - Не повишавай научен статус заради Git commit.
 - Не приемай числена проверка за аналитично доказателство.
-- Не смесвай различни изследователски линии.
-- При конфликт проверявай първичните доказателства и live repository.
+- Не смесвай различни изследователски линии или домейни.
+- При конфликт провери live repository и първичните източници.
 
-ПОСТОЯНЕН ПОТРЕБИТЕЛСКИ MASTER CONTINUITY HANDOFF:
-GOVERNANCE/CONTINUITY/OI-RL-027-MASTER-CONTINUITY-HANDOFF-v4.3-2026-12-29.txt
+NAVIGATION
+Пълна карта: GOVERNANCE/CONTINUITY/WORKSPACE-INDEX.txt
+Каноничен протокол: GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
+Master Continuity Handoff v4.4:
+GOVERNANCE/CONTINUITY/OI-RL-027-MASTER-CONTINUITY-HANDOFF-v4.4-2026-12-29.txt
 
-Отделни GitHub номерации (не се смесват): Permanent Handoff Protocol content v1.2; Current Chat Buffer v2.0; Active Research Register v4.4; Research Handoff v5.15.
-Исторически Research Handoff v5.3-v5.14 са архивирани в RESEARCH/ARCHIVE/RL-027/HANDOFFS/INDEX.txt; старите пътища съдържат архивни указатели.
-
-ПЪЛНА НАВИГАЦИЯ:
-GOVERNANCE/CONTINUITY/WORKSPACE-INDEX.txt
-
-КАНОНИЧЕН ПРОТОКОЛ:
-GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
+Версиите на Master Handoff, Permanent Handoff Protocol, Buffer,
+Active Research Register, Research Handoff и Worklist са независими.
 
 END OF REPOSITORY ENTRY
