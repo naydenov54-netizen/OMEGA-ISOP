@@ -1,5 +1,5 @@
 OMEGA-ISOP — WORKSPACE INDEX
-VERSION: 1.0
+VERSION: 1.1
 DATE: 2026-12-29
 STATUS: ACTIVE NAVIGATION DOCUMENT
 REPOSITORY: https://github.com/naydenov54-netizen/OMEGA-ISOP
@@ -7,154 +7,82 @@ BRANCH: main
 LANGUAGE: Bulgarian
 
 PURPOSE
-Това е кратката входна карта за работа по repository. Тя не е
-математически източник, не е checkpoint и не замества управляващите
-регистри. При всяка сесия всички променливи указатели се сверяват
-с live GitHub.
+Кратка навигационна карта. Не е математически източник, checkpoint
+или заместител на Active State, Worklist и първичните доказателства.
 
-START HERE — REQUIRED ORDER
-0. README.md (repository root)
-   Входна карта. Показва BUFFER, OPEN, CLOSED и certificates.
-1. Провери live HEAD на main чрез GitHub.
-2. GOVERNANCE/CONTINUITY/CHAT-BUFFER/CURRENT-CHAT-BUFFER.txt
-   Прочети ЦЕЛИЯ файл. Това е първият работен източник за
-   възстановяване на контекста и следващото действие.
-3. RESEARCH/ACTIVE/RL-027/OPEN/INDEX.txt
-   Текущите нерешени задачи.
-4. RESEARCH/ACTIVE/RL-027/CLOSED/INDEX.txt
-   Затворени резултати в точния им обхват.
-5. RESEARCH/ACTIVE/RL-027/certificates/RESULTS/INDEX.txt
-   Каталог на сертифицираните резултати и каноничните им източници.
-6. GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
-   Канонични правила за работа, научен статус и GitHub операции.
-7. GOVERNANCE/CONTINUITY/CHAT-BUFFER/README.txt
-   Правила за continuity buffer.
-8. GOVERNANCE/ACTIVE-RESEARCH-REGISTER-v1.0.txt
-   Карта на линиите и историческите/текущите указатели.
-9. GOVERNANCE/CONTINUITY/OI-RL-027-ACTIVE-STATE.json
-   Оперативен индекс; текущата задача и последният checkpoint.
-10. Текущият Post-Audit Worklist, посочен в Active State и последния
-    раздел на Active Research Register.
-11. GOVERNANCE/CONTINUITY/OI-RL-027-CHECKPOINT-LEDGER.jsonl
-    Append-only история на истинските research checkpoint-и.
-12. GOVERNANCE/CONTINUITY/OI-RL-027-EVIDENCE-REGISTRY.json
-    Append-only доказателствени артефакти и verification events.
-13. Само след това — първичните доказателства, одити, verifiers
-    и execution reports, нужни за текущата задача.
+SESSION START — CANONICAL ORDER
+1. Провери live main HEAD чрез GitHub.
+2. Прочети ЦЕЛИЯ CURRENT-CHAT-BUFFER.txt.
+3. Прегледай OPEN/INDEX.txt, CLOSED/INDEX.txt и certificates/RESULTS/INDEX.txt.
+4. Свери Active State, Active Research Register и текущия Worklist.
+5. Прегледай Checkpoint Ledger, Evidence Registry и каноничния Protocol.
+6. Отвори първичните доказателства, одити и verifiers за конкретната задача.
+
+PRIMARY ENTRY POINTS
+- Repository entry: README.md
+- Working continuity: GOVERNANCE/CONTINUITY/CHAT-BUFFER/CURRENT-CHAT-BUFFER.txt
+- Buffer protocol: GOVERNANCE/CONTINUITY/CHAT-BUFFER/README.txt
+- Operational state: GOVERNANCE/CONTINUITY/OI-RL-027-ACTIVE-STATE.json
+- This workspace map: GOVERNANCE/CONTINUITY/WORKSPACE-INDEX.txt
+- Canonical protocol: GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
+- Active research register: GOVERNANCE/ACTIVE-RESEARCH-REGISTER-v1.0.txt
+- Checkpoint history: GOVERNANCE/CONTINUITY/OI-RL-027-CHECKPOINT-LEDGER.jsonl
+- Evidence registry: GOVERNANCE/CONTINUITY/OI-RL-027-EVIDENCE-REGISTRY.json
+
+RL-027 WORK AREAS
+- OPEN/INDEX.txt: нерешени задачи и текущият Worklist.
+- CLOSED/INDEX.txt: затворени/опровергани твърдения в точния им обхват.
+- checkpoints/: канонични research checkpoint-и.
+- audits/: независими и supplemental математически одити.
+- certificates/: сертификати, verifiers и възпроизводими артефакти.
+- certificates/RESULTS/INDEX.txt: човешки каталог на сертифицираните резултати.
+- POST-AUDIT/: текущ и исторически Post-Audit Worklist.
+- sessions/: session-level research derivations и reports.
+- HANDOFFS/: специализирани research handoffs.
+- RESEARCH/ARCHIVE/: исторически материали, запазени за provenance.
+
+GOVERNANCE AREAS
+- GOVERNANCE/CONTINUITY/: Active State, Buffer, Workspace Index,
+  Checkpoint Ledger, Evidence Registry и continuity handoffs.
+- GOVERNANCE/AUDITS/: repository consistency и governance audits.
+- GOVERNANCE/ARCHIVE/: superseded governance documents и архивни регистри.
+- CORE/: защитени основни документи; не се редактират без разрешение.
+- scripts/: помощни verifiers; кодът не замества аналитично доказателство.
+
+SOURCE AUTHORITY
+Live GitHub tree/file bytes establish repository state.
+Primary mathematical sources establish mathematical validity.
+Governance registers establish rules, statuses and operational pointers.
+Buffer establishes chronological working continuity.
+Workspace Index and README are navigation only.
+Chat summaries and handoffs do not override live sources.
+
+CURRENT TASK POINTERS
+The current task and Worklist version are variable. Resolve them from
+live Active State and the latest applicable Active Research Register
+section, then cross-check OPEN/INDEX.txt and the Worklist itself.
+Do not hardcode a Worklist version in this file.
 
 STANDARD RESULT LIFECYCLE
 OPEN -> PROOF AUDIT -> CLOSED -> CERTIFICATE
-Преминаването към CLOSED изисква доказателствена проверка и важи
-само за точния завършен обхват. Сертификатът сочи каноничните
-доказателства и не разширява техния scope.
+CLOSED is scoped to the exact completed claim. A certificate does not
+extend the scope of its underlying proof.
 
-SOURCE-OF-TRUTH ORDER
-Live GitHub refs and file bytes
-> primary mathematical proofs / checkpoints / source / certificates
-> independent verification reports
-> Active State / Register / Worklist / Evidence Registry
-> continuity buffer
-> chat summaries.
+NON-LOOP / SAFETY RULES
+- Do not reopen closed audits without a concrete defect.
+- Do not move or rename canonical proof artifacts merely to change status.
+- Do not equate delta_spec with delta_spec^(pad).
+- Do not assume automatic Mirsky-matching/grouping compatibility.
+- Do not transfer fixed-d or fixed-kappa results to general domains.
+- Do not change Frozen Core / Frozen Architecture.
+- Do not create checkpoints for organizational changes.
+- Do not promote scientific status because of a commit.
 
-CURRENT RESEARCH LINE
-RL-027 / S8.12 / S812-10.
+VERSION MAP
+Master Continuity Handoff: v4.4 (stable procedural map).
+Previous Master Continuity Handoff: v4.3, retained unchanged.
+Permanent Handoff Protocol, Current Chat Buffer, Active Research
+Register, Research Handoff and Worklist use independent version lines.
+Verify their live versions rather than inferring one from another.
 
-LATEST MATHEMATICAL CHECKPOINT
-I.63:
-RESEARCH/ACTIVE/RL-027/checkpoints/
-OI-RL-027-S8.12-GENERAL-DQ-FIXED-KAPPA-GROUPING-COMPATIBILITY-MODULUS-2026-12-23-v0.1.txt
-Git blob SHA-1: abc59a07ecbc75522e0aad3bc638593a0f0be911
-Classification: PROVED within finite d,q and fixed positive kappa scope.
-This is not superseded by supplemental audits I.65-I.67.
-
-LATEST SUPPLEMENTAL S8.12 AUDIT
-I.68 is an OPEN work item, not a result:
-RESEARCH/ACTIVE/RL-027/POST-AUDIT/
-OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-28-v0.40.txt
-
-I.68 target:
-Find an explicit elementary analytic lower bound for
-epsilon_far(d,kappa), general d>=3 and 0<kappa<2*ln(d).
-The fixed instance d=4,kappa=1 is already source-reconciled:
-epsilon_far(4,1)>=913/500000. Do not rerun I.47/I.67 absent
-a concrete defect. No general-(d,kappa) numerical certificate exists.
-
-KEY S8.12 SOURCE MAP
-- I.57 corrected grouping-compatibility penalty:
-  RESEARCH/ACTIVE/RL-027/checkpoints/
-  OI-RL-027-S8-12-GROUPING-COMPATIBILITY-PENALTY-AND-CORRECTED-SPECTRAL-BOUND-2026-12-22-v0.1.txt
-- I.63 qualitative fixed-kappa general-d,q grouping modulus:
-  RESEARCH/ACTIVE/RL-027/checkpoints/
-  OI-RL-027-S8.12-GENERAL-DQ-FIXED-KAPPA-GROUPING-COMPATIBILITY-MODULUS-2026-12-23-v0.1.txt
-- I.65 explicit fixed-(d,kappa) free-grouping rate:
-  RESEARCH/ACTIVE/RL-027/audits/
-  OI-RL-027-S8.12-INDEPENDENT-REDERIVATION-EXPLICIT-GROUPING-RATE-2026-12-23-v0.1.txt
-- I.66 Omega and composition audit:
-  RESEARCH/ACTIVE/RL-027/audits/
-  OI-RL-027-S8.12-OMEGA-EXPLICIT-MODULUS-AND-I57-I65-COMPOSITION-AUDIT-2026-12-23-v0.1.txt
-- I.67 epsilon_far(4,1) source reconciliation:
-  RESEARCH/ACTIVE/RL-027/audits/
-  OI-RL-027-S8.12-S812-10-EPSILON-FAR-D4-K1-CERTIFICATE-EQUIVALENCE-RECONCILIATION-2026-12-23-v0.1.txt
-- 2026-12-24 conditional explicit purity-gap inversion:
-  RESEARCH/ACTIVE/RL-027/audits/
-  OI-RL-027-S8.12-CONDITIONAL-EXPLICIT-PURITY-GAP-INVERSION-2026-12-24-v0.1.txt
-- 2026-12-25 independent primary-proof adversarial audit:
-  RESEARCH/ACTIVE/RL-027/audits/
-  OI-RL-027-S8.12-INDEPENDENT-PRIMARY-PROOF-ADVERSARIAL-AUDIT-2026-12-25-v0.1.txt
-
-NON-LOOP RULES
-- Не повтаряй завършен одит или verifier без конкретен дефект.
-- Не преработвай I.57/I.63/I.65/I.66/I.67 като рутинна стъпка.
-- Не отъждествявай delta_spec и delta_spec^(pad).
-- Не използвай refuted universal post-grouping estimates.
-- Не приемай автоматична съвместимост между Mirsky matching и grouping.
-- Не представяй числена проверка като аналитично доказателство.
-- Не променяй Frozen Core / Frozen Architecture.
-- Не създавай checkpoint/ledger event за организационни промени.
-- Не повишавай научен статус заради commit.
-
-GOVERNANCE FILES
-Canonical protocol:
-GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
-Active Register:
-GOVERNANCE/ACTIVE-RESEARCH-REGISTER-v1.0.txt
-Active State:
-GOVERNANCE/CONTINUITY/OI-RL-027-ACTIVE-STATE.json
-Checkpoint Ledger:
-GOVERNANCE/CONTINUITY/OI-RL-027-CHECKPOINT-LEDGER.jsonl
-Evidence Registry:
-GOVERNANCE/CONTINUITY/OI-RL-027-EVIDENCE-REGISTRY.json
-Continuity buffer:
-GOVERNANCE/CONTINUITY/CHAT-BUFFER/CURRENT-CHAT-BUFFER.txt
-
-This index is navigation only. The Active State and current Worklist
-remain the operative task pointers; always verify their live contents.
-
-
-RL-027 STATUS NAVIGATION (added 2026-12-26)
-Open tasks: RESEARCH/ACTIVE/RL-027/OPEN/INDEX.txt
-Closed tasks/results: RESEARCH/ACTIVE/RL-027/CLOSED/INDEX.txt
-Certified-result catalogue: RESEARCH/ACTIVE/RL-027/certificates/RESULTS/INDEX.txt
-These are navigation registers only. Canonical proofs, audits, checkpoints,
-verifiers and source files are not moved or duplicated. The current Worklist
-and Active State remain authoritative for live task status.
-
-
-CURRENT I.68 THEOREM 2 STATE — 2026-12-29
-Worklist v0.40 and its supplemental independent audit are the operative sources. Theorem 2 is a strong candidate with partial checks only. The exact uniform comparison chain r<=r0, both H endpoint constraints, L2 applicability on every nonempty high branch, complete endpoint assembly and limiting/empty-set cases remain unresolved. The alternative L1_alt and conditional L2 chat derivations are not independently audited and are not repository proof status. I.68 remains globally OPEN.
-
-
-CONTINUITY VERSION MAP — 2026-12-29
-User MASTER CONTINUITY HANDOFF: v4.3
-Permanent Handoff Protocol content: v1.2
-Current Chat Buffer: v2.0
-Active Research Register: v4.4
-Research Handoff: v5.15 (separate version line)
-Historical Research Handoffs v5.3-v5.14: RESEARCH/ARCHIVE/RL-027/HANDOFFS/INDEX.txt
-These version numbers describe different documents and must not be interchanged.
-
-
-MASTER CONTINUITY HANDOFF v4.3 — 2026-12-29
-Canonical path:
-GOVERNANCE/CONTINUITY/OI-RL-027-MASTER-CONTINUITY-HANDOFF-v4.3-2026-12-29.txt
-Role: stable procedural/navigation handoff. It contains no current mathematical state or session task snapshot; read the entire Current Chat Buffer and reconcile live operational registers. Preserve v4.2 unchanged as historical.
+END OF WORKSPACE INDEX
