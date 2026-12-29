@@ -6,7 +6,7 @@ LANGUAGE: Bulgarian
 PURPOSE
 Това е кратката входна точка към repository. За пълния ред на
 възстановяване използвай GOVERNANCE/CONTINUITY/WORKSPACE-INDEX.txt
-и Master Continuity Handoff v4.4.
+и Master Continuity Handoff v4.6.
 
 PRIMARY WORKING BUFFER
 GOVERNANCE/CONTINUITY/CHAT-BUFFER/CURRENT-CHAT-BUFFER.txt
@@ -52,8 +52,8 @@ NON-NEGOTIABLE CONSTRAINTS
 NAVIGATION
 Пълна карта: GOVERNANCE/CONTINUITY/WORKSPACE-INDEX.txt
 Каноничен протокол: GOVERNANCE/MASTER-RESEARCH-AND-OPERATIONAL-PROTOCOL-v1.0.txt
-Master Continuity Handoff v4.4:
-GOVERNANCE/CONTINUITY/OI-RL-027-MASTER-CONTINUITY-HANDOFF-v4.4-2026-12-29.txt
+Master Continuity Handoff v4.6:
+GOVERNANCE/CONTINUITY/OI-RL-027-MASTER-CONTINUITY-HANDOFF-v4.6-2026-12-29.txt
 
 Версиите на Master Handoff, Permanent Handoff Protocol, Buffer,
 Active Research Register, Research Handoff и Worklist са независими.
