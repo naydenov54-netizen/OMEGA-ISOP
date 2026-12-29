@@ -8761,3 +8761,70 @@ The Buffer append is continuity-only and must be read back.
 ================================================================================
 END SESSION RECONCILIATION — 2026-12-29
 ================================================================================
+
+
+================================================================================
+SESSION RECONCILIATION — 2026-12-29 — I.68 ALTERNATIVE LOW-ENDPOINT AUDIT
+CLASSIFICATION: SUPPLEMENTAL ANALYTIC AUDIT; NO GLOBAL STATUS PROMOTION.
+================================================================================
+
+NEW AUDIT ARTIFACT
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-I68-LOW-ENDPOINT-L1-ALT-INDEPENDENT-AUDIT-2026-12-29-v0.1.txt
+Audit commit: 0da7f0215d08cec3c43017308bc0494714aa2bc4
+Audit blob SHA-1: d62f379f87f0c8f7bd57c55829fe133823266b89
+
+EVIDENCE REGISTRY
+GOVERNANCE/CONTINUITY/OI-RL-027-EVIDENCE-REGISTRY.json
+Artifact/event ID: S812-I68-LOW-ENDPOINT-L1-ALT-AUDIT-2026-12-29
+Registry blob after read-back:
+e796b9a6dccdbfe2cc76f1ddf5fad3064b875c74
+
+MATHEMATICAL RESULT
+The alternative Buffer derivation L1_alt has received a standalone
+analytic audit. For d>=3, n=d-1, 0<kappa<2*ln(d), and every s in
+I=[kappa/2,(kappa/2+ln(d))/2] for which the low branch is nonempty
+(h(1/d)<=s), the exact source endpoint satisfies:
+G(s,1/d)>=L1_alt(d,kappa)>0,
+
+where:
+beta_min=(1-x0)/n,
+Delta=x_min-1/d,
+y_min=(n-1)*beta_min/(1-beta_min),
+v_min=h(y_min)+y_min*ln(n-1),
+A=ln((1-beta_min)/beta_min),
+R_max=x0/beta_min,
+phi(z)=(ln(z)-1+1/z)/(ln(z))^2,
+H_star=min{beta_min/2, Delta/(2*n), n*v_min/(2*d*A)},
+
+and:
+L1_alt=d*phi(2*R_max)*Delta*H_star^2/2.
+
+The audit proves:
+- G(s,beta_s)=0;
+- p>t>q on the whole low branch;
+- p-t>=(n-1)*(x_s-1/d)/n>=Delta/2;
+- v>=v_min/2 and q>=beta_s/2 on the short segment;
+- phi is positive and decreasing;
+- G'(s,t)>=d*phi(2*R_max)*Delta*(t-beta_s);
+- G is increasing on the whole low branch;
+- t=1/d is admissible in exact K_far whenever the low branch
+  is nonempty, using r0<=(x_min-1/d)/2.
+
+SCOPE AND LIMITATIONS
+This L1_alt is an alternative low-endpoint estimate. It is not
+the original L1 formula in the Theorem 2 audit. The original
+candidate comparison chain remains a separate obligation.
+No high-branch L2 proof, uniform P_min, or global epsilon_far
+lower bound follows from this audit alone.
+I.68 remains globally OPEN.
+No new research checkpoint, Worklist promotion, Active State
+scientific-status promotion, Frozen Core/Frozen Architecture
+change, or architecture integration.
+
+The audit was created and read back exactly. Evidence Registry
+artifact and verification event were appended and read back.
+No primary proof, checkpoint, index or Worklist was modified.
+================================================================================
+END SESSION RECONCILIATION — 2026-12-29
+================================================================================
