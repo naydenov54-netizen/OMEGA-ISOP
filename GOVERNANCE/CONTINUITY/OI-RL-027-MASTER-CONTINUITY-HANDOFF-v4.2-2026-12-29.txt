@@ -214,6 +214,31 @@ Never identify delta_spec with delta_spec^(pad) without proof.
 
 5. S8.12-10 / epsilon_far PARTIAL RESULTS AND LIMITS
 
+Established structural facts and limitations:
+
+D(q||alpha_s)=(x_s-t)*L_s
+L_s=ln(x_s/y_s)
+
+G(s,t)=B(x_s)-B(t)-(1-t)^2*||z-u_n||^2
+B(v)=v^2+(1-v)^2/n
+
+The scalar estimate:
+||z-u_n||^2<=D(z||u_n)
+is established.
+
+The capped-tail envelope has an exact finite-index / one-scalar
+structure. For each fixed branch (k,m), the scalar entropy equation
+has at most one admissible root.
+
+For n>=3, F_n has exactly one inflection point; global concavity is
+false. For n=2, strict concavity is established.
+
+Do not use the invalid inequalities:
+F_n(v)<=exp(-v)
+(the correct direction is F_n(v)>=exp(-v)), or
+F_n(v)<=1/n+(2/n)*(ln(n)-v)
+(the proposed global linear upper bound is refuted).
+
 The following scoped results are established in their stated domains:
 
 d=4, kappa=1:
@@ -266,9 +291,24 @@ and:
 
 D_n(t,w)=H_(n+1)(x)-(1-t)*H_n(w)
 
-With the constants alpha_n, c_n, b_n, q_n, beta_n, A_n, B_n,
-C_Q, C_x, L_m, C_H, gamma_n and rho_n defined in the canonical
-proof, the local theorem establishes:
+The constants are:
+
+alpha_n=n^2/sqrt((n+1)^3*(n-1))
+c_n=(n-1)/(2*n)
+b_n=n*(n-2)/(2*(n+1)*(n-1))
+q_n=n/(n+1)
+beta_n=n^2/(2*(n-1))
+A_n=2*(n+1)^4/(3*n^2)
+B_n=2*n^4/(3*(n-1)^2)
+C_Q=max(A_n,beta_n+q_n*B_n)
+C_x=2*n*C_Q/(n+1)^2
+L_m=384*m^2+128*m
+C_H=(n*L_(n+1)+L_n)/2
+gamma_n=min(1/n,c_n*alpha_n-b_n)
+rho_n=min(1/[2*(n+1)],alpha_n^2/(2*C_x),
+          gamma_n/[2*(c_n*C_x/alpha_n+C_H)])
+
+The local theorem establishes:
 
 D_n(t,w)>=gamma_n*r/2>0
 
