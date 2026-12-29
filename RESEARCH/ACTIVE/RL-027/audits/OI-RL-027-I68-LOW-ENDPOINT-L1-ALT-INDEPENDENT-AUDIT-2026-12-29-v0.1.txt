@@ -1,0 +1,363 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10 / I.68
+SUPPLEMENTAL INDEPENDENT MATHEMATICAL AUDIT
+ALTERNATIVE LOW-ENDPOINT ESTIMATE L1_alt
+DATE: 2026-12-29
+VERSION: v0.1
+CLASSIFICATION: PROVED UNDER STATED CONDITIONS
+TYPE: SUPPLEMENTAL ANALYTIC AUDIT; NOT A RESEARCH CHECKPOINT
+
+======================================================================
+1. SCOPE AND RESULT
+======================================================================
+
+This audit checks the alternative low-endpoint estimate L1_alt
+recorded in CURRENT-CHAT-BUFFER.txt on 2026-12-29.
+
+It is distinct from the original L1 formula in the Theorem 2
+candidate audit v0.1. It is not a silent replacement of that
+candidate formula and does not establish the full Theorem 2.
+
+Set:
+  d>=3
+  n=d-1
+  0<kappa<2*ln(d)
+  s0=kappa/2
+  s1=(s0+ln(d))/2
+  I=[s0,s1].
+
+For s in I, let x_s be the unique solution in (1/d,1) of:
+  f_d(x_s)=s,
+  f_d(x)=h(x)+(1-x)*ln(n).
+
+Put:
+  x0=x_(s0)
+  x_min=x_(s1)
+  beta_s=(1-x_s)/n
+  beta_min=(1-x0)/n
+  Delta=x_min-1/d
+  y_min=(n-1)*beta_min/(1-beta_min)
+  v_min=h(y_min)+y_min*ln(n-1)
+  A=ln((1-beta_min)/beta_min)
+  R_max=x0/beta_min
+  phi(z)=(ln(z)-1+1/z)/(ln(z))^2
+
+and:
+  H_star=min{
+    beta_min/2,
+    Delta/(2*n),
+    n*v_min/(2*d*A)
+  }.
+
+Then H_star>0. Define:
+  L1_alt(d,kappa)
+    = d*phi(2*R_max)*Delta*H_star^2/2.
+
+For every s in I for which the low branch is nonempty,
+equivalently h(1/d)<=s, the original S8.12-10 objective obeys:
+  G(s,1/d)>=L1_alt(d,kappa)>0.
+
+The result is a low-endpoint estimate only. It does not by
+itself bound the minimum over a nonempty high branch.
+
+======================================================================
+2. EXACT SOURCE DEFINITIONS AND INITIAL POINT
+======================================================================
+
+Use the source definitions:
+  v(s,t)=(s-h(t))/(1-t)
+  G(s,t)=F_d(s)-t^2-(1-t)^2*F_n(v(s,t)).
+
+The entropy-purity optimizer in dimension n has spectrum:
+  alpha_n(v)=(a,b,...,b),
+  b=(1-a)/(n-1),
+  h(a)+(1-a)*ln(n-1)=v.
+
+For t on the low path define:
+  p=(1-t)*a
+  q=(1-t)*b.
+
+At t=beta_s, the normalized residual spectrum is the
+n-dimensional probability vector:
+  (x_s/(1-beta_s),
+   beta_s/(1-beta_s),...,
+   beta_s/(1-beta_s)).
+
+Its tail mass is:
+  y_s=(n-1)*beta_s/(1-beta_s).
+
+Therefore:
+  v(s,beta_s)=h(y_s)+y_s*ln(n-1).
+
+At the same point:
+  p=x_s,
+  q=beta_s.
+
+The full d-dimensional entropy optimizer is
+  (x_s,beta_s,...,beta_s),
+so:
+  G(s,beta_s)
+   =F_d(s)-x_s^2-n*beta_s^2
+   =0.
+
+Since x_s<=x0:
+  beta_s>=beta_min>0.
+
+Also x_s>1/d implies beta_s<1/d and:
+  beta_min<1/d,
+  A>ln(n)>0,
+  R_max>1.
+
+The map
+  y -> h(y)+y*ln(n-1)
+is strictly increasing on (0,(n-1)/n), because its
+derivative is ln((n-1)*(1-y)/y)>0.
+As beta_s>=beta_min, it follows that:
+  v(s,beta_s)>=v_min>0.
+
+The vector defining v(s,beta_s) has n positive entries.
+It is nonuniform because x_s>1/d. Hence:
+  v(s,beta_s)<ln(n).
+
+======================================================================
+3. LOW-PATH DIFFERENTIAL IDENTITIES
+======================================================================
+
+Assume the low branch is nonempty:
+  h(1/d)<=s.
+
+For beta_s<=t<=1/d, binary entropy is increasing on this
+interval, so:
+  h(t)<=h(1/d)<=s,
+and v(s,t)>=0.
+
+The tail entropy v remains at most ln(n). To see this,
+at t=beta_s it is strictly below ln(n). Whenever
+0<=v<=ln(n) and t<=1/d:
+  v+ln(t/(1-t))<=ln(n)-ln(n)=0.
+Since:
+  v'=[v+ln(t/(1-t))]/(1-t),
+the derivative is nonpositive. Thus v does not increase
+above its initial value and remains in [0,ln(n)].
+
+Differentiating the entropy equation for a gives:
+  a'=v'/ln(q/p).
+
+Using:
+  v'=[v+ln(t/(1-t))]/(1-t),
+  v=-a*ln(a)-(1-a)*ln(b),
+and p=(1-t)*a, q=(1-t)*b, direct simplification yields:
+  p'=-ln(t/q)/ln(p/q).
+
+Since:
+  p+(n-1)*q=1-t,
+differentiation gives:
+  q'=-ln(p/t)/[(n-1)*ln(p/q)].
+
+These identities hold in the strict interior p>t>q.
+At the initial point t=beta_s, q=t and p=x_s>t;
+the right derivatives are obtained by continuity:
+  p'=0,
+  q'=-1/(n-1)<0.
+
+======================================================================
+4. GLOBAL SIGN CONTROL ON THE LOW BRANCH
+======================================================================
+
+We prove:
+  p>t>q
+for beta_s<t<=1/d, and:
+  p-t >= (n-1)*Delta_s/n,
+where:
+  Delta_s=x_s-1/d >= Delta.
+
+Immediately after t=beta_s, q<t and p>t by continuity.
+As long as p>t>q, the differential identities show q'<0.
+Thus q<=beta_s.
+
+If p=t were to occur for the first time at some
+t in (beta_s,1/d], use the normalization identity:
+  p+(n-1)*q=1-t.
+
+At that point:
+  p-t=1-2*t-(n-1)*q
+      >=1-2/d-(n-1)*beta_s
+      =(n-1)*(x_s-1/d)/n
+      =(n-1)*Delta_s/n
+      >0,
+a contradiction to p=t.
+
+Therefore p>t>q throughout the strict low-branch interior.
+The same normalization calculation at every such t gives:
+  p-t>=1-2*t-(n-1)*beta_s
+      >=(n-1)*Delta_s/n
+      >=Delta/2,
+because n>=2.
+
+Consequently:
+  ln(t/q)>0
+and:
+  G'(s,t)=2*ln(t/q)*(Lam(p,q)-Lam(t,q))>0,
+where:
+  Lam(u,q)=(u-q)/ln(u/q).
+
+Thus G is increasing on the whole low branch, not merely
+on the short initial segment used for the quantitative estimate.
+
+======================================================================
+5. UNIFORM CONTROL ON THE SHORT INITIAL SEGMENT
+======================================================================
+
+First, for beta_s<=t<=1/d:
+  ln((1-t)/t) is between ln(n) and A.
+
+Also:
+  0<=v(s,t)<=ln(n).
+
+Therefore:
+  |v+ln(t/(1-t))|<=A.
+Since 1-t>=n/d:
+  |v'|<=d*A/n.
+
+For beta_s<=t<=beta_s+H_star, the definition of H_star gives:
+  t-beta_s<=n*v_min/(2*d*A).
+Hence:
+  v(s,t)>=v(s,beta_s)-v_min/2
+          >=v_min/2>0.
+
+Next, in the strict low-branch interior:
+  0<ln(p/t)<ln(p/q),
+so:
+  |q'|<1/(n-1).
+
+Using:
+  H_star<=beta_min/2
+and beta_s>=beta_min, we obtain:
+  q(t)>=beta_s-H_star/(n-1)
+       >=beta_s/2.
+
+Also p'<0 on the strict interior, so:
+  p(t)<=p(beta_s)=x_s<=x0.
+
+It follows that:
+  p/q<=2*x0/beta_min=2*R_max
+on the whole short segment.
+
+The segment lies inside the low branch. Indeed:
+  1/d-beta_s=(x_s-1/d)/n=Delta_s/n,
+and:
+  H_star<=Delta/(2*n)<=Delta_s/n.
+
+======================================================================
+6. LOGARITHMIC-MEAN LOWER BOUND
+======================================================================
+
+For z>1:
+  phi(z)=(ln(z)-1+1/z)/(ln(z))^2
+        =integral_0^1 (1-u)*z^(-u) du.
+
+Thus phi(z)>0.
+
+It is also strictly decreasing. Put L=ln(z)>0.
+Differentiation gives:
+  dphi/dL=[2-L-(L+2)*exp(-L)]/L^3.
+
+The function:
+  g(L)=L-2+(L+2)*exp(-L)
+satisfies:
+  g(0)=0,
+  g'(L)=1-(L+1)*exp(-L)>0
+for L>0, since exp(L)>1+L.
+Therefore dphi/dL<0.
+
+Since:
+  dLam(u,q)/du=phi(u/q),
+and:
+  t< p,
+we have:
+  Lam(p,q)-Lam(t,q)
+    =integral_t^p phi(u/q) du
+    >=phi(2*R_max)*(p-t)
+    >=phi(2*R_max)*Delta/2.
+
+The logarithmic factor satisfies:
+  ln(t/q)>=ln(t/beta_s)
+           =integral_(beta_s)^t du/u
+           >=d*(t-beta_s),
+because u<=1/d on the integration interval.
+
+Combining with the exact derivative identity:
+  G'(s,t)
+    >=2*d*(t-beta_s)*phi(2*R_max)*Delta/2
+    =d*phi(2*R_max)*Delta*(t-beta_s).
+
+Integrate from beta_s to beta_s+H_star:
+  G(s,beta_s+H_star)-G(s,beta_s)
+    >=d*phi(2*R_max)*Delta*H_star^2/2.
+
+Since G(s,beta_s)=0 and G is increasing over the entire
+low branch:
+  G(s,1/d)>=d*phi(2*R_max)*Delta*H_star^2/2.
+
+This is exactly:
+  G(s,1/d)>=L1_alt(d,kappa)>0.
+
+======================================================================
+7. FAR-SET ENDPOINT ADMISSIBILITY
+======================================================================
+
+The source radius satisfies:
+  r0<= (x_min-1/d)/2=Delta/2.
+
+For every s in I:
+  x_s>=x_min.
+
+Therefore:
+  x_s-r0
+    >=x_min-Delta/2
+    =(x_min+1/d)/2
+    >1/d.
+
+So the low endpoint t=1/d satisfies the far-set upper
+constraint t<=x_s-r0. Its other constraints are exactly
+h(1/d)<=s and s in I, the latter already being fixed.
+
+Thus, whenever the low branch is nonempty, t=1/d is an
+admissible endpoint of the exact source-defined K_far.
+
+======================================================================
+8. CLASSIFICATION AND LIMITATIONS
+======================================================================
+
+PROVED UNDER STATED CONDITIONS:
+- The alternative L1_alt formula is analytically valid.
+- The proof uses the original unconstrained F_n(v) tail envelope.
+- The derivative sign is controlled on the entire low branch.
+- The quantitative estimate is obtained on a short initial
+  segment and transferred to t=1/d by monotonicity.
+- The endpoint t=1/d belongs to the exact K_far whenever
+  the low branch is nonempty.
+
+NOT ESTABLISHED BY THIS AUDIT:
+- The original candidate L1 formula from Theorem 2.
+- The high-branch L2 estimate or a uniform P_min.
+- A global lower bound for epsilon_far from L1_alt alone.
+- Global I.68 closure or arbitrary-d uniformity beyond the
+  exact parameter dependence of this low-endpoint expression.
+
+This is a supplemental analytic audit, not a research checkpoint.
+No Checkpoint Ledger change.
+No overall I.68/S8.12 status promotion.
+No Frozen Core/Frozen Architecture change.
+No architecture integration.
+
+SOURCE REFERENCES:
+- Theorem 2 candidate definitions and exact derivative identity:
+  RESEARCH/ACTIVE/RL-027/audits/
+  OI-RL-027-I68-THEOREM-2-GLOBAL-EPSILON-FAR-CANDIDATE-INDEPENDENT-AUDIT-2026-12-28-v0.1.txt
+  Git blob SHA-1: 331239e1eba88bcdc16ecbeff1471181498a48fd
+- The alternative derivation was recorded in the full
+  CURRENT-CHAT-BUFFER.txt before this audit; the audit above
+  supplies the independent algebraic and analytic derivation.
+
+END OF SUPPLEMENTAL AUDIT
