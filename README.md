@@ -54,7 +54,7 @@ OPEN -> PROOF AUDIT -> CLOSED -> CERTIFICATE
 - При конфликт проверявай първичните доказателства и live repository.
 
 ПОСТОЯНЕН ПОТРЕБИТЕЛСКИ MASTER CONTINUITY HANDOFF:
-GOVERNANCE/CONTINUITY/OI-RL-027-MASTER-CONTINUITY-HANDOFF-v4.2-2026-12-29.txt
+GOVERNANCE/CONTINUITY/OI-RL-027-MASTER-CONTINUITY-HANDOFF-v4.3-2026-12-29.txt
 
 Отделни GitHub номерации (не се смесват): Permanent Handoff Protocol content v1.2; Current Chat Buffer v2.0; Active Research Register v4.4; Research Handoff v5.15.
 Исторически Research Handoff v5.3-v5.14 са архивирани в RESEARCH/ARCHIVE/RL-027/HANDOFFS/INDEX.txt; старите пътища съдържат архивни указатели.
