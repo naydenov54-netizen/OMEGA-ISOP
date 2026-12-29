@@ -1,0 +1,214 @@
+OMEGA-ISOP
+RL-027 / S8.12 / S812-10 / I.68
+SUPPLEMENTAL MATHEMATICAL AUDIT
+OBSTRUCTION TO A UNIFORM HIGH-BRANCH P_min
+FIXED INSTANCE: d=4, kappa=1
+DATE: 2026-12-29
+VERSION: v0.1
+CLASSIFICATION: REFUTED (UNIFORM P_min CONDITION ONLY)
+TYPE: EXACT ANALYTIC COUNTEREXAMPLE TO A PROOF CONDITION;
+      NOT A REFUTATION OF THEOREM 2
+
+======================================================================
+1. CLAIM TESTED
+======================================================================
+
+The Buffer-only conditional high-endpoint route for L2 assumes
+that on the full high-branch endpoint segment one can prove:
+  t-p>=P_min>0
+uniformly.
+
+This audit tests that condition on the exact source-defined
+S8.12-10 far set for the fixed admissible instance:
+  d=4,
+  kappa=1.
+
+The conclusion is:
+There is no strictly positive uniform P_min on the full
+high-branch domain for this instance.
+
+This does NOT refute:
+- the original Theorem 2 candidate;
+- its original L2=c*r/2 route;
+- positivity of G on the high branch;
+- the possibility of a separate quadratic or boundary-layer
+  estimate near t=1/2.
+
+It refutes only the stronger uniform-separation hypothesis
+t-p>=P_min>0 when required on the entire high branch.
+
+======================================================================
+2. EXACT PARAMETER INTERVAL
+======================================================================
+
+For d=4:
+  n=3,
+  s0=kappa/2=1/2,
+  s1=(1/2+ln(4))/2=1/4+ln(2).
+
+The entropy interval is:
+  I=[1/2,1/4+ln(2)].
+
+The point:
+  s=ln(2)
+belongs to I, since:
+  1/2<ln(2)<1/4+ln(2).
+
+The first inequality follows from ln(2)>1/2.
+No endpoint approximation is used.
+
+The entropy envelope is:
+  f_4(x)=h(x)+(1-x)*ln(3).
+
+It is strictly decreasing for x>1/4, since:
+  f_4'(x)=ln((1-x)/(3*x))<0.
+
+At x=3/4:
+  f_4(3/4)=2*ln(2)-(1/2)*ln(3)
+          =ln(2)+(1/2)*ln(4/3)
+          >ln(2).
+
+Since f_4 is strictly decreasing on (1/4,1), the unique
+solution x_s of f_4(x_s)=ln(2) satisfies:
+  x_s>3/4.
+
+For the upper entropy endpoint:
+  s1=1/4+ln(2).
+Also:
+  f_4(3/4)<s1
+is equivalent to:
+  (1/2)*ln(4/3)<1/4,
+i.e. ln(4/3)<1/2.
+This follows from 4/3<sqrt(e), for example using e>1+1+1/2=5/2>16/9.
+
+Since f_4 is decreasing:
+  x_min=x_(s1)<3/4.
+
+======================================================================
+3. THE FAR-SET UPPER CONSTRAINT
+======================================================================
+
+The exact source radius satisfies:
+  r0<= (x_min-1/4)/2,
+by its defining minimum.
+
+Since x_min<3/4:
+  r0<1/4.
+
+Together with x_s>3/4:
+  x_s-r0>1/2.
+
+Therefore the point:
+  (s,t)=(ln(2),1/2)
+satisfies the far-set upper constraint:
+  t<=x_s-r0.
+
+It also satisfies:
+  s in I,
+  t>=1/d=1/4,
+  h(t)=h(1/2)=ln(2)=s.
+
+Hence:
+  (ln(2),1/2) belongs to the exact K_far(1).
+
+In particular, this is not merely a limiting point outside
+the feasible set. It is an admissible point of K_far.
+
+======================================================================
+4. EXACT EVALUATION OF p AND q
+======================================================================
+
+At the selected point:
+  v=(s-h(t))/(1-t)
+   =(ln(2)-ln(2))/(1/2)
+   =0.
+
+The dimension-three entropy-purity optimizer at zero entropy
+is:
+  alpha_3(0)=(1,0,0).
+
+Thus, with:
+  p=(1-t)*a,
+  q=(1-t)*b,
+  a=1,
+  b=0,
+
+we obtain:
+  p=1/2,
+  q=0,
+  t=1/2.
+
+Therefore:
+  t-p=0.
+
+No strictly positive constant can satisfy:
+  t-p>=P_min>0
+on the entire high branch for this fixed instance.
+
+The logarithmic-mean derivative formula is interpreted by
+the appropriate boundary limit at q=0; the obstruction
+here concerns only the proposed positive separation condition.
+
+======================================================================
+5. CONSEQUENCE FOR THE CONDITIONAL L2 ROUTE
+======================================================================
+
+The Buffer-only conditional estimate:
+  -G'(s,t)>=2*P_min*psi(1+d*P_min)
+and:
+  G(s,x_s-r0)>=2*r0*P_min*psi(1+d*P_min)
+
+requires a uniform P_min>0 on the complete integration segment.
+
+The exact feasible point above shows that such a P_min
+cannot hold uniformly on the full high-branch domain for
+d=4,kappa=1.
+
+Therefore that conditional L2 route cannot be promoted
+to a global high-branch estimate in its present form.
+
+A valid repair must do at least one of the following:
+1. isolate a boundary layer around (s,t)=(ln(2),1/2)
+   and prove a separate quantitative estimate there;
+2. derive a nonuniform lower bound for t-p and integrate
+   it with its exact dependence on s and t;
+3. split the parameter domain into subdomains that exclude
+   the degeneracy and separately handle the transition.
+
+No such repair is asserted in this audit.
+
+======================================================================
+6. CLASSIFICATION AND GOVERNANCE
+======================================================================
+
+REFUTED:
+The existence of a single strictly positive uniform P_min
+for t-p over the entire high-branch domain, in the fixed
+instance d=4,kappa=1.
+
+NOT REFUTED:
+- Theorem 2;
+- the original candidate L2 formula;
+- high-branch positivity of G;
+- a quadratic or boundary-layer estimate;
+- uniform P_min on a strictly restricted subdomain that
+  excludes the degeneracy.
+
+This is a supplemental analytic obstruction audit.
+It is not a research checkpoint.
+It does not close or refute global I.68.
+No Worklist promotion.
+No Active State scientific-status promotion.
+No Frozen Core/Frozen Architecture change.
+No architecture integration.
+
+SOURCE REFERENCES:
+- Exact K_far, f_d and G definitions:
+  RESEARCH/ACTIVE/RL-027/audits/
+  OI-RL-027-I68-THEOREM-2-GLOBAL-EPSILON-FAR-CANDIDATE-INDEPENDENT-AUDIT-2026-12-28-v0.1.txt
+  Git blob SHA-1: 331239e1eba88bcdc16ecbeff1471181498a48fd
+- Conditional P_min route and its limitations:
+  GOVERNANCE/CONTINUITY/CHAT-BUFFER/CURRENT-CHAT-BUFFER.txt
+  preceding 2026-12-29 I.68 Theorem 2 / L1-L2 reconciliation.
+
+END OF AUDIT
