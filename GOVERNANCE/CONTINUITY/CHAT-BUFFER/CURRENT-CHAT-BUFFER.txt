@@ -9595,3 +9595,100 @@ NEXT:
 ================================================================================
 END SESSION ADDENDUM — 2026-12-30 — INDEPENDENT L1 INEQUALITY AUDIT
 ================================================================================
+
+
+================================================================================
+SESSION ADDENDUM — 2026-12-30 — SPECTRAL BRANCH EXISTENCE FOR LOW-ENDPOINT L1
+================================================================================
+
+The previous L1 audit was conditional on existence/smoothness of the
+entropy-constrained tail branch. The following construction supplies it
+on the low-endpoint interval, including the boundary case s=h(1/d).
+
+Fix s with h(1/d)<=s and t in [beta_s,1/d].
+Put R=1-t and
+q=(R-p)/(n-1).
+
+Define
+Psi_t(p)=-p*ln(p)-(n-1)*q*ln(q),
+for R/n<=p<=R, with 0*ln(0)=0.
+
+Endpoint values:
+Psi_t(R/n)=R*ln(n),
+Psi_t(R)=0.
+
+For R/n<p<R:
+dPsi_t/dp=-ln(p/q)<0.
+Thus Psi_t is strictly decreasing and each target tail entropy
+strictly between 0 and R*ln(n) has exactly one solution p,
+with q=(R-p)/(n-1)>0 and p>q.
+
+Target tail entropy:
+E(t)=s-h(t).
+
+Lower bound:
+h is increasing on [0,1/d] (since 1/d<=1/3<1/2).
+For t<1/d:
+h(t)<h(1/d)<=s,
+so E(t)>0.
+At t=1/d, E>=0; equality is possible precisely when s=h(1/d).
+
+Upper bound:
+At t=beta_s, the tail coordinates are
+(x_s,beta_s,...,beta_s), with x_s>beta_s.
+They are not uniform, so their entropy is strictly less than
+the maximum (1-beta_s)*ln(n).
+Equivalently:
+f_d(beta_s)>s,
+where f_d(t)=h(t)+(1-t)*ln(n).
+
+On [beta_s,1/d], f_d is increasing because
+f_d'(t)=ln((1-t)/(n*t))>=0.
+Hence
+f_d(t)>=f_d(beta_s)>s,
+which is equivalent to
+E(t)<(1-t)*ln(n).
+
+Therefore for every beta_s<=t<1/d there is a unique interior
+solution:
+(1-t)/n<p(t)<1-t,
+q(t)>0,
+p(t)>q(t).
+
+At t=beta_s the solution is p=x_s, q=beta_s.
+Since dPsi_t/dp=-ln(p/q) is nonzero in the interior,
+the implicit function theorem gives smoothness and the
+previously used derivative formulas:
+p'(t)=-ln(t/q)/ln(p/q),
+q'(t)=-ln(p/t)/[(n-1)*ln(p/q)].
+
+Boundary t=1/d:
+- If s>h(1/d), the solution remains interior and q>0.
+- If s=h(1/d), the target E(1/d)=0, and the unique continuous
+  extension is p=1-1/d, q=0.
+  Derivative formulas are not asserted at this boundary point.
+  The monotonicity G_t>=0 is used only for t<1/d; continuity
+  of G supplies the endpoint inequality.
+
+CONCLUSION:
+The spectral branch existence, uniqueness, interior smoothness,
+and boundary extension needed by the low-endpoint L1 argument
+are now explicitly constructed for the admissible low endpoint.
+
+SCOPE:
+This closes the stated branch-existence gap for the low-endpoint
+argument only. It does not prove a high-endpoint L2, does not
+recover C22, and does not close Theorem 2 or I.68.
+No status change or research checkpoint is authorized.
+
+NEXT:
+1. Recheck the branch construction against the exact original
+   definitions of G and F_n.
+2. Independently derive/audit the high-endpoint bound.
+3. Recover the exact source definition of C22.
+4. Proceed to global assembly only after both endpoint estimates
+   and their domains are proved.
+
+================================================================================
+END SESSION ADDENDUM — 2026-12-30 — SPECTRAL BRANCH EXISTENCE
+================================================================================
