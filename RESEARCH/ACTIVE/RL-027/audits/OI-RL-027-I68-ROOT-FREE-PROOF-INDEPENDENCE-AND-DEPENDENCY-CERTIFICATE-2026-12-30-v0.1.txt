@@ -1,0 +1,281 @@
+OMEGA-ISOP / RL-027 / S8.12 / I.68
+ROOT-FREE PROOF INDEPENDENCE AND DEPENDENCY CERTIFICATE
+DATE: 2026-12-30
+VERSION: v0.1
+LANGUAGE: Bulgarian
+
+CLASSIFICATION:
+INDEPENDENT WITH RESPECT TO THE MISSING ORIGINAL THEOREM 2 PROOF PATH,
+CONDITIONAL ON THE ESTABLISHED S8.12 ENTROPY-PURITY ENVELOPE AND THE
+CANONICAL S8.12-10 DEFINITION OF epsilon_far.
+THIS IS A DEPENDENCY CERTIFICATE, NOT AN EXTERNAL MATHEMATICAL REVIEW
+AND NOT AN I.68 STATUS PROMOTION.
+
+======================================================================
+0. ЦЕЛ НА СЕРТИФИКАТА
+======================================================================
+
+Въпросът не е да се възстанови историческият 14-разделен Theorem 2.
+Въпросът е дали root-free proof v1.0 доказва същата точна цел
+epsilon_far(d,kappa)>=L_exp(d,kappa)>0, без да използва липсващия
+оригинален Theorem 2 или неговите вътрешни етикети C09/C15-C25.
+
+Този сертификат проверява dependency graph на root-free proof v1.0.
+Той не удостоверява автоматично всяка аналитична стъпка като
+външно рецензирана.
+
+======================================================================
+1. LIVE REPOSITORY SNAPSHOT
+======================================================================
+
+Repository: naydenov54-netizen/OMEGA-ISOP
+Branch: main
+Live HEAD, проверен чрез GitHub branch API:
+bc9978374a24eaf715371fb9a0dfe3d738bb3daa
+
+Primary root-free proof:
+RESEARCH/ACTIVE/RL-027/proofs/
+OI-RL-027-I68-ROOT-FREE-EXPLICIT-EPSILON-FAR-PROOF-2026-12-30-v1.0.txt
+Blob SHA-1:
+5c5fbe5fb81b293a3bf045619329abd07d38020b
+
+Existing adversarial audit of that proof:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-I68-ROOT-FREE-EXPLICIT-EPSILON-FAR-INDEPENDENT-ADVERSARIAL-AUDIT-2026-12-30-v0.1.txt
+Blob SHA-1:
+a9141b4f814da24acd97cbfda3ba4fc0490623a1
+
+Canonical S8.12-10 definition source:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-S812-10-EFFECTIVE-LOCALIZATION-CANDIDATE-2026-12-18-v0.1.txt
+Blob SHA-1:
+39ec1fe6383765f1db824f9b6a417c094cbe9fd7
+
+Foundational entropy-purity envelope checkpoint:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-S8.12-STRICT-NONATTAINMENT-ENTROPY-PURITY-ENVELOPE-FULL-RANK-MARGINAL-2026-12-09-v0.1.txt
+Blob SHA-1:
+df50f00eca9d60c94d0c0ef5b0d3d85121f050c5
+
+Independent dependency audit for that envelope:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-INDEPENDENT-AUDIT-3-PURITY-ENVELOPE-ARAKI-LIE-2026-12-13-v0.1.txt
+Blob SHA-1:
+7cf97f485393928ed0951a750715ababf5a24e7e
+
+Current Worklist:
+RESEARCH/ACTIVE/RL-027/POST-AUDIT/
+OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-28-v0.40.txt
+Blob SHA-1:
+b1de5b4035dbd6a9bc29c437bd53b4cd8c92bd05
+
+======================================================================
+2. EXACT TARGET IDENTITY
+======================================================================
+
+Root-free proof v1.0 uses the same definitions as S8.12-10:
+
+n=d-1
+s0=kappa/2
+s1=(s0+ln(d))/2
+I=[s0,s1]
+
+K_far={(s,t):
+ s in I,
+ 1/d<=t<=x_s-r0,
+ h(t)<=s}
+
+v=(s-h(t))/(1-t)
+
+G(s,t)=F_d(s)-t^2-(1-t)^2*F_n(v)
+
+epsilon_far=min_{(s,t) in K_far} G(s,t),
+when K_far is nonempty; epsilon_far=+infinity otherwise.
+
+The proof retains the same far-region set, objective, and local
+radius r0 from the canonical S8.12-10 definition source. It does
+not substitute a different variational object.
+
+Its final expression is:
+L_exp(d,kappa)=min{Llow_exp,Lhigh_exp}>0,
+
+where the proof gives the complete root-free definitions in
+Sections 7-8. No entropy root or minimization over K_far appears
+in the final expression.
+
+Conclusion on target identity:
+MATCH — the root-free proof addresses the same epsilon_far object,
+not a nearby surrogate.
+
+======================================================================
+3. DEPENDENCY GRAPH
+======================================================================
+
+D1. Canonical definition of epsilon_far, K_far, G and r0.
+SOURCE: S8.12-10 effective-localization candidate, SHA above.
+ROLE: Defines the target object and its exact domain.
+STATUS: REQUIRED FOUNDATIONAL DEFINITION.
+The root-free proof restates these definitions and derives its
+estimates against this exact object.
+
+D2. Entropy-purity envelope F_m and its equality spectrum.
+SOURCE: S8.12-01 checkpoint, SHA above; independent envelope audit,
+SHA above.
+ROLE: Establishes
+F_m(s)=x_m(s)^2+(1-x_m(s))^2/(m-1),
+with the unique maximizing spectrum alpha_m(s), up to permutation.
+ROLE IN ROOT-FREE PROOF:
+- supplies the meaning and equality structure of F_d and F_n;
+- supports the tail extremizer representation used in the proof;
+- supplies the canonical spectral envelope, not any quantitative
+  L1/L2 estimate from the missing Theorem 2.
+STATUS: REQUIRED FOUNDATIONAL MATHEMATICAL DEPENDENCY.
+
+D3. Root-free endpoint reduction.
+SOURCE: root-free proof v1.0, Section 4.
+The proof derives the exact G_t identity from the tail entropy
+constraint and establishes the sign of G_t on each relevant branch.
+It then treats low/high branches and admissible endpoints, including
+the h(t)<=s restriction and empty-component cases.
+STATUS: DERIVED IN THE ROOT-FREE PROOF; DOES NOT IMPORT THE OLD
+THEOREM 2 ENDPOINT CLAIM AS A BLACK BOX.
+
+D4. Low-endpoint lower bound.
+SOURCE: root-free proof v1.0, Sections 5 and 7-9.
+The proof derives the integral estimate from G_t, constructs H_s,
+and replaces x_s-dependent constants by explicit root-free bounds.
+STATUS: DERIVED IN THE ROOT-FREE PROOF; DOES NOT USE THE ORIGINAL
+CANDIDATE L1 CONSTANT OR ITS UNRECOVERED AUXILIARY SYMBOLS.
+
+D5. High-endpoint lower bound.
+SOURCE: root-free proof v1.0, Sections 6 and 7-9.
+The proof directly derives the tail-entropy estimate, applies
+Pinsker, obtains the Hessian/Taylor chi-square estimate, and
+combines it with the B(x_s)-B(t) difference.
+STATUS: DIRECTLY DERIVED IN THE ROOT-FREE PROOF.
+It does not invoke the separate local D_n theorem as a premise.
+It does not import the original candidate L2=c*r/2.
+
+D6. Root-free constant comparisons and positivity.
+SOURCE: root-free proof v1.0, Sections 7-8.
+The proof derives Y, Xmin, D, Rminus, Rplus, Lminus, Lplus,
+Mminus, rho_lower, rho_upper, c_lower, Cupper, r_lower and
+H_lower, then proves the comparison directions used in L_exp.
+STATUS: DERIVED IN THE ROOT-FREE PROOF.
+The corrected derivative in Section 7.3 is the version present
+in the live proof blob.
+
+D7. Compact-slab uniformity.
+SOURCE: root-free proof v1.0, Section 10.
+This is a continuity consequence of the explicit positive formula
+on compact kappa intervals strictly inside the stated domain.
+STATUS: DERIVED IN THE ROOT-FREE PROOF; no uniformity at excluded
+outer limits or over unbounded d is claimed.
+
+D8. Worklist v0.40.
+ROLE: Governance/scope record only.
+It is not a mathematical premise for the inequality.
+
+======================================================================
+4. TEST ЗА ЗАВИСИМОСТ ОТ ОРИГИНАЛНИЯ THEOREM 2
+======================================================================
+
+Проверени са следните потенциални канали на зависимост:
+
+A. Препратка към оригиналния 14-разделен Theorem 2:
+НЕ Е НАМЕРЕНА като използвана предпоставка в root-free proof.
+
+B. Използване на C09/C15-C25 като леми или black-box твърдения:
+НЕ Е НАМЕРЕНО. Етикетите не се използват в доказателствените
+стъпки на root-free proof.
+
+C. Използване на оригиналната L1/L2 константна верига:
+НЕ Е НАМЕРЕНО. Root-free proof дефинира отделни явни константи
+и извежда ниския и високия endpoint директно.
+
+D. Скрито използване на локалния D_n v0.2:
+НЕ Е НАМЕРЕНО. Root-free proof изрично извежда високия endpoint
+чрез Pinsker и Hessian/Taylor. Local D_n proof и неговият audit
+не са предпоставки.
+
+E. Използване на общата entropy-purity envelope:
+ДА. Това е изрична и необходима базова зависимост D2, която
+предхожда и е логически отделна от липсващия Theorem 2.
+
+F. Използване на S8.12-10 дефинициите:
+ДА. Те дефинират самия обект, който се оценява. Това не е
+зависимост от доказателството на Theorem 2, а от каноничното
+поставяне на задачата.
+
+Резултат:
+Не е установен dependency path от root-free proof към
+оригиналното доказателство на Theorem 2 или към C09/C15-C25.
+Установен е отделен dependency path към S8.12-01 и към точната
+дефиниция на epsilon_far от S8.12-10.
+
+======================================================================
+5. КАКВО ТОЗИ СЕРТИФИКАТ НЕ ТВЪРДИ
+======================================================================
+
+1. Не твърди, че оригиналният 14-разделен Theorem 2 е възстановен.
+2. Не твърди, че семантичното съдържание на всяко C09/C15-C25
+   е поотделно доказано или реконструирано.
+3. Не твърди, че неизвестните оригинални леми са еквивалентни
+   на конкретни раздели от root-free proof.
+4. Не е външна рецензия от независим човешки математик.
+5. Не отменя необходимостта от независима проверка на самия
+   root-free proof като математически текст.
+6. Не повишава I.68 до CLOSED и не променя Worklist, Active State,
+   Evidence Registry, Checkpoint Ledger, Frozen Architecture или
+   Frozen Core.
+
+Това е достатъчно, за да се прекъсне цикълът на повторно търсене:
+липсващият исторически текст не е входна предпоставка на
+root-free proof. Ако бъде открит конкретен математически дефект
+или бъде показана конкретна неизведена зависимост, проверява се
+само този дефект/тази зависимост. Не се рестартира Theorem 2.
+
+======================================================================
+6. ФИНАЛЕН ВЕРДИКТ
+======================================================================
+
+DEPENDENCY CLASSIFICATION:
+INDEPENDENT WITH RESPECT TO THE ORIGINAL THEOREM 2 PROOF PATH.
+
+FOUNDATIONAL DEPENDENCIES:
+- S8.12-01 entropy-purity envelope theorem;
+- exact S8.12-10 definition of epsilon_far, K_far, G and r0.
+
+NOT REQUIRED:
+- missing original 14-section Theorem 2;
+- labels C09/C15-C25;
+- original candidate L1/L2 auxiliary constant chain;
+- local D_n v0.2 proof and its audit.
+
+MATHEMATICAL STATUS:
+The root-free proof remains a complete candidate proof artifact
+subject to a genuinely independent mathematical review.
+The dependency audit finds no need to recover or re-prove the
+missing original Theorem 2.
+
+I.68 REMAINS OPEN.
+No checkpoint or scientific status promotion is made.
+
+======================================================================
+7. NON-LOOP RULE FOR FUTURE SESSIONS
+======================================================================
+
+Do not restart recovery of the original Theorem 2 or C09/C15-C25.
+
+Reopen that historical source question only if an auditor identifies
+a precise step in root-free proof that:
+(a) is not proved in root-free proof;
+(b) is not covered by S8.12-01 or the canonical S8.12-10 definitions;
+and
+(c) is explicitly dependent on one of the missing original claims.
+
+Otherwise continue from root-free proof v1.0 and this certificate.
+The next mathematical review must target the root-free proof itself,
+not reconstruct the old proof again.
+
+END OF CERTIFICATE
