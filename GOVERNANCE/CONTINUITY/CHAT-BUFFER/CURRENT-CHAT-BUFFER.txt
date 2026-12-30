@@ -9469,3 +9469,129 @@ D. Only after L1 and L2 are independently proved, perform global assembly.
 ================================================================================
 END SESSION ADDENDUM — 2026-12-30 — UNIFORM LOW-ENDPOINT L1(d,kappa)
 ================================================================================
+
+
+================================================================================
+SESSION ADDENDUM — 2026-12-30 — INDEPENDENT L1 INEQUALITY AUDIT
+================================================================================
+
+Audited the uniform low-endpoint L1 derivation recorded immediately above.
+The following inequality chain checks out, subject to the spectral-curve
+existence/smoothness condition stated below.
+
+Spectral curve:
+p(t)+(n-1)*q(t)=1-t,
+-t*ln(t)-p*ln(p)-(n-1)*q*ln(q)=s,
+with initial point t=beta_s, p=x_s, q=beta_s.
+
+At the initial point:
+x_s+(n-1)*beta_s=1-beta_s.
+
+Implicit differentiation gives:
+p'(t)=-ln(t/q)/ln(p/q),
+q'(t)=-ln(p/t)/[(n-1)*ln(p/q)].
+
+For beta_s<t<=1/d, when q<t<p:
+-1<p'(t)<0,
+-1/(n-1)<q'(t)<0.
+
+Radius admissibility:
+Delta_s=x_s-1/d.
+The identity
+1/d-beta_s=Delta_s/n
+shows
+H_s<=Delta_s/(2*n)<1/d-beta_s.
+Thus [beta_s,beta_s+H_s] lies inside [beta_s,1/d].
+
+Integrating derivative bounds:
+p(t)>=x_s-(t-beta_s)>=x_s-H_s,
+q(t)>=beta_s-(t-beta_s)/(n-1)
+     >=beta_s-H_s/(n-1)>=beta_s/2,
+using n>=2 and H_s<=beta_s/2.
+
+Also:
+x_s-beta_s=d*Delta_s/n,
+so
+p(t)-t>=x_s-beta_s-2*H_s
+       >=d*Delta_s/n-Delta_s/n
+       =Delta_s.
+In particular p(t)-t>=Delta_s/(2*n).
+
+Since q'(t)<0:
+q(t)<=beta_s<t.
+
+Logarithm bound:
+ln(t/q(t))>=ln(t/beta_s)
+             >=(t-beta_s)/t
+             >=d*(t-beta_s),
+because t<=1/d.
+
+For
+phi(z)=(ln(z)-1+1/z)/(ln(z))^2,
+phi(z)>0 and
+sign(phi'(z))=sign(2*(z-1)-(z+1)*ln(z)).
+The inequality ln(z)>=2*(z-1)/(z+1) proves phi'(z)<=0.
+Hence phi is decreasing.
+
+Since p(t)<=x_s and q(t)>=beta_s/2:
+p(t)/q(t)<=2*x_s/beta_s.
+
+Using dLam(u,q)/du=phi(u/q):
+Lam(p,q)-Lam(t,q)
+>=phi(2*x_s/beta_s)*(p-t)
+>=phi(2*x_s/beta_s)*Delta_s/(2*n).
+
+Combining with
+G_t=2*ln(t/q)*(Lam(p,q)-Lam(t,q)):
+G_t>=d*phi(2*x_s/beta_s)*Delta_s*(t-beta_s)/n
+on [beta_s,beta_s+H_s].
+
+Integration and G(s,beta_s)=0 yield:
+G(s,beta_s+H_s)
+>=d*phi(2*x_s/beta_s)*Delta_s*H_s^2/(2*n).
+
+On the remainder up to 1/d:
+q(t)<=beta_s<t,
+and p(t)>=(1-t)/n>=t,
+because p is the largest of the n tail coordinates and t<=1/d.
+Thus G_t>=0 and
+G(s,1/d)>=G(s,beta_s+H_s).
+
+Uniform comparisons:
+x_min<=x_s<=x0,
+beta_s>=beta0,
+Delta_s>=Delta_min,
+H_s>=H_*,
+2*x_s/beta_s<=2*x0/beta0,
+phi(2*x_s/beta_s)>=phi(2*x0/beta0).
+
+Therefore the recorded L1(d,kappa) formula follows.
+
+AUDIT CONCLUSION:
+No algebraic or inequality error was found in the audited chain.
+
+EXPLICIT QUALIFICATION:
+This audit is conditional on the existence, positivity, ordering q<t<p,
+and differentiability of the entropy-constrained spectral branch
+(p(t),q(t)) throughout the interval [beta_s,1/d].
+The branch construction and its global admissibility must be included
+or cited explicitly in the full proof; they must not remain hidden
+assumptions.
+
+SCOPE:
+- The uniform low-endpoint L1 estimate is independently audited.
+- No high-endpoint L2 has been proved.
+- No C22 source definition has been recovered.
+- No global K_far lower bound has been proved.
+- Theorem 2 and I.68 remain OPEN.
+- This is a continuity/buffer addendum, not a research checkpoint.
+
+NEXT:
+1. Make the spectral-curve existence/smoothness argument explicit.
+2. Independently derive and audit the high-endpoint bound.
+3. Recover the exact source definition of C22.
+4. Only then attempt global assembly.
+
+================================================================================
+END SESSION ADDENDUM — 2026-12-30 — INDEPENDENT L1 INEQUALITY AUDIT
+================================================================================
