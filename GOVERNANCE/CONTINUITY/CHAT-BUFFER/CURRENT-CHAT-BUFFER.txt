@@ -9914,3 +9914,221 @@ Active State status change, or Frozen Architecture/Core change.
 ================================================================================
 END SESSION ADDENDUM — 2026-12-30 — HIGH-ENDPOINT D_n TRANSFER AUDIT
 ================================================================================
+
+
+================================================================================
+SESSION ADDENDUM — 2026-12-30 — C03 AND C22 ADVERSARIAL RECHECK
+================================================================================
+
+LIVE STATE AT WRITE:
+Branch: main
+HEAD before this buffer update:
+899e720db1e850892413fb0ffa0f8d4734ebf1a8
+Buffer blob before update:
+63252b62c2b6c15f0931a8e86102b7ea36f78241
+This is a continuity-only mathematical audit record.
+No Active State, Worklist, Evidence Registry, checkpoint, Frozen
+Architecture/Core, or I.68 status change is authorized.
+
+PART A — C03: ENDPOINT REDUCTION
+
+Fix s in I and consider the feasible t-set:
+1/d <= t <= x_s-r0,
+h(t) <= s.
+
+For an interior spectral tail p+(n-1)q=1-t with entropy s,
+the exact derivative identity is:
+G_t=2*ln(t/q)*(Lam(p,q)-Lam(t,q)).
+For q<t, Lam(u,q) is strictly increasing in u, since
+dLam(u,q)/du=phi(u/q)>0.
+Thus sign(G_t)=sign(p-t).
+
+On the boundary p=t:
+q=(1-2t)/(n-1),
+e(t)=-2t*ln(t)-(1-2t)*ln((1-2t)/(n-1)),
+e'(t)=2*ln(q/t)<0 for 1/d<t<1/2.
+The continuous endpoint values are:
+e(1/d)=ln(d),
+e(1/2)=ln(2).
+
+At fixed t, the tail entropy is strictly decreasing in p
+for p>q, because dPsi_t/dp=-ln(p/q)<0.
+Consequently:
+s<e(t) iff p>t,
+s=e(t) iff p=t,
+s>e(t) iff p<t.
+
+If s>=ln(2), e(t) has at most one crossing e(t)=s
+on [1/d,1/2]. Therefore G_t is positive before that crossing
+and negative after it. For t>1/2, p<=1-t<t, so G_t<0.
+Thus G first increases and then decreases; its minimum on
+each feasible interval is at an endpoint.
+
+If s<ln(2), then e(t)>s throughout [1/d,1/2),
+so G_t>0 on the low branch. For t>1/2,
+p<=1-t<t, so G_t<0 on the high branch.
+The feasible set h(t)<=s may have two components.
+The low component, if nonempty, has its minimum at 1/d.
+The high component, if nonempty, has its minimum at x_s-r0.
+An inadmissible or empty branch contributes no endpoint.
+
+Boundary q=0 is handled by continuity; at t=1/2 it is
+the transition point, not an additional interior minimum.
+
+C03 CONCLUSION:
+For every nonempty feasible component, its minimum is at
+one of the admissible endpoints 1/d or x_s-r0.
+C03 is VERIFIED under the stated spectral-branch assumptions.
+This proves endpoint reduction only; it does not prove endpoint
+positivity.
+
+PART B — C22: LOCAL LINEAR DEFICIT
+
+Important logical issue checked:
+A bound for the purity deficit of an arbitrary spectrum does
+not automatically bound G from below, because G uses the
+maximum tail purity F_n(v). The correct proof applies the
+local estimate to the special spectrum whose normalized tail
+is exactly alpha_n(v). For that spectrum the actual tail purity
+equals F_n(v), so its deficit is exactly G.
+
+Define:
+v=(s-h(t))/(1-t),
+alpha_n(v)=(a,b,...,b),
+b=(1-a)/(n-1),
+z=alpha_n(v),
+A=(t,(1-t)z).
+
+Assume:
+1/d <= t <= x_s,
+h(t)<=s,
+x_s-r0 <= t <= x_s.
+
+Then H(A)=s and the tail entropy is v.
+Also, since H(z)<=ln(n):
+s=h(t)+(1-t)H(z)<=f_d(t).
+Since f_d is decreasing on [1/d,1], and f_d(x_s)=s,
+we get t<=x_s, consistently with the stated domain.
+
+Put:
+delta=ln(n)-H(z).
+The exact identity is:
+delta=[f_d(t)-f_d(x_s)]/(1-t).
+
+For t<=x_s, the derivative magnitude
+ln(n*u/(1-u)) is increasing in u. Hence:
+0<=delta<=L_s*(x_s-t)/(1-t).
+
+Since:
+1-t >= 1-x_s >= 1-x0,
+L_s<=Lmax,
+x_s-t<=r0,
+and:
+r0<=rho0^2*(1-x0)/(2*Lmax),
+we obtain:
+delta<=rho0^2/2.
+
+Pinsker gives:
+||z-u_n||_1^2<=2*delta,
+hence:
+||z-u_n||_1<=rho0.
+
+Along the segment from u_n to z, every coordinate is at most
+1/n+rho0. For D(z||u_n)=sum_i z_i*ln(n*z_i), the Hessian
+is diagonal with entries 1/z_i. Taylor's integral remainder
+therefore gives:
+delta >= [1/(2*(1/n+rho0))]*||z-u_n||_2^2.
+
+Equivalently:
+||z-u_n||_2^2<=C*delta,
+C=2*(1+n*rho0)/n.
+
+Because z=alpha_n(v), its purity is exactly F_n(v).
+Thus:
+G(s,t)=B(x_s)-B(t)-(1-t)^2*||z-u_n||_2^2,
+B(u)=u^2+(1-u)^2/n.
+
+Using the entropy bound:
+G(s,t)
+>= B(x_s)-B(t)-C*L_s*(1-t)*(x_s-t).
+
+Since t>=x_s-r0 and B'(u)=2*(d*u-1)/n:
+B(x_s)-B(t)
+>= [2*(d*(x_s-r0)-1)/n]*(x_s-t).
+
+Consequently:
+G(s,t)>=c_s(r0)*(x_s-t),
+
+where:
+c_s(r0)=2*(d*(x_s-r0)-1)/n
+        -C*L_s*(1-x_s+r0).
+
+At r0=0:
+c_s(0)=2*y_s*[(R_s-1)-(1+n*rho0)*L_s],
+y_s=(1-x_s)/n,
+R_s=x_s/y_s.
+
+By:
+n*rho0<=M_s/(2*L_s),
+M_s=R_s-1-L_s,
+we get:
+c_s(0)>=y_s*M_s>=c0,
+c0=min_{s in I} y_s*M_s.
+
+Furthermore:
+c_s(r0)=c_s(0)-(2*d/n+C*L_s)*r0.
+The definition:
+r0<=c0/[2*(2*d/n+C*Lmax)]
+therefore implies:
+c_s(r0)>=c0/2.
+
+Hence the local estimate is:
+G(s,t)>=(c0/2)*(x_s-t)
+for every t in the stated local interval and entropy-feasible
+domain.
+
+No assumption that t is the largest coordinate is needed
+for this local lemma. The proof uses only t>=1/d, the entropy
+constraint, and t<=x_s. This matters because the constructed
+spectrum (t,(1-t)*alpha_n(v)) need not have t as its largest
+coordinate. The local argument remains valid because the
+largest-coordinate property is not used in any inequality
+after t>=1/d is supplied.
+
+At t=x_s-r0, if h(t)<=s:
+G(s,x_s-r0)>=(c0/2)*r0.
+
+If this endpoint is not entropy-feasible, the corresponding
+high branch is empty and no endpoint estimate is required.
+
+C22 CONCLUSION:
+C22 is VERIFIED after making explicit that the local lemma
+is applied to the extremal-tail spectrum
+(t,(1-t)*alpha_n(v)), not inferred from a bound on an arbitrary
+spectrum. The source's initial permutation/max-coordinate
+presentation is stronger than needed; the proof itself only
+requires t>=1/d.
+
+SCOPE AND LIMITS:
+- C03 endpoint reduction: verified.
+- C22 local estimate: verified in the explicit domain above.
+- The implication to L2=c*r/2 still additionally requires
+  the separate comparisons c<=c0 and r<=r0, with their exact
+  definitions and domains. This addendum does not independently
+  re-audit those comparisons.
+- No claim is made here that C24-C25 or the complete Theorem 2
+  has been independently verified.
+- I.68 remains OPEN.
+- This is a continuity/buffer addendum, not a research checkpoint.
+
+NEXT:
+1. Independently recheck C09 and C15-C21, especially the
+   explicit parameter comparisons and endpoint domains.
+2. Then recheck C23-C25, keeping the conditional endpoint
+   admissibility explicit.
+3. Preserve the distinction between this reconstructed proof
+   and an independent audit by a different author.
+
+================================================================================
+END SESSION ADDENDUM — 2026-12-30 — C03 AND C22 ADVERSARIAL RECHECK
+================================================================================
