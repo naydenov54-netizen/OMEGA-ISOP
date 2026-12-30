@@ -10325,3 +10325,63 @@ or architecture integration is made by this continuity record.
 ================================================================================
 END SESSION ADDENDUM — 2026-12-30 — FRESH GLOBAL ENDPOINT ASSEMBLY
 ================================================================================
+
+
+================================================================================
+CORRECTION — 2026-12-30 — NORMALIZED TAIL ENTROPY IN THE LOW-BRANCH PROOF
+================================================================================
+
+A line-by-line adversarial pass found a normalization typo in the
+recorded low-endpoint branch-existence argument, including the fresh
+global endpoint assembly above.
+
+For R=1-t and q=(R-p)/(n-1), the correct tail entropy contribution
+is NOT:
+  -p*ln(p)-(n-1)*q*ln(q).
+
+That expression omits the normalization by the tail mass R and has
+incorrect endpoint values. The correct function is:
+  Psi_t(p)=
+   -p*ln(p/R)-(n-1)*q*ln(q/R).
+
+Then:
+  Psi_t(R/n)=R*ln(n),
+  Psi_t(R)=0,
+  d(Psi_t)/dp=-ln(p/q).
+
+The full entropy identity is exactly:
+  H(t,p,q,...,q)=h(t)+Psi_t(p).
+
+Thus the target equation is:
+  Psi_t(p)=s-h(t),
+and its endpoint range is exactly [0,R*ln(n)].
+The existence/uniqueness argument is consequently repaired:
+for beta_s<=t<1/d, the target lies strictly between 0 and
+(1-t)*ln(n), so there is a unique p in ((1-t)/n,1-t);
+at t=1/d and s=h(1/d), the continuous endpoint is p=1-t, q=0.
+
+The implicit derivative formulas remain unchanged:
+  p'(t)=-ln(t/q)/ln(p/q),
+  q'(t)=-ln(p/t)/[(n-1)*ln(p/q)].
+They follow directly by differentiating the full entropy identity
+at fixed s, and do not depend on the omitted normalization constant
+in the erroneous written Psi expression.
+
+Consequently:
+- the prior endpoint values for Psi were misstated;
+- the branch existence proof is valid after replacing Psi by the
+  normalized-tail expression above;
+- the derivative formulas and subsequent low-endpoint inequalities
+  are unchanged;
+- the fresh global proof draft must be read with this correction.
+
+This is a genuine presentation defect, now explicitly corrected.
+No other defect has been established by this check.
+I.68 remains OPEN pending a full adversarial audit of the corrected
+global assembly and clarification whether root-defined constants
+satisfy the Worklist's "elementary explicit" requirement.
+No checkpoint, status promotion, Worklist or Active State change.
+
+================================================================================
+END CORRECTION — NORMALIZED TAIL ENTROPY
+================================================================================
