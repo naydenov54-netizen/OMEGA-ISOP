@@ -10385,3 +10385,139 @@ No checkpoint, status promotion, Worklist or Active State change.
 ================================================================================
 END CORRECTION — NORMALIZED TAIL ENTROPY
 ================================================================================
+
+
+================================================================================
+SESSION ADDENDUM — 2026-12-30 — ROOT-FREE ELEMENTARY CONSTANT BOUNDS FOR I.68
+CLASSIFICATION: ANALYTIC AUXILIARY LEMMA / PROOF DRAFT; NO CHECKPOINT.
+================================================================================
+
+PURPOSE
+The previous global endpoint assembly used x0 and x_min defined as
+unique entropy-equation roots. To address the Worklist's stricter
+"elementary explicit" requirement, the following elementary bounds
+remove those roots from the final lower-bound expression.
+
+Let n=d-1, s0=kappa/2, s1=(s0+ln(d))/2, with d>=3 and
+0<s0<s1<ln(d).
+
+1. EXPLICIT LOWER BOUND FOR y0=1-x0
+
+Set:
+Y=s0/[2*(1+ln(n/s0))],
+where x0 is the unique root f_d(x0)=s0.
+
+For y=1-x:
+h(x)<=y*(1-ln(y)),
+hence:
+f_d(x)<=g(y), g(y)=y*(1+ln(n/y)).
+The function g is strictly increasing on 0<y<n.
+
+Let A=ln(n/s0)>0. Then:
+g(Y)/s0=[1+A+ln(2*(1+A))]/[2*(1+A)]<=1,
+because ln(2X)<=X for X>=1.
+Also g(n/d)=(n/d)*(1+ln(d))>ln(d)>s0,
+since n=d-1>ln(d). Thus 0<Y<n/d and monotonicity gives:
+1-x0>=Y.
+
+2. EXPLICIT LOWER BOUND FOR x_min
+
+The function f_d is concave on [1/d,1], with:
+f_d(1/d)=ln(d), f_d(1)=0.
+It lies above its endpoint chord:
+f_d(x)>=d*ln(d)*(1-x)/n.
+At f_d(x_min)=s1 this gives:
+x_min>=Xmin,
+Xmin=1-n*s1/[d*ln(d)].
+Therefore:
+Delta_min=x_min-1/d>=D,
+D=n/d*(1-s1/ln(d))>0.
+
+3. ROOT-FREE BOUNDS FOR THE CONSTANTS
+
+Define:
+Rminus=n*Xmin/(1-Xmin),
+Rplus=n*(1-Y)/Y,
+Lminus=ln(Rminus),
+Mminus=Rminus-1-Lminus,
+Lplus=ln(Rplus).
+
+Both Rminus and Rplus exceed 1, and Rminus<=Rplus.
+
+The functions:
+g_rho(R)=(R-1-ln(R))/(2*n*ln(R)),
+g_c(R)=(R-1-ln(R))/(R+n)
+are strictly increasing for R>1. Since
+Rminus<=R_s<=Rplus, it follows that:
+rho0>=rho_lower=Mminus/(2*n*Lminus),
+rho0<=rho_upper=(Rplus-1-Lplus)/(2*n*Lplus),
+c0>=c_lower=Mminus/(Rminus+n),
+Lmax<=Lplus,
+1-x0>=Y.
+
+Set:
+Cupper=2*(1+n*rho_upper)/n,
+
+r_lower=min{
+ D/2,
+ c_lower/[2*(2*d/n+Cupper*Lplus)],
+ rho_lower^2*Y/(2*Lplus)
+}.
+
+Then:
+r0>=r_lower>0.
+
+Also:
+beta0=(1-x0)/n>=Y/n,
+Hstar>=H_lower,
+H_lower=min{Y/(2*n),D/(2*n)}.
+
+Since x0/beta0=R_(s0)<=Rplus and phi is decreasing:
+phi(2*x0/beta0)>=phi(2*Rplus).
+
+4. FULL ROOT-FREE ELEMENTARY LOWER BOUND
+
+Define:
+Llow_exp=
+ d*phi(2*Rplus)*D*H_lower^2/(2*n),
+
+Lhigh_exp=c_lower*r_lower/2,
+
+L_exp(d,kappa)=min{Llow_exp,Lhigh_exp}.
+
+Every quantity in this expression is given by d,kappa using
+elementary arithmetic, logarithms and minima. No implicit entropy
+root remains in L_exp.
+
+The preceding endpoint proof, if all its inequalities and endpoint
+conditions pass adversarial audit, therefore yields:
+epsilon_far(d,kappa)>=L_exp(d,kappa)>0
+for every d>=3 and 0<kappa<2*ln(d), with the source convention
+epsilon_far=+infinity when K_far is empty.
+
+5. STATUS / REQUIRED AUDIT
+
+This is a root-free quantitative reduction, not yet a certified
+research checkpoint. The next adversarial pass must verify:
+- the g(Y)<=s0 comparison and the domain 0<Y<n/d;
+- the concave-chord bound and Xmin>1/d;
+- monotonicity and direction of both g_rho and g_c;
+- Rminus<=Rplus and all positivity conditions;
+- every propagation direction into r_lower, H_lower and L_exp;
+- the corrected normalized-tail branch-existence proof;
+- the endpoint reduction and high-endpoint Taylor/Pinsker estimate;
+- exact agreement with the source definition of K_far and epsilon_far.
+
+The original 14-section candidate remains unavailable. This new
+root-free route is independent of its missing e,E,rhoL,rhoU,c,r,
+R,RL,H definitions and does not claim that its C09/C15-C25 labels
+have been audited. Do not equate Lhigh_exp with original L2=c*r/2.
+
+I.68 remains OPEN until the full root-free assembly receives
+adversarial verification and the source/domain reconciliation is
+complete. No checkpoint, Worklist promotion, Evidence Registry
+research event, Active State status promotion, or architecture change.
+
+================================================================================
+END SESSION ADDENDUM — ROOT-FREE ELEMENTARY CONSTANT BOUNDS
+================================================================================
