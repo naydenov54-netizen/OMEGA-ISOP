@@ -9390,3 +9390,82 @@ and does not close Theorem 2 or I.68.
 ================================================================================
 END SESSION ADDENDUM — 2026-12-30 — I.68 FRESH LOW-ENDPOINT ESTIMATE
 ================================================================================
+
+
+================================================================================
+SESSION ADDENDUM — 2026-12-30 — UNIFORM LOW-ENDPOINT L1(d,kappa)
+================================================================================
+
+Starting point: the previously recorded pointwise estimate, valid for
+s in I=[s0,s1] when h(1/d)<=s:
+G(s,1/d) >=
+d*phi(2*x_s/beta_s)*(x_s-1/d)*H_s^2/(2*n),
+
+where
+n=d-1,
+x_s is the unique solution f_d(x_s)=s on x>1/d,
+beta_s=(1-x_s)/n,
+H_s=min{beta_s/2,(x_s-1/d)/(2*n)},
+phi(z)=(ln(z)-1+1/z)/(ln(z))^2.
+
+Uniform comparisons:
+x0=x_(s0), x_min=x_(s1), beta0=(1-x0)/n,
+Delta_min=x_min-1/d.
+Since f_d is strictly decreasing on x>1/d and s0<=s<=s1<ln(d):
+1/d<x_min<=x_s<=x0<1,
+beta_s>=beta0>0,
+x_s-1/d>=Delta_min>0.
+
+Set
+H_*=min{beta0/2,Delta_min/(2*n)}.
+Then H_s>=H_*>0.
+
+Monotonicity of phi:
+phi(z)>0 for z>1.
+The sign of phi'(z) is the sign of
+2*(z-1)-(z+1)*ln(z),
+which is nonpositive because
+ln(z)>=2*(z-1)/(z+1) for z>1.
+Thus phi is decreasing.
+
+Using p/q<=2*x_s/beta_s and
+2*x_s/beta_s<=2*x0/beta0, we get
+phi(2*x_s/beta_s)>=phi(2*x0/beta0).
+
+Therefore the explicit uniform constant
+L1(d,kappa)=
+d*phi(2*x0/beta0)*Delta_min*H_*^2/(2*n)
+is strictly positive and satisfies
+G(s,1/d)>=L1(d,kappa)
+for every s in I for which the low endpoint is admissible,
+i.e. h(1/d)<=s.
+
+All quantities are determined by d,kappa and the unique scalar roots:
+s0=kappa/2,
+s1=(kappa/2+ln(d))/2,
+f_d(x)=h(x)+(1-x)*ln(d-1),
+f_d(x0)=s0,
+f_d(x_min)=s1.
+
+SCOPE / LIMITATIONS:
+1. This closes the uniform-in-s low-endpoint estimate only.
+2. It does not cover s with h(1/d)>s, where t=1/d is inadmissible.
+3. It does not establish the high-endpoint estimate L2.
+4. It does not identify or prove the source-specific C22.
+5. It does not close the global infimum on K_far, Theorem 2, or I.68.
+6. No status change is authorized. I.68 remains OPEN.
+7. This is a continuity/buffer record, not a research checkpoint or
+   Worklist promotion.
+
+Next tasks:
+A. Independently audit every inequality in the uniform L1 derivation,
+   including the already established p/q bound and interval constraints.
+B. Determine whether the high branch / high endpoint can be bounded by
+   an independently derived explicit L2(d,kappa), without assuming the
+   unverified candidate L2=c*r/2.
+C. Recover the exact original source definition of C22; do not guess it.
+D. Only after L1 and L2 are independently proved, perform global assembly.
+
+================================================================================
+END SESSION ADDENDUM — 2026-12-30 — UNIFORM LOW-ENDPOINT L1(d,kappa)
+================================================================================
