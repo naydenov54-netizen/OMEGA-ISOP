@@ -8987,3 +8987,151 @@ Registry was modified in this reconciliation.
 ================================================================================
 END SESSION RECONCILIATION — 2026-12-29
 ================================================================================
+
+
+================================================================================
+SESSION RECONCILIATION — 2026-12-30 — I.68 LEMMA / THEOREM 1 AUDIT
+CLASSIFICATION: CONTINUITY RECORD; NO RESEARCH CHECKPOINT; NO STATUS PROMOTION.
+BASE LIVE HEAD: 35e092dbc6797d30b68534d457381e25d78c32b2
+BASE BUFFER BLOB: eef8860c9b92c45cde851183bf83281bcbf1deb5
+================================================================================
+
+SCOPE
+The user supplied a full proposed I.68 proof continuation, including:
+- exact derivative formula for G(s,t);
+- endpoint reduction (Theorem 1);
+- proposed explicit global lower bound L(d,kappa) (Theorem 2).
+This session began the requested independent mathematical re-derivation with
+the derivative lemma and Theorem 1 only. Sections 7.3 and 8, including the
+uniform comparison chain for explicit constants, have NOT yet been audited.
+
+1. DERIVATIVE LEMMA — RE-DERIVED
+
+Notation:
+n=d-1;
+v=(s-h(t))/(1-t);
+a is the largest coordinate of alpha_n(v);
+b=(1-a)/(n-1);
+p=(1-t)a; q=(1-t)b.
+For 0<v<ln(n), a>b>0 and q>0.
+
+From f_n(a)=v:
+F_n'(v)=B_n'(a)/f_n'(a)
+       =-2*(a-b)/ln(a/b)
+       =-2*Lam(a,b).
+
+Also:
+v'=[v+ln(t/(1-t))]/(1-t).
+
+Differentiating G:
+G_t=-2t+2(1-t)*[F_n(v)+Lam(a,b)*(v+ln(t/(1-t)))].
+
+The identity
+v+ln(t/(1-t))=-a*ln(a/b)+ln(t/q)
+and
+F_n(v)-a*(a-b)=b
+give:
+G_t=-2t+2q+2*Lam(p,q)*ln(t/q).
+
+Since
+t-q=Lam(t,q)*ln(t/q),
+the exact formula is:
+G_t=2*ln(t/q)*(Lam(p,q)-Lam(t,q)).
+
+The algebra is valid. Lam(u,q) is strictly increasing in u>0 for
+fixed q>0, with its continuous diagonal value Lam(q,q)=q.
+On K_far, t>=1/d and
+q=(1-t)b <= (1-t)/n <= 1/d <= t,
+so q<=t and ln(t/q)>=0 (strict when q<t).
+Therefore sign(G_t)=sign(p-t) whenever q<t.
+
+Endpoint v=0:
+The displayed formula is initially derived for 0<v<ln(n), not literally
+at v=0 because q=0. The one-sided limit exists:
+lim_{q->0+} 2*ln(t/q)*(Lam(p,q)-Lam(t,q))=2*(p-t)=2*(1-2t),
+which agrees with direct differentiation using F_n(0)=1 and F_n'(0)=0.
+Thus monotonicity extends to v=0 by continuity/one-sided derivative.
+On K_far, v<ln(n): t<=x_s-r0<x_s and f_d is strictly decreasing
+for t>1/d, so f_d(t)>s and v<ln(n).
+No issue at v=ln(n) is needed on K_far.
+
+Classification for this scope:
+DERIVATIVE IDENTITY: RE-DERIVED / NO ALGEBRAIC DEFECT FOUND.
+Endpoint v=0 must be explicitly treated by the limiting argument above.
+This is a session-level independent re-derivation, not an external audit
+and not a repository scientific status change.
+
+2. SIGN GEOMETRY AND THEOREM 1 — RE-DERIVED
+
+For t>=1/d, the tail has largest coordinate p and remaining coordinates q.
+For t>1/d, q<t. The sign of p-t can be determined by comparing s with
+the entropy of the hypothetical spectrum whose first two coordinates
+are both t:
+E(t)=-2*t*ln(t)-(1-2*t)*ln((1-2*t)/(n-1)), 1/d<=t<=1/2.
+At p=t this spectrum is feasible only for t<=1/2.
+For fixed t, entropy is strictly decreasing in p on p>q, because its
+derivative with respect to p is ln(q/p)<0. Consequently:
+s<E(t) implies p>t;
+s>E(t) implies p<t.
+At equality p=t.
+
+Moreover:
+E'(t)=2*ln(((1-2*t)/(n-1))/t)<0 for t>1/d,
+E(1/d)=ln(d), and E(1/2)=ln(2) by continuity.
+For t>1/2, p<t automatically since p<=1-t<t.
+
+Case s>=ln(2):
+h(t)<=ln(2)<=s, so the t-section of K_far is the full interval
+[1/d,x_s-r0], if nonempty.
+Since s<ln(d), E(t)=s has at most one solution on [1/d,1/2].
+The sign p-t is positive before that point and negative after it;
+for t>1/2 it remains negative.
+Thus G first increases and then decreases (or is monotone if the
+turning point lies outside the interval). Its minimum is at an endpoint.
+
+Case s<ln(2):
+The condition h(t)<=s splits the possible t-section into a low part
+t<=t_lo<1/2 and a high part t>=t_hi>1/2, intersected with
+[1/d,x_s-r0]. The low part may be empty if t_lo<1/d.
+On the low part E(t)>ln(2)>s, hence p>t and G increases.
+On the high part t>1/2, hence p<t and G decreases.
+The minimum on the low part, if nonempty, is at t=1/d.
+The minimum on the high part, if nonempty, is at t=x_s-r0.
+If a component is empty it contributes no minimizer.
+
+Therefore, for every nonempty t-section, its minimum is attained at
+t=1/d or t=x_s-r0. This establishes the endpoint reduction in Theorem 1
+on the stated K_far, subject to the endpoint-continuity treatment above.
+
+Classification for this scope:
+THEOREM 1 ENDPOINT REDUCTION: RE-DERIVED / NO DEFECT FOUND.
+The proof must retain the s<ln(2) split and the possibility that either
+component is empty. The p=t case is a turning point (a maximum of G
+along the interval), not a missing candidate minimum.
+
+3. NOT YET AUDITED
+- Section 7.3: lower bound at t=1/d, including the path beta to 1/d,
+  monotonicity of p,q, and the H interval.
+- Section 8: elementary root bounds and the full comparison chain
+  r<=r0, c<=c0, rhoL<=rho0<=rhoU, C_U>=C, ln(R)>=Lmax.
+- Theorem 2 global conclusion L(d,kappa)>0.
+No claim is made here that Theorem 2 is independently verified.
+
+4. GOVERNANCE / PROJECT STATE
+- I.68 remains OPEN.
+- No checkpoint, Worklist promotion, index change, Evidence Registry change,
+  Active State change, or architecture integration.
+- Frozen Architecture and Frozen Core untouched.
+- No mathematical artifact was created or modified.
+- This update is continuity-only and records the exact stopping point to
+  prevent repeating the same audit from the beginning.
+
+NEXT ACTION
+Continue from Section 7.3 and Section 8 of the user-supplied candidate.
+Do not restart the derivative lemma or Theorem 1 unless a concrete defect
+or new dependency is identified. Keep every claim scoped to the exact
+definitions and domain above.
+
+================================================================================
+END SESSION RECONCILIATION — 2026-12-30 — I.68 LEMMA / THEOREM 1 AUDIT
+================================================================================
