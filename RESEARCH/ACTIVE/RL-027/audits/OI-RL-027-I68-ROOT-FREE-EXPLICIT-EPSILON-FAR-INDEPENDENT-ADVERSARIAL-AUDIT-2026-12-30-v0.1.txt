@@ -1,0 +1,194 @@
+OMEGA-ISOP / RL-027 / I.68
+INDEPENDENT ADVERSARIAL MATHEMATICAL AUDIT — ROOT-FREE EXPLICIT EPSILON_FAR
+DATE: 2026-12-30
+VERSION: v0.1
+TARGET:
+RESEARCH/ACTIVE/RL-027/proofs/OI-RL-027-I68-ROOT-FREE-EXPLICIT-EPSILON-FAR-PROOF-2026-12-30-v1.0.txt
+TARGET PRE-AUDIT BLOB SHA-1: 1b721e6cfe6515222ac0875b8f20ae9ec5233b1d
+LIVE MAIN HEAD AT AUDIT START: 697069d74cc387105f76d75cedfa98916d83ee95
+
+CLASSIFICATION:
+INDEPENDENT MATHEMATICAL AUDIT — ONE LOCAL DISPLAYED-DERIVATIVE DEFECT FOUND.
+THE DEFECT DOES NOT INVALIDATE THE ROOT-FREE LOWER-BOUND THEOREM.
+PRIMARY ARTIFACT CORRECTED BY REMOVING AN EXTRA FACTOR R FROM THE
+DENOMINATOR OF g_rho'(R). I.68 REMAINS OPEN.
+
+SCOPE AND METHOD
+
+The audit began from the standalone proof artifact and re-derived its
+definitions and main implications. The prior Buffer self-audit was not
+used as a proof premise. The exact S8.12-10 source definitions were
+separately fetched and compared. The Worklist v0.40 was fetched for
+scope reconciliation.
+
+A. EXACT SOURCE RECONCILIATION
+
+The source and proof agree on:
+n=d-1, s0=kappa/2, s1=(s0+ln(d))/2,
+K_far={(s,t): s in [s0,s1], 1/d<=t<=x_s-r0, h(t)<=s},
+v=(s-h(t))/(1-t),
+G(s,t)=F_d(s)-t^2-(1-t)^2*F_n(v),
+epsilon_far=min_Kfar G if K_far is nonempty, and +infinity otherwise.
+
+The source r0 is the same three-term minimum used in proof sections 6-7.
+The proof does not substitute a different feasible set or objective.
+For K_far, h(t)<=s gives v>=0; t<x_s and monotonicity of f_d on
+[1/d,1] give v<ln(n). Thus the envelope is evaluated in its domain.
+The compactness argument is valid because x_s is continuous and all
+constraints are closed and bounded.
+
+B. TAIL ENTROPY NORMALIZATION AND BRANCH
+
+With R=1-t and q=(R-p)/(n-1), the normalized tail entropy is
+Psi_t(p)=-p*ln(p/R)-(n-1)*q*ln(q/R).
+Its endpoint values are R*ln(n) and 0, and
+dPsi_t/dp=-ln(p/q)<0 in the interior. This establishes uniqueness
+for every admissible target entropy. The relation between v and the
+tail entropy is exact. The boundary cases q=0 are handled by continuity.
+
+At t=beta_s, (t,p,q,...,q) is a permutation of alpha_d(s), hence
+G(s,beta_s)=0. The claim f_d(beta_s)>s follows because the normalized
+remaining n-vector contains x_s and n-1 copies of beta_s, is nonuniform,
+and therefore has entropy strictly below ln(n). The low-branch
+feasibility statement when h(1/d)<=s is valid.
+
+C. IMPLICIT DERIVATIVES AND G_t IDENTITY
+
+Implicit differentiation of H(t,p(t),q(t),...,q(t))=s gives
+p'=-ln(t/q)/ln(p/q),
+q'=-ln(p/t)/[(n-1)*ln(p/q)].
+These formulas are correct.
+
+For Lam(u,q)=(u-q)/ln(u/q),
+dLam/du=(ln(u/q)-1+q/u)/(ln(u/q))^2=phi(u/q).
+Direct substitution into the derivative of
+G=F_d(s)-t^2-p^2-(n-1)q^2 yields
+G_t=2*ln(t/q)*(Lam(p,q)-Lam(t,q)).
+Since q<=1/d<=t, the sign is sign(p-t). The identity and sign
+conclusion are valid in the interior; endpoint limits are obtained
+by continuity.
+
+D. ENDPOINT REDUCTION AND FEASIBLE COMPONENTS
+
+For t in (1/d,1/2), p=t is equivalent to s=e_d(t), where
+e_d'(t)=2*ln((1-2t)/((n-1)t))<0,
+e_d(1/d)=ln(d), and e_d(1/2)=ln(2).
+The comparison directions are correct: s<e_d(t) implies p>t;
+s>e_d(t) implies p<t.
+
+For s>=ln(2), h(t)<=s throughout the t interval, and p-t changes
+sign at most once from positive to negative. Therefore G increases
+then decreases, with the possible interior critical point a maximum.
+For s<ln(2), the feasible low component is increasing and any feasible
+high component is decreasing. The low component exists only when
+h(1/d)<=s. If a high component is nonempty, monotonic decrease of h
+on [1/2,1] makes its upper endpoint x_s-r0 feasible. Thus each
+nonempty component has a valid endpoint among 1/d and x_s-r0.
+No missing feasible component or inadmissible endpoint was found.
+
+E. LOW-ENDPOINT INTEGRATION
+
+The identities
+1/d-beta_s=Delta_s/n,
+H_s=min(beta_s/2,Delta_s/(2n)
+and beta_s+H_s<1/d are correct.
+On the integration interval, q>=beta_s/2, p-t>=Delta_s,
+ln(t/q)>=d(t-beta_s), and p/q<=2R_s follow from the
+implicit derivative bounds and endpoint values.
+The derivative phi' is nonpositive, and the Lam integral estimate
+therefore has the correct direction. Integrating G_t from beta_s
+to beta_s+H_s yields the stated positive quadratic lower bound.
+The subsequent weakening by 2n is valid for n>=2.
+The q=0 terminal case is legitimately reached by continuity.
+
+F. HIGH-ENDPOINT PINSKER/HESSIAN ESTIMATE
+
+The identity
+delta_z=[f_d(t)-f_d(x_s)]/(1-t)
+is correct. On [x_s-r0,x_s], f_d'(u)=-ln(nu/(1-u)) and
+0<=-f_d'(u)<=L_s, giving
+delta_z<=L_s*(x_s-t)/(1-t)<=Lmax*r0/(1-x0)<=rho0^2/2.
+
+Pinsker in nats gives ||z-u_n||_1^2<=2*delta_z.
+Along the segment from u_n to z, each coordinate is at most
+1/n+rho0. Since the Hessian of D(z||u_n) is diag(1/z_i)
+and its gradient at u_n is orthogonal to z-u_n, Taylor's integral
+remainder gives
+delta_z>=||z-u_n||_2^2/[2*(1/n+rho0)].
+Thus the stated C is valid.
+
+The decomposition
+G=B(x_s)-B(t)-(1-t)^2||z-u_n||_2^2
+is exact. The lower derivative bound for B and the entropy/Hessian
+upper bound on the tail term give the displayed c_s(r0).
+The algebra for c_s(0), the use of n*rho0<=M_s/(2L_s), and
+the radius condition imply c_s(r0)>=c0/2. No dependence on the
+separate D_n theorem is used.
+
+G. ROOT-FREE COMPARISON CHAIN
+
+The bound f_d(1-y)<=y*(1+ln(n/y)), monotonicity of g(y),
+the choice Y, and the comparison g(Y)<=s0 are valid.
+The inequality g(n/d)>ln(d)>s0 follows from d-1>ln(d).
+The concavity chord bound for f_d gives Xmin<=x_min and D>0.
+
+The maps R(x)=n*x/(1-x), g_rho(R), and g_c(R) are increasing
+for R>1. Hence Rminus<=R_s<=Rplus, rho_lower<=rho0<=rho_upper,
+c_lower<=c0, Lmax<=Lplus, and C<=Cupper all have the correct
+directions. The lower radius and H_lower are consequently no
+larger than their corresponding exact quantities. The phi comparison
+also has the correct direction because phi is decreasing.
+
+ONE LOCAL DEFECT:
+The displayed derivative in section 7.3 was written as
+g_rho'(R)=[ln(R)-1+1/R]/[2*n*R*(ln(R))^2].
+The correct derivative is
+g_rho'(R)=[ln(R)-1+1/R]/[2*n*(ln(R))^2].
+The extra factor R in the displayed denominator is an algebraic
+typographical error. The numerator is strictly positive for R>1,
+so the monotonicity conclusion used in the proof remains true.
+The comparison chain, constants, and theorem are unaffected.
+The primary proof artifact was corrected accordingly; no other
+root-free comparison direction defect was found.
+
+H. POSITIVITY AND COMPACT-SLAB UNIFORMITY
+
+Y>0, D>0, Rminus>1, Rplus>1, Mminus>0,
+rho_lower>0, c_lower>0, r_lower>0 and H_lower>0.
+Also phi(z)>0 for z>1. Therefore both Llow_exp and Lhigh_exp
+are strictly positive. All expressions are continuous on each
+fixed-d compact kappa interval strictly inside (0,2ln(d)).
+The positive continuous L_exp has a strictly positive minimum
+there. The proof makes no unsupported uniform claim as d grows
+or at either open kappa boundary.
+
+I. GLOBAL ASSEMBLY
+
+For every nonempty feasible t-component, the endpoint reduction
+selects a feasible endpoint. The low endpoint has lower bound
+Llow_exp when it is admissible; the high endpoint has lower bound
+Lhigh_exp when it is admissible. Since every point on a component
+is bounded below by its endpoint minimum, G>=min(Llow_exp,Lhigh_exp).
+Taking the minimum over K_far proves the claimed bound.
+The empty-set convention is handled correctly.
+
+FINAL VERDICT
+
+The standalone root-free construction is mathematically valid
+within the stated source definitions and parameter domain, subject
+to the corrected displayed derivative in section 7.3.
+The found defect is local and does not invalidate the theorem.
+The primary artifact has been corrected for this display error.
+
+This audit is a separate mathematical review of the standalone
+artifact, but it does not certify or reconstruct the missing
+14-section Theorem 2 or its C09/C15-C25 labels.
+It does not itself authorize a checkpoint or status promotion.
+
+I.68 remains OPEN pending the canonical governance process.
+No Worklist promotion, Active State change, Evidence Registry
+promotion, Checkpoint Ledger entry, Frozen Architecture/Core
+change, or architecture integration is made.
+No numerical optimization or numerical verifier is used as proof.
+
+END OF INDEPENDENT ADVERSARIAL AUDIT
