@@ -10521,3 +10521,236 @@ research event, Active State status promotion, or architecture change.
 ================================================================================
 END SESSION ADDENDUM — ROOT-FREE ELEMENTARY CONSTANT BOUNDS
 ================================================================================
+
+
+================================================================================
+ADVERSARIAL REPAIR — 2026-12-30 — ROOT-FREE I.68 ENDPOINT ASSEMBLY
+CLASSIFICATION: ANALYTIC REPAIR OF PROOF DRAFT; NOT A CHECKPOINT.
+================================================================================
+
+This addendum closes several omitted justifications in the root-free
+assembly. It does not claim that the original 14-section Theorem 2
+candidate or its C09-C25 labels have been audited.
+
+I. LOW-BRANCH PARAMETRIZATION: COMPLETE DOMAIN JUSTIFICATION
+
+Write R=1-t and
+q=(R-p)/(n-1),
+Psi_t(p)=-p*ln(p/R)-(n-1)*q*ln(q/R).
+
+For fixed t, p ranges over [R/n,R]. On the interior:
+dPsi_t/dp=-ln(p/q)<0.
+Its endpoint values are:
+Psi_t(R/n)=R*ln(n),
+Psi_t(R)=0.
+Thus Psi_t is a continuous strictly decreasing bijection
+from [R/n,R] onto [0,R*ln(n)].
+
+The branch equation is:
+Psi_t(p)=s-h(t).
+
+For beta_s=(1-x_s)/n<=t<=1/d, the target is nonnegative
+whenever h(t)<=s. Its strict upper bound follows from:
+s<f_d(t)=h(t)+(1-t)*ln(n).
+Indeed f_d increases on (0,1/d), and
+f_d(beta_s)>s:
+the latter follows directly by splitting the entropy of
+alpha_d(s) at its coordinate beta_s:
+s=h(beta_s)+(1-beta_s)*H(z_s),
+where z_s has at least two positive unequal coordinates,
+so H(z_s)>0.
+Therefore, whenever h(1/d)<=s, the entire interval
+[beta_s,1/d] is feasible and the branch exists uniquely.
+At t=1/d and s=h(1/d), the endpoint target is zero and
+the continuous solution is p=1-t, q=0.
+
+At t=beta_s, the normalized tail is exactly the normalized
+remaining coordinates of alpha_d(s):
+p=x_s, q=beta_s.
+Hence the full vector is a permutation of alpha_d(s) and:
+G(s,beta_s)=0.
+
+The implicit derivatives are obtained by differentiating
+H(t,p,q,...,q)=s:
+p'=-ln(t/q)/ln(p/q),
+q'=-ln(p/t)/[(n-1)*ln(p/q)].
+On beta_s<t<1/d, q<t<=p. Consequently:
+-1<p'<0,
+-1/(n-1)<q'<0.
+The inequalities follow from
+0<ln(t/q)<=ln(p/q) and
+0<=ln(p/t)<=ln(p/q).
+
+II. THE OMITTED SIGN JUSTIFICATION p>t
+
+The low-endpoint integration requires p>=t throughout
+[beta_s,1/d]. This is true, but the previous draft only
+asserted it.
+
+At t=beta_s, p=x_s>beta_s=t.
+Suppose p=t at some t in (beta_s,1/d).
+Then the remaining coordinates would have
+q=(1-2t)/(n-1).
+Since t<1/d:
+(1-2t)/(n-1)>t,
+contradicting p>=q on the entropy-purity extremal tail,
+where p is its largest coordinate.
+Thus p cannot cross t. By continuity:
+p>t on [beta_s,1/d], except that the limiting equality
+p=t=q can occur only at the excluded entropy endpoint
+s=ln(d), which is outside the present domain.
+In particular q<t for t>beta_s.
+
+III. LOW-ENDPOINT DIFFERENTIAL ESTIMATE: EXPLICIT CHAIN
+
+Since q(beta_s)=beta_s and q'<0:
+q<t for t>beta_s.
+Also, for t<=1/d:
+d/dt ln(t/q)=1/t-q'/q>=1/t>=d.
+Therefore:
+ln(t/q)>=d*(t-beta_s).
+
+Since p'>-1:
+p(t)>=x_s-(t-beta_s).
+Using:
+x_s-beta_s=d*(x_s-1/d)/n,
+and H_s<=Delta_s/(2*n), Delta_s=x_s-1/d,
+we obtain on [beta_s,beta_s+H_s]:
+p-t>=x_s-beta_s-2H_s
+>=d*Delta_s/n-Delta_s/n
+=Delta_s.
+This is stronger than the previously used
+p-t>=Delta_s/(2*n), so the latter remains valid.
+
+Since q'>-1/(n-1):
+q(t)>=beta_s-H_s/(n-1)>=beta_s/2
+for n>=2.
+Since p<=x_s:
+p/q<=2*x_s/beta_s.
+
+For Lam(u,q)=(u-q)/ln(u/q):
+dLam/du=phi(u/q),
+phi(z)=(ln(z)-1+1/z)/(ln(z))^2.
+The derivative is:
+phi'(z)=-
+ [(z+1)*ln(z)-2*(z-1)]/[z^2*(ln(z))^3] <=0,
+because ln(z)>=2*(z-1)/(z+1) for z>=1.
+Thus:
+Lam(p,q)-Lam(t,q)
+>=phi(2*x_s/beta_s)*(p-t).
+
+Combining with the exact derivative identity:
+G_t>=d*phi(2*x_s/beta_s)*Delta_s*(t-beta_s)/n.
+Integration from beta_s to beta_s+H_s yields the
+previous L_low expression. On the rest of the branch,
+p>t and q<t, so the exact derivative identity gives
+G_t>0. Therefore G(s,1/d) has the claimed lower bound.
+
+If q reaches zero at t=1/d, perform the integration up to
+1/d-epsilon and pass to the endpoint by continuity of G.
+No differentiation at q=0 is required.
+
+IV. ROOT-FREE COMPARISON CHAIN
+
+The root-free estimates have the following exact directions.
+
+For y=1-x:
+f_d(1-y)<=g(y)=y*(1+ln(n/y)).
+With A=ln(n/s0)>0 and Y=s0/[2*(1+A)]:
+g(Y)/s0=[1+A+ln(2*(1+A))]/[2*(1+A)]<=1,
+using ln(2X)<=X for X>=1.
+Also g(n/d)>ln(d)>s0.
+Since g is strictly increasing on (0,n), this proves
+0<Y<n/d and 1-x0>=Y.
+
+Concavity of f_d and its endpoint chord give:
+x_min>=Xmin=1-n*s1/[d*ln(d)],
+Delta_min>=D=n/d*(1-s1/ln(d))>0.
+
+Since Xmin<=x_min<=x_s<=x0<=1-Y:
+1<Rminus<=R_s<=Rplus,
+where Rminus=n*Xmin/(1-Xmin) and Rplus=n*(1-Y)/Y.
+
+For R>1:
+d/dR [(R-1-ln(R))/ln(R)]
+=[ln(R)-1+1/R]/[R*(ln(R))^2]>0,
+and:
+d/dR [(R-1-ln(R))/(R+n)]
+=[n*(1-1/R)+ln(R)]/(R+n)^2>0.
+
+Consequently:
+rho_lower<=rho0<=rho_upper,
+c_lower<=c0,
+Lmax<=Lplus,
+C<=Cupper,
+r_lower<=r0,
+H_lower<=Hstar,
+and:
+phi(2*Rplus)<=phi(2*R_s).
+These are the directions needed to conclude:
+L_exp<=min(L_low,L_high).
+
+V. ENDPOINT REDUCTION AND BOUNDARY CASES
+
+For 1/d<t<1/2, p=t is equivalent to:
+s=e_d(t),
+e_d(t)=-2*t*ln(t)
+       -(1-2*t)*ln((1-2*t)/(n-1)).
+Here:
+e_d'(t)=2*ln((1-2*t)/((n-1)*t))<0,
+with limits e_d(1/d)=ln(d), e_d(1/2)=ln(2).
+At fixed t, the tail entropy is strictly decreasing in p.
+Thus the sign of p-t changes at most once, from positive
+to negative, when s>=ln(2).
+For s<ln(2), the low feasible component has p>t and
+the high component has p<t. For t>1/2, p<=1-t<t.
+
+At v=0, v=ln(n), q=0, or p=q, use continuity of F_n,
+G and the derivative identity from the interior. At the
+low endpoint s=h(1/d), q=0; the preceding improper-integral
+limit applies. At s=ln(2), the two entropy-feasible components
+meet at t=1/2 and the derivative changes sign there.
+No inadmissible endpoint is used: 1/d is used only when
+h(1/d)<=s, and x_s-r0 only when h(x_s-r0)<=s.
+
+The high-endpoint local estimate remains valid because:
+D(z||u_n)>=||z-u_n||_2^2/[2*(1/n+rho0)]
+whenever Pinsker gives ||z-u_n||_1<=rho0.
+The Taylor bound follows from the Hessian
+diag(1/z_i) along the segment from u_n to z.
+The coefficient satisfies:
+c_s(0)>=beta_s*M_s>=c0,
+and the radius definition gives c_s(r0)>=c0/2.
+
+VI. AUDIT RESULT AND LIMITS
+
+The preceding repairs close the previously omitted:
+- normalized tail entropy and branch range;
+- p>t sign on the low branch;
+- low-branch derivative and integration chain;
+- monotonicity directions for the root-free constants;
+- endpoint admissibility and boundary interpretation.
+
+The root-free construction is internally consistent under
+the primary S8.12-10 definitions. This is a mathematical
+re-derivation in this session, not a second-author independent
+audit. The old supplemental audit v0.1 did not audit this
+new root-free route.
+
+Still required before any status change:
+1. Compare every symbol and the exact K_far/epsilon_far
+   definition against the current Worklist v0.40 and source.
+2. Perform a separate adversarial review of this repaired
+   proof artifact, not merely this derivation.
+3. Confirm whether the Worklist accepts this explicit
+   elementary form as satisfying its requested output.
+4. Only then create a primary proof artifact and request
+   checkpoint/status handling through the canonical protocol.
+
+I.68 remains OPEN. No Worklist, index, Ledger, Evidence Registry,
+Active State, Frozen Architecture or Frozen Core change.
+No checkpoint or scientific status promotion.
+
+================================================================================
+END ADVERSARIAL REPAIR — ROOT-FREE I.68 ENDPOINT ASSEMBLY
+================================================================================
