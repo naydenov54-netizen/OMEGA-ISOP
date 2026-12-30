@@ -9318,3 +9318,75 @@ Frozen Architecture/Core untouched.
 ================================================================================
 END SESSION RECONCILIATION — 2026-12-30 — I.68 THEOREM 2 INDEPENDENT RECONSTRUCTION
 ================================================================================
+
+
+================================================================================
+SESSION ADDENDUM — 2026-12-30 — I.68 FRESH LOW-ENDPOINT ESTIMATE
+CLASSIFICATION: SESSION-LEVEL ANALYTIC DERIVATION; NO CHECKPOINT.
+================================================================================
+
+LOW ENDPOINT DOMAIN
+Fix s in I with h(1/d)<=s, so t=1/d is an admissible low endpoint.
+Set beta=beta_s, x=x_s, Delta=x-1/d, and
+H_s=min{beta/2, Delta/(2*n)}.
+Then beta<1/d and beta+H_s<1/d, since
+1/d-beta=Delta/n.
+
+On the fixed-entropy spectral path:
+(t,p,q,...,q), p+(n-1)q=1-t, with entropy s,
+the implicit derivatives are:
+p'(t)=-ln(t/q)/ln(p/q)
+q'(t)=-ln(p/t)/[(n-1)*ln(p/q)].
+On beta<t<=1/d, q<t<=p, hence
+-1<=p'(t)<0 and -1/(n-1)<=q'(t)<0.
+At t=beta, the full spectrum is alpha_d(s), so
+p(beta)=x, q(beta)=beta and G(s,beta)=0.
+
+For t in [beta,beta+H_s]:
+q(t)>=beta-H_s/(n-1)>=beta/2,
+p(t)>=x-H_s,
+and therefore
+p(t)-t>=x-beta-2*H_s
+       >=(d/n)*Delta-Delta/n
+       =Delta
+       >=Delta/(2*n).
+Also q(t)<=beta and t<=1/d, so
+ln(t/q)>=ln(t/beta)>=(t-beta)/t>=d*(t-beta).
+
+Define
+phi(z)=(ln(z)-1+1/z)/(ln(z))^2, z>1.
+Then d/du Lam(u,q)=phi(u/q), and phi is positive decreasing.
+Since p/q<=2*x/beta, for t<=u<=p:
+Lam(p,q)-Lam(t,q)
+ = integral_t^p phi(u/q)du
+ >=phi(2*x/beta)*(p-t)
+ >=phi(2*x/beta)*Delta/(2*n).
+
+Using the exact derivative identity:
+G_t=2*ln(t/q)*(Lam(p,q)-Lam(t,q)),
+we obtain
+G_t>=d*phi(2*x/beta)*Delta*(t-beta)/n
+on [beta,beta+H_s].
+Integration gives
+G(s,beta+H_s)>=
+d*phi(2*x/beta)*Delta*H_s^2/(2*n).
+
+On the whole interval [beta,1/d], q<t and p>=t:
+p is the largest tail coordinate, so
+p>=(1-t)/n>=t for t<=1/d.
+Thus G_t>=0 and
+G(s,1/d)>=
+d*phi(2*x_s/beta_s)*(x_s-1/d)*H_s^2/(2*n).
+
+SCOPE
+This is a pointwise-in-s explicit low-endpoint estimate, valid when
+the low endpoint is admissible (h(1/d)<=s). It is not yet a uniform
+closed-form L1(d,kappa): taking an infimum over s or replacing
+x_s,beta_s,H_s,phi by explicit endpoint constants still requires
+a separate monotonicity/comparison proof.
+It does not prove the high-endpoint L2, does not identify C22,
+and does not close Theorem 2 or I.68.
+
+================================================================================
+END SESSION ADDENDUM — 2026-12-30 — I.68 FRESH LOW-ENDPOINT ESTIMATE
+================================================================================
