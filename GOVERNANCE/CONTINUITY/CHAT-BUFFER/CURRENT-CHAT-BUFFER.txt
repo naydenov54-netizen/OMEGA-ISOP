@@ -10132,3 +10132,196 @@ NEXT:
 ================================================================================
 END SESSION ADDENDUM — 2026-12-30 — C03 AND C22 ADVERSARIAL RECHECK
 ================================================================================
+
+
+================================================================================
+SESSION ADDENDUM — 2026-12-30 — FRESH GLOBAL ENDPOINT ASSEMBLY FOR I.68
+CLASSIFICATION: NEW ANALYTIC PROOF DRAFT; NO CHECKPOINT; NO STATUS PROMOTION.
+================================================================================
+
+PURPOSE
+A fresh synthesis was derived from the exact S8.12-10 variational
+objective, the independently re-derived endpoint reduction, the
+low-endpoint estimate, and a new local high-endpoint estimate.
+This does not reconstruct or claim identity with the missing original
+14-section Theorem 2 candidate. In particular, it does not claim that
+the original labels C09/C15-C25 or original L2=c*r/2 have been audited.
+
+DEFINITIONS
+Let n=d-1, d>=3, 0<kappa<2*ln(d),
+s0=kappa/2, s1=(s0+ln(d))/2, I=[s0,s1],
+h(u)=-u*ln(u)-(1-u)*ln(1-u),
+f_d(u)=h(u)+(1-u)*ln(n).
+For s in I, let x_s be the unique root f_d(x_s)=s on (1/d,1).
+Put x0=x_(s0), x_min=x_(s1), beta_s=(1-x_s)/n,
+R_s=x_s/beta_s, L_s=ln(R_s), M_s=R_s-1-L_s.
+
+Define:
+R_minus=n*x_min/(1-x_min),
+R_plus=n*x0/(1-x0),
+L_minus=ln(R_minus),
+M_minus=R_minus-1-L_minus,
+rho0=M_minus/(2*n*L_minus),
+c0=M_minus/(R_minus+n),
+C=2*(1+n*rho0)/n,
+Lmax=ln(R_plus),
+r0=min{
+ (x_min-1/d)/2,
+ c0/[2*(2*d/n+C*Lmax)],
+ rho0^2*(1-x0)/(2*Lmax)
+}.
+
+These endpoint formulas agree with:
+rho0=min_{s in I} M_s/(2*n*L_s),
+c0=min_{s in I} beta_s*M_s,
+Lmax=max_{s in I} L_s.
+Indeed R_s decreases with s; (R-1-ln R)/ln R and
+(R-1-ln R)/(R+n) are strictly increasing for R>1.
+
+Set:
+beta0=(1-x0)/n,
+Delta_min=x_min-1/d,
+Hstar=min{beta0/2,Delta_min/(2*n)},
+phi(z)=(ln(z)-1+1/z)/(ln(z))^2, z>1,
+
+L_low=d*phi(2*x0/beta0)*Delta_min*Hstar^2/(2*n),
+L_high=c0*r0/2,
+L_global=min{L_low,L_high}.
+
+All constants are strictly positive for every fixed admissible
+(d,kappa). They are explicit in d,kappa through the two unique
+scalar roots x0 and x_min and elementary operations.
+
+A. ENDPOINT REDUCTION
+For a fixed s, write the entropy-purity extremal tail as
+alpha_n(v)=(a,b,...,b), with
+p=(1-t)*a, q=(1-t)*b.
+The exact derivative identity is:
+G_t=2*ln(t/q)*(Lam(p,q)-Lam(t,q)),
+Lam(u,q)=(u-q)/ln(u/q),
+with continuous boundary limits.
+For t>=1/d, q<=(1-t)/n<=1/d<=t, and Lam(u,q)
+is strictly increasing in u>q. Hence sign(G_t)=sign(p-t).
+
+For 1/d<t<1/2, p=t occurs precisely when the total entropy
+equals
+e_d(t)=-2*t*ln(t)-(1-2*t)*ln((1-2*t)/(n-1)).
+Here e_d'(t)=2*ln(q/t)<0, with endpoint limits
+e_d(1/d)=ln(d), e_d(1/2)=ln(2).
+At fixed t, the tail entropy is strictly decreasing in p.
+Therefore s<e_d(t) implies p>t, and s>e_d(t) implies p<t.
+For t>1/2, p<=1-t<t.
+
+If s>=ln(2), the derivative is positive then negative with
+at most one sign change, so the minimum on the feasible interval
+is at an endpoint. If s<ln(2), the feasible set h(t)<=s has
+at most two components: the low component has G increasing and
+its minimum at t=1/d; the high component has G decreasing and
+its minimum at t=x_s-r0. Only endpoints that are feasible are used.
+Thus every nonempty fixed-s feasible component has its minimum
+at an admissible member of {1/d, x_s-r0}.
+At q=0 the derivative statement is interpreted by continuity.
+
+B. LOW ENDPOINT
+When h(1/d)<=s, the fixed-entropy tail branch from
+t=beta_s to t=1/d exists. Writing its coordinates as
+(t,p(t),q(t),...,q(t)), implicit differentiation gives
+p'=-ln(t/q)/ln(p/q),
+q'=-ln(p/t)/[(n-1)*ln(p/q)].
+On beta_s<t<1/d:
+q<t<=p, -1<p'<0, and -1/(n-1)<q'<0.
+The branch exists uniquely because, for fixed t, the tail entropy
+Psi_t(p)=-p*ln(p)-(n-1)*q*ln(q), q=(1-t-p)/(n-1),
+strictly decreases from (1-t)*ln(n) to zero as p runs
+from (1-t)/n to 1-t. The target s-h(t) lies strictly between
+these endpoints for beta_s<=t<1/d. At t=1/d and s=h(1/d),
+use the continuous boundary p=1-1/d, q=0.
+
+Let Delta_s=x_s-1/d and
+H_s=min{beta_s/2,Delta_s/(2*n)}.
+On [beta_s,beta_s+H_s]:
+q>=beta_s/2, p<=x_s, p-t>=Delta_s/(2*n),
+ln(t/q)>=d*(t-beta_s), and p/q<=2*x_s/beta_s.
+Since phi is positive and decreasing and
+d Lam(u,q)/du=phi(u/q), the derivative identity gives
+G_t>=d*phi(2*x_s/beta_s)*Delta_s*(t-beta_s)/n.
+Integrating and using G(s,beta_s)=0 gives
+G(s,beta_s+H_s)>=
+d*phi(2*x_s/beta_s)*Delta_s*H_s^2/(2*n).
+On the rest of [beta_s,1/d], p>=t, so G_t>=0.
+Consequently:
+G(s,1/d)>=
+d*phi(2*x_s/beta_s)*Delta_s*H_s^2/(2*n)
+>=L_low.
+The last comparison uses x_min<=x_s<=x0,
+beta_s>=beta0, Delta_s>=Delta_min, H_s>=Hstar,
+and monotonic decrease of phi.
+
+C. HIGH ENDPOINT
+Fix s and t in [x_s-r0,x_s] with h(t)<=s.
+Let v=(s-h(t))/(1-t), u_n=(1/n,...,1/n),
+z=alpha_n(v), and delta=ln(n)-v=D(z||u_n).
+Since f_d is decreasing and t<=x_s:
+delta=[f_d(t)-f_d(x_s)]/(1-t)
+<=L_s*(x_s-t)/(1-t).
+Also 1-t>=1-x_s>=1-x0, so
+delta<=Lmax*r0/(1-x0)<=rho0^2/2.
+Pinsker gives ||z-u_n||_1<=rho0.
+Along the segment from u_n to z every coordinate is at most
+1/n+rho0. The Hessian of D(.-||u_n) is diag(1/z_i);
+Taylor's integral remainder therefore yields
+||z-u_n||_2^2<=2*(1+n*rho0)*delta/n=C*delta.
+
+Put B(u)=u^2+(1-u)^2/n. Since ||z||_2^2=F_n(v),
+the exact identity is
+G(s,t)=B(x_s)-B(t)-(1-t)^2*||z-u_n||_2^2.
+Using the delta bound:
+G(s,t)>=
+[B'(x_s-r0)-C*L_s*(1-x_s+r0)]*(x_s-t).
+Write the coefficient as c_s(r0). At r0=0,
+c_s(0)=2*beta_s*[(R_s-1)-(1+n*rho0)*L_s].
+Because n*rho0<=M_s/(2*L_s),
+c_s(0)>=beta_s*M_s>=c0.
+Also
+c_s(r0)=c_s(0)-(2*d/n+C*L_s)*r0.
+The definition of r0 implies c_s(r0)>=c0/2.
+Therefore
+G(s,t)>=(c0/2)*(x_s-t)
+throughout this local feasible interval. In particular, if
+the high endpoint is feasible:
+G(s,x_s-r0)>=c0*r0/2=L_high.
+
+D. GLOBAL ASSEMBLY
+For each fixed s, endpoint reduction says every nonempty
+feasible component has its minimum at an admissible endpoint.
+The low endpoint, when admissible, is bounded below by L_low.
+The high endpoint, when admissible, is bounded below by L_high.
+Thus, if K_far is nonempty:
+epsilon_far(d,kappa)>=min{L_low,L_high}=L_global>0.
+If K_far is empty, the source convention epsilon_far=+infinity
+makes the inequality automatic.
+
+STATUS AND LIMITATIONS
+This is a fresh proof draft for the original I.68 objective,
+not a reconstruction of the missing original Theorem 2 text.
+The mathematical chain above is now assembled from explicit
+definitions and is intended to be checked line-by-line, especially:
+(i) the full endpoint reduction at branch boundaries;
+(ii) the fixed-entropy tail branch existence and derivative limits;
+(iii) the local high-endpoint Taylor/Pinsker estimate;
+(iv) the endpoint monotonicity reductions for rho0 and c0;
+(v) the precise interpretation of "explicit elementary" when
+     x0 and x_min are specified as unique scalar roots.
+No reliance is placed on original missing constants e,E,rhoL,rhoU,
+c,r,R,RL,H or original L2=c*r/2.
+Do not identify this fresh L_high with the original candidate L2.
+
+I.68 remains OPEN pending a separate adversarial mathematical audit
+of this complete assembly and source-level reconciliation.
+No checkpoint, Worklist promotion, Evidence Registry research event,
+Active State status promotion, Frozen Architecture/Core change,
+or architecture integration is made by this continuity record.
+
+================================================================================
+END SESSION ADDENDUM — 2026-12-30 — FRESH GLOBAL ENDPOINT ASSEMBLY
+================================================================================
