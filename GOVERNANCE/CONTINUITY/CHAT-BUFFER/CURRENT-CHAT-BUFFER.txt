@@ -9828,3 +9828,89 @@ The new source findings are continuity reconciliation only.
 ================================================================================
 END SESSION ADDENDUM — 2026-12-30 — THEOREM 2 SOURCE RECONCILIATION
 ================================================================================
+
+
+================================================================================
+SESSION ADDENDUM — 2026-12-30 — HIGH-ENDPOINT D_n TRANSFER AUDIT
+================================================================================
+
+Primary-source recovery:
+- S8.12-10 effective-localization candidate v0.1:
+  RESEARCH/ACTIVE/RL-027/audits/
+  OI-RL-027-S8.12-S812-10-EFFECTIVE-LOCALIZATION-CANDIDATE-2026-12-18-v0.1.txt
+  blob 39ec1fe6383765f1db824f9b6a417c094cbe9fd7
+- The source defines:
+  K_far={(s,t): s in I, 1/d<=t<=x_s-r0, h(t)<=s},
+  v=(s-h(t))/(1-t),
+  G(s,t)=F_d(s)-t^2-(1-t)^2*F_n(v),
+  epsilon_far=min_K_far G, with +infinity if K_far is empty.
+- In the source, the local region is t>=x_s-r0 and is controlled through
+  the normalized tail z and the chi-square estimate.
+- This is distinct from the 2026-12-28 local D_n theorem.
+
+Exact candidate-coordinate identification:
+For the entropy-purity extremal tail alpha_n(w)=(w,(1-w)/(n-1),...),
+put
+p=(1-t)*w,
+q=(1-t)*(1-w)/(n-1),
+and x=x_s determined by f_d(x)=s.
+The entropy constraint is exactly
+f_d(x)=h(t)+(1-t)*f_n(w).
+
+The local D_n variables therefore can be identified with (t,w) only
+when their own local-domain conditions hold, and then:
+H_d(x)=Lam(x,beta_s),
+(1-t)*H_n(w)=Lam(p,q),
+so
+D_n(t,w)=Lam(x,beta_s)-Lam(p,q).
+
+The exact global derivative identity is:
+G_t=2*ln(t/q)*(Lam(p,q)-Lam(t,q)).
+Consequently:
+-G_t=2*ln(t/q)*
+      [D_n(t,w)+Lam(t,q)-Lam(x,beta_s)].
+
+This identity exposes a missing bridge:
+positivity of D_n alone does NOT give a lower bound for -G_t
+unless the correction Lam(t,q)-Lam(x,beta_s) is also controlled.
+No such bound has yet been established in the recovered sources.
+
+There is also a local-domain obstruction to a naive direct application.
+The D_n theorem requires:
+r_local=sqrt((t-1/d)^2+(w-1/n)^2)<rho_n.
+But at the global far endpoint:
+t=x_s-r0
+and the candidate radius satisfies
+r0<=(x_min-1/d)/2,
+so
+t-1/d >= (x_min-1/d)/2.
+This lower bound need not be below rho_n.
+The recovered source provides no proof that w is close enough to 1/n
+or that the complete local radius condition holds at every global
+high endpoint. No direct global-to-local transfer is certified.
+
+Thus:
+- D_n local theorem remains independently verified in its own domain.
+- L2=c*r/2 remains OPEN.
+- No proof or refutation of L2 is claimed.
+- The uniform-P_min shortcut remains refuted only as previously scoped.
+- The S8.12-10 local chi-square argument is separate and must not
+  be conflated with the D_n theorem.
+
+NEXT REQUIRED INPUT / WORK:
+The original 14-section Theorem 2 candidate, or its exact section
+defining C22 and the high-endpoint coordinate map, is needed to
+identify whether it contains a different transformation that resolves
+the correction term and local-domain mismatch.
+Do not invent the missing map or C22.
+If the original source is unavailable, derive a new high-endpoint
+estimate directly from G without claiming it is the old L2.
+
+STATUS:
+I.68 remains OPEN.
+No checkpoint, Evidence Registry research event, Worklist promotion,
+Active State status change, or Frozen Architecture/Core change.
+
+================================================================================
+END SESSION ADDENDUM — 2026-12-30 — HIGH-ENDPOINT D_n TRANSFER AUDIT
+================================================================================
