@@ -1,0 +1,209 @@
+OMEGA-ISOP / RL-027 / S8.12
+COMPANION ADDENDUM TO ENTROPY-PURITY ENVELOPE CHECKPOINT C
+DATE: 2026-12-31
+VERSION: v0.2
+SCOPE: Complete boundary exclusion for entropy-purity envelope Lemma 4.1 when the candidate spectrum has at least one zero coordinate.
+STATUS: SUPPORTING MATHEMATICAL ADDENDUM; original checkpoint C unchanged.
+SUPERSEDES FOR USE: v0.1 (v0.1 remains preserved as provenance).
+
+1. EXACT SETUP
+
+Let H(x)=-x*ln(x), with H(0)=0. Consider a probability vector
+with k positive coordinates and at least one zero coordinate.
+Its entropy is s, where 0<s<ln(d), and k<d.
+
+If k=1, its entropy is zero, contradicting s>0.
+Thus k>=2.
+
+There are exactly two cases:
+(A) all k positive coordinates are equal;
+(B) at least two positive coordinates are unequal.
+
+Both cases are treated below. All perturbations preserve normalization.
+
+2. CASE A: ALL POSITIVE COORDINATES EQUAL
+
+If all k positive coordinates are equal, each equals a0=1/k.
+The entropy is exactly
+  s=ln(k).
+Since there is at least one zero coordinate, k<d.
+
+Choose one zero coordinate and one positive coordinate c.
+For k>=3, choose two other positive coordinates u,w distinct
+from c. For k=2, choose u=c and let w be the other positive
+coordinate.
+
+Stage 1: put mass epsilon into the zero coordinate and remove
+the same mass from c.
+
+Stage 2: add delta to u and subtract delta from w.
+
+Let L=ln(1/epsilon). For sufficiently small epsilon>0 and
+delta>0, all coordinates remain nonnegative and normalization
+is preserved.
+
+The stage-1 entropy change is
+  Delta S1
+    =epsilon*L+epsilon*(ln(a0)+1)+O(epsilon^2).
+
+The stage-1 purity change is exact:
+  Delta Q1=-2*a0*epsilon+2*epsilon^2.
+
+For the stage-2 entropy change, if c is not one of u,w,
+Taylor expansion at a0 gives
+  Delta S2=-k*delta^2+O(delta^3).
+If c=u, the first coordinate in the transfer is a0-epsilon.
+The exact first-order-in-delta contribution is
+  -delta*ln(1-k*epsilon),
+and the quadratic coefficient is -k+O(epsilon). Thus
+  Delta S2
+    =-delta*ln(1-k*epsilon)-k*delta^2
+      +O(epsilon*delta^2+delta^3).
+In particular,
+  -delta*ln(1-k*epsilon)
+    =k*epsilon*delta+O(epsilon^2*delta).
+
+The stage-2 purity change is exact:
+  Delta Q2=2*delta^2
+when c is not u,w, and
+  Delta Q2=2*delta^2-2*epsilon*delta
+when c=u.
+
+Write sigma=0 in the first case and sigma=1 in the second.
+Combining the expansions:
+  Delta S
+    =epsilon*L+epsilon*(ln(a0)+1)-k*delta^2
+      +sigma*k*epsilon*delta
+      +O(epsilon^2+epsilon^2*delta+epsilon*delta^2+delta^3),
+and the exact purity change is
+  Delta Q
+    =2*delta^2-2*a0*epsilon+2*epsilon^2
+      -2*sigma*epsilon*delta.
+
+3. CASE A: EXACT ENTROPY RESTORATION
+
+Fix theta with 0<theta<1 and define
+  delta_minus=sqrt((1-theta)*epsilon*L/k),
+  delta_plus =sqrt((1+theta)*epsilon*L/k).
+
+At either endpoint delta=O(sqrt(epsilon*L)). Therefore
+  epsilon*delta=o(epsilon),
+  epsilon*delta^2=o(epsilon),
+  delta^3=o(epsilon),
+  epsilon^2*delta=o(epsilon).
+
+Consequently,
+  Delta S(epsilon,delta_minus)
+    =+theta*epsilon*L+O(epsilon)>0,
+and
+  Delta S(epsilon,delta_plus)
+    =-theta*epsilon*L+O(epsilon)<0
+for all sufficiently small epsilon.
+
+The entropy is continuous in delta on this feasible interval.
+By the intermediate value theorem there exists
+  delta_star in (delta_minus,delta_plus)
+such that
+  Delta S(epsilon,delta_star)=0
+exactly.
+
+The same expansion at delta_star gives
+  delta_star^2=epsilon*L/k+O(epsilon).
+
+Hence
+  Delta Q
+    =2*epsilon*L/k+O(epsilon)>0
+for sufficiently small epsilon.
+
+Thus an equal-positive-coordinate boundary vector cannot
+maximize purity at fixed entropy s.
+
+4. CASE B: UNEQUAL POSITIVE COORDINATES
+
+Suppose two positive coordinates have values A and B with
+  A>B>0.
+Choose one zero coordinate. In stage 1 put mass epsilon into
+that zero coordinate and remove epsilon from the coordinate A.
+
+In stage 2 transfer mass delta from the coordinate B to the
+coordinate A-epsilon. The resulting two coordinates are
+  A-epsilon+delta,  B-delta.
+
+For sufficiently small epsilon and delta, both remain positive.
+
+Again let L=ln(1/epsilon). The exact stage-1 entropy change
+has expansion
+  Delta S1
+    =epsilon*L+epsilon*(ln(A)+1)+O(epsilon^2).
+
+For the second stage, Taylor expansion around A-epsilon and B
+gives
+  Delta S2
+    =-delta*ln((A-epsilon)/B)
+      -delta^2/2*(1/(A-epsilon)+1/B)
+      +O(delta^3).
+
+Combining and expanding ln((A-epsilon)/B):
+  Delta S
+    =epsilon*L-delta*ln(A/B)
+      +O(epsilon+epsilon*delta+delta^2).
+
+The total purity change is exact:
+  Delta Q
+    =-2*A*epsilon+2*epsilon^2
+      +2*(A-B)*delta-2*epsilon*delta+2*delta^2.
+
+Fix theta with 0<theta<1 and set
+  delta_minus=(1-theta)*epsilon*L/ln(A/B),
+  delta_plus =(1+theta)*epsilon*L/ln(A/B).
+
+Since delta=O(epsilon*L), the remainder
+  O(epsilon+epsilon*delta+delta^2)
+is o(epsilon*L). Therefore
+  Delta S(epsilon,delta_minus)
+    =+theta*epsilon*L+o(epsilon*L)>0,
+and
+  Delta S(epsilon,delta_plus)
+    =-theta*epsilon*L+o(epsilon*L)<0
+for sufficiently small epsilon.
+
+By continuity, there is a feasible
+  delta_star in (delta_minus,delta_plus)
+with Delta S(epsilon,delta_star)=0 exactly.
+
+At this value,
+  delta_star=epsilon*L/ln(A/B)+O(epsilon)
+up to a lower-order relative correction sufficient for the
+leading purity term. More directly, the bracketing gives
+  delta_star=(1+o(1))*epsilon*L/ln(A/B).
+
+Substitution into the exact purity change yields
+  Delta Q
+    =2*(A-B)*epsilon*L/ln(A/B)+o(epsilon*L)>0.
+
+Thus an unequal-positive-coordinate boundary vector also cannot
+maximize purity at fixed entropy s.
+
+5. CONCLUSION AND SCOPE
+
+Every probability vector with at least one zero coordinate and
+entropy s in (0,ln(d)) falls into Case A or Case B:
+- if all positive coordinates are equal, Case A applies;
+- otherwise two positive coordinates A>B exist and Case B applies.
+
+In either case there is a feasible perturbation preserving
+normalization and restoring entropy exactly while strictly
+increasing purity. Therefore no boundary vector with a zero
+coordinate can maximize purity at fixed entropy s.
+
+This completes the boundary-exclusion subcase required in the
+entropy-purity envelope Lemma 4.1. The interior Lagrange
+multiplier argument and the remaining parts of Lemma 4.1 remain
+as in the original checkpoint C.
+
+The addendum does not change F_d, alpha_d, the statement of
+Lemma 4.1, or any Frozen Architecture/Core item. It does not
+replace or edit the original checkpoint C. It is a supporting
+proof addendum only, not a governance status promotion.
+
+END OF ADDENDUM v0.2
