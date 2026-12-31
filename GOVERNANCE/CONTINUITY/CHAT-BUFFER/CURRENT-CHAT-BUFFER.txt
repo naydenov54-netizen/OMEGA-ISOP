@@ -11389,3 +11389,79 @@ Obtain a genuinely separate second-author adversarial audit of the complete v1.6
 ------------------------------------------------------------
 END OF SESSION CONTINUATION RECORD
 ------------------------------------------------------------
+
+
+------------------------------------------------------------
+I.68 — CLAUDE SECOND-AUTHOR ADVERSARIAL AUDIT OF ROOT-FREE v1.6
+DATE: 2026-12-31
+STATUS: PASS WITH MINOR CORRECTIONS; I.68 REMAINS OPEN
+------------------------------------------------------------
+
+A separate audit report supplied by the user and attributed to Claude (AI)
+was archived as a standalone audit artifact:
+
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-I68-ROOT-FREE-EXPLICIT-EPSILON-FAR-INDEPENDENT-ADVERSARIAL-AUDIT-2026-12-31-v0.1.txt
+
+The report records:
+- Verdict: PASS WITH MINOR CORRECTIONS.
+- FATAL: 0; MAJOR: 0; MINOR: 6.
+- Five minor findings concern v1.6; one concerns dependency C
+  (entropy-purity envelope checkpoint).
+- The report concludes that the v1.6 claim
+  epsilon_far(d,kappa) >= L_exp(d,kappa) > 0
+  follows for d>=3 and 0<kappa<2*ln(d), within the reconstructed chain.
+- No mathematical obstruction was identified by the auditor.
+- The report explicitly states that I.68 remains OPEN under governance.
+
+The six findings are:
+F1 — dependency C, checkpoint C, Lemma 4.1: equal positive components
+     require a second-order compensating perturbation argument.
+F2 — v1.6 §4.1: clarify the mixed quantifiers in the low-branch domain
+     statement.
+F3 — v1.6 §7.4/§8: explicitly write the two final comparison inequalities
+     Llow_exp<=L_low(s) and Lhigh_exp<=G(s,x_s-r0).
+F4 — v1.6 §6.1: explicitly establish v<=ln(n) before defining
+     z=alpha_n(v) on the high-endpoint interval.
+F5 — v1.6 §4.3: qualify the "increases then decreases" statement when
+     the stationary transition point lies outside the interval.
+F6 — v1.6 §10: rename the finite set D to Dset to avoid collision with
+     D=Xmin-1/d.
+
+The report's root-free comparison audit (§7), high-endpoint Pinsker/Hessian
+audit, global assembly audit (§9), positivity proof for L_exp, and stated
+fixed-d compact-slab uniformity are recorded as PASS by the auditor.
+The report explicitly does NOT claim uniformity as kappa->0,
+kappa->2*ln(d), or d->infinity; it states that the displayed L_exp
+degenerates in those limits. This does not establish anything negative
+about a potentially stronger bound for epsilon_far itself.
+
+Provenance and scope cautions:
+- The audit identifies the audited v1.6 blob as
+  1ccb9cc3aaedf31c69a779206d3e1432f4819439.
+- It records live main HEAD at audit time as
+  fd3807cbbf7c8e8bf2dd45855ab0fc81fd1eee85.
+- It corrects the historical v1.6 introduction commit to
+  b41570f179f06ce50e94c4ce8a356e87b224f839; commit
+  03046ada1cd81f9ffdd4294cef3880d79a2532cf is described as a
+  subsequent wording edit in §9.
+- The auditor read v1.6, S8.12-10 and dependency C in full, but only
+  partially searched the Worklist, Protocol, indexes and Active Register.
+- This is an AI second-author audit report, not human certification
+  and not formal verification. Its "independence" limitations are
+  preserved verbatim in the standalone artifact.
+- The audit is separate from the 2026-12-28 Theorem 2 candidate in
+  Worklist v0.40. That older candidate's obligations remain open and
+  were not audited or closed by this report.
+
+No edits were made to v1.6, Frozen Definitions, Frozen Architecture/Core,
+Active State, Worklist v0.40, OPEN/CLOSED/RESULTS indexes, Evidence Registry
+or Checkpoint Ledger. No checkpoint or scientific-status promotion.
+No inference that I.68 is closed.
+
+NEXT:
+Prepare v1.7 as a separate proof version with the proposed F2-F6 textual
+clarifications and a separate addendum/version for dependency-C F1.
+Then perform an exact diff check that K_far, G, r0, L_exp and all
+mathematical formula blocks remain unchanged. Governance review remains
+separate. I.68 stays OPEN.
+------------------------------------------------------------
