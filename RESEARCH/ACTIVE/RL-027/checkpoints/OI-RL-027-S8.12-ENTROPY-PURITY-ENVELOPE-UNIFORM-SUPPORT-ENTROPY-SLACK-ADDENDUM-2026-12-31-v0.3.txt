@@ -1,0 +1,168 @@
+OMEGA-ISOP / RL-027 / S8.12
+COMPANION ADDENDUM TO ENTROPY-PURITY ENVELOPE CHECKPOINT C
+UNIFORM-ON-SUPPORT ENTROPY-SLACK CASE
+DATE: 2026-12-31
+VERSION: v0.3
+STATUS: SUPPORTING MATHEMATICAL ADDENDUM; NOT A RESEARCH CHECKPOINT
+RELATION:
+- Original checkpoint C remains unchanged.
+- Addendum v0.2 remains unchanged and covers boundary spectra
+  with at least one zero coordinate at exact entropy s.
+- This addendum supplies the missing entropy-slack case for
+  uniform-on-support spectra, including full support.
+
+======================================================================
+1. EXACT PROOF OBLIGATION
+======================================================================
+
+In Lemma 4.1 of the original entropy-purity envelope checkpoint C,
+the proof asserts that a maximizer of purity under H(p)>=s,
+for 0<s<ln(d), must have H(p)=s.
+
+For a nonuniform probability vector, the stated transfer from a
+smaller positive coordinate to a larger positive coordinate gives
+a feasible local perturbation with increased purity and decreased
+entropy. The argument does not apply when all positive coordinates
+are equal.
+
+The omitted entropy-slack case is:
+p has exactly k positive coordinates, each equal to 1/k,
+and
+  H(p)=ln(k)>s.
+
+Here 2<=k<=d. The case k=1 is impossible because s>0.
+
+This addendum proves that no such vector can maximize purity
+subject to H(p)>=s.
+
+======================================================================
+2. TWO-COORDINATE PERTURBATION
+======================================================================
+
+Choose two of the k positive coordinates. Replace them by:
+  p1(delta)=1/k+delta,
+  p2(delta)=1/k-delta,
+where
+  0<delta<1/k.
+
+Leave the other k-2 positive coordinates and all zero coordinates
+unchanged.
+
+Normalization is preserved exactly:
+  (1/k+delta)+(1/k-delta)=2/k.
+
+All coordinates remain nonnegative, and the support remains
+unchanged for 0<delta<1/k.
+
+======================================================================
+3. EXACT PURITY CHANGE
+======================================================================
+
+The two changed coordinates contribute:
+  (1/k+delta)^2+(1/k-delta)^2.
+
+Subtracting their original contribution 2/k^2 gives:
+  Delta Q
+    =(1/k+delta)^2+(1/k-delta)^2-2/k^2
+    =2*delta^2.
+
+Therefore:
+  Delta Q=2*delta^2>0
+for every delta>0 in the stated interval.
+
+======================================================================
+4. ENTROPY CHANGE AND FEASIBILITY
+======================================================================
+
+Let f(x)=-x*ln(x). Around a=1/k, f is analytic for
+|delta|<1/k. The symmetric Taylor expansion gives:
+  Delta H
+    =f(1/k+delta)+f(1/k-delta)-2*f(1/k)
+    =-k*delta^2-(k^3/6)*delta^4+O(delta^6).
+
+In particular:
+  Delta H<0
+for all sufficiently small nonzero delta.
+
+At delta=0 the entropy is:
+  H(p)=ln(k)>s.
+
+The perturbed entropy is continuous at delta=0. Since the initial
+entropy has the strictly positive slack ln(k)-s, there exists
+delta_0>0, with delta_0<1/k, such that:
+  H(p(delta))>s
+for every 0<delta<delta_0.
+
+Thus the perturbed vector remains feasible for the constraint
+H>=s while its purity increases by exactly 2*delta^2.
+
+Consequently, the uniform-on-support vector with ln(k)>s
+cannot be a maximizer.
+
+======================================================================
+5. COMPLETION OF THE ENTROPY-SLACK REDUCTION
+======================================================================
+
+For any probability vector p with H(p)>s:
+
+(A) If its positive coordinates are not all equal, choose two
+positive coordinates a>b>0. Transfer a sufficiently small
+amount delta from b to a:
+  a -> a+delta,
+  b -> b-delta.
+
+The exact purity change is:
+  Delta Q=2*delta*(a-b)+2*delta^2>0.
+
+The first-order entropy change is:
+  Delta H=-delta*ln(a/b)+O(delta^2)<0
+for sufficiently small delta. Since H(p)>s, delta can be chosen
+small enough that the perturbed vector still satisfies H>=s.
+
+(B) If all k positive coordinates are equal, then p is uniform
+on its support and H(p)=ln(k)>s. Sections 2-4 provide a
+normalization-preserving perturbation with Delta Q>0 while
+retaining H>=s.
+
+The k=1 case cannot occur because H(p)=0<s.
+
+Therefore no vector with H(p)>s can maximize purity under H>=s.
+Every maximizer must satisfy:
+  H(p)=s.
+
+This closes the entropy-slack reduction omitted in the original
+checkpoint C for the full probability simplex.
+
+The boundary exclusion at exact entropy H=s remains covered by
+the separate companion addendum v0.2:
+- equal positive coordinates with at least one zero coordinate;
+- unequal positive coordinates with at least one zero coordinate.
+
+The interior Lagrange-multiplier classification remains as stated
+in checkpoint C. This addendum does not replace that argument.
+
+======================================================================
+6. SCOPE AND NON-IMPLICATIONS
+======================================================================
+
+Established by this addendum:
+- the uniform-on-support entropy-slack case for every 2<=k<=d;
+- the exact purity gain Delta Q=2*delta^2;
+- strict entropy decrease for sufficiently small nonzero delta;
+- preservation of H>=s by the strict initial entropy slack;
+- completion of the entropy-slack reduction when combined with
+  the nonuniform-coordinate transfer already stated in checkpoint C.
+
+Not claimed:
+- a new formula for F_d(s);
+- a new optimizer classification;
+- a change to alpha_d(s);
+- a change to the domain 0<s<ln(d);
+- a new fixed-marginal attainability result;
+- a change to I.68 scientific status;
+- a research checkpoint or governance acceptance.
+
+No original checkpoint, prior addendum, Frozen Architecture,
+or Frozen Core document is modified.
+
+END OF ADDENDUM v0.3
