@@ -11646,3 +11646,86 @@ Perform a fresh full adversarial mathematical audit of v1.8 and dependency-C add
 ------------------------------------------------------------
 END OF SESSION RECORD
 ------------------------------------------------------------
+
+
+------------------------------------------------------------
+I.68 — FRESH ADVERSARIAL AUDIT OF ROOT-FREE v1.8 / DEPENDENCY C v0.2
+DATE: 2026-12-31
+AUDIT ARTIFACT:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-I68-ROOT-FREE-V18-AND-DEPENDENCY-C-V02-FRESH-ADVERSARIAL-AUDIT-2026-12-31-v0.1.txt
+AUDIT BLOB SHA-1:
+a5ce5d907c7d5f2dac29d30fabb51fd7e886ed9d
+AUDIT COMMIT:
+c3ac8bd99aa1c0e2e4c76ecbbdd62440e1a3353d
+
+VERDICT:
+PASS WITH MINOR DEPENDENCY CORRECTION REQUIRED.
+FATAL=0; MAJOR=0; MINOR=1.
+I.68 REMAINS OPEN.
+
+SCOPE:
+Fresh review reconstructed root-free proof v1.8 and companion
+dependency-C addendum v0.2, using live primary sources:
+- v1.8 blob 40acc9d22db657df18b658047fe8e73cb95bec61;
+- addendum v0.2 blob 5984df6567f7c43fc56725ae168c51c927db060e;
+- original entropy-purity checkpoint C blob
+  5231cdc84bc134421acba5e3ce4f1a552e9c7df7;
+- original S8.12-10 effective-localization source blob
+  39ec1fe6383765f1db824f9b6a417c094cbe9fd7.
+
+The full root-free chain was checked: compactness and envelope
+domain, tail parametrization, implicit derivatives, exact G_t
+identity, low and high branches, transition at s=ln(2), endpoint
+cases, low endpoint estimate, Pinsker/Hessian high endpoint estimate,
+root-free comparison chain, strict positivity, global assembly,
+empty K_far and compact parameter slabs.
+
+No fatal or major defect was found in the v1.8 root-free chain.
+M1-M4 are valid. The equal and unequal positive-coordinate
+perturbations in addendum v0.2 (M5-M6) are valid, including the
+IVT entropy restoration and exact purity changes.
+
+MINOR FINDING F7:
+Original checkpoint C, Lemma 4.1, the reduction from H>s to H=s
+uses a transfer from a smaller to a larger coordinate. This does
+not explicitly cover the uniform full-support vector
+p=(1/d,...,1/d), H=ln(d)>s. Addendum v0.2 does not cover it because
+it addresses vectors with at least one zero coordinate.
+
+The missing direct perturbation is:
+p1=1/d+delta,
+p2=1/d-delta,
+other coordinates unchanged.
+Then:
+Delta Q=2*delta^2>0,
+Delta H=-d*delta^2+O(delta^4)<0.
+For sufficiently small delta, H remains >=s.
+This excludes the uniform full-support vector as a maximizer.
+It is a local proof-completeness gap, not a counterexample to
+Lemma 4.1 or to v1.8. No change to F_d or alpha_d is needed.
+
+INVARIANTS:
+K_far, G, r0 and L_exp definition blocks were directly compared
+between v1.7 and v1.8 and are IDENTICAL.
+
+GOVERNANCE:
+- I.68 remains OPEN.
+- v1.8 remains CANDIDATE pending the minor dependency-C correction.
+- Worklist v0.40 and the separate 2026-12-28 Theorem 2 candidate
+  remain unchanged and separate.
+- No checkpoint, Ledger event, OPEN/CLOSED/RESULTS index change,
+  Active State scientific-status promotion or architecture integration.
+- Frozen Architecture/Core unchanged.
+- Evidence Registry updated with the audit artifact and event.
+- No SHA-256 recomputation is claimed.
+
+NEXT VALID ACTION:
+Add the uniform full-support entropy-slack perturbation to the
+dependency-C proof record in a separately versioned minimal
+correction, then perform a targeted verification. Do not repeat
+or rewrite the six already verified M1-M6 corrections.
+Keep I.68 OPEN.
+
+------------------------------------------------------------
+END OF AUDIT SESSION RECONCILIATION
+------------------------------------------------------------
