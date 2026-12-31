@@ -1,0 +1,232 @@
+OMEGA-ISOP / RL-027 / S8.12 / I.68
+TARGETED ADVERSARIAL AUDIT
+DEPENDENCY-C ADDENDUM v0.3
+UNIFORM-ON-SUPPORT ENTROPY-SLACK CASE
+DATE: 2026-12-31
+VERSION: v0.1
+BASE COMMIT:
+94165fcc55d3a99f635a4e541265a19873634eba
+
+VERDICT:
+PASS — TARGETED PROOF OBLIGATION CLOSED IN THE DECLARED SCOPE.
+FATAL: 0
+MAJOR: 0
+MINOR: 0
+
+CLASSIFICATION LIMIT:
+This is a targeted AI adversarial review by the same assistant
+session that prepared the addendum. It is not a separate-human
+review, not an independently implemented verifier, and not formal
+verification. Do not label it INDEPENDENTLY VERIFIED.
+
+SCIENTIFIC/GOVERNANCE STATUS:
+I.68 remains OPEN.
+The root-free v1.8 proof remains CANDIDATE pending complete
+dependency reconciliation and governance acceptance.
+No research checkpoint, Worklist promotion, index change,
+Checkpoint Ledger event, Active State scientific-status promotion,
+Frozen Architecture/Core modification, or theorem closure is made.
+
+======================================================================
+1. EXACT SOURCES AND DEPENDENCY SCOPE
+======================================================================
+
+Original entropy-purity checkpoint C:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-S8.12-INTERIOR-PURITY-ENTROPY-ENVELOPE-2026-12-09-v0.1.txt
+Git blob SHA-1:
+5231cdc84bc134421acba5e3ce4f1a552e9c7df7
+
+Boundary companion addendum v0.2:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-S8.12-INTERIOR-PURITY-ENTROPY-ENVELOPE-EQUAL-POSITIVE-COMPONENTS-ADDENDUM-2026-12-31-v0.2.txt
+Git blob SHA-1:
+5984df6567f7c43fc56725ae168c51c927db060e
+
+New uniform-support entropy-slack addendum v0.3:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-S8.12-ENTROPY-PURITY-ENVELOPE-UNIFORM-SUPPORT-ENTROPY-SLACK-ADDENDUM-2026-12-31-v0.3.txt
+Git blob SHA-1:
+5db39d417cac98485066b0b46bbb71f42fcb2fee
+
+Root-free proof v1.8:
+RESEARCH/ACTIVE/RL-027/proofs/
+OI-RL-027-I68-ROOT-FREE-EXPLICIT-EPSILON-FAR-PROOF-2026-12-31-v1.8.txt
+Git blob SHA-1:
+40acc9d22db657df18b658047fe8e73cb95bec61
+
+The full source files were fetched from live main. The audit
+addresses only the entropy-slack reduction in Lemma 4.1 and the
+new v0.3 correction. It does not repeat the full root-free audit.
+
+======================================================================
+2. EXACT MATHEMATICAL CLAIM
+======================================================================
+
+For d>=2 and 0<s<ln(d), consider the probability simplex and
+the constrained maximization:
+  maximize Q(p)=sum_i p_i^2
+  subject to H(p)>=s.
+
+The proof obligation is to show that a maximizer cannot have
+H(p)>s. Equivalently, every maximizer must satisfy H(p)=s.
+
+The entropy-slack argument must cover every probability vector,
+including vectors with zero coordinates and vectors whose positive
+coordinates are all equal.
+
+======================================================================
+3. ADVERSARIAL CHECK OF THE NONUNIFORM-POSITIVE-COORDINATE CASE
+======================================================================
+
+If H(p)>s and the positive coordinates are not all equal,
+choose two positive coordinates a>b>0. For sufficiently small
+delta>0, replace:
+  a -> a+delta,
+  b -> b-delta.
+
+Normalization and nonnegativity are preserved when delta<b.
+
+The exact purity change is:
+  (a+delta)^2+(b-delta)^2-a^2-b^2
+  =2*delta*(a-b)+2*delta^2>0.
+
+For f(x)=-x*ln(x), the entropy derivative at delta=0 is:
+  f'(a)-f'(b)
+  =(-ln(a)-1)-(-ln(b)-1)
+  =-ln(a/b)<0.
+
+Therefore:
+  Delta H=-delta*ln(a/b)+O(delta^2)<0
+for sufficiently small delta. Since H(p)-s>0, delta can also
+be chosen small enough that the perturbed entropy remains >s.
+Thus such p cannot be a maximizer.
+
+This independently re-derives the nonuniform-coordinate branch
+already stated in checkpoint C.
+
+======================================================================
+4. ADVERSARIAL CHECK OF THE UNIFORM-ON-SUPPORT CASE
+======================================================================
+
+If all k positive coordinates are equal, then:
+  p_i=1/k on its support,
+  H(p)=ln(k).
+
+The condition H(p)>s gives ln(k)>s>0, hence k>=2.
+This includes all k<d with zero coordinates and k=d full support.
+
+Choose two positive coordinates and perturb them to:
+  1/k+delta,
+  1/k-delta,
+with 0<delta<1/k.
+
+Normalization is exact. The two changed coordinates remain
+positive, so the support is unchanged.
+
+Purity:
+  Delta Q
+  =(1/k+delta)^2+(1/k-delta)^2-2/k^2
+  =2*delta^2>0.
+
+Entropy:
+For f(x)=-x*ln(x), f''(1/k)=-k and
+f''''(1/k)=-2*k^3. The odd Taylor terms cancel in the symmetric
+sum. Hence:
+  Delta H
+  =f(1/k+delta)+f(1/k-delta)-2*f(1/k)
+  =-k*delta^2-(k^3/6)*delta^4+O(delta^6).
+
+The remainder is valid for fixed k and sufficiently small
+|delta|<1/k, because f is analytic in a neighborhood of 1/k.
+In particular Delta H<0 for sufficiently small nonzero delta.
+
+At delta=0, H=ln(k)>s. By continuity, there exists delta_0>0
+such that for 0<delta<delta_0:
+  H(p(delta))>s.
+Choose delta_0 also below 1/k. The perturbed vector is feasible
+and has strictly larger purity. It therefore cannot be a
+maximizer.
+
+The argument covers:
+- k=2;
+- 2<k<d, including zero coordinates;
+- k=d, full support.
+
+The k=1 case is excluded because H=0<s.
+
+======================================================================
+5. COMPLETENESS OF THE CASE SPLIT
+======================================================================
+
+Every vector with H(p)>s has either:
+(A) two unequal positive coordinates, handled by §3; or
+(B) all positive coordinates equal, handled by §4.
+
+There is no third case. The number k of positive coordinates
+satisfies k>=2 because s>0.
+
+Thus the entropy-slack reduction is complete over the full
+probability simplex:
+  H(p)>s => p is not a maximizer.
+Therefore every maximizer satisfies H(p)=s.
+
+The v0.2 addendum remains a separate proof obligation and covers
+boundary spectra with at least one zero coordinate at exact
+entropy H(p)=s. The v0.3 argument does not replace or duplicate
+that boundary exclusion.
+
+======================================================================
+6. LIMITS, DEGENERACIES, AND NON-IMPLICATIONS
+======================================================================
+
+Checked:
+- delta positivity and coordinate nonnegativity;
+- exact normalization;
+- exact purity change;
+- sign of the entropy first variation for unequal positive
+  coordinates;
+- symmetric Taylor expansion for equal positive coordinates;
+- continuity-based preservation of the strict entropy slack;
+- all support sizes 2<=k<=d;
+- separation between entropy-slack exclusion and exact-entropy
+  boundary exclusion in v0.2.
+
+No hidden dependence on the root-free endpoint estimates was used.
+No formula F_d(s), alpha_d(s), K_far, G, r0 or L_exp is changed.
+
+This audit does not independently re-prove the full Lemma 4.1
+Lagrange-multiplier classification, the v0.2 boundary perturbation,
+or the full v1.8 root-free proof. Those remain governed by their
+own source artifacts and audits.
+
+======================================================================
+7. FINAL CLASSIFICATION
+======================================================================
+
+ADDENDUM v0.3:
+PASS in the exact declared scope. The uniform-on-support
+entropy-slack case is correctly proved for every 2<=k<=d.
+
+DEPENDENCY-C ENTROPY-SLACK REDUCTION:
+The combination of the nonuniform-coordinate argument in
+checkpoint C and the uniform-on-support argument in v0.3 proves
+that every maximizer of Q subject to H>=s has H=s.
+
+DEPENDENCY-C FULL LEMMA 4.1:
+This targeted audit does not certify the entire lemma by itself.
+The interior Lagrange-multiplier classification and the
+zero-coordinate exact-entropy boundary exclusion remain separate
+proof obligations, with v0.2 covering the latter.
+
+I.68:
+Remains OPEN. No scientific status promotion is made.
+
+NEXT VALID ACTION:
+Reconcile v0.3 into the dependency list of the root-free proof
+through a separately versioned proof artifact or explicit
+dependency reconciliation record. Then perform the required
+complete dependency audit, keeping the v0.2 boundary exclusion
+and the interior Lagrange argument distinct. Do not repeat M1-M6.
+
+END OF TARGETED AUDIT v0.1
