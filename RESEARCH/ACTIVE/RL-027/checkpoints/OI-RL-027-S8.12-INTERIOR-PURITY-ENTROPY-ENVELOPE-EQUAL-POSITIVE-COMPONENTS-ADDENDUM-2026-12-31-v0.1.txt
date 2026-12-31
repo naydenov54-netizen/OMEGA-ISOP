@@ -1,0 +1,95 @@
+OMEGA-ISOP / RL-027 / S8.12
+COMPANION ADDENDUM TO ENTROPY-PURITY ENVELOPE CHECKPOINT C
+DATE: 2026-12-31
+VERSION: v0.1
+SCOPE: Lemma 4.1, boundary exclusion when all positive coordinates are equal.
+STATUS: SUPPORTING MATHEMATICAL ADDENDUM; original checkpoint C unchanged.
+
+1. GAP BEING CLOSED
+
+The boundary-exclusion paragraph in Lemma 4.1 uses a compensating
+mass transfer between two positive coordinates. Its first-order
+version directly covers the case where two positive coordinates
+have different values. If all k positive coordinates are equal,
+each has value 1/k and the first variation of entropy along a
+mass-transfer direction between them vanishes. The argument below
+supplies the required second-order case.
+
+Assume 0<s<ln(d), and suppose a candidate probability vector has
+k>=2 positive coordinates, all equal to 1/k, and at least one zero
+coordinate. (For k=1 its entropy is zero, contradicting s>0.)
+
+2. TWO-STAGE PERTURBATION
+
+First place mass epsilon>0 in one zero coordinate and remove the
+same mass from one positive coordinate. The normalization is
+preserved. As epsilon->0+ the entropy change is
+
+  Delta S_1 = epsilon*ln(1/epsilon)+O(epsilon),
+
+and the purity change is
+
+  Delta Q_1 = O(epsilon).
+
+Next transfer mass delta between two coordinates that were equal
+to 1/k before the first perturbation, adding delta to one and
+subtracting delta from the other. Choose the sign so the transfer
+is feasible. The entropy change of this second perturbation has
+leading term
+
+  Delta S_2 = -k*delta^2
+              + O(delta^3 + epsilon*abs(delta) + epsilon*delta^2),
+
+while its purity change is
+
+  Delta Q_2 = 2*delta^2 + O(epsilon*abs(delta) + delta^3).
+
+The O(epsilon*abs(delta)) term allows for the fact that the first
+stage may have changed one of the two selected coordinates.
+If neither selected coordinate was changed, this term can be
+omitted. These expansions follow from Taylor expansion of
+-x*ln(x) and x^2 at the positive coordinates 1/k.
+
+3. CHOICE OF DELTA AND EXACT ENTROPY RESTORATION
+
+Choose delta so that
+
+  delta^2 = (epsilon*ln(1/epsilon)/k)*(1+o(1)).
+
+Then delta->0 and
+
+  Delta S_1+Delta S_2=o(epsilon*ln(1/epsilon))
+
+after tuning the multiplicative 1+o(1) factor. More explicitly,
+one may choose two fixed factors 1-a and 1+a, with a>0, around
+epsilon*ln(1/epsilon)/k. For sufficiently small epsilon the
+corresponding total entropy changes have opposite signs. By
+continuity, an intermediate delta restores the entropy exactly
+to s. The perturbations remain feasible because all selected
+positive coordinates start at 1/k and delta->0.
+
+For this choice,
+
+  Delta Q_1+Delta Q_2
+    = (2*epsilon*ln(1/epsilon)/k)*(1+o(1))
+      + O(epsilon)
+    > 0
+
+for all sufficiently small epsilon.
+
+Thus a boundary vector with a zero coordinate and all its positive
+coordinates equal cannot maximize purity at fixed entropy s.
+Together with the unequal-positive-coordinate case, this closes
+the boundary-exclusion subcase used in Lemma 4.1.
+
+4. SCOPE AND NON-CLAIMS
+
+This addendum supplies only the equal-positive-coordinate
+second-order perturbation subcase. It does not alter the statement
+or definitions of Lemma 4.1, F_d, alpha_d, or the entropy-purity
+envelope. It does not change any Frozen Architecture/Core item.
+It is not a standalone proof of the whole entropy-purity lemma;
+the remaining cases and the original checkpoint remain as stated
+in checkpoint C.
+
+END OF ADDENDUM
