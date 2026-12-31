@@ -11298,3 +11298,94 @@ Otherwise continue auditing root-free proof v1.0 directly.
 No Frozen Architecture/Core, Active State, Worklist, Evidence Registry
 or Checkpoint Ledger status change.
 ------------------------------------------------------------
+
+
+------------------------------------------------------------
+I.68 — SESSION CONTINUATION / ADVERSARIAL REVIEW OF ROOT-FREE v1.6
+DATE: 2026-12-31
+STATUS: REVIEWED; NO NEW MATHEMATICAL DEFECT FOUND IN THIS PASS.
+I.68 REMAINS OPEN. NO INDEPENDENT GLOBAL CERTIFICATION.
+------------------------------------------------------------
+
+LIVE REPOSITORY RECONCILIATION
+Repository: naydenov54-netizen/OMEGA-ISOP
+Branch: main
+HEAD: 03046ada1cd81f9ffdd4294cef3880d79a2532cf
+Commit: "I.68: polish v1.6 global assembly wording"
+Tree: 22d0b1748dce629919d1cfe5ee342d21d72b47f5
+
+Primary candidate reviewed:
+RESEARCH/ACTIVE/RL-027/proofs/OI-RL-027-I68-ROOT-FREE-EXPLICIT-EPSILON-FAR-PROOF-2026-12-31-v1.6.txt
+Blob SHA-1: 1ccb9cc3aaedf31c69a779206d3e1432f4819439
+
+Exact S8.12-10 source:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-S8.12-S812-10-EFFECTIVE-LOCALIZATION-CANDIDATE-2026-12-18-v0.1.txt
+Blob SHA-1: 39ec1fe6383765f1db824f9b6a417c094cbe9fd7
+
+Entropy-purity envelope:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-INTERIOR-PURITY-ENTROPY-ENVELOPE-2026-12-09-v0.1.txt
+Blob SHA-1: 5231cdc84bc134421acba5e3ce4f1a552e9c7df7
+
+Current Worklist:
+RESEARCH/ACTIVE/RL-027/POST-AUDIT/OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-28-v0.40.txt
+Blob SHA-1: b1de5b4035dbd6a9bc29c437bd53b4cd8c92bd05
+
+v4.6 procedural handoff:
+GOVERNANCE/CONTINUITY/OI-RL-027-MASTER-CONTINUITY-HANDOFF-v4.6-2026-12-29.txt
+Blob SHA-1: 76242d8da8ad2b1cb574fd9877184c84287e23e8
+
+Active State:
+GOVERNANCE/CONTINUITY/OI-RL-027-ACTIVE-STATE.json
+Blob SHA-1: 932d818ff016f583f1ebd99ccfcea1b7555b89e6
+
+Buffer before this append:
+Blob SHA-1: 1cfa7db4bd033372201d0ef22b67a8bedeaebe57
+The earlier buffer snapshot and NEXT ACTION are historical and are superseded for the current I.68 session by this appended reconciliation. The file remains append-only.
+
+AUDIT SCOPE AND SOURCE RECONCILIATION
+The review started from the exact K_far and G definitions in S8.12-10, not from a summary:
+K_far={(s,t): s in I, 1/d<=t<=x_s-r0, h(t)<=s}
+v_s(t)=(s-h(t))/(1-t)
+G(s,t)=F_d(s)-t^2-(1-t)^2*F_n(v_s(t)).
+The v1.6 definitions of K_far, G, L_exp and r0 were not edited in this session.
+
+Boundary and domain checks:
+1. K_far is compact: I is a closed subinterval of (0,ln d), x_s is continuous there, and h(t)<=s is closed. The denominator 1-t is positive because t<=x_s-r0<1. The map v_s(t) is continuous and lies in [0,ln n]. F_n is continuous on [0,ln n], including v=0 and v=ln n. Thus G is continuous on K_far.
+2. d=3 is covered: n=2, all denominators n and n-1 in the tail derivative formulas are nonzero. The endpoint and phi arguments remain valid.
+3. For each fixed d>=3 and 0<kappa<2 ln d, s0=kappa/2>0 and s1=(s0+ln d)/2<ln d. Hence x_s is strictly between 1/d and 1, beta_s>0, R_s>1, and all logarithmic quantities in the root-free constants are defined.
+4. The excluded limiting regimes kappa->0, kappa->2 ln d and unbounded d are not covered by a uniform positive lower bound. v1.6 does not claim such uniformity. The pointwise strict positivity of L_exp for each fixed admissible pair is distinct from uniformity at the excluded limits.
+5. Empty K_far is handled by the source definition epsilon_far=+infinity. If nonempty, its compactness and continuity make the minimum well-defined.
+
+Derivative and branch checks:
+6. The implicit derivatives
+p'=-ln(t/q)/ln(p/q),
+(n-1)q'=-ln(p/t)/ln(p/q)
+and the exact identity
+G_t=2*ln(t/q)*(Lam(p,q)-Lam(t,q))
+are consistent in the strict interior q>0. The sign reduction uses q<t and strict increase of Lam in its first argument. At q=0 the derivative formula is not used; the endpoint is handled by continuity.
+7. Low branch: under h(1/d)<=s, the interval [beta_s,1/d] is feasible. The proof p>t, q<t, q'<0, and the strict interior derivative signs are consistent. The derivative bounds are only used before t=1/d; q=0 endpoint derivatives are not needed. The integration interval [beta_s,beta_s+H_s] remains strictly inside the branch.
+8. High branch: for t>1/2, p<=1-t<t, so G_t<0 in the interior. At q->0+, the two exact moving-argument identities in v1.6 give lim G_t=2*(p_*-t_*)<0. This repairs the former fixed-argument limit gap.
+9. Middle case: e_d is strictly decreasing on (1/d,1/2), with endpoint values ln d and ln 2. For s>=ln 2, the sign of p-t changes at most once from positive to negative; the critical point is a maximum. At s=ln 2, the q=0 point t=1/2 is handled by continuity and the signs on both sides. For s<ln 2, h(t)<=s splits into admissible low/high components; absent endpoints are not used.
+10. The global assembly in §9 is consistent with the exact feasible set: low components use t=1/d only when that endpoint is admissible; high components use t=x_s-r0 only when admissible; for s>=ln 2 the entire interval is feasible and the only possible interior sign change is a maximum. Therefore the minimum is at an admissible endpoint.
+
+Explicit constants and inequalities:
+11. The L1 integration estimates were checked algebraically: q>=beta_s/2 on the integration interval; p-t>=Delta_s; ln(t/q)>=d(t-beta_s); p/q<=2R_s; phi is positive and decreasing; integration gives G(s,1/d)>=d*phi(2R_s)*Delta_s*H_s^2, hence the weaker L_low(s) used in v1.6.
+12. The high-endpoint route uses the exact tail entropy identity delta_z=[f_d(t)-f_d(x_s)]/(1-t), Pinsker, and a Hessian lower bound on the positive approximation z_epsilon. The epsilon->0 passage is valid by continuity of D(z||u_n) on the closed simplex. The resulting chi-square coefficient C=2*(1+n*rho0)/n is consistent.
+13. The linear purity comparison c_s(r0)>=c0/2 follows from n*rho0<=M_s/(2L_s) and the definition of r0. The endpoint estimate G(s,x_s-r0)>=c0*r0/2 follows.
+14. Root-free comparisons were checked in direction: Y<=1-x0; Xmin<=x_min<=x_s<=x0<=1-Y; D<=Delta_s; Rminus<=R_s<=Rplus; rho_lower<=rho0<=rho_upper; c_lower<=c0; Lmax<=Lplus; Cupper>=C; r_lower<=r0; H_lower<=H_s. These imply Llow_exp<=L_low(s), Lhigh_exp<=G(s,x_s-r0), and L_exp>0.
+15. No issue was found in the compact parameter-slab statement of §10: it is restricted to fixed d and compact J subset (0,2 ln d).
+
+RESULT / LIMITATION
+No new mathematical defect was found in the reviewed v1.6 argument, including its endpoint cases and root-free comparison chain. This is an adversarial review pass by the current assistant, not a second-author independent audit and not a full external certification. It must not be represented as closing the independent obligations in Worklist v0.40 for the separate 2026-12-28 Theorem 2 candidate. The v1.6 root-free proof is a distinct self-contained candidate artifact; its review does not retroactively close that earlier audit record.
+
+Scientific status remains:
+I.68 OPEN.
+v1.6 remains CANDIDATE.
+No checkpoint, Worklist status promotion, Active State status promotion, Evidence Registry event, Theorem 2 integration, Frozen Architecture/Core change, or change to K_far, G, L_exp or r0 is made by this continuity record.
+
+NEXT VALID ACTION
+Obtain a genuinely separate second-author adversarial audit of the complete v1.6 primary artifact, with the exact source definitions and all dependencies supplied. Ask that auditor to independently derive (not merely re-check) the branch topology, both endpoint estimates, every root-free comparison, and the kappa/d boundary behavior. Keep I.68 OPEN until that audit and any dependency obligations are resolved.
+
+------------------------------------------------------------
+END OF SESSION CONTINUATION RECORD
+------------------------------------------------------------
