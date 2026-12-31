@@ -11729,3 +11729,119 @@ Keep I.68 OPEN.
 ------------------------------------------------------------
 END OF AUDIT SESSION RECONCILIATION
 ------------------------------------------------------------
+
+
+------------------------------------------------------------
+I.68 / DEPENDENCY C — F7 SCOPE CORRECTION, ADDENDUM v0.3,
+TARGETED AUDIT AND FULL LEMMA 4.1 DEPENDENCY AUDIT
+DATE: 2026-12-31
+------------------------------------------------------------
+
+LIVE BASE BEFORE THIS UPDATE:
+HEAD: 70909402d75293f53a1f4d810dab68f2c38a3af0
+
+IMPORTANT CORRECTION TO THE PREVIOUS F7 DESCRIPTION:
+The earlier audit v0.1 described the omitted entropy-slack case
+too narrowly as the full-support uniform vector k=d.
+The actual omitted class is every uniform-on-support vector:
+  p=(1/k,...,1/k,0,...,0),
+  2<=k<=d,
+  H(p)=ln(k)>s.
+This includes k<d and k=d. The nonuniform-positive-coordinate
+case is already handled by the transfer argument in checkpoint C.
+
+NEW SUPPORTING ADDENDUM v0.3:
+Path:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-S8.12-ENTROPY-PURITY-ENVELOPE-UNIFORM-SUPPORT-
+ENTROPY-SLACK-ADDENDUM-2026-12-31-v0.3.txt
+Blob SHA-1:
+5db39d417cac98485066b0b46bbb71f42fcb2fee
+Commit:
+94165fcc55d3a99f635a4e541265a19873634eba
+
+Proof:
+Choose two positive coordinates 1/k and replace them by
+1/k+delta and 1/k-delta, with 0<delta<1/k.
+Normalization is exact.
+  Delta Q=2*delta^2>0.
+  Delta H=-k*delta^2-(k^3/6)*delta^4+O(delta^6)<0
+for sufficiently small nonzero delta.
+Since ln(k)>s, continuity gives a small delta range in which
+H remains >s. Therefore the uniform-on-support vector cannot
+maximize purity under H>=s.
+
+TARGETED ADVERSARIAL AUDIT:
+Path:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-I68-DEPENDENCY-C-V03-UNIFORM-SUPPORT-ENTROPY-SLACK-
+TARGETED-ADVERSARIAL-AUDIT-2026-12-31-v0.1.txt
+Blob SHA-1:
+d3ce58659eea98bf5cbb1af0291866e206ebdc20
+Commit:
+70909402d75293f53a1f4d810dab68f2c38a3af0
+Verdict: PASS in declared scope; FATAL=0, MAJOR=0, MINOR=0.
+This is same-assistant AI review, not independent verification.
+
+FULL LEMMA 4.1 DEPENDENCY AUDIT:
+Path:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-ENTROPY-PURITY-ENVELOPE-LEMMA-4-1-
+FULL-DEPENDENCY-AUDIT-2026-12-31-v0.1.txt
+Blob SHA-1:
+aed7d2498a6e3f8a1a847f607c871b2437eddf5f
+Commit:
+2795e9f36b5ac610f0ea4bcba8166d4c67baca45
+Verdict: PASS in declared finite-dimensional domain;
+FATAL=0, MAJOR=0, MINOR=0.
+The audit reconstructs:
+- compactness and existence;
+- entropy-slack reduction, including v0.3;
+- exact-entropy boundary exclusion, using v0.2;
+- interior Lagrange-multiplier classification;
+- uniqueness of x and envelope formula;
+- endpoint cases s=0 and s=ln(d).
+It does not claim independent-human review or formal verification.
+
+DEPENDENCY-C PACKAGE:
+1. Original checkpoint C:
+   5231cdc84bc134421acba5e3ce4f1a552e9c7df7
+2. Boundary exact-entropy addendum v0.2:
+   5984df6567f7c43fc56725ae168c51c927db060e
+3. Uniform-support entropy-slack addendum v0.3:
+   5db39d417cac98485066b0b46bbb71f42fcb2fee
+
+Together these cover the Lemma 4.1 proof in its declared domain.
+Original checkpoint C and v0.2 are unchanged. v1.8 is unchanged.
+The full dependency audit explicitly reconciles v0.3 as an additional
+companion dependency.
+
+EVIDENCE REGISTRY:
+Updated with three artifacts and three verification events.
+New registry blob SHA-1:
+cc755f9793692e60278a3114aaaebba403834b2f
+Registry commit:
+1cd5ed19f03d6db79f3857b023d1b8a075e8654b
+SHA-256 values were not recomputed.
+
+GOVERNANCE:
+- I.68 remains OPEN.
+- Root-free v1.8 remains CANDIDATE.
+- No checkpoint, Worklist promotion, OPEN/CLOSED/RESULTS index
+  change, Checkpoint Ledger event, or Active State scientific-status
+  promotion.
+- Frozen Architecture/Core unchanged.
+- Separate 2026-12-28 Theorem 2 candidate remains separate.
+- No claim of independent verification or human certification.
+
+NEXT VALID ACTION:
+Perform final source-to-proof dependency consistency check for v1.8:
+confirm its definitions and every use of F_d/F_n are covered by
+checkpoint C + v0.2 + v0.3, while keeping the v0.2 exact-boundary
+case separate from the v0.3 entropy-slack case. Do not repeat M1-M6.
+Then reconcile the operational next action against Worklist v0.40
+and Active State; do not merge the separate Theorem 2 candidate.
+
+------------------------------------------------------------
+END OF DEPENDENCY-C RECONCILIATION
+------------------------------------------------------------
