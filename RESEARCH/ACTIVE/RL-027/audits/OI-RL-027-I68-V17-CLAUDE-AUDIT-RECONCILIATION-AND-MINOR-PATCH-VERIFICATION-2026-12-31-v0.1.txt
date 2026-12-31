@@ -1,0 +1,234 @@
+OMEGA-ISOP / RL-027 / I.68
+CLAUDE v1.7 AUDIT RECONCILIATION AND MINOR-PATCH VERIFICATION
+DATE: 2026-12-31
+VERSION: v0.1
+TYPE: TARGETED SOURCE-BOUND RECONCILIATION; NOT A FULL FRESH AUDIT OF v1.8
+STATUS: M1-M6 PATCHED IN NEW ARTIFACT VERSIONS; FRESH ADVERSARIAL REVIEW PENDING.
+
+======================================================================
+1. SOURCE AND PROVENANCE
+======================================================================
+
+Repository: naydenov54-netizen/OMEGA-ISOP
+Branch: main
+Last verified source head at start of reconciliation:
+37c05673d8625c07e9ba290b7d42eef2b5a9ca0a
+
+Claude report supplied by the user:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-ROOT-FREE-V17-CLAUDE-ADVERSARIAL-AUDIT-2026-12-31-v0.1.txt
+[The canonical path is the actual report path below; see artifact record.]
+
+The supplied report verdict is PASS WITH MINOR CORRECTIONS:
+FATAL=0, MAJOR=0, MINOR=6.
+This is recorded as a Claude (AI) report, not as human certification
+or formal verification.
+
+Sources inspected for this reconciliation:
+- v1.7 root-free proof, blob
+  26e95af5a3367006f767e57bc2bf728240010d23;
+- F1 companion addendum v0.1, blob
+  4423f5349c0f1e1d79ab9c50c3ed281c141e5f91;
+- original entropy-purity checkpoint C, blob
+  5231cdc84bc134421acba5e3ce4f1a552e9c7df7;
+- exact S8.12-10 source, blob
+  39ec1fe6383765f1db824f9b6a417c094cbe9fd7;
+- Worklist v0.40, blob
+  b1de5b4035dbd6a9bc29c437bd53b4cd8c92bd05;
+- Active State, current Buffer, Evidence Registry, Checkpoint Ledger,
+  protocol, workspace index and OPEN/CLOSED/RESULTS indexes.
+
+The full Claude report was archived separately. The source versions
+v1.7 and addendum v0.1 remain preserved and unchanged.
+
+======================================================================
+2. M1-M4: ROOT-FREE PROOF PATCHES
+======================================================================
+
+M1 — v1.7 §4.1: positivity of q on the open low branch.
+
+For beta_s<=t<1/d, beta_s<1/d and h is strictly increasing
+on [beta_s,1/d]. Therefore:
+  h(t)<h(1/d)<=s,
+so v=(s-h(t))/(1-t)>0. Since the tail entropy domain also
+has v<ln(n), the tail extremizer has q>0.
+The new v1.8 text states v>0 and q>0 before the logarithmic
+implicit derivative formulas are used.
+Classification: CORRECT LOCAL DOMAIN COMPLETION.
+
+M2 — v1.7 §4.3/§9: right endpoint of the low feasible component.
+
+For s<ln(2), if the low component ends at t_L<1/2 with
+h(t_L)=s, then v(t_L)=0, p=1-t_L and q=0.
+The formula for G_t containing ln(t/q) is not used at t_L.
+On the open component G_t>0. Since G is continuous at t_L,
+the monotonic endpoint comparison extends to the closed
+component by taking the one-sided limit.
+The new v1.8 text states this explicitly.
+Classification: CORRECT ENDPOINT CLOSURE.
+
+M3 — v1.7 §4.2: high-branch domain.
+
+The derivative parametrization must be restricted to
+1/2<t<x_s. On this interval, h(t)<s gives v>0, and
+t<x_s together with strict decrease of f_d gives
+f_d(t)>f_d(x_s)=s, hence v<ln(n). Thus 0<v<ln(n),
+q>0 and p>q. Also p<=1-t<t, so G_t<0.
+At t=x_s the tail is uniform, p=q; for t>x_s the
+required tail entropy parameter is outside the stated domain.
+The new v1.8 text includes these domain implications.
+Classification: CORRECT DOMAIN RESTRICTION.
+
+M4 — v1.7 §7.4: H_lower comparison and forward definitions.
+
+Since s>=s0, x_s<=x0. Since 1-x0>=Y:
+  beta_s=(1-x_s)/n >= (1-x0)/n >= Y/n.
+Together with D<=Delta_s this yields
+  H_lower=min{Y/(2n),D/(2n)}
+  <=min{beta_s/2,Delta_s/(2n)}=H_s.
+The definitions
+  Llow_exp=d*phi(2*Rplus)*D*H_lower^2/(2n),
+  Lhigh_exp=c_lower*r_lower/2
+were moved before the comparisons that use them.
+No formula was changed.
+Classification: CORRECT COMPARISON COMPLETION AND PRESENTATION FIX.
+
+======================================================================
+3. M5-M6: DEPENDENCY-C ADDENDUM PATCHES
+======================================================================
+
+The original checkpoint C is unchanged. The v0.1 companion
+addendum is preserved. A new v0.2 companion addendum was created.
+
+M5 — equal positive coordinates.
+
+If the k positive coordinates are all equal, each is 1/k and
+the entropy is exactly s=ln(k), with 2<=k<d.
+The tuning parameter is fixed with 0<theta<1.
+
+For L=ln(1/epsilon):
+  delta_minus=sqrt((1-theta)*epsilon*L/k),
+  delta_plus =sqrt((1+theta)*epsilon*L/k).
+
+The combined entropy expansion is
+  Delta S=epsilon*L-k*delta^2+O(epsilon)
+at these bracket points, with all cross terms controlled:
+epsilon*delta=o(epsilon), delta^3=o(epsilon),
+epsilon*delta^2=o(epsilon).
+Therefore:
+  Delta S(epsilon,delta_minus)=+theta*epsilon*L+O(epsilon)>0,
+  Delta S(epsilon,delta_plus)=-theta*epsilon*L+O(epsilon)<0.
+Continuity in delta gives exact entropy restoration by IVT.
+At the root:
+  delta_star^2=epsilon*L/k+O(epsilon).
+The exact purity change is
+  Delta Q=2*delta_star^2-2*epsilon/k+2*epsilon^2
+          -2*sigma*epsilon*delta_star,
+where sigma is 0 or 1 according to whether the donor coordinate
+is among the transfer pair. Hence
+  Delta Q=2*epsilon*L/k+O(epsilon)>0.
+The v0.2 text states s=ln(k), 0<theta<1 and the sign bracket.
+
+M6 — unequal positive coordinates in checkpoint C.
+
+Let A>B>0 be two positive coordinates. Add epsilon to a zero
+coordinate, taking epsilon from A, then transfer delta from B
+to A-epsilon. The changed coordinates are
+  A-epsilon+delta, B-delta.
+
+The entropy expansion is
+  Delta S=epsilon*L-delta*ln(A/B)
+          +O(epsilon+epsilon*delta+delta^2).
+For 0<theta<1 choose
+  delta_minus=(1-theta)*epsilon*L/ln(A/B),
+  delta_plus =(1+theta)*epsilon*L/ln(A/B).
+The entropy changes have opposite signs for sufficiently small
+epsilon, so IVT gives an exactly entropy-restoring delta_star.
+Using the entropy equation and delta_star=O(epsilon*L):
+  delta_star=epsilon*L/ln(A/B)+O(epsilon).
+
+The exact purity change is
+  Delta Q=-2*A*epsilon+2*epsilon^2
+          +2*(A-B)*delta_star-2*epsilon*delta_star
+          +2*delta_star^2.
+Thus
+  Delta Q=2*(A-B)*epsilon*L/ln(A/B)+o(epsilon*L)>0.
+The v0.2 addendum contains the full expansion and the exact
+purity identity, not merely a sketch.
+
+The equal and unequal cases exhaust every boundary vector
+with at least one zero coordinate and positive entropy:
+- all positive coordinates equal; or
+- at least two positive coordinates unequal.
+The k=1 case is impossible because its entropy is zero.
+
+Classification: M5-M6 PATCHED IN THE COMPANION ADDENDUM v0.2.
+This completes the boundary-exclusion subcase; it does not
+replace the full checkpoint C or independently re-certify
+every other part of Lemma 4.1.
+
+======================================================================
+4. VERSIONED ARTIFACTS
+======================================================================
+
+New root-free proof:
+RESEARCH/ACTIVE/RL-027/proofs/OI-RL-027-I68-ROOT-FREE-EXPLICIT-EPSILON-FAR-PROOF-2026-12-31-v1.8.txt
+
+New dependency-C companion addendum:
+RESEARCH/ACTIVE/RL-027/checkpoints/OI-RL-027-S8.12-INTERIOR-PURITY-ENTROPY-ENVELOPE-EQUAL-POSITIVE-COMPONENTS-ADDENDUM-2026-12-31-v0.2.txt
+
+Archived Claude report:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-I68-ROOT-FREE-V17-CLAUDE-ADVERSARIAL-AUDIT-2026-12-31-v0.1.txt
+
+This reconciliation record:
+RESEARCH/ACTIVE/RL-027/audits/OI-RL-027-I68-V17-CLAUDE-AUDIT-RECONCILIATION-AND-MINOR-PATCH-VERIFICATION-2026-12-31-v0.1.txt
+
+Earlier v1.7, addendum v0.1, and checkpoint C remain preserved.
+No overwrite of v1.7 or checkpoint C occurred.
+
+======================================================================
+5. FROZEN-INVARIANT CHECK
+======================================================================
+
+Exact text-block comparison between v1.7 and v1.8:
+
+K_far definition: IDENTICAL.
+G definition: IDENTICAL.
+r0 definition: IDENTICAL.
+L_exp definition: IDENTICAL.
+
+No change to Frozen Architecture or Frozen Core.
+No new axioms or physical assumptions.
+No domain expansion.
+
+======================================================================
+6. GOVERNANCE AND LIMITATIONS
+======================================================================
+
+The Claude report's PASS WITH MINOR CORRECTIONS verdict is
+archived as an AI audit opinion. This reconciliation confirms
+and applies the six listed local corrections, but it is not
+a fresh complete adversarial proof of every line of v1.8.
+
+The original Worklist v0.40 I.68 Theorem 2 candidate remains
+a distinct open route. It has not been merged with or closed
+by the root-free proof candidate.
+
+No changes were made to:
+- Active State;
+- Worklist v0.40;
+- OPEN/CLOSED/RESULTS indexes;
+- Checkpoint Ledger;
+- Frozen Architecture/Core.
+
+No scientific status promotion is made.
+I.68 remains OPEN.
+v1.8 and addendum v0.2 remain candidate/supporting artifacts
+pending fresh adversarial review.
+
+NEXT:
+Perform a fresh, complete adversarial audit of v1.8 and
+dependency-C addendum v0.2. Audit the entire proof and all
+dependencies; do not treat this targeted patch reconciliation
+or the Claude v1.7 report as a substitute.
+
+END OF RECONCILIATION
