@@ -1,0 +1,324 @@
+OMEGA-ISOP / RL-027 / S8.12
+FULL DEPENDENCY AUDIT
+ENTROPY-PURITY ENVELOPE LEMMA 4.1
+CHECKPOINT C + ADDENDA v0.2 AND v0.3
+DATE: 2026-12-31
+VERSION: v0.1
+BASE HEAD:
+70909402d75293f53a1f4d810dab68f2c38a3af0
+
+VERDICT:
+PASS — LEMMA 4.1 DEPENDENCY PROOF RECONSTRUCTED IN ITS
+DECLARED FINITE-DIMENSIONAL DOMAIN.
+FATAL: 0
+MAJOR: 0
+MINOR: 0
+
+CLASSIFICATION LIMIT:
+This is a full mathematical review by the same assistant session
+that prepared addendum v0.3. It is not a separate-human audit,
+not an independently implemented verifier, and not formal
+verification. Do not label it INDEPENDENTLY VERIFIED.
+
+SCIENTIFIC/GOVERNANCE STATUS:
+The entropy-purity envelope Lemma 4.1 is checked in its exact
+declared scope as a supporting mathematical dependency.
+This audit does not itself create a research checkpoint or
+change the status of I.68. I.68 remains OPEN.
+The root-free v1.8 proof remains CANDIDATE pending final
+dependency reconciliation and governance acceptance.
+
+======================================================================
+1. EXACT SOURCES
+======================================================================
+
+Original checkpoint C:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-S8.12-INTERIOR-PURITY-ENTROPY-ENVELOPE-2026-12-09-v0.1.txt
+Git blob SHA-1:
+5231cdc84bc134421acba5e3ce4f1a552e9c7df7
+
+Boundary exact-entropy addendum v0.2:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-S8.12-INTERIOR-PURITY-ENTROPY-ENVELOPE-EQUAL-POSITIVE-COMPONENTS-ADDENDUM-2026-12-31-v0.2.txt
+Git blob SHA-1:
+5984df6567f7c43fc56725ae168c51c927db060e
+
+Uniform-support entropy-slack addendum v0.3:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-S8.12-ENTROPY-PURITY-ENVELOPE-UNIFORM-SUPPORT-ENTROPY-SLACK-ADDENDUM-2026-12-31-v0.3.txt
+Git blob SHA-1:
+5db39d417cac98485066b0b46bbb71f42fcb2fee
+
+Targeted audit of v0.3:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-I68-DEPENDENCY-C-V03-UNIFORM-SUPPORT-ENTROPY-SLACK-TARGETED-ADVERSARIAL-AUDIT-2026-12-31-v0.1.txt
+Git blob SHA-1:
+d3ce58659eea98bf5cbb1af0291866e206ebdc20
+
+Root-free proof v1.8:
+RESEARCH/ACTIVE/RL-027/proofs/
+OI-RL-027-I68-ROOT-FREE-EXPLICIT-EPSILON-FAR-PROOF-2026-12-31-v1.8.txt
+Git blob SHA-1:
+40acc9d22db657df18b658047fe8e73cb95bec61
+
+======================================================================
+2. EXACT LEMMA AND DOMAIN
+======================================================================
+
+For integer d>=2 and 0<=s<=ln(d), define:
+  F_d(s)=max{sum_i p_i^2 :
+             p_i>=0, sum_i p_i=1, H(p)>=s},
+where:
+  H(p)=-sum_i p_i*ln(p_i),
+  0*ln(0)=0.
+
+For 0<s<ln(d), the claimed optimizer, up to permutation, is:
+  alpha_d(s)=(x,(1-x)/(d-1),...,(1-x)/(d-1)),
+where x is the unique value in [1/d,1] satisfying:
+  h(x)+(1-x)*ln(d-1)=s.
+
+The endpoint cases are:
+  F_d(0)=1,
+  F_d(ln(d))=1/d.
+
+The proof is checked below without asserting fixed-marginal
+attainability for any quantum-state optimization.
+
+======================================================================
+3. EXISTENCE AND ENTROPY-SLACK REDUCTION
+======================================================================
+
+The probability simplex is compact. Shannon entropy is continuous
+on the closed simplex with the convention 0*ln(0)=0.
+The feasible set H(p)>=s is closed and nonempty for
+0<=s<=ln(d). Therefore a maximizer exists.
+
+For 0<s<ln(d), suppose H(p)>s.
+
+Case A: two positive coordinates are unequal, a>b>0.
+Transfer delta from b to a:
+  a -> a+delta,
+  b -> b-delta.
+Then:
+  Delta Q=2*delta*(a-b)+2*delta^2>0.
+For f(x)=-x*ln(x):
+  Delta H=-delta*ln(a/b)+O(delta^2)<0
+for sufficiently small delta. The strict slack H(p)-s allows
+delta to be chosen so the perturbed vector remains feasible.
+
+Case B: all k positive coordinates are equal.
+Then p is uniform on its support, H(p)=ln(k)>s, k>=2.
+The v0.3 perturbation:
+  1/k -> 1/k+delta,
+  1/k -> 1/k-delta
+preserves normalization and support, gives:
+  Delta Q=2*delta^2>0,
+  Delta H=-k*delta^2-(k^3/6)*delta^4+O(delta^6)<0
+for sufficiently small nonzero delta. Continuity and ln(k)>s
+ensure H remains >s.
+
+The k=1 case is impossible because s>0.
+
+These cases exhaust all probability vectors. Hence a maximizer
+cannot have H(p)>s, and every maximizer has H(p)=s.
+
+======================================================================
+4. EXCLUSION OF ZERO COORDINATES AT EXACT ENTROPY
+======================================================================
+
+At the remaining candidate boundary, H(p)=s and at least one
+coordinate is zero. Let k be the number of positive coordinates.
+Since s>0, k>=2; since a zero coordinate exists, k<d.
+
+Case A: all k positive coordinates equal 1/k, so s=ln(k).
+The v0.2 two-stage perturbation first puts epsilon into a zero
+coordinate and removes it from a positive coordinate c. It then
+transfers delta between two positive coordinates, choosing the
+coordinates as specified in v0.2 for k>=3 and k=2.
+
+The entropy expansion is:
+  Delta S
+  =epsilon*ln(1/epsilon)
+   +epsilon*(ln(1/k)+1)
+   -k*delta^2
+   +sigma*k*epsilon*delta
+   +O(epsilon^2+epsilon^2*delta+epsilon*delta^2+delta^3),
+where sigma is 0 or 1 according to whether c is one of the
+second-stage coordinates.
+
+The bracket:
+  delta_minus=sqrt((1-theta)*epsilon*ln(1/epsilon)/k),
+  delta_plus =sqrt((1+theta)*epsilon*ln(1/epsilon)/k),
+  0<theta<1,
+has opposite entropy signs for sufficiently small epsilon.
+Continuity and IVT give exact entropy restoration.
+At the restoring delta:
+  delta_star^2=epsilon*ln(1/epsilon)/k+O(epsilon),
+and the exact purity change is:
+  Delta Q=2*epsilon*ln(1/epsilon)/k+O(epsilon)>0.
+
+The special k=2 choice c=u is explicitly handled by the
+sigma-dependent linear correction and the exact purity term
+-2*epsilon*delta. The remainders are lower order than
+epsilon*ln(1/epsilon). Thus the equal-positive boundary case
+is valid.
+
+Case B: at least two positive coordinates are unequal.
+Choose A>B>0 and a zero coordinate. Stage 1 moves epsilon
+from A to the zero coordinate. Stage 2 moves delta from B to
+A-epsilon. The entropy expansion is:
+  Delta S=epsilon*ln(1/epsilon)
+          -delta*ln(A/B)
+          +O(epsilon+epsilon*delta+delta^2).
+
+With:
+  delta_minus=(1-theta)*epsilon*ln(1/epsilon)/ln(A/B),
+  delta_plus =(1+theta)*epsilon*ln(1/epsilon)/ln(A/B),
+the signs are opposite for sufficiently small epsilon.
+IVT gives exact entropy restoration and:
+  delta_star=epsilon*ln(1/epsilon)/ln(A/B)+O(epsilon).
+
+The exact purity change is:
+  Delta Q=-2*A*epsilon+2*epsilon^2
+          +2*(A-B)*delta-2*epsilon*delta+2*delta^2.
+At delta_star its leading term is:
+  2*(A-B)*epsilon*ln(1/epsilon)/ln(A/B)>0,
+with lower-order remainder. Thus the unequal-positive boundary
+case is also excluded.
+
+The cases are exhaustive. Therefore no maximizer at H=s has
+a zero coordinate.
+
+======================================================================
+5. INTERIOR LAGRANGE-MULTIPLIER CLASSIFICATION
+======================================================================
+
+The maximizer has all coordinates positive and H=s with
+0<s<ln(d). Since it is not the uniform vector, the gradients
+of normalization and entropy are linearly independent:
+  grad(sum_i p_i)=(1,...,1),
+  grad(H)=(-ln(p_i)-1)_i.
+Thus the equality-constrained Lagrange multiplier condition
+is regular.
+
+The stationarity equation in checkpoint C is:
+  2*p_i+lambda*(ln(p_i)+1)-mu=0.
+
+As a function of x>0, the left-hand side has derivative
+  2+lambda/x,
+which has at most one zero. Hence the stationarity equation
+has at most two distinct positive roots.
+
+There must be two distinct coordinate values because the
+uniform vector has entropy ln(d), whereas s<ln(d).
+Let the two values be a>b>0. Subtracting their stationarity
+equations gives:
+  lambda=-2*(a-b)/ln(a/b).
+
+At a-coordinate, the diagonal second derivative of the
+Lagrangian is:
+  2+lambda/a
+  =2-2*(a-b)/(a*ln(a/b))>0,
+because:
+  ln(a/b)>(a-b)/a.
+
+If a occurred at least twice, the direction e_i-e_j between
+two a-coordinates would be tangent to both equality constraints.
+The second variation along that direction would be strictly
+positive, contradicting the second-order necessary condition
+for a local maximum. Therefore a occurs exactly once.
+All remaining d-1 coordinates equal b.
+
+Normalization gives:
+  b=(1-a)/(d-1).
+
+The entropy equation is:
+  h(a)+(1-a)*ln(d-1)=s.
+
+Its derivative on (1/d,1) is:
+  ln((1-a)/((d-1)*a))<0.
+The function is continuous, equals ln(d) at a=1/d and 0
+at a=1. Hence there is exactly one a=x in (1/d,1)
+for each 0<s<ln(d).
+
+This proves the claimed optimizer spectrum and:
+  F_d(s)=x^2+(1-x)^2/(d-1).
+
+======================================================================
+6. ENDPOINTS
+======================================================================
+
+At s=0, a pure probability vector is feasible and has Q=1,
+which is the universal upper bound. Hence F_d(0)=1.
+
+At s=ln(d), the only feasible probability vector is uniform,
+because Shannon entropy is at most ln(d), with equality only
+at the uniform vector. Hence F_d(ln(d))=1/d.
+
+The formula and optimizer are therefore correct on the closed
+interval 0<=s<=ln(d), with the interior proof used only for
+0<s<ln(d).
+
+======================================================================
+7. DEPENDENCY RECONCILIATION
+======================================================================
+
+The dependency-C proof package is now:
+
+1. Original checkpoint C:
+   supplies compactness, the nonuniform entropy-slack argument,
+   the interior Lagrange classification, the entropy equation,
+   and the envelope formula, but its entropy-slack argument
+   omitted uniform-on-support vectors with H>s.
+
+2. Addendum v0.2:
+   supplies the exact-entropy boundary exclusion for spectra
+   with at least one zero coordinate.
+
+3. Addendum v0.3:
+   supplies the uniform-on-support entropy-slack case for every
+   support size 2<=k<=d.
+
+Together, these sources close the proof of Lemma 4.1 in the
+declared domain. No one addendum is claimed to replace the others.
+
+The root-free proof v1.8 references checkpoint C and v0.2.
+The v0.3 addendum is an additional companion dependency needed
+to complete the entropy-slack step. This audit is the explicit
+dependency reconciliation record; v1.8 itself remains unchanged.
+
+No change to:
+- F_d(s) or alpha_d(s);
+- K_far, G, r0 or L_exp;
+- the domain d>=3, 0<kappa<2*ln(d) of I.68;
+- Frozen Architecture or Frozen Core;
+- Worklist v0.40, indexes or Checkpoint Ledger;
+- the scientific status of I.68.
+
+======================================================================
+8. FINAL CLASSIFICATION
+======================================================================
+
+LEMMA 4.1 DEPENDENCY:
+PASS in the exact finite-dimensional domain and assumptions
+stated in checkpoint C, with v0.2 and v0.3 as companion proofs.
+
+ROOT-FREE PROOF v1.8:
+The dependency-C proof-completeness finding F7 is repaired.
+The earlier full root-free audit remains applicable to its own
+scope. This dependency audit does not itself re-audit the
+root-free endpoint estimates.
+
+I.68:
+OPEN. No PROVED or INDEPENDENTLY VERIFIED status promotion.
+No human certification or formal verification is claimed.
+
+NEXT VALID ACTION:
+Record this dependency reconciliation in the Evidence Registry
+and Current Chat Buffer. Then conduct a final source-to-proof
+dependency consistency check for v1.8, without repeating M1-M6
+or changing the frozen definitions. Governance acceptance remains
+separate.
+
+END OF FULL DEPENDENCY AUDIT v0.1
