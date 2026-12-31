@@ -1,0 +1,370 @@
+OMEGA-ISOP / RL-027 / S8.12 / I.68
+FRESH ADVERSARIAL MATHEMATICAL AUDIT
+ROOT-FREE PROOF v1.8 AND DEPENDENCY-C ADDENDUM v0.2
+DATE: 2026-12-31
+VERSION: v0.1
+BASE HEAD: 0fa6dc53ba6748206ad4b218bfd913bac849f0e9
+
+AUDIT VERDICT:
+PASS WITH MINOR DEPENDENCY CORRECTION REQUIRED.
+FATAL: 0
+MAJOR: 0
+MINOR: 1
+
+SCIENTIFIC/GOVERNANCE STATUS:
+I.68 REMAINS OPEN.
+No PROVED or INDEPENDENTLY VERIFIED promotion is made.
+No checkpoint, Worklist, OPEN/CLOSED/RESULTS index, Checkpoint Ledger,
+Active State scientific-status, Frozen Architecture or Frozen Core
+change is made by this audit.
+
+======================================================================
+1. EXACT AUDIT SCOPE AND SOURCES
+======================================================================
+
+Primary target:
+RESEARCH/ACTIVE/RL-027/proofs/
+OI-RL-027-I68-ROOT-FREE-EXPLICIT-EPSILON-FAR-PROOF-2026-12-31-v1.8.txt
+Git blob SHA-1:
+40acc9d22db657df18b658047fe8e73cb95bec61
+
+Dependency-C companion:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-S8.12-INTERIOR-PURITY-ENTROPY-ENVELOPE-EQUAL-POSITIVE-COMPONENTS-ADDENDUM-2026-12-31-v0.2.txt
+Git blob SHA-1:
+5984df6567f7c43fc56725ae168c51c927db060e
+
+Original dependency checkpoint C:
+RESEARCH/ACTIVE/RL-027/checkpoints/
+OI-RL-027-S8.12-INTERIOR-PURITY-ENTROPY-ENVELOPE-2026-12-09-v0.1.txt
+Git blob SHA-1:
+5231cdc84bc134421acba5e3ce4f1a552e9c7df7
+
+Original S8.12-10 effective-localization source:
+RESEARCH/ACTIVE/RL-027/audits/
+OI-RL-027-S8.12-S812-10-EFFECTIVE-LOCALIZATION-CANDIDATE-2026-12-18-v0.1.txt
+Git blob SHA-1:
+39ec1fe6383765f1db824f9b6a417c094cbe9fd7
+
+Operational sources inspected:
+- Active State:
+  GOVERNANCE/CONTINUITY/OI-RL-027-ACTIVE-STATE.json
+  blob 932d818ff016f583f1ebd99ccfcea1b7555b89e6
+- Worklist v0.40:
+  RESEARCH/ACTIVE/RL-027/POST-AUDIT/
+  OI-RL-027-POST-AUDIT-MASTER-WORKLIST-2026-12-28-v0.40.txt
+  blob b1de5b4035dbd6a9bc29c437bd53b4cd8c92bd05
+- OPEN index blob e44eff62ee975ef33e824985fe86b4b9d4bd6478
+- CLOSED index blob 1f508a15835708f0e8ed7e9c34ee06cdd141cd03
+- RESULTS index blob b91a2a72ee71c0c31695b66c26040d5efaab6285
+- Evidence Registry blob 0e841d582a25a4d54c86a35ed10ef12fbbc05e97
+- Current Chat Buffer blob 9db1d32ba93d0b35da446c53e614def1495ed129
+- Canonical Governance Protocol and buffer protocol inspected.
+
+The full v1.8 proof, the full v0.2 addendum, the original checkpoint C
+and the S8.12-10 source definitions were read. This audit is a fresh
+mathematical review, not a human certification or formal verification.
+
+======================================================================
+2. EXACT TARGET AND DEFINITION RECONCILIATION
+======================================================================
+
+The target remains:
+epsilon_far(d,kappa) >= L_exp(d,kappa) > 0
+for integers d>=3 and 0<kappa<2*ln(d).
+
+The proof uses:
+n=d-1,
+s0=kappa/2,
+s1=(s0+ln(d))/2,
+I=[s0,s1],
+x_s=x_d(s),
+beta_s=(1-x_s)/n,
+Delta_s=x_s-1/d.
+
+The exact S8.12-10 definitions were reconciled against the original
+effective-localization source:
+K_far={(s,t): s in [s0,s1],
+                 1/d<=t<=x_s-r0,
+                 h(t)<=s},
+G(s,t)=F_d(s)-t^2-(1-t)^2*F_n((s-h(t))/(1-t)),
+epsilon_far=min_K_far G, with +infinity when K_far is empty.
+
+The v1.8 definitions of K_far, G, r0 and L_exp were compared against
+v1.7. Each complete definition block is IDENTICAL. No change to the
+objective, feasible set, radius definition or final expression was
+found.
+
+======================================================================
+3. PROOF RECONSTRUCTION AND VERIFIED STEPS
+======================================================================
+
+3.1 Compactness and envelope domain
+
+The inverse map s->x_s is continuous on I. The constraints defining
+K_far are closed and bounded. On K_far, h(t)<=s gives v>=0, while
+t<=x_s-r0<x_s and strict decrease of f_d on [1/d,1] give v<ln(n).
+Thus F_n(v) and G are continuous on K_far. If K_far is nonempty,
+the minimum is attained. If empty, the +infinity convention is
+consistent with the target inequality.
+
+3.2 Tail parametrization
+
+For T=1-t and q=(T-p)/(n-1), the normalized tail entropy is
+Psi_t(p)=-p*ln(p/T)-(n-1)*q*ln(q/T).
+Its derivative is -ln(p/q), so it is strictly decreasing in the
+interior. The endpoint values are T*ln(n) and 0. The unique p(t)
+and q(t) are therefore well-defined and continuous on the
+entropy-feasible tail domain.
+
+3.3 Derivative identity
+
+Implicit differentiation of fixed entropy and normalization gives:
+p'=-ln(t/q)/ln(p/q),
+q'=-ln(p/t)/((n-1)*ln(p/q)).
+
+With Lam(u,q)=(u-q)/ln(u/q) and
+phi(z)=(ln(z)-1+1/z)/(ln(z))^2,
+direct differentiation yields:
+dLam/du=phi(u/q),
+and:
+G_t=2*ln(t/q)*(Lam(p,q)-Lam(t,q)).
+
+The sign relation sgn(G_t)=sgn(p-t) is valid when q>0 and t>q.
+The continuous endpoint extensions are used where q=0 or t=q.
+The formula phi'(z)=-[(z+1)*ln(z)-2*(z-1)]/[z^2*(ln(z))^3]
+is nonpositive for z>=1, so phi is positive and decreasing.
+
+3.4 Low branch and M1
+
+Under h(1/d)<=s, for beta_s<=t<1/d:
+h(t)<h(1/d)<=s, hence v>0 and q>0.
+The argument excluding p=t is valid: for t<1/d, p=t would force
+q>t, contradicting p>=q; at t=1/d it would force the full uniform
+spectrum and s=ln(d), excluded by s<=s1<ln(d).
+Continuity then gives p>t. The inequality v<ln(n) gives p>q,
+so q'<0. The resulting q<t is noncircular and the sign G_t>0
+holds in the open low interval. The q=0 endpoint is handled by
+continuity, not by using the logarithmic derivative there.
+
+3.5 High branch and M3
+
+On 1/2<t<x_s with h(t)<s, one has 0<v<ln(n), q>0 and p>q.
+Since p<=1-t<t, G_t<0. At an entropy endpoint q->0+, the two
+moving-argument identities in v1.8 give:
+lim ln(t/q)*Lam(t,q)=t_*,
+lim ln(t/q)*Lam(p,q)=p_*,
+and hence:
+lim G_t=2*(p_*-t_*)<0.
+The endpoint monotonicity conclusion follows by continuity.
+The derivative is not used at t=x_s or at q=0.
+
+3.6 Intermediate branch and global endpoint reduction
+
+The equation p=t is equivalent to s=e_d(t), where
+e_d'(t)=2*ln((1-2*t)/((n-1)*t))<0 on (1/d,1/2),
+e_d(1/d)=ln(d), and e_d(1/2)=ln(2).
+For s>=ln(2), there is at most one sign change of p-t,
+from positive to negative. Thus G first increases and then
+decreases; an interior switch is a maximum. At s=ln(2), q=0
+at t=1/2 and continuity supplies the endpoint conclusion.
+For s<ln(2), low and high feasible components are treated
+separately. Every nonempty component has its minimum at an
+admissible endpoint 1/d or x_s-r0.
+
+The component argument correctly treats empty low/high branches
+and does not use an inadmissible endpoint.
+
+3.7 Low endpoint estimate
+
+The bounds on p', q', p-t, ln(t/q) and p/q on
+[beta_s,beta_s+H_s] follow from the established branch inequalities.
+The monotonicity of phi yields:
+G(s,1/d)>=d*phi(2*R_s)*Delta_s*H_s^2,
+with continuity used if q=0 at t=1/d.
+The weaker L_low(s) stated in v1.8 follows immediately.
+
+3.8 High endpoint estimate
+
+The entropy deficit identity:
+delta_z=ln(n)-H(z)=[f_d(t)-f_d(x_s)]/(1-t)
+is correct on the auxiliary interval [x_s-r0,x_s] whenever the
+high endpoint is admissible. The derivative bound
+-f_d'(u)<=L_s gives the stated upper bound on delta_z.
+
+Pinsker gives ||z-u_n||_1<=rho0. The Hessian of
+D(z||u_n) is diag(1/z_i); the upper bound z_i<=1/n+rho0
+therefore gives the lower quadratic Taylor bound. The z_epsilon
+approximation correctly handles zero coordinates by continuity.
+
+The decomposition:
+G(s,t)=B(x_s)-B(t)-(1-t)^2*||z-u_n||_2^2
+and the resulting linear coefficient c_s(r0) are correct.
+The identity:
+c_s(0)=2*beta_s*[R_s-1-(1+n*rho0)*L_s]
+together with n*rho0<=M_s/(2*L_s) yields
+c_s(0)>=beta_s*M_s>=c0.
+The definition of r0 then gives c_s(r0)>=c0/2 and:
+G(s,x_s-r0)>=c0*r0/2.
+
+3.9 Root-free comparison chain and positivity
+
+The inequalities in §§7.1-7.4 have the correct directions:
+Y<=1-x0,
+x_min-1/d>=D,
+Rminus<=R_s<=Rplus,
+rho_lower<=rho0<=rho_upper,
+c_lower<=c0,
+Lmax<=Lplus,
+C<=Cupper,
+r_lower<=r0,
+H_lower<=H_s.
+
+The monotonicity derivatives for g_rho and g_c are positive on R>1.
+The lower constants D, H_lower, c_lower, r_lower and
+phi(2*Rplus) are strictly positive for every fixed
+d>=3 and 0<kappa<2*ln(d). Thus L_exp is an elementary,
+strictly positive expression on the exact open parameter domain.
+
+3.10 Global assembly and limiting regimes
+
+The low/high component assembly and the s>=ln(2) connected case
+follow from the endpoint reduction. The proof does not claim
+uniformity as kappa approaches 0, as kappa approaches 2*ln(d),
+or as d tends to infinity. The compact parameter slab statement
+is correctly restricted to fixed d and compact J strictly inside
+(0,2*ln(d)).
+
+No fatal or major defect was found in the v1.8 root-free chain.
+
+======================================================================
+4. DEPENDENCY-C ADDENDUM v0.2
+======================================================================
+
+Case A, equal positive components:
+s=ln(k), k<d and k>=2. The two-stage perturbation preserves
+normalization. The entropy expansions and exact purity changes
+are correct. For fixed 0<theta<1, the delta_minus and delta_plus
+values give opposite entropy signs. Continuity supplies an exact
+entropy-restoring delta_star. The relation
+delta_star^2=epsilon*ln(1/epsilon)/k+O(epsilon)
+then gives:
+Delta Q=2*epsilon*ln(1/epsilon)/k+O(epsilon)>0.
+
+The k=2 choice u=c and w the other positive coordinate is valid.
+For k>=3, choosing u,w distinct from c is valid.
+
+Case B, unequal positive components:
+For A>B>0, adding epsilon to a zero coordinate, subtracting it
+from A, then transferring delta from B to A-epsilon preserves
+normalization and positivity for sufficiently small epsilon.
+The entropy expansion:
+Delta S=epsilon*ln(1/epsilon)-delta*ln(A/B)
+        +O(epsilon+epsilon*delta+delta^2)
+has the correct sign and order on the specified bracket.
+The exact purity change:
+Delta Q=-2*A*epsilon+2*epsilon^2
+        +2*(A-B)*delta-2*epsilon*delta+2*delta^2
+is correct. IVT restores entropy exactly, and substitution gives
+the strictly positive leading gain:
+2*(A-B)*epsilon*ln(1/epsilon)/ln(A/B)
++o(epsilon*ln(1/epsilon)).
+
+The Taylor remainders are locally uniform for fixed positive
+A,B (and fixed k); all perturbed positive coordinates remain
+in compact positive neighborhoods for sufficiently small
+parameters. The addendum correctly covers boundary spectra
+with at least one zero coordinate and entropy in (0,ln(d)).
+
+======================================================================
+5. MINOR FINDING F7 — DEPENDENCY C ENTROPY-SLACK UNIFORM CASE
+======================================================================
+
+Location:
+Original checkpoint C, Lemma 4.1, proof paragraph beginning:
+"For 0<s<ln(d) the optimum has entropy exactly s."
+
+The proof says that if the optimizer had entropy strictly greater
+than s, a small movement from a smaller component to a larger
+component would increase purity and decrease entropy. This argument
+does not cover the full-support uniform vector:
+p=(1/d,...,1/d), H(p)=ln(d)>s.
+There is no smaller/larger pair in that vector.
+
+The v0.2 addendum does not cover this case because its scope
+requires at least one zero coordinate.
+
+The missing argument is elementary. For two coordinates set:
+p1=1/d+delta,
+p2=1/d-delta,
+and leave all other coordinates unchanged. Then:
+Delta Q=2*delta^2>0,
+Delta H=-d*delta^2+O(delta^4)<0
+for sufficiently small nonzero delta.
+Since the initial entropy is ln(d)>s, delta can be chosen small
+enough that the perturbed entropy remains at least s.
+Thus the uniform full-support vector cannot be a maximizer.
+
+This is a local proof-completeness defect in the dependency,
+not a counterexample to Lemma 4.1 or to the v1.8 target.
+It is classified MINOR because the repair is direct and does not
+change F_d, alpha_d, the theorem statement, or the root-free chain.
+However, until this case is explicitly incorporated into the
+dependency proof record, the entire dependency C package should
+not be described as fully audited.
+
+======================================================================
+6. FINAL CLASSIFICATION
+======================================================================
+
+ROOT-FREE v1.8:
+CANDIDATE — the full root-free construction passed the fresh
+mathematical review conditional on the entropy-purity envelope
+dependency. No fatal or major defect was found.
+
+DEPENDENCY-C ADDENDUM v0.2:
+The equal-positive and unequal-positive zero-coordinate perturbations
+are valid. The companion addendum does not by itself re-certify
+all of Lemma 4.1. The uniform full-support entropy-slack case
+identified in F7 remains to be explicitly supplied in checkpoint C's
+proof dependency.
+
+AUDIT VERDICT:
+PASS WITH MINOR DEPENDENCY CORRECTION REQUIRED.
+FATAL=0; MAJOR=0; MINOR=1.
+
+I.68 remains OPEN. This audit does not establish governance
+acceptance, formal verification, human certification, a checkpoint,
+or a scientific status promotion.
+
+======================================================================
+7. SCOPE / GOVERNANCE RECONCILIATION
+======================================================================
+
+The Worklist v0.40 and Active State still identify the separate
+2026-12-28 Theorem 2 candidate obligations as an active research
+route. The latest Current Chat Buffer and the user-directed session
+handoff request this separate fresh audit of v1.8 and addendum v0.2.
+These are distinct proof routes. This audit does not merge them,
+does not close the Theorem 2 candidate, and does not rewrite
+Worklist v0.40.
+
+No change is made to:
+- Frozen Architecture or Frozen Core;
+- S8.12-10 definitions;
+- Worklist v0.40;
+- OPEN/CLOSED/RESULTS indexes;
+- Checkpoint Ledger;
+- scientific status of I.68.
+
+No numerical verifier or optimization is used as proof.
+
+NEXT VALID ACTION:
+Add the uniform full-support entropy-slack perturbation to the
+dependency-C proof record through a separately versioned, minimal
+correction, then perform a targeted verification of that correction.
+Do not re-edit the six already verified M1-M6 corrections.
+Keep I.68 OPEN pending the required governance acceptance and
+complete dependency reconciliation.
+
+END OF FRESH ADVERSARIAL AUDIT v0.1
