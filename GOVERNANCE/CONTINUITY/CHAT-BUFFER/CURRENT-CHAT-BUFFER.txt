@@ -1,7 +1,7 @@
 OMEGA-ISOP — CURRENT CHAT BUFFER
 STATUS: OPEN
-BUFFER VERSION: 2.1
-LAST UPDATED: 2026-12-31
+BUFFER VERSION: 2.2
+LAST UPDATED: 2027-01-01
 LANGUAGE: Bulgarian
 
 PURPOSE
@@ -833,4 +833,84 @@ governance and must not be inferred from two AI PASS reports.
 
 ============================================================
 END SESSION RECONCILIATION — 2027-01-01 — MUSE + CLAUDE
+============================================================
+
+============================================================
+SESSION RECONCILIATION — 2027-01-01 — ROOT-FREE v1.9 REPAIR CYCLE
+============================================================
+
+LIVE START HEAD FOR THIS SESSION:
+4239c4b12a2f4369cf43ffdc34af3eb9dbfb9738
+Tree:
+7253752e4272a4e37caca9f877ca0c676f18f9ed
+
+The live main branch was rechecked before the proof write. The
+root-free v1.9 primary file was fetched from that HEAD and its blob
+identity reconfirmed:
+5f684278df743745b15bc80b56c769ff7dd971b4
+
+MUSE ADVERSARIAL AUDIT — USER-PROVIDED:
+Date: 2027-01-01
+Result: RESULT B — REPAIRABLE GAP.
+No counterexample and no fatal defect were reported in Sections 4-9.
+Four explicit justifications G1-G4 were identified as repairable.
+The report's scope is the G-defined epsilon_far estimate; it does not
+claim a new formal verification or human certification.
+
+REPAIR ARTIFACT COMMITTED:
+Path:
+RESEARCH/ACTIVE/RL-027/proofs/OI-RL-027-I68-ROOT-FREE-EXPLICIT-EPSILON-FAR-REPAIR-SUPPLEMENT-2027-01-01-v0.1.txt
+Git blob SHA-1:
+2cd79ade7d31cc5efb9e6120826870cd406c1551
+Substantive proof commit:
+f05fd87b8a0ba6897cc1af62f7203c54912965e7
+
+The supplement is additive. Original v1.9 remains byte-for-byte
+unchanged. The supplement records:
+G1 — full domain of g, A>0, 0<Y<n/d and Y<=1-x0.
+G2 — exact normalized-tail identity
+     p=(1-t)*x_n(v),
+     q=(1-t)*(1-x_n(v))/(n-1),
+     hence (1-t)^2*F_n(v)=p^2+(n-1)*q^2.
+G3 — exact implicit-function domain p>q>0, separate q=0 boundary,
+     low-branch q<t, derivation of p<=x_s, and one-sided derivative
+     limits p'->-1, q'->0 at the q=0 endpoint.
+G4 — admissibility of t=1/d and t=x_s-r0 on every nonempty
+     component and exhaustive coverage for s<ln(2) and s>=ln(2).
+Additional explicit comparison:
+     r_lower<=r0 term by term.
+
+The supplement does not change K_far, G, r0, L_exp, the declared
+domain, or any dependency. It adds no axiom and does not use
+Theorem 2.
+
+REPOSITORY REGISTRY SYNCHRONIZATION:
+The Evidence Registry receives an append-only artifact record and
+a verification-event record for the supplement. The event records
+MUSE RESULT B and the limited scope; it does not call the supplement
+independently verified.
+The Active State is synchronized to point to v1.9 plus this repair
+supplement as the current CANDIDATE proof package.
+The current Worklist remains v0.40 and I.68 remains OPEN.
+OPEN/CLOSED/RESULTS indexes and Checkpoint Ledger are not changed.
+
+SCIENTIFIC AND GOVERNANCE STATUS:
+ROOT-FREE v1.9 + REPAIR SUPPLEMENT v0.1 = CANDIDATE.
+I.68 = OPEN.
+THEOREM 2 = DEFERRED / NOT ACTIVATED.
+No checkpoint, no status promotion, no architecture integration,
+no Frozen Architecture/Core change.
+
+This repair cycle closes at the level of the identified G1-G4
+exposition gaps and the explicit root-free radius comparison.
+Do not repeat the same G1-G4 audit without a concrete new defect.
+Any later I.68 status decision remains a separate governance step.
+
+At the time this Buffer entry was prepared, main was at the
+substantive proof commit above. The following continuity-sync commit
+contains this Buffer and the synchronized Active State; its exact
+commit identity is supplied in the session handoff.
+
+============================================================
+END SESSION RECONCILIATION — 2027-01-01 — ROOT-FREE v1.9 REPAIR
 ============================================================
